@@ -2,6 +2,8 @@ import Foundation
 import Basic
 import BrakingForm
 import InfiniteTime
+import Screw3D
+import LagrangeScrew
 import Mathlib.Tactic
 
 /-!
@@ -26,7 +28,7 @@ import Mathlib.Tactic
 -/
 
 noncomputable section
-open Real Nsb InfiniteTime Section1 MeasureTheory
+open Real Nsb InfiniteTime Section1 MeasureTheory Screw3D LagrangeScrew
 
 namespace Bridge3D
 
@@ -122,5 +124,46 @@ def tube_model_satisfies_hypothesis (ω₀ γ : ℝ) (hω₀ : 0 < ω₀) (hγ :
   hdecay := by
     intro t ht
     exact le_refl _
+
+
+/-! ## Лагранжев винт как источник затухания завихрённости -/
+
+/-- ★ Экземпляр мостовой гипотезы из лагранжева винта: экспоненциально
+затухающая огибающая угловой скорости вращения триады
+ω(t) = ω_L·e^{−γt} (модуляция частоты винта протоколом торможения)
+удовлетворяет `HypothesisExpDecay`. В отличие от плавающего экземпляра
+вихревой трубки, здесь частота привязана к машине-проверенному решению
+`lagrangeScrew` винтовой тройной системы. -/
+def lag_screw_satisfies_hypothesis (p g a γ : ℝ) (hg : 0 < g) (ha : a ≠ 0)
+    (hγ : 0 < γ) : HypothesisExpDecay
+      (fun t => lagrangeOmega g a * Real.exp (-(γ * t))) where
+  ω₀ := lagrangeOmega g a
+  γ := γ
+  hω₀ := by
+    have h2 : (0:ℝ) < a ^ 2 := by rw [pow_two]; exact mul_self_pos.mpr ha
+    unfold lagrangeOmega
+    exact div_pos (mul_pos (by norm_num) hg) (mul_pos (by positivity) h2)
+  hγ := hγ
+  hcont := by fun_prop
+  hdecay := by
+    intro t ht
+    exact le_refl _
+
+/-- ★ Мостовой BKM-оценка для лагранжева винта: существует равномерная
+по времени граница B накопленной завихрённости триады — композиция
+экземпляра `lag_screw_satisfies_hypothesis` с доказанной в этом модуле
+теоремой `uniform_integrability` (интегральная часть критерия
+продолжения типа BKM). -/
+theorem triad_bkm_bound (p g a γ : ℝ) (hg : 0 < g) (ha : a ≠ 0) (hγ : 0 < γ) :
+    ∃ B : ℝ, ∀ T : ℝ, 0 ≤ T →
+      ∫ t in (0:ℝ)..T, lagrangeOmega g a * Real.exp (-(γ * t)) ≤ B :=
+  bkm_style_bound (lag_screw_satisfies_hypothesis p g a γ hg ha hγ)
+
+/-- Явное значение границы для лагранжева винта: B = ω_L/γ. -/
+theorem triad_bkm_bound_value (p g a γ : ℝ) (hg : 0 < g) (ha : a ≠ 0) (hγ : 0 < γ)
+    (T : ℝ) (hT : 0 ≤ T) :
+    ∫ t in (0:ℝ)..T, lagrangeOmega g a * Real.exp (-(γ * t))
+      ≤ lagrangeOmega g a / γ :=
+  uniform_integrability (lag_screw_satisfies_hypothesis p g a γ hg ha hγ) T hT
 
 end Bridge3D

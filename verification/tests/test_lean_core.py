@@ -20,7 +20,8 @@ ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice", "Lean.ofReduceBoo
 
 # Основные модули пакета (входят в lean_lib NsbCore в lakefile.lean).
 CORE_MODULES = ["Foundation.lean", "Basic.lean", "BrakingForm.lean",
-                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean"]
+                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean",
+                "Screw3D.lean", "LagrangeScrew.lean", "Stability3D.lean"]
 
 
 def lean_files():

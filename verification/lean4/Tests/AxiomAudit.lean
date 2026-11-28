@@ -5,6 +5,9 @@ import ProofChain
 import KleinQuartic
 import InfiniteTime
 import Bridge3D
+import Screw3D
+import LagrangeScrew
+import Stability3D
 
 /- Tests/AxiomAudit.lean — печать аксиомной базы центральных теорем.
    Каждая строка `#print axioms` выводит список аксиом, от которых зависит
@@ -80,3 +83,41 @@ import Bridge3D
 #print axioms Bridge3D.bkm_style_bound
 #print axioms Bridge3D.discrete_decay_matches_exp
 #print axioms Bridge3D.tube_model_satisfies_hypothesis
+
+-- Screw3D: винтовая тройная система Чаплыгина (3D)
+#print axioms Screw3D.screw_invariant_deriv1
+#print axioms Screw3D.screw_invariant_const1
+#print axioms Screw3D.P_screw_conserved
+#print axioms Screw3D.Q_screw_conserved
+#print axioms Screw3D.I_screw_conserved
+#print axioms Screw3D.H_screw_conserved
+#print axioms Screw3D.sz1_abs_le
+#print axioms Screw3D.axial_confinement_1
+#print axioms Screw3D.axial_confinement_2
+#print axioms Screw3D.axial_confinement_3
+
+-- LagrangeScrew: лагранжев винт (3D)
+#print axioms LagrangeScrew.lagrangeScrew
+#print axioms LagrangeScrew.sz_at_lagrange1
+#print axioms LagrangeScrew.lag_omega_unique
+#print axioms LagrangeScrew.lag_axial_speed
+#print axioms LagrangeScrew.lag_helix
+#print axioms LagrangeScrew.braid_phase
+#print axioms LagrangeScrew.braid_axial
+#print axioms LagrangeScrew.lag_screw_period
+
+-- Stability3D: устойчивость, бифуркация, удержание (3D)
+#print axioms Stability3D.anchor_rotX1
+#print axioms Stability3D.anchor_rotZ
+#print axioms Stability3D.eig_trans1
+#print axioms Stability3D.eig_rot
+#print axioms Stability3D.eig_dil
+#print axioms Stability3D.eig_shapeU
+#print axioms Stability3D.eig_shapeW
+#print axioms Stability3D.growth_norm
+#print axioms Stability3D.lag_screw_axial_confinement_1
+
+-- Bridge3D: мостовые теоремы для лагранжева винта
+#print axioms Bridge3D.lag_screw_satisfies_hypothesis
+#print axioms Bridge3D.triad_bkm_bound
+#print axioms Bridge3D.triad_bkm_bound_value

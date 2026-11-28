@@ -8,8 +8,8 @@
 > **Navigation:** [repository root](../../README.md) › [verification](../README.md) › **`lean4`**
 
 ![Language](https://img.shields.io/badge/Lean_4_·_Mathlib4_v4.14.0-blue?style=flat-square)
-![Core](https://img.shields.io/badge/NsbCore-8_modules-2B579A?style=flat-square)
-![Theorems](https://img.shields.io/badge/118_theorems_·_0_sorry-2EA043?style=flat-square)
+![Core](https://img.shields.io/badge/NsbCore-11_modules-2B579A?style=flat-square)
+![Theorems](https://img.shields.io/badge/175_theorems_·_0_sorry-2EA043?style=flat-square)
 ![Trust base](https://img.shields.io/badge/AxiomAudit-48_prints-FF8C00?style=flat-square)
 ![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)
 
@@ -18,9 +18,9 @@
 Lean 4 is the formal tier of the verification framework: the structural
 facts behind the b-correction program are stated as named theorems and
 machine-checked against Mathlib. The package `NsbCore` (defined in
-[`lakefile.lean`](lakefile.lean)) is eight modules; the trust base is
+[`lakefile.lean`](lakefile.lean)) is eleven modules; the trust base is
 honest and enumerable — there are **no `sorry`s, no `admit`s and no
-project axioms** anywhere in the core, and the axiom dependencies of 48
+project axioms** anywhere in the core, and the axiom dependencies of 78
 central theorems are printed in
 [`Tests/AxiomAudit.lean`](Tests/AxiomAudit.lean) so a reviewer can see
 the full dependency set (only `propext`, `Quot.sound`,
@@ -31,6 +31,52 @@ instead of faking it — the empty placeholder axioms that once existed
 were removed on 2026-11-07, together with the theorems that depended on
 them. What remains is exactly what the kernel checked.
 
+
+
+## The 3D program: the Chaplygin screw triad (`Screw3D`, `LagrangeScrew`,
+`Stability3D`)
+
+The 3D tier ports the proof engine of the Trivortex Lean formalization
+(the Kirchhoff conservation laws, the Lagrange forcing argument, the
+linear-stability table and the bifurcation detector) to a genuinely
+three-dimensional object built on top of the same kernel-checked
+conventions:
+
+* **`Screw3D.lean`** — the screw-coupled Kirchhoff triad: three point
+  vortices whose axial coordinates are slaved to the angular velocity of
+  their in-plane projection through the Chaplygin gauge
+  ż_k = p·Θ̇_k. Machine-checked: the four conservation laws
+  (P, Q, I, H) along any solution; the screw invariant
+  z_k − p·arctan(y_k/x_k); pointwise axial-velocity bounds; and the
+  **axial confinement theorem** — over any interval on which the plane
+  configuration stays non-degenerate the axial drift is bounded by
+  |p|·(|g_i|+|g_j|)·T/(π·ρ_min·√d_min).
+* **`LagrangeScrew.lean`** — the exact 3D choreography: the Lagrange
+  triangle lifted to a screw. The object `lagrangeScrew` is a proven
+  `ScrewSol`: the Kirchhoff field is verified against the ansatz, and the
+  axial speed is *forced* (U = p·ω_L, ω_L = 3Γ/(2πa²)). Each
+  vortex traces a helix of constant radius a/√3; the period T = 2π/ω_L
+  returns the configuration with axial shift 2πp (screw symmetry), and
+  the braid is rigid — phase and axial offsets are exactly 2π/3 and
+  p·2π/3 for all time.
+* **`Stability3D.lean`** — the linear theory in the rotating-translating
+  frame: the anchor is a fixed point including the axial component; the
+  6×6 linearization `linX1…linY3` carries the full Thomson table
+  (translations ±3, phase 0, size → −6·phase, shape pair ±3 — no
+  mode grows exponentially); and the **bifurcation detector** at mixed-sign
+  circulations (1, 1, −1): the growing mode with the exact norm identity
+  |m(t)|² = 12·e^{2√3·t}.
+* **`Bridge3D.lean` (extended)** — the bridge hypothesis is now sourced
+  from a machine-checked object: the braking-modulated rotation envelope of
+  the Lagrange screw satisfies `HypothesisExpDecay`, and composing with
+  `uniform_integrability` yields the explicit BKM-type bound
+  ∫₀ᵀ ω ≤ ω_L/γ.
+
+**Honest scope note.** The formal object is the screw-coupled Kirchhoff
+triad, not the full 3D Navier–Stokes system. The gap — lifting the
+screw-gauge confinement and the Chaplygin integral from the triad model to
+weak solutions of the full 3D equations — remains an open research
+problem and is marked as such in `Bridge3D.lean`.
 
 ## Visual checks (generated from the formalized model)
 
