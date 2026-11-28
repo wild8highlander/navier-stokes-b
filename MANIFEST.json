@@ -3332,8 +3332,8 @@
       "bytes": 2133
     },
     "verification/lean4/README.md": {
-      "sha256": "f33c1c092486595653b1ab05b0656dc11041e8332fedf7f47af68fdd69e7cb84",
-      "bytes": 16196
+      "sha256": "88cdda22af935c19f0c05360a7029b4b6c1de18bc0e80fa7a16b38b8aab0eda2",
+      "bytes": 65035
     },
     "verification/lean4/Screw3D.lean": {
       "sha256": "86988dac4c0687ef3946ba4704fc633bc53a19d4a3038dfce9cb77c8ca51871b",
@@ -3360,8 +3360,8 @@
       "bytes": 49202
     },
     "verification/lean4/assets/README.md": {
-      "sha256": "ee1cb96edf2b524c4e65008c8e7101818d2103db68530527359ba11dfdd4226f",
-      "bytes": 2684
+      "sha256": "093d9b0b2c69e54b0ac8337996ba2b0adf1966c39dfbf6721fb77886e938d6c7",
+      "bytes": 5499
     },
     "verification/lean4/assets/bifurcation_growth.png": {
       "sha256": "ba4f5cb7607d707aae37771ef7a4ff64a74e2997a9c9ca40ded97d0e8276d798",
@@ -3694,6 +3694,90 @@
     "verification/verify_ns_full_codes.zip": {
       "sha256": "87df55840c9773dd07abb99eb28bcf0982b0cbc13effad9672703cd149cd6524",
       "bytes": 180617
+    },
+    "verification/lean4/assets/audit_dashboard.png": {
+      "sha256": "89b4f812fa328be6998bf2cd2563a634b1aa6d8757238296b908da9999c07dce",
+      "bytes": 74656
+    },
+    "verification/lean4/assets/bkm_cascade.gif": {
+      "sha256": "4cf603828c4f076646f2771892a0e0fd0009acbe912199b1eafa7b9b5be267d3",
+      "bytes": 167521
+    },
+    "verification/lean4/assets/braking_heatmap.gif": {
+      "sha256": "2a086d36db21a85b11bfd4704ace41c5f806f8ed4e4dd839a29a1b91fb7b8235",
+      "bytes": 213792
+    },
+    "verification/lean4/assets/decay_rates.png": {
+      "sha256": "0fca3a93a82baa99fe9862c4b3c0037cc02ad7c1a10bab8cdb99b81d18e04e9a",
+      "bytes": 72562
+    },
+    "verification/lean4/assets/eigenvalue_plane.png": {
+      "sha256": "fdddc9b4000ad5b6b95ea9c3c33236f60c097974c6c38910199dc7d17ad9110d",
+      "bytes": 59648
+    },
+    "verification/lean4/assets/gamma_eff_limits.png": {
+      "sha256": "1e2b2d9661b21900427bcbf079e1851e54084efcc34730ea344765b72a5e3dee",
+      "bytes": 49543
+    },
+    "verification/lean4/assets/invariants_live.png": {
+      "sha256": "e4f8042b162bb1ade6bed5dbd65c20521b7e8a1a459495e5cc33a0fe3d34f488",
+      "bytes": 45892
+    },
+    "verification/lean4/assets/kirchhoff_triad.gif": {
+      "sha256": "ddfde86584b3cae534bbe2358bd3cb97b6fbc0dc14e3cd7ac57219775dc117f0",
+      "bytes": 177448
+    },
+    "verification/lean4/assets/module_matrix.png": {
+      "sha256": "79398fcc0155dee0a2bcd59b7bfa64f6d6673489101565f526c51703eb97ef12",
+      "bytes": 71770
+    },
+    "verification/lean4/assets/phase_portrait.png": {
+      "sha256": "5d099c1528ebc15ddaff5c47f182d6eb68af300bf57f35b46a36a62731ca71c7",
+      "bytes": 211238
+    },
+    "verification/lean4/assets/screw_symmetry.png": {
+      "sha256": "ee20b8c10ef6fbbf82c7ac19a0fb1a1d7d7168d2340e9c4eabe166470ffdcb72",
+      "bytes": 80582
+    },
+    "verification/lean4/assets/screw_wave_3d.gif": {
+      "sha256": "33190dcd9f02d498baef75e1d70863d3da87335174a210ef35804a078b4187ee",
+      "bytes": 381074
+    },
+    "verification/lean4/assets/thomson_ring.gif": {
+      "sha256": "021f5a001c41213ce4e6c126e2d35a093572993a88a06c327d8eb18b4efb54c6",
+      "bytes": 183393
+    },
+    "verification/lean4/demos/README.md": {
+      "sha256": "d91e5f6c67debc5a53ded6cf21d9e26657f696d4c48fa8432c04783c21197862",
+      "bytes": 2705
+    },
+    "verification/lean4/demos/demo_01_kirchhoff_triad.py": {
+      "sha256": "9e9b6272bf496dafcd933c79775c41c0b5736814f942748ba2d8aa8ecae9a0d6",
+      "bytes": 2782
+    },
+    "verification/lean4/demos/demo_02_lagrange_screw.py": {
+      "sha256": "8348c2fb04dc562a84557b8cce5d0670ea1212bc81ec11127c7c1a257eca33ee",
+      "bytes": 2100
+    },
+    "verification/lean4/demos/demo_03_screw_invariant.py": {
+      "sha256": "2e06efe0dcf6ef04f5c4cddcffcf2687c380066a65c64ac471ce735d2c207336",
+      "bytes": 2991
+    },
+    "verification/lean4/demos/demo_04_braked_wave.py": {
+      "sha256": "b0c334c1446a5f6202b5fa8d7e8d83a129e640f32e75762dc70f31c96a2afdfd",
+      "bytes": 2037
+    },
+    "verification/lean4/demos/demo_05_bkm_budget.py": {
+      "sha256": "56fbac7a607f4285bf9d19ce4556e7dd49a69c43f9264ca146cc5835f16a70c7",
+      "bytes": 1633
+    },
+    "verification/lean4/demos/demo_06_braking_protocol.py": {
+      "sha256": "5931e13537696897253919ae192c8098ab12c34dcde7e153b1e5f50315100255",
+      "bytes": 1835
+    },
+    "verification/lean4/demos/demo_07_thomson_table.py": {
+      "sha256": "0340da0fa61338d5cb04957fad5a82955696941f4d6fce13b89da5d3ff9981f2",
+      "bytes": 2694
     }
   }
 }
