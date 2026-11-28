@@ -1,7 +1,10 @@
 import Basic
+import Soliton
 import BrakingForm
 import ProofChain
 import KleinQuartic
+import InfiniteTime
+import Bridge3D
 
 /- Tests/AxiomAudit.lean — печать аксиомной базы центральных теорем.
    Каждая строка `#print axioms` выводит список аксиом, от которых зависит
@@ -53,3 +56,27 @@ import KleinQuartic
 
 -- Section5 (KleinQuartic.lean): мост Клейна → регулярность
 #print axioms Section5.klein_bridge_implies_nse_regularity
+#print axioms Section5.kleinPolynomial_cyclic
+#print axioms Section5.kleinPolynomial_scale
+#print axioms Section5.box_counting_dim_lt_three
+#print axioms Section5.box_counting_dim_gt_two
+
+-- Section4 (Soliton.lean): KdV soliton, full substitution proof
+#print axioms Section4.soliton_solves_kdv
+#print axioms Section4.profile_hasDeriv2
+#print axioms Section4.profile_hasDeriv3
+
+-- InfiniteTime: infinite-horizon theorems
+#print axioms InfiniteTime.vort_tendsto_zero
+#print axioms InfiniteTime.totalVort_tendsto_zero
+#print axioms InfiniteTime.energy_iter_le
+#print axioms InfiniteTime.energy_iter_antitone
+#print axioms InfiniteTime.energy_iter_tendsto
+#print axioms InfiniteTime.protocol_global_2d
+#print axioms InfiniteTime.protocol_global_2d_angle
+
+-- Bridge3D: explicit bridge hypothesis theorems
+#print axioms Bridge3D.uniform_integrability
+#print axioms Bridge3D.bkm_style_bound
+#print axioms Bridge3D.discrete_decay_matches_exp
+#print axioms Bridge3D.tube_model_satisfies_hypothesis

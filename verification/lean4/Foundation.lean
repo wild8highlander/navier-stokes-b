@@ -25,4 +25,4 @@ theorem bCorrection_lt_one : bCorrection < 1 := by
     nlinarith [Real.pi_gt_three, hs3]
   exact (div_lt_one hden).mpr hgt
 
-end ResearchPapersVerification
+end Nsb

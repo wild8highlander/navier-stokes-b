@@ -12,7 +12,7 @@ package «nsb_verification» where
 @[default_target]
 lean_lib NsbCore where
   srcDir := "."
-  roots := #[`Foundation, `Basic, `BrakingForm, `ProofChain, `Soliton, `KleinQuartic]
+  roots := #[`Foundation, `Basic, `BrakingForm, `ProofChain, `Soliton, `InfiniteTime, `Bridge3D, `KleinQuartic]
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.14.0"

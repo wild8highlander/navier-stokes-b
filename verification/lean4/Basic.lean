@@ -136,23 +136,86 @@ theorem rodrigues_orthogonal (θ : ℝ) (n : Fin 3 → ℝ) (hnn : dotProduct n 
 theorem R_b_orthogonal : R_bᵀ * R_b = 1 :=
   rodrigues_orthogonal θ_b eZ eZ_euclid (Real.sin_sq_add_cos_sq θ_b)
 
-/-- Техническое: дельта-вычисление головы хвоста нулевой строки
-(simp сворачивает нулевую строку `crossMatrix eZ` в лямбду, и конс-леммы
-больше не достают до её элементов). -/
-theorem vecHead_vecTail_zero_row (x : Fin 2) :
-    Matrix.vecHead (Matrix.vecTail (fun _ : Fin 3 => (0:ℝ))) x = 0 := rfl
+/-- Технические леммы о нулевой строке литеральной матрицы: при обращении
+к элементам нижней строки через `vecHead ∘ vecTail` остаётся «ленивая»
+конс-структура. Корректные скалярная и строчная формы (прежде лемма
+`vecHead_vecTail_zero_row` применяла `Matrix.vecHead` к скаляру и не
+проходила проверку типов — исправлено 2026-11-28). -/
+theorem vecHead_vecTail_zero_scalar :
+    Matrix.vecHead (Matrix.vecTail (fun _ : Fin 3 => (0:ℝ))) = 0 := rfl
 
-/-- det R_b = 1: поворот вокруг оси z на угол θ_b (после подстановки явного K²
-формула det_fin_three даёт ровно sin² + cos²). -/
-set_option maxHeartbeats 1000000 in
-theorem R_b_det_one : R_b.det = 1 := by
-  unfold R_b rodriguesRotation
-  rw [crossMatrix_mul_self eZ, Matrix.det_fin_three]
-  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.mul_apply,
-    Matrix.of_apply, vecHead_vecTail_zero_row]
-  norm_num
-  nlinarith [Real.sin_sq_add_cos_sq θ_b]
+theorem vecHead_vecTail_zero_row :
+    Matrix.vecHead (Matrix.vecTail (fun _ : Fin 2 => (fun _ : Fin 3 => (0:ℝ))))
+      = (fun _ : Fin 3 => (0:ℝ)) := rfl
 
+/-- Явная форма кососимметрической матрицы на оси z. -/
+theorem crossMatrix_eZ : crossMatrix eZ = Matrix.of !![0, -1, 0; 1, 0, 0; 0, 0, 0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [crossMatrix, eZ, vecHead_vecTail_zero_scalar, vecHead_vecTail_zero_row]
+
+/-- Явный вид K² для оси z: через общую лемму `crossMatrix_mul_self`
+с подстановкой явных значений `eZ`. -/
+theorem crossMatrix_eZ_mul_self : crossMatrix eZ * crossMatrix eZ
+    = Matrix.of !![-1, 0, 0; 0, -1, 0; 0, 0, 0] := by
+  rw [crossMatrix_mul_self eZ]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [eZ, vecHead_vecTail_zero_scalar, vecHead_vecTail_zero_row]
+
+/-- Квадрат детерминанта вращения Родрига вокруг единичной оси равен 1:
+из ортогональности `RᵀR = 1` следует `det R · det R = 1`. -/
+theorem rodrigues_det_sq (θ : ℝ) :
+    ((rodriguesRotation θ eZ).det) ^ 2 = 1 := by
+  have h1 := rodrigues_orthogonal θ eZ eZ_euclid (Real.sin_sq_add_cos_sq θ)
+  have h2 : ((rodriguesRotation θ eZ)ᵀ * rodriguesRotation θ eZ).det = 1 := by
+    rw [h1]; simp
+  rw [Matrix.det_mul, Matrix.det_transpose] at h2
+  rw [pow_two]
+  exact h2
+
+/-- Непрерывность детерминанта вращения Родрига по углу θ:
+матрица зависит от θ через непрерывные sin и cos, детерминант непрерывен. -/
+theorem rodrigues_det_continuous :
+    Continuous (fun t : ℝ => (rodriguesRotation t eZ).det) := by
+  have hM : Continuous (fun t : ℝ => (1 : Matrix (Fin 3) (Fin 3) ℝ)
+      + Real.sin t • crossMatrix eZ
+      + (1 - Real.cos t) • (crossMatrix eZ * crossMatrix eZ)) := by
+    have hsin : Continuous (fun t : ℝ => Real.sin t • crossMatrix eZ) :=
+      Real.continuous_sin.smul continuous_const
+    have hcos : Continuous (fun t : ℝ => (1 - Real.cos t) • (crossMatrix eZ * crossMatrix eZ)) :=
+      (continuous_const.sub Real.continuous_cos).smul continuous_const
+    exact (continuous_const.add hsin).add hcos
+  simpa only [rodriguesRotation] using hM.matrix_det
+
+/-- det вращения Родрига вокруг единичной оси z равен 1 для ЛЮБОГО угла θ:
+`det² = 1` (ортогональность), детерминант непрерывен по θ и `det 1 = 1` при
+θ = 0 (`rodrigues_zero`); по промежуточному значению на связном ℝ отклонение
+к −1 невозможно. Это усиление прежней теоремы `R_b_det_one` (2026-11-28),
+которая не компилировалась: docstring перед `set_option ... in` не парсится
+в Lean 4.14, лемма `vecHead_vecTail_zero_row` была некорректна по типам,
+а `nlinarith` по нередуцированной цели не завершался. -/
+theorem rodrigues_eZ_det (θ : ℝ) : (rodriguesRotation θ eZ).det = 1 := by
+  have hval : ∀ t : ℝ, (rodriguesRotation t eZ).det = 1 ∨ (rodriguesRotation t eZ).det = -1 :=
+    fun t => sq_eq_one_iff.mp (rodrigues_det_sq t)
+  by_contra hne
+  have hθ : (rodriguesRotation θ eZ).det = -1 := by
+    rcases hval θ with h | h
+    · exact absurd h hne
+    · exact h
+  have hf0 : (rodriguesRotation 0 eZ).det = 1 := by
+    rw [rodrigues_zero]; simp
+  have hmem : (0:ℝ) ∈ Set.range (fun t => (rodriguesRotation t eZ).det) :=
+    mem_range_of_exists_le_of_exists_ge rodrigues_det_continuous
+      ⟨θ, by rw [hθ]; norm_num⟩ ⟨0, by rw [hf0]; norm_num⟩
+  obtain ⟨t, ht⟩ := hmem
+  have ht' : (rodriguesRotation t eZ).det = 0 := ht
+  rcases hval t with h | h
+  · rw [ht'] at h; simp at h
+  · rw [ht'] at h; simp at h
+
+/-- det R_b = 1: частный случай `rodrigues_eZ_det` для угла θ_b. -/
+theorem R_b_det_one : R_b.det = 1 := rodrigues_eZ_det θ_b
 def sqNorm (u : Fin 3 → ℝ) : ℝ := dotProduct u u
 
 theorem R_b_preserves_norm (u : Fin 3 → ℝ) :

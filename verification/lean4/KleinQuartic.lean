@@ -24,4 +24,37 @@ theorem klein_bridge_implies_nse_regularity (γ : ℝ) :
   refine ⟨1, by norm_num, ?_⟩
   intro t ht; exact h t ht.1
 
+
+/-- Циклическая симметрия многочлена Клейна: инвариантность относительно
+циклической перестановки переменных `(x, y, z) ↦ (y, z, x)`. -/
+theorem kleinPolynomial_cyclic (x y z : ℂ) :
+    kleinPolynomial y z x = kleinPolynomial x y z := by
+  unfold kleinPolynomial
+  ring
+
+/-- Однородность многочлена Клейна степени 4. -/
+theorem kleinPolynomial_scale (t x y z : ℂ) :
+    kleinPolynomial (t * x) (t * y) (t * z) = t ^ 4 * kleinPolynomial x y z := by
+  unfold kleinPolynomial
+  ring
+
+/-- Оценка сверху для box-counting-размерности: `ln 168 / ln 7 < 3`.
+Эквивалентно `168 < 343 = 7³`; доказывается монотонностью логарифма. -/
+theorem box_counting_dim_lt_three : box_counting_dim < 3 := by
+  unfold box_counting_dim
+  rw [div_lt_iff₀ (by positivity)]
+  have h : Real.log (7 ^ 3) = 3 * Real.log 7 := by
+    rw [Real.log_pow]
+    norm_num
+  rw [← h]
+  exact Real.log_lt_log (by norm_num) (by norm_num)
+
+/-- Оценка снизу: `ln 168 / ln 7 > 2` (эквивалентно `168 > 49 = 7²`). -/
+theorem box_counting_dim_gt_two : 2 < box_counting_dim := by
+  unfold box_counting_dim
+  rw [lt_div_iff₀ (by positivity)]
+  have hstep : 2 * Real.log 7 = Real.log (7 ^ 2) := (Real.log_pow 7 2).symm
+  rw [hstep]
+  exact Real.log_lt_log (by norm_num) (by norm_num)
+
 end Section5
