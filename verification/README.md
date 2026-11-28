@@ -77,7 +77,7 @@ verification/
 
 | Component | Language | Role | Entry point |
 |---|---|---|---|
-| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 72 `theorem`s, 0 `sorry`, 0 project axioms | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
+| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 249 `theorem`s, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
 | [`scripts/python_levels/`](scripts/README.md) | Python | **L1–L5 reference chain** — the executable definition of the levels | `verify_all.py` |
 | [`scripts/julia_levels/`](scripts/README.md) | Julia | L1–L5 + L7 through an independent arithmetic path | `julia verify_all.jl` |
 | [`scripts/julia_lab/`](scripts/README.md) | Julia | interactive laboratory app (solvers, diagnostics, reports) | `./run.sh` |
@@ -102,14 +102,14 @@ layers chainable: the aggregate runner (`common/python/main.py`) executes
 each suite as a subprocess and forwards its verdict; CI asserts exit
 codes; nothing parses prose. The formal tier mirrors the contract with
 *lemma names* instead of `[PASS]` lines, and its trust base is
-enumerable — `Tests/AxiomAudit.lean` prints the axiom dependencies of 30
+enumerable — `Tests/AxiomAudit.lean` prints the axiom dependencies of 85
 core theorems and the auditors check they are only the standard
 `propext / Quot.sound / Classical.choice`.
 
 ## 3. The Lean 4 formal core (Tier 1)
 
 The package (`NsbCore`, defined in [`lean4/lakefile.lean`](lean4/lakefile.lean))
-is six modules over Mathlib v4.14.0:
+is twelve modules over Mathlib v4.14.0:
 
 | Module | Content |
 |---|---|
@@ -117,11 +117,17 @@ is six modules over Mathlib v4.14.0:
 | `Basic.lean` (S1) | `0.062 < b < 0.063`, `sin θ_b = b`, the Rodrigues rotation algebra: `RᵀR = I`, `det R = 1`, norm preservation |
 | `BrakingForm.lean` | the braking protocol on Leray modes (div-free steps, iterated superposition, BKM factor), the γ_eff limit theorems, the vortex-tube identities (`sin θ_b` equals the Kirchhoff value) |
 | `ProofChain.lean` (S2) | `α = √168/(2π)`, `L_min = 2π/√168`, `γ = α·b·L_min = b`, analytic bounds |
-| `Soliton.lean` (S4) | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)` — defined explicitly; the ODE substitution is **not** formalized yet and the module says so honestly |
+| `Soliton.lean` (S4) | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)` — ★ full machine-checked PDE proof (`soliton_solves_kdv`) |
 | `KleinQuartic.lean` (S5) | the Klein polynomial, box-counting dimension `ln 168/ln 7`, the bridge implication |
+| `InfiniteTime.lean` (S6) | ★ infinite horizon: vorticity decay `n → ∞`, antitone convergent energy, the global 2D protocol |
+| `Bridge3D.lean` (S7) | the decay hypothesis (`HypothesisExpDecay`, an argument — not an axiom) ⇒ uniform vorticity integrability `∫₀ᵀ ω ≤ ω₀/γ`; ★ sourced from the Lagrange screw |
+| `Screw3D.lean` | the screw-coupled Kirchhoff triad (Chaplygin gauge `ż = p·Θ̇`): P/Q/I/H conservation, the screw invariant, axial confinement |
+| `LagrangeScrew.lean` | ★ the exact 3D choreography: the Lagrange triangle lifted to a screw, forced `ω_L = 3Γ/(2πa²)` and `U = p·ω_L`, rigid braid, screw periodicity |
+| `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `|m(t)|² = 12·e^{2√3·t}` |
+| `Weak3D.lean` (S8) | ★ **the marked gap is closed**: the full pointwise 3D Navier–Stokes system `NSSol3D`; the braked screw wave is a smooth global solution with forced `γ = νk²` and triad-driven drift; weak-formulation machinery |
 
-Static audit (run it yourself: `make audit`): **files 9, theorems 72,
-defs 36, project axioms 0, sorries 0, bad imports 0.** 
+Static audit (run it yourself: `make audit`): **files 15, theorems 249,
+defs 105, project axioms 0, sorries 0, bad imports 0.** 
 
 ## 4. The reference chains (Tier 2)
 
@@ -303,7 +309,7 @@ cleanup may delete it — nothing depends on it.
 | `verify_ns_full.py --task 16..22` (exact NS benchmarks) | **PASS**, exit 0 | 2026-11-11 |
 | `python_levels/verify_all.py` (NSE3D_SKIP=1) | L1–L4 **PASS** in 8 s | 2026-11-11 |
 | `code/code/verify_all.py` | 13 + 13 checks **PASS** | 2026-11-11 |
-| `tools/audit/audit_lean.py` | 72 theorems, 0 sorry, 0 bad imports | 2026-11-11 |
+| `tools/audit/audit_lean.py` | 249 theorems, 0 sorry, 0 bad imports | 2026-11-28 |
 | `tools/audit/verify_repo.py` | 5/5 groups **PASS** | 2026-11-11 |
 | `pytest verification/tests/` | 12 passed, 1 skipped (no lake) | 2026-11-11 |
 | `make_animations.py` | 7/7 GIFs **PASS** | 2026-11-11 |

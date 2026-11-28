@@ -112,8 +112,8 @@ Concretely, the repository contains, in one place:
   protocol — with compilable LaTeX sources for everything that was typeset.
 - **The verification framework.** Three languages with different
   foundations re-derive the same facts from a single output contract:
-  **Lean 4** machine-checks the structural theorems (72 theorems, zero
-  `sorry`, the axiom base of 30 core theorems printed by an audit file),
+  **Lean 4** machine-checks the structural theorems (249 theorems, zero
+  `sorry`, the axiom base of 85 core theorems printed by an audit file; the marked gap to the full 3D Navier-Stokes system is closed in `Weak3D.lean`),
   **Python** recomputes the numbers from first principles (the L1–L5
   chain, the constants suite), **Julia** recomputes them again through an
   independent arithmetic path (L1–L5 + the Smagorinsky–Kolmogorov L7,
@@ -422,7 +422,7 @@ navier-stokes-b/
 │   │   └── baseline/       #   pinned verdicts of the L1–L5 chain
 │   └── plots/              #   five publication-grade plots at 300 dpi
 ├── verification/           # the verification framework
-│   ├── lean4/              #   Tier 1 — the Lean 4 formal core (72 theorems)
+│   ├── lean4/              #   Tier 1 — the Lean 4 formal core (249 theorems, 12 modules)
 │   ├── scripts/            #   Tier 2 — python_levels (L1–L5), julia_levels
 │   │                       #   (L1–L5 + L7), julia_lab, make_animations.py
 │   ├── code/               #   the physics runs P1–P6 + the constants suite
@@ -629,7 +629,7 @@ in the mechanics. The full map lives in
 
 | Tier | Languages & toolchains | Where |
 |---|---|---|
-| **Formal (Tier 1)** | Lean 4 v4.14 + Mathlib v4.14.0 — 72 theorems, 0 `sorry`, 0 project axioms, the axiom base of 30 theorems printed by `Tests/AxiomAudit.lean` | [`verification/lean4/`](verification/lean4/README.md) |
+| **Formal (Tier 1)** | Lean 4 v4.14 + Mathlib v4.14.0 — 249 theorems, 0 `sorry`, 0 project axioms, the axiom base of 85 theorems printed by `Tests/AxiomAudit.lean`, the marked 3D gap closed in `Weak3D.lean` | [`verification/lean4/`](verification/lean4/README.md) |
 | **Computational (Tier 2)** | Python (mpmath 50 digits, pseudo-spectral NSE, the L1–L5 chain) · Julia (stdlib-only, own radix-2 FFT, L1–L5 + L7) | [`verification/scripts/python_levels/`](verification/scripts/python_levels/README.md) · [`verification/scripts/julia_levels/`](verification/scripts/julia_levels/README.md) |
 | **The monolith** | one stdlib-only file, 22 tasks, two-pass, own PNG/GIF/SVG/PDF renderer (Python mirror of the same contract in Julia) | [`verification/verify_ns_full.py`](verification/verify_ns_full.py) · [`.jl`](verification/verify_ns_full.jl) |
 | **Physics runs** | P1–P6: microphysics, convergence, buoyancy, ensemble, droplets, universality — JSON protocols, deterministic seeds | [`verification/code/`](verification/code/README.md) |

@@ -2,7 +2,7 @@
   "package": "navier-stokes-b/b-correction-program",
   "repo": "https://github.com/wild8highlander/navier-stokes-b",
   "origin": "https://github.com/wild8highlander/research-papers",
-  "date": "2026-11-11",
+  "date": "2026-11-28",
   "provenance": {
     "L1_L4": "verification/python_levels/verify_all.py",
     "L5": "data/results/baseline/l5_nse_3d_bkm.json (зафиксированный прогон)",
@@ -120,8 +120,8 @@
       "bytes": 7856
     },
     "README.md": {
-      "sha256": "71c6d24ed1f9983ce3f89f7e228e07e066ffb0e207a8060dc6de85203d6a8388",
-      "bytes": 50714
+      "sha256": "9fd0666e57c9e41034f914ba98a87a98c2f2204f0ab6229f9efa4e68be22c2fa",
+      "bytes": 50851
     },
     "SECURITY.md": {
       "sha256": "59b75c9cb56b97ee1a39ed3eda33255cd0939bf9bcbe4f4e618288632372ed68",
@@ -2796,8 +2796,8 @@
       "bytes": 3176
     },
     "verification/README.md": {
-      "sha256": "78094c584e03970af69e0c8289a3c3ad4f2602191e69e67ba609d121117b709a",
-      "bytes": 18964
+      "sha256": "708f6eed8163731753f2df90734a2897bbe3216783529bda425b021bf7e62573",
+      "bytes": 19859
     },
     "verification/code/README.md": {
       "sha256": "8f72a0e6d7dccf78e1cab3a6c6b4d42a3b915486bcc555af9e77c3b24a75bbab",
@@ -3296,52 +3296,132 @@
       "bytes": 680
     },
     "verification/lean4/Basic.lean": {
-      "sha256": "185a48d6dfb37c43da2e52d94891a5fc00d260a718f60ee9040db4be41fad2d9",
-      "bytes": 8107
+      "sha256": "c79af69539e1d7cd63485eb3dd985019b97401c158b1d71794fd59fe584ef8c5",
+      "bytes": 11966
     },
     "verification/lean4/BrakingForm.lean": {
       "sha256": "7bd60f38fba10035dbf5d6b0e4e5373e9ba09af2409882f1e0c974f43cee7a5e",
       "bytes": 36763
     },
+    "verification/lean4/Bridge3D.lean": {
+      "sha256": "8f521c9900fca2902e602497bba2e22f65e638cc72777b970e3213c0aa8c52be",
+      "bytes": 9916
+    },
     "verification/lean4/Foundation.lean": {
-      "sha256": "f2e38f1f9748e38043c969522d9aacc6a6d365d49a1a3772683ce569eef76ab2",
-      "bytes": 932
+      "sha256": "ef0bb83cd7fdf6dd728e5919d6c5ee3881008f78cca39a81baa9af76d09ea4d6",
+      "bytes": 909
+    },
+    "verification/lean4/InfiniteTime.lean": {
+      "sha256": "4e589312bf9699310adeb4b5246595f9c5d62cb2ad768260b3b80c65afe3dfb9",
+      "bytes": 14688
     },
     "verification/lean4/KleinQuartic.lean": {
-      "sha256": "0b72f53cea9a27387bdee8f29f829c1d068f9dc6a029b3d1761f0cbe714f8a70",
-      "bytes": 1234
+      "sha256": "f89c98ad256be287f73f6741fcea7f134c3b3618494782641ec738fb027e7fc6",
+      "bytes": 2707
+    },
+    "verification/lean4/LagrangeScrew.lean": {
+      "sha256": "546f0d20310550b7114814466dd6909c4f3fbc291eef1f56453bd031572032ca",
+      "bytes": 35093
     },
     "verification/lean4/Main.lean": {
-      "sha256": "0b7153b3520f1356c48a5f921f8b092eecece1e3cce2688f4ac1dfe06ec09039",
-      "bytes": 827
+      "sha256": "ca951beab0e95029d9bd6cb3041f1c10153d6aab28f0a0001208878ee6717bd8",
+      "bytes": 1215
     },
     "verification/lean4/ProofChain.lean": {
       "sha256": "1eb8abb94b36826a6ef17ea3a0d028efc6fd4ab176632cc4f14138175e7b5196",
       "bytes": 2133
     },
     "verification/lean4/README.md": {
-      "sha256": "98f1884f8c06b8dc94aa0248644367c5b8340803df167e2812fe0dc04da455c6",
-      "bytes": 5218
+      "sha256": "f33c1c092486595653b1ab05b0656dc11041e8332fedf7f47af68fdd69e7cb84",
+      "bytes": 16196
+    },
+    "verification/lean4/Screw3D.lean": {
+      "sha256": "86988dac4c0687ef3946ba4704fc633bc53a19d4a3038dfce9cb77c8ca51871b",
+      "bytes": 58146
     },
     "verification/lean4/Soliton.lean": {
-      "sha256": "4e1bccc4dd44d52562ca14e831d6148d2020e0fb992bc65a29027620eb24dca5",
-      "bytes": 1085
+      "sha256": "da7a32265da8a97f8474abd870162bfccf0235b876fd1d14625201522f1d9583",
+      "bytes": 14469
+    },
+    "verification/lean4/Stability3D.lean": {
+      "sha256": "e3911e6c1468079601e3ea61ed3c739c345daf76ec6788b3c6dfb6478cc77b72",
+      "bytes": 17401
     },
     "verification/lean4/Tests/AxiomAudit.lean": {
-      "sha256": "368d13496a986e8182fd6ba0435d7848cf3ad6c717796c6410b777b76c9d8eb8",
-      "bytes": 2547
+      "sha256": "99e576b5c87e9b15521e122b9989dc574c7f09da536ad408d54ff36ee360e9d9",
+      "bytes": 5587
     },
     "verification/lean4/Tests/README.md": {
       "sha256": "4164fc447dad02247eef7612283543ec39157b2b9b091f2b6c6afe14e48b42c2",
       "bytes": 1235
     },
+    "verification/lean4/Weak3D.lean": {
+      "sha256": "05bbda91ad7441a636a5ce5a2713e6a671c959ccd86031ed742dbd8a13c9dc66",
+      "bytes": 49202
+    },
+    "verification/lean4/assets/README.md": {
+      "sha256": "ee1cb96edf2b524c4e65008c8e7101818d2103db68530527359ba11dfdd4226f",
+      "bytes": 2684
+    },
+    "verification/lean4/assets/bifurcation_growth.png": {
+      "sha256": "ba4f5cb7607d707aae37771ef7a4ff64a74e2997a9c9ca40ded97d0e8276d798",
+      "bytes": 97941
+    },
+    "verification/lean4/assets/bkm_bound.png": {
+      "sha256": "e8f7d2314d0c0dd33d712d273b16e3372f92c764076778614d6006f09914aa74",
+      "bytes": 99162
+    },
+    "verification/lean4/assets/braked_screw_wave.gif": {
+      "sha256": "06e7034891b044e89db9daa7e50dbfd0bb095379d45db81e284a971d8df8e275",
+      "bytes": 370916
+    },
+    "verification/lean4/assets/braking_protocol.gif": {
+      "sha256": "6de3e702a9e65fd09bced5347be21864ddfa9236e9d777dc3d6439ef2de479b2",
+      "bytes": 522212
+    },
+    "verification/lean4/assets/forced_decay.png": {
+      "sha256": "651eefae56eb9438d35833537f765084640e19bcaa2ee5e2f3f3048fd6ddb911",
+      "bytes": 109372
+    },
+    "verification/lean4/assets/infinite_horizon.gif": {
+      "sha256": "9f3a34814d102e3930b365d547a6aec1c46cb873f7379e63cd7cf1e2aa8a091a",
+      "bytes": 242009
+    },
+    "verification/lean4/assets/kdv_soliton.gif": {
+      "sha256": "7d406b9278b2cd3ee5bc0987b9d9084fe103e003eb6f8c3feb718f49e1f3045e",
+      "bytes": 408996
+    },
+    "verification/lean4/assets/lagrange_screw.gif": {
+      "sha256": "bbd64d1d7f79c70ba7de8f892a0e4fd274ee9cdfb07150ca9a7893aecc0c605b",
+      "bytes": 1165931
+    },
+    "verification/lean4/assets/thomson_modes.png": {
+      "sha256": "620a7170602470311e14fa6539c1548238e50d58a6e917c11d8550c4899066dd",
+      "bytes": 117262
+    },
     "verification/lean4/braking_symbolic_check.py": {
       "sha256": "1be8630a0d75aae4aab3696da5addda739f992b207931054a3cf9c1636ccda52",
       "bytes": 8958
     },
+    "verification/lean4/docs/3D_CLOSURE.md": {
+      "sha256": "9ad982bde31f79d66285a754dd04cc41103e015e9ebfd7e8bed56821378503e5",
+      "bytes": 10234
+    },
+    "verification/lean4/docs/MODULES.md": {
+      "sha256": "2538398743ffaf150c701c0b516244a57a1d65fdc983ee502a5c027eb886d952",
+      "bytes": 16083
+    },
+    "verification/lean4/docs/README.md": {
+      "sha256": "4ba0ce3f21af51acb7bd8ab609e87ea358b3726ad9bf49f71f15cf1796ff2b40",
+      "bytes": 1168
+    },
+    "verification/lean4/lake-manifest.json": {
+      "sha256": "0c4fdf490f063edaab0d848387f2530119709d2f4bcf33c25cc33f19a8e70f68",
+      "bytes": 3115
+    },
     "verification/lean4/lakefile.lean": {
-      "sha256": "394cf2d40ce652f5e324135e108efec12d58dbaaab5bffc13cb41474fcec50e3",
-      "bytes": 673
+      "sha256": "8765c151b25e8124993342d60246cd93c55a419b6979582fc2cbf22b70070ed1",
+      "bytes": 748
     },
     "verification/lean4/lean-toolchain": {
       "sha256": "190c6c74963949503698e8e5c3e208b07d14b4863ac0ce82d9664b2087ee8cc7",
@@ -3580,8 +3660,8 @@
       "bytes": 2268
     },
     "verification/tests/test_lean_core.py": {
-      "sha256": "f6f4856040b2287dc14761c4d639be273a6bc14b661b2e6532315d51f29ed4f8",
-      "bytes": 5923
+      "sha256": "bc499e6fcc9feef245c4fafd840ffa4d0cb0ec9c461a4531ef3210fc149616d6",
+      "bytes": 6170
     },
     "verification/tests/test_numerical_consistency.py": {
       "sha256": "fd692729656e9cfad66363f7548b92ae750cc5696d36b7d1de5568df97386afd",
@@ -3600,8 +3680,8 @@
       "bytes": 5117
     },
     "verification/tools/audit/verify_repo.py": {
-      "sha256": "d10feb9dc9e3f5018272875b474a884d145da234b1c4db79bd4e5d0001718bc9",
-      "bytes": 9432
+      "sha256": "301cc2c2c238f8f27e063c1daecdaffeeab2ca2e54670b730bb6f37b5398af3a",
+      "bytes": 9591
     },
     "verification/verify_ns_full.jl": {
       "sha256": "709f1e73cbf541074ac3ca372ddf3de2b38528623eb3a52355da86370aa70055",

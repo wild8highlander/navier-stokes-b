@@ -34,7 +34,10 @@ from pathlib import Path
 VER = Path(__file__).resolve().parents[2]
 
 CORE_MODULES = ["Foundation.lean", "Basic.lean", "BrakingForm.lean",
-                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean"]
+                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean",
+                "InfiniteTime.lean", "Bridge3D.lean",
+                "Screw3D.lean", "LagrangeScrew.lean", "Stability3D.lean",
+                "Weak3D.lean"]
 PY_LEVELS = ["verify_all.py", "config.py",
              "l1_exact_constants.py", "l2_rotation_algebra.py",
              "l3_kirchhoff_vortices.py", "l4_nse_2d.py", "l5_nse_3d_bkm.py",

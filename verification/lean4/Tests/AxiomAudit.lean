@@ -8,6 +8,7 @@ import Bridge3D
 import Screw3D
 import LagrangeScrew
 import Stability3D
+import Weak3D
 
 /- Tests/AxiomAudit.lean — печать аксиомной базы центральных теорем.
    Каждая строка `#print axioms` выводит список аксиом, от которых зависит
@@ -121,3 +122,12 @@ import Stability3D
 #print axioms Bridge3D.lag_screw_satisfies_hypothesis
 #print axioms Bridge3D.triad_bkm_bound
 #print axioms Bridge3D.triad_bkm_bound_value
+
+-- Weak3D: замыкание разрыва до слабых решений полных 3D NS
+#print axioms Weak3D.braked_screw_wave_sol
+#print axioms Weak3D.forced_decay_rate
+#print axioms Weak3D.wave_vorticity_bkm_bound
+#print axioms Weak3D.triad_driven_global_solution
+#print axioms Weak3D.braking_matches_forced_decay
+#print axioms Weak3D.cont_int4
+#print axioms Weak3D.peel_x
