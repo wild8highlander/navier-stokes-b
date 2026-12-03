@@ -1,0 +1,10 @@
+{
+ "prec": 50,
+ "seed": 20260929,
+ "preset": "full",
+ "profile": "balanced",
+ "theme": "groza",
+ "lang": "ru",
+ "two_pass": false,
+ "test_mode": "norm"
+}

@@ -322,9 +322,9 @@ const T = Dict{String,Dict{String,Any}}(
         "value" => 15.0,
         "unit" => "%",
         "kind" => "rel",
-        "rationale" => "граница MARGINAL для градиентного баланса",
+        "rationale" => "граница MARGINAL для градиентного баланса (агрегат MAPE; ужесточение — на уровне строк: cyc.row_marginal)",
         "source" => "Atkinson–Holliday 1977",
-        "hard" => 0.5,
+        "hard" => 1.0,
     ),
     "cyc.mape_pass" => Dict{String,Any}(
         "value" => 8.0,
@@ -332,7 +332,7 @@ const T = Dict{String,Dict{String,Any}}(
         "kind" => "rel",
         "rationale" => "MAPE градиентного баланса Лэмба–Озеена против 12 ураганов HURDAT",
         "source" => "Atkinson–Holliday 1977; HURDAT2",
-        "hard" => 0.5,
+        "hard" => 1.0,
     ),
     "cyc.r_log" => Dict{String,Any}(
         "value" => 0.8,
@@ -701,8 +701,8 @@ const T = Dict{String,Dict{String,Any}}(
         "unit" => "—",
         "kind" => "rel",
         "rationale" => "решатель Гейзенберга обязан сходиться: max|ΔE|/E < rtol на последней итерации",
-        "source" => "§7 монографии; шаг 9 плана углубления",
-        "hard" => 1.0),
+        "source" => "§7 монографии",
+        "hard" => 0.5),
     "volna.v8_beta" => Dict{String,Any}(
         "value" => 2e-4,
         "unit" => "—",
@@ -909,6 +909,7 @@ function limit(key::String, mode::String = NORM)
     val = sp["value"]
     if mode == HARD
         f = Float64(get(sp, "hard", 1.0))
+        f == 1.0 && return val
         if val isa Tuple
             c = 0.5 * (val[1] + val[2])
             h = 0.5 * (val[2] - val[1]) * f
@@ -980,17 +981,27 @@ end
 
 """Однострочная сводка реестра для doctor-режима.
 
-В HARD сверяет фактическое число ужесточённых порогов с ожидаемым (все
-ключи с hard ≠ 1 и kind ≠ count_eq обязаны ужесточиться) — тихий пропуск
-ужесточения становится видимым."""
+В HARD — сверка множеств: каждый ключ с hard ≠ 1 (кроме count_eq) обязан
+изменить предел, и ни один ключ с hard == 1 не имеет права измениться.
+Тихий пропуск ужесточения и ложное изменение (шум округления band)
+становятся видимыми вместе с ключами."""
 function summary(mode::String = NORM)
     n = length(T)
-    tightened = count(k -> limit(k, mode) != T[k]["value"], collect(keys(T)))
-    line = "$n порогов · ужесточено в $mode: $tightened · режим=$(uppercase(mode))"
+    changed = Set{String}(k for k in keys(T) if limit(k, mode) != T[k]["value"])
+    line = "$n порогов · ужесточено в $mode: $(length(changed)) · режим=$(uppercase(mode))"
     if mode == HARD
-        expect = count(k -> Float64(get(T[k], "hard", 1.0)) != 1.0 &&
-                            T[k]["kind"] != "count_eq", collect(keys(T)))
-        tightened != expect && (line *= " · ОШИБКА ПАРИТЕТА: ожидалось $expect")
+        expect = Set{String}(k for k in keys(T)
+                             if Float64(get(T[k], "hard", 1.0)) != 1.0 &&
+                                T[k]["kind"] != "count_eq")
+        missing = sort(collect(setdiff(expect, changed)))
+        extra = sort(collect(setdiff(changed, expect)))
+        if !isempty(missing) || !isempty(extra)
+            parts = String[]
+            isempty(missing) || push!(parts, "не ужесточились: " * join(first(missing, 4), ", "))
+            isempty(extra) || push!(parts, "лишние: " * join(first(extra, 4), ", "))
+            line *= " · ОШИБКА ПАРИТЕТА: ожидалось $(length(expect)), изменилось $(length(changed)) (" *
+                    join(parts, "; ") * ")"
+        end
     end
     return line
 end
@@ -1822,7 +1833,7 @@ import ..Tsifra
 
 const REF_BETA_H = Dict(1.0 => 2.8948, 1.25 => 1.7350, 1.5 => 1.2508, 2.0 => 0.8189)
 const REF_XSTAR = Dict(1.0 => 0.2399, 1.25 => 0.5169, 1.5 => 0.7083, 2.0 => 0.9187)
-# REF_KD (шаг 11 плана): измеренные k_d·η_b из p5_regularity.json —
+# REF_KD: измеренные k_d·η_b из p5_regularity.json —
 # теория x*(b) обязана попадать в 4–11% окно измерения (§12 монографии)
 const REF_KD = Dict(1.0 => 0.2502735243825934, 1.25 => 0.4593906781798271,
                     1.5 => 0.6305879363582083, 2.0 => 0.8185969871839756)
@@ -2302,7 +2313,7 @@ vt_terminal(d_m::Float64) = sqrt(4.0 * Vikhr.GRAV * RHO_ICE * d_m /
 
 d_growth_cm(w::Float64) = (max(w, 0.0) / 14.0)^2
 
-"""Терминальная скорость с C_d(Re) — шаг 5 плана углубления.
+"""Терминальная скорость с C_d(Re).
 
 Модель: v = √(4·(ρ_i−ρ_a)·g·D/(3·ρ_a·C_d(Re))) с итерацией неподвижной
 точкой; сопротивление кувыркающейся сферы: Re ≤ 1000 — Schiller–Naumann,
@@ -2345,7 +2356,7 @@ function predict(cape::Float64, z_freeze_m::Float64, shear_ms::Float64 = 10.0,
     w_eff = w_max_eff(cape)
     d_grow_cm = d_growth_cm(w_eff)
     h_warm = max(z_freeze_m, 50.0)
-    # шаг 3 плана: rh задействован через поправку испарения — эффективная
+    # rh задействован через поправку испарения — эффективная
     # толщина тёплого слоя h_eff = H·(1−rh/100): сухой воздух отбирает
     # latent heat на испарение плёнки, а не на плавление (первый порядок,
     # эффект мал: melt_frac обычно 2–9%)
@@ -2850,7 +2861,7 @@ const TROPOPAUSE = 11000.0
 """МСА-температура: 288.15 − 6.5·z/1000 (z≤11 км), 216.65 K выше."""
 isa_T(z_m::Float64) = z_m <= TROPOPAUSE ? T0_ISA - 0.0065 * z_m : 216.65
 
-"""Давление ФАКТИЧЕСКОГО фона (шаг 2 плана углубления): гидростатика
+"""Давление ФАКТИЧЕСКОГО фона: гидростатика
 p(z) для кусочно-линейного T_env(z).
 
 Тропосфера (Γ_e = const, T = T₀ − Γ_e·z): p(z) = p₀·(T(z)/T₀)^{g/(R_d·Γ_e)}
@@ -3485,7 +3496,7 @@ end
 shear_vector(layers_uv::Vector{Tuple{Float64,Float64,Float64}}) =
     (layers_uv[end][2] - layers_uv[1][2], layers_uv[end][3] - layers_uv[1][3])
 
-"""Bunkers 2000 с явным выбором метода (шаг 8 плана):
+"""Bunkers 2000 с явным выбором метода:
 
 id_method="downshear" (по умолчанию) — RM/LM = V_mean ± 7.5·Ŝ⊥ + 0.5·Ŝ
 (доп. слагаемое вниз по сдвигу); id_method="classic" — только
@@ -3697,7 +3708,7 @@ function row(name::String, obs, pred, unit::String, tol_pass::Float64,
              mode::String = Verifica.NORM, key_pass::String = "",
              key_marg::String = "", key_band::String = "",
              key_scale::Float64 = 1.0)
-    # Единый реестр VERIFICA (шаг 1 плана): key_* читают допуск из
+    # Единый реестр VERIFICA: key_* читают допуск из
     # Verifica.limit(key, mode)·key_scale; позиционные числа — fallback NORM.
     if !isempty(key_band)
         lo, hi = Verifica.limit(key_band, mode)
@@ -4333,7 +4344,7 @@ function nature_panel(kind::String; vmax = 0.0, rcore = 0.0, dp_center_Pa = 0.0,
         push!(out, @sprintf("  · ваш EHI = %.2f против документированных порогов: ≥1 — суперячейка возможна, ≥2 — значительный торнадо-потенциал",
                             ehi_v))
     elseif kind == "spectrum"
-        # шаг 15 плана: спектральный блок получает измеренные якоря LES-практики
+        # спектральный блок получает измеренные якоря LES-практики
         r = 4.0
         cs_sharp = Volna.cs_vs_delta_over_eta(r, 1.5)
         cs_gauss = Volna.cs_vs_delta_over_eta_gauss(r, 1.5)
@@ -4348,7 +4359,7 @@ end
 """Все семьи: словарь ключ → семья + интегральный счёт 0..100.
 
 mode (NORM|HARD) транслируется во ВСЕ семьи: допуски читаются из
-единого реестра VERIFICA (шаг 1 плана углубления)."""
+единого реестра VERIFICA."""
 function run_all(mode::String = Verifica.NORM)
     fams = Dict{String,Any}(
         "DK.PHI" => getfield(Main, :EtalonPhi).family_phi(mode),
@@ -7392,7 +7403,7 @@ function t13(cfg, ui, proto)
     Palitra.prog_end()
     d_last = res["diag"][end]
     sig = res["tail_sigma"] === nothing ? NaN : res["tail_sigma"]
-    # шаг 4 плана углубления: живой DNS подтверждает балансы VERIFICA
+    # живой DNS подтверждает балансы VERIFICA
     e_res = MiniDNS.energy_residual(res["diag"], res["dt"], 0.01)
     rows = []
     for (key, val) in [("reg.energy_balance_rel", e_res),
@@ -8168,7 +8179,7 @@ function run_menu(cfg::Kurs, ui)
             println()
             return 0
         end
-        # [S] — регистрочувствительный seed (иначе 'S' съедался 's'-storm веткой)
+        # [S] — seed (регистрочувствительно: строчная s занята storm)
         if raw == "S"
             print("  seed: ")
             flush(stdout)
@@ -8232,7 +8243,7 @@ function run_menu(cfg::Kurs, ui)
             println(Palitra.warnmark(ui, Palitra.msg(ui, "menu.storm_warn")))
         elseif choice == "x"
             eng = RunEngine(cfg, ui)
-            println(eng.dry_plan(select_tasks(cfg, TASKS)))
+            println(dry_plan(eng, select_tasks(cfg, TASKS)))
             continue
         elseif choice == "r"
             for rn in sort(collect(keys(RECIPES)))
@@ -8320,16 +8331,18 @@ function run_menu(cfg::Kurs, ui)
             continue
         end
         eng = RunEngine(cfg, ui)
-        if !eng.acquire_lock()
-            println(Palitra.errmark(ui, "другой прогон держит lock — откаж (flock)"))
+        if !acquire_lock(eng)
+            println(Palitra.errmark(ui, isempty(eng.lock_note) ?
+                    "другой прогон держит lock — откаж (flock)" : eng.lock_note))
             continue
         end
+        isempty(eng.lock_note) || println(Palitra.warnmark(ui, eng.lock_note))
         Palitra.heartbeat_start()
         try
-            res = eng.run_list(sel, cfg, ui, eng.proto)
+            res = run_list(sel, cfg, ui, eng.proto)
         finally
             Palitra.heartbeat_stop()
-            eng.release_lock()
+            release_lock(eng)
         end
         for r in res
             LAST_RUN[r["id"]] = r["status"]
@@ -8349,36 +8362,122 @@ mutable struct RunEngine
     run_dir::String
     proto::Protokol.Proto
     lock_fh::Any
+    lock_note::String
 end
+
+const _RUN_SEQ = Ref(0)
 
 function RunEngine(cfg::Kurs, ui)
-    stamp = Dates.format(Dates.now(), "yyyymmdd-HHMMSS")
+    # PID + порядковый номер в имени делают каталог уникальным: два запуска
+    # в одну секунду — даже из одного процесса — не делят один .flock
+    stamp = string(Dates.format(Dates.now(), "yyyymmdd-HHMMSS"), "-",
+                   getpid(), "-", (_RUN_SEQ[] += 1))
     run_dir = joinpath(get(ENV, "KSK_RUNS", "."), "run-$stamp-p$(cfg.prec)")
     mkpath(run_dir)
-    return RunEngine(cfg, ui, run_dir, Protokol.Proto(run_dir), nothing)
+    return RunEngine(cfg, ui, run_dir, Protokol.Proto(run_dir), nothing, "")
 end
 
-function acquire_lock(eng::RunEngine)
+const FLOCK_EX_NB = 2 | 4          # LOCK_EX | LOCK_NB
+const FLOCK_UN = 8                 # LOCK_UN
+# errno Linux: EAGAIN/EWOULDBLOCK=11, EINVAL=22, ENOSYS=38, ENOLCK=37, EOPNOTSUPP=95
+const ERRNO_BLOCKED = (11,)
+const ERRNO_FS_NOLOCK = (22, 37, 38, 95)
+
+"""Жив ли процесс с данным PID (сигнал 0 без доставки).
+
+Base.kill в Julia принимает Process, а не числовой PID — поэтому прямой
+ccall(:kill) с проверкой errno: ESRCH — процесса нет, EPERM — есть, но чужой."""
+function _pid_alive(pid::Int)
+    pid <= 0 && return false
+    pid == getpid() && return true
+    rc = ccall(:kill, Cint, (Cint, Cint), pid, 0)
+    rc == 0 && return true
+    eno = Int(unsafe_load(ccall(:__errno_location, Ptr{Cint}, ())))
+    return eno == 1        # EPERM: процесс существует, но не наш
+end
+
+"""PID владельца по последней строке lock-файла (если читается)."""
+function _lock_holder_pid(run_dir::String)
+    p = joinpath(run_dir, ".flock")
+    isfile(p) || return nothing
     try
-        eng.lock_fh = open(joinpath(eng.run_dir, ".flock"), "w")
-        rc = ccall(:flock, Cint, (Cint, Cint), Base.fd(eng.lock_fh), 2 | 4) # LOCK_EX|LOCK_NB
-        return rc == 0
+        lines = filter(!isempty, strip.(readlines(p)))
+        isempty(lines) && return nothing
+        return parse(Int, split(lines[end])[1])
     catch
+        return nothing
+    end
+end
+
+"""Понятная диагностика: кто держит lock и что с этим делать."""
+function _lock_conflict_note(run_dir::String)
+    pid = _lock_holder_pid(run_dir)
+    if pid === nothing
+        return "живой владелец lock не опознан — дождитесь прогона " *
+               "или удалите .flock в run-каталоге"
+    elseif pid == getpid()
+        return "lock держит этот же процесс — повторный захват внутри одного прогона"
+    end
+    return "живой прогон PID $pid держит lock — дождитесь завершения " *
+           "или снимите его: kill $pid"
+end
+
+"""Неблокирующий flock с самолечением, подробности в eng.lock_note.
+
+EWOULDBLOCK — живой владелец: отказ с именем PID и подсказкой. Мёртвый
+владелец (обрыв прогона, suspend) — lock протух, захватывается повторно.
+Файловая система без поддержки flock (EINVAL/ENOLCK/ENOSYS/EOPNOTSUPP) —
+предупреждение и работа без блокировки: лаборатория не блокируется ФС."""
+function acquire_lock(eng::RunEngine)
+    eng.lock_note = ""
+    lock_path = joinpath(eng.run_dir, ".flock")
+    for attempt in 1:2
+        holder = _lock_holder_pid(eng.run_dir)   # до открытия: не теряем PID
+        fh = try
+            open(lock_path, "a")                 # «a» не обрезает lock-файл
+        catch
+            eng.lock_note = "lock-файл не открыт — работаем без блокировки"
+            return true
+        end
+        rc = ccall(:flock, Cint, (Cint, Cint), Base.fd(fh), FLOCK_EX_NB)
+        if rc != 0
+            eno = Int(unsafe_load(ccall(:__errno_location, Ptr{Cint}, ())))
+            close(fh)
+            if eno in ERRNO_BLOCKED
+                if attempt == 1 && holder !== nothing && holder > 0 &&
+                   !_pid_alive(holder)
+                    try; rm(lock_path; force = true); catch; end
+                    continue
+                end
+                eng.lock_note = _lock_conflict_note(eng.run_dir)
+                return false
+            elseif eno in ERRNO_FS_NOLOCK
+                eng.lock_note = "flock не поддержан ФС (errno $eno) — работаем без блокировки"
+                return true
+            end
+            eng.lock_note = "flock ошибка (errno $eno) — работаем без блокировки"
+            return true
+        end
+        stamp = Dates.format(Dates.now(), "yyyy-mm-dd HH:MM:SS")
+        write(fh, "$(getpid()) $stamp\n")
+        flush(fh)
+        eng.lock_fh = fh
         return true
     end
+    return false
 end
 
 function release_lock(eng::RunEngine)
     eng.lock_fh === nothing && return
     try
-        ccall(:flock, Cint, (Cint, Cint), Base.fd(eng.lock_fh), 8) # LOCK_UN
+        ccall(:flock, Cint, (Cint, Cint), Base.fd(eng.lock_fh), FLOCK_UN)
         close(eng.lock_fh)
     catch
     end
     eng.lock_fh = nothing
 end
 
-function dry_plan(eng::RunEngine, tasks::Vector{Any})
+function dry_plan(eng::RunEngine, tasks::AbstractVector)
     L = [Palitra.head(eng.ui, Palitra.msg(eng.ui, "run.dry_plan")), Palitra.rule(eng.ui)]
     t_sum = 0.0
     for t in tasks
@@ -8999,7 +9098,7 @@ function main(argv::Vector{String} = String[])
         isempty(tasks) && (println(Palitra.errmark(ui, "задачи не выбраны (см. --list-tasks)")); return 2)
         eng = RunEngine(cfg, ui)
         if cfg.dry_run
-            println(eng.dry_plan(tasks))
+            println(dry_plan(eng, tasks))
             return 0
         end
         if !acquire_lock(eng)
@@ -9053,7 +9152,7 @@ if abspath(PROGRAM_FILE) == @__FILE__
 end
 
 # ════════════════════════════════════════════════════════════════════════
-# §22 TESTSET — зеркальный KONTROL (шаг 13 плана углубления). Включается
+# §22 TESTSET — зеркальный KONTROL. Включается
 #     переменной окружения KSK_TESTSET=1 (CI вызывает именно так), чтобы
 #     обычный include не платил за загрузку stdlib Test.
 # ════════════════════════════════════════════════════════════════════════

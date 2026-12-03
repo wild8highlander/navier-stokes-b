@@ -63,6 +63,7 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
 import math
@@ -1245,7 +1246,7 @@ class Verifica:
         "volna.v7_conv": {"value": 1e-6, "unit": "—", "kind": "rel",
                           "rationale": "решатель Гейзенберга обязан сходиться: "
                           "max|ΔE|/E < rtol на последней итерации",
-                          "source": "§7 монографии; шаг 9 плана углубления",
+                          "source": "§7 монографии",
                           "hard": 0.5},
         "vikhr.v10_asym": {"value": 1e-9, "unit": "—", "kind": "max",
                            "rationale": "дальняя асимптотика Лэмба–Озеена 1/r: "
@@ -1344,9 +1345,10 @@ class Verifica:
         """
         sp = Verifica.spec(key)
         val = sp["value"]
-        f = 1.0
         if mode == Verifica.HARD:
             f = float(sp.get("hard", 1.0))
+            if f == 1.0:
+                return val
             if isinstance(val, tuple):
                 # сузить полосу вокруг её центра
                 c = 0.5 * (val[0] + val[1])
@@ -1435,21 +1437,30 @@ class Verifica:
     def summary(mode: str = NORM) -> str:
         """Однострочная сводка реестра для doctor-режима.
 
-        В HARD сверяет фактическое число ужесточённых порогов с ожидаемым
-        (все ключи с hard ≠ 1 и kind ≠ count_eq обязаны ужесточиться) —
-        тихий пропуск ужесточения становится видимым.
+        В HARD — сверка множеств: каждый ключ с hard ≠ 1 (кроме count_eq)
+        обязан изменить предел, и ни один ключ с hard == 1 не имеет права
+        измениться. Тихий пропуск ужесточения и ложное изменение
+        (шум округления band) становятся видимыми вместе с ключами.
         """
         n = len(Verifica.T)
-        tightened = sum(1 for k in Verifica.T
-                        if Verifica.limit(k, mode) != Verifica.T[k]["value"])
-        line = (f"{n} порогов · ужесточено в {mode}: {tightened} · "
+        changed = {k for k in Verifica.T
+                   if Verifica.limit(k, mode) != Verifica.T[k]["value"]}
+        line = (f"{n} порогов · ужесточено в {mode}: {len(changed)} · "
                 f"режим={mode.upper()}")
         if mode == Verifica.HARD:
-            expect = sum(1 for k in Verifica.T
-                         if Verifica.T[k].get("hard", 1.0) != 1.0
-                         and Verifica.T[k]["kind"] != "count_eq")
-            if tightened != expect:
-                line += f" · ОШИБКА ПАРИТЕТА: ожидалось {expect}"
+            expect = {k for k in Verifica.T
+                      if float(Verifica.T[k].get("hard", 1.0)) != 1.0
+                      and Verifica.T[k]["kind"] != "count_eq"}
+            missing = sorted(expect - changed)
+            extra = sorted(changed - expect)
+            if missing or extra:
+                parts = []
+                if missing:
+                    parts.append("не ужесточились: " + ", ".join(missing[:4]))
+                if extra:
+                    parts.append("лишние: " + ", ".join(extra[:4]))
+                line += (f" · ОШИБКА ПАРИТЕТА: ожидалось {len(expect)}, "
+                         f"изменилось {len(changed)} ({'; '.join(parts)})")
         return line
 
 # §5 ДВИЖОК KVANT — константный. b = 1/(4π+2√3), θ_b, мастер-соотношение
@@ -1568,7 +1579,7 @@ class Volna:
 
     REF_BETA = 2.8948            # β_b при b=1 = (C_KΓ(2/3))^{3/2}, таблица 12.3
     REF_XSTAR = {1: 0.2399, 1.25: 0.5169, 1.5: 0.7083, 2.0: 0.9187}
-    # REF_KD (шаг 11 плана): измеренные k_d·η_b из p5_regularity.json —
+    # REF_KD: измеренные k_d·η_b из p5_regularity.json —
     # теория x*(b) обязана попадать в 4–11% окно измерения (§12 монографии)
     REF_KD = {1: 0.2502735243825934, 1.25: 0.4593906781798271,
               1.5: 0.6305879363582083, 2.0: 0.8185969871839756}
@@ -1683,7 +1694,7 @@ class Volna:
                          rtol: float = 1e-6) -> Dict[str, Any]:
         """E^{1/2} = εα/(2k^{7/2}(ν+ν_T)²), ν_T = α∫_k^∞ p^{−3/2}E^{1/2}dp.
         Чистый stdlib: log-сетка + кумулятивная трапеция сверху (O(n)/итер).
-        Шаг 9 плана: ранний выход max|ΔE|/E < rtol, счётчик фактических
+        ранний выход max|ΔE|/E < rtol, счётчик фактических
         итераций и флаг сходимости в результате (гейт V7)."""
         ck_pred = (8.0 / (9.0 * alpha)) ** (2.0 / 3.0)
         lr = math.log10(kmin)
@@ -1976,7 +1987,7 @@ class Vikhr:
         return "C5"
 
     # ── константы пиков профилей (уравнение e^{y*} = 2·y*+1, общее для
-    #    Лэмба–Озеена и Бюргерса; вычислено бисекцией, шаг 6 плана) ──────
+    #    Лэмба–Озеена и Бюргерса; вычислено бисекцией) ──────
     RSTAR_LO = 1.1209064227785341           # r*/r_c Лэмба–Озеена
     RSTAR_BU = 1.5852010652445132           # r*/r_c Бюргерса
     PEAK_LO = 0.1015683375770778                # v_max·r_c/Γ Лэмба–Озеена
@@ -2155,7 +2166,7 @@ class Grad:
 
     @staticmethod
     def vt_terminal_cd(d_m: float, max_iter: int = 60) -> Dict[str, Any]:
-        """Терминальная скорость с C_d(Re) — шаг 5 плана углубления.
+        """Терминальная скорость с C_d(Re).
 
         Модель: v = √(4·(ρ_i−ρ_a)·g·D/(3·ρ_a·C_d(Re))) с итерацией неподвижной
         точкой; сопротивление кувыркающейся сферы:
@@ -2201,7 +2212,7 @@ class Grad:
                 t_ground_c: float = 22.0, rh_mid_pct: float = 50.0) -> Dict[str, Any]:
         """Заземлённый прогноз: входы зондирующие, выход — с трассировкой.
 
-        Шаг 3 плана углубления: цикл плавления с критерием сходимости
+        цикл плавления с критерием сходимости
         |ΔD| < 10⁻³ см (n_iter, converged в результате — вместо фиксированных
         4 итераций); rh_mid_pct задействован через поправку испарения —
         эффективная толщина тёплого слоя h_eff = H·(1−rh/100): сухой воздух
@@ -2685,7 +2696,7 @@ class Zond:
     @staticmethod
     def env_pressure(z_m: float, t0_c: float, env_lapse: float = 0.0065,
                      z_trop_m: float = 11000.0) -> float:
-        """Давление ФАКТИЧЕСКОГО фона (шаг 2 плана углубления): гидростатика
+        """Давление ФАКТИЧЕСКОГО фона: гидростатика
         p·dp-формой для кусочно-линейного T_env(z).
 
         Тропосфера (Γ_e = const, T = T₀ − Γ_e·z):
@@ -3327,7 +3338,7 @@ class Hodo:
     @staticmethod
     def bunkers(layers: List[Tuple[float, float, float]],
                 id_method: str = "downshear") -> Dict[str, Any]:
-        """Bunkers 2000 с явным выбором метода (шаг 8 плана):
+        """Bunkers 2000 с явным выбором метода:
 
         id_method="downshear" (по умолчанию) — RM/LM = V_mean ± 7.5·Ŝ⊥ + 0.5·Ŝ
         (доп. слагаемое 0.5 м/с вниз по сдвигу);
@@ -3689,7 +3700,7 @@ class Etalon:
             substitution="C_K(мастер) = 1.50",
             mode=mode, key_band="turb.canon_band",
             note="справочная величина монографии"))
-        # 5–6) DNS-якоря: независимые измеренные полосы C_K (шаг 10 плана)
+        # 5–6) DNS-якоря: независимые измеренные полосы C_K
         for dns_name, dns_key, dns_c, dns_src in [
                 ("Kaneda et al. 2003", "turb.dns_kaneda", 1.62,
                  "Kaneda et al. 2003 (DNS сверхвысоких Re)"),
@@ -4233,7 +4244,7 @@ class Etalon:
                 f"  · ваш EHI = {ehi:.2f} против документированных порогов: ≥1 — "
                 "суперячейка возможна, ≥2 — значительный торнадо-потенциал")
         elif kind == "spectrum":
-            # шаг 15 плана: спектральный блок получает измеренные якоря LES-практики
+            # спектральный блок получает измеренные якоря LES-практики
             r = float(kw.get("delta_over_eta", 4.0))
             ck = float(kw.get("c_k", 1.5))
             cs_sharp = Volna.cs_vs_delta_over_eta(r, ck)
@@ -4257,7 +4268,7 @@ class Etalon:
         """Все семьи: словарь ключ → семья + интегральный счёт 0..100.
 
         mode (NORM|HARD) транслируется во ВСЕ семьи: допуски читаются из
-        единого реестра VERIFICA (шаг 1 плана углубления)."""
+        единого реестра VERIFICA."""
         fams = {
             "DK.PHI": EtalonPhi.family_phi(mode),
             "DK.REG": EtalonPhi.family_reg(mode),
@@ -6622,7 +6633,7 @@ class MiniDNS:
         Начальное поле детерминировано (ТГ-сетка), seed зарезервирован для
         будущих возмущённых ансамблей и на траекторию не влияет.
         refine=True — контрольный прогон с dt/2 и residual сходимости
-        convergence_rel = |E_h − E_{h/2}|/E_{h/2} (шаг 4 плана углубления).
+        convergence_rel = |E_h − E_{h/2}|/E_{h/2}.
         """
         if use_numpy is None:
             use_numpy = numpy_available()
@@ -7276,7 +7287,7 @@ def t13(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                       refine=True)
     prog_end()
     d_last = res["diag"][-1]
-    # шаг 4 плана углубления: живой DNS подтверждает балансы VERIFICA
+    # живой DNS подтверждает балансы VERIFICA
     e_res = MiniDNS.energy_residual(res["diag"], res["dt"], 0.01)
     rows = []
     for key, val in [("reg.energy_balance_rel", e_res),
@@ -8055,11 +8066,20 @@ def zlib_crc_ref(data: bytes) -> int:
 class RunEngine:
     """Каскадный диспетчер задач с прогресс-баром и монитором."""
 
+    _seq = 0
+
     def __init__(self, cfg: Kurs, ui: Palitra):
-        """Run-dir run-ГГГГММДД-ЧЧMMSS-p{prec} + Protokol + lock-путь."""
+        """Run-dir run-ГГГГММДД-ЧЧMMSS-<pid>-<N>-p{prec} + Protokol + lock-путь.
+
+        PID и порядковый номер делают каталог уникальным: два запуска в одну
+        секунду — даже из одного процесса — не делят один .flock, ложный
+        «другой прогон держит lock» исключён по построению.
+        """
+        RunEngine._seq += 1
         self.cfg = cfg
         self.ui = ui
-        stamp = time.strftime("%Y%m%d-%H%M%S")
+        stamp = (time.strftime("%Y%m%d-%H%M%S")
+                 + f"-{os.getpid()}-{RunEngine._seq}")
         self.run_dir = os.path.join(os.environ.get("KSK_RUNS", "."),
                                     f"run-{stamp}-p{cfg.prec}")
         os.makedirs(self.run_dir, exist_ok=True)
@@ -8067,20 +8087,100 @@ class RunEngine:
         self.lock_path = os.path.join(self.run_dir, ".flock")
         self.monitor = Monitor(os.path.join(self.run_dir, "monitor.jsonl"))
         self.bar: Optional[Progress] = None
+        self.lock_note = ""
 
     # ── flock ─────────────────────────────────────────────────────────
-    def acquire_lock(self) -> bool:
-        """Неблокирующий flock (не-POSIX: честно True)."""
-        if not _HAVE_FCNTL:
+    _FS_NOLOCK_ERRNOS = {getattr(errno, n, -1) for n in
+                         ("ENOLCK", "ENOTSUP", "EOPNOTSUPP",
+                          "EINVAL", "ENOSYS")} - {-1}
+
+    @staticmethod
+    def _pid_alive(pid: int) -> bool:
+        """Жив ли процесс с данным PID (сигнал 0 без доставки)."""
+        if pid <= 0:
+            return False
+        if pid == os.getpid():
             return True
         try:
-            self._lf = open(self.lock_path, "w")
-            fcntl.flock(self._lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            self._lf.write(f"{os.getpid()} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-            self._lf.flush()
+            os.kill(pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+        except PermissionError:
             return True
         except OSError:
             return False
+
+    def _lock_holder_pid(self) -> Optional[int]:
+        """PID владельца по последней строке lock-файла (если читается)."""
+        try:
+            with open(self.lock_path, encoding="utf-8") as fh:
+                lines = [x.strip() for x in fh if x.strip()]
+            if not lines:
+                return None
+            return int(lines[-1].split()[0])
+        except (OSError, ValueError, IndexError):
+            return None
+
+    def _lock_conflict_note(self) -> str:
+        """Понятная диагностика: кто держит lock и что с этим делать."""
+        pid = self._lock_holder_pid()
+        if pid == os.getpid():
+            return ("lock держит этот же процесс — повторный захват "
+                    "внутри одного прогона")
+        if pid is not None:
+            return (f"живой прогон PID {pid} держит lock — дождитесь "
+                    f"завершения или снимите его: kill {pid}")
+        return ("живой владелец lock не опознан — дождитесь прогона "
+                "или удалите .flock в run-каталоге")
+
+    def acquire_lock(self) -> bool:
+        """Неблокирующий flock с самолечением, подробности в self.lock_note.
+
+        EWOULDBLOCK — живой владелец: отказ с именем PID и подсказкой.
+        Мёртвый владелец (обрыв прогона, suspend) — lock протух,
+        захватывается повторно. Файловая система без поддержки flock
+        (ENOLCK/EOPNOTSUPP/EINVAL/ENOSYS) — предупреждение и работа
+        без блокировки: лаборатория не должна блокироваться ФС.
+        """
+        self.lock_note = ""
+        if not _HAVE_FCNTL:
+            self.lock_note = "fcntl недоступен — lock пропущен"
+            return True
+        for attempt in (1, 2):
+            holder = self._lock_holder_pid()        # до открытия: не теряем PID
+            lf = None
+            try:
+                lf = open(self.lock_path, "a")      # «a» не обрезает lock-файл
+            except OSError as e:
+                self.lock_note = f"lock-файл не открыт ({e}) — работаем без блокировки"
+                return True
+            try:
+                fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError as e:
+                lf.close()                          # self._lf не трогаем: чужой lock жив
+                if e.errno in (errno.EAGAIN, getattr(errno, "EWOULDBLOCK", errno.EAGAIN)):
+                    if (attempt == 1 and holder is not None and holder > 0
+                            and not self._pid_alive(holder)):
+                        # протухший lock (обрыв прогона): забираем заново
+                        try:
+                            os.unlink(self.lock_path)
+                        except OSError:
+                            pass
+                        continue
+                    self.lock_note = self._lock_conflict_note()
+                    return False
+                if e.errno in self._FS_NOLOCK_ERRNOS:
+                    self.lock_note = (f"flock не поддержан ФС (errno {e.errno}) — "
+                                      "работаем без блокировки")
+                    return True
+                self.lock_note = f"flock ошибка ({e}) — работаем без блокировки"
+                return True
+            lf.write(f"{os.getpid()} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
+            lf.flush()
+            self._lf = lf
+            return True
+        return False
 
     def release_lock(self) -> None:
         """Снять flock и закрыть lock-айл."""
@@ -8686,8 +8786,10 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
             continue
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err("другой прогон держит lock — откаж (flock)"))
+            print(ui.err(eng.lock_note or "другой прогон держит lock — откаж (flock)"))
             continue
+        if eng.lock_note:
+            print(ui.warn(eng.lock_note))
         ui.heartbeat_start()
         try:
             res = eng.run_list(sel)
@@ -8992,8 +9094,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err("другой прогон держит lock — откаж (flock)"))
+            print(ui.err(eng.lock_note or "другой прогон держит lock — откаж (flock)"))
             return 3
+        if eng.lock_note:
+            print(ui.warn(eng.lock_note))
         ui.heartbeat_start()
         try:
             results = eng.run_list(tasks)
@@ -9015,8 +9119,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         tasks = cfg.select_tasks(TASKS)
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err("flock занят"))
+            print(ui.err(eng.lock_note or "flock занят"))
             return 3
+        if eng.lock_note:
+            print(ui.warn(eng.lock_note))
         ui.heartbeat_start()
         try:
             results = eng.run_list(tasks)
