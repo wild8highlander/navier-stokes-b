@@ -2,7 +2,7 @@
 
 Executes monograph ch. 9 on REAL turbulence (non-Gaussian, intermittent):
 
-  (1) forced 3D DNS on a 64^3 periodic box, 2/3-rule dealiasing, RK2
+  (1) forced 3D DNS on a 48^3 periodic box, 2/3-rule dealiasing, RK2
       (Heun), white-in-time solenoidal forcing restricted to |k| <= 2.5;
   (2) stationary-state diagnostics: eps = 2 nu int k^2 E dk, u', Taylor
       microscale lambda, Re_lambda, gradient skewness (intermittency);
@@ -102,7 +102,13 @@ class DNS:
         return self.div_free(fh)
 
     def nl(self, uh: np.ndarray) -> np.ndarray:
-        """Dealiased pseudo-spectral non-linear term -u.j grad(u)."""
+        """Dealiased pseudo-spectral non-linear term -u.j grad(u_i).
+
+        Uses the convective form N_i = -sum_j u_j du_i/dx_j evaluated on a
+        3/2-padded grid, followed by the Leray projection that removes the
+        longitudinal (pressure) part. The projection keeps the field
+        divergence-free in time: d/dt (k . u_h) = 0 exactly.
+        """
         npad = self.np
         crit = self.crit
 
@@ -115,11 +121,12 @@ class DNS:
         grad = []
         for a in range(3):
             for b in range(3):
-                g = 1j * self.kv(b) * uh[a]
+                # g = du_b/dx_a (component b, derivative direction a)
+                g = 1j * self.kv(a) * uh[b]
                 gp = np.zeros((npad, npad, npad // 2 + 1), dtype=complex)
                 gp[:crit, :crit, : crit + 1] = g[:crit, :crit, : crit + 1]
                 grad.append(np.fft.irfftn(gp, s=(npad, npad, npad), axes=(0, 1, 2)))
-        # nl_b = -sum_a up[a] * grad[a][b]
+        # nl_b = -sum_a u_a du_b/dx_a
         nl_p = np.zeros((3, npad, npad, npad))
         idx = 0
         for a in range(3):
@@ -129,6 +136,9 @@ class DNS:
         fh = np.fft.rfftn(nl_p, axes=(1, 2, 3))
         out = np.zeros_like(uh)
         out[:, :crit, :crit, : crit + 1] = fh[:, :crit, :crit, : crit + 1]
+        # Leray projection: subtract the longitudinal part k (k.N)/|k|^2
+        div = (self.kx * out[0] + self.ky * out[1] + self.kz * out[2]) / self.k2e
+        out = np.stack([out[a] - self.kv(a) * div for a in range(3)])
         return out
 
     def rhs(self, uh: np.ndarray, with_forcing: bool) -> np.ndarray:
@@ -177,13 +187,15 @@ def filt(u: np.ndarray, gh: np.ndarray) -> np.ndarray:
 
 
 def strains(ubar: np.ndarray, kx, ky, kz) -> np.ndarray:
+    """Strain tensor S_ab = (du_a/dx_b + du_b/dx_a) / 2 of a solenoidal field."""
     uh = np.fft.rfftn(ubar, axes=(1, 2, 3))
     s_mat = np.zeros((3, 3) + ubar.shape[1:])
     for a in range(3):
         for b in range(3):
-            kg = (kx, ky, kz)[b]
-            ga = np.fft.irfftn(1j * kg * uh[a], s=ubar.shape[1:], axes=(0, 1, 2))
-            gb = np.fft.irfftn(1j * kg * uh[b], s=ubar.shape[1:], axes=(0, 1, 2))
+            ga = np.fft.irfftn(1j * (kx, ky, kz)[b] * uh[a],
+                               s=ubar.shape[1:], axes=(0, 1, 2))  # du_a/dx_b
+            gb = np.fft.irfftn(1j * (kx, ky, kz)[a] * uh[b],
+                               s=ubar.shape[1:], axes=(0, 1, 2))  # du_b/dx_a
             s_mat[a, b] = 0.5 * (ga + gb)
     return s_mat
 
@@ -327,7 +339,9 @@ def main() -> int:
     # Kolmogorov constant from the averaged spectrum (caveat: low Re_lambda)
     kk = np.arange(len(e_mean), dtype=float)
     k_lo, k_hi = 4.0, 9.0
-    ck_fit, slope_free, rms = fit_kolmogorov_constant(kk, e_mean, k_lo, k_hi)
+    ck_fit, slope_free, rms = fit_kolmogorov_constant(
+        kk, e_mean, k_lo, k_hi, eps=eps_mean
+    )
 
     agg = {}
     for dxm in (2.0, 3.0, 4.0, 6.0):
@@ -388,7 +402,7 @@ def main() -> int:
             "free_slope": slope_free,
             "rms_residual": rms,
             "caveat": (
-                "Re_lambda achievable on a 64^3 grid is modest; the "
+                "Re_lambda achievable on a 48^3 grid is modest; the "
                 "inertial range spans about half a decade, so the fitted "
                 "C_K carries a systematic bias discussed in ch. 9."
             ),

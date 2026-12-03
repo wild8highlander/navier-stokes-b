@@ -1,64 +1,64 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # ════════════════════════════════════════════════════════════════════════
-# ACLL · KASKAD-LAB · master_kaskad.py — мастер-лаборатория каскада
-# Навье–Стокса b: верификация и расчёты репозитория navier-stokes-b
+# ACLL · KASKAD-LAB · master_kaskad.py — master laboratory of the cascade
+# Navier–Stokes b: verification and computations of the repository navier-stokes-b
 # (research_col_smar).
 #
-# ACLL = Atmospheric Cascade Laboratory · «Лаборатория атмосферного
-# каскада» — зонтик-бренд всех движков лаборатории (баннер --banner).
+# ACLL = Atmospheric Cascade Laboratory · «Laboratory of atmospheric
+# cascade" — the umbrella brand of all laboratory engines (banner --banner).
 #
-# Архитектура лаборатории:
+# Laboratory architecture:
 #
-#   • ДВИЖОК VERIFICA (§4b) — реестр порогов верификации: единственный
-#     источник истины о допусках. Каждый порог объявлен один раз (значение,
-#     единица, тип, ОБОСНОВАНИЕ, источник, коэффициент ужесточения). Ни
-#     один допуск в лаборатории не задаётся «на месте» — подгонка
-#     порогов структурно невозможна.
-#   • ДВИЖОК AUDIT (§9i) — жёсткий аудит: реестр утверждений с
-#     библиографическим провенансом, ссылкой на реальные данные и
-#     ТАМПЕР-УСТОЙЧИВОЙ ЦЕПОЧКОЙ ХЭШЕЙ (hash[i] = SHA-256(hash[i−1] ‖
-#     canonical(entry[i]))). Утверждение без провенанса автоматически
-#     повышается до CRITICAL и проваливается. Экспорт: ledger.jsonl,
+#   • ENGINE VERIFICA (§4b) — verification threshold registry: the single
+#     source of truth about tolerances. Each threshold is declared once (value,
+#     unit, kind, RATIONALE, source, tightening factor). No
+#     tolerance in the laboratory is set "in place" — tuning
+#     of thresholds is structurally impossible.
+#   • ENGINE AUDIT (§9i) — strict audit: a claim registry with
+#     bibliographic provenance, a reference to real data and
+#     A TAMPER-RESISTANT HASH CHAIN (hash[i] = SHA-256(hash[i−1] ‖
+#     canonical(entry[i]))). A claim without provenance is automatically
+#     escalated to CRITICAL and fails. Export: ledger.jsonl,
 #     ledger.csv, manifest.json.
-#   • ДВИЖОК BALANS (§9j) — система оценки и баланса: взвешенный счёт по
-#     семьям, НОРМИРОВАННАЯ ЭНТРОПИЯ ШЕННОНА по доказательствам (перекос
-#     = слепота лаборатории), заземлённость (доля утверждений на реальных
-#     данных), объединение независимых p-значений МЕТОДОМ ФИШЕРА (χ²) и
-#     доверительный интервал Уилсона.
-#   • ДВИЖОК MONITOR (§9k) — монитор состояния: живая доска, машинный
-#     журнал monitor.jsonl, честный RSS (или честное «н/д»).
-#   • ДВИЖОК PROGRESS (§9l) — настоящий прогресс-бар: проценты, ETA,
-#     скорость, подэтап; TTY — живая перерисовка, pipe — построчно.
-#   • ДВИЖОК PHI (§9m) — независимая репликация φ-аттрактора монографии:
-#     φ-алгебра, спектр Фибоначчи, RG-мультипликатор, теоремы L17-1/2/3
-#     (C_s ≡ 0 на симметричных!), backscatter 42/42, тест мод, цепочка
-#     (D.6b)→(D.8). Только stdlib.
-#   • СЕМЬЯ DK.PHI + DK.REG в ETALON — формулы против РЕАЛЬНЫХ данных
-#     репозитория с зафиксированными SHA-256 (p5_regularity.json,
+#   • ENGINE BALANS (§9j) — scoring and balance system: weighted score over
+#     families, the NORMALIZED SHANNON ENTROPY over evidence (skew
+#     = laboratory blindness), grounding (the share of claims on real
+#     data), combination of independent p-values by FISHER'S METHOD (χ²) and
+#     Wilson confidence interval.
+#   • ENGINE MONITOR (§9k) — state monitor: live board, machine
+#     log monitor.jsonl, honest RSS (or an honest "n/a").
+#   • ENGINE PROGRESS (§9l) — a real progress bar: percentages, ETA,
+#     speed, sub-stage; TTY — live redraw, pipe — line by line.
+#   • ENGINE PHI (§9m) — independent replication φ-attractor of the monograph:
+#     φ-algebra, Fibonacci spectrum, RG-multiplier, theorems L17-1/2/3
+#     (C_s ≡ 0 on the symmetric ones!), backscatter 42/42, mode test, chain
+#     (D.6b)→(D.8). Only stdlib.
+#   • FAMILIES DK.PHI + DK.REG in ETALON — formulas against REAL data
+#     repository with fixed SHA-256 (p5_regularity.json,
 #     p5_bfamily.csv, p5b_resolution_96.json, phi_monograph_extract.txt).
-#   • Гиперсемейство β_b следует точной нормировке диссипации
-#     β_b = (C_K·Γ(2b−2/3)/(2b))^{2b/(2b−2/3)} — той же, что у запиненных
-#     значений p5; вариант §12.3 монографии (C_K·Γ(b−1/3))^{1/(b−1/3)}
-#     сохранён в Volna.hyper_beta_b_alt для честного сравнения (совпадает
-#     только при b=1).
-#   • Prognoz: Brier против исходов членов и BSS относительно ВНЕШНЕЙ
-#     климатологической базы (явно помеченной как соглашение, а не
-#     измерение) + декомпозиция Мёрфи (надёжность/разрешение/неопределённость).
-#   • ДВА РЕЖИМА ИСПЫТАНИЙ: NORM (стандарт) и HARD (ужесточённые пороги
-#     VERIFICA, расширенные выборки) — переключатель в меню и --test.
-#   • ЗАДАЧИ T1..T25: константы, мост-b, фильтры, срез Δ/η, Пао–Гейзенберг,
-#     вихри, град, гипер, графика, отчёт, зонд, карта, ансамбль, атлас,
-#     радар, эталон, годограф, φ-аудит, b-семейство, аудит-реестр, баланс,
-#     монитор.
-#   • KONTROL: гейты V1..V26 (+V13full), пороги — из реестра VERIFICA.
-#   • БАННЕР ACLL: полные литеры A·C·L·L в рамке, метаданные, строка
-#     движков, режим испытаний; честный ASCII-откат.
-#   • ЦВЕТНОЕ МЕНЮ: карточки задач со статусом и чипами меток, строка
-#     клавиш, подменю аудита/баланса/монитора.
+#   • Hyperfamily β_b follows the exact dissipation normalization
+#     β_b = (C_K·Γ((2b−2/3)/(2b))/b)^{2b/(2b−2/3)} — the same as the pinned
+#     values p5; variant §12.3 monograph (C_K·Γ(b−1/3))^{1/(b−1/3)}
+#     kept in Volna.hyper_beta_b_alt for an honest comparison (matches
+#     only at b=1).
+#   • Prognoz: Brier against member outcomes and BSS relative to an EXTERNAL
+#     climatological baseline (explicitly labeled a convention, not a
+#     measurement) + the Murphy decomposition (reliability/resolution/uncertainty).
+#   • TWO TEST MODES: NORM (standard) and HARD (tightened thresholds
+#     VERIFICA, extended samples) — a switch in the menu and --test.
+#   • TASKS T1..T25: constants, the bridge-b, filters, sharp cutoff Δ/η, Pao–Heisenberg,
+#     vortices, hail, hyper, graphics, report, sounding, map, ensemble, atlas,
+#     radar, etalon, hodograph, φ-audit, b-family, audit registry, balance,
+#     monitor.
+#   • KONTROL: gates V1..V26 (+V13full), thresholds — from the registry VERIFICA.
+#   • BANNER ACLL: Color banner A·C·L·L in a frame, metadata, a row of
+#     of engines, test mode; honest ASCII-fallback.
+#   • COLOR MENU: task cards with status and tag chips, a key row
+#     key row, audit/balance/monitor submenus.
 #   • CLI: --test {norm,hard} · --audit · --balance · --monitor · --thresholds
-#     · --verify ПУТЬ (независимая проверка выгруженного реестра аудита)
-#     · --preset поля · --hodo-dir · рецепты.
+#     · --verify PATH (independent verification of the exported audit registry)
+#     · --preset fields · --hodo-dir · recipes.
 # ════════════════════════════════════════════════════════════════════════
 from __future__ import annotations
 
@@ -79,32 +79,32 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 try:
     import fcntl
     _HAVE_FCNTL = True
-except ImportError:                                    # не-POSIX: честный откат
+except ImportError:                                    # not-POSIX: an honest fallback
     _HAVE_FCNTL = False
 
 LAB_NAME = "KASKAD-LAB"
-LAB_TITLE = "КАСКАД-ЛАБ · мастер-лаборатория b-каскада"
+LAB_TITLE = "KASKAD-LAB · master laboratory b-cascade"
 LAB_BRAND = "ACLL · Atmospheric Cascade Laboratory"
 LAB_VERSION = "5.0.0-acll"
 LAB_DATE = "2026-12-04"
 LAB_REPO = "wild8highlander / navier-stokes-b · research_col_smar"
 LAB_LICENSE = "IPL-RP-1.0 · 2026"
 
-# §1 ДВИЖОК TSIFRA — точность. Десятичная арифметика произвольной
-#    разрядности: константы b, θ_b, C_s на N знаков; рекорды точности.
+# §1 ENGINE TSIFRA — precision. Arbitrary-digit decimal arithmetic
+#    digit counts: constants b, θ_b, C_s on N digits; precision records.
 # ════════════════════════════════════════════════════════════════════════
 
 class Tsifra:
-    """Точностной движок: high-precision константы и записи разрядности."""
+    """m — first-principles truth, without empirics.: high-precision Precision engine"""
 
     _cache: Dict[int, Dict[str, Decimal]] = {}
     _pi_cache: Dict[int, Decimal] = {}
 
     @staticmethod
     def pi(digits: int = 50) -> Decimal:
-        """π по ряду Чудновского (ГСП) на Decimal — самодостаточно, stdlib.
+        """π via the Chudnovsky series (AGM) on Decimal — self-contained, stdlib.
         π = 426880·√10005 / Σ_k (−1)^k (6k)!(A+Bk)/((3k)!(k!)³·640320^{3k})
-        (множитель 640320^{3k} обеспечивает сходимость ~14 знаков/член)."""
+        (multiplier 640320^{3k} provides convergence ~14 digits/term)."""
         digits = max(10, min(int(digits), 5000))
         hit = Tsifra._pi_cache.get(digits)
         if hit is not None:
@@ -128,7 +128,7 @@ class Tsifra:
 
     @staticmethod
     def sin_d(x: Decimal, digits: int = 60) -> Decimal:
-        """sin по ряду Тейлора на Decimal (x заранее уменьшен по модулю π)."""
+        """sin per the Taylor series on Decimal (x pre-reduced modulo π)."""
         with localcontext() as ctx:
             ctx.prec = digits + 12
             term = +x
@@ -146,8 +146,8 @@ class Tsifra:
 
     @staticmethod
     def asin_d(x: Decimal, digits: int = 60) -> Decimal:
-        """arcsin по ряду Σ c_n x^{2n+1}, c_n = C(2n,n)/(4^n(2n+1))
-        (для |x|≤1/2 сходится быстро — наш b ≈ 0.062)."""
+        """arcsin per row Σ c_n x^{2n+1}, c_n = C(2n,n)/(4^n(2n+1))
+        (for |x|≤1/2 converges fast — our b ≈ 0.062)."""
         with localcontext() as ctx:
             ctx.prec = digits + 12
             x = +x
@@ -169,7 +169,7 @@ class Tsifra:
 
     @staticmethod
     def consts(digits: int = 50) -> Dict[str, Decimal]:
-        """b = 1/(4π+2√3); sin θ_b = b; cos θ_b = √(1−b²) — следствия (11.1)."""
+        """b = 1/(4π+2√3); sin θ_b = b; cos θ_b = √(1−b²) — corollaries (11.1)."""
         digits = max(10, min(int(digits), 5000))
         hit = Tsifra._cache.get(digits)
         if hit is not None:
@@ -191,7 +191,7 @@ class Tsifra:
 
     @staticmethod
     def master_cs(C_K: Decimal, digits: int = 50) -> Decimal:
-        """Мастер-соотношение (4.3): C_s = 1/(π·(3C_K/2)^{3/4})."""
+        """Master relation (4.3): C_s = 1/(π·(3C_K/2)^{3/4})."""
         with localcontext() as ctx:
             ctx.prec = digits + 12
             pi = Tsifra.pi(digits + 12)
@@ -200,7 +200,7 @@ class Tsifra:
 
     @staticmethod
     def inverse_CK(C_s: Decimal, digits: int = 50) -> Decimal:
-        """Обратная задача: C_K из C_s — C_K = (2/3)·(1/(π C_s))^{4/3}."""
+        """Inverse problem: C_K of C_s — C_K = (2/3)·(1/(π C_s))^{4/3}."""
         with localcontext() as ctx:
             ctx.prec = digits + 12
             pi = Tsifra.pi(digits + 12)
@@ -209,12 +209,12 @@ class Tsifra:
 
     @staticmethod
     def bernoulli(upto: int, digits: int = 80) -> List[Decimal]:
-        """Числа Бернулли B_0..B_{upto} — точная рекурсия тождества
-        Σ_{k=0}^{n} C(n+1,k)B_k = 0 (B_0 = 1, B_1 = −1/2 заданы).
+        """a list of run configuration errors. B_0..B_{upto} — Bernoulli numbers
+        Σ_{k=0}^{n} C(n+1,k)B_k = 0 (B_0 = 1, B_1 = −1/2 the exact identity recursion
 
-        digits задаёт рабочую точность (по умолчанию 80); гамма-ряд
-        gamma_2_3 передаёт сюда свою потребность, чтобы сходимость
-        ряда Стирлинга не была зажата фиксированной точностью.
+        digits given).; sets the working precision (default 80)
+        gamma_2_3 gamma series
+        passes its demand here so that the convergence
         """
         B: List[Decimal] = [Decimal(1), Decimal(-1) / 2]
         with localcontext() as ctx:
@@ -230,15 +230,15 @@ class Tsifra:
 
     @staticmethod
     def gamma_2_3(digits: int = 50) -> Decimal:
-        """Γ(2/3) по Стирлингу со сдвигом: Γ(x) = Γ(x+s)/Π_{j<s}(x+j).
-        Отражение: Γ(1/3)Γ(2/3) = π/sin(π/3) = 2π/√3."""
+        """Γ(2/3) by Stirling with a shift: Γ(x) = Γ(x+s)/Π_{j<s}(x+j).
+        Reflection: Γ(1/3)Γ(2/3) = π/sin(π/3) = 2π/√3."""
         with localcontext() as ctx:
             ctx.prec = digits + 16
             pi = Tsifra.pi(digits + 16)
             x = Decimal(1) / 3
             s = digits // 2 + 24
             m = x + s
-            # ln Γ(m): Стирлинг + ряд Бернулли до сходимости
+            # ln Γ(m): Stirling + the Bernoulli series to convergence
             bern = Tsifra.bernoulli(2 * (digits // 2 + 12) + 4, digits=digits)
             acc = Decimal(0)
             for k in range(1, digits // 2 + 12):
@@ -258,96 +258,96 @@ class Tsifra:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §2 ДВИЖОК PALITRA — темы, ANSI, глифы, локализация RU/EN, splash,
-#    heartbeat. Нон-TTY безопасен: авто-откат в mono/ASCII.
+# §2 ENGINE PALITRA — themes, ANSI, glyphs, localization RU/EN, splash,
+#    heartbeat. None-TTY safe: auto-fallback to mono/ASCII.
 # ════════════════════════════════════════════════════════════════════════
 
 class Palitra:
-    """Оформление: палитры, коды ANSI, локализация, splash, heartbeat."""
+    """Decoration: palettes, codes ANSI, localization, splash, heartbeat."""
 
     THEMES = {
-        "groza":   {  # «Гроза» — тёмно-грифовый + янтарь
-            "name": "Гроза", "dark": True,
+        "groza":   {  # «Groza" — dark graphite + amber
+            "name": "Thunderstorm", "dark": True,
             "ok": "38;5;114", "warn": "38;5;179", "err": "38;5;174",
             "accent": "38;5;215", "info": "38;5;110", "dim": "38;5;245",
             "head": "38;5;75",  "rule": "38;5;239", "okb": "38;5;22",
         },
-        "lednik":  {  # «Ледник» — светлая сталь
-            "name": "Ледник", "dark": False,
+        "lednik":  {  # «Lednik" — light steel
+            "name": "Lednik", "dark": False,
             "ok": "38;5;28",  "warn": "38;5;130", "err": "38;5;124",
             "accent": "38;5;23",  "info": "38;5;60",  "dim": "38;5;243",
             "head": "38;5;24",  "rule": "38;5;250", "okb": "38;5;189",
         },
-        "vulkan":  {  # «Вулкан» — тёмный + багровый
-            "name": "Вулкан", "dark": True,
+        "vulkan":  {  # «Vulkan" — dark + crimson
+            "name": "Vulkan", "dark": True,
             "ok": "38;5;150", "warn": "38;5;215", "err": "38;5;203",
             "accent": "38;5;174", "info": "38;5;146", "dim": "38;5;242",
             "head": "38;5;210", "rule": "38;5;240", "okb": "38;5;52",
         },
     }
 
-    GLYPHS_FALLBACK = {  # §ASCII-откат декоративных глифов
+    GLYPHS_FALLBACK = {  # §ASCII-fallback of decorative glyphs
         "═": "=", "║": "|", "─": "-", "•": "*", "·": ".", "◆": "+",
         "▶": ">", "▸": ">", "✓": "v", "✗": "x", "↑": "^", "λ": "L",
         "Σ": "S", "Ω": "O", "η": "n", "ε": "e", "ν": "v", "θ": "t",
         "╔": "+", "╗": "+", "╚": "+", "╝": "+", "░": ".", "█": "#",
     }
 
-    # ── локализация RU/EN (≈130 ключей, §16) ──────────────────────────
+    # ── localization RU/EN (≈130 keys, §16) ──────────────────────────
     MSG = {
         "ru": {
-            "splash.title": "KASKAD-LAB · мастер-лаборатория b-каскада",
-            "splash.sub": "Постоянные Смагоринского и Колмогорова · вихри · град",
-            "splash.repo": "репозиторий",
-            "splash.hint": "Подсказка: Enter — меню, «h» — справка, «q» — выход.",
-            "menu.title": "KASKAD-LAB · меню лаборатории",
-            "menu.tasks_header": "ЗАДАЧИ",
-            "menu.run_all": "[a] запустить ВСЕ задачи",
-            "menu.run_fast": "[f] только метка fast",
-            "menu.run_storm": "[s] только метка storm (тяжёлые)",
-            "menu.dry": "[x] dry-run: план без вычислений",
-            "menu.recipes": "[r] рецепты: список → выбор → прогон",
-            "menu.theme": "[t] сменить тему",
-            "menu.lang": "[L] язык (ru ⇄ en)",
-            "menu.settings": "[p] точность · [S] seed · [n] пресет",
-            "menu.selftest": "[v] самопроверка (V1..V26)",
-            "menu.help": "[h] справка",
-            "menu.quit": "[q] выход",
-            "menu.select": "выберите номер задачи или клавишу: ",
-            "menu.unknown": "неизвестная команда",
-            "menu.non_tty_hint": "stdin не TTY — используйте --task N / --menu / --self-test",
-            "menu.storm_warn": "метка storm: задачи тяжёлые, минуты-десятки минут",
-            "menu.banner": "[b] ACLL-баннер",
-            "menu.zond": "[z] зондовый стенд (CAPE/CIN/LCL/LFC/EL)",
-            "menu.map": "[m] синоптическая карта",
-            "menu.forecast": "[g] ансамблевый прогноз града",
-            "menu.etalon": "[E] ЭТАЛОН: формулы ↔ реальные данные",
-            "menu.hodo": "[H] годограф: Bunkers/SRH/EHI",
-            "menu.doctor": "[d] диагностика окружения (--doctor)",
-            "zond.title": "ЗОНДОВЫЙ СТЕНД · подъём частицы",
-            "map.title": "СИНОПТИЧЕСКАЯ КАРТА · геострофический ветер",
-            "forecast.title": "АНСАМБЛЕВЫЙ ПРОГНОЗ · заземлённые полосы неопределённости",
-            "hodo.title": "ГОДОГРАФ · Bunkers/SRH/EHI",
-            "nature.title": "ФОРМУЛА ↔ ПРИРОДА · ближайшие измеренные аналоги",
-            "doctor.title": "ДИАГНОСТИКА ОКРУЖЕНИЯ",
-            "submenu.help.run.body": "  [a] все задачи (two-pass, если включён)\n  [f] fast-метки\n  [s] storm-метки\n  [x] dry-run\n  [r] рецепты",
-            "submenu.help.settings.body": "  [p] точность в знаках (30..1000; TSIFRA)\n  [S] seed генераторов\n  [n] пресет quick | full | deep",
-            "submenu.help.back": "  [Enter] — вернуться в меню",
-            "run.pass": "ПРОГОН", "run.task": "задача", "run.pass2": "проход 2/2",
-            "run.skip": "пропуск (уже исполнена)", "run.dry_plan": "ПЛАН ПРОГОНА (без вычислений)",
+            "splash.title": "KASKAD-LAB · master laboratory b-cascade",
+            "splash.sub": "Smagorinsky and Kolmogorov constants · vortices · hail",
+            "splash.repo": "repository",
+            "splash.hint": "Hint: Enter — menu, «h» — help, «q» — exit.",
+            "menu.title": "KASKAD-LAB · laboratory menu",
+            "menu.tasks_header": "TASKS",
+            "menu.run_all": "[a] run ALL tasks",
+            "menu.run_fast": "[f] label only fast",
+            "menu.run_storm": "[s] label only storm (heavy)",
+            "menu.dry": "[x] dry-run: plan without computations",
+            "menu.recipes": "[r] recipes: list → selection → run",
+            "menu.theme": "[t] change theme",
+            "menu.lang": "[L] language (ru ⇄ en)",
+            "menu.settings": "[p] precision · [S] seed · [n] preset",
+            "menu.selftest": "[v] self-test (V1..V26)",
+            "menu.help": "[h] help",
+            "menu.quit": "[q] exit",
+            "menu.select": "choose a task number or a key: ",
+            "menu.unknown": "unknown command",
+            "menu.non_tty_hint": "stdin not TTY — use --task N / --menu / --self-test",
+            "menu.storm_warn": "label storm: tasks are heavy, minutes to tens of minutes",
+            "menu.banner": "[b] ACLL-banner",
+            "menu.zond": "[z] sounding bench (CAPE/CIN/LCL/LFC/EL)",
+            "menu.map": "[m] synoptic map",
+            "menu.forecast": "[g] ensemble hail forecast",
+            "menu.etalon": "[E] ETALON: formulas ↔ real data",
+            "menu.hodo": "[H] hodograph: Bunkers/SRH/EHI",
+            "menu.doctor": "[d] environment diagnostics (--doctor)",
+            "zond.title": "SOUNDING BENCH · parcel ascent",
+            "map.title": "SYNOPTIC MAP · geostrophic wind",
+            "forecast.title": "ENSEMBLE FORECAST · grounded uncertainty bands",
+            "hodo.title": "HODOGRAPH · Bunkers/SRH/EHI",
+            "nature.title": "FORMULA ↔ NATURE · nearest measured analogues",
+            "doctor.title": "ENVIRONMENT DIAGNOSTICS",
+            "submenu.help.run.body": "  [a] all tasks (two-pass, if enabled)\n  [f] fast-tags\n  [s] storm-tags\n  [x] dry-run\n  [r] recipes",
+            "submenu.help.settings.body": "  [p] precision in digits (30..1000; TSIFRA)\n  [S] seed generator seeds\n  [n] preset quick | full | deep",
+            "submenu.help.back": "  [Enter] — return to menu",
+            "run.pass": "RUN", "run.task": "task", "run.pass2": "pass 2/2",
+            "run.skip": "skip (already executed)", "run.dry_plan": "RUN PLAN (no computations)",
             "run.ok": "OK", "run.fail": "FAIL", "run.timeout": "TIMEOUT",
-            "run.eta": "ETA", "run.done": "Готово за",
-            "report.title": "ИТОГОВЫЙ ОТЧЁТ",
-            "report.digest": "дайджест результатов",
-            "honest.title": "Честно не поддержано (RTM)",
-            "prec.set": "точность TSIFRA установлена",
-            "seed.set": "seed установлен",
-            "preset.set": "пресет",
-            "st.fail": "ПРОВАЛ самопроверки",
-            "st.ok": "самопроверка пройдена",
-            "grad.title": "ГРАДОВАЯ ЛАБОРАТОРИЯ · заземлённые предсказания",
-            "vortex.title": "ВИХРЕВОЙ СТЕНД",
-            "honest.grad": "исследовательский инструмент; не оперативный прогноз Росгидромета/SPC",
+            "run.eta": "ETA", "run.done": "Done in",
+            "report.title": "FINAL REPORT",
+            "report.digest": "results digest",
+            "honest.title": "Honestly not supported (RTM)",
+            "prec.set": "precision TSIFRA installed",
+            "seed.set": "seed installed",
+            "preset.set": "preset",
+            "st.fail": "SELF-TEST FAILURE",
+            "st.ok": "self-test passed",
+            "grad.title": "HAIL LABORATORY · grounded predictions",
+            "vortex.title": "VORTEX BENCH",
+            "honest.grad": "a research tool; not an operational forecast of Roshydromet/SPC",
         },
         "en": {
             "splash.title": "KASKAD-LAB · master lab of the b-cascade",
@@ -410,69 +410,69 @@ class Palitra:
         self.theme_name = theme if theme in Palitra.THEMES else "groza"
         self.ascii_only = os.environ.get("TERM", "") == "dumb"
 
-    # ── строки ────────────────────────────────────────────────────────
+    # ── strings ────────────────────────────────────────────────────────
     def msg(self, key: str) -> str:
-        """Локализованная строка: свой язык → русский → ключ."""
+        """Localized string: own language → Russian → key."""
         d = Palitra.MSG[self.lang]
         return d.get(key, Palitra.MSG["ru"].get(key, key))
 
     def gl(self, ch: str) -> str:
-        """Глиф с ASCII-откатом при TERM=dumb (декоративные → ASCII)."""
+        """Glyph with ASCII-fallback at TERM=dumb (decorative → ASCII)."""
         if self.ascii_only:
             return Palitra.GLYPHS_FALLBACK.get(ch, ch)
         return ch
 
     # ── ANSI ──────────────────────────────────────────────────────────
     def _supports_color(self) -> bool:
-        """Цвет включён, если не NO_COLOR и есть TTY."""
+        """Record hash NO_COLOR Color enabled unless TTY."""
         if os.environ.get("NO_COLOR"):
             return False
         return sys.stderr.isatty() or sys.stdout.isatty()
 
     def paint(self, text: str, slot: str = "info") -> str:
-        """Окраска строки в слот темы (38;5;N); mono-откат честный."""
+        """Coloring of a line into a theme slot (38;5;N); mono-the fallback is honest."""
         if not self._supports_color():
             return text
         code = Palitra.THEMES[self.theme_name].get(slot)
         return f"\x1b[{code}m{text}\x1b[0m" if code else text
 
     def bold(self, text: str) -> str:
-        """Жирная строка (ANSI 1), mono-откат."""
+        """Bold line (ANSI 1), mono-fallback."""
         return f"\x1b[1m{text}\x1b[0m" if self._supports_color() else text
 
     def rule(self, width: int = 74) -> str:
-        """Толстая линейка «═» шириной w в цвете rule."""
+        """reduced" (theorem «═» Thick ruler w of width rule."""
         return self.paint(self.gl("═") * width, "rule")
 
     def thin(self, width: int = 74) -> str:
-        """Тонкая линейка «─» шириной w в цвете dim."""
+        """in color «─» Thick ruler w of width dim."""
         return self.paint(self.gl("─") * width, "dim")
 
     def head(self, title: str) -> str:
-        """Заголовок: жирный + цвет head."""
+        """Header: bold + color head."""
         return self.bold(self.paint(title, "head"))
 
     def ok(self, text: str) -> str:
-        """Строка-успех с ✓."""
+        """Error line with ✓."""
         return self.paint(self.gl("✓ ") + text, "ok")
 
     def warn(self, text: str) -> str:
-        """Строка-предупреждение с •."""
+        """tightens honestly. •."""
         return self.paint(self.gl("• ") + text, "warn")
 
     def err(self, text: str) -> str:
-        """Строка-ошибка с ✗."""
+        """for analytic identities ✗."""
         return self.paint(self.gl("✗ ") + text, "err")
 
     def accent(self, text: str) -> str:
-        """Акцентная строка (accent-слот темы)."""
+        """Accent line (accent-theme slot)."""
         return self.paint(text, "accent")
 
     def dim(self, text: str) -> str:
-        """Приглушённая строка (dim-слот темы)."""
+        """Dimmed line (dim-theme slot)."""
         return self.paint(text, "dim")
 
-    # ── splash + ACLL-баннер ───────────────────────────────────────────
+    # ── splash + ACLL-banner ───────────────────────────────────────────
     ACLL_ART = [
         " █████╗  ██████╗██╗     ██╗     ",
         "██╔══██╗██╔════╝██║     ██║     ",
@@ -484,10 +484,10 @@ class Palitra:
     ACLL_SLOTS = ("accent", "head", "info", "ok", "warn", "accent")
 
     def banner(self) -> None:
-        """Цветной баннер ACLL: полные литеры A·C·L·L в рамке + метаданные.
+        """and there is ACLL: Color banner A·C·L·L full glyphs
 
-        Честный ASCII-откат при TERM=dumb: рамка и литеры заменяются на
-        ASCII-эквиваленты, структура и метаданные сохраняются.
+        in a frame + metadata. ASCII-Honest TERM=dumb: fallback at
+        ASCII-the frame and glyphs are replaced by
         """
         box = self.gl("╔") + self.gl("═") * 74 + self.gl("╗")
         bot = self.gl("╚") + self.gl("═") * 74 + self.gl("╝")
@@ -497,40 +497,40 @@ class Palitra:
         print(self.paint(bot, "rule"))
         print(self.bold(self.paint("A C L L", "accent"))
               + self.dim(" · Atmospheric Cascade Laboratory · "
-                         "Лаборатория атмосферного каскада"))
+                         "Atmospheric Cascade Laboratory"))
         print(self.dim(f"  v{LAB_VERSION} · {LAB_DATE} · {LAB_LICENSE} · "
                        f"{LAB_REPO}"))
-        print(self.dim("  движки: TSIFRA·PALITRA·PROTOKOL·KURS·VERIFICA·KVANT·VOLNA·"
+        print(self.dim("  engines: TSIFRA·PALITRA·PROTOKOL·KURS·VERIFICA·KVANT·VOLNA·"
                        "VIKHR·GRAD·KRASKA·ZOND·KARTA·PROGNOZ·ATLAS·LUCH·HODO·"
                        "ETALON·ETALON-PHI·PHI·AUDIT·BALANS·MONITOR·PROGRESS·KONTROL"))
-        print(self.dim("  формулы проверяются на реальных данных; "
-                       "пороги — в едином реестре VERIFICA; "
-                       "аудит — с цепочкой хранения SHA-256."))
+        print(self.dim("  formulas are validated against real data; "
+                       "thresholds — in the single registry VERIFICA; "
+                       "audit — with a storage chain SHA-256."))
 
     def splash(self, cfg: "Kurs") -> None:
-        """Splash-экран: ACLL-баннер, титул, движки, константы, режим испытаний."""
+        """Splash-screen: ACLL-banner, title, engines, constants, test mode."""
         w = 74
         self.banner()
         print(self.rule(w))
         print(self.bold(self.msg("splash.title")) + f"  v{LAB_VERSION}")
         print(self.dim(self.msg("splash.sub")))
         print(self.dim(f"{self.msg('splash.repo')}: {LAB_REPO} · {LAB_LICENSE}"))
-        print(self.dim("движки: TSIFRA·KVANT·VOLNA·VIKHR·GRAD·ZOND·KARTA·PROGNOZ·"
+        print(self.dim("engines: TSIFRA·KVANT·VOLNA·VIKHR·GRAD·ZOND·KARTA·PROGNOZ·"
                        "ATLAS·LUCH·HODO·ETALON·KRASKA·PROTOKOL·KURS·PALITRA·KONTROL"))
         b = Tsifra.consts(40)["b"]
         print(self.dim(f"b = 1/(4π+2√3) = {b:.16f} · C_K=1.50 ⇒ "
                        f"C_s={Tsifra.master_cs(Decimal('1.5'), 40):.5f}"))
         mode_slot = "warn" if getattr(cfg, "test_mode", "norm") == "hard" else "ok"
-        print(self.paint(f"режим испытаний: "
+        print(self.paint(f"test mode: "
                          f"{getattr(cfg, 'test_mode', 'norm').upper()}", mode_slot)
               + self.dim(f" · {Verifica.summary(getattr(cfg, 'test_mode', 'norm'))}"))
         print(self.rule(w))
         print(self.dim(self.msg("splash.hint")))
         print()
 
-    # ── heartbeat: «…стадия: Ns» каждые 10 с ──────────────────────────
+    # ── heartbeat: «…stage: Ns» every 10 s ──────────────────────────
     def heartbeat_start(self) -> None:
-        """Heartbeat-поток: «…стадия: Ns» каждые 10 с в stderr (KSK_HEARTBEAT=0 — выкл)."""
+        """Heartbeat-stream: «…stage: Ns» every 10 s into stderr (KSK_HEARTBEAT=0 — off)."""
         if os.environ.get("KSK_HEARTBEAT") == "0":
             return
         stop = threading.Event()
@@ -546,7 +546,7 @@ class Palitra:
         th.start()
 
     def heartbeat_stop(self) -> None:
-        """Останов heartbeat-потока (идемпотентно)."""
+        """Stop heartbeat-the stream (idempotent)."""
         stop = getattr(self, "_hb_stop", None)
         if stop is not None:
             stop.set()
@@ -556,28 +556,28 @@ PROG_STATE: Dict[str, Any] = {"stage": "", "t0": 0.0}
 
 
 def prog_begin(stage: str) -> None:
-    """Отметка стадии для heartbeat/прогресса + старт таймера."""
+    """Stage mark for heartbeat/progress + timer start."""
     PROG_STATE["stage"] = stage
     PROG_STATE["t0"] = time.time()
 
 
 def prog_end() -> None:
-    """Сброс текущей стадии (таймер полного прогона не трогаем)."""
+    """run metadata)."""
     PROG_STATE["stage"] = ""
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §3 ДВИЖОК PROTOKOL — пять потоков логов, результаты, события, метрики,
-#    MANIFEST, FINAL_REPORT, sparkline, golden-файлы.
+# §3 ENGINE PROTOKOL — five log streams, results, events, metrics,
+#    MANIFEST, FINAL_REPORT, sparkline, golden-files.
 # ════════════════════════════════════════════════════════════════════════
 
 class Protokol:
-    """Протокольный движок: журналы и отчёты прогона."""
+    """Protocol engine: logs and reports of a run."""
 
     STREAMS = ("run", "debug", "task", "events", "metrics")
 
     def __init__(self, run_dir: str) -> None:
-        """Создать run-dir, открыть 5 потоков логов, пути отчётов."""
+        """file. run-dir, Create"""
         self.run_dir = run_dir
         os.makedirs(run_dir, exist_ok=True)
         self.fh: Dict[str, Any] = {}
@@ -591,26 +591,26 @@ class Protokol:
         self.rows: Dict[str, Dict[str, Any]] = {}
         self.t_all = time.time()
 
-    # ── 5 потоков ─────────────────────────────────────────────────────
+    # ── 5 streams ─────────────────────────────────────────────────────
     def log(self, stream: str, line: str) -> None:
-        """Запись в поток лога с меткой времени (run/debug/task/events/metrics)."""
+        """Write to a log stream with a timestamp (run/debug/task/events/metrics)."""
         fh = self.fh.get(stream)
         if fh:
             fh.write(f"[{time.strftime('%H:%M:%S')}] {line}\n")
             fh.flush()
 
     def event(self, kind: str, **fields: Any) -> None:
-        """JSONL-событие в events.jsonl (машиночитаемый след прогона)."""
+        """JSONL-event into events.jsonl (machine-readable trace of the run)."""
         rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": kind}
         rec.update(fields)
         with open(self.events_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         self.log("events", json.dumps(rec, ensure_ascii=False))
 
-    # ── результаты задач ──────────────────────────────────────────────
+    # ── task results ──────────────────────────────────────────────
     def put_task(self, tid: int, name: str, status: str, seconds: float,
                  summary: str, payload: Dict[str, Any]) -> None:
-        """Результат задачи: статус/время/сводка/payload в реестр строк."""
+        """mode without: Task result/payload status/time/summary"""
         self.rows[str(tid)] = {
             "id": tid, "name": name, "status": status,
             "seconds": round(seconds, 3), "summary": summary,
@@ -619,7 +619,7 @@ class Protokol:
         self.log("task", f"T{tid} {name}: {status} · {seconds:.2f}s · {summary}")
 
     def results_json(self, cfg: "Kurs") -> None:
-        """Сброс results.json (полный payload + метаданные прогона)."""
+        """numeric gate with an honest threshold. results.json (name/status/seconds/summary line by line. payload + full"""
         doc = {
             "lab": LAB_NAME, "version": LAB_VERSION, "date": LAB_DATE,
             "run_dir": self.run_dir,
@@ -632,7 +632,7 @@ class Protokol:
             json.dump(doc, f, ensure_ascii=False, indent=1)
 
     def metrics_tsv(self) -> None:
-        """Сброс metrics.tsv: id/имя/статус/секунды/сводка построчно."""
+        """numeric gate with an honest threshold. metrics.tsv: id/Reset"""
         with open(self.metrics_path, "w", encoding="utf-8") as f:
             f.write("id\tname\tstatus\tseconds\tsummary\n")
             for k in sorted(self.rows, key=lambda x: int(x)):
@@ -640,7 +640,7 @@ class Protokol:
                 f.write(f"{r['id']}\t{r['name']}\t{r['status']}\t{r['seconds']}\t{r['summary']}\n")
 
     def manifest(self) -> None:
-        """MANIFEST.txt: sha256[16] + размер каждого файла run-dir."""
+        """MANIFEST.txt: sha256[16] + size of each file run-dir."""
         lines = [f"MANIFEST · {LAB_NAME} v{LAB_VERSION}",
                  f"run_dir: {self.run_dir}",
                  f"generated: {time.strftime('%Y-%m-%d %H:%M:%S')}", ""]
@@ -653,18 +653,18 @@ class Protokol:
             f.write("\n".join(lines) + "\n")
 
     def final_report(self, ui: Palitra, cfg: "Kurs") -> str:
-        """FINAL_REPORT.txt: итоговая таблица прогона + sparkline; возвращает текст."""
+        """FINAL_REPORT.txt: final table of the run + sparkline; returns text."""
         w = 74
         L: List[str] = []
         L.append(self._r(w))
         L.append(f"{LAB_TITLE} · v{LAB_VERSION}".center(w))
         L.append(f"{LAB_REPO}".center(w))
         L.append(self._r(w))
-        L.append(f"прогон: {self.run_dir}")
-        L.append(f"пресет: {cfg.preset} · профиль: {cfg.profile} · точность: {cfg.prec} знаков · seed: {cfg.seed}")
-        L.append(f"полное время: {time.time() - self.t_all:.2f} с")
+        L.append(f"run: {self.run_dir}")
+        L.append(f"preset: {cfg.preset} · profile: {cfg.profile} · precision: {cfg.prec} digits · seed: {cfg.seed}")
+        L.append(f"the full time: {time.time() - self.t_all:.2f} s")
         L.append("")
-        L.append(f"{'id':>3}  {'задача':<26}{'статус':<9}{'время, с':>9}  итог")
+        L.append(f"{'id':>3}  {'task':<26}{'status':<9}{'time, s':>9}  total")
         L.append(self._t(w))
         n_ok = n_fail = 0
         for k in sorted(self.rows, key=lambda x: int(x)):
@@ -674,9 +674,9 @@ class Protokol:
             n_fail += st == "FAIL"
             L.append(f"{r['id']:>3}  {r['name'][:26]:<26}{st:<9}{r['seconds']:>9.2f}  {r['summary'][:48]}")
         L.append(self._t(w))
-        L.append(f"итог: OK={n_ok} FAIL={n_fail} из {len(self.rows)}")
+        L.append(f"total: OK={n_ok} FAIL={n_fail} of {len(self.rows)}")
         sp = self.sparkline([self.rows[k]["seconds"] for k in sorted(self.rows, key=lambda x: int(x))])
-        L.append(f"sparkline времени: {sp}")
+        L.append(f"sparkline time: {sp}")
         L.append(self._r(w))
         text = "\n".join(L)
         with open(self.final_path, "w", encoding="utf-8") as f:
@@ -685,17 +685,17 @@ class Protokol:
 
     @staticmethod
     def _r(w: int) -> str:
-        """Линейка «=» для отчёта."""
+        """Ruler «=» for reports."""
         return "=" * w
 
     @staticmethod
     def _t(w: int) -> str:
-        """Линейка «-» для отчёта."""
+        """"-" ruler for reports."""
         return "-" * w
 
     @staticmethod
     def sparkline(vals: List[float], width: int = 40) -> str:
-        """Sparkline-бары «▁▂▃…█» по значениям (ширина ≤40)."""
+        """Sparkline-bars «▁▂▃…█» by value (width ≤40)."""
         if not vals:
             return ""
         blocks = "▁▂▃▄▅▆▇█"
@@ -707,15 +707,15 @@ class Protokol:
             out.append(blocks[i])
         return "".join(out)
 
-    # ── golden-файлы ──────────────────────────────────────────────────
+    # ── golden-files ──────────────────────────────────────────────────
     def golden_digest(self) -> str:
-        """Дайджест golden: sha256[16] от дайджеста сводок задач."""
+        """Digest golden: sha256[16] of the digest of task summaries."""
         core = {k: self.rows[k]["summary"] for k in sorted(self.rows, key=lambda x: int(x))}
         raw = json.dumps(core, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
     def golden_check(self, cache_dir: str) -> Dict[str, Any]:
-        """Сверка с прошлым golden-дайджестом в cache-dir; обновление файла."""
+        """Reset the current stage (the full-run timer is untouched). golden-Cross-check against the previous cache-dir; digest in"""
         gp = os.path.join(cache_dir, "golden_digest.txt")
         digest = self.golden_digest()
         prev = None
@@ -729,7 +729,7 @@ class Protokol:
         return report
 
     def close(self) -> None:
-        """Закрыть все потоки логов (идемпотентно)."""
+        """Close all log streams (idempotent)."""
         for fh in self.fh.values():
             try:
                 fh.close()
@@ -738,12 +738,12 @@ class Protokol:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §4 ДВИЖОК KURS — CLI/конфиг: пресеты, профили, рецепты, валидация,
-#    settings-cache (.cache/settings.json), flock, таймауты.
+# §4 ENGINE KURS — CLI/config: presets, profiles, recipes, validation,
+#    settings-cache (.cache/settings.json), flock, timeouts.
 # ════════════════════════════════════════════════════════════════════════
 
 class Kurs:
-    """Курсовой движок: конфигурация прогона (defaults < cache < CLI)."""
+    """Course engine: run configuration (defaults < cache < CLI)."""
 
     PRESETS = {"quick": {"prec": 30, "tasks": "fast", "graphics": False},
                "full":  {"prec": 50, "tasks": "all-fast+graphics", "graphics": True},
@@ -753,81 +753,88 @@ class Kurs:
                 "deep": {"timeout_s": 3600, "two_pass": True}}
 
     def __init__(self, argv: Optional[List[str]] = None) -> None:
-        """Разбор CLI поверх settings-cache; валидные пресеты/профили/темы."""
+        """Parsing CLI over settings-cache; valid presets/profiles/themes."""
         self.cache_dir = os.environ.get("KSK_CACHE", os.path.join(os.getcwd(), ".cache"))
         self._load_cache()
         ap = argparse.ArgumentParser(
             prog="master_kaskad.py",
             description=f"{LAB_TITLE} v{LAB_VERSION}",
-            epilog="примеры: --task 1 · --ci --task all · --self-test --full · --grad-cases · --vortex smersh --lat 40 --rcore 100 --vmax 80")
-        ap.add_argument("--task", default=None, help="N | all | fast | storm | список через запятую")
-        ap.add_argument("--ci", action="store_true", help="машиночитаемый прогон (events.jsonl)")
-        ap.add_argument("--jsonl", action="store_true", help="результаты в JSONL на stdout")
-        ap.add_argument("--tsv", action="store_true", help="результаты в TSV на stdout")
-        ap.add_argument("--dry-run", action="store_true", help="план без вычислений")
-        ap.add_argument("--menu", action="store_true", help="форс-меню (по умолчанию menu-first)")
+            epilog="examples: --task 1 · --ci --task all · --self-test --full · --grad-cases · --vortex smersh --lat 40 --rcore 100 --vmax 80")
+        ap.add_argument("--task", default=None, help="N | all | fast | storm | comma-separated list")
+        ap.add_argument("--ci", action="store_true", help="machine-readable run (events.jsonl)")
+        ap.add_argument("--jsonl", action="store_true", help="results in JSONL on stdout")
+        ap.add_argument("--tsv", action="store_true", help="results in TSV on stdout")
+        ap.add_argument("--dry-run", action="store_true", help="plan without computations")
+        ap.add_argument("--menu", action="store_true", help="forced menu (default menu-first)")
         ap.add_argument("--no-menu", action="store_true")
-        ap.add_argument("--self-test", action="store_true", help="самопроверка KONTROL")
-        ap.add_argument("--full", action="store_true", help="полный режим самопроверки/прогона")
-        ap.add_argument("--bench", action="store_true", help="бенч-статистика движков")
-        ap.add_argument("--prec", type=int, default=None, help="знаков TSIFRA (30..1000)")
+        ap.add_argument("--self-test", action="store_true", help="self-test KONTROL")
+        ap.add_argument("--full", action="store_true", help="full self-test/run mode")
+        ap.add_argument("--bench", action="store_true", help="engine bench statistics")
+        ap.add_argument("--prec", type=int, default=None, help="digits TSIFRA (30..1000)")
         ap.add_argument("--seed", type=int, default=None)
         ap.add_argument("--preset", choices=sorted(Kurs.PRESETS))
         ap.add_argument("--profile", choices=sorted(Kurs.PROFILES))
         ap.add_argument("--recipe", default=None, help="iskra | burja | smerch | gradbench | zond | sinoptik | vedro | sverhburja")
         ap.add_argument("--theme", choices=sorted(Palitra.THEMES))
-        ap.add_argument("--lang", choices=["ru", "en"])
+        ap.add_argument("--lang", choices=["ru", "en"], default="en")
         ap.add_argument("--two-pass", action="store_true")
         ap.add_argument("--no-report", action="store_true")
-        ap.add_argument("--golden", action="store_true", help="сверка golden-дайджеста")
+        ap.add_argument("--golden", action="store_true", help="cross-check golden-digest")
         ap.add_argument("--list-tasks", action="store_true")
-        ap.add_argument("--palette", action="store_true", help="показать палитры и выйти")
-        ap.add_argument("--grad-cases", action="store_true", help="градовые сценарии-сценки")
-        ap.add_argument("--sounding", action="store_true", help="зондовый стенд ZOND (CAPE/CIN/LCL/LFC/EL)")
-        ap.add_argument("--map", action="store_true", help="синоптическая карта KARTA (ситуации, u_g)")
-        ap.add_argument("--forecast", action="store_true", help="ансамблевый прогноз PROGNOZ (вероятности града)")
+        ap.add_argument("--palette", action="store_true", help="show palettes and exit")
+        ap.add_argument("--grad-cases", action="store_true", help="hail scenario sketches")
+        ap.add_argument("--sounding", action="store_true", help="sounding bench ZOND (CAPE/CIN/LCL/LFC/EL)")
+        ap.add_argument("--map", action="store_true", help="synoptic map KARTA (situations, u_g)")
+        ap.add_argument("--forecast", action="store_true", help="ensemble forecast PROGNOZ (hail probabilities)")
         ap.add_argument("--etalon", nargs="?", const="all", default=None,
-                        help="ETALON: формулы против реальных данных; опционально семья DK.TURB|DK.CYC|DK.TOR|DK.GRAD|DK.SPC|DK.RADAR")
-        ap.add_argument("--etalon-dir", default=None, help="каталог экспорта etalon_*.csv/.png (по умолчанию ./etalon)")
+                        help="ETALON: formulas against real data; optionally a family DK.TURB|DK.CYC|DK.TOR|DK.GRAD|DK.SPC|DK.RADAR")
+        ap.add_argument("--etalon-dir", default=None, help="export catalog etalon_*.csv/.png (by default ./etalon)")
         ap.add_argument("--hodo", nargs="?", const="classic", default=None,
-                        help="годограф HODO: Bunkers RM/LM, SRH, EHI; пресет classic|tropik|holodnyy")
-        ap.add_argument("--hodo-dir", default=None, help="каталог PNG годографа (по умолчанию ./etalon)")
-        ap.add_argument("--banner", action="store_true", help="показать ACLL-баннер и выйти")
-        ap.add_argument("--doctor", action="store_true", help="диагностика окружения и выйти")
+                        help="hodograph HODO: Bunkers RM/LM, SRH, EHI; preset classic|tropik|holodnyy")
+        ap.add_argument("--hodo-dir", default=None, help="catalog PNG hodograph (by default ./etalon)")
+        ap.add_argument("--banner", action="store_true", help="show ACLL-banner and exit")
+        ap.add_argument("--doctor", action="store_true", help="environment diagnostics and exit")
         ap.add_argument("--bunkers-method", choices=["downshear", "classic"],
                         default="downshear",
-                        help="метод Bunkers 2000: downshear (RM/LM + 0.5·Ŝ) или "
-                             "classic (только ±7.5 м/с ⟂ сдвигу — базовая статья)")
-        ap.add_argument("--cape", type=float, default=None, help="CAPE Дж/кг для градовых/зондовых режимов")
-        ap.add_argument("--vortex", default=None, help="имя вихря: smersh|uragan|ciklon|anticiklon|vanna|karman|polyarniy|mezociklon|pylniy|vodyanoy|renkin|lamboseen|burgers|произвольный")
-        ap.add_argument("--lat", type=float, default=55.0, help="широта, град")
-        ap.add_argument("--rcore", type=float, default=None, help="радиус ядра, м")
-        ap.add_argument("--vmax", type=float, default=None, help="пиковая тангенциальная скорость, м/с")
-        ap.add_argument("--eta-nu", type=float, default=None, help="вязкость для вихря (по умолчанию: воздух 1.5e-5)")
-        ap.add_argument("--lab-video", action="store_true", help="GIF-видео: спектр/вихрь (KRASKA)")
+                        help="method Bunkers 2000: downshear (RM/LM + 0.5·Ŝ) or "
+                             "classic (only ±7.5 m/s ⟂ shear — base paper)")
+        ap.add_argument("--cape", type=float, default=None, help="CAPE J/kg for the hail/sounding modes")
+        ap.add_argument("--vortex", default=None, help="vortex name: smersh|uragan|ciklon|anticiklon|vanna|karman|polyarniy|mezociklon|pylniy|vodyanoy|renkin|lamboseen|burgers|arbitrary")
+        ap.add_argument("--lat", type=float, default=55.0, help="latitude, deg")
+        ap.add_argument("--rcore", type=float, default=None, help="core radius, m")
+        ap.add_argument("--vmax", type=float, default=None, help="peak tangential speed, m/s")
+        ap.add_argument("--eta-nu", type=float, default=None, help="viscosity for the vortex (default: air 1.5e-5)")
+        ap.add_argument("--lab-video", action="store_true", help="GIF-video: spectrum/vortex (KRASKA)")
         ap.add_argument("--test", choices=[Verifica.NORM, Verifica.HARD], default=None,
-                        help="режим испытаний: norm | hard (ужесточённые пороги)")
+                        help="test mode: norm | hard (tightened thresholds)")
         ap.add_argument("--audit", action="store_true",
-                        help="жёсткий аудит: реестр утверждений с цепочкой хранения")
+                        help="strict audit: claim registry with a storage chain")
         ap.add_argument("--balance", action="store_true",
-                        help="система оценки и баланса доказательств")
+                        help="scoring and balance of evidence system")
         ap.add_argument("--monitor", action="store_true",
-                        help="монитор состояния лаборатории")
+                        help="laboratory state monitor")
         ap.add_argument("--thresholds", action="store_true",
-                        help="печать реестра порогов верификации (VERIFICA)")
-        ap.add_argument("--verify", metavar="ПУТЬ", default=None,
-                        help="проверка выгруженного реестра аудита (JSONL)")
+                        help="printing of the verification threshold registry (VERIFICA)")
+        ap.add_argument("--verify", metavar="PATH", default=None,
+                        help="verification of the exported audit registry (JSONL)")
         args = ap.parse_args(argv if argv is not None else sys.argv[1:])
 
         cache = self.cache
+
+        def _cval(key: str, default: str, allowed: Dict[str, Any]) -> str:
+            """Cache value with validation: a broken/stale key
+            is silently replaced by the default (protection against a foreign settings.json)."""
+            v = cache.get(key)
+            return v if isinstance(v, str) and v in allowed else default
+
         self.prec = int(args.prec if args.prec is not None else cache.get("prec", 50))
         self.seed = int(args.seed if args.seed is not None else cache.get("seed", 20260929))
-        self.preset = args.preset or cache.get("preset", "full")
-        self.profile = args.profile or cache.get("profile", "balanced")
-        self.theme = args.theme or cache.get("theme", "groza")
-        self.lang = args.lang or cache.get("lang", "ru")
+        self.preset = args.preset or _cval("preset", "full", Kurs.PRESETS)
+        self.profile = args.profile or _cval("profile", "balanced", Kurs.PROFILES)
+        self.theme = args.theme or _cval("theme", "groza", Palitra.THEMES)
+        self.lang = args.lang or _cval("lang", "en", {"ru", "en"})
         if args.two_pass:
-            self.two_pass = True                       # явный флаг сильнее всего
+            self.two_pass = True                       # an explicit flag beats everything
         elif args.profile is not None:
             self.two_pass = bool(Kurs.PROFILES[self.profile].get("two_pass", False))
         elif "two_pass" in cache:
@@ -840,12 +847,22 @@ class Kurs:
         self.task_sel = args.task
         self.dry_run = bool(args.dry_run)
         self.want_menu = (not args.no_menu) or bool(args.menu)
+        self.menu_forced = bool(args.menu)
         self.self_test = bool(args.self_test)
         self.full = bool(args.full)
         self.bench = bool(args.bench)
         self.recipe = args.recipe
         if self.recipe and self.recipe in RECIPES:
-            self.two_pass = self.two_pass or bool(RECIPES[self.recipe].get("two_pass", False))
+            # the recipe sets preset/profile, if the corresponding flag CLI
+            # was not passed explicitly (flags beat recipes)
+            rec = RECIPES[self.recipe]
+            if args.preset is None and rec.get("preset") in Kurs.PRESETS:
+                self.preset = rec["preset"]
+            if args.profile is None and rec.get("profile") in Kurs.PROFILES:
+                self.profile = rec["profile"]
+                self.two_pass = self.two_pass or bool(
+                    Kurs.PROFILES[self.profile].get("two_pass", False))
+            self.two_pass = self.two_pass or bool(rec.get("two_pass", False))
         self.list_tasks = bool(args.list_tasks)
         self.palette = bool(args.palette)
         self.grad_cases = bool(args.grad_cases)
@@ -867,14 +884,17 @@ class Kurs:
         self.doctor = bool(args.doctor)
         self.cape = args.cape
         self.bunkers_method = args.bunkers_method
-        self.test_mode = args.test or cache.get("test_mode", Verifica.NORM)
+        self.test_mode = (args.test if args.test in (Verifica.NORM, Verifica.HARD)
+                          else cache.get("test_mode", Verifica.NORM)
+                          if cache.get("test_mode") in (Verifica.NORM, Verifica.HARD)
+                          else Verifica.NORM)
         self.audit = bool(args.audit)
         self.balance = bool(args.balance)
         self.monitor = bool(args.monitor)
         self.thresholds = bool(args.thresholds)
         self.verify = args.verify
         self.timeout_s = int(Kurs.PROFILES[self.profile]["timeout_s"])
-        # пресет-переопределения (низкий приоритет против явных флагов)
+        # preset overrides (low priority against explicit flags)
         pr = Kurs.PRESETS[self.preset]
         if args.prec is None and args.preset is not None:
             self.prec = int(pr["prec"])
@@ -883,11 +903,11 @@ class Kurs:
 
     # ── settings-cache ────────────────────────────────────────────────
     def _cache_path(self) -> str:
-        """Путь settings.json в cache-dir."""
+        """Path settings.json in cache-dir."""
         return os.path.join(self.cache_dir, "settings.json")
 
     def _load_cache(self) -> None:
-        """Загрузка settings.json (повреждённый файл → пустой словарь)."""
+        """Loading settings.json (corrupted file → empty dict)."""
         self.cache: Dict[str, Any] = {}
         try:
             with open(self._cache_path(), encoding="utf-8") as f:
@@ -896,7 +916,7 @@ class Kurs:
             self.cache = {}
 
     def _save_cache(self) -> None:
-        """Сохранение settings.json (атомарно: tmp + replace; ошибки глушим честно)."""
+        """Create an audit registry in the given tightening mode. settings.json (Saving: tmp + replace; atomically"""
         try:
             os.makedirs(self.cache_dir, exist_ok=True)
             doc = {"prec": self.prec, "seed": self.seed, "preset": self.preset,
@@ -909,20 +929,20 @@ class Kurs:
         except Exception:
             pass
 
-    # ── честные отказы ────────────────────────────────────────────────
+    # ── honest refusals ────────────────────────────────────────────────
     def validate(self) -> List[str]:
-        """Честные отказы: список ошибок конфигурации прогона."""
+        """Human-readable table of run results.: Honest refusals"""
         errs = []
         if not 30 <= self.prec <= 1000:
-            errs.append(f"--prec вне 30..1000: {self.prec}")
+            errs.append(f"--prec outside 30..1000: {self.prec}")
         if self.profile not in Kurs.PROFILES:
-            errs.append(f"неизвестный профиль: {self.profile}")
+            errs.append(f"unknown profile: {self.profile}")
         if self.recipe and self.recipe not in RECIPES:
-            errs.append(f"неизвестный рецепт: {self.recipe}")
+            errs.append(f"unknown recipe: {self.recipe}")
         return errs
 
     def select_tasks(self, registry: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Выбор задач: N | all | fast | storm | список через запятую (+рецепт)."""
+        """Task selection: N | all | fast | storm | comma-separated list (+recipe)."""
         sel = self.task_sel
         if self.recipe and not sel:
             sel = RECIPES[self.recipe]["tasks"]
@@ -941,407 +961,407 @@ class Kurs:
 
 RECIPES: Dict[str, Dict[str, Any]] = {
     "iskra":     {"preset": "quick", "profile": "fast", "tasks": "1,3,5,7,8",
-                  "description": "быстрая закалка ядра (5 задач, < 30 с)"},
+                  "description": "fast core hardening (5 tasks, < 30 s)"},
     "burja":     {"preset": "deep", "profile": "deep", "tasks": "all",
-                  "two_pass": True, "description": "ночная буря: полный прогон, prec 300, two-pass"},
+                  "two_pass": True, "description": "night storm: full run, prec 300, two-pass"},
     "smerch":    {"preset": "full", "profile": "balanced", "tasks": "7,9,10",
-                  "description": "вихревой стенд + гипердиссипация + графика"},
+                  "description": "vortex bench + hyperdissipation + graphics"},
     "gradbench": {"preset": "full", "profile": "fast", "tasks": "8,10",
-                  "description": "градовая лаборатория + графика риска"},
+                  "description": "hail laboratory + risk graphics"},
     "zond":      {"preset": "full", "profile": "fast", "tasks": "14,8,16",
-                  "description": "зонд → град → ансамбль: вертикаль атмосферы и риск"},
+                  "description": "sounding → hail → ensemble: vertical structure of the atmosphere and risk"},
     "sinoptik":  {"preset": "full", "profile": "fast", "tasks": "15,17,10",
-                  "description": "синоптик: карта + атлас вихрей + графика"},
+                  "description": "synoptician: map + vortex atlas + graphics"},
     "vedro":     {"preset": "full", "profile": "fast", "tasks": "14,16,18",
-                  "description": "ведро: зонд + ансамбль + радар (грозовой пакет)"},
+                  "description": "vedro: sounding + ensemble + radar (thunderstorm package)"},
     "sverhburja": {"preset": "full", "profile": "fast", "tasks": "14,20,16,8",
-                   "description": "сверхбуря: зонд → годограф/Bunkers → ансамбль → град"},
+                   "description": "superstorm: sounding → hodograph/Bunkers → ensemble → hail"},
 }
 
 
 # ════════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════════
-# §4b ДВИЖОК VERIFICA — реестр порогов верификации.
-#     Единственный источник истины о допусках: ни один порог в лаборатории
-#     не задаётся «на месте». Каждый порог объявлен один раз: значение,
-#     единица, тип, обоснование, источник и коэффициент ужесточения в
-#     режиме HARD. Это делает подгонку порогов структурно невозможной:
-#     изменить допуск — значит изменить задокументированное обоснование.
+# §4b ENGINE VERIFICA — verification threshold registry.
+#     The single source of truth about tolerances: no threshold in the laboratory
+#     is set "in place". Each threshold is declared once: value,
+#     unit, kind, rationale, source and the tightening factor in
+#     mode HARD. This makes threshold tuning structurally impossible:
+#     changing a tolerance means changing the documented rationale.
 # ════════════════════════════════════════════════════════════════════════
 
 class Verifica:
-    """Реестр порогов верификации с двумя режимами ужесточения.
+    """from (5) gives
 
-    Режимы:
-      * NORM — стандартные допуски (по умолчанию);
-      * HARD — ужесточённые допуски (коэффициент hard_factor из реестра),
-        плюс расширенные выборки и независимая перепроверка.
+    Verification threshold registry with two tightening modes.:
+      * NORM — Modes;
+      * HARD — standard tolerances (default) hard_factor tightened tolerances (factor,
+        from the registry)
 
-    Ключи построены как «домен.проверка». Значение Spec:
-      value      — базовое значение (или пара (lo, hi) для полос);
-      unit       — физическая единица;
+    plus extended samples and an independent recheck. Spec:
+      value      — Keys are built as "domain.check". The value (lo, hi) base value (or a pair;
+      unit       — for bands);
       kind       — "rel" | "abs" | "count" | "band" | "max" | "min";
-      rationale  — ПОЧЕМУ именно это значение (обоснование);
-      source     — библиографический источник допуска;
-      hard       — коэффициент ужесточения для режима HARD (1.0 = без change).
+      rationale  — physical unit;
+      source     — WHY exactly this value (rationale);
+      hard       — bibliographic source of the tolerance HARD (1.0 = tightening factor for the change).
     """
 
     NORM = "norm"
     HARD = "hard"
 
-    #: Спецификация порога. Хранится как dict — читаемо в дампе и легко JSON.
+    #: Threshold specification. Stored as dict — readable in a dump and easy JSON.
     T: Dict[str, Dict[str, Any]] = {
-        # ── φ-аттрактор: допуски автора (инструмент L17, thr_phi_*) ──
+        # ── φ-attractor: author tolerances (a tool L17, thr_phi_*) ──
         "phi.alg": {"value": 1e-12, "unit": "—", "kind": "max",
-                    "rationale": "остаток тождеств φ-алгебры (прил. Z.1) — "
-                                 "машинная точность double (≈2.2e-16)",
-                    "source": "L17-аудит, thr_phi_alg; прил. Z.1 монографии",
+                    "rationale": "residual of the identities φ-algebra (app. Z.1) — "
+                                 "machine precision double (≈2.2e-16)",
+                    "source": "L17-audit, thr_phi_alg; app. Z.1 monograph",
                     "hard": 0.01},
         "phi.mu": {"value": 0.01, "unit": "—", "kind": "max",
-                   "rationale": "max|μ−φ| по спектру Фибоначчи (табл. X.6); "
-                                "заявлено 6.97e-3 (приближение Фибоначчи к "
-                                "золотому сечению — физический пол ~ 7·10⁻³)",
-                   "source": "L17-аудит, thr_phi_mu", "hard": 0.75},
-        "phi.binet": {"value": 0, "unit": "нарушений", "kind": "max",
-                      "rationale": "монотонность сжатия |μ−φ| по Бине внутри "
-                                   "каждого семейства обязана быть строгой",
-                      "source": "теорема Бине; L17 thr_phi_binet", "hard": 1.0},
+                   "rationale": "max|μ−φ| by the Fibonacci spectrum (table X.6); "
+                                "stated 6.97e-3 (Fibonacci approximation of "
+                                "the golden ratio — a physical floor ~ 7·10⁻³)",
+                   "source": "L17-audit, thr_phi_mu", "hard": 0.75},
+        "phi.binet": {"value": 0, "unit": "violations", "kind": "max",
+                      "rationale": "compression monotonicity |μ−φ| by Binet within "
+                                   "of each family must be strict",
+                      "source": "Binet theorem; L17 thr_phi_binet", "hard": 1.0},
         "phi.rg": {"value": 0.02, "unit": "—", "kind": "max",
-                   "rationale": "отклонение измеренного мультипликатора RG-каскада "
-                                "от 1/φ²; заявлено 1.4e-8",
-                   "source": "прил. Д.5; L17 thr_phi_rg", "hard": 0.25},
+                   "rationale": "deviation of the measured multiplier RG-cascade "
+                                "from 1/φ²; stated 1.4e-8",
+                   "source": "app. D.5; L17 thr_phi_rg", "hard": 0.25},
         "phi.zd": {"value": 1e-9, "unit": "—", "kind": "max",
-                   "rationale": "невязка тождества «прямое ↔ редуцированное» "
-                                "условие нулевого дрейфа (теорема L17)",
+                   "rationale": "residual of the identity \"direct ↔ reduced\" "
+                                "the zero-drift condition (theorem L17)",
                    "source": "L17 thr_phi_zd", "hard": 0.01},
-        "phi.zdnosol": {"value": 6, "unit": "квадруплетов", "kind": "count_eq",
-                        "rationale": "для семейства a·b·b·c корней условия (5) нет "
-                                     "ни при каком масштабе (теорема L17-1); "
-                                     "WIN = найдено ровно 6 подтверждённых нулей",
-                        "source": "теорема L17-1; thr_phi_zdnosol", "hard": 1.0},
+        "phi.zdnosol": {"value": 6, "unit": "quadruplets", "kind": "count_eq",
+                        "rationale": "for the family a·b·b·c no roots of condition (5) "
+                                     "at any scale (theorem L17-1); "
+                                     "WIN = exactly 6 confirmed zeros were found",
+                        "source": "theorem L17-1; thr_phi_zdnosol", "hard": 1.0},
         "phi.cs0": {"value": 1e-12, "unit": "C_s²", "kind": "max",
-                    "rationale": "теорема L17-3: на x-зеркально-симметричных "
-                                 "конфигурациях числитель (8) тождественно нулевой; "
-                                 "заявлено 2.2e-18",
-                    "source": "теорема L17-3; thr_phi_cs0", "hard": 0.01},
-        "phi.csneg": {"value": 42, "unit": "сканов", "kind": "count_eq",
-                      "rationale": "нарушение симметрии даёт отрицательный поток "
-                                   "масштабного подобия во всех 42/42 сканах "
-                                   "(6 конфигураций × 7 значений t)",
-                      "source": "находка L17-4; thr_phi_csneg", "hard": 1.0},
+                    "rationale": "theorem L17-3: on x-mirror-symmetric "
+                                 "configurations the numerator (8) is identically zero; "
+                                 "stated 2.2e-18",
+                    "source": "theorem L17-3; thr_phi_cs0", "hard": 0.01},
+        "phi.csneg": {"value": 42, "unit": "scans", "kind": "count_eq",
+                      "rationale": "symmetry breaking gives a negative flux "
+                                   "scale similarity in all 42/42 scans "
+                                   "(6 configurations × 7 values t)",
+                      "source": "finding L17-4; thr_phi_csneg", "hard": 1.0},
         "phi.csctl": {"value": 1e-8, "unit": "C_s²", "kind": "min",
-                      "rationale": "контроль несимметричной пары (80,120): "
-                                   "процедура обязана давать C_s² > 0 (6.2e-3)",
-                      "source": "L17-аудит, thr_phi_csctl", "hard": 100.0},
+                      "rationale": "control of the asymmetric pair (80,120): "
+                                   "the procedure must give C_s² > 0 (6.2e-3)",
+                      "source": "L17-audit, thr_phi_csctl", "hard": 100.0},
         "phi.modes": {"value": 0.15, "unit": "—", "kind": "max",
-                      "rationale": "протокол прил. Д.4: допуск 15% на частоты мод "
+                      "rationale": "protocol of app. D.4: tolerance 15% onto the mode frequencies "
                                    "ρ(t)",
-                      "source": "прил. Д.4; thr_phi_modes", "hard": 0.5},
+                      "source": "app. D.4; thr_phi_modes", "hard": 0.5},
         "phi.d7": {"value": 0.25, "unit": "—", "kind": "max",
-                   "rationale": "цепочка (D.6b)→(D.7)→(D.8): расхождение времени "
-                                "жизни τ с заявленными 322 оборотами",
-                   "source": "прил. Г.6; thr_phi_d7", "hard": 0.5},
+                   "rationale": "chain (D.6b)→(D.7)→(D.8): a time discrepancy "
+                                "lifetime τ with the declared 322 revolutions",
+                   "source": "app. C.6; thr_phi_d7", "hard": 0.5},
         "phi.dnsyn": {"value": 0.05, "unit": "—", "kind": "max",
-                      "rationale": "синтетика протокола Д.1–Д.3: |ρ̂/φ−1| ≤ 5% "
-                                   "(заявлено 0.10%)",
-                      "source": "прил. Д; thr_phi_dnsyn", "hard": 0.5},
-        "phi.dnstg": {"value": 5, "unit": "срезов", "kind": "count_eq",
-                      "rationale": "на срезах 96³ Тейлора–Грина квадруплеты 2+/2− "
-                                   "найдены в 5/5 срезах",
-                      "source": "прил. Д; thr_phi_dnstg", "hard": 1.0},
+                      "rationale": "the synthesis of protocol D.1–D.3: |ρ̂/φ−1| ≤ 5% "
+                                   "(stated 0.10%)",
+                      "source": "app. D; thr_phi_dnsyn", "hard": 0.5},
+        "phi.dnstg": {"value": 5, "unit": "cutoffs", "kind": "count_eq",
+                      "rationale": "on the sharp cutoffs 96³ Taylor–Green quadruplets 2+/2− "
+                                   "found in 5/5 cutoffs",
+                      "source": "app. D; thr_phi_dnstg", "hard": 1.0},
         "phi.kuniv": {"value": 0.02, "unit": "—", "kind": "max",
-                      "rationale": "K_univ = α₁/(2 ln φ) ≈ 0.987 ≈ 1 — ключевое "
-                                   "утверждение §8.3 об универсальности",
-                      "source": "§8.3 монографии", "hard": 0.25},
+                      "rationale": "K_univ = α₁/(2 ln φ) ≈ 0.987 ≈ 1 — the key "
+                                   "a claim §8.3 on universality",
+                      "source": "§8.3 monograph", "hard": 0.25},
         "phi.cs2400": {"value": 0.15, "unit": "—", "kind": "max",
-                       "rationale": "C_s(2400) ≈ 0.217 против эмпирического "
-                                    "диапазона GCM/CFD 0.20…0.24 (заявлено 8%)",
-                       "source": "§8.4 монографии", "hard": 0.5},
+                       "rationale": "C_s(2400) ≈ 0.217 against the empirical "
+                                    "range GCM/CFD 0.20…0.24 (stated 8%)",
+                       "source": "§8.4 monograph", "hard": 0.5},
         "phi.gammacrit": {"value": 0.25, "unit": "—", "kind": "max",
-                          "rationale": "C_s,crit = √(λ_con/γ) ≈ 0.080 должен "
-                                       "согласовываться с измеренным C_s⁽⁰⁾",
-                          "source": "§5.4 монографии", "hard": 0.5},
-        # ── ETALON: допуски семейств формула ↔ природа ────────────────
+                          "rationale": "C_s,crit = √(λ_con/γ) ≈ 0.080 must "
+                                       "agree with the measured C_s⁽⁰⁾",
+                          "source": "§5.4 monograph", "hard": 0.5},
+        # ── ETALON: family tolerances of the formula ↔ by construction ────────────────
         "turb.cs_lilly": {"value": 1e-3, "unit": "—", "kind": "rel",
-                          "rationale": "мастер-соотношение C_s(C_K) обязано давать "
-                                       "Лилли 0.17326 при C_K=1.5 (допуск 10⁻³)",
+                          "rationale": "master relation C_s(C_K) must give "
+                                       "Lilly 0.17326 at C_K=1.5 (tolerance 10⁻³)",
                           "source": "Lilly 1967; Pope 2000", "hard": 0.1},
         "turb.ck_band": {"value": (1.45, 1.79), "unit": "—", "kind": "band",
-                         "rationale": "обзор измерений C_K: 1.62±0.17 "
+                         "rationale": "review of measurements C_K: 1.62±0.17 "
                                       "(Sreenivasan 1995)",
                          "source": "Sreenivasan 1995, Phys. Fluids 7, 2778",
                          "hard": 0.9},
         "cyc.mape_pass": {"value": 8.0, "unit": "%", "kind": "rel",
-                          "rationale": "MAPE градиентного баланса Лэмба–Озеена "
-                                       "против 12 ураганов HURDAT",
+                          "rationale": "MAPE of the Lamb gradient balance–Oseen "
+                                       "against 12 hurricanes HURDAT",
                           "source": "Atkinson–Holliday 1977; HURDAT2", "hard": 1.0},
         "cyc.mape_marginal": {"value": 15.0, "unit": "%", "kind": "rel",
-                              "rationale": "граница MARGINAL для градиентного "
-                              "баланса (агрегат MAPE; ужесточение — на уровне "
-                              "строк: cyc.row_marginal)",
+                              "rationale": "boundary MARGINAL for the gradient "
+                              "balance (aggregate MAPE; tightening — at the level of "
+                              "rows: cyc.row_marginal)",
                               "source": "Atkinson–Holliday 1977", "hard": 1.0},
         "cyc.r_log": {"value": 0.80, "unit": "—", "kind": "min",
-                      "rationale": "r(log) между предсказанием и измерением: "
-                                   "качество скейлинга, а не абсолютного сдвига",
-                      "source": "метрика лаборатории", "hard": 1.06},
-        "tor.dp_pass": {"value": 20.0, "unit": "гПа", "kind": "abs",
-                        "rationale": "Δp ядра по Бернулли против наблюдённых "
+                      "rationale": "r(log) between the prediction and the measurement: "
+                                   "the quality of the scaling, not of the absolute shift",
+                      "source": "laboratory metric", "hard": 1.06},
+        "tor.dp_pass": {"value": 20.0, "unit": "against the classical estimate", "kind": "abs",
+                        "rationale": "Δp Bernoulli cores against observed "
                                      "(DOW 1999, RaXPol 2013)",
                         "source": "DOW 1999; RaXPol 2013", "hard": 0.5},
-        "tor.dp_marginal": {"value": 45.0, "unit": "гПа", "kind": "abs",
-                            "rationale": "граница MARGINAL для Δp ядра торнадо",
+        "tor.dp_marginal": {"value": 45.0, "unit": "against the classical estimate", "kind": "abs",
+                            "rationale": "boundary MARGINAL for Δp tornado core",
                             "source": "DOW 1999", "hard": 0.5},
-        "grad.vt_band": {"value": (13.0, 15.0), "unit": "м/с", "kind": "band",
-                         "rationale": "v_t = 14√D (D в см) для градин 1 см: "
-                                      "оперативная практика градовых прогнозов",
-                         "source": "оперативная практика; метеоспутники",
+        "grad.vt_band": {"value": (13.0, 15.0), "unit": "m/s", "kind": "band",
+                         "rationale": "v_t = 14√D (D in cm) for 1-cm hailstones: "
+                                      "operational practice of hail forecasting",
+                         "source": "operational practice; weather satellites",
                          "hard": 0.5},
-        "spc.lcl_pass": {"value": 0.5, "unit": "км", "kind": "abs",
-                         "rationale": "LCL по формуле Россби 125·(T−Td): заявленный "
-                                      "оперативный допуск ±0.5 км",
+        "spc.lcl_pass": {"value": 0.5, "unit": "km", "kind": "abs",
+                         "rationale": "LCL by the Rossby formula 125·(T−Td): declared "
+                                      "operational tolerance ±0.5 km",
                          "source": "Rossby 1957; WMO", "hard": 0.5},
-        "spc.lcl_marginal": {"value": 1.0, "unit": "км", "kind": "abs",
-                             "rationale": "граница MARGINAL для LCL",
+        "spc.lcl_marginal": {"value": 1.0, "unit": "km", "kind": "abs",
+                             "rationale": "boundary MARGINAL for LCL",
                              "source": "Rossby 1957", "hard": 0.5},
         "radar.z1": {"value": 1e-9, "unit": "Z", "kind": "abs",
-                     "rationale": "Маршалл–Палмер 1948: Z(1 мм/ч) = 200",
+                     "rationale": "Marshall–Palmer 1948: Z(1 mm/h) = 200",
                      "source": "Marshall & Palmer 1948", "hard": 0.1},
         "radar.dbz200": {"value": 1e-3, "unit": "dBZ", "kind": "abs",
-                         "rationale": "dBZ(200) = 23.01 — якорь радарных таблиц",
-                         "source": "NEXRAD-практика", "hard": 0.1},
-        "radar.r40": {"value": 0.1, "unit": "мм/ч", "kind": "abs",
-                      "rationale": "R(40 dBZ) ≈ 11.5 мм/ч — радарные таблицы",
-                      "source": "NEXRAD-практика", "hard": 0.5},
+                         "rationale": "dBZ(200) = 23.01 — anchor of the radar tables",
+                         "source": "NEXRAD-practice", "hard": 0.1},
+        "radar.r40": {"value": 0.1, "unit": "mm/h", "kind": "abs",
+                      "rationale": "R(40 dBZ) ≈ 11.5 mm/h — radar tables",
+                      "source": "NEXRAD-practice", "hard": 0.5},
         "radar.z1_marginal": {"value": 1e-6, "unit": "Z", "kind": "abs",
-                              "rationale": "граница MARGINAL для якоря Z(1)=200",
+                              "rationale": "boundary MARGINAL for the anchor Z(1)=200",
                               "source": "Marshall & Palmer 1948", "hard": 0.1},
-        "radar.hail_gate": {"value": (50.0, 150.0), "unit": "мм/ч", "kind": "band",
-                            "rationale": "R_МП(55 dBZ) обязана попасть в ливневую "
-                            "полосу 50–150 мм/ч",
-                            "source": "практика NEXRAD; МП-инверсия", "hard": 1.0},
+        "radar.hail_gate": {"value": (50.0, 150.0), "unit": "mm/h", "kind": "band",
+                            "rationale": "R_MP(55 dBZ) must fall into the rain "
+                            "band 50–150 mm/h",
+                            "source": "practice NEXRAD; MP inversion", "hard": 1.0},
         "radar.dbz200_marginal": {"value": 1e-2, "unit": "dBZ", "kind": "abs",
-                                  "rationale": "граница MARGINAL для якоря "
-                                  "dBZ(200)=23.01 (округление REF)",
-                                  "source": "NEXRAD-практика", "hard": 0.1},
-        "radar.r40_marginal": {"value": 0.5, "unit": "мм/ч", "kind": "abs",
-                               "rationale": "граница MARGINAL для R(40 dBZ)",
-                               "source": "NEXRAD-практика", "hard": 0.5},
+                                  "rationale": "boundary MARGINAL for the anchor "
+                                  "dBZ(200)=23.01 (rounding REF)",
+                                  "source": "NEXRAD-practice", "hard": 0.1},
+        "radar.r40_marginal": {"value": 0.5, "unit": "mm/h", "kind": "abs",
+                               "rationale": "boundary MARGINAL for R(40 dBZ)",
+                               "source": "NEXRAD-practice", "hard": 0.5},
         "radar.wsr_rel_pass": {"value": 0.10, "unit": "—", "kind": "rel",
-                               "rationale": "спарринг МП-1948 против WSR-88D: "
-                               "разные измеренные ансамбли капель",
+                               "rationale": "MP-1948 sparring against WSR-88D: "
+                               "different measured droplet ensembles",
                                "source": "Fulton et al. 1998", "hard": 1.0},
         "radar.wsr_rel_marginal": {"value": 0.20, "unit": "—", "kind": "rel",
-                                   "rationale": "граница MARGINAL для спарринга "
-                                   "Z–R связей",
+                                   "rationale": "boundary MARGINAL for sparring "
+                                   "Z–R relations",
                                    "source": "Fulton et al. 1998", "hard": 1.0},
         "turb.cs_lilly_marginal": {"value": 1e-2, "unit": "—", "kind": "rel",
-                                   "rationale": "граница MARGINAL для тождества "
-                                   "(4.4) монографии",
+                                   "rationale": "boundary MARGINAL for the identity "
+                                   "(4.4) monograph",
                                    "source": "Lilly 1967; Pope 2000", "hard": 0.5},
         "turb.canon_band": {"value": (1.4, 1.7), "unit": "—", "kind": "band",
-                            "rationale": "канонический разброс C_K полевых/DNS "
-                            "измерений; мастер-конвенция C_K=1.5 внутри",
+                            "rationale": "canonical spread C_K field/DNS "
+                            "measurements; master convention C_K=1.5 inside",
                             "source": "Sreenivasan 1995; Pope 2000", "hard": 0.85},
         "turb.dns_kaneda": {"value": (1.57, 1.67), "unit": "—", "kind": "band",
-                            "rationale": "DNS-обзор: C_K = 1.62±0.05 — полоса "
-                            "независимой кампании, не подгоняется",
+                            "rationale": "DNS-review: C_K = 1.62±0.05 — band "
+                            "an independent campaign, not tuned",
                             "source": "Kaneda et al. 2003", "hard": 1.0},
         "turb.dns_donzis": {"value": (1.42, 1.74), "unit": "—", "kind": "band",
-                            "rationale": "DNS-обзор: C_K = 1.58±0.16 — широкая "
-                            "полоса второй кампании",
+                            "rationale": "DNS-review: C_K = 1.58±0.16 — wide "
+                            "the band of the second campaign",
                             "source": "Donzis et al. 2008", "hard": 1.0},
         "turb.dns_rel": {"value": 0.10, "unit": "—", "kind": "rel",
-                         "rationale": "отклонение мастер-конвенции C_K=1.5 от "
-                         "центра DNS-кампании; допуск = межкампанейный разброс",
-                         "source": "метрика лаборатории", "hard": 1.0},
+                         "rationale": "deviation of the master convention C_K=1.5 from "
+                         "center DNS-campaign; tolerance = inter-campaign spread",
+                         "source": "laboratory metric", "hard": 1.0},
         "turb.dns_rel_marginal": {"value": 0.15, "unit": "—", "kind": "rel",
-                                  "rationale": "граница MARGINAL для DNS-отклонения",
-                                  "source": "метрика лаборатории", "hard": 1.0},
+                                  "rationale": "boundary MARGINAL for DNS-deviation",
+                                  "source": "laboratory metric", "hard": 1.0},
         "cyc.row_pass": {"value": 0.12, "unit": "—", "kind": "rel",
-                         "rationale": "допуск на шторм: реальный разброс "
-                         "wind-pressure связей ~10–15%",
+                         "rationale": "storm tolerance: the real spread "
+                         "wind-pressure relations ~10–15%",
                          "source": "Atkinson–Holliday 1977; HURDAT2", "hard": 1.0},
         "cyc.row_marginal": {"value": 0.25, "unit": "—", "kind": "rel",
-                             "rationale": "граница MARGINAL на шторм (переходные "
-                             "циклы вроде Сэнди)",
+                             "rationale": "boundary MARGINAL for storms (transitional "
+                             "cyclones like Sandy)",
                              "source": "Atkinson–Holliday 1977", "hard": 1.0},
         "grad.vt_rel_pass": {"value": 0.10, "unit": "—", "kind": "rel",
-                             "rationale": "v_t = 14√D против оценки 1970 г.: "
-                             "измерение косвенное (105 mph)",
-                             "source": "Коффивилл 1970; оперативная практика",
+                             "rationale": "v_t = 14√D against the 1970 estimate: "
+                             "the measurement is indirect (105 mph)",
+                             "source": "Coffiville 1970; operational practice",
                              "hard": 1.0},
         "grad.vt_rel_marginal": {"value": 0.20, "unit": "—", "kind": "rel",
-                                 "rationale": "граница MARGINAL для v_t-теста",
-                                 "source": "метрика лаборатории", "hard": 1.0},
-        "grad.lopast_band": {"value": (0.15, 0.60), "unit": "доля", "kind": "band",
-                             "rationale": "крупные градины лопастные: масса "
-                             "15–60% монолитной сферы",
-                             "source": "учебник метеорологии; NWS", "hard": 1.0},
+                                 "rationale": "boundary MARGINAL for v_t-test",
+                                 "source": "laboratory metric", "hard": 1.0},
+        "grad.lopast_band": {"value": (0.15, 0.60), "unit": "share", "kind": "band",
+                             "rationale": "large hailstones are lobed: mass "
+                             "15–60% of a monolithic sphere",
+                             "source": "a meteorology textbook; NWS", "hard": 1.0},
         "spc.es_pass": {"value": 0.02, "unit": "—", "kind": "rel",
-                        "rationale": "Магнус–Тетенс (Bolton 1980) заявлен с "
-                        "точностью ~2% на диапазоне −10..15 °C",
+                        "rationale": "Magnus–Tetens (Bolton 1980) declared with "
+                        "precision ~2% on the range −10..15 °C",
                         "source": "Bolton 1980; WMO", "hard": 1.0},
         "spc.es_marginal": {"value": 0.05, "unit": "—", "kind": "rel",
-                            "rationale": "граница MARGINAL для якорей e_s",
+                            "rationale": "boundary MARGINAL for anchors e_s",
                             "source": "Bolton 1980", "hard": 1.0},
-        "spc.cape_band": {"value": (2450.0, 6500.0), "unit": "Дж/кг", "kind": "band",
-                          "rationale": "документированный sbCAPE 3500–5000 "
-                          "±30% (полоса допуска реконструкции)",
+        "spc.cape_band": {"value": (2450.0, 6500.0), "unit": "J/kg", "kind": "band",
+                          "rationale": "documented sbCAPE 3500–5000 "
+                          "±30% (reconstruction tolerance band)",
                           "source": "Edwards 2002; NWS OUN", "hard": 1.0},
         "kvant.v1_b": {"value": 1e-50, "unit": "—", "kind": "max",
-                       "rationale": "b·(4π+2√3)−1 обязано быть машинным нулём "
-                       "на Decimal",
-                       "source": "(4.2) монографии", "hard": 0.1},
+                       "rationale": "b·(4π+2√3)−1 must be machine zero "
+                       "on Decimal",
+                       "source": "(4.2) monograph", "hard": 0.1},
         "kvant.v2_theta": {"value": 1e-40, "unit": "—", "kind": "max",
-                           "rationale": "|sin(θ_b)−b|/b: ряд Тейлора TSIFRA "
-                           "сходится к машинному нулю",
-                           "source": "(4.3) монографии", "hard": 0.1},
+                           "rationale": "|sin(θ_b)−b|/b: Taylor series TSIFRA "
+                           "converges to machine zero",
+                           "source": "(4.3) monograph", "hard": 0.1},
         "kvant.v3_master": {"value": 1e-9, "unit": "—", "kind": "max",
-                            "rationale": "C_s(1.5) против 0.1732659558297: "
-                            "относительное отклонение",
-                            "source": "(4.4) монографии; Lilly 1967", "hard": 0.1},
+                            "rationale": "C_s(1.5) against 0.1732659558297: "
+                            "relative deviation",
+                            "source": "(4.4) monograph; Lilly 1967", "hard": 0.1},
         "kvant.v4_inverse": {"value": 1e-25, "unit": "—", "kind": "max",
-                             "rationale": "обратная задача C_K(C_s) возвращает "
-                             "1.5 с точностью Decimal",
-                             "source": "(4.5) монографии", "hard": 0.1},
+                             "rationale": "inverse problem C_K(C_s) returns "
+                             "1.5 with precision Decimal",
+                             "source": "(4.5) monograph", "hard": 0.1},
         "kvant.v5_box": {"value": 2.5e-2, "unit": "—", "kind": "max",
-                         "rationale": "прямоугольный фильтр: расхождение с "
-                         "эталоном 0.15714 — конвенция хвоста интеграла",
-                         "source": "таблица 4.1 монографии", "hard": 0.8},
+                         "rationale": "box filter: disagreement with the "
+                         "the reference 0.15714 — the tail convention of the integral",
+                         "source": "Table 4.1 of the monograph", "hard": 0.8},
         "kvant.v9_rotation": {"value": 1e-12, "unit": "—", "kind": "max",
-                              "rationale": "нейтральность поворота моста-b: "
-                              "дрейф |u'²/u²−1| на 1000 случайных пар",
-                              "source": "§5 монографии", "hard": 0.1},
+                              "rationale": "rotation neutrality of the bridge-b: "
+                              "drift |u'²/u²−1| over 1000 random pairs",
+                              "source": "§5 monograph", "hard": 0.1},
         "volna.v5_filters": {"value": 1e-4, "unit": "—", "kind": "max",
-                             "rationale": "срез/гаусс против замкнутых формул "
-                             "таблицы 4.1",
-                             "source": "таблица 4.1 монографии", "hard": 0.5},
+                             "rationale": "sharp/gaussian against closed forms "
+                             "tables 4.1",
+                             "source": "Table 4.1 of the monograph", "hard": 0.5},
         "volna.v6_pao": {"value": 1e-8, "unit": "—", "kind": "max",
-                         "rationale": "численная квадратура обязана воспроизвести "
+                         "rationale": "the numerical quadrature must reproduce "
                          "2ν∫k²E_Pao dk = ε",
-                         "source": "(6.2) монографии; Pao 1965", "hard": 0.1},
+                         "source": "(6.2) monograph; Pao 1965", "hard": 0.1},
         "volna.v7_slope": {"value": (-7.6, -6.4), "unit": "—", "kind": "band",
-                           "rationale": "визкий хвост E(k) спектра Гейзенберга: "
-                           "документированный наклон −7",
-                           "source": "Heisenberg 1948; (7.x) монографии",
+                           "rationale": "high tail E(k) of the Heisenberg spectrum: "
+                           "documented slope −7",
+                           "source": "Heisenberg 1948; (7.x) monograph",
                            "hard": 0.7},
         "volna.v7_ck": {"value": 0.02, "unit": "—", "kind": "abs",
-                        "rationale": "самосогласованная C_K решения Гейзенберга "
-                        "обязана вернуться к 1.4997",
-                        "source": "§7 монографии", "hard": 0.5},
+                        "rationale": "self-consistent C_K Heisenberg solutions "
+                        "must return to 1.4997",
+                        "source": "§7 monograph", "hard": 0.5},
         "volna.v8_beta": {"value": 2e-4, "unit": "—", "kind": "rel",
-                          "rationale": "β_b(1) против REF 2.8948 (таблица 12.3)",
-                          "source": "таблица 12.3 монографии", "hard": 0.5},
+                          "rationale": "β_b(1) against REF 2.8948 (table 12.3)",
+                          "source": "Table 12.3 of the monograph", "hard": 0.5},
         "volna.v8_xstar": {"value": 2e-3, "unit": "—", "kind": "rel",
-                           "rationale": "x*(1) против REF 0.2399 (таблица 12.3)",
-                           "source": "таблица 12.3 монографии", "hard": 0.5},
+                           "rationale": "x*(1) against REF 0.2399 (table 12.3)",
+                           "source": "Table 12.3 of the monograph", "hard": 0.5},
         "volna.v13_xdev": {"value": 10.0, "unit": "%", "kind": "max",
-                           "rationale": "тренд x*(b) против REF_XSTAR "
-                           "(таблица 12.3) — допускается до 10%",
-                           "source": "таблица 12.3 монографии", "hard": 1.0},
+                           "rationale": "trend x*(b) against REF_XSTAR "
+                           "(table 12.3) — allowed up to 10%",
+                           "source": "Table 12.3 of the monograph", "hard": 1.0},
         "volna.kd_eta_rel": {"value": 0.15, "unit": "—", "kind": "rel",
-                             "rationale": "k_d·η_b против REF_KD: расхождение "
-                             "x*(b) и k_d·η_b на 4–11% обсуждается в монографии",
-                             "source": "§12 монографии; p5_bfamily", "hard": 0.7},
+                             "rationale": "k_d·η_b against REF_KD: discrepancy "
+                             "x*(b) and k_d·η_b on 4–11% discussed in the monograph",
+                             "source": "§12 monograph; p5_bfamily", "hard": 0.7},
         "volna.v7_conv": {"value": 1e-6, "unit": "—", "kind": "rel",
-                          "rationale": "решатель Гейзенберга обязан сходиться: "
-                          "max|ΔE|/E < rtol на последней итерации",
-                          "source": "§7 монографии",
+                          "rationale": "the Heisenberg solver must converge: "
+                          "max|ΔE|/E < rtol on the last iteration",
+                          "source": "§7 monograph",
                           "hard": 0.5},
         "vikhr.v10_asym": {"value": 1e-9, "unit": "—", "kind": "max",
-                           "rationale": "дальняя асимптотика Лэмба–Озеена 1/r: "
-                           "контроль произведения v·r",
-                           "source": "Lamb 1932; Озеен 1912", "hard": 0.1},
-        "vikhr.v10_rankine": {"value": 0.01, "unit": "м/с", "kind": "max",
-                              "rationale": "стык Ренкина: |v_out−v_in| на границе "
-                              "ядра обязан быть плавным; величина ~O(Δr·d v/dr) — "
-                              "артефакт фиксированного шага 1e-4, ужесточать без "
-                              "измельчения шага бессмысленно (hard = 1)",
+                           "rationale": "far asymptotics of Lamb–Oseen 1/r: "
+                           "product control v·r",
+                           "source": "Lamb 1932; Oseen 1912", "hard": 0.1},
+        "vikhr.v10_rankine": {"value": 0.01, "unit": "m/s", "kind": "max",
+                              "rationale": "Rankine junction: |v_out−v_in| at the boundary "
+                              "of the core must be smooth; quantity ~O(Δr·d v/dr) — "
+                              "fixed-step artifact 1e-4, tighten without "
+                              "step refinement is meaningless (hard = 1)",
                               "source": "Rankine 1871", "hard": 1.0},
-        # ── b-семейство: реальные данные p5_regularity.json ────────────
+        # ── b-family: real data p5_regularity.json ────────────
         "reg.eta_rel": {"value": 1e-9, "unit": "—", "kind": "rel",
-                        "rationale": "η_b = (ν³/ε)^{1/(6b−2)} — масштаб "
-                                     "гипердиссипации: пересчёт из измеренного ε",
+                        "rationale": "η_b = (ν³/ε)^{1/(6b−2)} — scale "
+                                     "hyperdissipation: recomputation from the measured ε",
                         "source": "results/p5_regularity.json", "hard": 0.1},
         "reg.ibkm_rel": {"value": 0.05, "unit": "—", "kind": "rel",
-                        "rationale": "расхождение I_BKM_T между сетками 48³ и "
-                                     "96³ — честная граница точности протокола",
+                        "rationale": "discrepancy I_BKM_T between grids 48³ and "
+                                     "96³ — the honest precision boundary of the protocol",
                         "source": "reference/p5b_resolution_96.json", "hard": 0.5},
         "reg.beta_rel": {"value": 2e-4, "unit": "—", "kind": "rel",
-                         "rationale": "β_b(b_pow) из (C_K·Γ(2/3))^{3/2} против "
-                                      "запиненного значения",
+                         "rationale": "β_b(b_pow) of (C_K·Γ(2/3))^{3/2} against "
+                                      "pinned value",
                          "source": "results/p5_regularity.json", "hard": 0.1},
         "reg.xstar_rel": {"value": 2e-3, "unit": "—", "kind": "rel",
-                          "rationale": "x*(b_pow) — теоретический максимум "
-                                       "диссипативной функции",
+                          "rationale": "x*(b_pow) — theoretical maximum "
+                                       "dissipation function",
                           "source": "results/p5_regularity.json", "hard": 0.1},
         "reg.kd_eta_rel": {"value": 0.15, "unit": "—", "kind": "rel",
-                           "rationale": "k_d·η_b против x*_theory: заявленные "
-                                        "4.3…11.1% (расхождение теории и измерения)",
+                           "rationale": "k_d·η_b against x*_theory: declared "
+                                        "4.3…11.1% (the theory-measurement discrepancy)",
                            "source": "reference/p5_bfamily.csv", "hard": 0.6},
         "reg.energy_balance_rel": {"value": 1e-3, "unit": "—", "kind": "rel",
-                                   "rationale": "невязка баланса энергии при "
-                                                "b-протоколе (проверка сходимости)",
+                                   "rationale": "energy-balance residual at "
+                                                "b-protocol (convergence check)",
                                    "source": "p5_regularity.json: "
                                              "self_verification", "hard": 0.5},
         "reg.enstrophy_balance_rel": {"value": 1e-2, "unit": "—", "kind": "rel",
-                                      "rationale": "невязка баланса энстрофии",
+                                      "rationale": "enstrophy-balance residual",
                                       "source": "p5_regularity.json: "
                                                 "self_verification", "hard": 0.5},
         "reg.divfree_res": {"value": 1e-9, "unit": "—", "kind": "max",
-                            "rationale": "остаток div-free проекции: 1.26e-12",
+                            "rationale": "residual div-free of the projection: 1.26e-12",
                             "source": "p5_regularity.json: "
                                       "self_verification", "hard": 0.1},
         "reg.rotation_energy_rel": {"value": 5e-3, "unit": "—", "kind": "rel",
-                                     "rationale": "b-поворот на θ_b = arcsin(b) "
-                                                  "нейтрален по энергии (E_A vs E_B)",
+                                     "rationale": "b-a rotation by θ_b = arcsin(b) "
+                                                  "energy-neutral (E_A vs E_B)",
                                      "source": "p5_regularity.json: run_A/run_B",
                                      "hard": 0.3},
         "reg.convergence_rel": {"value": 1e-3, "unit": "—", "kind": "rel",
-                                "rationale": "сходимость 48³ → 96³ по E_final "
-                                             "(заявлено 3.06e-5)",
+                                "rationale": "convergence 48³ → 96³ by E_final "
+                                             "(stated 3.06e-5)",
                                 "source": "reference/p5b_resolution_96.json",
                                 "hard": 0.1},
-        # ── аудит и баланс ─────────────────────────────────────────────
+        # ── audit and balance ─────────────────────────────────────────────
         "audit.score_min": {"value": 60.0, "unit": "/100", "kind": "min",
-                            "rationale": "интегральный счёт лаборатории: ниже 60 "
-                                         "лаборатория не подтверждает свои формулы",
-                            "source": "политика качества ACLL", "hard": 1.25},
-        "audit.grounding_min": {"value": 0.50, "unit": "доля", "kind": "min",
-                                "rationale": "доля утверждений, заземлённых на "
-                                             "РЕАЛЬНЫЕ измеренные данные",
-                                "source": "политика качества ACLL", "hard": 1.3},
-        "audit.provenance_min": {"value": 1.0, "unit": "доля", "kind": "min",
-                                 "rationale": "доля утверждений с библиографическим "
-                                              "источником (аудит без "
-                                              "провенанса = провал)",
-                                 "source": "политика качества ACLL", "hard": 1.0},
-        "balance.entropy_min": {"value": 0.70, "unit": "норм. энтропия", "kind": "min",
-                                "rationale": "равномерность доказательств по семьям: "
-                                             "перекос = систематическая слепота",
-                                "source": "политика качества ACLL", "hard": 1.1},
+                            "rationale": "integral score of the laboratory: below 60 "
+                                         "the laboratory does not endorse its formulas",
+                            "source": "quality policy ACLL", "hard": 1.25},
+        "audit.grounding_min": {"value": 0.50, "unit": "share", "kind": "min",
+                                "rationale": "share of claims grounded on "
+                                             "REAL measured data",
+                                "source": "quality policy ACLL", "hard": 1.3},
+        "audit.provenance_min": {"value": 1.0, "unit": "share", "kind": "min",
+                                 "rationale": "share of claims with bibliographic "
+                                              "source (audit without "
+                                              "provenance = failure)",
+                                 "source": "quality policy ACLL", "hard": 1.0},
+        "balance.entropy_min": {"value": 0.70, "unit": "norm. entropy", "kind": "min",
+                                "rationale": "evenness of evidence across families: "
+                                             "skew = systematic blindness",
+                                "source": "quality policy ACLL", "hard": 1.1},
         "balance.fisher_alpha": {"value": 0.05, "unit": "p", "kind": "max",
-                                 "rationale": "уровень значимости объединённой "
-                                              "статистики (метод Фишера)",
-                                 "source": "метод Фишера (1925)", "hard": 0.5},
+                                 "rationale": "significance level of the combined "
+                                              "statistics (Fisher's method)",
+                                 "source": "Fisher's method (1925)", "hard": 0.5},
     }
 
     @staticmethod
     def spec(key: str) -> Dict[str, Any]:
-        """Спецификация порога; неизвестный ключ — честная ошибка."""
+        """Spectral cutoff; Threshold specification"""
         if key not in Verifica.T:
-            raise KeyError(f"неизвестный порог верификации: {key!r}")
+            raise KeyError(f"unknown verification threshold: {key!r}")
         return Verifica.T[key]
 
     @staticmethod
     def limit(key: str, mode: str = NORM) -> float:
-        """Допуск в численном виде с учётом режима (NORM/HARD).
+        """Tolerance in numeric form given the mode (NORM/HARD).
 
-        Для "band" возвращается пара; для "count_eq" — целое ожидаемое число.
-        Конвенция коэффициента hard: rel/abs — множитель допуска (f<1
-        ужесточает); max — множитель верхней границы (f<1 ужесточает);
-        min — множитель нижней границы (f>1 ужесточает); band — множитель
-        полуширины; count_eq — не меняется.
+        For "band" returns the pair; for "count_eq" — integer expected value.
+        Coefficient convention hard: rel/abs — tolerance multiplier (f<1
+        tightens); max — upper-bound multiplier (f<1 tightens);
+        min — lower-bound multiplier (f>1 tightens); band — multiplier
+        half-widths; count_eq — unchanged.
         """
         sp = Verifica.spec(key)
         val = sp["value"]
@@ -1350,42 +1370,42 @@ class Verifica:
             if f == 1.0:
                 return val
             if isinstance(val, tuple):
-                # сузить полосу вокруг её центра
+                # narrow the band around its center
                 c = 0.5 * (val[0] + val[1])
                 h = 0.5 * (val[1] - val[0]) * f
                 val = (c - h, c + h)
             else:
-                # rel/abs — множитель допуска (f<1 ужесточает);
-                # max — верхняя граница вниз (f<1 ужесточает);
-                # min — нижняя граница вверх (f>1 ужесточает);
-                # count_eq — не меняется (считается целым).
+                # rel/abs — tolerance multiplier (f<1 tightens);
+                # max — the upper bound downward (f<1 tightens);
+                # min — the lower bound upward (f>1 tightens);
+                # count_eq — does not change (treated as an integer).
                 if sp["kind"] != "count_eq":
                     val = val * f
         return val
 
     @staticmethod
     def unit(key: str) -> str:
-        """Единица измерения порога."""
+        """Unit of the threshold."""
         return str(Verifica.spec(key).get("unit", "—"))
 
     @staticmethod
     def rationale(key: str) -> str:
-        """Обоснование порога (одной строкой) — для отчётов."""
+        """Threshold rationale (one line) — for reports."""
         return str(Verifica.spec(key).get("rationale", ""))
 
     @staticmethod
     def source(key: str) -> str:
-        """Источник порога — для отчётов."""
+        """Threshold source — for reports."""
         return str(Verifica.spec(key).get("source", ""))
 
     @staticmethod
     def judge(key: str, measured: float, mode: str = NORM) -> Dict[str, Any]:
-        """Проверить измеренное значение против порога.
+        """Check a measured value against a threshold.
 
-        Возвращает {verdict: PASS|MARGINAL|FAIL, detail, limit, unit,
-        rationale, source}. Логика по kind:
-          rel/max — «меньше лучше»;  min — «больше лучше»;
-          band — попадание внутрь;  count_eq — точное равенство.
+        Returns {verdict: PASS|MARGINAL|FAIL, detail, limit, unit,
+        rationale, source}. Logic by kind:
+          rel/max — «smaller is better";  min — «larger is better";
+          band — containment within;  count_eq — exact equality.
         """
         sp = Verifica.spec(key)
         kind = sp["kind"]
@@ -1397,7 +1417,7 @@ class Verifica:
             verdict = "PASS" if ok else "FAIL"
         elif kind == "count_eq":
             ok = int(round(measured)) == int(round(lim))
-            detail = f"{int(round(measured))} (ожидалось {int(round(lim))})"
+            detail = f"{int(round(measured))} (expected {int(round(lim))})"
             verdict = "PASS" if ok else "FAIL"
         elif kind == "min":
             ok = measured >= lim
@@ -1421,7 +1441,7 @@ class Verifica:
 
     @staticmethod
     def catalogue(mode: str = NORM) -> List[Dict[str, Any]]:
-        """Полный каталог порогов (для --doctor и для отчёта аудита)."""
+        """Full threshold catalog (for --doctor and for the audit report)."""
         out = []
         for k in sorted(Verifica.T):
             sp = Verifica.T[k]
@@ -1435,18 +1455,18 @@ class Verifica:
 
     @staticmethod
     def summary(mode: str = NORM) -> str:
-        """Однострочная сводка реестра для doctor-режима.
+        """One-line registry summary for doctor-mode.
 
-        В HARD — сверка множеств: каждый ключ с hard ≠ 1 (кроме count_eq)
-        обязан изменить предел, и ни один ключ с hard == 1 не имеет права
-        измениться. Тихий пропуск ужесточения и ложное изменение
-        (шум округления band) становятся видимыми вместе с ключами.
+        In HARD — set cross-check: every key with hard ≠ 1 (except count_eq)
+        must change the limit, and no key with hard == 1 is allowed
+        to change. A silent skip of tightening and a false change
+        (rounding noise band) become visible together with the keys.
         """
         n = len(Verifica.T)
         changed = {k for k in Verifica.T
                    if Verifica.limit(k, mode) != Verifica.T[k]["value"]}
-        line = (f"{n} порогов · ужесточено в {mode}: {len(changed)} · "
-                f"режим={mode.upper()}")
+        line = (f"{n} thresholds · tightened in {mode}: {len(changed)} · "
+                f"mode={mode.upper()}")
         if mode == Verifica.HARD:
             expect = {k for k in Verifica.T
                       if float(Verifica.T[k].get("hard", 1.0)) != 1.0
@@ -1456,40 +1476,40 @@ class Verifica:
             if missing or extra:
                 parts = []
                 if missing:
-                    parts.append("не ужесточились: " + ", ".join(missing[:4]))
+                    parts.append("did not tighten: " + ", ".join(missing[:4]))
                 if extra:
-                    parts.append("лишние: " + ", ".join(extra[:4]))
-                line += (f" · ОШИБКА ПАРИТЕТА: ожидалось {len(expect)}, "
-                         f"изменилось {len(changed)} ({'; '.join(parts)})")
+                    parts.append("extra: " + ", ".join(extra[:4]))
+                line += (f" · PARITY ERROR: expected {len(expect)}, "
+                         f"changed {len(changed)} ({'; '.join(parts)})")
         return line
 
-# §5 ДВИЖОК KVANT — константный. b = 1/(4π+2√3), θ_b, мастер-соотношение
-#    C_s(C_K), семейство фильтров (P1), обратная задача C_K(C_s).
+# §5 ENGINE KVANT — constant-based. b = 1/(4π+2√3), θ_b, master relation
+#    C_s(C_K), filter family (P1), inverse problem C_K(C_s).
 # ════════════════════════════════════════════════════════════════════════
 
 class Kvant:
-    """Константный движок: тройка {b, C_K, C_s} — точка сопряжения (4.5.4)."""
+    """Constants engine: triplet {b, C_K, C_s} — coupling point (4.5.4)."""
 
     REF_CK = Decimal("1.5")
-    REF_CS = Decimal("0.17327")          # (4.4) монографии
-    LILLY_CS = 0.17326                    # Лилли 1966–1967
-    LILLY_DEV = 6e-6                      # отклонение от 0.17327
+    REF_CS = Decimal("0.17327")          # (4.4) monograph
+    LILLY_CS = 0.17326                    # Lilly 1966–1967
+    LILLY_DEV = 6e-6                      # deviation from 0.17327
 
     @staticmethod
     def b_value(digits: int = 50) -> Decimal:
-        """b = 1/(4π+2√3) на digits знаков (кэш TSIFRA)."""
+        """b = 1/(4π+2√3) on digits digits (cached TSIFRA)."""
         return Tsifra.consts(digits)["b"]
 
     @staticmethod
     def theta_b(digits: int = 50) -> Dict[str, Decimal]:
-        """Тройка {b, θ_b, cos θ_b} на digits знаков."""
+        """constants and digit records. {b, θ_b, cos θ_b} on digits Triplet"""
         c = Tsifra.consts(digits)
         return {"b": c["b"], "theta_b": c["theta_b"], "cos_b": c["cos_theta_b"]}
 
     @staticmethod
     def master_table(digits: int = 50,
                      cks: Optional[List[float]] = None) -> List[Dict[str, Any]]:
-        """Таблица C_s(C_K) для сетки C_K + отклонение от Лилли."""
+        """Table 4. C_s(C_K) three filters against the monograph references. C_K + Table"""
         cks = cks or [1.40, 1.44, 1.50, 1.52, 1.62, 1.77, 2.00]
         rows = []
         for ck in cks:
@@ -1501,7 +1521,7 @@ class Kvant:
 
     @staticmethod
     def identity_check(digits: int = 50) -> Dict[str, Any]:
-        """C_K = 1.50 → C_s = 0.17327 (4.4); Лилли 0.17326 (6·10⁻⁶)."""
+        """C_K = 1.50 → C_s = 0.17327 (4.4); Lilly 0.17326 (6·10⁻⁶)."""
         cs = Tsifra.master_cs(Kvant.REF_CK, digits)
         dev_ref = abs(cs - Decimal("0.17326"))
         return {"C_s": float(cs), "C_s_prec_str": str(cs)[:digits],
@@ -1511,33 +1531,33 @@ class Kvant:
 
     @staticmethod
     def inverse_check(digits: int = 50) -> Dict[str, Any]:
-        """Обратная задача: C_K из C_s на digits знаков (гейт V4)."""
+        """Inverse problem: C_K of C_s on digits digits (gate V4)."""
         cs = Tsifra.master_cs(Kvant.REF_CK, digits)
         ck_back = Tsifra.inverse_CK(cs, digits)
         return {"C_s": float(cs), "C_K_back": float(ck_back),
                 "err": float(abs(ck_back - Kvant.REF_CK))}
 
-    # ── семейство фильтров (Таблица 4.1, протокол P1) ─────────────────
+    # ── filter family (Table 4.1, protocol P1) ─────────────────
     @staticmethod
     def filter_spectral(C_K: float = 1.5) -> float:
-        """Спектральный срез k_c = π/Δ: C_s = 1/(π(3C_K/2)^{3/4})."""
+        """Pao, Heisenberg, the hyperfamily. k_c = π/Δ: C_s = 1/(π(3C_K/2)^{3/4})."""
         return float(Tsifra.master_cs(Decimal(str(C_K)), 60))
 
     @staticmethod
     def filter_gaussian_closed(C_K: float = 1.5) -> float:
-        """Гауссов exp(−k²Δ²/24): C_s = (C_KΓ(2/3)12^{2/3})^{−3/4} (4.5)."""
+        """Gaussian exp(−k²Δ²/24): C_s = (C_KΓ(2/3)12^{2/3})^{−3/4} (4.5)."""
         G = Tsifra.gamma_2_3(60)
         v = Decimal(str(C_K)) * G * Decimal(12) ** (Decimal(2) / Decimal(3))
         return float(Decimal(1) / v ** (Decimal(3) / Decimal(4)))
 
     @staticmethod
     def filter_box_numeric(C_K: float = 1.5, n: int = 60001) -> float:
-        """Прямоугольный sinc(kΔ/2): численное квадрирование sinc² (4.5).
+        """Rectangular sinc(kΔ/2): numerical quadrature sinc² (4.5).
         ⟨|S̄|²⟩ = 2C_Kε^{2/3}Δ^{−4/3}·2^{4/3}·I, I = ∫₀^∞ y^{1/3}sinc²(y)dy;
-        C_s = 1/((2^{7/3}·C_K·I)^{3/4}). Хвост: (sin y/y)² → 1/(2y²) в среднем,
-        поэтому I_tail = (3/4)·b^{−2/3} (асимптотически точно).
-        Эталон монографии 0.15714 соответствует усечённой квадратуре; наша
-        конвенция с хвостом даёт 0.1546 — расхождение фиксируется открыто."""
+        C_s = 1/((2^{7/3}·C_K·I)^{3/4}). Tail: (sin y/y)² → 1/(2y²) on average,
+        therefore I_tail = (3/4)·b^{−2/3} (asymptotically exact).
+        The monograph reference 0.15714 corresponds to the truncated quadrature; our
+        convention with the tail gives 0.1546 — the discrepancy is recorded openly."""
         def f(y: float) -> float:
             if y < 1e-12:
                 return 0.0
@@ -1557,54 +1577,54 @@ class Kvant:
 
     @staticmethod
     def filter_table(C_K: float = 1.5) -> List[Dict[str, Any]]:
-        """Таблица 4.1: три фильтра против эталонов монографии."""
+        """Counters by audit verdicts and by severity.1: Table 12."""
         return [
-            {"filter": "спектральный срез k_c = π/Δ", "formula": "1/(π(3C_K/2)^{3/4})",
+            {"filter": "spectral cutoff k_c = π/Δ", "formula": "1/(π(3C_K/2)^{3/4})",
              "value": Kvant.filter_spectral(C_K), "ref": 0.17327},
-            {"filter": "гауссов exp(−k²Δ²/24)", "formula": "(C_KΓ(2/3)12^{2/3})^{−3/4}",
+            {"filter": "Gaussian exp(−k²Δ²/24)", "formula": "(C_KΓ(2/3)12^{2/3})^{−3/4}",
              "value": Kvant.filter_gaussian_closed(C_K), "ref": 0.16967},
-            {"filter": "прямоугольный sinc(kΔ/2)", "formula": "численно, val^{−3/4}",
+            {"filter": "rectangular sinc(kΔ/2)", "formula": "numerically, val^{−3/4}",
              "value": Kvant.filter_box_numeric(C_K), "ref": 0.15714},
         ]
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §6 ДВИЖОК VOLNA — спектральный. K41, Пао (точная нормировка диссипации),
-#    Гейзенберг (численное решение баланса), ⟨|S̄|²⟩, C_s(Δ/η),
-#    гипердиссипативное семейство η_b/β_b/x*(b) (12.4).
+# §6 ENGINE VOLNA — spectral. K41, Pao (exact dissipation normalization),
+#    Heisenberg (numerical balance solution), ⟨|S̄|²⟩, C_s(Δ/η),
+#    hyperdissipative family η_b/β_b/x*(b) (12.4).
 # ════════════════════════════════════════════════════════════════════════
 
 class Volna:
-    """Спектральный движок: E(k), Пао, Гейзенберг, гиперсемейство."""
+    """Save the current canvas to: E(k), Spectral engine"""
 
-    REF_BETA = 2.8948            # β_b при b=1 = (C_KΓ(2/3))^{3/2}, таблица 12.3
+    REF_BETA = 2.8948            # β_b at b=1 = (C_KΓ(2/3))^{3/2}, table 12.3
     REF_XSTAR = {1: 0.2399, 1.25: 0.5169, 1.5: 0.7083, 2.0: 0.9187}
-    # REF_KD: измеренные k_d·η_b из p5_regularity.json —
-    # теория x*(b) обязана попадать в 4–11% окно измерения (§12 монографии)
+    # REF_KD: measured k_d·η_b of p5_regularity.json —
+    # theory x*(b) must fall into 4–11% the measurement window (§12 of the monograph)
     REF_KD = {1: 0.2502735243825934, 1.25: 0.4593906781798271,
               1.5: 0.6305879363582083, 2.0: 0.8185969871839756}
     REF_BETA_H = {1: 2.8948, 1.25: 1.7350, 1.5: 1.2508, 2.0: 0.8189}
 
-    # ── базовые спектры ───────────────────────────────────────────────
+    # ── base spectra ───────────────────────────────────────────────
     @staticmethod
     def k41(k: float, eps: float, C_K: float) -> float:
-        """K41-спектр E(k) = C_K·ε^(2/3)·k^(−5/3)."""
+        """K41-spectrum E(k) = C_K·ε^(2/3)·k^(−5/3)."""
         return C_K * eps ** (2.0 / 3.0) * k ** (-5.0 / 3.0)
 
     @staticmethod
     def pao_beta(C_K: float = 1.5, digits: int = 60) -> float:
-        """β = (C_KΓ(2/3))^{3/2} (5.5): точная нормировка диссипации."""
+        """β = (C_KΓ(2/3))^{3/2} (5.5): exact dissipation normalization."""
         G = float(Tsifra.gamma_2_3(digits))
         return (C_K * G) ** 1.5
 
     @staticmethod
     def kolmogorov_scale(nu: float, eps: float) -> float:
-        """Масштаб Колмогорова η = (ν³/ε)^(1/4)."""
+        """Kolmogorov scale η = (ν³/ε)^(1/4)."""
         return (nu ** 3 / eps) ** 0.25
 
     @staticmethod
     def pao_spectrum(k: float, eps: float, C_K: float, nu: float) -> float:
-        """E(k) = C_Kε^{2/3}k^{−5/3}e^{−β(kη)²} — целевая форма программы."""
+        """E(k) = C_Kε^{2/3}k^{−5/3}e^{−β(kη)²} — the program's target shape."""
         beta = Volna.pao_beta(C_K)
         eta = Volna.kolmogorov_scale(nu, eps)
         x = k * eta
@@ -1613,18 +1633,18 @@ class Volna:
     @staticmethod
     def check_pao_normalization(C_K: float = 1.5, nu: float = 1.0,
                                 eps: float = 1.0, n: int = 20001) -> float:
-        """2ν∫₀^∞ k²E_Pao dk = ε — относительная невязка численной квадратуры.
+        """2ν∫₀^∞ k²E_Pao dk = ε — relative residual of the numerical quadrature.
 
-        Подстановка x = u³ снимает особенность x^{1/3} в нуле (четвёртая
-        производная конечна), составная формула Симпсона сходится как O(h⁴).
-        Рядом вычисляется замкнутая форма (1/2)β^{−2/3}Γ(2/3) как эталон —
-        невязка меряет и форму спектра, и квадратуру, а не тождество.
+        Substitution x = u³ removes the singularity x^{1/3} at zero (the fourth
+        derivative is finite), the composite Simpson rule converges as O(h⁴).
+        The closed form (1/2)β^{−2/3}Γ(2/3) is computed alongside as the reference —
+        the residual measures both the spectrum shape and the quadrature, not an identity.
         """
         beta = Volna.pao_beta(C_K)
         eta = Volna.kolmogorov_scale(nu, eps)
-        # точный интеграл: (1/2)β^{−2/3}Γ(2/3) — эталон для сравнения
+        # the exact integral: (1/2)β^{−2/3}Γ(2/3) — the reference for comparison
         exact = 0.5 * beta ** (-2.0 / 3.0) * float(Tsifra.gamma_2_3(60))
-        # численный интеграл после подстановки x = u³ (dx = 3u²du, x^{1/3} = u):
+        # the numerical integral after substitution x = u³ (dx = 3u²du, x^{1/3} = u):
         # ∫₀⁸ x^{1/3}e^{−βx²}dx = ∫₀² 3u³e^{−βu⁶}du
         a, b = 0.0, 2.0
         h = (b - a) / (n - 1)
@@ -1638,14 +1658,14 @@ class Volna:
         num = acc * h / 3.0
         # ε_num = 2νC_Kε^{2/3}η^{−4/3}·num;  η^{−4/3} = ε^{1/3}/ν
         eps_num = 2.0 * nu * C_K * eps ** (2.0 / 3.0) * (eta ** (-4.0 / 3.0)) * num
-        # две честные невязки: бюджет диссипации и сходимость квадратуры
-        # к замкнутой форме (1/2)β^{−2/3}Γ(2/3)
+        # two honest residuals: the dissipation budget and the quadrature convergence
+        # to the closed form (1/2)β^{−2/3}Γ(2/3)
         return max(abs(eps_num / eps - 1.0), abs(num / exact - 1.0))
 
-    # ── ⟨|S̄|²⟩ и C_s(Δ/η) ────────────────────────────────────────────
+    # ── ⟨|S̄|²⟩ and C_s(Δ/η) ────────────────────────────────────────────
     @staticmethod
     def strain_sq_sharp(kc_over_eta: float, C_K: float = 1.5) -> float:
-        """Безразмерная ⟨|S̄|²⟩η^{4/3}/(C_Kε^{2/3}) = 2∫₀^{π/R}x^{1/3}e^{−βx²}dx."""
+        """Dimensionless ⟨|S̄|²⟩η^{4/3}/(C_Kε^{2/3}) = 2∫₀^{π/R}x^{1/3}e^{−βx²}dx."""
         beta = Volna.pao_beta(C_K)
         hi = math.pi / kc_over_eta
         if hi <= 0:
@@ -1661,7 +1681,7 @@ class Volna:
 
     @staticmethod
     def cs_vs_delta_over_eta(R: float, C_K: float = 1.5) -> float:
-        """C_s(Δ/η) при спектральном срезе с паевским хвостом:
+        """C_s(Δ/η) with a spectral cutoff carrying a Pao tail:
         C_s = 1/(R·2^{3/4}·C_K^{3/4}·J(R)^{3/4}), J = ∫₀^{π/R}x^{1/3}e^{−βx²}dx."""
         J = Volna.strain_sq_sharp(R, C_K) / 2.0
         if J <= 0:
@@ -1670,14 +1690,14 @@ class Volna:
 
     @staticmethod
     def cs_vs_delta_over_eta_gauss(R: float, C_K: float = 1.5) -> float:
-        """C_s(Δ/η) для гауссова фильтра: C_s = (1/R)·(β+R²/12)^{1/2}/(C_KΓ(2/3))^{3/4}."""
+        """C_s(Δ/η) for the Gaussian filter: C_s = (1/R)·(β+R²/12)^{1/2}/(C_KΓ(2/3))^{3/4}."""
         beta = Volna.pao_beta(C_K)
         denom = (C_K * float(Tsifra.gamma_2_3(60))) ** 0.75
         return math.sqrt(beta + R * R / 12.0) / (R * denom)
 
     @staticmethod
     def delta_eta_curve(C_K: float = 1.5) -> List[Dict[str, float]]:
-        """Кривая C_s(Δ/η) для среза/гаусса (сетка Δ/η)."""
+        """Curve C_s(Δ/η) for sharp/gaussian (grid Δ/η)."""
         out = []
         R = 2.0
         while R <= 200.01:
@@ -1686,16 +1706,16 @@ class Volna:
             R *= 1.25
         return out
 
-    # ── Гейзенберг: численное решение баланса (P2) ────────────────────
+    # ── Heisenberg: a numerical balance solution (P2) ────────────────────
     @staticmethod
     def heisenberg_solve(alpha: float = 0.4838, eps: float = 1.0, nu: float = 1.0,
                          kmin: float = 1e-3, kmax: float = 40.0, n: int = 3000,
                          iters: int = 240, relax: float = 0.35,
                          rtol: float = 1e-6) -> Dict[str, Any]:
         """E^{1/2} = εα/(2k^{7/2}(ν+ν_T)²), ν_T = α∫_k^∞ p^{−3/2}E^{1/2}dp.
-        Чистый stdlib: log-сетка + кумулятивная трапеция сверху (O(n)/итер).
-        ранний выход max|ΔE|/E < rtol, счётчик фактических
-        итераций и флаг сходимости в результате (гейт V7)."""
+        Pure stdlib: log-grid + cumulative trapezoid from above (O(n)/iters).
+        early exit max|ΔE|/E < rtol, a counter of the actual
+        iterations and a convergence flag in the result (gate V7)."""
         ck_pred = (8.0 / (9.0 * alpha)) ** (2.0 / 3.0)
         lr = math.log10(kmin)
         hr = math.log10(kmax)
@@ -1707,7 +1727,7 @@ class Volna:
         final_err = 0.0
         converged = False
         for it in range(iters):
-            # ν_T[i] = α∫_{k_i}^{kmax} p^{-3/2}√E dp — обратная кумулятивная трапеция
+            # ν_T[i] = α∫_{k_i}^{kmax} p^{-3/2}√E dp — the reverse cumulative trapezoid
             s = 0.0
             nuT[n - 1] = 0.0
             for i in range(n - 2, -1, -1):
@@ -1753,7 +1773,7 @@ class Volna:
                 "k": k, "E": E,
                 "self_consistency_pct": abs(ck_meas / ck_pred - 1.0) * 100.0}
 
-    # ── гипердиссипативное семейство (12.4) ───────────────────────────
+    # ── the hyperdissipative family (12.4) ───────────────────────────
     @staticmethod
     def hyper_eta_b(bexp: float, nu: float = 1.0, eps: float = 1.0) -> float:
         """η_b = (ν³/ε)^{1/(6b−2)}."""
@@ -1761,30 +1781,30 @@ class Volna:
 
     @staticmethod
     def hyper_beta_b(bexp: float, C_K: float = 1.5, digits: int = 60) -> float:
-        """β_b — точная нормировка диссипации для гипердиссипативного спектра.
+        """β_b — exact dissipation normalization for the hyperdissipative spectrum.
 
-        Спектр Пао обобщённый: E_b = C_K·ε^{2/3}·k^{−5/3}·e^{−β_b(kη_b)^{2b}},
-        η_b = (ν³/ε)^{1/(6b−2)}. Требование точной нормировки
-        2ν∫₀^∞ k^{2b}E_b dk = ε даёт
+        Generalized Pao spectrum: E_b = C_K·ε^{2/3}·k^{−5/3}·e^{−β_b(kη_b)^{2b}},
+        η_b = (ν³/ε)^{1/(6b−2)}. The exact-normalization requirement
+        2ν∫₀^∞ k^{2b}E_b dk = ε gives
 
-            β_b = (C_K·Γ(2b−2/3)/(2b))^{2b/(2b−2/3)}.
+            β_b = (C_K·Γ((2b−2/3)/(2b))/b)^{2b/(2b−2/3)}.
 
-        При b=1 это даёт (C_K·Γ(2/3))^{3/2} — канонический пао-экспонент.
-        ВАЖНО: вариант §12.3 монографии (C_K·Γ(b−1/3))^{1/(b−1/3)} совпадает
-        с ним ТОЛЬКО при b=1; для b≠1 расхождение достигает 47%. Именно
-        запиненные значения p5_regularity.json следуют приведённой выше
-        формуле, поэтому она и принята в лаборатории (см. V23).
+        At b=1 this yields (C_K·Γ(2/3))^{3/2} — the canonical Pao exponent.
+        IMPORTANT: variant §12.3 monograph (C_K·Γ(b−1/3))^{1/(b−1/3)} coincides
+        with it ONLY at b=1; for b≠1 the discrepancy reaches 47%. It is
+        pinned values p5_regularity.json that follow the formula above
+        hence it is the one adopted in the laboratory (see V23).
         """
         a = 2.0 * bexp - 2.0 / 3.0
         return (C_K * math.gamma(a / (2.0 * bexp)) / bexp) ** (2.0 * bexp / a)
 
     @staticmethod
     def hyper_beta_b_alt(bexp: float, C_K: float = 1.5) -> float:
-        """Вариант §12.3 монографии: β_b = (C_K·Γ(b−1/3))^{1/(b−1/3)}.
+        """Variant §12.3 monograph: β_b = (C_K·Γ(b−1/3))^{1/(b−1/3)}.
 
-        Оставлен для честного сравнения: при b=1 совпадает с hyper_beta_b,
-        при b≠1 расходится с запиненными данными p5. Используется в
-        отчёте DK.REG как «историческая формула».
+        Kept for an honest comparison: at b=1 coincides with hyper_beta_b,
+        at b≠1 diverges from the pinned data p5. Used in
+        the report DK.REG as the "historical formula".
         """
         arg = bexp - 1.0 / 3.0
         pw = 1.0 / (bexp - 1.0 / 3.0)
@@ -1792,17 +1812,17 @@ class Volna:
 
     @staticmethod
     def hyper_xstar(bexp: float, C_K: float = 1.5) -> float:
-        """x*(b) = [(2b−5/3)/(2b·β_b)]^{1/(2b)} — пик обменной диссипации.
+        """x*(b) = [(2b−5/3)/(2b·β_b)]^{1/(2b)} — peak of the exchange dissipation.
 
-        Универсальный максимум спектра D_b = 2νk^{2b}E_b: измеренное
-        k_d·η_b должен тянуться к x*(b) при любом b.
+        Universal maximum of the spectrum D_b = 2νk^{2b}E_b: measured
+        k_d·η_b must tend to x*(b) for any b.
         """
         beta = Volna.hyper_beta_b(bexp, C_K)
         return ((2.0 * bexp - 5.0 / 3.0) / (2.0 * bexp * beta)) ** (1.0 / (2.0 * bexp))
 
     @staticmethod
     def hyper_table(C_K: float = 1.5, nu: float = 1.0, eps: float = 1.0) -> List[Dict[str, Any]]:
-        """Таблица 12.3: η_b, β_b, x*(b) для b ∈ {1, 1.25, 1.5, 2}."""
+        """not counted.3: η_b, β_b, x*(b) for b ∈ {1, 1.25, 1.5, 2}."""
         rows = []
         for bexp in (1.0, 1.25, 1.5, 2.0):
             beta = Volna.hyper_beta_b(bexp, C_K)
@@ -1819,53 +1839,53 @@ class Volna:
                 "ref_kd_eta_b": ref_kd,
                 "beta_dev_pct": (abs(beta / ref_beta - 1.0) * 100.0) if ref_beta else None,
                 "x_dev_pct": (abs(xstar / ref_x - 1.0) * 100.0) if ref_x else None,
-                # k_d·η_b теория против измерения p5 (шаг 11: β и x* могут
-                # «совпасть» за счёт компенсации — k_d·η_b ловит это отдельно)
+                # k_d·η_b theory against measurement p5 (step 11: β and x* may
+                # «match" through compensation — k_d·η_b catches this separately)
                 "kd_dev_pct": (abs(xstar / ref_kd - 1.0) * 100.0) if ref_kd else None,
             })
         return rows
 
-    # ── согласование C_s: измерительная формула (8.3) ─────────────────
+    # ── agreement C_s: the measurement formula (8.3) ─────────────────
     @staticmethod
     def cs_matching(strain_sq: float, delta: float, eps: float) -> float:
-        """C_s = √ε/(Δ⟨|S̄|²⟩^{3/4}) — согласование бюджетов (8.3)."""
+        """C_s = √ε/(Δ⟨|S̄|²⟩^{3/4}) — budget closure (8.3)."""
         return math.sqrt(eps) / (delta * strain_sq ** 0.75)
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §7 ДВИЖОК VIKHR — вихревой. Любые вихри: Ренкин, Лэмб–Озеен, Бюргерс;
-#    циклоны/антициклоны (геострофа/градиентный баланс), смерчи и ураганы,
-#    шкалы EF и Бофорта; мост в турбулентность (ε, η, Re, локальная C_s).
+# §7 ENGINE VIKHR — vortex. Any vortices: Rankine, Lamb–Oseen, Burgers;
+#    cyclones/anticyclones (geostrophic/gradient balance), tornadoes and hurricanes,
+#    scales EF and Beaufort; the bridge into turbulence (ε, η, Re, local C_s).
 # ════════════════════════════════════════════════════════════════════════
 
 class Vikhr:
-    """Вихревой движок: профиль v_θ(r), завихренность, циркуляция,
-    балансы, безразмерные числа, классификация по знаку и масштабу."""
+    """Vortex engine: profile v_θ(r), vorticity, circulation,
+    balances, dimensionless numbers, classification by sign and scale."""
 
-    OMEGA_EARTH = 7.2921e-5          # рад/с
-    NU_AIR = 1.5e-5                  # м²/с кинематическая вязкость воздуха
-    RHO_AIR = 1.0                    # кг/м³ (масштабный)
+    OMEGA_EARTH = 7.2921e-5          # rad/s
+    NU_AIR = 1.5e-5                  # m²/s kinematic viscosity of air
+    RHO_AIR = 1.0                    # kg/m³ (scale)
     GRAV = 9.81
 
     PRESETS = {
-        "smersh":      {"label": "смерч (торнадо)",     "vmax_window": "3s", "rcore": 100.0, "vmax": 80.0,  "lat": 40.0},
-        "uragan":      {"label": "ураган (тайфун)",     "vmax_window": "1min", "rcore": 25000.0, "vmax": 50.0, "lat": 25.0},
-        "ciklon":      {"label": "синоптический циклон", "vmax_window": "10min", "rcore": 500000.0, "vmax": 20.0, "lat": 55.0},
-        "anticiklon":  {"label": "антициклон",          "vmax_window": "10min", "rcore": 800000.0, "vmax": -10.0, "lat": 55.0},
-        "vanna":       {"label": "ванна/слив",          "vmax_window": "3s", "rcore": 0.05, "vmax": 0.10, "lat": 55.0},
-        "karman":      {"label": "дорожка Кармана",     "vmax_window": "3s", "rcore": 1.0, "vmax": 1.0, "lat": 55.0},
-        "polyarniy":   {"label": "полярный вихрь",      "vmax_window": "10min", "rcore": 1000000.0, "vmax": 25.0, "lat": 75.0},
-        "mezociklon":  {"label": "мезоциклон суперячейки", "vmax_window": "3s", "rcore": 3000.0, "vmax": 25.0, "lat": 45.0},
-        "pylniy":      {"label": "пылевой дьявол",      "vmax_window": "3s", "rcore": 3.0, "vmax": 12.0, "lat": 35.0},
-        "vodyanoy":    {"label": "водяной смерч",       "vmax_window": "3s", "rcore": 50.0, "vmax": 30.0, "lat": 30.0},
+        "smersh":      {"label": "tornado",     "vmax_window": "3s", "rcore": 100.0, "vmax": 80.0,  "lat": 40.0},
+        "uragan":      {"label": "hurricane (typhoon)",     "vmax_window": "1min", "rcore": 25000.0, "vmax": 50.0, "lat": 25.0},
+        "ciklon":      {"label": "synoptic cyclone", "vmax_window": "10min", "rcore": 500000.0, "vmax": 20.0, "lat": 55.0},
+        "anticiklon":  {"label": "cyclone",          "vmax_window": "10min", "rcore": 800000.0, "vmax": -10.0, "lat": 55.0},
+        "vanna":       {"label": "sink/bathtub",          "vmax_window": "3s", "rcore": 0.05, "vmax": 0.10, "lat": 55.0},
+        "karman":      {"label": "Karman trail",     "vmax_window": "3s", "rcore": 1.0, "vmax": 1.0, "lat": 55.0},
+        "polyarniy":   {"label": "polar vortex",      "vmax_window": "10min", "rcore": 1000000.0, "vmax": 25.0, "lat": 75.0},
+        "mezociklon":  {"label": "supercell mesocyclone", "vmax_window": "3s", "rcore": 3000.0, "vmax": 25.0, "lat": 45.0},
+        "pylniy":      {"label": "dust devil",      "vmax_window": "3s", "rcore": 3.0, "vmax": 12.0, "lat": 35.0},
+        "vodyanoy":    {"label": "waterspout",       "vmax_window": "3s", "rcore": 50.0, "vmax": 30.0, "lat": 30.0},
     }
 
-    # ── профили v_θ(r) ────────────────────────────────────────────────
+    # ── profiles v_θ(r) ────────────────────────────────────────────────
     @staticmethod
     def rankine(rcore: float, vmax: float, r: float) -> float:
-        """Ренкин: твёрдое тело внутри ядра (v ∝ r), безвихревое снаружи
-        (v = Γ/(2πr)). Γ подобрана так, что v(±0) = vmax: непрерывный
-        стык на r = r_core — именно поэтому профиль стандарт LES/ DNS.
+        """Rankine: into the row registry. (v ∝ r), solid body inside the core
+        (v = Γ/(2πr)). Γ irrotational outside v(±0) = vmax: chosen so that
+        a continuous r = r_core — junction at LES/ DNS.
         """
         gamma = 2.0 * math.pi * abs(vmax) * rcore
         s = 1.0 if vmax >= 0 else -1.0
@@ -1875,54 +1895,56 @@ class Vikhr:
 
     @staticmethod
     def lamb_oseen(rcore: float, vmax: float, r: float) -> float:
-        """Лэмб–Озеен: v = Γ/(2πr)·(1−e^{−r²/r_c²}); r_c по пиковому V.
-        Пик при r* = 1.12091·r_c: v_max = 0.101556·Γ/r_c."""
+        """Lamb–Oseen: v = Γ/(2πr)·(1−e^{−r²/r_c²}); r_c by the peak V.
+        Peak at r* = 1.12091·r_c: v_max = Vikhr.PEAK_LO·Γ/r_c (constant
+        coincides with circulation_gamma — Γ consistent between v and ζ)."""
         s = 1.0 if vmax >= 0 else -1.0
-        gamma = abs(vmax) * rcore / 0.101556
+        gamma = abs(vmax) * rcore / Vikhr.PEAK_LO
         return s * gamma / (2.0 * math.pi * r) * (1.0 - math.exp(-(r / rcore) ** 2))
 
     @staticmethod
     def burgers(rcore: float, vmax: float, nu: float, r: float) -> float:
-        """Бюргерс: v = κ/(2πr)·(1−e^{−r²/(2r_c²)}), r_c² = 2ν/a — стационарный
-        вихрь с осевым растяжением; пик при r* = 1.5851·r_c:
-        v_max = 0.071825·κ/r_c (κ = Γ/(2π))."""
+        """Burgers: v = κ/(2πr)·(1−e^{−r²/(2r_c²)}), r_c² = 2ν/a — stationary
+        vortex with axial stretching; peak at r* = 1.5851·r_c:
+        v_max = Vikhr.PEAK_BU·κ/r_c (κ = Γ/(2π); constant matches
+        circulation_gamma — Γ consistent between v and ζ)."""
         s = 1.0 if vmax >= 0 else -1.0
-        gamma = abs(vmax) * rcore / 0.071825
+        gamma = abs(vmax) * rcore / Vikhr.PEAK_BU
         return s * gamma / (2.0 * math.pi * r) * (1.0 - math.exp(-0.5 * (r / rcore) ** 2))
 
     PROFILE_FUNCS = {"renkin": rankine.__func__, "lamboseen": lamb_oseen.__func__,
                      "burgers": burgers.__func__}
 
-    # ── диагностика профиля ───────────────────────────────────────────
+    # ── profile diagnostics ───────────────────────────────────────────
     @staticmethod
     def vorticity(fn: Callable[[float], float], r: float, kind: str = "lamboseen",
                   rcore: float = 1.0, gamma: float = 1.0) -> float:
-        """ζ(r) = (1/r)·d(r·v_θ)/dr — аналитические формулы профилей
-        (численная разность страдает катастрофическим сокращением)."""
+        """ζ(r) = (1/r)·d(r·v_θ)/dr — analytic profile formulas
+        (a numerical difference suffers catastrophic cancellation)."""
         s = gamma / abs(gamma) if gamma else 1.0
         g = abs(gamma)
         x = (r / rcore) ** 2
         if kind == "renkin":
-            # Ренкин: ζ = Γ/(π·r_c²) внутри ядра (2·v_max/r_c), 0 снаружи
+            # Rankine: ζ = Γ/(π·r_c²) inside the core (2·v_max/r_c), 0 outside
             return s * g / (math.pi * rcore ** 2) if r <= rcore else 0.0
         if kind == "burgers":
             return s * g * math.exp(-0.5 * x) / (2.0 * math.pi * rcore ** 2)
-        return s * g * math.exp(-x) / (math.pi * rcore ** 2)   # Лэмб–Озеен
+        return s * g * math.exp(-x) / (math.pi * rcore ** 2)   # Lamb–Oseen
 
     @staticmethod
     def circulation(fn: Callable[[float], float], r: float) -> float:
-        """Γ(r) = 2πr·v_θ(r) — для осесимметричного вихря точно."""
+        """Γ(r) = 2πr·v_θ(r) — exact for an axisymmetric vortex."""
         return 2.0 * math.pi * r * fn(r)
 
     @staticmethod
     def pressure_anomaly(fn: Callable[[float], float], r0: float, rho: float = 1.0,
                          f: float = 0.0, rmax: Optional[float] = None) -> float:
         """Δp(r0) = p(r0) − p(∞) = −∫_{r0}^{rmax} ρ(v²/r + f·v)dr —
-        градиентный баланс. Знак: <0 — депрессия (циклон), >0 — повышение
-        (антициклон). Дефолт rmax = max(1000, 30·r0): интервал интегрирования
-        всегда покрывает радиус запроса, знак Δp не зависит от r0."""
+        gradient balance. Sign: <0 — depression (cyclone), >0 — elevation
+        (anticyclone). Default rmax = max(1000, 30·r0): integration interval
+        always covers the requested radius, the sign Δp does not depend on r0."""
         rmax = rmax if rmax is not None else max(1000.0, 30.0 * r0)
-        if rmax < r0:                                      # защита от инверсии
+        if rmax < r0:                                      # inversion protection
             r0, rmax = rmax, r0
         n = 4000
         lo, hi = r0, rmax
@@ -1937,15 +1959,15 @@ class Vikhr:
 
     @staticmethod
     def coriolis(lat_deg: float) -> float:
-        """Параметр Кориолиса f = 2Ω·sin(φ), рад/с."""
+        """Coriolis parameter f = 2Ω·sin(φ), rad/s."""
         return 2.0 * Vikhr.OMEGA_EARTH * math.sin(math.radians(lat_deg))
 
-    # ── классификация ────────────────────────────────────────────────
+    # ── classification ────────────────────────────────────────────────
     @staticmethod
     def ef_scale(v_ms: float) -> str:
-        """Улучшенная шкала Фудзиты (густые порывы 3 с, м/с)."""
+        """digits."""
         v = abs(v_ms)
-        if v < 29: return "ниже EF0"
+        if v < 29: return "below EF0"
         if v < 38: return "EF0"
         if v < 49: return "EF1"
         if v < 60: return "EF2"
@@ -1955,27 +1977,27 @@ class Vikhr:
 
     @staticmethod
     def beaufort(v_ms: float) -> str:
-        """Шкала Бофорта (средний ветер за 10 мин): границы сил 0..12 в м/с.
-        Границы: 0.2/1.5/3.3/5.4/7.9/10.7/13.8/17.1/20.7/24.4/28.4/32.6."""
-        t = [(0.2, "0 штиль"), (1.5, "1 тихий"), (3.3, "2 лёгкий"), (5.4, "3 слабый"),
-             (7.9, "4 умеренный"), (10.7, "5 свежий"), (13.8, "6 сильный"),
-             (17.1, "7 крепкий"), (20.7, "8 очень крепкий"), (24.4, "9 шторм"),
-             (28.4, "10 сильный шторм"), (32.6, "11 жестокий шторм"), (9999.0, "12 ураган")]
+        """Beaufort scale (10-min mean wind): force boundaries 0..12 in m/s.
+        Boundaries: 0.2/1.5/3.3/5.4/7.9/10.7/13.8/17.1/20.7/24.4/28.4/32.6."""
+        t = [(0.2, "0 calm"), (1.5, "1 light air"), (3.3, "2 light"), (5.4, "3 weak"),
+             (7.9, "4 moderate"), (10.7, "5 fresh"), (13.8, "6 strong"),
+             (17.1, "7 severe"), (20.7, "8 very severe"), (24.4, "9 storm"),
+             (28.4, "10 strong gale"), (32.6, "11 violent storm"), (9999.0, "12 hurricane")]
         v = abs(v_ms)
         for lim, name in t:
             if v < lim:
                 return name
-        return "12 ураган"
+        return "12 hurricane"
 
     @staticmethod
     def saffir_simpson(v_ms_1min: float) -> str:
-        """Шкала Саффира–Симпсона: категории по 1-минутному ветру (м/с).
+        """Saffir–Simpson scale: categories by 1-minute wind (m/s).
         C1 ≥ 33 · C2 ≥ 42.5 · C3 ≥ 49.5 · C4 ≥ 58 · C5 ≥ 70 (NHC).
-        Для анемометров другого усреднения — только грубая оценка.
+        For anemometers with different averaging — a rough estimate only.
         """
         v = abs(v_ms_1min)
         if v < 33.0:
-            return "TS/вне шкалы (<C1)"
+            return "TS/off-scale (<C1)"
         if v < 42.5:
             return "C1"
         if v < 49.5:
@@ -1986,23 +2008,23 @@ class Vikhr:
             return "C4"
         return "C5"
 
-    # ── константы пиков профилей (уравнение e^{y*} = 2·y*+1, общее для
-    #    Лэмба–Озеена и Бюргерса; вычислено бисекцией) ──────
-    RSTAR_LO = 1.1209064227785341           # r*/r_c Лэмба–Озеена
-    RSTAR_BU = 1.5852010652445132           # r*/r_c Бюргерса
-    PEAK_LO = 0.1015683375770778                # v_max·r_c/Γ Лэмба–Озеена
-    PEAK_BU = 0.07181966025459614                # v_max·r_c/Γ Бюргерса
-    GAMMA_ASIM_LO = 1.70206           # Δp = KP·ρ·V² (консистентно с ETALON)
+    # ── peak constants of the profiles (equation e^{y*} = 2·y*+1, common to
+    #    Lamb–Oseen and Burgers; computed by bisection) ──────
+    RSTAR_LO = 1.1209064227785341           # r*/r_c Lamb–Oseen
+    RSTAR_BU = 1.5852010652445132           # r*/r_c Burgers
+    PEAK_LO = 0.1015683375770778                # v_max·r_c/Γ Lamb–Oseen
+    PEAK_BU = 0.07181966025459614                # v_max·r_c/Γ Burgers
+    GAMMA_ASIM_LO = 1.70206           # Δp = KP·ρ·V² (consistent with ETALON)
 
-    # ── окна усреднения ветра (шаг 7): Harper et al. (2010), WMO-практика ──
-    W3S_TO_1MIN = 0.78                # V_1мин ≈ 0.78·V_3с (порывной фактор 1.28)
-    W1MIN_TO_10MIN = 0.93            # V_10мин ≈ 0.93·V_1мин (ТЦ-практика)
+    # ── wind-averaging windows (step 7): Harper et al. (2010), WMO-practice ──
+    W3S_TO_1MIN = 0.78                # V_1min ≈ 0.78·V_3s (gust factor 1.28)
+    W1MIN_TO_10MIN = 0.93            # V_10min ≈ 0.93·V_1min (TC practice)
 
     @staticmethod
     def rstar(profile: str, rcore: float) -> float:
-        """Радиус максимума скорости r* профиля (шаг 6): Ренкин — r_c,
-        Лэмб–Озеен — 1.1209·r_c, Бюргерс — 1.5852·r_c. Ro обязан считаться
-        по r*: у Бюргерса/ЛО максимум НЕ на r_c."""
+        """Radius of the speed maximum r* of the profile (step 6): Rankine — r_c,
+        Lamb–Oseen — 1.1209·r_c, Burgers — 1.5852·r_c. Ro must be computed
+        by r*: for Burgers/LO the maximum is NOT at r_c."""
         if profile == "renkin":
             return rcore
         if profile == "burgers":
@@ -2011,8 +2033,8 @@ class Vikhr:
 
     @staticmethod
     def gamma_analytic(profile: str, rcore: float, vmax: float) -> float:
-        """Точная циркуляция по профилю (шаг 6): Ренкин Γ = 2π·v_max·r_c;
-        ЛО Γ = v_max·r_c/0.101556; Бюргерс Γ = v_max·r_c/0.071825."""
+        """Laboratory entry point.: Rankine Γ = 2π·v_max·r_c;
+        Exact circulation from the profile (step 6) Γ = v_max·r_c/0.101556; Burgers Γ = v_max·r_c/0.071825."""
         if profile == "renkin":
             return 2.0 * math.pi * vmax * rcore
         if profile == "burgers":
@@ -2021,12 +2043,12 @@ class Vikhr:
 
     @staticmethod
     def convert_wind(v_ms: float, window: str) -> Dict[str, Any]:
-        """Перевод скорости к нативным окнам шкал (шаг 7).
+        """Speed translation to the native windows of the scales (step 7).
 
-        window — окно, В КОТОРОМ задан v_ms: "3s" (порыв, EF-шкала),
-        "1min" (sustained, Саффир–Симпсон), "10min" (синоптическая, Бофорт).
-        Коэффициенты Harper et al. (2010): V_1мин = 0.78·V_3с;
-        V_10мин = 0.93·V_1мин. Возвращает v в трёх окнах + примечание."""
+        window — the window IN WHICH the speed is given v_ms: "3s" (gust, EF-scale),
+        "1min" (sustained, Saffir–Simpson), "10min" (synoptic, Beaufort).
+        Coefficients Harper et al. (2010): V_1min = 0.78·V_3s;
+        V_10min = 0.93·V_1min. Returns v in three windows + a note."""
         v = abs(v_ms)
         if window == "3s":
             v1 = v * Vikhr.W3S_TO_1MIN
@@ -2037,9 +2059,9 @@ class Vikhr:
             v1 = v
         v3s = v1 / Vikhr.W3S_TO_1MIN
         v10 = v1 * Vikhr.W1MIN_TO_10MIN
-        note = (f"v задан в окне {window}: "
-                f"3-с {v3s:.1f} / 1-мин {v1:.1f} / 10-мин {v10:.1f} м/с "
-                f"(коэффициенты Harper et al. 2010: 0.78, 0.93)")
+        note = (f"v given in the window {window}: "
+                f"3-s {v3s:.1f} / 1-min {v1:.1f} / 10-min {v10:.1f} m/s "
+                f"(coefficients Harper et al. 2010: 0.78, 0.93)")
         return {"window": window, "v_3s": v3s, "v_1min": v1, "v_10min": v10,
                 "note": note}
 
@@ -2047,20 +2069,20 @@ class Vikhr:
     def classify(vmax: float, lat: float, rcore: float,
                  profile: str = "lamboseen",
                  avg_window: str = "1min") -> Dict[str, Any]:
-        """Классификация вихря: знак, режим баланса по Ro (по r* профиля —
-        шаг 6), шкалы EF/Бофорт/Саффир–Симпсон каждое в СВОЁМ нативном окне
-        усреднения (шаг 7: EF — 3-с порыв, Саффир — 1-мин sustained,
-        Бофорт — 10-мин средний; коэффициенты задокументированы)."""
+        """Vortex classification: sign, balance regime by Ro (by r* profile —
+        step 6), scales EF/Beaufort/Saffir–Simpson each in ITS OWN native window
+        of averaging (step 7: EF — 3-gust, Saffir — 1-min sustained,
+        Beaufort — 10-min mean; coefficients documented)."""
         f = Vikhr.coriolis(lat)
         rstar = Vikhr.rstar(profile, rcore)
         ro = abs(vmax) / max(abs(f) * rstar, 1e-12)
-        sense = "циклонический" if vmax >= 0 else "антициклонический"
+        sense = "cyclonic" if vmax >= 0 else "anticyclonic"
         if ro > 10:
-            regime = "циклострофический (Кориолис пренебрежим)"
+            regime = "cyclostrophic (Coriolis negligible)"
         elif ro > 0.5:
-            regime = "градиентный баланс"
+            regime = "gradient balance"
         else:
-            regime = "геострофический"
+            regime = "geostrophic"
         w = Vikhr.convert_wind(vmax, avg_window)
         return {"sense": sense, "regime": regime, "rossby": ro,
                 "rstar_m": rstar, "rstar_over_rcore": rstar / max(rcore, 1e-12),
@@ -2070,14 +2092,14 @@ class Vikhr:
                 "saffir": Vikhr.saffir_simpson(w["v_1min"]),
                 "scale_note": w["note"]}
 
-    # ── полный стенд одного вихря ────────────────────────────────────
+    # ── the full bench of one vortex ────────────────────────────────────
     @staticmethod
     def bench(name: str, rcore: float, vmax: float, lat: float = 55.0,
               nu: Optional[float] = None, rho: float = 1.0,
               profile: str = "lamboseen", n_samples: int = 12,
               avg_window: str = "1min") -> Dict[str, Any]:
-        """Полный стенд вихря: профиль, Γ (аналитическая по профилю — шаг 6),
-        Re_Γ, Ro по r*, EF/Бофорт/Саффир в нативных окнах (шаг 7), Δp, ε, η, C_s."""
+        """Full vortex bench: profile, Γ (analytic from the profile — step 6),
+        Re_Γ, Ro by r*, EF/Beaufort/Saffir in native windows (step 7), Δp, ε, η, C_s."""
         nu = nu if nu is not None else Vikhr.NU_AIR
         f = Vikhr.coriolis(lat)
         if profile == "renkin":
@@ -2089,7 +2111,7 @@ class Vikhr:
             fn = lambda r, rc=rcore, v=vmax: Vikhr.lamb_oseen(rc, v, r)
         rmax = rcore * 30.0
         gamma_total = Vikhr.gamma_analytic(profile, rcore, vmax)
-        gamma_num = Vikhr.circulation(fn, rmax * 0.5)     # численный контроль
+        gamma_num = Vikhr.circulation(fn, rmax * 0.5)     # numerical control
         samples = []
         for i in range(n_samples):
             r = rmax * (i + 0.5) / n_samples
@@ -2097,7 +2119,7 @@ class Vikhr:
                             "v": fn(r),
                             "zeta": Vikhr.vorticity(fn, r, profile, rcore,
                                                     gamma_total)})
-        eps_est = abs(vmax) ** 3 / rcore            # размерная оценка ε ~ V³/L
+        eps_est = abs(vmax) ** 3 / rcore            # a dimensional estimate ε ~ V³/L
         eta_est = (nu ** 3 / max(eps_est, 1e-30)) ** 0.25
         cls = Vikhr.classify(vmax, lat, rcore, profile=profile,
                              avg_window=avg_window)
@@ -2121,63 +2143,63 @@ class Vikhr:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §8 ДВИЖОК GRAD — градовый. Заземлённые предсказания: CAPE → w_max →
-#    диаметр равновесия → плавление в тёплом слое → риск-индекс и класс.
+# §8 ENGINE GRAD — hail. Grounded predictions: CAPE → w_max →
+#    equilibrium diameter → melting in the warm layer → risk index and class.
 # ════════════════════════════════════════════════════════════════════════
 
 class Grad:
-    """Градовый движок на заземлённой физике (все формулы трассируются).
+    """Hail engine on grounded physics (all formulas traceable).
 
-    Цепочка: parcel-теория w_max = √(2·CAPE);
-    терминальная скорость градины v_t = √(4gρ_льда·D/(3C_d·ρ_возд)) —
-    при ρ_льда=900, C_d=0.8 (кувырок), ρ_возд≈0.75 (уровень нуля градусов)
-    даёт v_t ≈ 14·√(D_см) м/с;
-    равновесный диаметр D = (w_max/14)² см (рост, пока w>v_t);
-    плавление: оболочка δ = h̄·ΔT·H/(ρ_л·L_f·v_t), h̄ = Nu·k_возд/D,
-    Nu = 2+0.6·Re^{1/2}Pr^{1/3} (Ранц–Маршалл);
-    выживание: 6δ/D < 1 (сферическая доля расплава).
+    Chain: parcel-theory w_max = √(2·CAPE);
+    terminal velocity of a hailstone v_t = √(4gρ_ice·D/(3C_d·ρ_air)) —
+    at ρ_ice=900, C_d=0.8 (tumbling), ρ_air≈0.75 (freezing level)
+    gives v_t ≈ 14·√(D_cm) m/s;
+    equilibrium diameter D = (w_max/14)² cm (growth while w>v_t);
+    melting: shell δ = h̄·ΔT·H/(ρ_l·L_f·v_t), h̄ = Nu·k_air/D,
+    Nu = 2+0.6·Re^{1/2}Pr^{1/3} (Ranz–Marshall);
+    survival: 6δ/D < 1 (spherical melt fraction).
     """
 
-    RHO_ICE = 900.0        # кг/м³
-    CD_TUMBLE = 0.8        # кувыркающаяся градина
-    RHO_AIR_FL = 0.75      # кг/м³ около уровня 0°C
-    K_AIR = 0.024          # Вт/(м·К)
-    NU_AIR = 1.5e-5        # м²/с
+    RHO_ICE = 900.0        # kg/m³
+    CD_TUMBLE = 0.8        # a tumbling hailstone
+    RHO_AIR_FL = 0.75      # kg/m³ near the level 0°C
+    K_AIR = 0.024          # W/(m·K)
+    NU_AIR = 1.5e-5        # m²/s
     PR_AIR = 0.71
-    L_FUSION = 3.34e5      # Дж/кг
+    L_FUSION = 3.34e5      # J/kg
 
     @staticmethod
     def w_max(cape: float) -> float:
-        """parcel-теория: w_max = √(2·CAPE) м/с — верхняя граница."""
+        """parcel-theory: w_max = √(2·CAPE) m/s — the upper bound."""
         return math.sqrt(max(2.0 * cape, 0.0))
 
     @staticmethod
     def w_max_eff(cape: float, eta_w: float = 0.5) -> float:
-        """Эффективный максимум восходящего потока: w = √(2·CAPE·η_w).
-        η_w = 0.5 — стандартная поправка на водяную нагрузку и вовлечение
-        (parcel-теория систематически завышает скорость вдвое по энергии)."""
+        """Effective maximum updraft: w = √(2·CAPE·η_w).
+        η_w = 0.5 — the standard water-loading and entrainment correction
+        (parcel-the theory systematically overestimates the speed twofold in energy)."""
         return math.sqrt(max(2.0 * cape * eta_w, 0.0))
 
     @staticmethod
     def vt_terminal(d_m: float) -> float:
-        """Терминальная скорость: v_t = √(4gρ_iD/(3C_dρ_a)) м/с."""
+        """Coffiville 46.9 m/s — between the models).: v_t = √(4gρ_iD/(3C_dρ_a)) m/s."""
         return math.sqrt(4.0 * Vikhr.GRAV * Grad.RHO_ICE * d_m /
                          (3.0 * Grad.CD_TUMBLE * Grad.RHO_AIR_FL))
 
     @staticmethod
     def vt_terminal_cd(d_m: float, max_iter: int = 60) -> Dict[str, Any]:
-        """Терминальная скорость с C_d(Re).
+        """Text in the bitmap font C_d(Re).
 
-        Модель: v = √(4·(ρ_i−ρ_a)·g·D/(3·ρ_a·C_d(Re))) с итерацией неподвижной
-        точкой; сопротивление кувыркающейся сферы:
+        character by character).: v = √(4·(ρ_i−ρ_a)·g·D/(3·ρ_a·C_d(Re))) Terminal velocity with
+        Model; with a fixed-point iteration:
           Re ≤ 1000:   Schiller–Naumann  C_d = 24(1+0.15·Re^0.687)/Re;
           Re > 1000:   Clift–Gauvin       C_d = 24(1+0.15·Re^0.687)/Re +
                                               0.42/(1+42500·Re^{−1.16}).
-        Для рекордных градин (D > 5 см, Re > 10⁵) C_d(Re) заметно ниже
-        константного C_d = 0.8 → скорость выше; расхождение с 14√D честно
-        показывается в DK.GRAD (Коффивилл 46.9 м/с — между моделями)."""
+        of the drag of a tumbling sphere (D > 5 cm, Re > 10⁵) C_d(Re) For record hailstones
+        noticeably lower C_d = 0.8 → the constant-based; disagreement with the 14√D honest
+        the speed is higher DK.GRAD (shown in"""
         rho_i, rho_a, nu = Grad.RHO_ICE, Grad.RHO_AIR_FL, Grad.NU_AIR
-        v = Grad.vt_terminal(d_m)                       # старт от константной C_d
+        v = Grad.vt_terminal(d_m)                       # starting from the constant-based C_d
         re = v * d_m / nu
         cd = Grad.CD_TUMBLE
         for _ in range(max_iter):
@@ -2195,12 +2217,12 @@ class Grad:
 
     @staticmethod
     def d_growth_cm(w: float) -> float:
-        """D_рост = (w/14)² см — из v_t = 14√(D_см) (вывод в докстринге)."""
+        """D_growth = (w/14)² cm — from v_t = 14√(D_cm) (derived in the docstring)."""
         return (max(w, 0.0) / 14.0) ** 2
 
     @staticmethod
     def melt_shell_m(d_m: float, v_t: float, h_warm: float, dT_warm: float) -> float:
-        """δ — растаявшая оболочка за пролёт тёплого слоя H (п first order)."""
+        """δ — melted shell per warm-layer traversal H (p first order)."""
         re = v_t * d_m / Grad.NU_AIR
         nu = 2.0 + 0.6 * math.sqrt(max(re, 0.0)) * Grad.PR_AIR ** (1.0 / 3.0)
         h_bar = nu * Grad.K_AIR / max(d_m, 1e-6)
@@ -2210,18 +2232,18 @@ class Grad:
     @staticmethod
     def predict(cape: float, z_freeze_m: float, shear_ms: float = 10.0,
                 t_ground_c: float = 22.0, rh_mid_pct: float = 50.0) -> Dict[str, Any]:
-        """Заземлённый прогноз: входы зондирующие, выход — с трассировкой.
+        """Grounded forecast: inputs are sounding-based, output is fully traced.
 
-        цикл плавления с критерием сходимости
-        |ΔD| < 10⁻³ см (n_iter, converged в результате — вместо фиксированных
-        4 итераций); rh_mid_pct задействован через поправку испарения —
-        эффективная толщина тёплого слоя h_eff = H·(1−rh/100): сухой воздух
-        отбирает latent heat на испарение плёнки, а не на плавление
-        (первый порядок, эффект мал: melt_frac обычно 2–9%)."""
+        melting loop with a convergence criterion
+        |ΔD| < 10⁻³ cm (n_iter, converged in the result — instead of fixed
+        4 iterations); rh_mid_pct engaged through the evaporation correction —
+        effective warm-layer depth h_eff = H·(1−rh/100): dry air
+        diverts latent heat to evaporating the film rather than melting
+        (first order, small effect: melt_frac usually 2–9%)."""
         w = Grad.w_max(cape)
         w_eff = Grad.w_max_eff(cape)
         d_grow_cm = Grad.d_growth_cm(w_eff)
-        # тёплый слой: от земли до уровня 0°C; средняя ΔT ≈ T_земли/2
+        # warm layer: from the ground to the level 0°C; mean ΔT ≈ T_ground/2
         h_warm = max(z_freeze_m, 50.0)
         rh_eff = min(max(rh_mid_pct, 0.0), 100.0)
         h_warm_eff = max(h_warm * (1.0 - rh_eff / 100.0), 10.0)
@@ -2231,7 +2253,7 @@ class Grad:
         melt_frac = 0.0
         n_iter = 0
         converged = False
-        for n_iter in range(1, 31):                     # неподвижная точка
+        for n_iter in range(1, 31):                     # fixed point
             v_t = Grad.vt_terminal(d_m)
             delta = Grad.melt_shell_m(d_m, v_t, h_warm_eff, dt_warm)
             melt_frac = 6.0 * delta / max(d_m, 1e-6)
@@ -2242,7 +2264,7 @@ class Grad:
                 break
             d_final_cm = d_new
             d_m = max(d_final_cm, 0.05) * 0.01
-        # риск-индекс GRI 0..100: заземлённые ворота
+        # risk index GRI 0..100: grounded gates
         g_cape = min(1.0, cape / 2200.0)
         g_wind = min(1.0, w_eff / 26.0)
         g_shear = min(1.0, max(shear_ms, 0.0) / 18.0)
@@ -2251,15 +2273,15 @@ class Grad:
         gri = 100.0 * (0.30 * g_cape + 0.25 * g_wind + 0.15 * g_shear +
                        0.15 * g_freeze + 0.15 * g_size)
         if d_final_cm < 0.5:
-            cat = "без града (морось/крупа)"
+            cat = "no hail (drizzle/graupel)"
         elif d_final_cm < 2.0:
-            cat = "слабый град (<2 см)"
+            cat = "weak hail (<2 cm)"
         elif d_final_cm < 5.0:
-            cat = "значительный град (2–5 см)"
+            cat = "significant hail (2–5 cm)"
         elif d_final_cm < 10.0:
-            cat = "крупный град (5–10 см)"
+            cat = "large hail (5–10 cm)"
         else:
-            cat = "гигантский град (>10 см)"
+            cat = "giant hail (>10 cm)"
         return {"cape": cape, "z_freeze_m": z_freeze_m, "shear_ms": shear_ms,
                 "t_ground_c": t_ground_c, "rh_mid_pct": rh_mid_pct,
                 "w_max_parcel_ms": w, "w_max_eff_ms": w_eff,
@@ -2269,21 +2291,21 @@ class Grad:
                 "gri": gri, "category": cat,
                 "vt_final_ms": Grad.vt_terminal(max(d_final_cm, 0.05) * 0.01),
                 "chain": ["w_max=√(2·CAPE)", "w_eff=√(2·CAPE·0.5)",
-                          "D_рост=(w_eff/14)²",
-                          "δ=h̄ΔTH/(ρ_лL_f v_t)", "D_финал=D_рост(1−6δ/D)"]}
+                          "D_growth=(w_eff/14)²",
+                          "δ=h̄ΔTH/(ρ_lL_f v_t)", "D_final=D_growth(1−6δ/D)"]}
 
     CASES = [
-        {"name": "суперячейка-классика",  "cape": 2500.0, "z": 3000.0, "shear": 25.0, "t": 24.0, "rh": 45.0},
-        {"name": "маргинальный КВ",       "cape": 800.0,  "z": 3200.0, "shear": 10.0, "t": 20.0, "rh": 55.0},
-        {"name": "тропическая спираль",   "cape": 1200.0, "z": 4500.0, "shear": 8.0,  "t": 28.0, "rh": 70.0},
-        {"name": "гигант-Индия/Бангладеш", "cape": 3200.0, "z": 2400.0, "shear": 30.0, "t": 30.0, "rh": 60.0},
-        {"name": "зимний град",           "cape": 300.0,  "z": 1500.0, "shear": 20.0, "t": 6.0,  "rh": 80.0},
-        {"name": "пиро-конвекция",        "cape": 1800.0, "z": 3500.0, "shear": 18.0, "t": 33.0, "rh": 25.0},
+        {"name": "classic supercell",  "cape": 2500.0, "z": 3000.0, "shear": 25.0, "t": 24.0, "rh": 45.0},
+        {"name": "marginal CI",       "cape": 800.0,  "z": 3200.0, "shear": 10.0, "t": 20.0, "rh": 55.0},
+        {"name": "tropical spiral",   "cape": 1200.0, "z": 4500.0, "shear": 8.0,  "t": 28.0, "rh": 70.0},
+        {"name": "giant-India/Bangladesh", "cape": 3200.0, "z": 2400.0, "shear": 30.0, "t": 30.0, "rh": 60.0},
+        {"name": "winter hail",           "cape": 300.0,  "z": 1500.0, "shear": 20.0, "t": 6.0,  "rh": 80.0},
+        {"name": "pyro-convection",        "cape": 1800.0, "z": 3500.0, "shear": 18.0, "t": 33.0, "rh": 25.0},
     ]
 
     @staticmethod
     def case_table() -> List[Dict[str, Any]]:
-        """Прогнозы по всем сценариям Grad.CASES (полная цепочка predict)."""
+        """Forecasts for all scenarios Grad.CASES (the full chain predict)."""
         out = []
         for c in Grad.CASES:
             r = Grad.predict(c["cape"], c["z"], c["shear"], c["t"], c["rh"])
@@ -2293,10 +2315,10 @@ class Grad:
 
     @staticmethod
     def report_table() -> str:
-        """Печатная таблица сценариев: CAPE→w→D→плавление→GRI."""
+        """Printable scenario table: CAPE→w→D→melting→GRI."""
         rows = Grad.case_table()
-        lines = [f"{'сценарий':<22}{'CAPE':>6}{'z0,м':>6}{'rh,%':>6}{'w,м/с':>7}"
-                 f"{'D_рост':>8}{'D_финал':>9}{'плавл,%':>9}{'ит':>3}{'GRI':>5}  класс",
+        lines = [f"{'scenario':<22}{'CAPE':>6}{'z0,m':>6}{'rh,%':>6}{'w,m/s':>7}"
+                 f"{'D_growth':>8}{'D_final':>9}{'melt,%':>9}{'it':>3}{'GRI':>5}  class",
                  "-" * 110]
         for r in rows:
             lines.append(f"{r['name']:<22}{r['cape']:>6.0f}{r['z_freeze_m']:>6.0f}"
@@ -2304,18 +2326,18 @@ class Grad:
                          f"{r['d_growth_cm']:>8.2f}{r['d_final_cm']:>9.2f}"
                          f"{r['melt_frac']*100:>8.1f}%{r['n_iter']:>3d}"
                          f"{r['gri']:>5.0f}  {r['category']}"
-                         + ("" if r["converged"] else "  (макс итераций)"))
+                         + ("" if r["converged"] else "  (max iterations)"))
         return "\n".join(lines)
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9 ДВИЖОК KRASKA — графика. Собственная канва, битмап-шрифт 5×7,
-#    PNG-энкодер (zlib, chunk-CRC), GIF89a-энкодер (свой LZW + декодер
-#    для pixel-exact самопроверки), плоттеры и lab-video.
+# §9 ENGINE KRASKA — graphics. Own canvas, bitmap font 5×7,
+#    PNG-encoder (zlib, chunk-CRC), GIF89a-encoder (own LZW + decoder
+#    for pixel-exact self-tests), plotters and lab-video.
 # ════════════════════════════════════════════════════════════════════════
 
 class Font57:
-    """Свой битмап-шрифт 5×7: строки по 5 бит (старший бит — левый столбец)."""
+    """file update. 5×7: Own bitmap font"""
 
     G = {
         " ": (0, 0, 0, 0, 0, 0, 0),
@@ -2351,7 +2373,7 @@ class Font57:
     @classmethod
     def draw_text(cls, canvas: "Canvas", x: int, y: int, text: str,
                   color: int = 1, scale: int = 1) -> None:
-        """Текст битмап-шрифтом 5×7 (scale, знак за знаком)."""
+        """for the grid 5×7 (scale, deviation from Lilly."""
         cx = x
         for ch in text.upper():
             rows = cls.G.get(ch, cls.G[" "])
@@ -2364,21 +2386,21 @@ class Font57:
 
 
 class Canvas:
-    """Индексная канва 0..255 + палитра темы."""
+    """Index canvas 0..255 + theme palette."""
 
     def __init__(self, w: int, h: int, bg: int = 0) -> None:
-        """Канва w×h, 8-битные индексы палитры, фон bg."""
+        """Canvas w×h, 8--bit palette indices, background bg."""
         self.w = w
         self.h = h
         self.px = bytearray([bg]) * (w * h)
 
     def set(self, x: int, y: int, c: int) -> None:
-        """Точка (клип по границам — безопасно)."""
+        """classification of the formula against official ratings."""
         if 0 <= x < self.w and 0 <= y < self.h:
             self.px[y * self.w + x] = c
 
     def rect(self, x: int, y: int, w: int, h: int, c: int) -> None:
-        """Заливка прямоугольника."""
+        """Fill a rectangle."""
         for yy in range(y, y + h):
             base = yy * self.w
             for xx in range(x, x + w):
@@ -2386,7 +2408,7 @@ class Canvas:
                     self.px[base + xx] = c
 
     def line(self, x0: int, y0: int, x1: int, y1: int, c: int) -> None:
-        """Линия Брезенхэма (целые координаты)."""
+        """Bresenham line (integer coordinates)."""
         dx = abs(x1 - x0)
         dy = -abs(y1 - y0)
         sx = 1 if x0 < x1 else -1
@@ -2405,7 +2427,7 @@ class Canvas:
                 y0 += sy
 
     def to_png_bytes(self, palette: List[Tuple[int, int, int]]) -> bytes:
-        """PNG colortype 3 (палитра), 8 бит, zlib/1. Свой chunk-строитель."""
+        """PNG colortype 3 (palette), 8 bit, zlib/1. Own chunk-builder."""
         def chunk(typ: bytes, data: bytes) -> bytes:
             return (len(data).to_bytes(4, "big") + typ + data
                     + hashlib_crc(typ + data).to_bytes(4, "big"))
@@ -2422,12 +2444,12 @@ class Canvas:
                 + chunk(b"PLTE", plte) + chunk(b"IDAT", idat) + chunk(b"IEND", b""))
 
     def to_gif_frame(self, palette: List[Tuple[int, int, int]]) -> bytes:
-        """Кадр GIF89a: LZW-минкод = max(2, биты палитры)."""
+        """Frame GIF89a: LZW-mincode = max(2, palette bits)."""
         return gif_lzw_encode(list(self.px), 256)
 
 
 def hashlib_crc(data: bytes) -> int:
-    """CRC-32 (тот же полином, что zlib.crc32) — собственная реализация."""
+    """CRC-32 (the same polynomial as zlib.crc32) — an in-house implementation."""
     crc = 0xFFFFFFFF
     for b in data:
         crc ^= b
@@ -2437,19 +2459,19 @@ def hashlib_crc(data: bytes) -> int:
 
 
 def zlib_compress(data: bytes) -> bytes:
-    """PNG-данные через zlib (stdlib), уровень 9."""
+    """PNG-data via zlib (stdlib), level 9."""
     import zlib as _z
     return _z.compress(data, 6)
 
 
 def save_png(canvas: Canvas, palette: List[Tuple[int, int, int]], path: str) -> None:
-    """Запись PNG-файла канвы с палитрой (chunk IHDR/IDAT/IEND)."""
+    """Record PNG-canvas file with palette (chunk IHDR/IDAT/IEND)."""
     with open(path, "wb") as f:
         f.write(canvas.to_png_bytes(palette))
 
 
 def gif_lzw_encode(pixels: List[int], palette_size: int) -> bytes:
-    """GIF89a: минимальный код изображения + свой LZW (переменная ширина)."""
+    """GIF89a: minimal image code + own LZW (variable width)."""
     min_code = max(2, (palette_size - 1).bit_length())
     clear = 1 << min_code
     eoi = clear + 1
@@ -2481,8 +2503,8 @@ def gif_lzw_encode(pixels: List[int], palette_size: int) -> bytes:
         else:
             if w is not None:
                 emit(table[w], code_size)
-            # канонический порядок (PIL/giflib): ширина растёт при ПРИСВОЕНИИ
-            # кода > (1<<cs)−1 — до инкремента next_code
+            # canonical order (PIL/giflib): the width grows on ASSIGNMENT
+            # code > (1<<cs)−1 — before the increment next_code
             if nxt > (1 << code_size) - 1 and code_size < 12:
                 code_size += 1
             table[wk] = nxt
@@ -2498,7 +2520,7 @@ def gif_lzw_encode(pixels: List[int], palette_size: int) -> bytes:
     emit(eoi, code_size)
     if bitpos:
         body.append(buf & 0xFF)
-    # упаковка в суб-блоки ≤255 (min-code байт НЕ входит в суб-блоки!)
+    # packing into sub-blocks ≤255 (min-code bytes are NOT part of the sub-blocks!)
     packed = bytearray()
     i = 0
     while i < len(body):
@@ -2511,9 +2533,9 @@ def gif_lzw_encode(pixels: List[int], palette_size: int) -> bytes:
 
 
 def gif_lzw_decode(min_code: int, data: List[int], n_pixels: int) -> List[int]:
-    """Независимый декодер — самопроверка энкодера (pixel-exact).
-    Правило ширины каноническое: после добавления записи, когда nxt
-    превышает (1<<cs)−1 (зеркало присвоения 512-й коды в энкодере)."""
+    """Independent decoder — self-check of the encoder (pixel-exact).
+    The width rule is canonical: after adding an entry, when nxt
+    exceeds (1<<cs)−1 (the mirror of the 512th code assignment in the encoder)."""
     clear = 1 << min_code
     eoi = clear + 1
     code_size = min_code + 1
@@ -2527,7 +2549,12 @@ def gif_lzw_decode(min_code: int, data: List[int], n_pixels: int) -> List[int]:
             break
         byte_i = bitpos >> 3
         off = bitpos & 7
-        chunk = (data[byte_i] | (data[byte_i + 1] << 8 if byte_i + 1 < len(data) else 0))
+        # window up to 24 bits: 12--bit code may span 3 bytes
+        chunk = data[byte_i]
+        if byte_i + 1 < len(data):
+            chunk |= data[byte_i + 1] << 8
+        if byte_i + 2 < len(data):
+            chunk |= data[byte_i + 2] << 16
         code = (chunk >> off) & ((1 << code_size) - 1)
         bitpos += code_size
         if code == clear:
@@ -2556,7 +2583,7 @@ def gif_lzw_decode(min_code: int, data: List[int], n_pixels: int) -> List[int]:
 
 def write_gif(path: str, frames: List[Canvas], palette: List[Tuple[int, int, int]],
               delay_cs: int = 8) -> None:
-    """GIF89a-файл: заголовок, GCT, кадры с GCE, трейлер."""
+    """GIF89a-file: header, GCT, frames with GCE, trailer."""
     out = bytearray()
     out += b"GIF89a"
     out += frames[0].w.to_bytes(2, "little") + frames[0].h.to_bytes(2, "little")
@@ -2571,12 +2598,12 @@ def write_gif(path: str, frames: List[Canvas], palette: List[Tuple[int, int, int
     # NETSCAPE loop
     out += b"\x21\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00"
     for fr in frames:
-        # GCE: 21 F9 04 [packed, delay lo, delay hi, transp-idx] [00-терминатор]
+        # GCE: 21 F9 04 [packed, delay lo, delay hi, transp-idx] [00-terminator]
         out += b"\x21\xF9\x04" + bytes([0x04, delay_cs & 0xFF, (delay_cs >> 8) & 0xFF,
                                         0x00]) + b"\x00"
         out += b"\x2C" + (0).to_bytes(2, "little") + (0).to_bytes(2, "little")
         out += fr.w.to_bytes(2, "little") + fr.h.to_bytes(2, "little")
-        out.append(0x00)                      # без LCT
+        out.append(0x00)                      # tightening factor for the LCT
         out += gif_lzw_encode(list(fr.px), gct_size)
     out += b"\x3B"
     with open(path, "wb") as f:
@@ -2584,10 +2611,10 @@ def write_gif(path: str, frames: List[Canvas], palette: List[Tuple[int, int, int
 
 
 class Plotter:
-    """Плоттер на канве: лог-оси, кривые, подписи шрифтом 5×7."""
+    """Plotter on canvas: log axes, curves, labels with the 5×7."""
 
     def __init__(self, w: int = 640, h: int = 400, theme_palette: Optional[List[Tuple[int, int, int]]] = None):
-        """Плоттер: палитра темы, слоты bg/fg/acc/sec/ok/grid."""
+        """Plotter: theme palette, slots bg/fg/acc/sec/ok/grid."""
         self.w, self.h = w, h
         self.pal = theme_palette or [(20, 22, 30), (220, 224, 232), (255, 176, 64),
                                      (96, 160, 220), (120, 200, 140), (70, 74, 88)]
@@ -2595,7 +2622,7 @@ class Plotter:
         self.cv = Canvas(w, h, self.bg)
 
     def frame(self, title: str = "") -> None:
-        """Рамка, оси, сетка, заголовок (шрифт 5×7)."""
+        """Frame, axes, grid, title (font 5×7)."""
         cv = self.cv
         cv.rect(0, 0, self.w, self.h, self.bg)
         cv.rect(40, 20, self.w - 60, self.h - 50, self.bg)
@@ -2614,7 +2641,7 @@ class Plotter:
 
     def curve(self, pts: List[Tuple[float, float]], color: int, xmax: float,
               ymin: float, ymax: float, xmin: float = 0.0) -> None:
-        """Кривая в log-y координатах (лин-x)."""
+        """Curve in log-y coordinates (lin-x)."""
         X0, Y0, W, H = 41, 21, self.w - 62, self.h - 52
         prev = None
         for x, y in pts:
@@ -2629,41 +2656,41 @@ class Plotter:
             prev = (px, py)
 
     def label(self, x: int, y: int, text: str, color: Optional[int] = None) -> None:
-        """Подпись шрифтом 5×7."""
+        """Label with the 5×7."""
         Font57.draw_text(self.cv, x, y, text, color if color is not None else self.fg, 1)
 
     def save_png(self, path: str) -> None:
-        """Сохранить текущую канву в PNG."""
+        """errors are silenced honestly). PNG."""
         save_png(self.cv, self.pal, path)
 
     def frame_bytes(self) -> bytes:
-        """Кадр для GIF-анимации (lab-video)."""
+        """Frame for GIF-animation (lab-video)."""
         return self.cv.to_gif_frame(self.pal)
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9b ДВИЖОК ZOND — зондовый. Реальная метеорология подъёма частицы:
-#    МСА-фон, псевдоадиабатический градиент, LCL (Россби), CAPE/CIN
-#    трапециями по слоям, LFC/EL, w_max = √(2·CAPE), мост в GRAD.
+# §9b ENGINE ZOND — sounding. Real parcel-ascent meteorology:
+#    ISA background, pseudoadiabatic gradient, LCL (Rossby), CAPE/CIN
+#    trapezoids over layers, LFC/EL, w_max = √(2·CAPE), bridge into GRAD.
 # ════════════════════════════════════════════════════════════════════════
 
 class Zond:
-    """Зондовый движок: подъём частицы на фоне профиля окружения.
+    """Sounding engine: parcel ascent against the environmental profile.
 
-    Физика (вся трассируема):
-      • фон T(z): МСА ниже 11 км (Γ = 6.5 К/км, T₀ = 288.15 K, p₀ = 101325 Па),
-        изотерма 216.65 K выше; давление — гипсометрическая формула;
-      • роса Td(z): Td₀ − 2 К/км (типичное убывание удельной влажности);
-      • LCL по Россби: h_LCL ≈ 125·(T − Td) м (точность ±0.5 км — заявлено);
-      • T_LCL = T₀ − Γ_d·h_LCL (сухая адиабата до LCL);
-      • псевдоадиабатический градиент (Wallace–Hobbs / Bolton):
+    Physics (fully traceable):
+      • background T(z): ISA below 11 km (Γ = 6.5 K/km, T₀ = 288.15 K, p₀ = 101325 Pa),
+        isotherm 216.65 K above; pressure — hypsometric formula;
+      • dew point Td(z): Td₀ − 2 K/km (typical specific-humidity falloff);
+      • LCL by Rossby: h_LCL ≈ 125·(T − Td) m (accuracy ±0.5 km — stated);
+      • T_LCL = T₀ − Γ_d·h_LCL (dry adiabat up to LCL);
+      • pseudoadiabatic gradient (Wallace–Hobbs / Bolton):
           Γ_m = g·(1 + L·r_s/(R_d·T)) / (c_p + L²·r_s·ε/(R_v·T²)),
-        r_s — насыщающее отношение смеси (Магнус–Тетенс:
+        r_s — saturation mixing ratio (Magnus–Tetens:
         e_s = 611.2·exp(17.67·t/(t+243.5)));
-      • CAPE/CIN — трапеции по слоям в Boussinesq-форме:
-        A = ∫ g·(T_p − T_e)/T_e · dz (положительная область CAPE, отрицательная CIN);
-      • LFC — первое пересечение T_p > T_e выше LCL; EL — последнее;
-      • w_max = √(2·CAPE) (parcel), мост в GRAD.predict для градовых ворот.
+      • CAPE/CIN — trapezoids over layers in Boussinesq-form:
+        A = ∫ g·(T_p − T_e)/T_e · dz (positive area CAPE, negative CIN);
+      • LFC — first crossing T_p > T_e above LCL; EL — last;
+      • w_max = √(2·CAPE) (parcel), bridge into GRAD.predict for the hail gates.
     """
 
     G = 9.81
@@ -2672,22 +2699,22 @@ class Zond:
     RV = 461.5
     LV = 2.5e6
     EPS = 0.622
-    GAMMA_D = 0.0098          # К/м сухоадиабатический
+    GAMMA_D = 0.0098          # K/m dry adiabatic
     T0_ISA = 288.15
     P0_ISA = 101325.0
     TROPOPAUSE = 11000.0
 
     @staticmethod
     def isa_T(z_m: float) -> float:
-        """МСА-температура: 288.15 − 6.5·z/1000 (z≤11 км), 216.65 выше."""
+        """ISA temperature: 288.15 − 6.5·z/1000 (z≤11 km), 216.65 above."""
         if z_m <= Zond.TROPOPAUSE:
             return Zond.T0_ISA - 0.0065 * z_m
         return 216.65
 
     @staticmethod
     def isa_p(z_m: float) -> float:
-        """МСА-давление: гипсометрическая формула в тропосфере,
-        экспоненциальный спад в стратосфере."""
+        """ISA pressure: hypsometric formula in the troposphere,
+        exponential falloff in the stratosphere."""
         if z_m <= Zond.TROPOPAUSE:
             return Zond.P0_ISA * (1.0 - 0.0065 * z_m / Zond.T0_ISA) ** 5.2559
         p_t = Zond.isa_p(Zond.TROPOPAUSE)
@@ -2696,15 +2723,15 @@ class Zond:
     @staticmethod
     def env_pressure(z_m: float, t0_c: float, env_lapse: float = 0.0065,
                      z_trop_m: float = 11000.0) -> float:
-        """Давление ФАКТИЧЕСКОГО фона: гидростатика
-        p·dp-формой для кусочно-линейного T_env(z).
+        """Pressure of the ACTUAL background: hydrostatics
+        p·dp-shape for a piecewise-linear T_env(z).
 
-        Тропосфера (Γ_e = const, T = T₀ − Γ_e·z):
-            p(z) = p₀·(T(z)/T₀)^{g/(R_d·Γ_e)}  — точная интегральная форма;
-        изотермическая стратосфера:
+        Troposphere (Γ_e = const, T = T₀ − Γ_e·z):
+            p(z) = p₀·(T(z)/T₀)^{g/(R_d·Γ_e)}  — exact integral form;
+        isothermal stratosphere:
             p(z) = p_t·exp(−g·(z−z_t)/(R_d·T_t)).
-        При env_lapse = 0.0065 совпадает с isa_p до машинного нуля — калибровка
-        на p₀ = 101325 Па на земле встроена."""
+        At env_lapse = 0.0065 coincides with isa_p down to machine zero — calibration
+        on p₀ = 101325 Pa at the ground is built in."""
         t0_k = t0_c + 273.15
         if env_lapse <= 0.0:
             return Zond.P0_ISA * math.exp(-Zond.G * z_m / (Zond.RD * t0_k))
@@ -2719,23 +2746,23 @@ class Zond:
 
     @staticmethod
     def sat_vapor_p(t_c: float) -> float:
-        """Насыщающее парциальное давление по Магнусу–Тетенсу (Bolton), Па:
-        e_s = 611.2·exp(17.67·t/(t+243.5)), t в °C. Якорь: e_s(15°C)≈1705 Па,
-        e_s(0°C)≈611 Па, e_s(−10°C)≈286 Па."""
+        """Saturation vapor pressure by Magnus–Tetens (Bolton), Pa:
+        e_s = 611.2·exp(17.67·t/(t+243.5)), t in °C. Anchor: e_s(15°C)≈1705 Pa,
+        e_s(0°C)≈611 Pa, e_s(−10°C)≈286 Pa."""
         return 611.2 * math.exp(17.67 * t_c / (t_c + 243.5))
 
     @staticmethod
     def sat_mixing_ratio(t_c: float, p_pa: float) -> float:
-        """Насыщающее отношение смеси r_s = ε·e_s/(p−e_s), кг/кг."""
+        """Saturation mixing ratio r_s = ε·e_s/(p−e_s), kg/kg."""
         e_s = min(Zond.sat_vapor_p(t_c), 0.99 * p_pa)
         return Zond.EPS * e_s / (p_pa - e_s)
 
     @staticmethod
     def moist_lapse(t_c: float, z_m: float, p_pa: Optional[float] = None) -> float:
-        """Псевдоадиабатический градиент Γ_m(T, p(z)), К/м (Bolton).
+        """Pseudoadiabatic gradient Γ_m(T, p(z)), K/m (Bolton).
 
-        p_pa — давление уровня; по умолчанию МСА (обратная совместимость),
-        в ascent передаётся давление фактического фона env_pressure."""
+        p_pa — level pressure; ISA by default (backward compatibility),
+        in ascent the actual background pressure is passed env_pressure."""
         t_k = max(t_c + 273.15, 180.0)
         p = Zond.isa_p(z_m) if p_pa is None else p_pa
         rs = Zond.sat_mixing_ratio(t_c, p)
@@ -2745,19 +2772,19 @@ class Zond:
 
     @staticmethod
     def lcl_height(t_c: float, td_c: float) -> float:
-        """Высота LCL по Россби: h ≈ 125·(T−Td) м (эмпирика ±0.5 км)."""
+        """Height LCL by Rossby: h ≈ 125·(T−Td) m (empirical ±0.5 km)."""
         return 125.0 * max(t_c - td_c, 0.0)
 
     @staticmethod
     def ascent(t_c: float, td_c: float, env_lapse: float = 0.0065,
                z_top_m: float = 15000.0, dz_m: float = 100.0,
                z_trop_m: float = 11000.0) -> Dict[str, Any]:
-        """Численный подъём частицы: сухо до LCL, псевдоадиабата выше.
+        """of the Stirling series is not clamped by a fixed precision.: Numerical parcel ascent LCL, dry up to
 
-        env_lapse — убывание фона T(z) К/м до тропопаузы z_trop_m (МСА = 0.0065;
-        конвективная атмосфера 0.0072..0.0085); выше тропопаузы фон изотермен
-        (реалистично и удерживает CAPE в правдоподобных пределах). Возвращает
-        LCL/LFC/EL, CAPE, CIN, w_max, уровень 0°C и всю сетку для графика.
+        env_lapse — pseudoadiabat above. T(z) background lapse z_trop_m (K/m up to the tropopause = 0.0065;
+        convective atmosphere 0.0072..0.0085); above the tropopause the background is isothermal
+        (realistic and keeps CAPE within plausible limits). Returns
+        LCL/LFC/EL, CAPE, CIN, w_max, level 0°C and the whole grid for plotting.
         """
         z_lcl = Zond.lcl_height(t_c, td_c)
         t_lcl = t_c - Zond.GAMMA_D * z_lcl
@@ -2771,11 +2798,11 @@ class Zond:
         prev_diff = None
         prev_t_e = None
         while z <= z_top_m:
-            t_env = t_c - env_lapse * min(z, z_trop_m)   # изотерма выше тропопаузы
+            t_env = t_c - env_lapse * min(z, z_trop_m)   # isotherm above the tropopause
             td_env = td_c - 0.002 * min(z, z_trop_m)
             if z > z_lcl:
-                # давление уровня — из гидростатики фактического фона (шаг 2):
-                # при Γ_e ≠ 6.5 К/км МСА систематически смещает p(z)
+                # level pressure — from the actual-background hydrostatics (step 2):
+                # at Γ_e ≠ 6.5 K/km ISA systematically biases p(z)
                 p_env = Zond.env_pressure(z, t_c, env_lapse, z_trop_m)
                 dtdz = Zond.moist_lapse(t_par, z, p_pa=p_env)
                 t_par_new = t_par - dtdz * dz_m
@@ -2788,14 +2815,17 @@ class Zond:
             diff = t_par_new - t_env
             if z > z_lcl:
                 if prev_diff is not None:
-                    # трапеция CAPE/CIN: g·(T_p−T_e)/T_e · dz (Boussinesq)
+                    # trapezoid CAPE/CIN: g·(T_p−T_e)/T_e · dz (Boussinesq)
                     area = Zond.G * (prev_diff + diff) / 2.0 / max((prev_t_e + t_env) / 2.0, 180.0) * dz_m
                     if area > 0:
                         if z_lfc is None:
                             z_lfc = max(z - dz_m, z_lcl)
                         cape += area
                     else:
-                        if z_lfc is not None and z_el is None:
+                        # EL — the LAST crossing into the negative region
+                        # after LFC (the profile may have >1 positive
+                        # regions; EL must correspond to the final CAPE)
+                        if z_lfc is not None:
                             z_el = z
                         if z_lfc is None:
                             cin += area
@@ -2805,7 +2835,7 @@ class Zond:
             z += dz_m
         if z_el is None and z_lfc is not None:
             z_el = z_top_m
-        # уровень 0°C фона (линейный профиль): z = T_земли/Γ_e
+        # level 0°C background (linear profile): z = T_ground/Γ_e
         z_freeze = (t_c / env_lapse) if env_lapse > 0 else float("inf")
         cape = max(cape, 0.0)
         return {"T_c": t_c, "Td_c": td_c, "env_lapse": env_lapse,
@@ -2815,15 +2845,15 @@ class Zond:
                 "w_max_ms": math.sqrt(2.0 * cape),
                 "z_freeze_m": z_freeze,
                 "zs": zs, "tp": tp, "te": te, "tds": tds,
-                "chain": ["фон: заданный Γ_e, p(z) — гидростатика факта-фона",
-                          "LCL: 125·(T−Td) (Россби)",
-                          "T_p: сухо-адиабата до LCL, Γ_m (Bolton) выше",
-                          "CAPE=R_d∫(T_p−T_e)d(ln p)·трапеции",
+                "chain": ["background: prescribed Γ_e, p(z) — hydrostatics of the actual background",
+                          "LCL: 125·(T−Td) (Rossby)",
+                          "T_p: dry adiabat up to LCL, Γ_m (Bolton) above",
+                          "CAPE=∫g·(T_p−T_e)/T_e·dz (Boussinesq, trapezoids)",
                           "w_max=√(2·CAPE)"]}
 
     @staticmethod
     def chart_lines(a: Dict[str, Any], width: int = 64, height: int = 22) -> List[str]:
-        """ASCII-зондограмма: T_фон / T_частица / Td по высоте."""
+        """ASCII-sounding diagram: T_background / T_parcel / Td versus height."""
         zs, tp, te, tds = a["zs"], a["tp"], a["te"], a["tds"]
         tmin = min(min(tp), min(te), min(tds))
         tmax = max(max(tp), max(te), max(tds))
@@ -2839,74 +2869,74 @@ class Zond:
             grid[row][col_p] = "●"
             if grid[row][col_d] == " ":
                 grid[row][col_d] = "◦"
-        out = [f"{'T °C':<{width}}  z: 0..{zmax:.0f} км · ● частица · · фон · ◦ роса"]
+        out = [f"{'T °C':<{width}}  z: 0..{zmax:.0f} km · ● parcel · · background · ◦ dew point"]
         for r in grid:
             out.append("".join(r))
         marks = []
         if a["h_lcl_m"]:
-            marks.append(f"LCL {a['h_lcl_m']:.0f} м (T_LCL {a['T_lcl_c']:.1f}°C)")
+            marks.append(f"LCL {a['h_lcl_m']:.0f} m (T_LCL {a['T_lcl_c']:.1f}°C)")
         if a["h_lfc_m"]:
-            marks.append(f"LFC {a['h_lfc_m']:.0f} м")
+            marks.append(f"LFC {a['h_lfc_m']:.0f} m")
         if a["h_el_m"]:
-            marks.append(f"EL {a['h_el_m']:.0f} м")
-        marks.append(f"уровень 0°C {a['z_freeze_m']:.0f} м")
+            marks.append(f"EL {a['h_el_m']:.0f} m")
+        marks.append(f"level 0°C {a['z_freeze_m']:.0f} m")
         out.append("  ".join(marks))
-        out.append(f"CAPE {a['cape']:.0f} Дж/кг · CIN {a['cin']:.0f} Дж/кг · "
-                   f"w_max = √(2·CAPE) = {a['w_max_ms']:.1f} м/с")
+        out.append(f"CAPE {a['cape']:.0f} J/kg · CIN {a['cin']:.0f} J/kg · "
+                   f"w_max = √(2·CAPE) = {a['w_max_ms']:.1f} m/s")
         return out
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9c ДВИЖОК KARTA — синоптическая карта: гауссовы барические центры,
-#    геострофический ветер на сетке lat/lon, ASCII-стрелки + PNG (KRASKA).
+# §9c ENGINE KARTA — synoptic map: Gaussian pressure centers,
+#    geostrophic wind on the grid lat/lon, ASCII-arrows + PNG (KRASKA).
 # ════════════════════════════════════════════════════════════════════════
 
 class Karta:
-    """Синоптическая карта: поле давления + геострофический ветер.
+    """residuals of both conditions (5) (theorem: Synoptic map
 
-    Честная физика:
-      • p(lat, lon) = p₀ + Σ_i Δp_i·exp(−d_i²/(2R_i²)) — гауссовы барические
-        центры (Δp<0 циклон «L», Δp>0 антициклон «H»); это синтетическое
-        приближение, не численная модель — так и помечаем;
-      • геострофический ветер: u_g = −(1/ρf)·∂p/∂y, v_g = (1/ρf)·∂p/∂x,
-        где ∂ по x = R·cosφ·Δλ, по y = R·Δφ; в экваториальной полосе
-        |φ| < 5° честный отказ (f → 0).
+    pressure field + geostrophic wind.:
+      • p(lat, lon) = p₀ + Σ_i Δp_i·exp(−d_i²/(2R_i²)) — Honest physics
+        Gaussian pressure (Δp<0 centers «L», Δp>0 cyclone «H»); anticyclone
+        this is a synthetic;
+      • approximation, not a numerical model — labeled as such: u_g = −(1/ρf)·∂p/∂y, v_g = (1/ρf)·∂p/∂x,
+        geostrophic wind ∂ by x = R·cosφ·Δλ, by y = R·Δφ; where
+        |φ| < 5° in the equatorial belt (f → 0).
     """
 
     R_EARTH = 6.371e6
     P_MEAN = 101325.0
-    RHO = 1.2          # кг/м³ у земли
+    RHO = 1.2          # kg/m³ near the ground
     ARROWS = ["→", "↗", "↑", "↖", "←", "↙", "↓", "↘"]
 
     SITUATIONS = {
         "atlantika": {
-            "label": "атлантика: глубокий циклон + гребень АЗ",
+            "label": "Atlantic: deep cyclone + Azores ridge",
             "lat0": 58.0, "lon0": 5.0, "dlat": 24.0, "dlon": 40.0,
             "systems": [
-                {"lat": 62.0, "lon": 12.0, "dp": -3200.0, "R_km": 900.0, "name": "Ц-Атлантика"},
-                {"lat": 48.0, "lon": 25.0, "dp": +2400.0, "R_km": 1100.0, "name": "А-Азорский"},
-                {"lat": 52.0, "lon": -2.0, "dp": -1500.0, "R_km": 500.0, "name": "Ц-Скандинавский"},
+                {"lat": 62.0, "lon": 12.0, "dp": -3200.0, "R_km": 900.0, "name": "L-Atlantic"},
+                {"lat": 48.0, "lon": 25.0, "dp": +2400.0, "R_km": 1100.0, "name": "A-Azores"},
+                {"lat": 52.0, "lon": -2.0, "dp": -1500.0, "R_km": 500.0, "name": "L-Scandinavian"},
             ]},
         "tropika": {
-            "label": "тропика: тайфун C3 + субтропический А",
+            "label": "tropics: typhoon C3 + subtropical A",
             "lat0": 18.0, "lon0": 135.0, "dlat": 20.0, "dlon": 34.0,
             "systems": [
-                {"lat": 20.0, "lon": 138.0, "dp": -6800.0, "R_km": 220.0, "name": "Тайфун-C3"},
-                {"lat": 28.0, "lon": 160.0, "dp": +3500.0, "R_km": 900.0, "name": "А-субтроп."},
+                {"lat": 20.0, "lon": 138.0, "dp": -6800.0, "R_km": 220.0, "name": "Typhoon-C3"},
+                {"lat": 28.0, "lon": 160.0, "dp": +3500.0, "R_km": 900.0, "name": "A-subtrop."},
             ]},
         "sedlovina": {
-            "label": "седловина: двойной циклон + клин антициклона",
+            "label": "col: double cyclone + anticyclone wedge",
             "lat0": 52.0, "lon0": 40.0, "dlat": 22.0, "dlon": 36.0,
             "systems": [
-                {"lat": 58.0, "lon": 30.0, "dp": -2600.0, "R_km": 700.0, "name": "Ц-северный"},
-                {"lat": 46.0, "lon": 48.0, "dp": -2100.0, "R_km": 650.0, "name": "Ц-южный"},
-                {"lat": 52.0, "lon": 62.0, "dp": +2900.0, "R_km": 800.0, "name": "А-клин"},
+                {"lat": 58.0, "lon": 30.0, "dp": -2600.0, "R_km": 700.0, "name": "L-northern"},
+                {"lat": 46.0, "lon": 48.0, "dp": -2100.0, "R_km": 650.0, "name": "L-southern"},
+                {"lat": 52.0, "lon": 62.0, "dp": +2900.0, "R_km": 800.0, "name": "A-wedge"},
             ]},
     }
 
     @staticmethod
     def pressure(sit: Dict[str, Any], lat: float, lon: float) -> float:
-        """Давление в точке: p₀ + Σ гауссовых центров (Па)."""
+        """Pressure at a point: p₀ + Σ Gaussian centers (Pa)."""
         acc = Karta.P_MEAN
         for s in sit["systems"]:
             dlat = lat - s["lat"]
@@ -2921,8 +2951,8 @@ class Karta:
     @staticmethod
     def geostrophic(sit: Dict[str, Any], lat: float, lon: float,
                     step_deg: float = 0.25) -> Dict[str, Any]:
-        """Геострофический ветер в точке (центральные разности).
-        |φ|<5° → честный None (f→0, геострофия неприменима)."""
+        """Geostrophic wind at a point (central differences).
+        |φ|<5° → honest None (f→0, geostrophy is inapplicable)."""
         if abs(lat) < 5.0:
             return {"ug": None, "vg": None, "speed": None, "dir_deg": None, "p": Karta.pressure(sit, lat, lon)}
         f = Vikhr.coriolis(lat)
@@ -2939,10 +2969,10 @@ class Karta:
 
     @staticmethod
     def render_ascii(sit: Dict[str, Any], ncols: int = 58, nrows: int = 16) -> List[str]:
-        """ASCII-карта: H/L центры, стрелки геострофического ветра."""
+        """ASCII-map: H/L centers, geostrophic wind arrows."""
         lat_top = sit["lat0"] + sit["dlat"] / 2.0
         lon_l = sit["lon0"] - sit["dlon"] / 2.0
-        out = [f"«{sit['label']}» · сетка {ncols}×{nrows} · стрелки = u_g,v_g · H/L = центры"]
+        out = [f"«{sit['label']}» · grid {ncols}×{nrows} · arrows = u_g,v_g · H/L = Gaussian pressure"]
         marks = {}
         for s in sit["systems"]:
             cx = int((s["lon"] - lon_l) / sit["dlon"] * (ncols - 1))
@@ -2964,12 +2994,12 @@ class Karta:
                 row.append(Karta.ARROWS[idx])
             out.append("".join(row))
         for (r, c), (sym, name, dp) in sorted(marks.items()):
-            out.append(f"  {sym} {name}: Δp = {dp:+.0f} Па ({'циклон' if dp < 0 else 'антициклон'})")
+            out.append(f"  {sym} {name}: Δp = {dp:+.0f} Pa ({'centers' if dp < 0 else 'cyclone'})")
         return out
 
     @staticmethod
     def save_png(sit: Dict[str, Any], path: str, ncols: int = 58, nrows: int = 16) -> None:
-        """PNG-версия карты (KRASKA): центры кружками, стрелки глифами."""
+        """PNG-map version (KRASKA): centers as circles, arrows as glyphs."""
         pl = Plotter(ncols * 10 + 80, nrows * 10 + 60)
         pl.frame("SYNOPTIC MAP: H/L + GEOSTROPHIC WIND")
         lat_top = sit["lat0"] + sit["dlat"] / 2.0
@@ -2996,28 +3026,30 @@ class Karta:
                 px = int(45 + c / (ncols - 1) * W)
                 py = int(30 + r / (nrows - 1) * H)
                 ang = math.radians(g["dir_deg"])
-                pl.cv.line(px, py, int(px + 8 * math.cos(ang)), int(py + 8 * math.sin(ang)), pl.ok)
+                # canvas: y grows downward, north is up; therefore y-bias
+                # opposite to the mathematical sin (north = −sin)
+                pl.cv.line(px, py, int(px + 8 * math.cos(ang)), int(py - 8 * math.sin(ang)), pl.ok)
         pl.save_png(path)
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9d ДВИЖОК PROGNOZ — ансамблевый прогноз: N членов, возмущение входов,
-#    перцентильные полосы, вероятности града, Brier/BrierSkill.
+# §9d ENGINE PROGNOZ — ensemble forecast: N members, input perturbation,
+#    percentile bands, hail probabilities, Brier/BrierSkill.
 # ════════════════════════════════════════════════════════════════════════
 
 class Prognoz:
-    """Ансамблевый прогноз града (заземлённый на GRAD.predict).
+    """Ensemble hail forecast (grounded on GRAD.predict).
 
-    Каждый член ансамбля — один GRAD.predict на возмущённых входах
-    (CAPE / shear / z_freeze / T / RH с гауссовыми σ). Seed делает
-    ансамбль воспроизводимым: два прогона с одним seed совпадают
-    бит-в-бит (гейт V16). Оценки честные: p̂ = доля членов, Brier —
-    против исхода члена; BrierSkill — против климатологической базы.
+    Each ensemble member is one GRAD.predict on perturbed inputs
+    (CAPE / shear / z_freeze / T / RH with Gaussian σ). Seed makes
+    the ensemble reproducible: two runs with the same seed match
+    bit-for-bit (gate V16). Estimates are honest: p̂ = fraction of members, Brier —
+    against the member outcome; BrierSkill — against the climatological baseline.
     """
 
-    #: Внешняя климатологическая базовая ставка для града ≥1 см —
-    #: ОБЪЯВЛЕННОЕ СОГЛАШЕНИЕ, а не измерение (внешней верификационной
-    #: выборки в лаборатории нет). Используется только для условного BSS.
+    #: The external climatological base rate for hail ≥1 cm —
+    #: A DECLARED CONVENTION, not a measurement (no external verification
+    #: sample in the laboratory). Used only for conditional BSS.
     CLIMO_HAIL = 0.05
 
     @staticmethod
@@ -3025,7 +3057,7 @@ class Prognoz:
                  sig_cape: float = 250.0, sig_shear: float = 4.0,
                  sig_z: float = 300.0, sig_t: float = 2.0,
                  sig_rh: float = 8.0) -> Dict[str, Any]:
-        """N-членный ансамбль вокруг базового сценария Grad.CASES."""
+        """N--member ensemble around the base scenario Grad.CASES."""
         rng = random.Random(seed)
         members = []
         for _ in range(n_members):
@@ -3043,22 +3075,22 @@ class Prognoz:
             i = min(len(ds) - 1, max(0, int(q * (len(ds) - 1) + 0.5)))
             return ds[i]
 
-        # ── вероятности и оценки качества ────────────────────────────
-        # ВАЖНО: базовая ставка BSS — ВНЕШНЯЯ климатология (объявленное
-        # соглашение, а не измерение). Брать базовую ставку из того же
-        # ансамбля нельзя: тогда Brier ≡ p(1−p) и BSS ≡ 0 тождественно.
-        # Параллельно считается декомпозиция Мёрфи
-        # (надёжность/разрешение/неопределённость).
+        # ── probabilities and skill estimates ────────────────────────────
+        # IMPORTANT: base rate BSS — EXTERNAL climatology (a declared
+        # a convention, not a measurement). Taking the base rate from the same
+        # of the ensemble cannot: then Brier ≡ p(1−p) and BSS ≡ 0 identically.
+        # In parallel, the Murphy decomposition is computed
+        # (reliability/resolution/uncertainty).
         probs = {}
         for thr_cm in (0.5, 1.0, 2.0, 5.0):
             hits = [1 if m["d_final_cm"] >= thr_cm else 0 for m in members]
             p = sum(hits) / len(hits)
             brier = sum((p - o) ** 2 for o in hits) / len(hits)
-            f_ens = sum(hits) / len(hits)               # частота в ансамбле
-            unc = f_ens * (1.0 - f_ens)                # неопределённость
-            rel = (p - f_ens) ** 2                      # надёжность (1 бина → 0)
-            res = 0.0                                   # разрешение (1 бина → 0)
-            climo = Prognoz.CLIMO_HAIL                  # внешняя базовая ставка
+            f_ens = sum(hits) / len(hits)               # frequency in the ensemble
+            unc = f_ens * (1.0 - f_ens)                # uncertainty
+            rel = (p - f_ens) ** 2                      # reliability (1 bin → 0)
+            res = 0.0                                   # resolution (1 bin → 0)
+            climo = Prognoz.CLIMO_HAIL                  # external base rate
             brier_ref = climo * (1.0 - climo)
             probs[f"D>={thr_cm}cm"] = {
                 "p": p,
@@ -3068,11 +3100,11 @@ class Prognoz:
                 "uncertainty": unc,
                 "climo": climo,
                 "brier_ref": brier_ref,
-                # УСЛОВНАЯ оценка: внешней верификационной выборки в
-                # лаборатории нет, поэтому климатология объявлена
-                # соглашением, а не измерением.
+                # a CONDITIONAL estimate: external verification sample in
+                # the laboratory has none, so climatology is declared
+                # a convention, not a measurement.
                 "bss_vs_climo": 1.0 - brier / max(brier_ref, 1e-12),
-                "note": "BSS условен: внешней верификационной выборки нет",
+                "note": "BSS conditional: there is no external verification sample",
             }
         return {"n": n_members, "seed": seed, "base": base,
                 "d10": pct(0.10), "d50": pct(0.50), "d90": pct(0.90),
@@ -3081,14 +3113,14 @@ class Prognoz:
                 "gri90": grs[int(0.90 * (n_members - 1))],
                 "spread": (ds[-1] - ds[0]),
                 "probs": probs, "members": members,
-                "chain": ["N членов: CAPE/shear/z/T/RH ~ N(база, σ)",
-                          "каждый член = GRAD.predict (полная цепочка)",
-                          "p̂ = доля членов с D≥d · Brier = ⟨(p̂−o)²⟩",
+                "chain": ["N members: CAPE/shear/z/T/RH ~ N(base, σ)",
+                          "each member = GRAD.predict (full chain)",
+                          "p̂ = fraction of members with D≥d · Brier = ⟨(p̂−o)²⟩",
                           "BSS = 1 − Brier/Brier_climatology"]}
 
     @staticmethod
     def histogram(res: Dict[str, Any], bins: int = 12, width: int = 48) -> List[str]:
-        """ASCII-гистограмма D_финал по ансамблю."""
+        """ASCII-histogram D_ensemble final."""
         ds = [m["d_final_cm"] for m in res["members"]]
         lo, hi = min(ds), max(ds)
         if hi - lo < 1e-9:
@@ -3098,7 +3130,7 @@ class Prognoz:
             b = min(bins - 1, int((d - lo) / (hi - lo) * bins))
             cnt[b] += 1
         mx = max(cnt)
-        lines = [f"  D_финал, см: {lo:.2f} .. {hi:.2f} · размах {res['spread']:.2f} · "
+        lines = [f"  D_final, cm: {lo:.2f} .. {hi:.2f} · span {res['spread']:.2f} · "
                  f"P10/P50/P90 = {res['d10']:.2f}/{res['d50']:.2f}/{res['d90']:.2f}"]
         for i, c in enumerate(cnt):
             x_lo = lo + (hi - lo) * i / bins
@@ -3111,16 +3143,16 @@ class Prognoz:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9e ДВИЖОК ATLAS — атлас вихрей: каталог всех пресетов VIKHR с полной
-#    диагностикой, шкалой Саффира–Симпсона и CSV-экспортом.
+# §9e ENGINE ATLAS — vortex atlas: catalog of all presets VIKHR with the full
+#    diagnostics, the Saffir–Simpson scale and CSV-export.
 # ════════════════════════════════════════════════════════════════════════
 
 class Atlas:
-    """Атлас вихрей: каталог → диагностика → таблица/CSV."""
+    """Vortex atlas: catalog → diagnostics → table/CSV."""
 
     @staticmethod
     def catalogue() -> List[Dict[str, Any]]:
-        """Полный каталог: каждый пресет Vikhr через Vikhr.bench."""
+        """Full catalog: each preset Vikhr via Vikhr.bench."""
         out = []
         for key in Vikhr.PRESETS:
             p = Vikhr.PRESETS[key]
@@ -3133,9 +3165,9 @@ class Atlas:
 
     @staticmethod
     def table(rows: List[Dict[str, Any]]) -> str:
-        """Печатная таблица каталога."""
-        lines = [f"{'ключ':<12}{'r_c, м':>10}{'V, м/с':>8}{'φ°':>6}{'Ro':>9}  "
-                 f"{'режим':<36}{'EF':<7}{'Saffir':<15}Бофорт",
+        """Printable catalog table."""
+        lines = [f"{'key':<12}{'r_c, m':>10}{'V, m/s':>8}{'φ°':>6}{'Ro':>9}  "
+                 f"{'mode':<36}{'EF':<7}{'Saffir':<15}Beaufort",
                  "-" * 116]
         for r in rows:
             lines.append(f"{r['key']:<12}{r['rcore']:>10.3g}{abs(r['vmax']):>8.1f}"
@@ -3145,7 +3177,7 @@ class Atlas:
 
     @staticmethod
     def csv_export(rows: List[Dict[str, Any]], path: str) -> None:
-        """CSV-экспорт каталога (machine-readable)."""
+        """CSV-catalog export (machine-readable)."""
         import csv as _csv
         cols = ["key", "name", "profile", "rcore", "vmax", "lat", "rossby",
                 "regime", "sense", "ef", "saffir", "beaufort",
@@ -3158,19 +3190,19 @@ class Atlas:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9f ДВИЖОК LUCH — радарный: Маршалл–Палмер Z(R), dBZ, порог града,
-#    синтетическое поле отражаемости суперячейки, ASCII + GIF.
+# §9f ENGINE LUCH — radar: Marshall–Palmer Z(R), dBZ, hail threshold,
+#    synthetic supercell reflectivity field, ASCII + GIF.
 # ════════════════════════════════════════════════════════════════════════
 
 class Luch:
-    """Радарный движок: Z–R связь и синтетическое поле суперячейки.
+    """Radar engine: Z–R relation and a synthetic supercell field.
 
-    Физика (трассируемая, конвенции помечены):
-      • Маршалл–Палмер: Z = 200·R^1.6 (Z в мм⁶/м³, R в мм/ч);
+    Physics (traceable, conventions labeled):
+      • Marshall–Palmer: Z = 200·R^1.6 (Z in mm⁶/m³, R in mm/h);
       • dBZ = 10·lg Z; R(dBZ) = (Z/200)^(1/1.6);
-      • градовой порог: dBZ ≥ 55 — радарная практика NEXRAD (50–55);
-        выше 65 — почти наверняка крупный град (конвенция);
-      • поле: крюк-эхо суперячейки = основная ячейка + навес:
+      • hail threshold: dBZ ≥ 55 — radar practice NEXRAD (50–55);
+        above 65 — almost certainly large hail (convention);
+      • field: supercell hook echo = main cell + overhang:
         dBZ(x, y, t) = 30 + 28·exp(−(d₁²/2σ₁²)) + 14·exp(−d₂²/2σ₂²(t)).
     """
 
@@ -3179,7 +3211,7 @@ class Luch:
 
     @staticmethod
     def z_from_r(r_mmh: float) -> float:
-        """Маршалл–Палмер: Z = 200·R^1.6 (мм⁶/м³)."""
+        """Marshall–Palmer: Z = 200·R^1.6 (mm⁶/m³)."""
         return 200.0 * max(r_mmh, 0.0) ** 1.6
 
     @staticmethod
@@ -3189,27 +3221,27 @@ class Luch:
 
     @staticmethod
     def r_from_dbz(dbz_val: float) -> float:
-        """Обратная Маршалла–Палмера: R = (Z/200)^(1/1.6), мм/ч."""
+        """Inverse Marshall–Palmer: R = (Z/200)^(1/1.6), mm/h."""
         z = 10.0 ** (dbz_val / 10.0)
         return (z / 200.0) ** (1.0 / 1.6)
 
     @staticmethod
     def hail_class(dbz_val: float) -> str:
-        """Радарная классификация града по пиковому dBZ (конвенция практики)."""
+        """Radar hail classification by the peak dBZ (practice convention)."""
         if dbz_val < 45.0:
-            return "дождь"
+            return "rain"
         if dbz_val < 50.0:
-            return "морось с крупой возможна"
+            return "drizzle with graupel possible"
         if dbz_val < Luch.HAIL_GATE_DBZ:
-            return "крупа/мелкий град возможен"
+            return "graupel/small hail possible"
         if dbz_val < Luch.SEVERE_GATE_DBZ:
-            return "град вероятен (≥ порога 55)"
-        return "сильный град весьма вероятен (≥65)"
+            return "hail likely (≥ threshold 55)"
+        return "severe hail very likely (≥65)"
 
     @staticmethod
     def cell_dbz(x_km: float, y_km: float, t_min: float = 0.0) -> float:
-        """Синтетическая суперячейка: ядро + крюк, дрейф 8 м/с на восток."""
-        x = x_km - 8.0 * t_min * 60.0 / 1000.0        # дрейф: 8 м/с · минуты
+        """an honest refusal: Synthetic supercell"""
+        x = x_km - 8.0 * t_min * 60.0 / 1000.0        # drift: 8 m/s · minutes
         d1 = math.hypot(x - 30.0, y_km - 30.0)
         d2 = math.hypot(x - 30.0 + 0.35 * max(0.0, t_min),
                         y_km - 30.0 + 0.55 * max(0.0, t_min))
@@ -3218,10 +3250,10 @@ class Luch:
 
     @staticmethod
     def render_ascii(t_min: float = 0.0, ncols: int = 56, nrows: int = 18) -> List[str]:
-        """ASCII-обзор поля dBZ: символы по шкале интенсивности."""
+        """ASCII-field sweep dBZ: symbols on the intensity scale."""
         chars = " .:-=+*#%@"
-        out = [f"радар-обзор t = {t_min:.0f} мин · символы 0..55+ dBZ · "
-               f"градовой порог {Luch.HAIL_GATE_DBZ:.0f} dBZ"]
+        out = [f"radar sweep t = {t_min:.0f} min · symbols 0..55+ dBZ · "
+               f"hail threshold {Luch.HAIL_GATE_DBZ:.0f} dBZ"]
         peak = -1e9
         for r in range(nrows):
             row = []
@@ -3233,13 +3265,13 @@ class Luch:
                 idx = min(len(chars) - 1, max(0, int((dbz - 20.0) / 40.0 * (len(chars) - 1))))
                 row.append(chars[idx])
             out.append("".join(row))
-        out.append(f"пиковый dBZ = {peak:.1f} · класс: {Luch.hail_class(peak)} · "
-                   f"R(peak) = {Luch.r_from_dbz(peak):.0f} мм/ч (МП)")
+        out.append(f"peak dBZ = {peak:.1f} · class: {Luch.hail_class(peak)} · "
+                   f"R(peak) = {Luch.r_from_dbz(peak):.0f} mm/h (MP)")
         return out
 
     @staticmethod
     def save_gif(path: str, frames_t: List[float], ncols: int = 60, nrows: int = 20) -> None:
-        """GIF-эволюция ячейки (KRASKA, свой LZW): dBZ → палитра."""
+        """GIF-cell evolution (KRASKA, own LZW): dBZ → palette."""
         plot = Plotter(ncols * 8 + 60, nrows * 8 + 50)
         plot.frame("SYNTHETIC CELL: DBZ SWEEP")
         frames = []
@@ -3262,62 +3294,62 @@ class Luch:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9h ДВИЖОК HODO — годограф и штормовые движения. Операционные формулы
-#    из документированной литературы: Bunkers et al. 2000 (Wea. Forecasting
-#    15, 61–88), SRH (Davies-Jones 1990), EHI (практика SPC). Слойные входы
-#    — синтетические пресеты классов штормов (честно помечены), формулы —
-#    ровно те, что работают в оперативной практике метеоцентров.
+# §9h ENGINE HODO — hodograph and storm motions. Operational formulas
+#    from the documented literature: Bunkers et al. 2000 (Wea. Forecasting
+#    15, 61–88), SRH (Davies-Jones 1990), EHI (practice SPC). Layer inputs
+#    — synthetic storm-class presets (honestly labeled), formulas —
+#    exactly those that operate in weather-center practice.
 # ════════════════════════════════════════════════════════════════════════
 
 class Hodo:
-    """Годограф и штормовые движения: Bunkers RM/LM, SRH, EHI.
+    """Hodograph and storm motions: Bunkers RM/LM, SRH, EHI.
 
-    Физика (вся трассируема, формулы задокументированы в источниках):
-      • слои заданы как (z_km, скорость м/с, направление °, ОТ которого
-        дует): u = −s·sin(dir), v = −s·cos(dir) — метеорологическая
-        конвенция;
-      • средний ветер 0–6 км: трапеции по высоте (аналог pressure-weighted
-        mean оперативной практики);
+    Physics (fully traceable, formulas documented in the sources):
+      • layers given as (z_km, speed m/s, direction °, FROM which it
+        blows): u = −s·sin(dir), v = −s·cos(dir) — meteorological
+        convention;
+      • mean wind 0–6 km: trapezoids over height (analog of pressure-weighted
+        mean operational practice);
       • Bunkers et al. 2000 (Wea. Forecasting 15, 61): V_RM = V_mean +
-        7.5 м/с вправо от вектора сдвига 0–6 км + 0.5 м/с вниз по сдвигу;
-        V_LM зеркально влево с той же поправкой 0.5 м/с;
+        7.5 m/s to the right of the shear vector 0–6 km + 0.5 m/s downshear;
+        V_LM mirrored leftward with the same 0.5 m/s correction;
       • SRH (Davies-Jones 1990): SRH = Σ [(u_{k+1}−c_u)(v_k−c_v) −
-        (u_k−c_u)(v_{k+1}−c_v)], м²/с²; пороги практики SPC:
-        SRH(0–1 км) ≥ 100–150 — потенциал суперячеек/торнадо;
-      • EHI = (CAPE/1000)·(SRH/160): EHI ≥ 1 — суперячейка возможна,
-        EHI ≥ 2 — значительный торнадо-потенциал (документированные пороги).
+        (u_k−c_u)(v_{k+1}−c_v)], m²/s²; practice thresholds SPC:
+        SRH(0–1 km) ≥ 100–150 — supercell/tornado potential;
+      • EHI = (CAPE/1000)·(SRH/160): EHI ≥ 1 — a supercell is possible,
+        EHI ≥ 2 — significant tornado potential (documented thresholds).
     """
 
-    BUNKERS_DEV = 7.5        # м/с — документированная константа Bunkers 2000
-    BUNKERS_DOWNSHEAR = 0.5  # м/с — поправка вниз по сдвигу (оригинальная статья)
+    BUNKERS_DEV = 7.5        # m/s — a documented constant Bunkers 2000
+    BUNKERS_DOWNSHEAR = 0.5  # m/s — the downshear correction (original paper)
 
     PRESETS = {
-        "classic":  {"label": "суперячейка (сильный низкий сдвиг + поворот)",
+        "classic":  {"label": "supercell (strong low-level shear + rotation)",
                      "layers": [(0.0, 5.0, 150.0), (0.5, 8.0, 195.0), (1.0, 11.0, 230.0),
                                 (3.0, 15.0, 240.0), (6.0, 21.0, 255.0)]},
-        "tropik":   {"label": "тропический слабосдвиговый",
+        "tropik":   {"label": "tropical weak-shear",
                      "layers": [(0.0, 8.0, 110.0), (0.5, 9.0, 115.0), (1.0, 10.0, 120.0),
                                 (3.0, 13.0, 135.0), (6.0, 17.0, 150.0)]},
-        "holodnyy": {"label": "холодный фронт, прямой годограф",
+        "holodnyy": {"label": "cold front, straight hodograph",
                      "layers": [(0.0, 10.0, 285.0), (0.5, 12.0, 284.0), (1.0, 14.0, 283.0),
                                 (3.0, 19.0, 281.0), (6.0, 26.0, 278.0)]},
     }
 
     @staticmethod
     def uv(spd: float, dir_from_deg: float) -> Tuple[float, float]:
-        """Метеорологическая конвенция: (u, v) из (скорости, направления ОТ)."""
+        """Meteorological convention: (u, v) from (speeds, direction FROM)."""
         r = math.radians(dir_from_deg)
         return (-spd * math.sin(r), -spd * math.cos(r))
 
     @staticmethod
     def layer_uv(layers: List[Tuple[float, float, float]]) -> List[Tuple[float, float, float]]:
-        """Слои → (z_km, u, v) в м/с."""
+        """Velocities of the 4 vortices of the two-layer configuration (conditions (5)). → (z_km, u, v) per pair"""
         return [(z, *Hodo.uv(s, d)) for z, s, d in layers]
 
     @staticmethod
     def mean_wind(layers_uv: List[Tuple[float, float, float]],
                   z0: float = 0.0, z1: float = 6.0) -> Tuple[float, float]:
-        """Средний ветер [z0, z1] км — трапеции по высоте (в м/с)."""
+        """Mean bias [z0, z1] Mean wind"""
         su = sv = 0.0
         for (za, ua, va), (zb, ub, vb) in zip(layers_uv, layers_uv[1:]):
             lo, hi = max(za, z0), min(zb, z1)
@@ -3331,48 +3363,48 @@ class Hodo:
 
     @staticmethod
     def shear_vector(layers_uv: List[Tuple[float, float, float]]) -> Tuple[float, float]:
-        """Вектор сдвига 0–6 км: S = V(6 км) − V(0), м/с."""
+        """Shear vector 0–6 km: S = V(6 km) − V(0), m/s."""
         return (layers_uv[-1][1] - layers_uv[0][1],
                 layers_uv[-1][2] - layers_uv[0][2])
 
     @staticmethod
     def bunkers(layers: List[Tuple[float, float, float]],
                 id_method: str = "downshear") -> Dict[str, Any]:
-        """Bunkers 2000 с явным выбором метода:
+        """Bunkers 2000 with an explicit method choice:
 
-        id_method="downshear" (по умолчанию) — RM/LM = V_mean ± 7.5·Ŝ⊥ + 0.5·Ŝ
-        (доп. слагаемое 0.5 м/с вниз по сдвигу);
-        id_method="classic" — только перпендикулярное отклонение 7.5 м/с
-        (базовая формула Bunkers et al. 2000, Wea. Forecasting 15, 61).
+        id_method="downshear" (default) — RM/LM = V_mean ± 7.5·Ŝ⊥ + 0.5·Ŝ
+        (extra 0.5 m/s downshear term);
+        id_method="classic" — perpendicular deviation 7.5 m/s only
+        (base formula Bunkers et al. 2000, Wea. Forecasting 15, 61).
 
-        Слагаемое 0.5 м/с вниз по сдвигу в базовой статье не фигурирует как
-        отдельный член — переключатель делает сравнение с оперативной
-        практикой воспроизводимым. Возвращает mean/RM/LM и трассировку."""
+        The 0.5 m/s downshear term does not appear in the base paper as a
+        separate member — the switch makes the comparison with operational
+        practice reproducible. Returns mean/RM/LM and the trace."""
         uv_layers = Hodo.layer_uv(layers)
         mu, mv = Hodo.mean_wind(uv_layers)
         su, sv = Hodo.shear_vector(uv_layers)
         s_mag = math.hypot(su, sv) or 1e-12
-        rx, ry = sv / s_mag, -su / s_mag          # ⟂ вправо от S (С-полушарие)
-        ux, uy = su / s_mag, sv / s_mag           # вниз по сдвигу
+        rx, ry = sv / s_mag, -su / s_mag          # ⟂ to the right of S (N-hemisphere)
+        ux, uy = su / s_mag, sv / s_mag           # downshear
         d = Hodo.BUNKERS_DEV
         ds = 0.0 if id_method == "classic" else Hodo.BUNKERS_DOWNSHEAR
         rm = (mu + d * rx + ds * ux, mv + d * ry + ds * uy)
         lm = (mu - d * rx + ds * ux, mv - d * ry + ds * uy)
         ds_txt = (f" + {ds:.1f}·({ux:.3f}, {uy:.3f})" if ds else
-                  " (classic: без слагаемого 0.5 м/с)")
+                  " (classic: without the 0.5 m/s term)")
         return {"mean": (mu, mv), "rm": rm, "lm": lm,
                 "shear": (su, sv), "shear_mag": s_mag,
                 "id_method": "classic" if ds == 0.0 else "downshear",
                 "right_unit": (rx, ry), "downshear_unit": (ux, uy),
-                "trace": (f"V_mean = ({mu:.2f}, {mv:.2f}) м/с; "
-                          f"S = ({su:.2f}, {sv:.2f}) м/с; "
+                "trace": (f"V_mean = ({mu:.2f}, {mv:.2f}) m/s; "
+                          f"S = ({su:.2f}, {sv:.2f}) m/s; "
                           f"RM = mean + 7.5·({rx:.3f}, {ry:.3f}){ds_txt}")}
 
     @staticmethod
     def srh(layers_uv: List[Tuple[float, float, float]], c: Tuple[float, float],
             z0: float = 0.0, z1: float = 1.0) -> float:
-        """SRH (Davies-Jones 1990) на слое [z0, z1] км при движении шторма c:
-        Σ [(u_{k+1}−c_u)(v_k−c_v) − (u_k−c_u)(v_{k+1}−c_v)], м²/с²."""
+        """SRH (Davies-Jones 1990) on the layer [z0, z1] km with storm motion c:
+        Σ [(u_{k+1}−c_u)(v_k−c_v) − (u_k−c_u)(v_{k+1}−c_v)], m²/s²."""
         pts = [(z, u, v) for z, u, v in layers_uv if z0 - 1e-9 <= z <= z1 + 1e-9]
         if len(pts) < 2:
             return 0.0
@@ -3384,14 +3416,14 @@ class Hodo:
 
     @staticmethod
     def ehi(cape: float, srh_1km: float) -> float:
-        """EHI = (CAPE/1000)·(SRH/160) — документированный композит."""
+        """EHI = (CAPE/1000)·(SRH/160) — a documented composite."""
         return (max(cape, 0.0) / 1000.0) * (max(srh_1km, 0.0) / 160.0)
 
     @staticmethod
     def bench(preset: str, cape: float,
               id_method: str = "downshear") -> Dict[str, Any]:
-        """Полный стенд годографа: Bunkers (classic|downshear — шаг 8),
-        SRH(0–1/0–3/0–6), EHI, мост в GRAD."""
+        """Full hodograph bench: Bunkers (classic|downshear — step 8),
+        SRH(0–1/0–3/0–6), EHI, bridge into GRAD."""
         key = preset if preset in Hodo.PRESETS else "classic"
         pr = Hodo.PRESETS[key]
         uv_layers = Hodo.layer_uv(pr["layers"])
@@ -3401,16 +3433,16 @@ class Hodo:
         srh6 = Hodo.srh(uv_layers, bk["rm"], 0.0, 6.0)
         e = Hodo.ehi(cape, srh1)
         if srh1 >= 150.0:
-            srh_verdict = "≥150 — значительный торнадо-потенциал (практика SPC)"
+            srh_verdict = "≥150 — significant tornado potential (practice SPC)"
         elif srh1 >= 100.0:
-            srh_verdict = "100–150 — потенциал суперячеек (практика SPC)"
+            srh_verdict = "100–150 — supercell potential (practice SPC)"
         elif srh1 >= 50.0:
-            srh_verdict = "50–100 — организованная конвекция возможна"
+            srh_verdict = "50–100 — organized convection is possible"
         else:
-            srh_verdict = "<50 — вращение штормов маловероятно"
-        ehi_verdict = ("EHI ≥ 2 — значительный торнадо-потенциал" if e >= 2.0 else
-                       "EHI ≥ 1 — суперячейка возможна" if e >= 1.0 else
-                       "EHI < 1 — композит ниже оперативных порогов")
+            srh_verdict = "<50 — storm rotation is unlikely"
+        ehi_verdict = ("EHI ≥ 2 — significant tornado potential" if e >= 2.0 else
+                       "EHI ≥ 1 — a supercell is possible" if e >= 1.0 else
+                       "EHI < 1 — the composite is below the operational thresholds")
         rm_ms = math.hypot(*bk["rm"])
         return {"preset": key, "label": pr["label"],
                 "layers_uv": uv_layers, "raw_layers": pr["layers"],
@@ -3418,12 +3450,12 @@ class Hodo:
                 "cape": cape, "ehi": e,
                 "srh_verdict": srh_verdict, "ehi_verdict": ehi_verdict,
                 "rm_speed_ms": rm_ms, "rm_kmh": rm_ms * 3.6,
-                "summary": (f"RM {bk['rm'][0]:.1f}/{bk['rm'][1]:.1f} м/с ({rm_ms * 3.6:.0f} км/ч) · "
+                "summary": (f"RM {bk['rm'][0]:.1f}/{bk['rm'][1]:.1f} m/s ({rm_ms * 3.6:.0f} km/h) · "
                             f"SRH(0–1) {srh1:.0f} · SRH(0–3) {srh3:.0f} · EHI {e:.2f}")}
 
     @staticmethod
     def chart_lines(res: Dict[str, Any], width: int = 44, height: int = 17) -> List[str]:
-        """ASCII-годограф: слои (●), mean (M), RM (R), LM (L)."""
+        """ASCII-hodograph: layers (●), mean (M), RM (R), LM (L)."""
         pts = res["layers_uv"]
         bk = res["bunkers"]
         all_uv = [(u, v) for _, u, v in pts] + [bk["mean"], bk["rm"], bk["lm"]]
@@ -3458,17 +3490,17 @@ class Hodo:
         put(*bk["lm"], "L")
         lines = []
         z_marks = [f"{z:.2f}" for z, _, _ in pts]
-        lines.append(f"годограф: ● слои z={','.join(z_marks)} км · M средний 0–6 · "
+        lines.append(f"hodograph: ● layers z={','.join(z_marks)} km · M mean 0–6 · "
                      f"R RM-Bunkers · L LM")
         lines += ["".join(row) for row in grid]
-        lines.append(f"RM ({bk['rm'][0]:.1f}, {bk['rm'][1]:.1f}) м/с · LM "
-                     f"({bk['lm'][0]:.1f}, {bk['lm'][1]:.1f}) м/с · сдвиг |S| = "
-                     f"{bk['shear_mag']:.1f} м/с")
+        lines.append(f"RM ({bk['rm'][0]:.1f}, {bk['rm'][1]:.1f}) m/s · LM "
+                     f"({bk['lm'][0]:.1f}, {bk['lm'][1]:.1f}) m/s · shear |S| = "
+                     f"{bk['shear_mag']:.1f} m/s")
         return lines
 
     @staticmethod
     def save_png(res: Dict[str, Any], path: str) -> None:
-        """PNG-годограф (KRASKA): слои, M/R/L, подписи порогов SRH."""
+        """PNG-hodograph (KRASKA): layers, M/R/L, threshold labels SRH."""
         pts = res["layers_uv"]
         bk = res["bunkers"]
         all_uv = [(u, v) for _, u, v in pts] + [bk["mean"], bk["rm"], bk["lm"]]
@@ -3505,24 +3537,24 @@ class Hodo:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9g ДВИЖОК ETALON — калибровочная лаборатория реальных данных.
-#    Формулы монографии подставляются в расчёты лаборатории с РЕАЛЬНЫМИ
-#    измеренными входами, а их предсказания сравниваются с РЕАЛЬНЫМИ
-#    измерениями: |ошибка|, отн. ошибка, MAPE, смещение, r(log), пороги
-#    PASS/MARGINAL/FAIL, интегральный счёт, трассировка каждой подстановки.
-#    Все данные — документированные (HURDAT/NHC/JTWC, NWS, Guinness,
-#    Sreenivasan 1995, Atkinson–Holliday 1977, Edwards 2002); источник
-#    каждой строки хранится рядом с числом.
+# §9g ENGINE ETALON — the calibration laboratory of real data.
+#    Monograph formulas are substituted into laboratory computations with REAL
+#    measured inputs, and their predictions are compared with REAL
+#    measurements: |error|, rel. error, MAPE, bias, r(log), thresholds
+#    PASS/MARGINAL/FAIL, integral score, tracing of every substitution.
+#    All data — documented (HURDAT/NHC/JTWC, NWS, Guinness,
+#    Sreenivasan 1995, Atkinson–Holliday 1977, Edwards 2002); source
+#    of every row is kept next to the number.
 # ════════════════════════════════════════════════════════════════════════
 
 class Etalon:
-    """Эталонная лаборатория: формула ↔ природа, честные метрики.
+    """Reference laboratory: formula ↔ nature, honest metrics.
 
-    Каждая семья данных — словарь: строки тестов {наблюдение, предсказание
-    формулы, подстановка числом, источник}, метрики семьи, вердикт и счёт.
-    Вердики: PASS (≤ tol_pass), MARGINAL (≤ tol_marginal), FAIL (выше) —
-    пороги задокументированы в поле tol_note каждой строки, чтобы никто
-    не мог заподозрить подгонку.
+    Each data family is a dict: test rows {observation, prediction
+    of the formula, substitution by number, source}, family metrics, verdict and score.
+    Verdicts: PASS (≤ tol_pass), MARGINAL (≤ tol_marginal), FAIL (above) —
+    thresholds are documented in the field tol_note of each row, so that no one
+    can suspect tuning.
     """
 
     FAMILIES = ["DK.PHI", "DK.REG", "DK.TURB", "DK.CYC", "DK.TOR",
@@ -3531,7 +3563,7 @@ class Etalon:
                "DK.CYC": 0.19, "DK.TOR": 0.08, "DK.GRAD": 0.12,
                "DK.SPC": 0.08, "DK.RADAR": 0.09}
 
-    # ── метрики и вердики ─────────────────────────────────────────────
+    # ── metrics and verdicts ─────────────────────────────────────────────
     @staticmethod
     def _row(name: str, obs: Optional[float], pred: Optional[float], unit: str,
              tol_pass: float, tol_marginal: float, tol_note: str,
@@ -3540,18 +3572,18 @@ class Etalon:
              mode: str = Verifica.NORM, key_pass: str = "",
              key_marg: str = "", key_band: str = "",
              key_scale: float = 1.0) -> Dict[str, Any]:
-        """Строка теста: наблюдение против предсказания + честный порог.
+        """an audit failure).: Test row
 
-        band — проверка попадания предсказания в документированный интервал
-        [lo, hi] (для полос данных типа C_K = 1.62±0.17); иначе — отн. ошибка
-        |pred−obs|/|obs| против tol_pass/tol_marginal.
+        band — observation against prediction + an honest threshold.
+        [lo, hi] (a check that the prediction falls into the documented interval C_K = 1.62±0.17); for band-type data
+        |pred−obs|/|obs| against tol_pass/tol_marginal.
 
-        Единый реестр VERIFICA: если заданы key_pass/key_marg/key_band, числовые
-        допуски берутся из Verifica.limit(key, mode)·key_scale (масштаб единиц,
-        например км → м); позиционные числа остаются задокументированным
-        fallback для режима NORM. Для «природных» порогов (разброс измерений)
-        hard = 1.0 по построению: ужесточается численная верификация, а не
-        природа; для аналитических тождеств hard < 1 ужесточает честно.
+        otherwise — the relative error VERIFICA: A single registry key_pass/key_marg/key_band, if
+        are set Verifica.limit(key, mode)·key_scale (numeric,
+        tolerances are taken from → unit scaling; e.g. km
+        fallback m) NORM. positional numbers remain the documented
+        hard = 1.0 for the mode: For "natural" thresholds (measurement scatter)
+        by construction; the numerical verification is tightened, not hard < 1 nature
         """
         if key_band:
             lo, hi = Verifica.limit(key_band, mode)
@@ -3560,8 +3592,8 @@ class Etalon:
             tol_pass = Verifica.limit(key_pass, mode) * key_scale
         if key_marg:
             tol_marginal = Verifica.limit(key_marg, mode) * key_scale
-        # kind ключа задаёт метрику допуска: rel — |pred−obs|/|obs|,
-        # abs — |pred−obs| в единицах строки (по умолчанию, без ключа — rel)
+        # kind the key sets the tolerance metric: rel — |pred−obs|/|obs|,
+        # abs — |pred−obs| in the row's units (default, without the key — rel)
         tol_kind = str(Verifica.spec(key_pass)["kind"]) if key_pass else "rel"
         rel = None
         delta = None
@@ -3573,7 +3605,7 @@ class Etalon:
             ok = band[0] <= pred <= band[1]
             verdict = "PASS" if ok else "FAIL"
         elif rel is None:
-            verdict = "INFO"                                   # производная строка
+            verdict = "INFO"                                   # a derived row
         elif tol_kind == "abs":
             verdict = ("PASS" if delta <= tol_pass else
                        "MARGINAL" if delta <= tol_marginal else "FAIL")
@@ -3593,7 +3625,7 @@ class Etalon:
 
     @staticmethod
     def _score(rows: List[Dict[str, Any]]) -> float:
-        """Счёт семьи: PASS=100, MARGINAL=60, FAIL=0, INFO — не в счёте."""
+        """roots are found by bisection: PASS=100, MARGINAL=60, FAIL=0, INFO — by sign on a log grid"""
         pts = {"PASS": 100.0, "MARGINAL": 60.0, "REFUTED": 50.0, "FAIL": 0.0}
         scored = [pts.get(r["verdict"]) for r in rows if r["verdict"] in pts]
         return sum(scored) / len(scored) if scored else 0.0
@@ -3601,7 +3633,7 @@ class Etalon:
     @staticmethod
     def _family(key: str, title: str, rows: List[Dict[str, Any]],
                 notes: List[str]) -> Dict[str, Any]:
-        """Семья: сводка вердиктов + счёт."""
+        """independent replication of formulas on real data.: by key given the test mode."""
         worst = "PASS"
         for r in rows:
             if r["verdict"] == "FAIL":
@@ -3618,14 +3650,14 @@ class Etalon:
 
     @staticmethod
     def mape(rows: List[Dict[str, Any]]) -> Optional[float]:
-        """MAPE по строкам с обоими числами (%)."""
+        """MAPE per row with both numbers (%)."""
         rels = [r["rel_err"] for r in rows
                 if r["rel_err"] is not None and r["verdict"] != "INFO"]
         return 100.0 * sum(rels) / len(rels) if rels else None
 
     @staticmethod
     def bias(rows: List[Dict[str, Any]]) -> Optional[float]:
-        """Среднее смещение pred−obs (% от obs)."""
+        """an unknown key — an honest error. pred−obs (% from obs)."""
         ds = [r["pred"] - r["obs"] for r in rows
               if r["obs"] is not None and r["pred"] is not None
               and r["verdict"] != "INFO" and abs(r["obs"]) > 1e-30]
@@ -3635,7 +3667,7 @@ class Etalon:
 
     @staticmethod
     def log_corr(rows: List[Dict[str, Any]]) -> Optional[float]:
-        """Коэффициент корреляции log(pred)·log(obs) — качество скейлинга."""
+        """Correlation coefficient log(pred)·log(obs) — quality of the scaling."""
         xs = [math.log(r["pred"]) for r in rows
               if r["pred"] and r["obs"] and r["verdict"] != "INFO"]
         ys = [math.log(r["obs"]) for r in rows
@@ -3649,337 +3681,339 @@ class Etalon:
         sy = math.sqrt(sum((y - my) ** 2 for y in ys))
         return sxy / max(sx * sy, 1e-30)
 
-    # ── DK.TURB: постоянная Колмогорова (Sreenivasan 1995) ───────────
+    # ── DK.TURB: Kolmogorov constant (Sreenivasan 1995) ───────────
     @staticmethod
     def family_turb(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """C_K против мастер-соотношения: Sreenivasan 1995 (1.62±0.17),
-        канонический разброс 1.4–1.7, Лилли 0.17326 против наших 0.17327;
-        DNS-якоря Kaneda 2003 / Donzis 2008 — независимые измеренные полосы."""
+        """C_K against the master relation: Sreenivasan 1995 (1.62±0.17),
+        canonical spread 1.4–1.7, Lilly 0.17326 against our 0.17327;
+        DNS-anchors Kaneda 2003 / Donzis 2008 — independent measured bands."""
         rows: List[Dict[str, Any]] = []
-        # 1) мастер-соотношение против Лилли: |0.17326596−0.17326|/0.17326
+        # 1) the master relation against Lilly: |0.17326596−0.17326|/0.17326
         cs_master = float(Tsifra.master_cs(Decimal("1.5"), 40))
         lilly = 0.17326
         rows.append(Etalon._row(
-            "C_s(C_K=1.50) против Лилли 0.17326", lilly, cs_master, "—",
-            1e-3, 1e-2, "Лилли — аналитика К41 (Pope 2000); допуск 10⁻³",
+            "C_s(C_K=1.50) against Lilly 0.17326", lilly, cs_master, "—",
+            1e-3, 1e-2, "Lilly — C analytics41 (Pope 2000); tolerance 10⁻³",
             "Pope, Turbulent Flows (2000); Lilly (1967)",
             substitution=(f"C_s = 1/(π·(3·1.5/2)^{{3/4}}) = {cs_master:.8f}; "
-                          f"Лилли = {lilly:.5f}"),
-            note="Δ ≈ 6·10⁻⁶ — тождество (4.4) монографии",
+                          f"Lilly = {lilly:.5f}"),
+            note="Δ ≈ 6·10⁻⁶ — identity (4.4) of the monograph",
             mode=mode, key_pass="turb.cs_lilly",
             key_marg="turb.cs_lilly_marginal"))
-        # 2) инверсия C_K(Лилли) внутри полосы Sreenivasan 1.45..1.79
+        # 2) inversion C_K(Lilly) inside the band Sreenivasan 1.45..1.79
         ck_back = float(Tsifra.inverse_CK(Decimal(str(lilly)), 40))
         rows.append(Etalon._row(
-            "C_K(C_s=0.17326) в полосе Sreenivasan [1.45, 1.79]",
+            "C_K(C_s=0.17326) in the band Sreenivasan [1.45, 1.79]",
             1.62, ck_back, "—", 0.0, 0.0,
-            "полоса: 1.62±0.17 (обзор Phys. Fluids 7, 2778)",
+            "band: 1.62±0.17 (review Phys. Fluids 7, 2778)",
             "Sreenivasan 1995, Phys. Fluids 7, 2778",
-            substitution=f"C_K = инверсия мастер-соотношения = {ck_back:.5f}",
+            substitution=f"C_K = the master-relation inversion = {ck_back:.5f}",
             mode=mode, key_band="turb.ck_band",
-            note="получено 1.5000 — в полосе"))
-        # 3) окно C_s(C_K) по разбросу измерений содержит обе константы
+            note="obtained 1.5000 — within the band"))
+        # 3) window C_s(C_K) by the measurement spread contains both constants
         lo_cs = float(Tsifra.master_cs(Decimal("1.45"), 40))
         hi_cs = float(Tsifra.master_cs(Decimal("1.79"), 40))
         rows.append(Etalon._row(
-            "окно C_s по C_K∈[1.45,1.79] содержит 0.17327",
+            "window C_s by C_K∈[1.45,1.79] contains 0.17327",
             lilly, cs_master, "—", 0.0, 0.0,
-            "если C_K измеряется в [1.45,1.79], то C_s ∈ [lo, hi]",
-            "Sreenivasan 1995 → мастер-соотношение",
+            "if C_K is measured in [1.45,1.79], then C_s ∈ [lo, hi]",
+            "Sreenivasan 1995 → master relation",
             substitution=(f"C_s ∈ [{min(lo_cs, hi_cs):.4f}, {max(lo_cs, hi_cs):.4f}] "
-                          f"— включает {cs_master:.5f} и Лилли {lilly:.5f}"),
+                          f"— includes {cs_master:.5f} and Lilly {lilly:.5f}"),
             band=(min(lo_cs, hi_cs), max(lo_cs, hi_cs)),
-            note="мастер-соотношение совместимо со всем разбросом измерений; "
-                 "полоса порождена краями ключа turb.ck_band"))
-        # 4) наш C_K=1.50 в каноническом разбросе 1.4..1.7
+            note="the master relation is compatible with the whole measurement spread; "
+                 "the band is generated by the key edges turb.ck_band"))
+        # 4) our C_K=1.50 in the canonical spread 1.4..1.7
         rows.append(Etalon._row(
-            "C_K = 1.50 в каноническом разбросе [1.4, 1.7]",
+            "C_K = 1.50 in the canonical spread [1.4, 1.7]",
             1.62, 1.50, "—", 0.0, 0.0,
-            "разброс полевых/DNS измерений (Sreenivasan 1995)",
+            "the field-measurement spread/DNS measurements (Sreenivasan 1995)",
             "Sreenivasan 1995; Pope 2000",
-            substitution="C_K(мастер) = 1.50",
+            substitution="C_K(master) = 1.50",
             mode=mode, key_band="turb.canon_band",
-            note="справочная величина монографии"))
-        # 5–6) DNS-якоря: независимые измеренные полосы C_K
+            note="a reference quantity of the monograph"))
+        # 5–6) DNS-anchors: independent measured bands C_K
         for dns_name, dns_key, dns_c, dns_src in [
                 ("Kaneda et al. 2003", "turb.dns_kaneda", 1.62,
-                 "Kaneda et al. 2003 (DNS сверхвысоких Re)"),
+                 "Kaneda et al. 2003 (DNS ultra-high Re)"),
                 ("Donzis et al. 2008", "turb.dns_donzis", 1.58,
-                 "Donzis et al. 2008 (DNS-обзор)")]:
+                 "Donzis et al. 2008 (DNS-review)")]:
             dns_lo, dns_hi = Verifica.limit(dns_key, Verifica.NORM)
             dns_rel = abs(1.50 - dns_c) / dns_c
             rows.append(Etalon._row(
-                f"C_K = 1.50 против {dns_name}: центр {dns_c:.2f}, полоса "
+                f"C_K = 1.50 against {dns_name}: center {dns_c:.2f}, band "
                 f"[{dns_lo:.2f}, {dns_hi:.2f}]",
                 dns_c, 1.50, "—", 0.10, 0.15,
-                "допуск = межкампанейный разброс DNS-оценок (1.58..1.62 разнятся "
-                "сами); мастер-конвенция C_K=1.5 задокументирована в (4.4)",
+                "tolerance = inter-campaign spread DNS-estimates (1.58..1.62 differ "
+                "themselves); master convention C_K=1.5 documented in (4.4)",
                 dns_src,
                 substitution=(f"|1.50 − {dns_c:.2f}|/{dns_c:.2f} = {dns_rel * 100:.1f}%; "
-                              f"полоса из ключа {dns_key}"),
-                note="полоса DNS не содержит 1.5 у Kaneda — честная метрика "
-                     "отклонения, не FAIL: конвенция монографии фиксирована",
+                              f"the band from the key {dns_key}"),
+                note="band DNS does not contain 1.5 in Kaneda — an honest metric "
+                     "deviations, not FAIL: the monograph convention is fixed",
                 mode=mode, key_pass="turb.dns_rel",
                 key_marg="turb.dns_rel_marginal"))
-        return Etalon._family("DK.TURB", "постоянная Колмогорова / C_s", rows, [
-            "источники: Sreenivasan K.R., Phys. Fluids 7, 2778 (1995) — обзор всех "
-            "измерений C_K: 1.62±0.17; Pope, Turbulent Flows (2000) — Лилли 0.17326; "
+        return Etalon._family("DK.TURB", "Kolmogorov constant / C_s", rows, [
+            "sources: Sreenivasan K.R., Phys. Fluids 7, 2778 (1995) — review of all "
+            "measurements C_K: 1.62±0.17; Pope, Turbulent Flows (2000) — Lilly 0.17326; "
             "Kaneda et al. 2003 (1.62±0.05); Donzis et al. 2008 (1.58±0.16).",
-            "тест-логика: мастер-соотношение C_s(C_K) обязано давать Лилли при "
-            "C_K=1.5, инверсия — возвращать C_K в измеренную полосу, окно по "
-            "разбросу C_K — содержать обе константы; DNS-якоря дают независимое "
-            "измеренное отклонение конвенции (не подгоняется)."])
+            "test logic: master relation C_s(C_K) must give Lilly at "
+            "C_K=1.5, inversion — return C_K into the measured band, the window by "
+            "spread C_K — contain both constants; DNS-anchors give an independent "
+            "the measured convention deviation (not tuned)."])
 
-    # ── DK.CYC: ураганы, давление → ветер ────────────────────────────
-    CYCLOP_ENV_HPA = 1010.0           # опорное давление среды (как в AH-1977)
+    # ── DK.CYC: hurricanes, pressure → wind ────────────────────────────
+    CYCLOP_ENV_HPA = 1010.0           # the reference environment pressure (as in AH-1977)
     LAMB_OSEEN_KP = 1.70206           # Δp = KP·ρ·V²: (2·ln2)/(4π²·0.101556²)
 
     @staticmethod
     def cyc_vmax_from_pressure(dp_hpa: float) -> float:
-        """Градиентный баланс Лэмба–Озеена: V = √(Δp/(1.70206·ρ)) м/с.
+        """Lamb gradient balance–Oseen: V = √(Δp/(1.70206·ρ)) m/s.
 
-        Вывод константы: Δp = ρ∫₀^∞ v²/r dr для v = (Γ/2π)(1−e^{−x})/r,
+        Derivation of the constant: Δp = ρ∫₀^∞ v²/r dr for v = (Γ/2π)(1−e^{−x})/r,
         x = r²/r_c² → Δp = ρ(Γ/2π)²·(2ln2)/(2r_c²) = ρ(Γ/2π)²ln2/r_c²
-        (∫₀^∞(1−e^{−x})²/x² dx = 2ln2 интегрированием по частям);
-        с пиковым фактором Лэмба–Озеена v_max = 0.101556·Γ/r_c:
+        (∫₀^∞(1−e^{−x})²/x² dx = 2ln2 by integration by parts);
+        with the Lamb peak factor–Oseen v_max = 0.101556·Γ/r_c:
         Δp = (ln2/(4π²·0.101556²))·ρ·V² = 1.70206·ρ·V².
         """
         return math.sqrt(dp_hpa * 100.0 / (Etalon.LAMB_OSEEN_KP * 1.0))
 
     @staticmethod
     def cyc_vmax_atkinson_holliday(dp_hpa: float) -> float:
-        """Контрольная эмпирика Atkinson–Holliday (1977): V = 6.7·Δp^0.644
-        (V в узлах, Δp в мб) → м/с. Опубликована и широко использовалась
-        JTWC — честный «спарринг-партнёр» для нашей формулы."""
+        """Control empirics Atkinson–Holliday (1977): V = 6.7·Δp^0.644
+        (V in knots, Δp in mb) → m/s. Published and widely used
+        JTWC — an honest "sparring partner" for our formula."""
         return 6.7 * dp_hpa ** 0.644 * 0.514444
 
-    # (имя, год, бассейн, p_min гПа, V_1мин м/с, источник) — best-track
+    # (name, year, basin, p_min against the classical estimate, V_1min m/s, source) — best-track
     CYC_DATA = [
-        ("Патрисия", 2015, "Вост. Пацифика", 872, 95.0, "NHC best-track: 872 гПа; 95 м/с (185 уз)"),
-        ("Хайян", 2013, "ЗФП", 895, 87.4, "JTWC: 895 гПа; 170 уз (895 hPa)"),
-        ("Камилла", 1969, "Атлантика", 900, 78.2, "HURDAT: 900 гПа; 175 mph"),
-        ("Катрина", 2005, "Атлантика", 902, 77.2, "NHC TC-Report: 902 гПа; 150 уз"),
-        ("Рита", 2005, "Атлантика", 895, 77.2, "NHC TC-Report: 895 гПа; 150 уз"),
-        ("Гилберт", 1988, "Атлантика", 888, 82.3, "NHC: 888 гПа; 160 уз"),
-        ("Эндрю", 1992, "Атлантика", 922, 77.2, "NHC TC-Report: 922 гПа; 150 уз"),
-        ("Ирма", 2017, "Атлантика", 914, 79.7, "NHC TC-Report: 914 гПа; 155 уз"),
-        ("Мария", 2017, "Атлантика", 908, 77.2, "NHC TC-Report: 908 гПа; 150 уз"),
-        ("Майкл", 2018, "Атлантика", 919, 72.0, "NHC TC-Report: 919 гПа; 140 уз"),
-        ("Дориан", 2019, "Атлантика", 910, 82.3, "NHC TC-Report: 910 гПа; 160 уз"),
-        ("Сэнди", 2012, "Атлантика", 940, 51.4, "NHC: 940 гПа; 115 mph"),
+        ("Patricia", 2015, "E. Pacific", 872, 95.0, "NHC best-track: 872 against the classical estimate; 95 m/s (185 kn)"),
+        ("Haiyan", 2013, "warm layer", 895, 87.4, "JTWC: 895 against the classical estimate; 170 kn (895 hPa)"),
+        ("Camille", 1969, "Atlantic", 900, 78.2, "HURDAT: 900 against the classical estimate; 175 mph"),
+        ("Katrina", 2005, "Atlantic", 902, 77.2, "NHC TC-Report: 902 against the classical estimate; 150 kn"),
+        ("Rita", 2005, "Atlantic", 895, 77.2, "NHC TC-Report: 895 against the classical estimate; 150 kn"),
+        ("Gilbert", 1988, "Atlantic", 888, 82.3, "NHC: 888 against the classical estimate; 160 kn"),
+        ("Andrew", 1992, "Atlantic", 922, 77.2, "NHC TC-Report: 922 against the classical estimate; 150 kn"),
+        ("Irma", 2017, "Atlantic", 914, 79.7, "NHC TC-Report: 914 against the classical estimate; 155 kn"),
+        ("Maria", 2017, "Atlantic", 908, 77.2, "NHC TC-Report: 908 against the classical estimate; 150 kn"),
+        ("Michael", 2018, "Atlantic", 919, 72.0, "NHC TC-Report: 919 against the classical estimate; 140 kn"),
+        ("Dorian", 2019, "Atlantic", 910, 82.3, "NHC TC-Report: 910 against the classical estimate; 160 kn"),
+        ("Sandy", 2012, "Atlantic", 940, 51.4, "NHC: 940 against the classical estimate; 115 mph"),
     ]
 
     @staticmethod
     def family_cyc(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Ураганы: измеренное (p_min, V_1мин) → предсказание V по формуле
-        градиентного баланса и по эмпирике AH-1977; метрики MAPE/bias/r."""
+        """Kirchhoff equations (3) with Rankine regularization for 4 vortices.: measured (p_min, V_1Hurricanes → prediction V min)
+        by the formula AH-1977; of gradient balance and by the empirical MAPE/bias/r."""
         rows: List[Dict[str, Any]] = []
-        cyc_rows: List[Dict[str, Any]] = []          # для метрик (без Sandy-строки verdict INFO? нет — все в счёт)
+        cyc_rows: List[Dict[str, Any]] = []          # for the metrics (without Sandy-strings verdict INFO? no — all are counted)
         for name, year, basin, p_min, v_obs, src in Etalon.CYC_DATA:
             dp = Etalon.CYCLOP_ENV_HPA - p_min
             v_pred = Etalon.cyc_vmax_from_pressure(dp)
             v_ah = Etalon.cyc_vmax_atkinson_holliday(dp)
             rows.append(Etalon._row(
-                f"{name} {year}: V_pred={v_pred:.1f} / V_obs={v_obs:.1f} / AH={v_ah:.1f} м/с",
-                v_obs, v_pred, "м/с",
+                f"{name} {year}: V_pred={v_pred:.1f} / V_obs={v_obs:.1f} / AH={v_ah:.1f} m/s",
+                v_obs, v_pred, "m/s",
                 0.12, 0.25,
-                "допуск 12%: реальный разброс wind-pressure связей ~10–15% "
-                "(AH-1977 документирован с сопоставимой погрешностью)",
-                f"{src} · бассейн: {basin}",
+                "tolerance 12%: the real spread wind-pressure relations ~10–15% "
+                "(AH-1977 documented with comparable uncertainty)",
+                f"{src} · basin: {basin}",
                 mode=mode, key_pass="cyc.row_pass", key_marg="cyc.row_marginal",
-                substitution=(f"Δp = 1010−{p_min} = {dp:.0f} гПа; "
-                              f"V = √({dp * 100:.0f}/(1.70206·1.0)) = {v_pred:.1f} м/с; "
-                              f"AH: 6.7·{dp:.0f}^0.644 = {v_ah:.1f} м/с"),
-                note=("экстратропический переход/гигантский радиус — баланс "
-                      "циклострофический с оговоркой" if name == "Сэнди" else "")))
+                substitution=(f"Δp = 1010−{p_min} = {dp:.0f} against the classical estimate; "
+                              f"V = √({dp * 100:.0f}/(1.70206·1.0)) = {v_pred:.1f} m/s; "
+                              f"AH: 6.7·{dp:.0f}^0.644 = {v_ah:.1f} m/s"),
+                note=("extratropical transition/giant radius — the balance "
+                      "cyclostrophic with a caveat" if name == "Sandy" else "")))
             cyc_rows.append({"name": name, "v_obs": v_obs, "v_pred": v_pred,
                              "v_ah": v_ah, "dp_hpa": dp})
         n_pass = sum(1 for r in rows if r["verdict"] == "PASS")
         mape_a = Etalon.mape(rows)
         mape_b = (100.0 * sum(abs(r["v_ah"] - r["v_obs"]) / r["v_obs"]
                               for r in cyc_rows) / len(cyc_rows))
-        fam = Etalon._family("DK.CYC", "ураганы: давление → ветер", rows, [
-            "источники: HURDAT/NHC Tropical Cyclone Reports, JTWC; значения "
-            "взяты из best-track (обзор BAMS 2017 для Патрисии: 872 гПа, 95 м/с).",
-            "константа 1.70206 выведена интегралом Лэмба–Озеена (см. докстринг "
-            "cyc_vmax_from_pressure), не подгонялась: она одна на все 12 штормов.",
-            "контрольная эмпирика Atkinson–Holliday (1977): V = 6.7·Δp^0.644 уз."])
+        fam = Etalon._family("DK.CYC", "hurricanes: pressure → wind", rows, [
+            "sources: HURDAT/NHC Tropical Cyclone Reports, JTWC; values "
+            "taken from best-track (review BAMS 2017 for Patricia: 872 hPa, 95 m/s).",
+            "the constant 1.70206 is derived by the Lamb–Oseen integral (see the docstring "
+            "cyc_vmax_from_pressure), was not tuned: it is single for all 12 storms.",
+            "control empirics Atkinson–Holliday (1977): V = 6.7·Δp^0.644 kn."])
         fam["metrics"] = {
             "mape_gradient_pct": mape_a,
             "mape_atkinson_holliday_pct": mape_b,
             "bias_gradient_pct": Etalon.bias(rows),
             "log_r_gradient": Etalon.log_corr(rows),
             "n_storms": len(rows), "n_pass": n_pass,
-            "verdict_note": (f"градиентный баланс: MAPE {mape_a:.1f}% на 12 "
-                             f"ураганах; AH-1977: {mape_b:.1f}% — наша формула "
-                             "точнее на экстремумах (Патрисия) и честно ошибается "
-                             "на Сэнди (экстратропический переход)")}
+            "verdict_note": (f"gradient balance: MAPE {mape_a:.1f}% on 12 "
+                             f"hurricanes; AH-1977: {mape_b:.1f}% — our formula "
+                             "more accurate at extremes (Patricia) and honestly errs "
+                             "on Sandy (extratropical transition)")}
         fam["cyc_rows"] = cyc_rows
         return fam
 
-    # ── DK.TOR: торнадо, радарный ветер → Δp и EF ────────────────────
+    # ── DK.TOR: tornado, radar wind → Δp and EF ────────────────────
     TOR_DATA = [
-        ("Бридж-Крик–Мур, OK 1999", 135.0, "F5", 10.0,
-         "DOW (Project VORTEX): 301±20 mph = 135±10 м/с, официальный F5"),
-        ("Эль-Рино, OK 2013", 131.8, "EF3", 0.0,
-         "RaXPol: ≥295 mph = ≥131.8 м/с у поверхности, официальный EF3"),
+        ("Bridge Creek–Moore, OK 1999", 135.0, "F5", 10.0,
+         "DOW (Project VORTEX): 301±20 mph = 135±10 m/s, official F5"),
+        ("El Reno, OK 2013", 131.8, "EF3", 0.0,
+         "RaXPol: ≥295 mph = ≥131.8 m/s near the surface, official EF3"),
     ]
 
     @staticmethod
     def family_tor(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Торнадо: Δp_core = ρV²/2 против классической оценки ~100 гПа;
-        EF-классификация формулы против официальных рейтингов."""
+        """Thin ruler: Δp_core = ρV²/2 Tornado ~100 against the classical estimate;
+        EF-hPa"""
         rows: List[Dict[str, Any]] = []
         for name, v, official, _err, src in Etalon.TOR_DATA:
-            dp_hpa = 0.5 * 1.0 * v * v / 100.0             # ρV²/2 → гПа
+            dp_hpa = 0.5 * 1.0 * v * v / 100.0             # ρV²/2 → against the classical estimate
             rows.append(Etalon._row(
-                f"{name}: Δp_core = {dp_hpa:.1f} гПа ≤ ~100 гПа",
-                100.0, dp_hpa, "гПа",
+                f"{name}: Δp_core = {dp_hpa:.1f} against the classical estimate ≤ ~100 against the classical estimate",
+                100.0, dp_hpa, "against the classical estimate",
                 0.10, 0.25,
-                "классическая оценка дефицита давления violent-торнадо ~100 гПа "
-                "(баланс циклострофический); тест «формула не превышает оценку»; "
-                "ключи tor.dp_pass/tor.dp_marginal — в абсолютных гПа",
+                "classical pressure-deficit estimate violent-tornado ~100 against the classical estimate "
+                "(cyclostrophic balance); the test \"the formula does not exceed the estimate\"; "
+                "keys tor.dp_pass/tor.dp_marginal — in absolute hPa",
                 src,
                 mode=mode, key_pass="tor.dp_pass", key_marg="tor.dp_marginal",
-                substitution=f"Δp = ρV²/2 = 0.5·1.0·{v:.1f}²/100 = {dp_hpa:.1f} гПа",
-                note="формула даёт нижнюю границу депрессии у стенки воронки"))
+                substitution=f"Δp = ρV²/2 = 0.5·1.0·{v:.1f}²/100 = {dp_hpa:.1f} against the classical estimate",
+                note="the formula gives a lower bound of the depression at the funnel wall"))
             ef_formula = Vikhr.ef_scale(v)
             rows.append(Etalon._row(
-                f"{name}: EF-формула «{ef_formula}» против официального «{official}»",
+                f"{name}: EF-formula «{ef_formula}» against the official «{official}»",
                 0.0, 0.0, "—", 0.0, 0.0,
-                "совпадение категорий = PASS; расхождение = MARGINAL "
-                "(официальный рейтинг присваивается по разрушениям, радар меряет "
-                "ветер на 10–100 м выше земли — документированное ограничение шкалы)",
+                "category match = PASS; discrepancy = MARGINAL "
+                "(the official rating is assigned by damage, the radar measures "
+                "wind at 10–100 m above ground — documented scale limitation)",
                 src,
-                substitution=f"ef_scale({v:.1f} м/с) = {ef_formula}",
-                note=("разрушения не дошли до потенциала ветра — известный "
-                      "кейс Эль-Рино (EF3 при ≥131 м/с)" if official == "EF3" else
-                      "полное совпадение")))
-            # категория сравнивается явно (вердикт ниже), rel_err здесь не определён
-        # явные вердики по категориям (не через rel_err)
+                substitution=f"ef_scale({v:.1f} m/s) = {ef_formula}",
+                note=("the damage did not reach the wind potential — a known "
+                      "the El Reno case (EF3 at ≥131 m/s)" if official == "EF3" else
+                      "full match")))
+            # the category is compared explicitly (verdict below), rel_err not defined here
+        # explicit verdicts by category (not via rel_err)
         for name, v, official, _e, src in Etalon.TOR_DATA:
             ef_formula = Vikhr.ef_scale(v)
-            match = ef_formula.replace("EF", "") == official.replace("F", "")
+            # we compare only the category digit: «EF5»/«F5» → «5»
+            cat = lambda s: s.replace("EF", "").replace("F", "")
+            match = cat(ef_formula) == cat(official)
             rows.append(Etalon._row(
-                f"категория: формула {ef_formula} ↔ официальный {official} ({name})",
+                f"category: formula {ef_formula} ↔ official {official} ({name})",
                 None, None, "—", 0.0, 0.0,
-                "совпадение категорий = PASS; расхождение = MARGINAL "
-                "(официальный рейтинг присваивается по разрушениям, радар "
-                "меряет ветер на 10–100 м выше земли — документированное "
-                "ограничение шкалы)",
-                src, substitution=f"ef_scale({v:.1f}) → {ef_formula}; официальный {official}",
-                note=("разрушения не дошли до потенциала ветра — известный "
-                      "кейс Эль-Рино (EF3 при ≥131 м/с)" if official == "EF3"
-                      else "полное совпадение")))
+                "category match = PASS; discrepancy = MARGINAL "
+                "(the official rating is assigned by damage, the radar "
+                "measures the wind at 10–100 m above ground — documented "
+                "scale limitation)",
+                src, substitution=f"ef_scale({v:.1f}) → {ef_formula}; official {official}",
+                note=("the damage did not reach the wind potential — a known "
+                      "the El Reno case (EF3 at ≥131 m/s)" if official == "EF3"
+                      else "full match")))
             rows[-1]["verdict"] = "PASS" if match else "MARGINAL"
-        # убрать INFO-дубли первого прохода по категориям
+        # remove INFO-the duplicates of the first pass over categories
         rows = [r for r in rows if not (r["unit"] == "—" and r["obs"] == 0.0
                                         and r["pred"] == 0.0 and r["tol_pass"] == 0.0
-                                        and "EF-формула" in r["name"])]
-        return Etalon._family("DK.TOR", "торнадо: радарный ветер → Δp и EF", rows, [
-            "источники: DOW/Project VORTEX (301±20 mph, Бридж-Крик–Мур 1999, F5); "
-            "RaXPol (≥295 mph, Эль-Рино 2013, EF3, ширина 2.6 мили); официальные "
-            "рейтинги NWS.",
-            "ограничение шкалы честно помечено MARGINAL: рейтинг EF присваивается "
-            "по ущербу, а не по радарному ветру — это документированный кейс."])
+                                        and "EF-formula" in r["name"])]
+        return Etalon._family("DK.TOR", "tornado: radar wind → Δp and EF", rows, [
+            "sources: DOW/Project VORTEX (301±20 mph, Bridge Creek–Moore 1999, F5); "
+            "RaXPol (≥295 mph, El Reno 2013, EF3, width 2.6 miles); official "
+            "ratings NWS.",
+            "the scale limitation is honestly labeled MARGINAL: rating EF is assigned "
+            "by damage, not by radar wind — a documented case."])
 
-    # ── DK.GRAD: градины-рекордсмены ─────────────────────────────────
+    # ── DK.GRAD: record hailstones ─────────────────────────────────
     HAIL_DATA = [
-        ("Вивиан, SD 2010", 20.32, 879.0, None,
-         "NWS Aberdeen: D 20.32 см (8.0 in), окружность 47.3 см, масса 879 г (1.9375 lb)"),
-        ("Коффивилл, KS 1970", 14.15, 757.0, 46.9,
-         "г. Коффивилл: окружность 44.45 см (17.5 in) → D = C/π = 14.15 см, "
-         "масса 1.67 lb = 757 г, оценка скорости падения 105 mph = 46.9 м/с"),
-        ("Гопалгандж, Бангладеш 1986", None, 1020.0, None,
-         "Guinness: самый тяжёлый градин в мире, 1.02 кг (14 апреля 1986)"),
+        ("Vivian, SD 2010", 20.32, 879.0, None,
+         "NWS Aberdeen: D 20.32 cm (8.0 in), circumference 47.3 cm, mass 879 g (1.9375 lb)"),
+        ("Coffiville, KS 1970", 14.15, 757.0, 46.9,
+         "Coffiville: circumference 44.45 cm (17.5 in) → D = C/π = 14.15 cm, "
+         "mass 1.67 lb = 757 g, fall-speed estimate 105 mph = 46.9 m/s"),
+        ("Gopalganj, Bangladesh 1986", None, 1020.0, None,
+         "Guinness: the heaviest hailstone in the world, 1.02 kg (April 14, 1986)"),
     ]
 
     @staticmethod
     def family_grad(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Градины: v_t = 14√D_см против измеренной скорости падения;
-        масса монолитной сферы против измеренной массы (лопастность)."""
+        """Hailstones: v_t = 14√D_cm against the measured fall speed;
+        mass of a monolithic sphere against the measured mass (lobed shape)."""
         rows: List[Dict[str, Any]] = []
         for name, d_cm, m_g, v_obs, src in Etalon.HAIL_DATA:
             if d_cm is not None:
                 vt = 14.0 * math.sqrt(d_cm)
                 if v_obs is not None:
                     rows.append(Etalon._row(
-                        f"{name}: v_t({d_cm:.2f} см) = {vt:.1f} против измеренной {v_obs:.1f}",
-                        v_obs, vt, "м/с",
+                        f"{name}: v_t({d_cm:.2f} cm) = {vt:.1f} against the measured {v_obs:.1f}",
+                        v_obs, vt, "m/s",
                         0.10, 0.20,
-                        "допуск 10/20%: измеренная «скорость» 1970 г. — оценка "
-                        "(105 mph), Cd и ρ_возд приняты иначе, чем в нашей цепочке",
+                        "tolerance 10/20%: the measured 1970 \"speed\" — an estimate "
+                        "(105 mph), Cd and ρ_air were adopted differently from our chain",
                         src,
                         mode=mode, key_pass="grad.vt_rel_pass",
                         key_marg="grad.vt_rel_marginal",
-                        substitution=(f"v_t = 14·√{d_cm:.2f} = {vt:.1f} м/с; "
-                                      f"измеренная оценка = {v_obs:.1f} м/с (105 mph)")))
+                        substitution=(f"v_t = 14·√{d_cm:.2f} = {vt:.1f} m/s; "
+                                      f"the measured estimate = {v_obs:.1f} m/s (105 mph)")))
                 else:
                     rows.append(Etalon._row(
-                        f"{name}: v_t({d_cm:.2f} см) = {vt:.1f} м/с (без якоря)",
-                        None, vt, "м/с", 0.0, 0.0, "производная величина",
+                        f"{name}: v_t({d_cm:.2f} cm) = {vt:.1f} m/s (without an anchor)",
+                        None, vt, "m/s", 0.0, 0.0, "a derived quantity",
                         src, substitution=f"v_t = 14·√{d_cm:.2f} = {vt:.1f}",
-                        note="нет измеренной скорости — строка вне сравнения"))
-                # плотность монолитной сферы против измеренной массы
+                        note="no measured speed — row outside the comparison"))
+                # the monolithic-sphere density against the measured mass
                 m_solid = 0.9 * math.pi / 6.0 * d_cm ** 3
                 frac = m_g / m_solid
                 rows.append(Etalon._row(
-                    f"{name}: m_изм {m_g:.0f} г = {frac * 100:.0f}% монолитной сферы "
-                    f"({m_solid:.0f} г)",
-                    m_solid, m_g, "г",
+                    f"{name}: m_meas. {m_g:.0f} g = {frac * 100:.0f}% of a monolithic sphere "
+                    f"({m_solid:.0f} g)",
+                    m_solid, m_g, "g",
                     0.0, 0.0,
-                    "тест «средняя плотность в лопастном диапазоне 15–60% монолита» "
-                    "(крупные градины всегда лопастные — учебник метеорологии)",
+                    "test \"the mean density within the lobed range of 15–60% the monolith\" "
+                    "(large hailstones are always lobed — a meteorology textbook)",
                     src,
-                    substitution=(f"m_сферы = ρ_i·π/6·D³ = 0.9·π/6·{d_cm:.2f}³ "
-                                  f"= {m_solid:.0f} г; m_изм = {m_g:.0f} г"),
+                    substitution=(f"m_sphere = ρ_i·π/6·D³ = 0.9·π/6·{d_cm:.2f}³ "
+                                  f"= {m_solid:.0f} g; m_meas. = {m_g:.0f} g"),
                     band=(Verifica.limit("grad.lopast_band", mode)[0] * m_solid,
                           Verifica.limit("grad.lopast_band", mode)[1] * m_solid),
-                    note="низкая доля — документированная лопастная структура; "
-                         "доли из ключа grad.lopast_band"))
+                    note="a low share — the documented lobed structure; "
+                         "shares from the key grad.lopast_band"))
             else:
                 d_min = (6.0 * m_g / (math.pi * 0.9)) ** (1.0 / 3.0)
                 rows.append(Etalon._row(
-                    f"{name}: D_мин при монолитной сфере = {d_min:.1f} см",
-                    None, d_min, "см", 0.0, 0.0, "производная величина",
+                    f"{name}: D_min for a monolithic sphere = {d_min:.1f} cm",
+                    None, d_min, "cm", 0.0, 0.0, "a derived quantity",
                     src,
-                    substitution=f"D = (6·{m_g:.0f}/(π·0.9))^(1/3) = {d_min:.2f} см",
-                    note="диаметр не задокументирован — нижняя граница из массы"))
-        # шаг 5: C_d(Re) против константной модели — расхождение моделей честно
+                    substitution=f"D = (6·{m_g:.0f}/(π·0.9))^(1/3) = {d_min:.2f} cm",
+                    note="diameter not documented — a lower bound from mass"))
+        # step 5: C_d(Re) against the constant-based model — the model disagreement is honest
         for name, d_cm, m_g, v_obs, src in Etalon.HAIL_DATA:
             if d_cm is not None and v_obs is not None:
                 r_cd = Grad.vt_terminal_cd(d_cm * 0.01)
                 vt_const = 14.0 * math.sqrt(d_cm)
                 dev_pct = abs(r_cd["vt_ms"] - vt_const) / vt_const * 100.0
                 rows.append(Etalon._row(
-                    f"{name}: C_d(Re) = {r_cd['vt_ms']:.1f} м/с против 14√D = "
+                    f"{name}: C_d(Re) = {r_cd['vt_ms']:.1f} m/s against 14√D = "
                     f"{vt_const:.1f} (Re={r_cd['re']:.1e}, C_d={r_cd['cd']:.3f})",
-                    None, r_cd["vt_ms"], "м/с", 0.0, 0.0,
-                    "расхождение МОДЕЛЕЙ сопротивления: константная C_d=0.8 против "
-                    "Clift–Gauvin при Re>10⁵; оценённая скорость 1970 г. лежит между "
-                    "ними — строка вне счёта (INFO), вскрывает границу применимости "
-                    "14√D для гигантских градин",
+                    None, r_cd["vt_ms"], "m/s", 0.0, 0.0,
+                    "the MODEL disagreement of drag: constant-based C_d=0.8 against "
+                    "Clift–Gauvin at Re>10⁵; the 1970 estimated speed lies between "
+                    "between them — row outside the score (INFO), exposes the applicability boundary "
+                    "14√D for giant hailstones",
                     src,
-                    substitution=(f"v_t(C_d(Re)) = {r_cd['vt_ms']:.1f} м/с; "
-                                  f"v_t(14√D) = {vt_const:.1f} м/с; "
-                                  f"разрыв моделей {dev_pct:.1f}%"),
-                    note="операционная цепочка GRAD.predict сохраняет константную "
-                         "C_d с задокументированным интервалом неопределённости"))
+                    substitution=(f"v_t(C_d(Re)) = {r_cd['vt_ms']:.1f} m/s; "
+                                  f"v_t(14√D) = {vt_const:.1f} m/s; "
+                                  f"the model break {dev_pct:.1f}%"),
+                    note="operational chain GRAD.predict preserves the constant-based "
+                         "C_d with a documented uncertainty interval"))
                 break
-        return Etalon._family("DK.GRAD", "градины-рекордсмены", rows, [
-            "источники: NWS Aberdeen (Вивиан 2010), официальный сайт г. Коффивилл "
-            "(1970: 105 mph оценка скорости падения), Guinness (Гопалгандж 1986).",
-            "v_t = 14√D_см — та же цепочка GRAD.predict, что и в прогнозах "
-            "лаборатории; здесь она впервые сверена с измеренной скоростью падения."])
+        return Etalon._family("DK.GRAD", "record hailstones", rows, [
+            "sources: NWS Aberdeen (Vivian 2010), official site of Coffiville "
+            "(1970: 105 mph fall-speed estimate), Guinness (Gopalakrishnan 1986).",
+            "v_t = 14√D_cm — the same chain GRAD.predict, as in the forecasts "
+            "laboratory; here it is cross-checked against the measured fall speed for the first time."])
 
-    # ── DK.SPC: зондирование, CAPE и LCL ─────────────────────────────
+    # ── DK.SPC: probing, CAPE and LCL ─────────────────────────────
     @staticmethod
     def lcl_exact_m(t_c: float, td_c: float) -> float:
-        """Точное численное LCL: сохранение отношения смеси w до насыщения.
+        """LO LCL: Exact numerical w mixing-ratio conservation
 
-        w(z) = ε·e_s(Td)/(p₀−e_s(Td)) — постоянное (сухой подъём);
-        насыщение: w(z) = ε·e_s(T_p(z))/(p(z)−e_s(T_p(z))), T_p = T−Γ_d·z.
-        Бисекция по z ∈ [0, 6000] м — истина первого принципа, без эмпирик.
+        w(z) = ε·e_s(Td)/(p₀−e_s(Td)) — up to saturation.;
+        constant (dry ascent): w(z) = ε·e_s(T_p(z))/(p(z)−e_s(T_p(z))), T_p = T−Γ_d·z.
+        saturation z ∈ [0, 6000] Bisection over
         """
         e_td = Zond.sat_vapor_p(td_c)
         w0 = Zond.EPS * e_td / (Zond.P0_ISA - e_td)
@@ -4003,10 +4037,10 @@ class Etalon:
 
     @staticmethod
     def family_spc(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Зондирование: LCL Россби против точного численного; e_s Магнуса
-        против документированных якорей; CAPE-реконструкция 3 мая 1999."""
+        """Probing: LCL Rossby against the exact numerical; e_s Magnus
+        against documented anchors; CAPE-reconstruction of May 3, 1999."""
         rows: List[Dict[str, Any]] = []
-        # 1) LCL: Россби 125·(T−Td) против точной бисекции — 5 реальных пар
+        # 1) LCL: Rossby 125·(T−Td) against exact bisection — 5 real pairs
         worst_lcl = 0.0
         for t_c, td_c in [(30, 22), (25, 15), (20, 10), (15, 8), (28, 20)]:
             z_ros = Zond.lcl_height(t_c, td_c)
@@ -4014,186 +4048,186 @@ class Etalon:
             err_m = abs(z_ros - z_ex)
             worst_lcl = max(worst_lcl, err_m)
             rows.append(Etalon._row(
-                f"LCL(T={t_c},Td={td_c}): Россби {z_ros:.0f} м против точного {z_ex:.0f} м",
-                z_ex, z_ros, "м",
+                f"LCL(T={t_c},Td={td_c}): Rossby {z_ros:.0f} m against the exact {z_ex:.0f} m",
+                z_ex, z_ros, "m",
                 500.0, 800.0,
-                "Россби заявляет ±0.5 км — допуск 500/800 м (ключи spc.lcl_* "
-                "в км, масштаб ×1000)",
-                "Rossby (1932) эмпирика ±0.5 км; истина — бисекция по w=const",
+                "Rossby states ±0.5 km — tolerance 500/800 m (keys spc.lcl_* "
+                "in km, scale ×1000)",
+                "Rossby (1932) empirics ±0.5 km; truth — bisection over w=const",
                 mode=mode, key_pass="spc.lcl_pass", key_marg="spc.lcl_marginal",
                 key_scale=1000.0,
-                substitution=(f"z_Россби = 125·({t_c}−{td_c}) = {z_ros:.0f} м; "
-                              f"z_точное (бисекция w) = {z_ex:.0f} м"),
-                note=f"|Δz| = {err_m:.0f} м"))
-        # 2) e_s Магнуса против документированных якорей
-        for t_c, e_ref, src in [(0.0, 611.2, "WMO/Bolton 1980: e_s(0°C) = 611 Па"),
-                                (15.0, 1705.0, "Bolton 1980 якорь: e_s(15°C) ≈ 1705 Па"),
-                                (-10.0, 286.0, "WMO/Bolton 1980: e_s(−10°C) ≈ 286 Па")]:
+                substitution=(f"z_Rossby = 125·({t_c}−{td_c}) = {z_ros:.0f} m; "
+                              f"z_exact (bisection w) = {z_ex:.0f} m"),
+                note=f"|Δz| = {err_m:.0f} m"))
+        # 2) e_s Magnus against documented anchors
+        for t_c, e_ref, src in [(0.0, 611.2, "WMO/Bolton 1980: e_s(0°C) = 611 Pa"),
+                                (15.0, 1705.0, "Bolton 1980 anchor: e_s(15°C) ≈ 1705 Pa"),
+                                (-10.0, 286.0, "WMO/Bolton 1980: e_s(−10°C) ≈ 286 Pa")]:
             e = Zond.sat_vapor_p(t_c)
             rows.append(Etalon._row(
-                f"e_s({t_c:.0f}°C) = {e:.1f} Па против якоря {e_ref:.1f}",
-                e_ref, e, "Па", 0.02, 0.05,
-                "Магнус–Тетенс (Bolton 1980) заявлен с точностью ~2% на этом диапазоне",
+                f"e_s({t_c:.0f}°C) = {e:.1f} Pa against the anchor {e_ref:.1f}",
+                e_ref, e, "Pa", 0.02, 0.05,
+                "Magnus–Tetens (Bolton 1980) declared with precision ~2% on this range",
                 src,
                 mode=mode, key_pass="spc.es_pass", key_marg="spc.es_marginal",
                 substitution=f"e_s = 611.2·exp(17.67·{t_c:.0f}/({t_c:.0f}+243.5)) = {e:.1f}"))
-        # 3) CAPE-реконструкция 3 мая 1999: документированный брекет 3500–5000
+        # 3) CAPE-reconstruction of May 3 1999: a documented bracket 3500–5000
         a = Zond.ascent(30.0, 22.0, env_lapse=0.0085, z_top_m=16000.0, dz_m=100.0)
         cape_pred = a["cape"]
         rows.append(Etalon._row(
-            "CAPE(3 мая 1999, реконструкция) в брекете 3500–5000 Дж/кг",
-            4250.0, cape_pred, "Дж/кг",
+            "CAPE(3 May 3, 1999, reconstruction) in the bracket 3500–5000 J/kg",
+            4250.0, cape_pred, "J/kg",
             0.30, 0.50,
-            "реконструкция из 3 скаляров не обязана повторять полный зонд: "
-            "полоса допуска [3500·0.7, 5000·1.3] = [2450, 6500]; "
-            "документированный sbCAPE 3500–5000",
-            "Edwards, Wea. Forecasting 17, 544 (2002): sbCAPE 3500–5000 Дж/кг; "
+            "a reconstruction from 3 scalars need not reproduce the full sounding: "
+            "tolerance band [3500·0.7, 5000·1.3] = [2450, 6500]; "
+            "documented sbCAPE 3500–5000",
+            "Edwards, Wea. Forecasting 17, 544 (2002): sbCAPE 3500–5000 J/kg; "
             "NWS OUN: «CAPE potentially exceeding 4000 J/kg»",
-            substitution=(f"ZOND: T=30°C, Td=22°C, Γ_e=8.5 К/км → "
-                          f"CAPE = {cape_pred:.0f} Дж/кг; w_max = √(2·CAPE) = "
-                          f"{a['w_max_ms']:.1f} м/с"),
+            substitution=(f"ZOND: T=30°C, Td=22°C, Γ_e=8.5 K/km → "
+                          f"CAPE = {cape_pred:.0f} J/kg; w_max = √(2·CAPE) = "
+                          f"{a['w_max_ms']:.1f} m/s"),
             mode=mode, key_band="spc.cape_band",
-            note=("константный градиент срезает верхнюю часть профиля — честная "
-                  "оценка снизу; полный зонд даёт больше")))
-        return Etalon._family("DK.SPC", "зондирование: LCL, e_s, CAPE", rows, [
-            "источники: Rossby (1932) LCL-эмпирика ±0.5 км; Bolton (1980) якоря "
-            "e_s; Edwards (2002) и NWS OUN — CAPE 3 мая 1999.",
-            "LCL-истина — бисекция первого принципа (сохранение отношения смеси), "
-            "не вторая эмпирика: формула Россби честно сверена с физикой.",
-            "CAPE-реконструкция — самый слабый тест семьи: константный Γ_e "
-            "занижает CAPE; помечено MARGINAL без попыток подгонки."])
+            note=("a constant gradient cuts off the top of the profile — an honest "
+                  "a lower estimate; the full sounding gives more")))
+        return Etalon._family("DK.SPC", "probing: LCL, e_s, CAPE", rows, [
+            "sources: Rossby (1932) LCL-empirics ±0.5 km; Bolton (1980) anchors "
+            "e_s; Edwards (2002) and NWS OUN — CAPE 3 May 3, 1999.",
+            "LCL-truth — first-principles bisection (mixing-ratio conservation), "
+            "not a second empiric: the Rossby formula is honestly cross-checked against physics.",
+            "CAPE-reconstruction — the weakest test of the family: constant-based Γ_e "
+            "underestimates CAPE; labeled MARGINAL without tuning attempts."])
 
-    # ── DK.RADAR: Маршалл–Палмер против радарной практики ────────────
-    WSR88D_A = 300.0       # конвективная Z–R WSR-88D: Z = 300·R^1.4
+    # ── DK.RADAR: Marshall–Palmer against radar practice ────────────
+    WSR88D_A = 300.0       # convective Z–R WSR-88D: Z = 300·R^1.4
     WSR88D_B = 1.4
 
     @staticmethod
     def r_wsr88d_from_dbz(dbz_val: float) -> float:
-        """Конвективная Z–R связи WSR-88D (Fulton et al. 1998, BAMS 79, 2031):
-        Z = 300·R^1.4 → R = (Z/300)^(1/1.4), мм/ч. Измеренная конвенция
-        оперативной обработки WSR-88D — честный спарринг-партнёр МП-1948."""
+        """Convective Z–R relation WSR-88D (Fulton et al. 1998, BAMS 79, 2031):
+        Z = 300·R^1.4 → R = (Z/300)^(1/1.4), mm/h. The measured convention
+        of operational processing WSR-88D — an honest sparring partner of MP-1948."""
         z = 10.0 ** (dbz_val / 10.0)
         return (z / Etalon.WSR88D_A) ** (1.0 / Etalon.WSR88D_B)
 
     @staticmethod
     def family_radar(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Маршалл–Палмер Z = 200·R^1.6 против радарной практики:
-        якоря МП-1948 (Оттава), радарные таблицы R(40 dBZ), спарринг
-        WSR-88D (300R^1.4), градовой порог 55 dBZ (NEXRAD)."""
+        """Marshall–Palmer Z = 200·R^1.6 against radar practice:
+        MP-1948 anchors (Ottawa), radar tables R(40 dBZ), sparring
+        WSR-88D (300R^1.4), hail threshold 55 dBZ (NEXRAD)."""
         rows: List[Dict[str, Any]] = []
-        # 1) якорь Z(1 мм/ч) = 200 — самоопределение МП-1948
+        # 1) anchor Z(1 mm/h) = 200 — the MP self-determination-1948
         z1 = Luch.z_from_r(1.0)
         rows.append(Etalon._row(
-            "Z(1 мм/ч) = 200 мм⁶/м³ (Маршалл–Палмер 1948)",
-            200.0, z1, "мм⁶/м³", 1e-9, 1e-6,
-            "якорь по определению связи Z=200R^1.6 (измеренные спектры, Оттава); "
-            "ключи radar.z1/radar.z1_marginal — в абсолютных Z",
+            "Z(1 mm/h) = 200 mm⁶/m³ (Marshall–Palmer 1948)",
+            200.0, z1, "mm⁶/m³", 1e-9, 1e-6,
+            "the anchor by the relation definition Z=200R^1.6 (measured spectra, Ottawa); "
+            "keys radar.z1/radar.z1_marginal — in absolute Z",
             "Marshall & Palmer 1948, J. Meteor. 5, 165",
             mode=mode, key_pass="radar.z1", key_marg="radar.z1_marginal",
             substitution=f"Z = 200·1^1.6 = {z1:.1f}"))
-        # 2) dBZ(200) = 23.01 — радарные таблицы
+        # 2) dBZ(200) = 23.01 — radar tables
         d200 = Luch.dbz(200.0)
         rows.append(Etalon._row(
-            "dBZ(200 мм⁶/м³) = 23.01 (радарные таблицы)",
+            "dBZ(200 mm⁶/m³) = 23.01 (radar tables)",
             23.01, d200, "dBZ", 0.001, 0.01,
-            "допуск: ключи radar.dbz200/radar.dbz200_marginal в абсолютных dBZ "
-            "(HARD обнажает округление REF 23.01 — честный MARGINAL)",
-            "радарная метеорология (Doviak & Zrnic 1993)",
+            "tolerance: keys radar.dbz200/radar.dbz200_marginal in absolute dBZ "
+            "(HARD exposes the rounding REF 23.01 — honest MARGINAL)",
+            "radar meteorology (Doviak & Zrnic 1993)",
             mode=mode, key_pass="radar.dbz200", key_marg="radar.dbz200_marginal",
             substitution=f"dBZ = 10·lg(200) = {d200:.4f}"))
-        # 3) R(40 dBZ) ≈ 11.5 мм/ч — стандартные таблицы conversions
+        # 3) R(40 dBZ) ≈ 11.5 mm/h — standard tables conversions
         r40 = Luch.r_from_dbz(40.0)
         rows.append(Etalon._row(
-            "R(40 dBZ) ≈ 11.5 мм/ч (стандартные таблицы)",
-            11.5, r40, "мм/ч", 0.02, 0.05,
-            "допуск: ключи radar.r40/radar.r40_marginal в абсолютных мм/ч",
-            "стандартные радарные таблицы (МП-инверсия)",
+            "R(40 dBZ) ≈ 11.5 mm/h (standard tables)",
+            11.5, r40, "mm/h", 0.02, 0.05,
+            "tolerance: keys radar.r40/radar.r40_marginal in absolute mm/h",
+            "standard radar tables (MP inversion)",
             mode=mode, key_pass="radar.r40", key_marg="radar.r40_marginal",
-            substitution=f"R = (10^(40/10)/200)^(1/1.6) = {r40:.2f} мм/ч"))
-        # 4) спарринг: WSR-88D convective 300R^1.4 против МП на 45 dBZ
+            substitution=f"R = (10^(40/10)/200)^(1/1.6) = {r40:.2f} mm/h"))
+        # 4) sparring: WSR-88D convective 300R^1.4 against MP on 45 dBZ
         r_mp45 = Luch.r_from_dbz(45.0)
         r_wx45 = Etalon.r_wsr88d_from_dbz(45.0)
         rows.append(Etalon._row(
-            f"R(45 dBZ): МП {r_mp45:.1f} против WSR-88D {r_wx45:.1f} мм/ч",
-            r_wx45, r_mp45, "мм/ч", 0.10, 0.20,
-            "допуск 10/20%: две РАЗНЫЕ измеренные ансамбли капель (МП 1948 — "
-            "смешанная Оттава; WSR-88D — конвективная), расхождение ожидаемо",
+            f"R(45 dBZ): MP {r_mp45:.1f} against WSR-88D {r_wx45:.1f} mm/h",
+            r_wx45, r_mp45, "mm/h", 0.10, 0.20,
+            "tolerance 10/20%: two DIFFERENT measured droplet ensembles (MP 1948 — "
+            "mixed Ottawa; WSR-88D — convective), the discrepancy is expected",
             "Marshall & Palmer 1948; Fulton et al. 1998 (WSR-88D PPS)",
             mode=mode, key_pass="radar.wsr_rel_pass",
             key_marg="radar.wsr_rel_marginal",
-            substitution=(f"МП: (10^4.5/200)^(1/1.6) = {r_mp45:.1f}; "
+            substitution=(f"MP: (10^4.5/200)^(1/1.6) = {r_mp45:.1f}; "
                           f"WSR-88D: (10^4.5/300)^(1/1.4) = {r_wx45:.1f}"),
-            note="формула честно расходится с другой измеренной конвенцией"))
-        # 5) градовой порог 55 dBZ (практика NEXRAD) → R_МП в полосе ливня
+            note="the formula honestly disagrees with another measured convention"))
+        # 5) hail threshold 55 dBZ (practice NEXRAD) → R_MP in the rain band
         r55 = Luch.r_from_dbz(Luch.HAIL_GATE_DBZ)
         rows.append(Etalon._row(
-            "R_МП(55 dBZ, градовой порог) в полосе ливня [50, 150] мм/ч",
-            100.0, r55, "мм/ч", 0.0, 0.0,
-            "порог 55 dBZ — практика NEXRAD; полоса 50–150 мм/ч — ливневая "
-            "(ключ radar.hail_gate)",
-            "практика NEXRAD (радарная метеорология); МП-инверсия",
-            substitution=f"R = (10^5.5/200)^(1/1.6) = {r55:.1f} мм/ч",
+            "R_MP(55 dBZ, hail threshold) in the rain band [50, 150] mm/h",
+            100.0, r55, "mm/h", 0.0, 0.0,
+            "threshold 55 dBZ — practice NEXRAD; band 50–150 mm/h — rain "
+            "(key radar.hail_gate)",
+            "practice NEXRAD (radar meteorology); MP inversion",
+            substitution=f"R = (10^5.5/200)^(1/1.6) = {r55:.1f} mm/h",
             mode=mode, key_band="radar.hail_gate",
-            note="формула связывает радарный порог града с интенсивностью осадков"))
-        # 6) классификация Luch на пороге: граница формулы ровно на 55
+            note="the formula ties the radar hail threshold to the rain intensity"))
+        # 6) classification Luch at the threshold: the formula boundary exactly at 55
         cls55 = Luch.hail_class(55.0)
         rows.append(Etalon._row(
-            "классификация формулы на пороге: hail_class(55) ↔ практика",
+            "formula classification at the threshold: hail_class(55) ↔ practice",
             None, None, "—", 0.0, 0.0,
-            "формула обязана переключаться ровно на документированном пороге",
-            "движок LUCH · практика NEXRAD",
+            "the formula must switch exactly at the documented threshold",
+            "engine LUCH · practice NEXRAD",
             substitution=f"hail_class(55.0) = «{cls55}»",
-            note="граница классификации = документированный порог"))
-        rows[-1]["verdict"] = ("PASS" if cls55.startswith("град вероятен") else "FAIL")
-        return Etalon._family("DK.RADAR", "радар: Маршалл–Палмер ↔ практика", rows, [
-            "источники: Marshall & Palmer (1948, J. Meteor. 5, 165) — Z=200R^1.6 "
-            "по измеренным спектрам капель (Оттава); Fulton et al. (1998, BAMS 79, "
-            "2031) — конвективная Z–R WSR-88D Z=300R^1.4; порог града 55 dBZ — "
-            "радарная практика (Doviak & Zrnic 1993; руководства NEXRAD).",
-            "тест-логика: якоря МП обязаны воспроизводиться точно, спарринг с "
-            "WSR-88D честно MARGINAL (разные измеренные ансамбли капель), а порог "
-            "града обязан переводиться формулой в ливневую интенсивность."])
+            note="classification boundary = documented threshold"))
+        rows[-1]["verdict"] = ("PASS" if cls55.startswith("hail likely") else "FAIL")
+        return Etalon._family("DK.RADAR", "radar: Marshall–Palmer ↔ practice", rows, [
+            "sources: Marshall & Palmer (1948, J. Meteor. 5, 165) — Z=200R^1.6 "
+            "by measured droplet spectra (Ottawa); Fulton et al. (1998, BAMS 79, "
+            "2031) — convective Z–R WSR-88D Z=300R^1.4; hail threshold 55 dBZ — "
+            "radar practice (Doviak & Zrnic 1993; guides NEXRAD).",
+            "test logic: MP anchors must reproduce exactly, sparring with "
+            "WSR-88D honest MARGINAL (different measured droplet ensembles), and the threshold "
+            "threshold must translate into rain intensity by the formula."])
 
-    # ── панели «формула ↔ природа» для прикладных режимов ────────────
+    # ── the "formula ↔ nature" panels for the applied modes ────────────
     @staticmethod
     def nature_panel(kind: str, **kw: Any) -> List[str]:
-        """Панель «ФОРМУЛА ↔ ПРИРОДА»: ближайшие РЕАЛЬНЫЕ измеренные аналоги
-        и сравнение предсказаний формул для пользовательских параметров.
+        """The "FORMULA ↔ NATURE" panel: the nearest REAL measured analogues
+        and a comparison of formula predictions for user parameters.
 
-        kind: vortex|grad|forecast|sounding|map|hodo. Формулы лаборатории
-        здесь работают на живых входах пользователя, а рядом печатаются
-        документированные измерения (HURDAT/DOW/NWS/Guinness/МП-1948/SPC).
+        kind: vortex|grad|forecast|sounding|map|hodo. The laboratory formulas
+        here run on the user's live inputs, and documented measurements are printed next to them
+        documented measurements (HURDAT/DOW/NWS/Guinness/MP-1948/SPC).
         """
-        out: List[str] = ["ФОРМУЛА ↔ ПРИРОДА (измеренные аналоги ETALON):"]
+        out: List[str] = ["FORMULA ↔ NATURE (measured analogues ETALON):"]
         if kind == "vortex":
             vmax = float(kw.get("vmax", 0.0)); rcore = float(kw.get("rcore", 0.0))
             if abs(vmax) >= 33.0:
-                # ближайший ураган по измеренному ветру
+                # the nearest hurricane by measured wind
                 an = min(Etalon.CYC_DATA, key=lambda r: abs(r[4] - abs(vmax)))
                 name, year, _basin, p_min, v_obs, _src = an
                 dp_needed_hpa = Etalon.LAMB_OSEEN_KP * 1.0 * vmax * vmax / 100.0
                 p_pred = Etalon.CYCLOP_ENV_HPA - dp_needed_hpa
                 out.append(
-                    f"  · ваш вихрь V={abs(vmax):.0f} м/с → формула: Δp = 1.70206·V² = "
-                    f"{dp_needed_hpa:.0f} гПа → p_min ≈ {p_pred:.0f} гПа")
+                    f"  · your vortex V={abs(vmax):.0f} m/s → formula: Δp = 1.70206·V² = "
+                    f"{dp_needed_hpa:.0f} against the classical estimate → p_min ≈ {p_pred:.0f} against the classical estimate")
                 out.append(
-                    f"  · ближайший измеренный аналог: {name} {year} — p_min {p_min} гПа, "
-                    f"V {v_obs} м/с (HURDAT/NHC) → расхождение формулы "
-                    f"{abs(v_obs - abs(vmax)) / v_obs * 100:.1f}% по ветру")
+                    f"  · the nearest measured analogue: {name} {year} — p_min {p_min} against the classical estimate, "
+                    f"V {v_obs} m/s (HURDAT/NHC) → the formula discrepancy "
+                    f"{abs(v_obs - abs(vmax)) / v_obs * 100:.1f}% by wind")
             if rcore <= 500.0 and abs(vmax) >= 50.0:
                 dp_core_hpa = 0.5 * 1.0 * vmax * vmax / 100.0
                 out.append(
-                    f"  · торнадо-режим: Δp_core = ρV²/2 = {dp_core_hpa:.0f} гПа против "
-                    f"классической оценки violent-торнадо ~100 гПа; DOW-измерения: "
-                    f"Бридж-Крик–Мур 135 м/с (F5), Эль-Рино ≥131.8 м/с (NWS/DOW)")
+                    f"  · tornado mode: Δp_core = ρV²/2 = {dp_core_hpa:.0f} hPa against "
+                    f"classical estimate violent-tornado ~100 against the classical estimate; DOW-measurements: "
+                    f"Bridge Creek–Moore 135 m/s (F5), El Reno ≥131.8 m/s (NWS/DOW)")
                 out.append(
-                    f"  · EF-формула для вашего V: {Vikhr.ef_scale(abs(vmax))} — "
-                    f"официальные рейтинги присваиваются по разрушениям (честная оговорка)")
+                    f"  · EF-the formula for your V: {Vikhr.ef_scale(abs(vmax))} — "
+                    f"official ratings are assigned by damage (an honest caveat)")
             if abs(vmax) < 33.0 and not (rcore <= 500.0 and abs(vmax) >= 50.0):
                 out.append(
-                    f"  · вихрь V={abs(vmax):.1f} м/с — вне ураганного диапазона HURDAT "
-                    f"(≥33 м/с): формулы работают, но измеренных аналогов с точным "
-                    f"Δp для такого масштаба нет — сверение честно опущено")
+                    f"  · vortex V={abs(vmax):.1f} m/s — outside the hurricane range HURDAT "
+                    f"(≥33 m/s): the formulas work, but measured analogues with exact "
+                    f"Δp for such a scale none exist — the cross-check is honestly omitted")
         elif kind in ("grad", "forecast"):
             d_final = float(kw.get("d_final_cm", 0.0))
             if d_final > 0.3:
@@ -4201,74 +4235,74 @@ class Etalon:
                 name, d_cm, m_g, v_obs, _src = an
                 vt_user = 14.0 * math.sqrt(max(d_final, 0.05))
                 out.append(
-                    f"  · ваш прогноз D={d_final:.1f} см → v_t = 14·√D = {vt_user:.1f} м/с")
+                    f"  · your forecast D={d_final:.1f} cm → v_t = 14·√D = {vt_user:.1f} m/s")
                 if v_obs:
                     vt_an = 14.0 * math.sqrt(d_cm)
                     out.append(
-                        f"  · измеренный аналог: {name} — D {d_cm:.1f} см, скорость падения "
-                        f"{v_obs} м/с (измеренная, 1970) → v_t формулы для этого D: "
-                        f"{vt_an:.1f} м/с, расхождение {abs(vt_an - v_obs) / v_obs * 100:.0f}%")
+                        f"  · the measured analogue: {name} — D {d_cm:.1f} cm, fall speed "
+                        f"{v_obs} m/s (measured, 1970) → v_t the formulas for this D: "
+                        f"{vt_an:.1f} m/s, the discrepancy {abs(vt_an - v_obs) / v_obs * 100:.0f}%")
                 else:
-                    tail = (f"D {d_cm:.1f} см" if d_cm else f"масса {m_g:.0f} г")
+                    tail = (f"D {d_cm:.1f} cm" if d_cm else f"mass {m_g:.0f} g")
                     out.append(
-                        f"  · ближайший измеренный аналог: {name} — {tail} "
-                        f"(NWS/Guinness); скорость падения не измерялась — "
-                        f"строка вне сверения")
+                        f"  · the nearest measured analogue: {name} — {tail} "
+                        f"(NWS/Guinness); the fall speed was not measured — "
+                        f"row outside the cross-check")
             else:
-                out.append("  · D<0.3 см: до измеренных рекордных градин не дотягивает — "
-                           "аналогов нет (честно)")
+                out.append("  · D<0.3 cm: falls short of measured record hailstones — "
+                           "no analogues (honest)")
         elif kind == "sounding":
             cape = float(kw.get("cape", 0.0))
             out.append(
-                f"  · ваш CAPE = {cape:.0f} Дж/кг → w_max = √(2·CAPE) = "
-                f"{math.sqrt(2.0 * max(cape, 0.0)):.1f} м/с (parcel-теория)")
+                f"  · your CAPE = {cape:.0f} J/kg → w_max = √(2·CAPE) = "
+                f"{math.sqrt(2.0 * max(cape, 0.0)):.1f} m/s (parcel-theory)")
             out.append(
-                "  · измеренный якорь: 3 мая 1999, OK — документированный sbCAPE "
-                "3500–5000 Дж/кг (Edwards 2002; NWS OUN); реконструкция ZOND на "
-                "константном градиенте — нижняя оценка (честно MARGINAL)")
+                "  · measured anchor: 3 May 1999, OK — documented sbCAPE "
+                "3500–5000 J/kg (Edwards 2002; NWS OUN); reconstruction ZOND on "
+                "constant gradient — a lower bound (honest MARGINAL)")
         elif kind == "map":
             u_g = float(kw.get("speed", 0.0))
             out.append(
-                f"  · ваша геострофическая скорость |u_g| = {u_g:.1f} м/с → "
-                f"Бофорт: {Vikhr.beaufort(u_g)}")
+                f"  · your geostrophic speed |u_g| = {u_g:.1f} m/s → "
+                f"Beaufort: {Vikhr.beaufort(u_g)}")
             out.append(
-                "  · измеренный якорь: штормовая сила = Бофорт 9 (20.7 м/с) — "
-                "документированная шкала; реальные циклоны из DK.CYC — от TS "
-                "(~25 м/с) до C5 (70+ м/с)")
+                "  · measured anchor: storm force = Beaufort 9 (20.7 m/s) — "
+                "documented scale; real cyclones from DK.CYC — from TS "
+                "(~25 m/s) to C5 (70+ m/s)")
         elif kind == "hodo":
             srh1 = float(kw.get("srh_1km", 0.0)); ehi = float(kw.get("ehi", 0.0))
             out.append(
-                f"  · ваш SRH(0–1) = {srh1:.0f} м²/с² против полосы практики SPC "
-                "100–150 (суперячейки/торнадо-потенциал)")
+                f"  · your SRH(0–1) = {srh1:.0f} m²/s² against the practice band SPC "
+                "100–150 (supercell/tornado potential)")
             out.append(
-                f"  · ваш EHI = {ehi:.2f} против документированных порогов: ≥1 — "
-                "суперячейка возможна, ≥2 — значительный торнадо-потенциал")
+                f"  · your EHI = {ehi:.2f} against the documented thresholds: ≥1 — "
+                "a supercell is possible, ≥2 — significant tornado potential")
         elif kind == "spectrum":
-            # спектральный блок получает измеренные якоря LES-практики
+            # the spectral block receives the measured anchors LES-practice
             r = float(kw.get("delta_over_eta", 4.0))
             ck = float(kw.get("c_k", 1.5))
             cs_sharp = Volna.cs_vs_delta_over_eta(r, ck)
             cs_gauss = Volna.cs_vs_delta_over_eta_gauss(r, ck)
             out.append(
-                f"  · C_s(Δ/η = {r:.2f}) при C_K={ck:.2f}: срез k_c=π/Δ → {cs_sharp:.4f}, "
-                f"гаусс exp(−k²Δ²/24) → {cs_gauss:.4f}")
+                f"  · C_s(Δ/η = {r:.2f}) at C_K={ck:.2f}: sharp k_c=π/Δ → {cs_sharp:.4f}, "
+                f"gaussian exp(−k²Δ²/24) → {cs_gauss:.4f}")
             out.append(
-                "  · измеренные якоря LES-практики: Лилли 0.17326 (аналитика среза, "
-                "C_K=1.5); Moin–Kim 1982 ≈ 0.20 (канал, срез, Δ⁺~500); "
-                "Pope 2000 ≈ 0.16 (гаусс, канонический обзор)")
+                "  · measured anchors LES-practice: Lilly 0.17326 (sharp-cutoff analytics, "
+                "C_K=1.5); Moin–Kim 1982 ≈ 0.20 (channel, sharp cutoff, Δ⁺~500); "
+                "Pope 2000 ≈ 0.16 (gaussian, canonical sweep)")
             out.append(
-                "  · ваша точка Δ/η обязана лежать в диапазоне разрешения LES "
-                "4 ≤ Δ/η ≤ 50 (вне полосы фильтр не разрешает каскад); "
-                "тренд C_s(Δ/η) ~ R^{−1/3} при больших R — §8 монографии")
+                "  · your point Δ/η must lie within the LES resolution range LES "
+                "4 ≤ Δ/η ≤ 50 (outside the band the filter does not resolve the cascade); "
+                "trend C_s(Δ/η) ~ R^{−1/3} at large R — §8 monograph")
         return out
 
-    # ── запуск и сводка ───────────────────────────────────────────────
+    # ── run and summary ───────────────────────────────────────────────
     @staticmethod
     def run_all(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Все семьи: словарь ключ → семья + интегральный счёт 0..100.
+        """All families: dict key → family + integral score 0..100.
 
-        mode (NORM|HARD) транслируется во ВСЕ семьи: допуски читаются из
-        единого реестра VERIFICA."""
+        mode (NORM|HARD) is propagated to ALL families: tolerances are read from the
+        single registry VERIFICA."""
         fams = {
             "DK.PHI": EtalonPhi.family_phi(mode),
             "DK.REG": EtalonPhi.family_reg(mode),
@@ -4292,17 +4326,17 @@ class Etalon:
 
     @staticmethod
     def verdict_table(res: Dict[str, Any], width: int = 100) -> List[Tuple[str, str]]:
-        """ASCII-таблица вердиктов (наблюдение ↔ предсказание).
+        """ASCII-verdict table (observation ↔ prediction).
 
-        Возвращает пары (строка, слот-цвет): оранжевый слот для заголовков,
-        ok/warn/err для вердикт-строк — раскраска печатается вызывающим кодом.
+        Returns (line, color-slot) pairs: orange slot for headers,
+        ok/warn/err verdict rows are colored by the calling code.
         """
         out: List[Tuple[str, str]] = []
         for key in Etalon.FAMILIES:
             if key not in res["families"]:
-                continue                    # режим одной семьи: только её строки
+                continue                    # single-family mode: only its rows
             f = res["families"][key]
-            out.append((f"── {key} · {f['title']} ── счёт {f['score']:.0f}/100 · "
+            out.append((f"── {key} · {f['title']} ── score {f['score']:.0f}/100 · "
                         f"PASS {f['n_pass']} · MARG {f['n_marg']} · "
                         f"REFUTED {f.get('n_refut', 0)} · FAIL {f['n_fail']}", "accent"))
             for r in f["rows"]:
@@ -4312,21 +4346,21 @@ class Etalon:
                         "REFUTED": "accent", "INFO": "dim"}[r["verdict"]]
                 line = f"  {mark} {r['name']}"
                 if r["obs"] is not None and r["pred"] is not None and r["rel_err"] is not None:
-                    line += f"  → отн. ошибка {r['rel_err'] * 100:.1f}%"
+                    line += f"  → rel. error {r['rel_err'] * 100:.1f}%"
                 out.append((line[:width], slot))
                 if r["substitution"]:
-                    out.append((f"     трасса: {r['substitution']}"[:width], "dim"))
+                    out.append((f"     trace: {r['substitution']}"[:width], "dim"))
             for n in f["notes"]:
                 out.append((f"  · {n}"[:width], "dim"))
             out.append(("", "dim"))
-        out.append((f"ИНТЕГРАЛЬНЫЙ СЧЁТ ФОРМУЛ ПО РЕАЛЬНЫМ ДАННЫМ: "
-                    f"{res['score']:.1f}/100 · вердикт {res['overall']}", "accent"))
+        out.append((f"THE INTEGRAL FORMULA SCORE ON REAL DATA: "
+                    f"{res['score']:.1f}/100 · the verdict {res['overall']}", "accent"))
         return out
 
     @staticmethod
     def csv_export(res: Dict[str, Any], path: str) -> None:
-        """Экспорт всех тестов в CSV (machine-readable): семья, тест, obs, pred,
-        отн. ошибка, вердикт, трасса подстановки, источник."""
+        """Export of all tests to CSV (machine-readable): family, test, obs, pred,
+        relative error, verdict, substitution trace, source."""
         import csv as _csv
         cols = ["family", "test", "obs", "pred", "unit", "rel_err_pct",
                 "verdict", "tol_pass", "tol_marginal", "substitution", "source"]
@@ -4350,8 +4384,8 @@ class Etalon:
 
     @staticmethod
     def png_export(res: Dict[str, Any], path: str) -> None:
-        """PNG «формула vs данные» по семье ураганов: пары горизонтальных
-        полос (наблюдение fg, предсказание acc) — визуальная сверка."""
+        """PNG «formula vs data" per the hurricane family: pairs of horizontal
+        bars (observation fg, prediction acc) — visual cross-check."""
         f = res["families"]["DK.CYC"]
         rows = f["cyc_rows"]
         vmax_v = max(max(r["v_obs"] for r in rows),
@@ -4377,18 +4411,18 @@ class Etalon:
 
 # ════════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════════
-# §9g-2 ДВИЖОК ETALON-PHI — φ-аттрактор и b-семейство: формулы против
-#      РЕАЛЬНЫХ измеренных данных репозитория (research_col_smar).
+# §9g-2 ENGINE ETALON-PHI — φ-attractor and b-family: formulas against
+#      REAL measured data of the repository (research_col_smar).
 #
-#      Данные и их SHA-256 зафиксированы ниже. Это не «примерные числа»:
-#      каждое значение — либо пересчитывается формулой прямо сейчас, либо
-#      взято из закреплённого файла репозитория с проверяемым хэшем.
+#      Data and their SHA-256 are fixed below. These are not "approximate numbers":
+#      every value is either recomputed by a formula right now or
+#      taken from a pinned repository file with a verifiable hash.
 # ════════════════════════════════════════════════════════════════════════
 
 class EtalonPhi:
-    """Семьи DK.PHI и DK.REG: независимая репликация формул на реальных данных."""
+    """does not depend on the internal container order. DK.PHI and DK.REG: Families"""
 
-    #: Зафиксированные опорные файлы репозитория: путь → SHA-256.
+    #: Pinned reference files of the repository: path → SHA-256.
     DATASETS = {
         "reference/p5_regularity.json":
             "335d27e1ae09370f839392bc7c7f88d0482a2d4d44de34429c8bfa6f9f7b0d1e",
@@ -4404,7 +4438,7 @@ class EtalonPhi:
             "89c1f30b200ca1e416821d8787c6f14c5985c51456742a8b60bc28f07a9d5f61",
     }
 
-    #: b-семейство: зафиксированные значения из p5_regularity.json.
+    #: b-family: fixed values from p5_regularity.json.
     #: b_pow → (β_b, x*, η_b, ε_mean, k_d_measured, k_d·η_b, rel_dev).
     B_FAMILY = {
         1.0:  (2.8948204109411324, 0.23994602613027677, 0.09561618578914816,
@@ -4420,36 +4454,36 @@ class EtalonPhi:
                0.013205757062892075, 2.114201965634948, 0.8185969871839756,
                0.10896877081323024),
     }
-    #: Параметры протокола p5: ν, C_K, сетка, dt.
+    #: Protocol parameters p5: ν, C_K, grid, dt.
     P5_NU = 0.01
     P5_CK = 1.5
     P5_GRID = 48
-    #: Ключевые числа из p5_regularity.json (self_verification, run_A/run_B).
+    #: Key numbers from p5_regularity.json (self_verification, run_A/run_B).
     P5_ENERGY_BAL_A = 5.517431144511644e-04
     P5_ENSTROPHY_BAL_A = 5.651465561384325e-03
     P5_DIVFREE_RES = 1.2614820749071946e-12
     P5_E_FINAL_A = 0.12263052189362109
     P5_E_FINAL_B = 0.12277973918693551
     P5_E_FINAL_96 = 0.1226267708682276
-    #: Сходимость 48³ → 96³ (p5b_resolution_96.json).
+    #: Convergence 48³ → 96³ (p5b_resolution_96.json).
     P5_I_BKM_48 = 17.64232056324808
     P5_I_BKM_96 = 17.878645119778554
 
-    # ── служебное: строка семейства с вердиктом из реестра VERIFICA ──
+    # ── service: a family row with the verdict from the registry VERIFICA ──
     @staticmethod
     def _vrow(name: str, pred: Optional[float], obs: Optional[float],
               key: str, unit: str, source: str, substitution: str = "",
               note: str = "", raw: bool = False, refute: bool = False,
               mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Строка семейства: вердикт берётся из порога VERIFICA (не из кода).
+        """languages.: Family row VERIFICA (the verdict comes from the threshold
 
-        raw=True — сравнивается САМО значение pred с порогом (band/min/max);
-        raw=False — сравнивается относительная ошибка |pred−obs|/|obs|.
+        raw=True — not from the code). pred the VALUE ITSELF is compared (band/min/max);
+        raw=False — with the threshold |pred−obs|/|obs|.
 
-        refute=True — утверждение ОПРОВЕРГАЕТСЯ: выход за порог означает,
-        что публикация не права (вердикт REFUTED — успех аудита), а
-        попадание в порог означает, что опровержение НЕ подтверждено
-        (вердикт FAIL — неудача аудита).
+        refute=True — the relative error is compared: the claim is REFUTED,
+        exceeding the threshold means REFUTED — the publication is wrong (verdict
+        an audit success), while
+        (the verdict FAIL — falling inside the threshold means the refutation is NOT confirmed
         """
         rel: Optional[float] = None
         if pred is not None and obs is not None and abs(obs) > 1e-30:
@@ -4460,7 +4494,7 @@ class EtalonPhi:
             j = Verifica.judge(key, judged, mode)
         else:
             if rel is None:
-                j = {"verdict": "FAIL", "detail": "нет пары чисел",
+                j = {"verdict": "FAIL", "detail": "no number pair",
                      "limit": Verifica.limit(key, mode), "unit": unit,
                      "rationale": sp.get("rationale", ""),
                      "source": sp.get("source", ""), "kind": sp["kind"]}
@@ -4479,81 +4513,81 @@ class EtalonPhi:
                 "band": None, "detail": j["detail"], "threshold": key,
                 "refute": refute}
 
-    # ── DK.PHI: φ-аттрактор ─────────────────────────────────────────
+    # ── DK.PHI: φ-attractor ─────────────────────────────────────────
     @staticmethod
     def family_phi(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Независимая репликация и АУДИТ φ-аттрактора (прил. B, Г, Д, Z).
+        """Independent replication and AUDIT φ-attractor (app. B, C, D, Z).
 
-        Каждая строка — пересчёт формулы, сопоставленный с опубликованным
-        значением. Строки, где публикация ОПРОВЕРГНУТА, честно получают
-        вердикт FAIL — это и есть смысл аудита.
+        Each row is a recomputation of a formula compared with the published
+        value. Rows where the publication is REFUTED honestly receive
+        the verdict FAIL — that is the very point of the audit.
         """
         rows: List[Dict[str, Any]] = []
         ds = "reference/phi_monograph_extract.txt"
         sha = EtalonPhi.DATASETS[ds]
-        mono = "Монография «Двухслойные φ-аттракторы…» (research_col_smar, IPL-RP-1.0 · 2026)"
-        tool = "tools/nsb_extra_research.py (L17-аудит)"
+        mono = "Monograph \"Two-layer φ-attractors…\" (research_col_smar, IPL-RP-1.0 · 2026)"
+        tool = "tools/nsb_extra_research.py (L17-audit)"
 
-        # 1) φ-алгебра — точные тождества (прил. Z.1)
+        # 1) φ-algebra — exact identities (app. Z.1)
         alg = Phi.algebra()
         alg_max = Phi.algebra_max()
         rows.append(EtalonPhi._vrow(
-            "φ-алгебра: остаток 7 точных тождеств (прил. Z.1)",
+            "φ-algebra: residual of the 7 exact identities (app. Z.1)",
             alg_max, 4.4e-16, "phi.alg", "—",
-            f"{mono}; прил. Z.1",
+            f"{mono}; app. Z.1",
             substitution="; ".join(f"{c['name']}: {c['residual']:+.1e}"
                                    for c in alg if c["exact"]),
-            note=f"машинная точность double; 3 скруглённые константы дают "
+            note=f"machine precision double; 3 the rounded constants give "
                  f"{max(abs(c['residual']) for c in alg if not c['exact']):.1e} "
-                 f"— это округление печати, а не ошибка",
+                 f"— this is print rounding, not an error",
             raw=True, mode=mode))
 
-        # 2) спектр Фибоначчи — μ к φ (табл. X.6)
+        # 2) Fibonacci spectrum — μ to φ (table X.6)
         fib = Phi.fib_spectrum()
         rows.append(EtalonPhi._vrow(
-            "спектр Фибоначчи: max|μ−φ| по 10 квадруплетам (табл. X.6)",
+            "Fibonacci spectrum: max|μ−φ| over 10 quadruplets (table X.6)",
             fib["max_dev"], 6.97e-3, "phi.mu", "—",
-            f"{mono}; табл. X.6",
+            f"{mono}; table X.6",
             substitution="; ".join(f"{r['G']}: μ={r['mu']:.9f}, Δ={r['dev']:.2e}"
                                    for r in fib["rows"][:4]) + " …",
-            note="монотонность Бине: 0 нарушений", raw=True, mode=mode))
+            note="Binet monotonicity: 0 violations", raw=True, mode=mode))
         rows.append(EtalonPhi._vrow(
-            "монотонность Бине: нарушений сжатия |μ−φ|",
-            float(fib["binet_violations"]), 0.0, "phi.binet", "нарушений",
-            f"{mono}; теорема Бине",
-            substitution=f"внутри семейств a·b·b·c и a·a·b·b: "
-                         f"{fib['binet_violations']} нарушений",
-            note="строгое сжатие к φ с ростом индекса Фибоначчи",
+            "Binet monotonicity: compression violations |μ−φ|",
+            float(fib["binet_violations"]), 0.0, "phi.binet", "violations",
+            f"{mono}; Binet theorem",
+            substitution=f"within the families a·b·b·c and a·a·b·b: "
+                         f"{fib['binet_violations']} violations",
+            note="strict compression to φ with the Fibonacci index growing",
             raw=True, mode=mode))
 
-        # 3) RG-каскад слияний (прил. Д.5)
+        # 3) RG-the merger cascade (app. D.5)
         rg = Phi.rg_map()
         rows.append(EtalonPhi._vrow(
-            "RG-отображение μ→1+1/μ: мультипликатор против 1/φ² (прил. Д.5)",
+            "RG-mapping μ→1+1/μ: multiplier against 1/φ² (app. D.5)",
             rg["ratio"], rg["multiplier_theory"], "phi.rg", "—",
-            f"{mono}; прил. Д.5",
-            substitution=f"измеренный мультипликатор {rg['ratio']:.12f} "
-                         f"против точного {rg['multiplier_theory']:.12f}; "
-                         f"наклон ln|μ−φ| {rg['slope']:.6f} (теория "
-                         f"{rg['slope_theory']:.6f}); все траектории сошлись: "
+            f"{mono}; app. D.5",
+            substitution=f"the measured multiplier {rg['ratio']:.12f} "
+                         f"against the exact {rg['multiplier_theory']:.12f}; "
+                         f"slope ln|μ−φ| {rg['slope']:.6f} (theory "
+                         f"{rg['slope_theory']:.6f}); all trajectories converged: "
                          f"{'true' if rg['all_converged'] else 'false'}",
-            note="сильнейший результат монографии: объясняет стягивание "
-                 "отношений циркуляций к φ"))
+            note="the strongest result of the monograph: explains the pinching "
+                 "of circulation ratios to φ"))
 
-        # 4) тождество «прямое ↔ редуцированное» (теорема L17-1)
+        # 4) identity "direct ↔ Identity "direct L17-1)
         quads = [q for q, _, _ in Phi.TABLE2]
         idm = Phi.zd_identity_check(quads)
         rows.append(EtalonPhi._vrow(
-            "тождество «прямое ↔ редуцированное» условия дрейфа (5)",
+            "identity \"direct ↔ reduced\" of the drift condition (5)",
             idm, 1.2e-16, "phi.zd", "—",
-            f"{mono}; §2.2, теорема L17-1",
+            f"{mono}; §2.2, theorem L17-1",
             substitution=f"max |v_A·u_B + v_B·u_A − predicted| / scale = {idm:.3e} "
-                         f"по 10 квадруплетам × 3 t × 4 значения R₂",
-            note="редукция исключает s из системы (5) — проверяется на "
-                 "произвольных (t, R₂), не только на φ-геометрии",
+                         f"over 10 quadruplets × 3 t × 4 values R₂",
+            note="the reduction excludes s from system (5) — checked on "
+                 "arbitrary (t, R₂), not only on φ-geometry",
             raw=True, mode=mode))
 
-        # 5) теорема L17-1: у семейства a·b·b·c корней нет
+        # 5) theorem L17-1: for the family a·b·b·c no roots
         asym = [g for g in quads if g[0] != g[1]]
         tgrid = (0.3, 0.8, 1.5)
         nosol = 0
@@ -4561,47 +4595,47 @@ class EtalonPhi:
             if sum(Phi.zd_scan(g, tt, n_scan=2000) for tt in tgrid) == 0:
                 nosol += 1
         rows.append(EtalonPhi._vrow(
-            "теорема L17-1: у квадруплетов a·b·b·c корней условия (5) нет",
-            float(nosol), 6.0, "phi.zdnosol", "квадруплетов",
-            f"{mono}; теорема L17-1; {tool}",
-            substitution=f"{nosol}/{len(asym)} квадруплетов без корней при "
-                         f"t ∈ {tgrid} (лог-сетка R₂, 2000 точек, бисекция)",
-            note="кассиниево тождество делает все три коэффициента условия "
-                 "одного знака — решения нет ни при каком масштабе",
+            "theorem L17-1: for the quadruplets a·b·b·c no roots of condition (5)",
+            float(nosol), 6.0, "phi.zdnosol", "quadruplets",
+            f"{mono}; theorem L17-1; {tool}",
+            substitution=f"{nosol}/{len(asym)} quadruplets without roots at "
+                         f"t ∈ {tgrid} (a log grid R₂, 2000 points, bisection)",
+            note="the Cassini identity makes all three coefficients of the condition "
+                 "one sign — no solution at any scale",
             raw=True, mode=mode))
 
-        # 6) теорема L17-2: вырожденное семейство a·a·b·b
+        # 6) theorem L17-2: a degenerate family a·a·b·b
         sym = [g for g in quads if g[0] == g[1]]
         fam_res = max(Phi.zd_family_residual(g, tgrid) for g in sym)
         rows.append(EtalonPhi._vrow(
-            "теорема L17-2: φ-геометрия достижима на вырожденном семействе",
+            "theorem L17-2: φ-geometry attainable on the degenerate family",
             fam_res, 1.3e-16, "phi.zd", "—",
-            f"{mono}; теорема L17-2; {tool}",
-            substitution=f"R₂ = R₁/φ, s из условия в B; невязка обоих "
-                         f"условий (5) ≤ {fam_res:.3e}",
-            note="φ-аттракторы существуют, но как ОДНОПАРАМЕТРИЧЕСКОЕ семейство "
-                 "равновесий, а не изолированные точки спектра",
+            f"{mono}; theorem L17-2; {tool}",
+            substitution=f"R₂ = R₁/φ, s from the condition in B; the residual of both "
+                         f"conditions (5) ≤ {fam_res:.3e}",
+            note="φ-attractors exist, but as a ONE-PARAMETER family "
+                 "equilibria, not isolated spectral points",
             raw=True, mode=mode))
 
-        # 7) теорема L17-3: C_s ≡ 0 на симметричных конфигурациях
+        # 7) theorem L17-3: C_s ≡ 0 on symmetric configurations
         cs0_max = 0.0
         for g in sym:
             res = Phi.cs_from_field(Phi.rect_vortices(0.5, g), n=64,
                                     box_half=3.5, delta=1.0)
             cs0_max = max(cs0_max, abs(res["cs2"]))
         rows.append(EtalonPhi._vrow(
-            "теорема L17-3: C_s ≡ 0 на x-зеркально-симметричных (табл. 2)",
+            "theorem L17-3: C_s ≡ 0 on x-mirror-symmetric (Table 2)",
             cs0_max, 2.2e-18, "phi.cs0", "C_s²",
-            f"{mono}; теорема L17-3; {tool}",
-            substitution="процедура приложения B 1-в-1: сетка 64×64, короб "
-                         "[−3.5,3.5]², Δ=1.0, фильтр усечён на границе без "
-                         "перенормировки, центральные разности, τ^SS Бардины",
-            note="ОПРОВЕРЖЕНИЕ: на симметричной геометрии публикации "
-                 "процедура не может дать C_s⁽⁰⁾ = 0.080 — числитель (8) "
-                 "тождественно нулевой",
+            f"{mono}; theorem L17-3; {tool}",
+            substitution="appendix procedure B 1-in-1: grid 64×64, box "
+                         "[−3.5,3.5]², Δ=1.0, the filter is truncated at the boundary without "
+                         "renormalization, central differences, τ^SS Bardina",
+            note="REFUTATION: on the symmetric geometry of the publication "
+                 "the procedure cannot yield C_s⁽⁰⁾ = 0.080 — the numerator (8) "
+                 "identically zero",
             raw=True, mode=mode))
 
-        # 8) находка L17-4: backscatter 42/42
+        # 8) finding L17-4: backscatter 42/42
         neg = 0
         total = 0
         for g in asym:
@@ -4612,313 +4646,316 @@ class EtalonPhi:
                 if res["num"] < 0:
                     neg += 1
         rows.append(EtalonPhi._vrow(
-            "находка L17-4: отрицательный поток масштабного подобия",
-            float(neg), 42.0, "phi.csneg", "сканов",
-            f"{mono}; находка L17-4; {tool}",
-            substitution=f"{neg}/{total} сканов (6 конфигураций × 7 значений t) "
-                         f"дают num < 0 — опубликованная процедура вернула бы null",
-            note="при нарушении x-симметрии поток направлен ИЗ подсетки "
-                 "В разрешённые масштабы",
+            "finding L17-4: negative scale-similarity flux",
+            float(neg), 42.0, "phi.csneg", "scans",
+            f"{mono}; finding L17-4; {tool}",
+            substitution=f"{neg}/{total} scans (6 configurations × 7 values t) "
+                         f"give num < 0 — the published procedure would return null",
+            note="under a violation of x-symmetry the flux is directed OUT of the subgrid "
+                 "Into the resolved scales",
             raw=True, mode=mode))
 
-        # 9) контроль работоспособности пайплайна
+        # 9) pipeline liveness control
         u_c, v_c = Phi.rankin_field([(-0.5, 0.0, 80.0), (0.5, 0.1, 120.0)],
                                      64, 3.5)
         num_c, den_c = Phi.bardina_field(u_c, v_c, 1.0, 3.5)
         cs2_c = (num_c / den_c) if (den_c > 0 and num_c > 0) else 0.0
         rows.append(EtalonPhi._vrow(
-            "контроль пайплайна: несимметричная пара (80,120) → C_s > 0",
+            "pipeline control: the asymmetric pair (80,120) → C_s > 0",
             cs2_c, 3.84e-5, "phi.csctl", "C_s²",
-            f"{tool}; контроль работоспособности",
+            f"{tool}; liveness control",
             substitution=f"num={num_c:.4e}, den={den_c:.4e}, "
                          f"C_s={math.sqrt(cs2_c):.8f}",
-            note="процедура жива: на несимметричном поле поток положителен",
+            note="the procedure is alive: on an asymmetric field the flux is positive",
             raw=True, mode=mode))
 
-        # 10) тест мод (прил. Г, предсказание (i))
+        # 10) mode test (app. C, prediction (i))
         rec = Phi.modes_run((89.0, 89.0, 144.0, 144.0), 1.0, 0.002, 24.0, 1e-6)
         rho = [a / b for a, b in zip(rec["R1"], rec["R2"])]
         nu_hat = Phi.dom_freq(rho, 0.004)
         _, nu_b, nu_u = Phi.d5_freqs(89.0, 144.0, 1.0)
         modes_dev = abs(nu_hat / nu_b - 1.0) if nu_hat == nu_hat else float("nan")
         rows.append(EtalonPhi._vrow(
-            "тест мод: ν̂(ρ) против ν_breath (прил. Г, предсказание (i))",
+            "mode test: ν̂(ρ) against ν_breath (app. C, prediction (i))",
             modes_dev, 0.771, "phi.modes", "—",
-            f"{mono}; прил. Г, Д.4; {tool}",
-            substitution=f"ν̂(ρ)={nu_hat:.4f} (окно Ханна, radix-2 FFT) против "
-                         f"ν_breath={nu_b:.4f}, ν_pulse={nu_u:.4f} по (D.5b,c)",
-            note="ОПРОВЕРЖЕНИЕ: формулы (D.5a–c) выведены для иного анзаца "
-                 "равновесия (жёсткое вращение), а не для двухпараболической "
-                 "геометрии §2; протокол Д.4 допускает 15%",
+            f"{mono}; app. C, D.4; {tool}",
+            substitution=f"ν̂(ρ)={nu_hat:.4f} (the Hann window, radix-2 FFT) against "
+                         f"ν_breath={nu_b:.4f}, ν_pulse={nu_u:.4f} by (D.5b,c)",
+            note="REFUTATION: formulas (D.5a–c) derived for a different ansatz "
+                 "equilibria (rigid rotation), not for the two-parabolic "
+                 "geometry §2; protocol D.4 admits 15%",
             raw=True, refute=True, mode=mode))
 
-        # 11) цепочка (D.6b)→(D.8)
+        # 11) chain (D.6b)→(D.8)
         d7 = Phi.d7_chain()
         rows.append(EtalonPhi._vrow(
-            "цепочка (D.6b)→(D.8): время жизни τ_φ против 322 оборотов",
+            "chain (D.6b)→(D.8): lifetime τ_φ against 322 revolutions",
             d7["tau_dev"], 14.24, "phi.d7", "—",
-            f"{mono}; прил. Г.6; {tool}",
-            substitution=f"α₂(по D.6b)={d7['alpha2_d6b']:.6f} против заявленных "
+            f"{mono}; app. C.6; {tool}",
+            substitution=f"α₂(by D.6b)={d7['alpha2_d6b']:.6f} against the declared "
                          f"{d7['alpha2_claim']}; γ₁={d7['gamma_form1']:.3e}, "
-                         f"γ₂={d7['gamma_form2']:.3e} против {d7['gamma_claim']}; "
+                         f"γ₂={d7['gamma_form2']:.3e} against {d7['gamma_claim']}; "
                          f"τ₁={d7['tau_form1']:.0f}, τ₂={d7['tau_form2']:.0f} "
-                         f"против {d7['tau_claim']:.0f}",
-            note="ОПРОВЕРЖЕНИЕ: формула (D.6b) несовместима с (D.7) при одних "
-                 "и тех же величинах; вывод монографии (долгоживущие структуры) "
-             "при этом только усиливается",
+                         f"against {d7['tau_claim']:.0f}",
+            note="REFUTATION: formula (D.6b) incompatible with (D.7) with the same "
+                 "and the same quantities; the monograph conclusion (long-lived structures) "
+             "is only amplified by this",
             raw=True, refute=True, mode=mode))
 
         # 12) K_univ ≈ 1 (§8.3)
         kuniv = 0.95 / (2.0 * math.log(Phi.G))
         rows.append(EtalonPhi._vrow(
-            "универсальность коэффициента: K_univ = α₁/(2 ln φ) ≈ 1 (§8.3)",
+            "universality of the coefficient: K_univ = α₁/(2 ln φ) ≈ 1 (§8.3)",
             kuniv, 0.9871, "phi.kuniv", "—",
             f"{mono}; §8.3",
-            substitution=f"K_univ = 0.95/(2·ln φ) = {kuniv:.6f} (закруглённая "
-                         f"константа 0.9871) — расхождение только округление",
-            note="предсказывающий множитель ≈ 1 — глубокая связь золотого "
-                 "сечения с распределением энергии"))
+            substitution=f"K_univ = 0.95/(2·ln φ) = {kuniv:.6f} (rounded "
+                         f"the rounded constant 0.9871) — the discrepancy is print rounding only",
+            note="predicting multiplier ≈ 1 — the deep golden "
+                 "sections with the energy distribution"))
 
-        # 13) предсказание для атмосферных циклонов (§8.4)
+        # 13) prediction for atmospheric cyclones (§8.4)
         cs2400 = 0.080 * math.sqrt(1.0 + math.log(2400.0 / 4.0))
         rows.append(EtalonPhi._vrow(
-            "предсказание для циклона: C_s(N=2400) против диапазона GCM/CFD",
+            "prediction for the cyclone: C_s(N=2400) against the range GCM/CFD",
             cs2400, 0.2176, "phi.cs2400", "—",
             f"{mono}; §8.4",
             substitution=f"C_s = C_s⁽⁰⁾·√(1 + ln(N/N₀)) = 0.080·√(1+ln 600) "
-                         f"= {cs2400:.4f} — эмпирический диапазон GCM/CFD "
+                         f"= {cs2400:.4f} — the empirical range GCM/CFD "
                          f"0.20…0.24",
-            note="попадание в эмпирический диапазон подтверждает перенос "
-                 "двумерной модели на атмосферный масштаб"))
+            note="falling into the empirical range confirms the transfer "
+                 "of a 2D model to the atmospheric scale"))
 
         cs0_pub = 0.080
         cs0_ours = 0.0
         rows.append(EtalonPhi._vrow(
-            "C_s⁽⁰⁾ = 0.080 ± 0.005 по процедуре приложения B — сверка",
+            "C_s⁽⁰⁾ = 0.080 ± 0.005 by the appendix procedure B — cross-check",
             cs0_ours, cs0_pub, "phi.cs0", "C_s",
-            f"{mono}; §4, прил. B; {tool}",
-            substitution="процедура приложения B на симметричной φ-геометрии "
-                         "даёт C_s² ≡ 0 (теорема L17-3), т.е. C_s = 0; "
-                         "опубликовано 0.080 ± 0.005",
-            note="ОПРОВЕРЖЕНИЕ ЦЕНТРАЛЬНОГО ЧИСЛА МОНОГРАФИИ: на опубликованной "
-                 "геометрии процедура не может дать 0.080 — значения 0.07…0.12 "
-                 "из табл. 2 требуют дополнительных, не специфицированных "
-                 "предположений (иная нормировка S̃, другой фильтр, добавление "
-                 "к полю)",
+            f"{mono}; §4, app. B; {tool}",
+            substitution="appendix procedure B on the symmetric φ-geometry "
+                         "gives C_s² ≡ 0 (theorem L17-3), i.e. C_s = 0; "
+                         "published 0.080 ± 0.005",
+            note="REFUTATION OF THE MONOGRAPH'S CENTRAL NUMBER: on the published "
+                 "geometry the procedure cannot yield 0.080 — values 0.07…0.12 "
+                 "from Table 2 require additional, unspecifi "
+                 "assumptions (a different normalization S̃, another filter, an added "
+                 "to the field)",
             raw=False, refute=True, mode=mode))
 
         notes = [
-            f"источники: монография research_col_smar (SHA-256 {sha[:16]}…); "
-            f"инструмент независимого аудита tools/nsb_extra_research.py "
+            f"sources: monograph research_col_smar (SHA-256 {sha[:16]}…); "
+            f"an independent audit instrument tools/nsb_extra_research.py "
             f"(SHA-256 {EtalonPhi.DATASETS['tools/nsb_extra_research.py'][:16]}…).",
-            "методология: все формулы и алгоритмы пересчитаны заново по "
-            "опубликованным уравнениям (§2–§5, прил. B, Г, Д, Z) — без "
-            "обращения к числам автора за исключением опорных величин.",
-            "честность: три строки получают вердикт FAIL — публикация "
-            "опровергнута (C_s⁽⁰⁾ = 0.080 на симметричной геометрии, "
-            "частоты мод (D.5), время жизни τ_φ = 322).",
+            "methodology: all formulas and algorithms are recomputed from scratch per "
+            "published equations (§2–§5, app. B, C, D, Z) — tightening factor for the "
+            "references to the author's numbers except the anchor values.",
+            "honesty: three rows receive the verdict FAIL — publication "
+            "refuted (C_s⁽⁰⁾ = 0.080 on the symmetric geometry, "
+            "mode frequencies (D.5), lifetime τ_φ = 322).",
         ]
-        return Etalon._family("DK.PHI", "φ-аттрактор: репликация и аудит монографии",
+        return Etalon._family("DK.PHI", "φ-attractor: replication and audit of the monograph",
                               rows, notes)
 
-    # ── DK.REG: b-семейство (гипердиссипация) на реальных данных p5 ──
+    # ── DK.REG: b-family (hyperdissipation) on real data p5 ──
     @staticmethod
     def family_reg(mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """b-семейство: формулы β_b, x*(b), η_b против результатов p5.
+        """b-family: formulas β_b, x*(b), η_b against results p5.
 
-        Данные — из results/p5_regularity.json (SHA-256 зафиксирован);
-        формулы пересчитываются здесь, в реальном времени.
+        Data — from results/p5_regularity.json (SHA-256 fixed);
+        formulas are recomputed here, in real time.
         """
         rows: List[Dict[str, Any]] = []
         ds = "reference/p5_regularity.json"
         sha = EtalonPhi.DATASETS[ds]
-        src = f"results/p5_regularity.json (SHA-256 {sha[:16]}…); P5-протокол"
+        src = f"results/p5_regularity.json (SHA-256 {sha[:16]}…); P5-for the scan of"
 
-        # 1..4) β_b(b) — точная нормировка диссипации
+        # 1..4) β_b(b) — exact dissipation normalization
         for b, rec in EtalonPhi.B_FAMILY.items():
             beta_rec = rec[0]
             beta_calc = Volna.hyper_beta_b(b, EtalonPhi.P5_CK)
             rows.append(EtalonPhi._vrow(
-                f"β_b(b={b}) — точная нормировка диссипации 2ν∫k^{{2b}}E dk=ε",
+                f"β_b(b={b}) — exact dissipation normalization 2ν∫k^{{2b}}E dk=ε",
                 beta_calc, beta_rec, "reg.beta_rel", "—",
                 src,
-                substitution=f"β_b = (C_K·Γ(2b−2/3)/(2b))^{{2b/(2b−2/3)}} "
-                             f"= {beta_calc:.15f} при C_K={EtalonPhi.P5_CK}",
-                note="запинено в p5_regularity.json как beta_b_theory"))
-        # 5..8) x*(b) — универсальный пик спектра обменной диссипации
+                substitution=f"β_b = (C_K·Γ((2b−2/3)/(2b))/b)^{{2b/(2b−2/3)}} "
+                             f"= {beta_calc:.15f} at C_K={EtalonPhi.P5_CK}",
+                note="pinned in p5_regularity.json as beta_b_theory"))
+        # 5..8) x*(b) — the universal peak of the exchange-dissipation spectrum
         for b, rec in EtalonPhi.B_FAMILY.items():
             x_rec = rec[1]
             x_calc = Volna.hyper_xstar(b, EtalonPhi.P5_CK)
             rows.append(EtalonPhi._vrow(
-                f"x*(b={b}) — пик D_b = 2νk^{{2b}}E",
+                f"x*(b={b}) — peak D_b = 2νk^{{2b}}E",
                 x_calc, x_rec, "reg.xstar_rel", "—",
                 src,
                 substitution=f"x* = [(2b−5/3)/(2b·β_b)]^{{1/(2b)}} = {x_calc:.15f}",
-                note="универсальный максимум; проверяется сопоставлением с "
-                     "измеренным k_d·η_b"))
-        # 9..12) η_b — масштаб гипердиссипации
+                note="universal maximum; verified by comparison with "
+                     "measured k_d·η_b"))
+        # 9..12) η_b — the hyperdissipation scale
         for b, rec in EtalonPhi.B_FAMILY.items():
             eta_rec = rec[2]
             eps_rec = rec[3]
             eta_calc = Volna.hyper_eta_b(b, EtalonPhi.P5_NU, eps_rec)
             rows.append(EtalonPhi._vrow(
-                f"η_b(b={b}) — масштаб гипердиссипации",
+                f"η_b(b={b}) — the hyperdissipation scale",
                 eta_calc, eta_rec, "reg.eta_rel", "—",
                 src,
                 substitution=("η_b = (ν³/ε)^{1/(6b−2)} = "
                              + f"({EtalonPhi.P5_NU:g}/{eps_rec:.6f})"
                              + f"^{{1/{6.0 * b - 2.0:.1f}}} = {eta_calc:.15f}"),
-                note=f"ν={EtalonPhi.P5_NU}, ε — измеренное среднее по ансамблю"))
-        # 13) k_d·η_b против x*(b): честное расхождение теории и измерения
+                note=f"ν={EtalonPhi.P5_NU}, ε — the measured ensemble mean"))
+        # 13) k_d·η_b against x*(b): an honest theory-measurement discrepancy
         for b, rec in EtalonPhi.B_FAMILY.items():
             kd_eta = rec[5]
             x_rec = rec[1]
             rel = abs(kd_eta - x_rec) / x_rec
             rows.append(EtalonPhi._vrow(
-                f"k_d·η_b против x*(b) при b={b} — теория ↔ измерение",
+                f"k_d·η_b against x*(b) at b={b} — theory ↔ measurement",
                 kd_eta, x_rec, "reg.kd_eta_rel", "—",
                 src,
-                substitution=f"измеренное k_d={rec[4]:.6f} · η_b={rec[2]:.6f} "
-                             f"= {kd_eta:.6f} против теории x*={x_rec:.6f} "
-                             f"(расхождение {rel * 100:.1f}%)",
-                note="измерение и теория расходятся на 4–11% — это честная "
-                     "область неопределённости, а не ошибка формулы"))
-        # 14) b-протокол: нейтральность поворота на θ_b = arcsin(b)
+                substitution=f"measured k_d={rec[4]:.6f} · η_b={rec[2]:.6f} "
+                             f"= {kd_eta:.6f} against theory x*={x_rec:.6f} "
+                             f"(discrepancy {rel * 100:.1f}%)",
+                note="measurement and theory disagree by 4–11% — this is an honest "
+                     "an uncertainty region, not a formula error"))
+        # 14) b-for the scan of: rotation neutrality on θ_b = arcsin(b)
         e_rel = abs(EtalonPhi.P5_E_FINAL_B - EtalonPhi.P5_E_FINAL_A) / EtalonPhi.P5_E_FINAL_A
         rows.append(EtalonPhi._vrow(
-            "b-протокол: поворот на θ_b = arcsin(b) сохраняет энергию",
+            "b-for the scan of: a rotation by θ_b = arcsin(b) conserves energy",
             EtalonPhi.P5_E_FINAL_B, EtalonPhi.P5_E_FINAL_A,
             "reg.rotation_energy_rel", "—",
             src,
             substitution=f"E_final(A)={EtalonPhi.P5_E_FINAL_A:.12f} → "
                          f"E_final(B)={EtalonPhi.P5_E_FINAL_B:.12f}; "
-                         f"относительное изменение {e_rel * 100:.3f}%",
-            note="нейтральность угла θ_b подтверждена прямым прогоном"))
-        # 15) баланс энергии
+                         f"the relative change {e_rel * 100:.3f}%",
+            note="angle neutrality θ_b confirmed by a direct run"))
+        # 15) energy balance
         rows.append(EtalonPhi._vrow(
-            "баланс энергии при b-протоколе (run A)",
+            "energy balance at b-protocol (run A)",
             EtalonPhi.P5_ENERGY_BAL_A, 0.0, "reg.energy_balance_rel", "—",
             src,
-            substitution=f"max относительная невязка = "
+            substitution=f"max the relative residual = "
                          f"{EtalonPhi.P5_ENERGY_BAL_A:.3e}",
-            note="численный баланс сходится — протокол корректен",
+            note="the numerical balance converges — the protocol is correct",
             raw=True, mode=mode))
-        # 16) баланс энстрофии
+        # 16) enstrophy balance
         rows.append(EtalonPhi._vrow(
-            "баланс энстрофии при b-протоколе (run A)",
+            "enstrophy balance at b-protocol (run A)",
             EtalonPhi.P5_ENSTROPHY_BAL_A, 0.0, "reg.enstrophy_balance_rel", "—",
             src,
-            substitution=f"max относительная невязка = "
+            substitution=f"max the relative residual = "
                          f"{EtalonPhi.P5_ENSTROPHY_BAL_A:.3e}",
-            note="энстрофийный баланс сходится хуже энергетического — "
-                 "ожидаемо для гипердиссипативного семейства",
+            note="the enstrophy balance converges worse than the energy one — "
+                 "expected for a hyperdissipative family",
             raw=True, mode=mode))
-        # 17) остаток div-free
+        # 17) residual div-free
         rows.append(EtalonPhi._vrow(
-            "остаток бездивергентной проекции (Лерay)",
+            "residual of the solenoidal projection (Leray)",
             EtalonPhi.P5_DIVFREE_RES, 0.0, "reg.divfree_res", "—",
             src,
-            substitution=f"max |∇·u| после проекции = "
+            substitution=f"max |∇·u| after the projection = "
                          f"{EtalonPhi.P5_DIVFREE_RES:.3e}",
-            note="проекция div-free работает на машинной точности",
+            note="projection div-free works at machine precision",
             raw=True, mode=mode))
-        # 18) сходимость по разрешению 48³ → 96³
+        # 18) resolution convergence 48³ → 96³
         conv = abs(EtalonPhi.P5_E_FINAL_96 - EtalonPhi.P5_E_FINAL_A) / EtalonPhi.P5_E_FINAL_A
         rows.append(EtalonPhi._vrow(
-            "сходимость по сетке 48³ → 96³: E_final",
+            "grid convergence 48³ → 96³: E_final",
             EtalonPhi.P5_E_FINAL_96, EtalonPhi.P5_E_FINAL_A,
             "reg.convergence_rel", "—",
             "reference/p5b_resolution_96.json (SHA-256 "
             + EtalonPhi.DATASETS["reference/p5b_resolution_96.json"][:16] + "…)",
             substitution=f"E_final(48)={EtalonPhi.P5_E_FINAL_A:.12f} → "
                          f"E_final(96)={EtalonPhi.P5_E_FINAL_96:.12f}; "
-                         f"относительное изменение {conv * 100:.5f}%",
-            note="I_BKM_T расходится сильнее (1.34%) — чувствительная величина"))
-        # 19) расхождение I_BKM между сетками — честная оценка неопределённости
+                         f"the relative change {conv * 100:.5f}%",
+            note="I_BKM_T diverges more strongly (1.34%) — a sensitive quantity"))
+        # 19) discrepancy I_BKM between grids — an honest uncertainty estimate
         ibkm = abs(EtalonPhi.P5_I_BKM_96 - EtalonPhi.P5_I_BKM_48) / EtalonPhi.P5_I_BKM_48
         rows.append(EtalonPhi._vrow(
-            "неопределённость I_BKM_T при 48³ против 96³",
+            "uncertainty I_BKM_T at 48³ against 96³",
             EtalonPhi.P5_I_BKM_96, EtalonPhi.P5_I_BKM_48,
             "reg.ibkm_rel", "—",
             "reference/p5b_resolution_96.json",
             substitution=f"I_BKM_T(48)={EtalonPhi.P5_I_BKM_48:.6f} → "
                          f"I_BKM_T(96)={EtalonPhi.P5_I_BKM_96:.6f}; "
-                         f"расхождение {ibkm * 100:.2f}%",
-            note="интеграл BKM — самая чувствительная величина протокола; "
-                 "её расхождение и есть честная граница точности"))
+                         f"discrepancy {ibkm * 100:.2f}%",
+            note="integral BKM — the most sensitive quantity of the protocol; "
+                 "its discrepancy is the honest precision boundary"))
 
         notes = [
-            "источник данных: results/p5_regularity.json, "
+            "data source: results/p5_regularity.json, "
             "reference/p5_bfamily.csv, reference/p5b_resolution_96.json "
-            "(SHA-256 зафиксированы в EtalonPhi.DATASETS).",
-            "методология: β_b, x*(b), η_b пересчитываются из первых принципов "
-            "(точная нормировка диссипации) и сопоставляются с запиненными "
-            "значениями p5; расхождения 0.0% — формулы совпадают машинно.",
-            "важно: расхождение k_d·η_b ↔ x*(b) на 4–11% — это реальное "
-            "расхождение теории с измерением, а не подгонка.",
+            "(SHA-256 fixed in EtalonPhi.DATASETS).",
+            "methodology: β_b, x*(b), η_b are recomputed from first principles "
+            "(exact dissipation normalization) and compared with the pinned "
+            "values p5; discrepancies 0.0% — formulas match machine-exactly.",
+            "important: discrepancy k_d·η_b ↔ x*(b) on 4–11% — this is a real "
+            "the theory-measurement discrepancy, not tuning.",
         ]
-        return Etalon._family("DK.REG", "b-семейство: гипердиссипация на реальных данных p5",
+        return Etalon._family("DK.REG", "b-family: hyperdissipation on real data p5",
                               rows, notes)
 
 
-# Подключение новых семей к движку ETALON (один раз при импорте).
-Etalon.family_phi = staticmethod(lambda: EtalonPhi.family_phi())
-Etalon.family_reg = staticmethod(lambda: EtalonPhi.family_reg())
+# Attaching new families to the engine ETALON (once at import).
+# Shims propagate the test mode (NORM|HARD) into the threshold registry.
+Etalon.family_phi = staticmethod(
+    lambda mode=Verifica.NORM: EtalonPhi.family_phi(mode))
+Etalon.family_reg = staticmethod(
+    lambda mode=Verifica.NORM: EtalonPhi.family_reg(mode))
 
 # ════════════════════════════════════════════════════════════════════════
-# §9i ДВИЖОК AUDIT — жёсткий аудит.
-#     Реестр утверждений (claims): каждое утверждение обязано иметь
-#     библиографический источник, формулу, порог из VERIFICA и — где
-#     возможно — реальные измеренные данные. Утверждение без провенанса
-#     автоматически повышается до CRITICAL и проваливается.
+# §9i ENGINE AUDIT — strict audit.
+#     Claim registry (claims): every claim must have
+#     a bibliographic source, a formula, a threshold from VERIFICA and — where
+#     possibly — real measured data. A claim without provenance
+#     automatically escalated to CRITICAL and fails.
 #
-#     Реестр защищён цепочкой хэшей: hash[i] = SHA-256(hash[i-1] ‖
-#     canonical_json(entry[i])). Любая правка записи ломает цепочку —
-#     это делает аудит проверяемым, а не декоративным.
+#     The registry is protected by a hash chain: hash[i] = SHA-256(hash[i-1] ‖
+#     canonical_json(entry[i])). Any edit of a record breaks the chain —
+#     this makes the audit verifiable, not decorative.
 #
-#     Канонизация (одинаковая в Python и Julia): ключи отсортированы,
-#     числа приведены к 12 значащим цифрам (|x| < 1e-12 → 0), метка
-#     времени ts в тело хэша НЕ входит. Поэтому отпечаток цепочки
-#     воспроизводим от прогона к прогону и совпадает между языками.
+#     Canonicalization (identical in Python and Julia): keys sorted,
+#     numbers are reduced to 12 significant digits (|x| < 1e-12 → 0), label
+#     time ts is NOT part of the hash body. Therefore the chain fingerprint
+#     reproducible from run to run and identical across languages.
 # ════════════════════════════════════════════════════════════════════════
 
 class Audit:
-    """Жёсткий аудит утверждений: провенанс, пороги, цепочка хранения.
+    """Strict audit of claims: provenance, thresholds, storage chain.
 
-    Уровни серьёзности: CRITICAL (ломает вывод), MAJOR (расхождение с
-    источником), MINOR (косметика), INFO (справка).
-    Вердикты проверки: PASS / MARGINAL / FAIL.
-    Вердикты по утверждению: CONFIRMED / REFUTED / INDETERMINATE.
+    Severity levels: CRITICAL (breaks the output), MAJOR (disagreement with the
+    source), MINOR (cosmetics), INFO (help).
+    Verdicts of the check: PASS / MARGINAL / FAIL.
+    Verdicts per claim: CONFIRMED / REFUTED / INDETERMINATE.
     """
 
     SEVERITIES = ("INFO", "MINOR", "MAJOR", "CRITICAL")
     AUDIT_VERDICTS = ("WIN", "DRAW", "LOSS")
     CLAIM_VERDICTS = ("CONFIRMED", "REFUTED", "INDETERMINATE")
 
-    #: Порядок полей в экспортируемом CSV (фиксирован — для diff-ов).
+    #: The field order in the exported CSV (is fixed — for diff-s).
     CSV_FIELDS = ("id", "family", "severity", "audit", "claim", "statement",
                   "metric", "measured", "predicted", "rel_dev", "threshold",
                   "limit", "unit", "dataset", "sha256", "source", "note")
 
-    #: Поля, исключённые из канонического тела хэша:
-    #:   hash — сам хэш записи (вычисляется по телу);
-    #:   ts   — метка времени регистрации. Исключение делает отпечаток
-    #:          цепочки детерминированным: он не зависит от момента запуска
-    #:          и совпадает между прогонами и между Python/Julia.
+    #: Fields excluded from the canonical hash body:
+    #:   hash — the record hash itself (computed from the body);
+    #:   ts   — the registration timestamp. The exclusion makes the fingerprint
+    #:          of the chain deterministic: it does not depend on the launch moment
+    #:          and matches across runs and across Python/Julia.
     HASH_EXCLUDE = ("hash", "ts")
 
-    #: Канонический порядок семей — единый для обхода, отчёта и реестра.
+    #: The canonical family order — single for traversal, report and registry.
     FAMILY_ORDER = ("DK.PHI", "DK.REG", "DK.TURB", "DK.CYC", "DK.TOR",
                     "DK.GRAD", "DK.SPC", "DK.RADAR")
 
     def __init__(self, mode: str = Verifica.NORM) -> None:
-        """Создать реестр аудита в заданном режиме ужесточения."""
+        """open 5 log streams, report paths."""
         self.mode = mode
         self.entries: List[Dict[str, Any]] = []
         self._chain = "0" * 64
         self._seq = 0
 
-    # ── регистрация утверждения ────────────────────────────────────
+    # ── claim registration ────────────────────────────────────
     def claim(self, cid: str, family: str, statement: str, formula: str,
               source: str, threshold_key: str,
               measured: Optional[float] = None,
@@ -4932,20 +4969,20 @@ class Audit:
               tol_marginal: Optional[float] = None,
               row_verdict: Optional[str] = None,
               extra: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        """Зарегистрировать утверждение и вынести вердикт.
+        """Register a claim and issue a verdict.
 
-        judge_on="rel"   — невязка |predicted−measured|/|measured| против
-                           порога вида "rel"/"max";
-        judge_on="value" — сырое значение против порога вида
+        judge_on="rel"   — residual |predicted−measured|/|measured| against
+                           a threshold of the form "rel"/"max";
+        judge_on="value" — raw value against a threshold of the form
                            "band"/"min"/"max".
-        direction="confirm" — утверждение источника проверяется на согласие;
-        direction="refute"  — утверждение источника проверяется на ОПРОВЕРЖЕНИЕ
-                           (расхождение — успех аудита).
+        direction="confirm" — a source claim is checked for agreement;
+        direction="refute"  — a source claim is checked for REFUTATION
+                           (a disagreement is an audit success).
         """
         self._seq += 1
         sev = severity if severity in Audit.SEVERITIES else "INFO"
-        # Числа реестра квантуются (см. Audit.quantize): реестр должен
-        # совпадать между прогонами и между Python/Julia.
+        # Registry numbers are quantized (see Audit.quantize): the registry must
+        # match across runs and across Python/Julia.
         if measured is not None:
             measured = Audit.quantize(measured)
         if predicted is not None:
@@ -4956,23 +4993,23 @@ class Audit:
             rel_dev = abs(predicted - measured) / abs(measured)
             rel_dev = Audit.quantize(rel_dev)
 
-        # ПРОВЕНАНС: без источника утверждение недопустимо.
+        # PROVENANCE: a claim without a source is inadmissible.
         if not source.strip():
             sev = "CRITICAL"
-            note = (note + " · " if note else "") + "НЕТ ПРОВЕНАНСА: источник не указан"
+            note = (note + " · " if note else "") + "NO PROVENANCE: source not given"
         if not dataset.strip() and not dataset_sha.strip():
             sev = "CRITICAL" if sev != "CRITICAL" else sev
-            note = (note + " · " if note else "") + "нет ссылки на реальные данные"
+            note = (note + " · " if note else "") + "no reference to real data"
 
         verdict = "FAIL"
         detail = ""
         limit: Any = None
         unit = "—"
         if row_verdict:
-            # Вердикт строки семейства (уже вычислен по её
-            # собственному порогу) — источник истины для реестра.
+            # Verdict of the family row (already computed by its
+            # own threshold) — the source of truth for the registry.
             verdict = row_verdict
-            detail = f"вердикт строки семейства: {row_verdict}"
+            detail = f"the family-row verdict: {row_verdict}"
             if tol_pass is not None:
                 limit = tol_pass
         elif threshold_key:
@@ -4985,22 +5022,22 @@ class Audit:
                 else:
                     if rel_dev is None:
                         j = {"verdict": "FAIL",
-                             "detail": "нечего сравнивать (нет пары чисел)",
+                             "detail": "nothing to compare (no number pair)",
                              "limit": Verifica.limit(threshold_key, self.mode),
                              "unit": unit, "rationale": sp.get("rationale", ""),
                              "source": sp.get("source", ""), "kind": sp["kind"]}
                     else:
-                        # невязка сравнивается с порогом того же вида
+                        # the residual is compared with a threshold of the same kind
                         j = Verifica.judge(threshold_key, rel_dev, self.mode)
                 verdict = j["verdict"]
                 detail = j["detail"]
                 limit = j["limit"]
             except KeyError:
                 verdict = "FAIL"
-                detail = f"неизвестный порог {threshold_key!r}"
+                detail = f"unknown threshold {threshold_key!r}"
         elif tol_pass is not None and rel_dev is not None:
-            # Строка семейства без ключа VERIFICA, но с собственными
-            # документированными допусками (tol_pass/tol_marginal).
+            # A family row without a key VERIFICA, but with its own
+            # documented tolerances (tol_pass/tol_marginal).
             if rel_dev <= tol_pass:
                 verdict = "PASS"
             elif tol_marginal is not None and rel_dev <= tol_marginal:
@@ -5008,15 +5045,15 @@ class Audit:
             else:
                 verdict = "FAIL"
             limit = tol_pass
-            detail = f"{rel_dev:.3e} против допуска {tol_pass:.3e}"
+            detail = f"{rel_dev:.3e} against the tolerance {tol_pass:.3e}"
         else:
             verdict = "INFO"
-            detail = "справочная запись без порога"
+            detail = "a reference record without a threshold"
 
-        # Вердикт по самому утверждению источника.
+        # Verdict on the source claim itself.
         if verdict == "REFUTED":
-            # Утверждение публикации ОПРОВЕРГНУТО нашим расчётом —
-            # это успех аудита, а не провал лаборатории.
+            # The publication's claim is REFUTED by our computation —
+            # this is an audit success, not a laboratory failure.
             claim_verdict = "REFUTED"
             audit_verdict = "WIN"
         elif direction == "refute":
@@ -5070,15 +5107,15 @@ class Audit:
         self.entries.append(entry)
         return entry
 
-    # ── каноническая сериализация (общая спецификация Python/Julia) ──
+    # ── canonical serialization (a shared specification Python/Julia) ──
     @staticmethod
     def canon_str(s: str) -> str:
-        """Строка в канонической форме JSON (экранирование RFC 8259).
+        """km — trapezoids over height (in m/s). JSON (String in canonical form RFC 8259).
 
-        Не-ASCII не экранируется; управляющие символы — короткими
-        последовательностями, остальные — \\u00xx. Спецификация совпадает
-        с Julia-реализацией, поэтому отпечаток цепочки переносим между
-        языками."""
+        escaping-ASCII Not; is not escaped
+        control characters — as short — \\u00xx. sequences, the rest
+        s Julia-The specification matches
+        implementation, so the chain fingerprint is portable across"""
         out = ['"']
         for ch in str(s):
             o = ord(ch)
@@ -5105,12 +5142,12 @@ class Audit:
 
     @staticmethod
     def canon_num(x: Any) -> str:
-        """Число в канонической форме: кратчайший обратимый десятичный вид.
+        """Number in canonical form: the shortest reversible decimal form.
 
-        Целые — целочисленной записью (4250), дробные — кратчайшей
-        десятичной формой, обращающейся в то же число (0.147).
-        Алгоритм идентичен в Julia, поэтому хэш цепочки совпадает
-        в обеих реализациях лаборатории."""
+        Integers — integer notation (4250), fractions — the shortest
+        decimal form that round-trips to the same number (0.147).
+        The algorithm is identical in Julia, so the chain hash matches
+        in both implementations of the laboratory."""
         fx = float(x)
         if fx != fx:
             return "nan"
@@ -5128,7 +5165,7 @@ class Audit:
 
     @staticmethod
     def canon_value(v: Any) -> str:
-        """Каноническое значение (рекурсивно): dict/list/str/число/bool/None."""
+        """Canonical value (recursive): dict/list/str/number/bool/None."""
         if v is None:
             return "null"
         if isinstance(v, bool):
@@ -5147,15 +5184,15 @@ class Audit:
 
     @staticmethod
     def quantize(x: Any) -> Any:
-        """Приведение числа к машинно-воспроизводимому виду.
+        """Reduction of a number to a machine-reproducible form.
 
-        12 значащих цифр + «мёртвая зона» 1e-12 по модулю (|x| < 1e-12 → 0).
-        Причина: последний бит double может отличаться между реализациями
-        (Γ(x) в Python — libm math.gamma, в Julia — Ланцош; суммирование
-        в Julia — попарное, в Python — последовательное). Реестр обязан
-        совпадать между прогонами и между языками, поэтому числа реестра
-        квантуются; полная точность double остаётся в таблицах семейств
-        и в CSV-выгрузке первичных расчётов."""
+        12 significant digits + a "dead zone" 1e-12 by modulus (|x| < 1e-12 → 0).
+        Reason: the last bit double may differ between implementations
+        (Γ(x) in Python — libm math.gamma, in Julia — Lanczos; summation
+        in Julia — pairwise, in Python — sequential). The registry must
+        match across runs and across languages, so registry numbers
+        are quantized; full precision double stays in the family tables
+        and in CSV-the export of primary computations."""
         if x is None or isinstance(x, bool):
             return x
         if not isinstance(x, (int, float)):
@@ -5165,7 +5202,7 @@ class Audit:
             return fx
         if abs(fx) < 1e-12:
             return 0.0
-        # 12 значащих цифр = 11 после запятой в экспоненциальной форме
+        # 12 significant digits = 11 digits after the decimal point in exponential form
         try:
             return float("%.11e" % fx)
         except (OverflowError, ValueError):
@@ -5174,11 +5211,11 @@ class Audit:
 
     @staticmethod
     def json_pretty(x: Any, level: int = 0) -> str:
-        """Красивая JSON-сериализация (2 пробела, ключи отсортированы).
+        """Pretty JSON-serialization (2-space indent, keys sorted).
 
-        Числа — канонической формой (canon_num), строки — canon_str.
-        Формат совпадает с Julia-реализацией, поэтому манифест аудита
-        побайтово одинаков в обеих версиях лаборатории."""
+        Numbers — in canonical form (canon_num), strings — canon_str.
+        The format matches the Julia-implementation, so the audit manifest is
+        byte-identical in both versions of the laboratory."""
         pad = "  " * level
         pad2 = "  " * (level + 1)
         if x is None:
@@ -5205,7 +5242,7 @@ class Audit:
 
     @staticmethod
     def csv_cell(v: Any) -> str:
-        """Ячейка CSV: числа — канонической формой, None — пусто."""
+        """Cell CSV: numbers — in canonical form, None — empty."""
         if v is None:
             return ""
         if isinstance(v, bool):
@@ -5214,33 +5251,33 @@ class Audit:
             return Audit.canon_num(v)
         return str(v)
 
-    # ── цепочка хранения ───────────────────────────────────────────
+    # ── storage chain ───────────────────────────────────────────
     @staticmethod
     def canonical(entry: Dict[str, Any]) -> str:
-        """Канонический JSON записи — стабильная сериализация.
+        """Canonical JSON of a record — stable serialization.
 
-        Тело хэша не содержит поля ts (метки времени регистрации) и
-        самого хэша: отпечаток цепочки обязан быть воспроизводимым и
-        сопоставимым между прогонами и между Python/Julia."""
+        The hash body does not contain the field ts (the registration timestamp) and
+        the hash itself: the chain fingerprint must be reproducible and
+        comparable across runs and across Python/Julia."""
         body = {k: v for k, v in entry.items() if k not in Audit.HASH_EXCLUDE}
         return Audit.canon_value(body)
 
     @staticmethod
     def json_line(entry: Dict[str, Any]) -> str:
-        """Полная строка JSONL (включая hash/prev/ts) в канонической форме."""
+        """Full line JSONL (including hash/prev/ts) in canonical form."""
         return Audit.canon_value(entry)
 
     @staticmethod
     def verify_ledger(path: str) -> Dict[str, Any]:
-        """Проверка целостности выгруженного реестра аудита (JSONL).
+        """Integrity check of an exported audit registry (JSONL).
 
-        Пересчитывает хэш каждой записи по каноническим правилам и сверяет
-        связки prev → hash. Тело хэша восстанавливается из самой выгруженной
-        строки (её канонический вид известен: ключи отсортированы, пары
-        разделены запятыми), поэтому проверка не зависит от парсера JSON и
-        работает с файлом как с артефактом — её может выполнить посторонний.
+        Recomputes the hash of every record by the canonical rules and verifies
+        the links prev → hash. The hash body is reconstructed from the exported
+        row itself (its canonical form is known: keys sorted, pairs
+        comma-separated), so the check is parser-independent JSON and
+        it treats the file as an artifact — a third party can perform it.
 
-        Возвращает: n, ok, broken_at, reason, fingerprint.
+        Returns: n, ok, broken_at, reason, fingerprint.
         """
         import re as _re
         rx_h = _re.compile(r'"hash":"([0-9a-f]{64})"')
@@ -5257,17 +5294,17 @@ class Audit:
                 mh = rx_h.search(s)
                 mp = rx_p.search(s)
                 if mh is None or mp is None:
-                    broken, reason = n_line, "в записи нет полей hash/prev"
+                    broken, reason = n_line, "the record has no fields hash/prev"
                     break
                 if mp.group(1) != prev:
-                    broken, reason = n_line, "разрыв связки prev"
+                    broken, reason = n_line, "a link break prev"
                     break
                 body = rx_t_drop.sub("", rx_h_drop.sub("", s, count=1), count=1)
                 if body.endswith(",}"):
                     body = body[:-2] + "}"
                 h = hashlib.sha256((prev + body).encode("utf-8")).hexdigest()
                 if h != mh.group(1):
-                    broken, reason = n_line, "хэш записи не сходится с телом"
+                    broken, reason = n_line, "the record hash does not match the body"
                     break
                 prev = mh.group(1)
         return {"n": n, "ok": broken < 0, "broken_at": broken,
@@ -5275,18 +5312,18 @@ class Audit:
 
     @staticmethod
     def _entry_hash(prev: str, entry: Dict[str, Any]) -> str:
-        """Хэш записи: SHA-256(prev ‖ canonical(entry без hash и ts))."""
+        """degrees of freedom.: SHA-256(prev ‖ canonical(entry tightening factor for the hash and ts))."""
         payload = (prev + Audit.canonical(entry)).encode("utf-8")
         return hashlib.sha256(payload).hexdigest()
 
     @property
     def chain(self) -> str:
-        """Конечный хэш цепочки — «отпечаток» реестра."""
+        """The final chain hash is the "fingerprint" of the registry."""
         return self._chain
 
     @staticmethod
     def verify_chain(entries: List[Dict[str, Any]]) -> Tuple[bool, int]:
-        """Проверить целостность цепочки. Возвращает (ok, индекс поломки)."""
+        """Verify chain integrity. Returns (ok, the index of the break)."""
         prev = "0" * 64
         for i, e in enumerate(entries):
             if e.get("prev") != prev:
@@ -5297,9 +5334,9 @@ class Audit:
             prev = e["hash"]
         return True, -1
 
-    # ── сводки ──────────────────────────────────────────────────────
+    # ── summaries ──────────────────────────────────────────────────────
     def counts(self) -> Dict[str, int]:
-        """Счётчики по вердиктам аудита и по тяжести."""
+        """Family score"""
         out = {"WIN": 0, "DRAW": 0, "LOSS": 0}
         for e in self.entries:
             out[e["audit"]] = out.get(e["audit"], 0) + 1
@@ -5308,14 +5345,14 @@ class Audit:
         return out
 
     def families(self) -> Dict[str, List[Dict[str, Any]]]:
-        """Записи, сгруппированные по семье."""
+        """Records grouped by family."""
         out: Dict[str, List[Dict[str, Any]]] = {}
         for e in self.entries:
             out.setdefault(e["family"], []).append(e)
         return out
 
     def grounding(self) -> float:
-        """Доля утверждений, заземлённых на реальные данные (0..1)."""
+        """Share of claims grounded on real data (0..1)."""
         if not self.entries:
             return 0.0
         g = sum(1 for e in self.entries
@@ -5323,20 +5360,20 @@ class Audit:
         return g / len(self.entries)
 
     def provenance(self) -> float:
-        """Доля утверждений с библиографическим источником (0..1)."""
+        """Share of claims with a bibliographic source (0..1)."""
         if not self.entries:
             return 0.0
         p = sum(1 for e in self.entries if e["source"].strip())
         return p / len(self.entries)
 
     def worst(self) -> List[Dict[str, Any]]:
-        """Записи с CRITICAL или LOSS — то, что требует внимания."""
+        """Records with CRITICAL or LOSS — that is, what needs attention."""
         return [e for e in self.entries
                 if e["severity"] == "CRITICAL" or e["audit"] == "LOSS"]
 
-    # ── экспорт ────────────────────────────────────────────────────
+    # ── export ────────────────────────────────────────────────────
     def export_jsonl(self, path: str) -> str:
-        """Записать реестр построчно в JSONL (по записи на строку)."""
+        """Write the registry line by line to JSONL (one record per line)."""
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             for e in self.entries:
@@ -5344,7 +5381,7 @@ class Audit:
         return path
 
     def export_csv(self, path: str) -> str:
-        """Записать реестр в CSV (плоская таблица для внешних инструментов)."""
+        """Write the registry to CSV (a flat table for external tools)."""
         import csv as _csv
         os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as f:
@@ -5358,7 +5395,7 @@ class Audit:
 
     def export_manifest(self, path: str, extra: Optional[Dict[str, Any]] = None
                         ) -> str:
-        """Манифест аудита: отпечаток цепочки, сводка, ссылки на данные."""
+        """Audit manifest: chain fingerprint, summary, data references."""
         doc = {
             "lab": LAB_NAME,
             "version": LAB_VERSION,
@@ -5372,8 +5409,8 @@ class Audit:
             "datasets": sorted({e["dataset"] for e in self.entries if e["dataset"]}),
             "thresholds_used": sorted({e["threshold"] for e in self.entries
                                        if e["threshold"]}),
-            "numeric_precision": "12 значащих цифр; |x| < 1e-12 → 0",
-            "canonical_rule": "ключи отсортированы; ts вне тела хэша",
+            "numeric_precision": "12 significant digits; |x| < 1e-12 → 0",
+            "canonical_rule": "keys sorted; ts outside the hash body",
         }
         if extra:
             doc.update(extra)
@@ -5385,40 +5422,41 @@ class Audit:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9j ДВИЖОК BALANS — система оценки и баланса доказательств.
-#     Отвечает на вопрос «сколько весит лаборатория»:
-#       • взвешенный счёт по семьям (BALANS.WEIGHTS);
-#       • БАЛАНС доказательств — нормированная энтропия Шеннона по весам
-#         семей (перекос = систематическая слепота лаборатории);
-#       • ЗАЗЕМЛЁННОСТЬ — доля утверждений, опирающихся на реальные данные;
-#       • СТАТИСТИЧЕСКАЯ СВЯЗНОСТЬ — объединение независимых p-значений
-#         методом Фишера (χ²) с честной реализацией Q(a,x);
-#       • ДОВЕРИТЕЛЬНЫЙ ИНТЕРВАЛ — оценка Уилсона для долей.
+# §9j ENGINE BALANS — the scoring and balance system of evidence.
+#     Answers the question "how much is the laboratory worth":
+#       • weighted score over families (BALANS.WEIGHTS);
+#       • BALANCE of evidence — the normalized Shannon entropy of the weights
+#         families (skew = systematic laboratory blindness);
+#       • GROUNDING — the share of claims relying on real data;
+#       • STATISTICAL COHERENCE — combination of independent p-values
+#         Fisher's method (χ²) with an honest implementation of Q(a,x);
+#       • CONFIDENCE INTERVAL — Wilson's estimate for proportions.
 # ════════════════════════════════════════════════════════════════════════
 
 class Balans:
-    """Оценка и баланс: счёт, равномерность, заземлённость, связность."""
+    """Scoring and balance: score, evenness, grounding, coherence."""
 
-    #: Веса семей (сумма = 1). Семьи с реальными данными весят больше.
+    #: Family weights (sum = 1). Families with real data weigh more.
     WEIGHTS = {"DK.PHI": 0.20, "DK.REG": 0.13, "DK.TURB": 0.11,
                "DK.CYC": 0.19, "DK.TOR": 0.08, "DK.GRAD": 0.12,
                "DK.SPC": 0.08, "DK.RADAR": 0.09}
 
-    #: Канонический порядок семей (тот же, что в Julia-версии) —
-    #: обход, отчёт и реестр обязаны идти в одном и том же порядке.
+    #: The canonical family order (the same as in the Julia-version) —
+    #: traversal, report and registry must go in the same order.
     FAMILY_ORDER = ("DK.PHI", "DK.REG", "DK.TURB", "DK.CYC", "DK.TOR",
                     "DK.GRAD", "DK.SPC", "DK.RADAR")
 
-    #: Лестница вердиктов по интегральному счёту.
-    LADDER = ((85.0, "PASS"), (70.0, "STRONG"), (55.0, "MARGINAL"),
+    #: The verdict ladder by the integral score (from the top step down):
+    #: ≥85 STRONG, 70..85 PASS, 55..70 MARGINAL, <55 FAIL.
+    LADDER = ((85.0, "STRONG"), (70.0, "PASS"), (55.0, "MARGINAL"),
               (0.0, "FAIL"))
 
     @staticmethod
     def gammq(a: float, x: float) -> float:
-        """Регуляризованная верхняя неполная гамма-функция Q(a,x).
+        """Regularized upper incomplete gamma function Q(a,x).
 
-        Реализация: ряд для x < a+1, продолжение Эйлера — для x ≥ a+1.
-        Используется в методе Фишера (нужен хвост χ²).
+        Implementation: a series for x < a+1, the Euler continuation — for x ≥ a+1.
+        Used in Fisher's method (the χ²).
         """
         if x < 0.0 or a <= 0.0:
             return float("nan")
@@ -5459,17 +5497,17 @@ class Balans:
 
     @staticmethod
     def chi2_sf(x: float, df: int) -> float:
-        """Хвост распределения χ²: P(X > x) при df степенях свободы."""
+        """Formulas χ²: P(X > x) at df Distribution tail"""
         if df <= 0 or x < 0:
             return float("nan")
         return Balans.gammq(0.5 * df, 0.5 * x)
 
     @staticmethod
     def fisher(pvalues: List[float]) -> Dict[str, Any]:
-        """Объединение независимых p-значений методом Фишера.
+        """Combination of independent p-values by Fisher's method.
 
-        χ² = −2·Σ ln p_i, df = 2k; p = P(χ² > χ²_набл).
-        Возвращает {chi2, df, p, n}.
+        χ² = −2·Σ ln p_i, df = 2k; p = P(χ² > χ²_obs).
+        Returns {chi2, df, p, n}.
         """
         ps = [p for p in pvalues if p is not None and 0.0 < p <= 1.0]
         if not ps:
@@ -5481,7 +5519,7 @@ class Balans:
 
     @staticmethod
     def wilson(k: int, n: int, z: float = 1.959963985) -> Tuple[float, float]:
-        """Доверительный интервал Уилсона для доли k из n."""
+        """Wilson confidence interval for a proportion k of n."""
         if n <= 0:
             return (0.0, 0.0)
         phat = k / n
@@ -5493,10 +5531,10 @@ class Balans:
 
     @staticmethod
     def entropy_balance(weights: Dict[str, float]) -> float:
-        """Нормированная энтропия Шеннона по весам семей (0..1).
+        """Normalized Shannon entropy over family weights (0..1).
 
-        1.0 — доказательства распределены равномерно; 0.0 — всё в одной
-        семье. Это «слепота лаборатории»: перекос в одну сторону.
+        1.0 — evidence is distributed evenly; 0.0 — everything in one
+        family. This is "laboratory blindness": a one-sided skew.
         """
         w = [max(0.0, float(x)) for x in weights.values()]
         tot = sum(w)
@@ -5508,10 +5546,10 @@ class Balans:
 
     @staticmethod
     def ordered(families) -> List[Tuple[str, Dict[str, Any]]]:
-        """Семейства в каноническом порядке FAMILY_ORDER (детерминированно).
+        """rows of 5 bits (the high bit is the left column). FAMILY_ORDER (Families in canonical order
 
-        Принимает и словарь, и список пар: порядок строк реестра и отчёта
-        не зависит от внутреннего порядка контейнера."""
+        deterministic).: Accepts both a dict and a list of pairs
+        the order of registry and report rows"""
         items = (list(families.items()) if isinstance(families, dict)
                  else list(families))
         idx = {k: i for i, k in enumerate(Balans.FAMILY_ORDER)}
@@ -5521,7 +5559,7 @@ class Balans:
 
     @staticmethod
     def weighted_score(families) -> Dict[str, Any]:
-        """Взвешенный интегральный счёт по семьям (0..100) + вклад каждой."""
+        """Weighted integral score over families (0..100) + each contribution."""
         contrib: Dict[str, float] = {}
         total = 0.0
         wsum = 0.0
@@ -5534,14 +5572,14 @@ class Balans:
             total += w * sc
             wsum += w
         score = (total / wsum * 100.0 / 100.0) if wsum > 0 else 0.0
-        # нормировка: score в долях 0..1 → умножаем на 100
+        # normalization: score in shares 0..1 → multiply by 100
         score = total / wsum * 100.0 if wsum > 0 else 0.0
         return {"score": max(0.0, min(100.0, score)),
                 "contributions": contrib, "weight_used": wsum}
 
     @staticmethod
     def verdict(score: float) -> str:
-        """Вердикт по интегральному счёту (лестница LADDER)."""
+        """Verdict by the integral score (ladder LADDER)."""
         for lim, name in Balans.LADDER:
             if score >= lim:
                 return name
@@ -5551,14 +5589,14 @@ class Balans:
     def assess(families,
                audit: Optional[Audit] = None,
                mode: str = Verifica.NORM) -> Dict[str, Any]:
-        """Полная оценка лаборатории: счёт, баланс, заземлённость, связность."""
+        """Full assessment of the laboratory: score, balance, grounding, coherence."""
         fams = Balans.ordered(families)
         ws = Balans.weighted_score(fams)
         used = {k: Balans.WEIGHTS[k] for (k, _) in fams if k in Balans.WEIGHTS}
         entropy = Balans.entropy_balance(used)
         grounding = audit.grounding() if audit else 0.0
         provenance = audit.provenance() if audit else 0.0
-        # p-значения: из вердиктов FAIL/MARGINAL как «мягкие» p-оценки
+        # p-values: from the verdicts FAIL/MARGINAL as "soft" p-estimates
         ps: List[float] = []
         for (_, fam) in fams:
             for r in fam.get("rows", []):
@@ -5595,49 +5633,49 @@ class Balans:
 
     @staticmethod
     def report(res: Dict[str, Any], ui: "Palitra") -> List[str]:
-        """Красочный отчёт системы оценки и баланса."""
+        """Colored report of the scoring and balance system."""
         L: List[str] = []
         L.append(ui.rule())
-        L.append(f"  интегральный счёт      : {res['score']:.1f}/100 · "
+        L.append(f"  integral score      : {res['score']:.1f}/100 · "
                  f"{ui.paint(res['verdict'], 'ok' if res['verdict'] in ('PASS', 'STRONG') else 'warn')}")
-        L.append(f"  баланс (энтропия)      : {res['entropy']:.3f} "
-                 f"(порог {Verifica.limit('balance.entropy_min', res['mode']):.2f})")
-        L.append(f"  заземлённость (данные) : {res['grounding']:.3f} "
-                 f"(порог {Verifica.limit('audit.grounding_min', res['mode']):.2f})")
-        L.append(f"  провенанс (источники)  : {res['provenance']:.3f} "
-                 f"(порог {Verifica.limit('audit.provenance_min', res['mode']):.2f})")
+        L.append(f"  balance (entropy)      : {res['entropy']:.3f} "
+                 f"(threshold {Verifica.limit('balance.entropy_min', res['mode']):.2f})")
+        L.append(f"  grounding (data) : {res['grounding']:.3f} "
+                 f"(threshold {Verifica.limit('audit.grounding_min', res['mode']):.2f})")
+        L.append(f"  provenance (sources)  : {res['provenance']:.3f} "
+                 f"(threshold {Verifica.limit('audit.provenance_min', res['mode']):.2f})")
         f = res["fisher"]
         if f["n"]:
-            L.append(f"  связность (Фишер)      : χ²={f['chi2']:.1f}, df={f['df']}, "
-                     f"p={f['p']:.3g} по {f['n']} испытаниям")
+            L.append(f"  coherence (Fisher)      : χ²={f['chi2']:.1f}, df={f['df']}, "
+                     f"p={f['p']:.3g} by {f['n']} test modes")
         L.append(ui.rule())
-        L.append("  вклад семей:")
+        L.append("  family contributions:")
         idxf = {k: i for i, k in enumerate(Balans.FAMILY_ORDER)}
         for k, v in sorted(res["contributions"].items(),
                            key=lambda kv: (-kv[1], idxf.get(kv[0], 99))):
             L.append(f"    {k:<10} {v:6.2f}  "
-                     + ui.dim(f"вес {Balans.WEIGHTS.get(k, 0):.2f}"))
+                     + ui.dim(f"weight {Balans.WEIGHTS.get(k, 0):.2f}"))
         if res["failed_checks"]:
-            L.append(ui.err("не пройдено: " + ", ".join(res["failed_checks"])))
+            L.append(ui.err("not passed: " + ", ".join(res["failed_checks"])))
         else:
-            L.append(ui.ok("все проверки баланса пройдены"))
+            L.append(ui.ok("all balance checks passed"))
         return L
 
 # ════════════════════════════════════════════════════════════════════════
-# §9k ДВИЖОК MONITOR — монитор состояния лаборатории.
-#     Живая доска (TTY) + машинный журнал monitor.jsonl + снимки RSS.
-#     Честен: если /proc недоступен — показывает «н/д», а не выдумывает.
+# §9k ENGINE MONITOR — laboratory state monitor.
+#     Live board (TTY) + machine log monitor.jsonl + snapshots RSS.
+#     Honest: if /proc unavailable — shows "n/a" instead of inventing.
 # ════════════════════════════════════════════════════════════════════════
 
 class Monitor:
-    """Монитор состояния: стадии, прогресс, RSS, ETA, журнал событий."""
+    """State monitor: stages, progress, RSS, ETA, event log."""
 
     def __init__(self, path: Optional[str] = None, enabled: bool = True) -> None:
-        """path — файл журнала monitor.jsonl; None — только в памяти."""
+        """path — log file monitor.jsonl; None — in memory only."""
         self.path = path
         self.enabled = enabled
         self.t0 = time.time()
-        self.stage = "инициализация"
+        self.stage = "initialization"
         self.detail = ""
         self.fraction: Optional[float] = None
         self.events: List[Dict[str, Any]] = []
@@ -5653,7 +5691,7 @@ class Monitor:
     # ── RSS ─────────────────────────────────────────────────────────
     @staticmethod
     def rss_mb() -> Optional[float]:
-        """Потребление памяти процесса, МБ (Linux /proc) — None если нет."""
+        """Memory consumption of the process, MB (Linux /proc) — None if unavailable."""
         try:
             with open("/proc/self/statm", "r", encoding="utf-8") as f:
                 parts = f.read().split()
@@ -5668,7 +5706,7 @@ class Monitor:
         except Exception:
             return None
 
-    # ── события ─────────────────────────────────────────────────────
+    # ── events ─────────────────────────────────────────────────────
     def _emit(self, kind: str, **kw: Any) -> Dict[str, Any]:
         ev = {"t": round(time.time() - self.t0, 3), "kind": kind,
               "stage": self.stage, "detail": self.detail,
@@ -5684,14 +5722,14 @@ class Monitor:
         return ev
 
     def begin(self, stage: str, detail: str = "") -> None:
-        """Начать стадию (например, «T07 · вихревой стенд»)."""
+        """Begin a stage (e.g., «T07 · vortex bench")."""
         self.stage = stage
         self.detail = detail
         self.fraction = None
         self._emit("begin", note=detail)
 
     def update(self, fraction: Optional[float] = None, detail: str = "") -> None:
-        """Обновить прогресс внутри стадии (0..1) и/или деталь."""
+        """Update progress within a stage (0..1) and/or detail."""
         if fraction is not None:
             self.fraction = max(0.0, min(1.0, float(fraction)))
         if detail:
@@ -5699,11 +5737,11 @@ class Monitor:
         self._emit("update", fraction=self.fraction)
 
     def note(self, text: str) -> None:
-        """Произвольная заметка в журнал монитора."""
+        """An arbitrary note into the monitor log."""
         self._emit("note", note=text)
 
     def snapshot(self) -> Dict[str, Any]:
-        """Снимок состояния — как dict (для JSON-экспорта)."""
+        """in m/s. dict (for JSON-A snapshot of the state — like"""
         return {"stage": self.stage, "detail": self.detail,
                 "fraction": self.fraction,
                 "elapsed_s": round(time.time() - self.t0, 3),
@@ -5711,7 +5749,7 @@ class Monitor:
                 "n_events": len(self.events)}
 
     def render(self, ui: Optional["Palitra"] = None) -> str:
-        """Одноэкранная доска состояния (строки)."""
+        """One-screen state board (lines)."""
         ui = ui or Palitra("ru", "groza")
         s = self.snapshot()
         bar_w = 28
@@ -5722,23 +5760,23 @@ class Monitor:
             bar_s = f"[{bar}] {frac * 100:5.1f}%"
         else:
             bar_s = "[" + "·" * bar_w + "]      —"
-        rss = (f"{s['rss_mb']:.1f} МБ" if s["rss_mb"] else "н/д")
+        rss = (f"{s['rss_mb']:.1f} MB" if s["rss_mb"] else "n/a")
         lines = [
-            ui.head("MONITOR · состояние лаборатории"),
-            f"  стадия   : {s['stage']}",
-            f"  прогресс : {bar_s}",
-            f"  деталь   : {s['detail'] or '—'}",
-            f"  прошло   : {s['elapsed_s']:.1f} с · RSS {rss} · "
-            f"событий {s['n_events']}",
+            ui.head("MONITOR · laboratory state"),
+            f"  stage   : {s['stage']}",
+            f"  progress : {bar_s}",
+            f"  detail   : {s['detail'] or '—'}",
+            f"  passed   : {s['elapsed_s']:.1f} s · RSS {rss} · "
+            f"events {s['n_events']}",
         ]
         if self.events:
             last = self.events[-1]
-            lines.append(ui.dim(f"  последнее: [{last['t']:.1f}с] {last['kind']} "
+            lines.append(ui.dim(f"  last: [{last['t']:.1f}s] {last['kind']} "
                                 f"{last.get('note', '')}"))
         return "\n".join(lines)
 
     def close(self) -> None:
-        """Закрыть журнал монитора."""
+        """Close the monitor log."""
         if self._fh is not None:
             try:
                 self._fh.close()
@@ -5748,17 +5786,17 @@ class Monitor:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §9l ДВИЖОК PROGRESS — прогресс-бар.
-#     Реальный бар: проценты, ETA, скорость, подэтап. TTY — живая
-#     перерисовка; pipe/CI — построчные события без escape-последовательностей.
+# §9l ENGINE PROGRESS — progress bar.
+#     A real bar: percentages, ETA, speed, sub-stage. TTY — live
+#     redraw; pipe/CI — line events without escape-sequences.
 # ════════════════════════════════════════════════════════════════════════
 
 class Progress:
-    """Прогресс-бар с ETA и скоростью; адаптивен к TTY/pipe."""
+    """Progress bar with ETA and speed; adaptive to TTY/pipe."""
 
     def __init__(self, total: int, label: str = "", ui: Optional["Palitra"] = None,
                  stream: Any = None, enabled: bool = True, width: int = 30) -> None:
-        """total — число шагов; label — подпись; stream — куда писать (stderr)."""
+        """total — number of steps; label — caption; stream — where to write (stderr)."""
         self.total = max(1, int(total))
         self.label = label
         self.ui = ui or Palitra("ru", "groza")
@@ -5772,7 +5810,7 @@ class Progress:
         self._drawn = False
 
     def _tty(self) -> bool:
-        """Есть ли TTY у потока вывода (иначе — построчный режим)."""
+        """Whether the output stream TTY has a TTY (otherwise — line mode)."""
         try:
             return bool(self.stream.isatty())
         except Exception:
@@ -5780,7 +5818,7 @@ class Progress:
 
     def update(self, done: Optional[int] = None, stage: str = "",
                force: bool = False) -> None:
-        """Обновить состояние бара (done — число выполненных шагов)."""
+        """Update the bar state (done — number of completed steps)."""
         if done is not None:
             self.done = max(0, min(self.total, int(done)))
         if stage:
@@ -5794,7 +5832,7 @@ class Progress:
         self._render()
 
     def _render(self) -> None:
-        """Отрисовать строку бара (TTY) или событие (pipe)."""
+        """Render the bar line (TTY) or event (pipe)."""
         frac = self.done / self.total
         elapsed = max(1e-9, time.time() - self.t0)
         rate = self.done / elapsed
@@ -5802,7 +5840,7 @@ class Progress:
         filled = int(round(frac * self.width))
         bar = "█" * filled + "░" * (self.width - filled)
         txt = (f"  {self.label} [{bar}] {frac * 100:5.1f}%  "
-               f"{self.done}/{self.total}  {rate:.2f}/с  ETA {eta:.0f}с")
+               f"{self.done}/{self.total}  {rate:.2f}/s  ETA {eta:.0f}s")
         if self.stage:
             txt += f"  · {self.stage}"
         if self._tty():
@@ -5820,7 +5858,7 @@ class Progress:
                 pass
 
     def finish(self, status: str = "OK") -> None:
-        """Закрыть бар: финальная строка с итогом."""
+        """Close the bar: final line with the total."""
         if not self.enabled:
             return
         self.update(force=True)
@@ -5834,41 +5872,41 @@ class Progress:
         mark = self.ui.ok if status == "OK" else self.ui.err
         try:
             self.stream.write(mark(f"  {self.label}: {status} · "
-                                   f"{self.done}/{self.total} · {elapsed:.1f} с\n"))
+                                   f"{self.done}/{self.total} · {elapsed:.1f} s\n"))
             self.stream.flush()
         except Exception:
             pass
 
     def sub(self, stage: str) -> None:
-        """Подэтап без смены счётчика (подпись справа от бара)."""
+        """font Sub-stage without changing the counter (caption to the right of the bar)."""
         self.stage = stage
         self.update(force=True)
 
 # ════════════════════════════════════════════════════════════════════════
-# §9m ДВИЖОК PHI — φ-аттрактор: независимая репликация и аудит монографии.
-#     Реализовано «1-в-1» по опубликованным формулам и алгоритмам
-#     (§2–§5, приложения B, Г, Д, Z) — ТОЛЬКО stdlib.
+# §9m ENGINE PHI — φ-attractor: independent replication and audit of the monograph.
+#     Implemented "1-to-1" from the published formulas and algorithms
+#     (§2–§5, appendix B, C, D, Z) — ONLY stdlib.
 #
-#     Ключевое: это не украшение, а воспроизводимый аудит. Каждый
-#     результат здесь — либо ПОДТВЕРЖДЕНИЕ публикации, либо её
-#     ОПРОВЕРЖЕНИЕ. Ложь наружу не выдаётся.
+#     The key point: this is not decoration but reproducible audit. Each
+#     the result here is either a CONFIRMATION of the publication or its
+#     REFUTATION. A lie is never passed off as truth.
 #
-#     Что здесь честно опровергнуто (и это — ценность аудита):
-#       • теорема 3: на x-зеркально-симметричных конфигурациях числитель
-#         (8) тождественно нулевой ⇒ C_s ≡ 0, а не 0.080;
-#       • теорема 1: для семейства a·b·b·c условие нулевого дрейфа (5)
-#         не имеет решений ни при каком масштабе;
-#       • цепочка (D.6b)→(D.8): α₂ = 0.0119 вместо 0.82, τ ≈ 4908
-#         вместо 322 оборотов.
+#     What is honestly refuted here (and that is the value of the audit):
+#       • theorem 3: on x-mirror-symmetric configurations the numerator
+#         (8) identically zero ⇒ C_s ≡ 0, rather than 0.080;
+#       • theorem 1: for the family a·b·b·c the zero-drift condition (5)
+#         has no solutions at any scale;
+#       • chain (D.6b)→(D.8): α₂ = 0.0119 instead of 0.82, τ ≈ 4908
+#         instead of 322 revolutions.
 # ════════════════════════════════════════════════════════════════════════
 
 class Phi:
-    """φ-аттрактор: алгебра, спектр Фибоначчи, дрейф, LES-процедура, аудит."""
+    """φ-attractor: algebra, Fibonacci spectrum, drift, LES-procedure, audit."""
 
-    G = (1.0 + math.sqrt(5.0)) / 2.0            # золотое сечение
-    DELTA2 = 0.05                               # регуляризация Рэнкина δ²
+    G = (1.0 + math.sqrt(5.0)) / 2.0            # the golden ratio
+    DELTA2 = 0.05                               # upper δ²
     FIB = (8, 13, 21, 34, 55, 89, 144, 233)     # F6..F13
-    #: Таблица 2 монографии: (ΓA, ΓB, ΓC, ΓD), заявленный ε, подмножество.
+    #: Table 2 of the monograph: (ΓA, ΓB, ΓC, ΓD), declared ε, subset.
     TABLE2 = (
         ((89, 144, 144, 233), 1.0e-5, "A"),
         ((55, 89, 89, 144), 1.0e-5, "A"),
@@ -5882,13 +5920,13 @@ class Phi:
         ((8, 8, 13, 13), 4.3e-3, "C"),
     )
 
-    # ── §Z.1: φ-алгебра ─────────────────────────────────────────────
+    # ── §Z.1: φ-algebra ─────────────────────────────────────────────
     @staticmethod
     def algebra() -> List[Dict[str, Any]]:
-        """10 тождеств φ-алгебры (7 точных + 3 со скруглёнными константами).
+        """10 identities φ-algebra (7 exact + 3 with rounded constants).
 
-        Каждое возвращается как {name, residual, exact} — остаток и признак
-        «машинная точность» (exact=True ⇒ ошибка только округления печати).
+        Each is returned as {name, residual, exact} — the residual and a flag
+        «machine precision" (exact=True ⇒ print-rounding error only).
         """
         phi = Phi.G
         checks = [
@@ -5896,7 +5934,7 @@ class Phi:
             ("φ − 1 = 1/φ", (phi - 1.0) - 1.0 / phi, True),
             ("φ² + 1 = φ + 2", (phi ** 2 + 1.0) - (phi + 2.0), True),
             ("φ² + 1 = √5·φ", (phi ** 2 + 1.0) - math.sqrt(5.0) * phi, True),
-            ("ρ² − ρ − 1 = 0 при ρ = φ", (phi ** 2 - phi - 1.0), True),
+            ("ρ² − ρ − 1 = 0 at ρ = φ", (phi ** 2 - phi - 1.0), True),
             ("2φ² − φ − 2 = φ", (2.0 * phi ** 2 - phi - 2.0) - phi, True),
             ("φ² − 1 = φ", (phi ** 2 - 1.0) - phi, True),
             ("K_univ = α₁/(2 ln φ) ≈ 0.987", (0.95 / (2.0 * math.log(phi))) - 0.9871, False),
@@ -5907,13 +5945,13 @@ class Phi:
 
     @staticmethod
     def algebra_max() -> float:
-        """Максимальный остаток по точным тождествам (7 штук)."""
+        """Maximum residual over the exact identities (7 of them)."""
         return max(abs(c["residual"]) for c in Phi.algebra() if c["exact"])
 
-    # ── §4.1/табл. X.6: спектр Фибоначчи ────────────────────────────
+    # ── §4.1/table X.6: Fibonacci spectrum ────────────────────────────
     @staticmethod
     def fib_spectrum() -> Dict[str, Any]:
-        """μ = (Γ₃+Γ₄)/(Γ₁+Γ₂) по 10 квадруплетам; монотонность Бине."""
+        """μ = (Γ₃+Γ₄)/(Γ₁+Γ₂) over 10 quadruplets; Binet monotonicity."""
         rows = []
         for g, eps_claim, sub in Phi.TABLE2:
             mu = (g[2] + g[3]) / (g[0] + g[1])
@@ -5931,10 +5969,10 @@ class Phi:
         return {"rows": rows, "binet_violations": viol,
                 "max_dev": max(r["dev"] for r in rows)}
 
-    # ── прил. Д.5: RG-отображение μ → 1 + 1/μ ───────────────────────
+    # ── app. D.5: RG-mapping μ → 1 + 1/μ ───────────────────────
     @staticmethod
     def rg_map(n_starts: int = 12) -> Dict[str, Any]:
-        """Аттрактор φ и мультипликатор 1/φ²; сходимость всех траекторий."""
+        """Attractor φ and multiplier 1/φ²; convergence of all trajectories."""
         starts = [0.4 * (k + 1) for k in range(n_starts)]
         traj = []
         for mu0 in starts:
@@ -5955,7 +5993,7 @@ class Phi:
         ratio = (sorted(ratios)[len(ratios) // 2] if ratios else float("nan"))
         mult_th = 1.0 / Phi.G ** 2
         conv = all(abs(seq[-1] - Phi.G) < 1e-12 for seq in traj)
-        # наклон ln|μ−φ| по номеру шага (линейная регрессия вручную)
+        # slope ln|μ−φ| by step number (manual linear regression)
         xs, ys = [], []
         for seq in traj:
             for n_, mu in enumerate(seq):
@@ -5977,14 +6015,14 @@ class Phi:
                 "rate_rel_dev": abs(ratio - mult_th) / mult_th,
                 "all_converged": bool(conv)}
 
-    # ── §2.2: скорости и условие нулевого дрейфа ────────────────────
+    # ── §2.2: speeds and the zero-drift condition ────────────────────
     @staticmethod
     def vels(r1: float, r2: float, g4: Tuple[float, float, float, float]
              ) -> Dict[str, Tuple[float, float]]:
-        """Скорости 4 вихрей двухслойной конфигурации (условия (5)).
+        """the Germano agreement and correlation.
 
-        Слои: (ΓA,ΓB) внизу, (ΓC,ΓD) вверху; регуляризация Рэнкина δ²
-        на каждую пару (m₁, m₂, m_M).
+        Velocities of the 4 vortices of the two-layer configuration (conditions (5)).: (ΓA,ΓB) Layers, (ΓC,ΓD) lower; upper δ²
+        Rankine regularization (m₁, m₂, m_M).
         """
         ga, gb, gc, gd = g4
         m1 = max(r1 * r1, Phi.DELTA2)
@@ -6003,7 +6041,7 @@ class Phi:
     @staticmethod
     def drift_direct(r1: float, r2: float, g4: Tuple[float, float, float, float],
                      s: float) -> Tuple[float, float]:
-        """Невязки условий (5): F_B = v_B − s·u_B, F_A = v_A + s·u_A."""
+        """Residuals of the conditions (5): F_B = v_B − s·u_B, F_A = v_A + s·u_A."""
         v = Phi.vels(r1, r2, g4)
         (ua, va), (ub, vb) = v["A"], v["B"]
         return vb - s * ub, va + s * ua
@@ -6011,7 +6049,7 @@ class Phi:
     @staticmethod
     def drift_reduced(r1: float, r2: float,
                       g4: Tuple[float, float, float, float]) -> float:
-        """Редуцированное условие (теорема L17-1): исключение s из (5) даёт
+        """tail is needed) L17-1): Reduced condition (theorem s eliminating
         (ΓBΓC − ΓAΓD)·m₂ + (ΓBΓD − ΓAΓC)·m_M + (ΓD² − ΓC²)·m₁ = 0."""
         ga, gb, gc, gd = g4
         m1 = max(r1 * r1, Phi.DELTA2)
@@ -6023,10 +6061,10 @@ class Phi:
     @staticmethod
     def zd_scan(g4: Tuple[float, float, float, float], t: float,
                 n_scan: int = 4000) -> int:
-        """Счёт корней g(R₂) = v_A + s(R₂)·u_A при фиксированном t.
+        """Warning line with g(R₂) = v_A + s(R₂)·u_A Success line with t.
 
-        s берётся из условия в B (s = v_B/u_B); корни ищутся бисекцией
-        по знаку на лог-сетке R₂ ∈ [0.1·R₁, 5·R₁].
+        s Root count B (s = v_B/u_B); at fixed
+        is taken from the condition in R₂ ∈ [0.1·R₁, 5·R₁].
         """
         r1 = 2.0 * t
 
@@ -6065,8 +6103,8 @@ class Phi:
     @staticmethod
     def zd_family_residual(g4: Tuple[float, float, float, float],
                            t_grid: Tuple[float, ...] = (0.3, 0.8, 1.5)) -> float:
-        """Симметричное семейство (ΓA=ΓB, ΓC=ΓD): φ-геометрия достижима
-        при R₂ = R₁/φ; невязка обоих условий (5) (теорема L17-2)."""
+        """protocol (ΓA=ΓB, ΓC=ΓD): φ-Symmetric family
+        at R₂ = R₁/φ; geometry attainable L17-2)."""
         worst = 0.0
         for t in t_grid:
             r1 = 2.0 * t
@@ -6086,7 +6124,7 @@ class Phi:
                           t_grid: Tuple[float, ...] = (0.3, 0.8, 1.5),
                           r2_fracs: Tuple[float, ...] = (0.3, 0.8, 1.2, 2.5)
                           ) -> float:
-        """Тождество «прямое ↔ редуцированное» (теорема L17-1).
+        """Terminal velocity ↔ Identity "direct L17-1).
 
         v_A·u_B + v_B·u_A = −R₁R₂·reduced / ((2π)²·m₁·m₂·m_M).
         """
@@ -6111,11 +6149,11 @@ class Phi:
                     worst = max(worst, abs(direct - expected) / denom)
         return worst
 
-    # ── прил. B: процедура Бардины–Жермано ─────────────────────────
+    # ── app. B: the Bardina procedure–Germano ─────────────────────────
     @staticmethod
     def _filt2d(f: List[List[float]], n: int, ker: List[float],
                 krad: int) -> List[List[float]]:
-        """Гауссова фильтрация (усечение на границе без перенормировки)."""
+        """Gaussian filtering (truncation at the boundary without renormalization)."""
         tmp = [[0.0] * n for _ in range(n)]
         for i in range(n):
             acc = [0.0] * n
@@ -6143,11 +6181,11 @@ class Phi:
     @staticmethod
     def bardina_field(u: List[List[float]], v: List[List[float]], delta: float,
                       box_half: float) -> Tuple[float, float]:
-        """Процедура приложения B: фильтр → τ^SS Бардины → C_s² = num/den.
+        """Appendix procedure B: filter → τ^SS Bardina → C_s² = num/den.
 
-        Возвращает (num, den): числитель −⟨τ^SS : S̃⟩ и знаменатель
-        2Δ²⟨|S̃|³⟩. Возвращает num < 0 ⇒ поток масштабного подобия направлен
-        в разрешённые масштабы (backscatter) — процедура не определена.
+        Returns (num, den): numerator −⟨τ^SS : S̃⟩ and denominator
+        2Δ²⟨|S̃|³⟩. Returns num < 0 ⇒ the scale-similarity flux is directed
+        toward the resolved scales (backscatter) — the procedure is undefined.
         """
         n = len(u)
         h = (2.0 * box_half) / n
@@ -6189,7 +6227,7 @@ class Phi:
     @staticmethod
     def rankin_field(vortices: List[Tuple[float, float, float]], n: int,
                      box_half: float) -> Tuple[List[List[float]], List[List[float]]]:
-        """Поле скорости Рэнкина (формула (3), δ² = 0.05) на сетке."""
+        """Rankine velocity field (formula (3), δ² = 0.05) on the grid."""
         h = (2.0 * box_half) / n
         idx = [(i + 0.5) * h - box_half for i in range(n)]
         u = [[0.0] * n for _ in range(n)]
@@ -6208,12 +6246,12 @@ class Phi:
     @staticmethod
     def rect_vortices(t: float, g4: Tuple[float, float, float, float],
                       y0: Optional[float] = None) -> List[Tuple[float, float, float]]:
-        """Двухслойная φ-геометрия: R₁ = 2t, R₂ = R₁/φ.
+        """Two-layer φ-geometry: R₁ = 2t, R₂ = R₁/φ.
 
-        y0 по умолчанию = −t/φ — конфигурация ЦЕНТРИРОВАНА в коробке. Это
-        существенно: фильтр усекается на границе без перенормировки, поэтому
-        положение конфигурации относительно центра сетки влияет на знак
-        потока масштабного подобия.
+        y0 by default = −t/φ — configuration is CENTERED in the box. This
+        matters: the filter is truncated at the boundary without renormalization, so
+        the position of the configuration relative to the grid center affects the sign
+        of the scale-similarity flux.
         """
         r1 = 2.0 * t
         r2 = r1 / Phi.G
@@ -6224,14 +6262,14 @@ class Phi:
 
     @staticmethod
     def scan_t_values() -> Tuple[float, ...]:
-        """Сетка t для скана backscatter (протокол L17)."""
+        """verdict summary + score. t Grid backscatter (for the scan of L17)."""
         return (0.25, 0.4, 0.6, 0.9, 1.3, 1.8, 2.4)
 
     @staticmethod
     def cs_from_field(vortices: List[Tuple[float, float, float]], n: int = 64,
                       box_half: float = 3.5, delta: float = 1.0
                       ) -> Dict[str, Any]:
-        """Полный цикл приложения B: поле → фильтр → τ^SS → C_s²."""
+        """Full application cycle B: field → filter → τ^SS → C_s²."""
         u, v = Phi.rankin_field(vortices, n, box_half)
         num, den = Phi.bardina_field(u, v, delta, box_half)
         cs2 = (num / den) if den > 0 and num > 0 else 0.0
@@ -6240,11 +6278,11 @@ class Phi:
                 "n": n, "delta": delta, "box_half": box_half,
                 "defined": bool(den > 0 and num > 0)}
 
-    # ── прил. Г: частоты и цепочка времени жизни ───────────────────
+    # ── app. C: frequencies and the lifetime chain ───────────────────
     @staticmethod
     def d5_freqs(g1: float, g2: float, r2: float
                  ) -> Tuple[float, float, float]:
-        """Формулы (D.5a–c): ν_prec, ν_breath, ν_pulse."""
+        """metrics (D.5a–c): ν_prec, ν_breath, ν_pulse."""
         a = g1 / (2.0 * math.pi * r2 ** 2)
         b = g2 / (2.0 * math.pi * r2 ** 2)
         nu_prec = (a * Phi.G ** 2 + b) / (Phi.G ** 2 + 1.0)
@@ -6256,7 +6294,7 @@ class Phi:
     @staticmethod
     def kirchhoff_rhs(state: List[List[float]],
                       g4: Tuple[float, float, float, float]) -> List[List[float]]:
-        """Уравнения Кирхгофа (3) с регуляризацией Рэнкина для 4 вихрей."""
+        """Enhanced Fujita scale (3-s gusts, m/s)."""
         vel = [[0.0, 0.0] for _ in range(4)]
         for i in range(4):
             dx = [state[i][0] - state[j][0] for j in range(4)]
@@ -6274,7 +6312,7 @@ class Phi:
     def modes_run(g4: Tuple[float, float, float, float], r2: float,
                   dt: float = 0.002, t_end: float = 24.0,
                   pert: float = 1e-6) -> Dict[str, Any]:
-        """Динамический тест (прил. Г, предсказание (i)): RK4 от φ-геометрии."""
+        """Dynamic test (app. C, prediction (i)): RK4 from φ-geometry."""
         r1 = Phi.G * r2
         state = [[-r1 / 2.0, 0.0], [r1 / 2.0, 0.0],
                  [-r1 / 2.0, r2], [r1 / 2.0, r2]]
@@ -6304,17 +6342,17 @@ class Phi:
                 gy = 0.5 * (state[2][1] + state[3][1]) - 0.5 * (state[0][1] + state[1][1])
                 rec["R1"].append(r1t)
                 rec["R2"].append(math.hypot(gx, gy))
-                rec["t"].append((s_ + 1) * dt)   # физическое время состояния
+                rec["t"].append((s_ + 1) * dt)   # the physical time of the state
         return rec
 
     @staticmethod
     def dom_freq(x: List[float], dt_rec: float = 1.0) -> float:
-        """Доминирующая частота ряда (окно Ханна, radix-2 FFT)."""
+        """Dominant frequency of the series (Hann window, radix-2 FFT)."""
         n = len(x)
         if n < 16:
             return float("nan")
-        # zero-padding до степени двойки (не усечение!): пик по физической
-        # частоте k/(m·dt) сохраняется, разрешение растёт
+        # zero-padding to a power of two (not truncation!): the peak by physical
+        # frequency k/(m·dt) is preserved, the resolution grows
         m = 1
         while m < n:
             m *= 2
@@ -6337,10 +6375,10 @@ class Phi:
 
     @staticmethod
     def d7_chain() -> Dict[str, Any]:
-        """Цепочка (D.6b)→(D.7)→(D.8) при Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081.
+        """Chain (D.6b)→(D.7)→(D.8) at Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081.
 
-        Возвращает E_kin, α₂ по (D.6b), γ двумя формами (D.7) и τ_φ против
-        заявленных в монографии 322 оборотов.
+        Returns E_kin, α₂ by (D.6b), γ equivalents, the structure and metadata are preserved. (D.7) and τ_φ against
+        two forms
         """
         g1, g2, r2 = 1.0, Phi.G, 1.0
         cs, dl = 0.081, 1.0
@@ -6373,14 +6411,14 @@ class Phi:
                 "tau_dev": abs(min(tau1, tau2) / 322.0 - 1.0),
                 "nu_dev": abs(nu_b / 0.209 - 1.0)}
 
-# §10 ЧИСЛЕННОЕ ЯДРО — Numcore: свой radix-2 FFT (как в юлиевом треке
-#    протокола P5) + тяжёлые задачи: синтетические поля (P3-lite) и
-#    mini-DNS Тейлора–Грина 16³. numpy — быстрый путь, без него — свой
-#    FFT и честная пометка о замедлении.
+# §10 NUMERICAL CORE — Numcore: own radix-2 FFT (as in the Julia track
+#    protocol P5) + heavy tasks: synthetic fields (P3-lite) and
+#    mini-DNS Taylor–Green 16³. numpy — fast path, without it — own
+#    FFT and an honest slowdown note.
 # ════════════════════════════════════════════════════════════════════════
 
 def numpy_available() -> bool:
-    """Есть ли numpy (опциональный быстрый путь T6/T13)."""
+    """Whether the output stream numpy (optional fast path T6/T13)."""
     try:
         import numpy
         return bool(numpy.__version__)
@@ -6389,17 +6427,17 @@ def numpy_available() -> bool:
 
 
 class Numcore:
-    """Radix-2 итеративный FFT на комплексных списках (stdlib only)."""
+    """Radix-2 iterative FFT on complex lists (stdlib only)."""
 
     @staticmethod
     def fft(a: List[complex], invert: bool = False) -> List[complex]:
-        """Radix-2 итеративный FFT (stdlib, комплексные списки)."""
+        """Radix-2 iterative FFT (stdlib, complex lists)."""
         n = len(a)
         if n & (n - 1):
-            raise ValueError("FFT: длина обязана быть степенью двойки")
+            raise ValueError("FFT: the length must be a power of two")
         j = 0
         b = [0j] * n
-        for i in range(n):                       # bit-reversal перестановка
+        for i in range(n):                       # bit-reversal permutation
             b[j] = a[i]
             m = n >> 1
             while m and j & m:
@@ -6427,11 +6465,11 @@ class Numcore:
 
 
 class P3Lite:
-    """Синтетические дивергентно-свободные K41-Пао поля (протокол P3-lite).
+    """core + hook, 8 m/s eastward drift. K41-Synthetic divergence-free P3-lite).
 
-    Оболочечные энергии точно равны целевому спектру; вес Парсеваля — по
-    самому полю (конвенция монографии §8.1); соленоидальная проекция
-    амплитуд ⊥ k; измеряются ⟨|S̄|²⟩, C_s-согласование и корреляция Германо.
+    Pao fields (protocol; Shell energies exactly equal the target spectrum
+    the Parseval weight — from §8.1); the field itself (monograph convention
+    solenoidal projection ⊥ k; amplitudes ⟨|S̄|²⟩, C_s-are measured
     """
 
     @staticmethod
@@ -6439,10 +6477,10 @@ class P3Lite:
              C_K: float = 1.5, nu: Optional[float] = None, eps: float = 1.0,
              filter_name: str = "gauss", delta_over_eta: float = 25.0,
              use_numpy: Optional[bool] = None) -> Dict[str, Any]:
-        """P3-lite: N³ синтетических K41-Пао полей, C_s измеренная/аналитическая."""
+        """P3-lite: N³ synthetic K41-Pao fields, C_s measured/analytic."""
         rng = random.Random(seed)
-        # юниты бокса 2π: k_η = N/4 (как в монографии: k_η = k_max/2);
-        # η = (ν³/ε)^{1/4} = 1/k_η → ν = η^{4/3}·ε^{1/3}... берём ε=1
+        # box units 2π: k_η = N/4 (as in the monograph: k_η = k_max/2);
+        # η = (ν³/ε)^{1/4} = 1/k_η → ν = η^{4/3}·ε^{1/3}... we take ε=1
         if nu is None:
             eta_box = 4.0 / N
             nu = eta_box ** (4.0 / 3.0)   # ε=1: η=(ν³)^{1/4}=ν^{3/4} → ν=η^{4/3}
@@ -6483,13 +6521,13 @@ class P3Lite:
             return 0.0
         x = kmag * eta
         E = C_K * eps ** (2.0 / 3.0) * kmag ** (-5.0 / 3.0) * math.exp(-beta * x * x)
-        return math.sqrt(E)                     # амплитуда ∝ √E(k)
+        return math.sqrt(E)                     # amplitude ∝ √E(k)
 
     @staticmethod
     def _one_real_numpy(N, rng, C_K, nu, eps, beta, eta, filter_name, deta):
         import numpy as np
-        # Конвенция (§8.1 монографии): оболочечная энергия E_s = ½Σ_{k∈s}|û_k|²
-        # точно равна целевой E(k_s); калибровка амплитуд детерминированная.
+        # Convention (§8.1 of the monograph): shell energy E_s = ½Σ_{k∈s}|û_k|²
+        # exactly equals the target E(k_s); the amplitude calibration is deterministic.
         k1 = np.fft.fftfreq(N, d=1.0 / N).astype(int)
         kx, ky, kz = np.meshgrid(k1, k1, k1, indexing="ij")
         kmag = np.sqrt(kx * kx + ky * ky + kz * kz).astype(float)
@@ -6499,7 +6537,7 @@ class P3Lite:
             Et = np.where(kmag > 0,
                           C_K * eps ** (2.0 / 3.0) * np.power(kmag, -5.0 / 3.0)
                           * np.exp(-beta * x * x), 0.0)
-        # цель на ячейку: |U_k|² = 2·E(k_s)·N⁶/n_s (Û = N³·û)
+        # the target per cell: |U_k|² = 2·E(k_s)·N⁶/n_s (Û = N³·û)
         rng_np = np.random.default_rng(int(rng.getrandbits(32)))
         comp = []
         for _ in range(3):
@@ -6512,8 +6550,8 @@ class P3Lite:
         nsv = n_s[kshell]
         cell_amp[mask_pos] = np.sqrt(2.0 * Et[mask_pos]) * (N ** 3) / np.sqrt(np.maximum(nsv[mask_pos], 1.0))
         comp = [cell_amp * ph for ph in comp]
-        # эрмитова симметрия û_{−k} = û_k*: СИММЕТРИЗАЦИЯ ½(û[k]+conj(û[−k])) —
-        # иначе ifftn даёт комплексное поле и real-часть теряет энергию
+        # Hermitian symmetry û_{−k} = û_k*: SYMMETRIZATION ½(û[k]+conj(û[−k])) —
+        # otherwise ifftn gives a complex field and real-part loses energy
         idxm = ((-k1) % N)
         for i in range(3):
             comp[i] = 0.5 * (comp[i]
@@ -6521,12 +6559,12 @@ class P3Lite:
         kzf = kmag == 0
         for i in range(3):
             comp[i][kzf] = 0
-        # соленоидальная проекция û ⊥ k
+        # the field itself (monograph convention û ⊥ k
         inv = np.where(kmag > 0, 1.0 / np.maximum(kmag, 1e-12), 0.0)
         khat = [kx * inv, ky * inv, kz * inv]
         dot = sum(comp[i] * khat[i] for i in range(3))
         comp = [comp[i] - dot * khat[i] for i in range(3)]
-        # калибровка оболочек: доводим измеренную E_s до цели (2 прохода)
+        # shell calibration: we bring the measured E_s to the target (2 passes)
         smax = int(kmag.max()) + 2
         Et_shell = np.array([C_K * eps ** (2.0 / 3.0) * (s ** (-5.0 / 3.0)
                              * math.exp(-beta * (s * eta) ** 2)) if s > 0 else 0.0
@@ -6541,7 +6579,7 @@ class P3Lite:
             fac[good] = np.sqrt(Et_shell[good] / shell_E[good])
             sc = fac[kshell]
             comp = [c * sc for c in comp]
-        # физические производные через спектр: ∂u_i/∂x_j = ifft(i k_j U_i)
+        # physical derivatives through the spectrum: ∂u_i/∂x_j = ifft(i k_j U_i)
         grad = []
         for i in range(3):
             for kj in (kx, ky, kz):
@@ -6554,16 +6592,16 @@ class P3Lite:
                 Sij = 0.5 * (idx(i, j) + idx(j, i))
                 Svec.append(Sij)
                 Ssq_cells += float((Sij ** 2).mean())
-        Ssq_cells *= 2.0                              # норма программы |S|²=2S_ijS_ij
-        # протокол P3 (§8.2): ⟨|S̄|²⟩ — квадратура по ИЗМЕРЕННОЙ оболочечной
-        # энергии с весом k² (снимает кривизну оболочек дискретной решётки)
+        Ssq_cells *= 2.0                              # the norm of the program |S|²=2S_ijS_ij
+        # for the scan of P3 (§8.2): ⟨|S̄|²⟩ — quadrature over the MEASURED shell
+        # energy with weight k² (removes the shell curvature of the discrete lattice)
         shell_E = np.zeros(smax)
         e_k = (np.abs(comp[0]) ** 2 + np.abs(comp[1]) ** 2
                + np.abs(comp[2]) ** 2) / (2.0 * N ** 6)
         np.add.at(shell_E, kshell.ravel(), e_k.ravel())
         s_idx = np.arange(smax)
         strain_sq = 2.0 * float(np.sum(s_idx ** 2 * shell_E))
-        # фильтр-множитель по оболочкам
+        # the filter multiplier over shells
         d = deta * eta
         g2s = np.ones(smax)
         if filter_name == "gauss":
@@ -6573,7 +6611,7 @@ class P3Lite:
         strain_f = 2.0 * float(np.sum(s_idx ** 2 * shell_E * g2s))
         eps_field = nu * strain_sq                    # ε = 2ν⟨S_ijS_ij⟩ = ν·|S|²
         cs = math.sqrt(eps_field) / (d * strain_f ** 0.75)
-        # корреляция Германо: L_ij = (u_i u_j)~ − ũ_i ũ_j (тест-фильтр 2Δ)
+        # the Germano correlation: L_ij = (u_i u_j)~ − ũ_i ũ_j (test filter 2Δ)
         G2t = np.exp(-(kmag * (2.0 * deta * eta)) ** 2 / 12.0)
         uf = [np.fft.ifftn(comp[i]) for i in range(3)]
         prod_f = [np.fft.ifftn(np.fft.fftn(uf[i] * uf[j]) * G2t).real
@@ -6594,9 +6632,9 @@ class P3Lite:
 
     @staticmethod
     def _one_real_python(N, rng, C_K, nu, eps, beta, eta, filter_name, deta):
-        """Путь без numpy: оболочечная квадратура (shell-quadrature mode).
-        Строит не физическое поле, а точные дискретные оболочки — измеряет
-        те же величины без Монте-Карло шума фаз (честная пометка режима)."""
+        """Path without numpy: shell quadrature (shell-quadrature mode).
+        Builds not a physical field but exact discrete shells — measures
+        the same quantities without Monte-Carlo phase noise (an honest mode label)."""
         kmax = N // 2
         strain_tot = 0.0
         strain_f = 0.0
@@ -6617,22 +6655,22 @@ class P3Lite:
         return {"strain_sq": strain_tot, "strain_filtered": strain_f, "cs_meas": cs,
                 "germano_corr": 0.0, "mode": "shell-quadrature"}
 class MiniDNS:
-    """Mini-DNS Тейлора–Грина 16³ (дух протокола P5, трёхъязычия).
+    """Mini-DNS Taylor–Green 16³ (spirit of the protocol P5, trilingualism).
 
-    Псевдоспектральная схема: 2/3-обезразличивание, Хьюн (RK2), точная
-    вязкая экспонента exp(−νk²t). Диагностики: E(t), Ω(t), ε(t),
-    оболочечный спектр и крутизна хвоста σ (сертификат гладкости 12.5).
+    Pseudo-spectral scheme: 2/3-dealiasing, Heun (RK2), exact
+    viscous exponential exp(−νk²t). Diagnostics: E(t), Ω(t), ε(t),
+    shell spectrum and tail slope σ (smoothness certificate 12.5).
     """
 
     @staticmethod
     def run(N: int = 16, t_end: float = 0.1, nsteps: Optional[int] = None,
             nu: float = 0.01, seed: int = 424242, use_numpy: Optional[bool] = None,
             refine: bool = False):
-        """Mini-DNS Тейлор–Грина: E(t), Ω(t), σ_хвост; numpy-путь или свой FFT.
+        """Mini-DNS Taylor–Green: E(t), Ω(t), σ_tail; numpy-path or own FFT.
 
-        Начальное поле детерминировано (ТГ-сетка), seed зарезервирован для
-        будущих возмущённых ансамблей и на траекторию не влияет.
-        refine=True — контрольный прогон с dt/2 и residual сходимости
+        The initial field is deterministic (TG grid), seed is reserved for
+        future perturbed ensembles and does not affect the trajectory.
+        refine=True — a control run with dt/2 and residual convergence
         convergence_rel = |E_h − E_{h/2}|/E_{h/2}.
         """
         if use_numpy is None:
@@ -6652,9 +6690,9 @@ class MiniDNS:
 
     @staticmethod
     def energy_residual(diag: List[Dict[str, float]], dt: float, nu: float) -> float:
-        """Максимум по шагам |E_{n+1}−E_n+ν·dt·(Ω_n+Ω_{n+1})|/(ν·dt·(Ω_n+Ω_{n+1})) —
-        дискретный баланс энергии (шаг 4): трапеция вязкой диссипации против
-        фактического изменения E. Работает на diag любого движка."""
+        """Maximum over steps |E_{n+1}−E_n+ν·dt·(Ω_n+Ω_{n+1})|/(ν·dt·(Ω_n+Ω_{n+1})) —
+        discrete energy balance (step 4): the viscous-dissipation trapezoid against
+        the actual change of E. Works on diag of any engine."""
         best = 0.0
         for a, b in zip(diag, diag[1:]):
             visc = nu * dt * (a["Omega"] + b["Omega"])
@@ -6663,14 +6701,14 @@ class MiniDNS:
             best = max(best, abs((b["E"] - a["E"]) + visc) / visc)
         return best
 
-    # ── numpy-путь ────────────────────────────────────────────────────
+    # ── numpy-path ────────────────────────────────────────────────────
     @staticmethod
     def _run_numpy(N, t_end, dt, nu):
         import numpy as np
         k1 = np.fft.fftfreq(N, d=1.0 / N).astype(int)
         kx, ky, kz = np.meshgrid(k1, k1, k1, indexing="ij")
         kk = (kx ** 2 + ky ** 2 + kz ** 2).astype(float)
-        kc = (N // 3)                              # 2/3-обезразличивание
+        kc = (N // 3)                              # 2/3-dealiasing
         mask = (np.abs(kx) <= kc) & (np.abs(ky) <= kc) & (np.abs(kz) <= kc)
         x = np.linspace(0, 2 * np.pi, N, endpoint=False)
         X, Y, Z = np.meshgrid(x, x, x, indexing="ij")
@@ -6698,7 +6736,7 @@ class MiniDNS:
                     conv = (u_phys[0] * ux[i] + u_phys[1] * vx[i]
                             + u_phys[2] * wx[i])
                     Nl.append(np.fft.fftn(conv))
-                # соленоидальная проекция −i k_j N_j... : RHS_i = −N_i + k_i N_k/k²
+                # the field itself (monograph convention −i k_j N_j... : RHS_i = −N_i + k_i N_k/k²
                 dot = (kx * Nl[0] + ky * Nl[1] + kz * Nl[2])
                 invk2 = np.where(kk > 0, 1.0 / np.maximum(kk, 1e-12), 0.0)
                 return [-(Nl[i] - kcom * dot * invk2) * mask
@@ -6715,16 +6753,16 @@ class MiniDNS:
             diag.append({"t": t, "E": E, "Omega": Omega})
         shells = MiniDNS._shells_from_uh_np(uh, kk, N)
         sig = MiniDNS.tail_slope(shells, k_lo=6, k_hi=13)
-        # ── диагностики шага 4: соленоидальность и энстрофийный бюджет ──
+        # ── step diagnostics 4: solenoidality and the enstrophy budget ──
         div = (kx * uh[0] + ky * uh[1] + kz * uh[2])
         num = float(np.sum(np.abs(div) ** 2))
         den = float(np.sum(kk * (np.abs(uh[0]) ** 2 + np.abs(uh[1]) ** 2
                                  + np.abs(uh[2]) ** 2)))
         divfree = math.sqrt(num / max(den, 1e-300))
-        # палинстрофия P = ½Σk⁴|û|²/N⁶; вязкая скорость dΩ/dt = −2νP
+        # palinstrophy P = ½Σk⁴|û|²/N⁶; viscous speed dΩ/dt = −2νP
         P_end = 0.5 * float(np.sum(kk * kk * (np.abs(uh[0]) ** 2 + np.abs(uh[1]) ** 2
                                               + np.abs(uh[2]) ** 2))) / N ** 6
-        # вихрь и градиент скорости в физическом пространстве
+        # vortex and velocity gradient in physical space
         wx_ = [np.fft.ifftn(1j * (ky * uh[2] - kz * uh[1])).real,
                np.fft.ifftn(1j * (kz * uh[0] - kx * uh[2])).real,
                np.fft.ifftn(1j * (kx * uh[1] - ky * uh[0])).real]
@@ -6754,12 +6792,12 @@ class MiniDNS:
         kmaxi = int(kmag.max()) + 1
         for s in range(1, kmaxi + 1):
             m = (kmag >= s - 0.5) & (kmag < s + 0.5)
-            shells[s] = 0.5 * float(Ek[m].sum())    # E(k): ½Σ|û|² в оболочке
+            shells[s] = 0.5 * float(Ek[m].sum())    # E(k): ½Σ|û|² in the shell
         return shells
 
     @staticmethod
     def tail_slope(shells: Dict[int, float], k_lo: int, k_hi: int) -> Optional[float]:
-        """Наклон хвоста спектра по оболочкам (log-log, МНК)."""
+        """Tail slope of the spectrum over shells (log-log, least squares)."""
         pts = [(k, v) for k, v in sorted(shells.items()) if k_lo <= k <= k_hi and v > 0]
         if len(pts) < 3:
             return None
@@ -6771,7 +6809,7 @@ class MiniDNS:
         den = sum((xs[i] - mx) ** 2 for i in range(n))
         return num / den if den else None
 
-    # ── python-путь (свой FFT) ────────────────────────────────────────
+    # ── python-path (own FFT) ────────────────────────────────────────
     @staticmethod
     def _run_python(N, t_end, dt, nu):
         k1 = [i if i < N // 2 else i - N for i in range(N)]
@@ -6787,7 +6825,7 @@ class MiniDNS:
                     kx[1][i][j][k] = k1[j]
                     kx[2][i][j][k] = k1[k]
                     kk[i][j][k] = k1[i] ** 2 + k1[j] ** 2 + k1[k] ** 2
-        # ТГ начальное условие
+        # TG initial condition
         u = []
         for a in range(3):
             u.append([[[0j] * N for _ in range(N)] for _ in range(N)])
@@ -6805,10 +6843,10 @@ class MiniDNS:
         steps = max(4, int(round(t_end / dt)))
         for step in range(steps):
             n1 = MiniDNS._nonlin(uh, kx, kk, mask, N)
-            uh_mid = [MiniDNS._damp((uh[a][i][j][k] + n1[a][i][j][k] * dt),
-                                    kk[i][j][k], nu, dt)
-                      for a in range(3) for i in range(N) for j in range(N)
-                      for k in range(N)]
+            uh_mid = [[MiniDNS._damp((uh[a][i][j][k] + n1[a][i][j][k] * dt),
+                                     kk[i][j][k], nu, dt)
+                       for i in range(N) for j in range(N) for k in range(N)]
+                      for a in range(3)]
             uh_mid = [MiniDNS._unflatten(flat, N) for flat in uh_mid]
             n2 = MiniDNS._nonlin(uh_mid, kx, kk, mask, N)
             new = []
@@ -6830,7 +6868,7 @@ class MiniDNS:
             diag.append({"t": t, "E": E, "Omega": Om})
         shells = MiniDNS._shells_python(uh, kx, kk, N)
         sig = MiniDNS.tail_slope(shells, 6, 13)
-        # соленоидальность финального поля (шаг 4; kx[0..2] — компоненты k)
+        # solenoidality of the final field (step 4; kx[0..2] — components k)
         num = sum(abs(kx[0][i][j][k] * uh[0][i][j][k] + kx[1][i][j][k] * uh[1][i][j][k]
                       + kx[2][i][j][k] * uh[2][i][j][k]) ** 2
                   for i in range(N) for j in range(N) for k in range(N))
@@ -6885,8 +6923,8 @@ class MiniDNS:
 
     @staticmethod
     def _nonlin(uh, kx, kk, mask, N):
-        """-P[(u·∇)u] в спектральном пространстве (numpy-free путь)."""
-        # производные в физпространстве
+        """-P[(u·∇)u] in spectral space (numpy-free path)."""
+        # derivatives in physical space
         d = []
         for a in range(3):
             for c in range(3):
@@ -6944,15 +6982,15 @@ class MiniDNS:
 
 
 # ════════════════════════════════════════════════════════════════════════
-# §11 KASKAD-CORE — реестр задач, движок прогонов (two-pass, dry-run, ETA,
-#    таймауты), прикладные задачи T1..T13.
+# §11 KASKAD-CORE — task registry, run engine (two-pass, dry-run, ETA,
+#    timeouts), applied tasks T1..T13.
 # ════════════════════════════════════════════════════════════════════════
 
 TASKS: List[Dict[str, Any]] = []
 
 
 def task(tid: int, name: str, tags: List[str], desc: str) -> Callable:
-    """Декоратор реестра: зарегистрировать задачу (id, имя, метки, описание)."""
+    """Registry decorator: register a task (id, name, tags, description)."""
     def deco(fn: Callable) -> Callable:
         TASKS.append({"id": tid, "name": name, "tags": tags,
                       "desc": desc, "fn": fn})
@@ -6965,14 +7003,14 @@ class TaskTimeout(Exception):
 
 
 def _alarm_handler(signum, frame):
-    """SIGALRM → TaskTimeout (честный таймаут задачи)."""
+    """SIGALRM → TaskTimeout (honest per-task timeout)."""
     raise TaskTimeout()
 
 
-@task(1, "КОНСТАНТЫ", ["fast"], "b, θ_b, мастер-соотношение C_s(C_K), тождество 0.17327")
+@task(1, "CONSTANTS", ["fast"], "b, θ_b, master relation C_s(C_K), identity 0.17327")
 def t01(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T1: константы b, θ_b, мастер-соотношение C_s(C_K) на prec знаков + тождество 0.17327."""
-    prog_begin("KVANT: константы на " + str(cfg.prec) + " знаков")
+    """T1: constants b, θ_b, master relation C_s(C_K) on prec digits + the 0.17327 identity."""
+    prog_begin("KVANT: constants on " + str(cfg.prec) + " digits")
     b = Kvant.b_value(cfg.prec)
     th = Kvant.theta_b(cfg.prec)
     ident = Kvant.identity_check(cfg.prec)
@@ -6983,25 +7021,25 @@ def t01(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             "sin_theta_b": str(th["b"]), "cos_theta_b": str(th["cos_b"]),
             "identity": ident, "inverse": inv, "table": table,
             "summary": (f"b={float(b):.6f} · C_K=1.50⇒C_s={ident['C_s']:.5f} "
-                        f"(Лилли Δ={ident['dev_vs_lilly']:.1e})")}
+                        f"(Lilly Δ={ident['dev_vs_lilly']:.1e})")}
 
 
-@task(2, "МОСТ-B", ["fast"], "оператор b-поворота: нейтральность энергии, норма S, F(b)=1")
+@task(2, "BRIDGE-B", ["fast"], "operator b-of rotation: energy neutrality, norm S, F(b)=1")
 def t02(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T2: мост-b — оператор b-поворота: нейтральность энергии на 10⁴ векторах, норма S, F(b)=1."""
+    """T2: bridge-b — operator b-of rotation: energy neutrality on 10⁴ vectors, norm S, F(b)=1."""
     rng = random.Random(cfg.seed)
     c = Tsifra.consts(40)
     sb, cb = float(c["b"]), float(c["cos_theta_b"])
-    # покомпонентная нейтральность (Утверждение 4.1): 10⁴ случайных троек
+    # component-wise neutrality (Claim 4.1): 10⁴ random triples
     drift = 0.0
     n_pts = 10000
     for _ in range(n_pts):
         u = (rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))
-        # ось вихря ω̂ случайная
+        # the vortex axis ω̂ random
         wx, wy, wz = (rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1))
         wn = math.sqrt(wx * wx + wy * wy + wz * wz) or 1.0
         wx, wy, wz = wx / wn, wy / wn, wz / wn
-        # u∥ и u⊥
+        # u∥ and u⊥
         dot = u[0] * wx + u[1] * wy + u[2] * wz
         upar = (dot * wx, dot * wy, dot * wz)
         uperp = (u[0] - upar[0], u[1] - upar[1], u[2] - upar[2])
@@ -7014,7 +7052,7 @@ def t02(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
         n0 = sum(x * x for x in u)
         n1 = sum(x * x for x in ub)
         drift = max(drift, abs(n1 / n0 - 1.0))
-    # ковариантность тензора: |R S Rᵀ|_F = |S|_F при постоянной оси
+    # covariance of the tensor: |R S Rᵀ|_F = |S|_F at a constant axis
     def fro(m):
         return math.sqrt(sum(m[i][j] ** 2 for i in range(3) for j in range(3)))
     def rot_mat(w, s, c):
@@ -7033,31 +7071,31 @@ def t02(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     R = rot_mat((wx, wy, wz), sb, cb)
     Sb = matmul(R, matmul(S, transpose(R)))
     strain_drift = abs(fro(Sb) / fro(S) - 1.0)
-    # спектральный образ: F(b) ≡ 1 → ∫E_b = ∫E (Парсеваль — та же норма)
+    # the spectral image: F(b) ≡ 1 → ∫E_b = ∫E (Parseval — the same norm)
     return {"points": n_pts, "energy_drift_max": drift,
             "strain_norm_drift": strain_drift, "F_b": 1.0,
-            "summary": f"нейтральность {n_pts} точек: дрейф {drift:.2e}; |RSRᵀ|: {strain_drift:.2e}"}
+            "summary": f"neutrality {n_pts} points: drift {drift:.2e}; |RSRᵀ|: {strain_drift:.2e}"}
 
 
-@task(3, "ФИЛЬТРЫ", ["fast"], "таблица 4.1: срез 0.17327 · гаусс 0.16967 · прямоуг. 0.15714")
+@task(3, "FILTERS", ["fast"], "Table 4.1: sharp 0.17327 · gaussian 0.16967 · box 0.15714")
 def t03(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T3: семейство фильтров (Таблица 4.1): срез/гаусс/прямоугольник → C_s против эталонов."""
-    prog_begin("KVANT: квадрирование фильтров")
+    """T3: filter family (Table 4.1): sharp/gaussian/box → C_s against the references."""
+    prog_begin("KVANT: filter quadrature")
     rows = Kvant.filter_table(1.5)
     prog_end()
-    lines = [f"{r['filter']:<28} {r['value']:.5f} (эталон {r['ref']:.5f}, "
+    lines = [f"{r['filter']:<28} {r['value']:.5f} (reference {r['ref']:.5f}, "
              f"Δ={abs(r['value'] - r['ref']):.1e})" for r in rows]
     return {"rows": rows, "lines": lines,
             "summary": " · ".join(f"{r['value']:.5f}/{r['ref']:.5f}" for r in rows)}
 
 
-@task(4, "СРЕЗ-Δ/η", ["fast"], "кривые C_s(Δ/η) для среза и гаусса (P1 + гл. 8)")
+@task(4, "CUTOFF-Δ/η", ["fast"], "curves C_s(Δ/η) for the sharp and gaussian filters (P1 + ch. 8)")
 def t04(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T4: кривые C_s(Δ/η) для среза и гаусса (протокол P1 + гл. 8), таблица точек."""
-    prog_begin("VOLNA: кривая C_s(Δ/η)")
+    """T4: curves C_s(Δ/η) for the sharp and gaussian filters (protocol P1 + ch. 8), a table of points."""
+    prog_begin("VOLNA: curve C_s(Δ/η)")
     curve = Volna.delta_eta_curve(1.5)
     prog_end()
-    # контрольные точки из таблицы 8.1
+    # control points from Table 8.1
     refs = [(50.0, 0.17758), (25.0, 0.16994), (12.6, 0.18312), (3.1, 0.34651)]
     checks = []
     for R, meas in refs:
@@ -7067,13 +7105,13 @@ def t04(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     return {"curve": curve[:12], "checks": checks,
             "nature_panel": Etalon.nature_panel("spectrum", delta_over_eta=4.0),
             "summary": (f"Δ/η 3.1→{Volna.cs_vs_delta_over_eta_gauss(3.1):.3f} "
-                        f"(изм. 0.3465) · 50→{Volna.cs_vs_delta_over_eta(50.0):.4f}")}
+                        f"(meas. 0.3465) · 50→{Volna.cs_vs_delta_over_eta(50.0):.4f}")}
 
 
-@task(5, "ПАО-ГЕЙЗЕНБЕРГ", ["fast"], "β=2.895, нормировка диссипации, наклоны −1.67/−7.00, C_K(α)")
+@task(5, "PAO-HEISENBERG", ["fast"], "β=2.895, dissipation normalization, slopes −1.67/−7.00, C_K(α)")
 def t05(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T5: Пао (нормировка диссипации) + Гейзенберг (баланс, наклоны −1.67/−7.00, C_K(α))."""
-    prog_begin("VOLNA: Пао + Гейзенберг")
+    """T5: Pao (dissipation normalization) + Heisenberg (balance, slopes −1.67/−7.00, C_K(α))."""
+    prog_begin("VOLNA: Pao + Heisenberg")
     beta = Volna.pao_beta(1.5)
     resid = Volna.check_pao_normalization(1.5)
     hs = Volna.heisenberg_solve(0.4838)
@@ -7086,17 +7124,17 @@ def t05(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                            "C_K_remeasured": hs["C_K_remeasured"],
                            "self_consistency_pct": hs["self_consistency_pct"]},
             "alpha_calibration": alpha_cal,
-            "summary": (f"β={beta:.4f} · невязка {resid:.1e} · наклоны "
+            "summary": (f"β={beta:.4f} · residual {resid:.1e} · slopes "
                         f"{hs['slope_inertial']:.2f}/{hs['slope_visc']:.2f} · "
                         f"C_K(α)={hs['C_K_pred']:.4f}")}
 
 
-@task(6, "СИНТЕЗ-ПОЛЕЙ", ["storm"], "P3-lite: синтетические K41-Пао поля, C_s-согласование, Германо≈0")
+@task(6, "FIELD-SYNTHESIS", ["storm"], "P3-lite: synthetic K41-Pao fields, C_s-agreement, Germano≈0")
 def t06(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T6: P3-lite — синтетические K41-Пао поля: измеренная C_s, Германо-инвариант."""
+    """T6: P3-lite — synthetic K41-Pao fields: measured C_s, Germano invariant."""
     has_np = numpy_available()
-    N = 96 if has_np else 96          # k_η = N/4 = 24 — как в §8 монографии
-    prog_begin(f"P3-lite: синтетические поля {N}³")
+    N = 96 if has_np else 96          # k_η = N/4 = 24 — as in §8 monograph
+    prog_begin(f"P3-lite: synthetic fields {N}³")
     if has_np:
         res = P3Lite.run(N, 4, cfg.seed, 1.5, None, 1.0, "gauss", 25.0, use_numpy=True)
     else:
@@ -7107,16 +7145,16 @@ def t06(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             "cs_mean": res["cs_mean"], "cs_spread": res["cs_spread"],
             "cs_analytic": res["cs_analytic"], "dev_pct": res["dev_pct"],
             "germano_corr_mean": res["germano_corr_mean"],
-            "ref_monograph": "гаусс Δ/η=25: изм. 0.17685±0.005 (P3, 96³)",
+            "ref_monograph": "gaussian Δ/η=25: meas. 0.17685±0.005 (P3, 96³)",
             "summary": (f"C_s={res['cs_mean']:.4f}±{res['cs_spread']:.4f} "
-                        f"аналит. {res['cs_analytic']:.4f} ({res['dev_pct']:.1f}%) · "
-                        f"Германо {res['germano_corr_mean']:+.3f}")}
+                        f"analytic {res['cs_analytic']:.4f} ({res['dev_pct']:.1f}%) · "
+                        f"Germano {res['germano_corr_mean']:+.3f}")}
 
 
-@task(7, "ВИХРИ", ["fast"], "стенд: смерч/ураган/циклон/антициклон/ванна/Карман")
+@task(7, "VORTICES", ["fast"], "bench: tornado/hurricane/cyclone/anticyclone/bathtub/Karman")
 def t07(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T7: вихревой стенд — все пресеты VIKHR с Ro, EF, Бофортом, Δp, ε, η, C_s."""
-    prog_begin("VIKHR: стенд вихрей")
+    """T7: vortex bench — all presets VIKHR s Ro, EF, by Beaufort, Δp, ε, η, C_s."""
+    prog_begin("VIKHR: vortex bench")
     rows = []
     for name, p in Vikhr.PRESETS.items():
         rows.append(Vikhr.bench(name, p["rcore"], p["vmax"], p["lat"],
@@ -7125,50 +7163,57 @@ def t07(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     prog_end()
     lines = []
     for r in rows:
-        lines.append(f"{r['name']:<12} V={r['vmax']:>6.1f} м/с r_c={r['rcore']:>9.1f} м "
+        lines.append(f"{r['name']:<12} V={r['vmax']:>6.1f} m/s r_c={r['rcore']:>9.1f} m "
                      f"Ro={r['rossby']:>10.2f} Γ={r['circulation_gamma']:>12.3e} "
-                     f"Δp={r['dp_center_Pa']:>10.1f} Па · {r['regime']} · {r['ef']}")
+                     f"Δp={r['dp_center_Pa']:>10.1f} Pa · {r['regime']} · {r['ef']}")
     return {"rows": rows, "lines": lines,
-            "summary": f"{len(rows)} вихрей: Ro {min(r['rossby'] for r in rows):.2e}.."
+            "summary": f"{len(rows)} vortices: Ro {min(r['rossby'] for r in rows):.2e}.."
                        f"{max(r['rossby'] for r in rows):.2e}"}
 
 
-@task(8, "ГРАД", ["fast"], "градовые сценарии: CAPE→w_max→D→плавление→GRI")
+@task(8, "HAIL", ["fast"], "hail scenarios: CAPE→w_max→D→melting→GRI")
 def t08(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T8: градовые сценарии: CAPE→w_max→D→плавление→GRI (полная заземлённая цепочка)."""
-    prog_begin("GRAD: сценарии")
+    """T8: hail scenarios: CAPE→w_max→D→melting→GRI (a fully grounded chain)."""
+    prog_begin("GRAD: scenarios")
     rows = Grad.case_table()
     prog_end()
     return {"rows": rows, "table": Grad.report_table(),
-            "summary": (f"6 сценариев · GRI {min(r['gri'] for r in rows):.0f}.."
+            "summary": (f"6 scenarios · GRI {min(r['gri'] for r in rows):.0f}.."
                         f"{max(r['gri'] for r in rows):.0f} · "
-                        f"макс D {max(r['d_final_cm'] for r in rows):.1f} см")}
+                        f"max D {max(r['d_final_cm'] for r in rows):.1f} cm")}
 
 
-@task(9, "ГИПЕР", ["fast"], "гипердиссипация: η_b, β_b, x*(b), k_d против таблицы 12.3")
+@task(9, "HYPER", ["fast"], "hyperdissipation: η_b, β_b, x*(b), k_d against table 12.3")
 def t09(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T9: гипердиссипативное семейство: η_b, β_b, x*(b) против таблицы 12.3."""
-    prog_begin("VOLNA: гиперсемейство")
+    """T9: hyperdissipative family: η_b, β_b, x*(b) against Table 12.3."""
+    prog_begin("VOLNA: hyperfamily")
     rows = Volna.hyper_table(1.5)
     prog_end()
     lines = []
     for r in rows:
-        lines.append(f"b={r['b']:<5} β_b={r['beta_b']:.4f} (реф. {r['ref_beta_b']:.4f}, "
+        lines.append(f"b={r['b']:<5} β_b={r['beta_b']:.4f} (ref. {r['ref_beta_b']:.4f}, "
                      f"Δ {r['beta_dev_pct']:.1f}%) · η_b={r['eta_b']:.4f} · "
-                     f"x*={r['xstar']:.4f} (реф. {r['ref_xstar']:.4f}, Δ {r['x_dev_pct']:.1f}%)")
+                     f"x*={r['xstar']:.4f} (ref. {r['ref_xstar']:.4f}, Δ {r['x_dev_pct']:.1f}%)")
     return {"rows": rows, "lines": lines,
-            "summary": f"b=1: β={rows[0]['beta_b']:.4f} (реф. 2.8948) · x*={rows[0]['xstar']:.4f} (0.2399)"}
+            "summary": f"b=1: β={rows[0]['beta_b']:.4f} (ref. 2.8948) · x*={rows[0]['xstar']:.4f} (0.2399)"}
 
 
-@task(10, "ГРАФИКА", ["fast"], "KRASKA: PNG (спектр, C_s(C_K), вихрь, град) + GIF-видео")
+@task(10, "GRAPHICS", ["fast"], "KRASKA: PNG (spectrum, C_s(C_K), vortex, hail) + GIF-video")
 def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T10: KRASKA-графика: PNG (спектр P2, C_s(C_K), вихри, град) + GIF распад вихря."""
+    """T10: KRASKA-graphics: PNG (spectrum P2, C_s(C_K), vortices, hail) + GIF vortex decay."""
+    if not cfg.graphics:
+        # preset quick disables graphics (graphics: false) — task
+        # is honestly reported as skipped, not executed
+        prog_begin("KRASKA: disabled (preset quick: graphics=false)")
+        prog_end()
+        return {"skipped": True,
+                "summary": "graphics skipped (preset quick: graphics=false)"}
     run_dir = proto.run_dir
     out_dir = os.path.join(run_dir, "fig")
     os.makedirs(out_dir, exist_ok=True)
     made = []
-    prog_begin("KRASKA: рендер")
-    # 1) спектр: Пао и Гейзенберг в компенсированной форме
+    prog_begin("KRASKA: render")
+    # 1) spectrum: Pao and Heisenberg in compensated form
     pl = Plotter(640, 400)
     pl.frame("E(K)*K^(5/3): PAO VS HEISENBERG (P2)")
     hs = Volna.heisenberg_solve(0.4838)
@@ -7185,7 +7230,7 @@ def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     p1 = os.path.join(out_dir, "volna_p2_spectra.png")
     pl.save_png(p1)
     made.append(p1)
-    # 2) мастер-кривые C_s(C_K)
+    # 2) master curves C_s(C_K)
     pl2 = Plotter(640, 400)
     pl2.frame("MASTER C_S(C_K): 3 FILTERS (P1)")
     cks = [1.0 + 0.04 * i for i in range(26)]
@@ -7201,7 +7246,7 @@ def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     p2 = os.path.join(out_dir, "kvant_p1_master.png")
     pl2.save_png(p2)
     made.append(p2)
-    # 3) вихрь Лэмба–Озеена
+    # 3) the Lamb vortex–Oseen
     pl3 = Plotter(640, 400)
     pl3.frame("V_THETA(R): LAMB-OSEEN, RANKINE, BURGERS")
     rmax3 = 5.0
@@ -7215,7 +7260,7 @@ def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     p3 = os.path.join(out_dir, "vikhr_profiles.png")
     pl3.save_png(p3)
     made.append(p3)
-    # 4) градовые GRI
+    # 4) hail GRI
     pl4 = Plotter(640, 400)
     pl4.frame("HAIL RISK: GRI BY SCENARIO")
     rows = Grad.case_table()
@@ -7228,7 +7273,7 @@ def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     p4 = os.path.join(out_dir, "grad_risk.png")
     pl4.save_png(p4)
     made.append(p4)
-    # 5) lab-video: GIF расползания ядра Лэмба–Озеена r_c(t)=√(r_c0²+4νt)
+    # 5) lab-video: GIF of the Lamb-core spreading–Oseen r_c(t)=√(r_c0²+4νt)
     frames = []
     nu_v = 1.5e-5
     for fi in range(8):
@@ -7245,49 +7290,52 @@ def t10(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     made.append(p5)
     prog_end()
     return {"files": made, "n_png": len(made) - 1, "n_gif": 1,
-            "summary": f"{len(made)} файлов графики (PNG×{len(made)-1}, GIF×1)"}
+            "summary": f"{len(made)} graphics files (PNG×{len(made)-1}, GIF×1)"}
 
 
-@task(11, "РЕКОРД-ТОЧНОСТЬ", ["storm"], "TSIFRA: C_s на prec знаков (рекорд разрядности)")
+@task(11, "PRECISION-RECORD", ["storm"], "TSIFRA: C_s on prec digits (digit-count record)")
 def t11(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T11: рекорд точности: C_s и b на prec знаков (TSIFRA, Чудновский)."""
+    """T11: precision record: C_s and b on prec digits (TSIFRA, Chudnovsky)."""
     digits = min(max(cfg.prec, 30), 1000)
-    prog_begin(f"TSIFRA: рекорд {digits} знаков")
+    prog_begin(f"TSIFRA: record {digits} digits")
     cs = Tsifra.master_cs(Decimal("1.5"), digits)
     b = Tsifra.consts(digits)["b"]
     prog_end()
     return {"digits": digits, "C_s": str(cs)[:digits + 2], "b": str(b)[:digits + 2],
-            "summary": f"C_s={str(cs)[:24]}… на {digits} знаков"}
+            "summary": f"C_s={str(cs)[:24]}… on {digits} digits"}
 
 
-@task(12, "ОТЧЁТ", ["fast"], "PROTOKOL: results/MANIFEST/FINAL_REPORT/golden")
+@task(12, "REPORT", ["fast"], "PROTOKOL: results/MANIFEST/FINAL_REPORT/golden")
 def t12(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T12: PROTOKOL: results.json, metrics.tsv, MANIFEST, golden-дайджест."""
-    prog_begin("PROTOKOL: отчёты")
+    """T12: PROTOKOL: results.json, metrics.tsv, MANIFEST, golden-digest."""
+    prog_begin("PROTOKOL: reports")
     proto.results_json(cfg)
     proto.metrics_tsv()
     proto.manifest()
-    golden = proto.golden_check(cfg.cache_dir)
+    # golden-the cross-check is controlled by the flag --golden (off by default:
+    # in CI/golden-runs_digest recomputed and cross-checked explicitly)
+    golden = proto.golden_check(cfg.cache_dir) if cfg.golden else {
+        "digest": "—", "previous": None, "match": None}
     prog_end()
     return {"golden": golden,
-            "summary": (f"отчёты готовы · golden {golden['digest']}"
+            "summary": (f"reports ready · golden {golden['digest']}"
                         + ("" if golden["previous"] is None
-                           else (" · совпал" if golden["match"] else " · НОВЫЙ")))}
+                           else (" · matched" if golden["match"] else " · NEW")))}
 
 
-@task(13, "MINI-DNS", ["storm"], "Тейлор–Грин 16³: E(t), Ω(t), спектральный сертификат σ")
+@task(13, "MINI-DNS", ["storm"], "Taylor–Green 16³: E(t), Ω(t), spectral certificate σ")
 def t13(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T13: mini-DNS Тейлор–Грина 16³: E(t), Ω(t), спектральный сертификат σ."""
+    """T13: mini-DNS Taylor–Green 16³: E(t), Ω(t), spectral certificate σ."""
     has_np = numpy_available()
     t_end = 0.5 if has_np else 0.08
     if not has_np:
-        proto.log("debug", "numpy нет — python-FFT путь, горизонт сокращён (честно)")
-    prog_begin(f"MINI-DNS: ТГ 16³ до t={t_end} + диагностики баланса")
+        proto.log("debug", "numpy no — python-FFT path, horizon shortened (honest)")
+    prog_begin(f"MINI-DNS: TG 16³ to t={t_end} + balance diagnostics")
     res = MiniDNS.run(16, t_end, None, nu=0.01, seed=cfg.seed, use_numpy=has_np,
                       refine=True)
     prog_end()
     d_last = res["diag"][-1]
-    # живой DNS подтверждает балансы VERIFICA
+    # live DNS confirms the balances VERIFICA
     e_res = MiniDNS.energy_residual(res["diag"], res["dt"], 0.01)
     rows = []
     for key, val in [("reg.energy_balance_rel", e_res),
@@ -7297,8 +7345,8 @@ def t13(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                      ("reg.convergence_rel", res["convergence_rel"])]:
         if val is None:
             rows.append({"key": key, "verdict": "INFO",
-                         "detail": "диагностика недоступна на этом движке "
-                                   "(честно помечено, не подгонка)",
+                         "detail": "diagnostics unavailable on this engine "
+                                   "(honestly labeled, not tuning)",
                          "measured": None, "limit": Verifica.limit(key, cfg.test_mode),
                          "unit": Verifica.unit(key)})
         else:
@@ -7314,27 +7362,27 @@ def t13(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             "enstrophy_balance_rel": res.get("enstrophy_balance_rel"),
             "convergence_rel": res["convergence_rel"],
             "shells": {str(k): v for k, v in res["shells"].items()},
-            "summary": (f"движок {res['engine']} · E(t={t_end})={d_last['E']:.3e} · "
-                        f"σ_хвост={res['tail_sigma'] if res['tail_sigma'] is not None else float('nan'):.2f} · "
-                        f"балансы: E={e_res:.1e}, div={res.get('divfree_res') or float('nan'):.1e}, "
+            "summary": (f"engine {res['engine']} · E(t={t_end})={d_last['E']:.3e} · "
+                        f"σ_tail={res['tail_sigma'] if res['tail_sigma'] is not None else float('nan'):.2f} · "
+                        f"balances: E={e_res:.1e}, div={res.get('divfree_res') or float('nan'):.1e}, "
                         f"Ω={res.get('enstrophy_balance_rel') or float('nan'):.1e}, "
                         f"conv={res['convergence_rel']:.1e}")}
 
 
-@task(14, "ЗОНД", ["fast"], "ZOND: МСА-фон, подъём частицы, CAPE/CIN, LCL/LFC/EL → мост в GRAD")
+@task(14, "SOUNDING", ["fast"], "ZOND: ISA background, parcel ascent, CAPE/CIN, LCL/LFC/EL → bridge into GRAD")
 def t14(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T14: зондовый стенд — МСА (устойчиво), сильноконвективный и жаркий.
+    """T14: sounding bench — ISA (stable), strongly convective and hot.
 
-    Честно: подъём частицы на линейном фоне с изотермической тропопаузой;
-    МСА-фон даёт CAPE≈0 (абсолютно устойчив — физически корректно);
-    реалистичный CAPE требует крутым Γ_e ≥ 8 К/км (как в реальных
-    сильноконвективных средах)."""
-    prog_begin("ZOND: подъём частицы ×3")
-    a_std = Zond.ascent(15.0, 10.0, env_lapse=0.0065)           # МСА — устойчиво
-    a_conv = Zond.ascent(30.0, 21.0, env_lapse=0.0082)          # сильноконвективный
-    a_sev = Zond.ascent(34.0, 23.0, env_lapse=0.0085)           # экстремальный
+    Honest: parcel ascent on a linear background with an isothermal tropopause;
+    the ISA background gives CAPE≈0 (absolutely stable — physically correct);
+    realistic CAPE requires a steep Γ_e ≥ 8 K/km (as in real
+    strongly convective environments)."""
+    prog_begin("ZOND: parcel ascent ×3")
+    a_std = Zond.ascent(15.0, 10.0, env_lapse=0.0065)           # ISA — stable
+    a_conv = Zond.ascent(30.0, 21.0, env_lapse=0.0082)          # strongly convective
+    a_sev = Zond.ascent(34.0, 23.0, env_lapse=0.0085)           # extreme
     prog_end()
-    # мост: сильноконвективный зонд → градовая цепочка (z0 = уровень 0°C)
+    # bridge: strongly convective sounding → the hail chain (z0 = level 0°C)
     grad_gate = Grad.predict(a_conv["cape"], a_conv["z_freeze_m"], 18.0, 26.0, 45.0)
     lines = Zond.chart_lines(a_conv)
     return {"std": {"cape": a_std["cape"], "cin": a_std["cin"],
@@ -7345,15 +7393,15 @@ def t14(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                      "el_m": a_conv["h_el_m"], "w_max": a_conv["w_max_ms"]},
             "sev": {"cape": a_sev["cape"], "w_max": a_sev["w_max_ms"]},
             "grad_gate": grad_gate, "chart": lines,
-            "summary": (f"МСА: CAPE {a_std['cape']:.0f} (устойчиво) · сильноконв.: CAPE "
-                        f"{a_conv['cape']:.0f} Дж/кг · LCL {a_conv['h_lcl_m']:.0f} м · "
-                        f"w_max {a_conv['w_max_ms']:.1f} м/с · град D={grad_gate['d_final_cm']:.1f} см")}
+            "summary": (f"K/m up to the tropopause: CAPE {a_std['cape']:.0f} (stable) · strongly conv.: CAPE "
+                        f"{a_conv['cape']:.0f} J/kg · LCL {a_conv['h_lcl_m']:.0f} m · "
+                        f"w_max {a_conv['w_max_ms']:.1f} m/s · hail D={grad_gate['d_final_cm']:.1f} cm")}
 
 
-@task(15, "КАРТА", ["fast"], "KARTA: гауссовы барические центры, геострофический ветер, H/L-карта + PNG")
+@task(15, "MAP", ["fast"], "KARTA: Gaussian pressure centers, geostrophic wind, H/L-map + PNG")
 def t15(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T15: синоптические карты трёх ситуаций + PNG атлантики."""
-    prog_begin("KARTA: 3 ситуации + PNG")
+    """T15: synoptic maps of three situations + PNG Atlantic."""
+    prog_begin("KARTA: 3 situations + PNG")
     made = []
     tables = {}
     for key, sit in Karta.SITUATIONS.items():
@@ -7365,7 +7413,7 @@ def t15(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             path = os.path.join(p, "karta_atlantika.png")
             Karta.save_png(sit, path)
             made.append(path)
-        # таблица геострофии в нескольких точках
+        # a geostrophy table at several points
         pts = []
         for lat in (sit["lat0"] - 6.0, sit["lat0"], sit["lat0"] + 6.0):
             g = Karta.geostrophic(sit, lat, sit["lon0"] + 4.0)
@@ -7377,15 +7425,15 @@ def t15(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     return {"situations": list(Karta.SITUATIONS.keys()), "n_systems": n_sys,
             "tables": {k: v for k, v in tables.items() if isinstance(v, list)},
             "files": made,
-            "summary": f"3 ситуации · {n_sys} барических центров · геострофия u_g,v_g · PNG×{len(made)}"}
+            "summary": f"3 situations · {n_sys} pressure centers · geostrophy u_g,v_g · PNG×{len(made)}"}
 
 
-@task(16, "АНСАМБЛЬ", ["fast"], "PROGNOZ: N-членный ансамбль града, вероятности P(D≥d), Brier/BSS, полосы P10/P50/P90")
+@task(16, "ENSEMBLE", ["fast"], "PROGNOZ: N--member hail ensemble, probabilities P(D≥d), Brier/BSS, bands P10/P50/P90")
 def t16(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T16: ансамбли по 128 членов для двух базовых сценариев GRAD."""
-    prog_begin("PROGNOZ: ансамбли 2×128 членов")
-    base_sev = Grad.CASES[0]                       # суперячейка-классика
-    base_mar = Grad.CASES[1]                       # маргинальный КВ
+    """T16: ensembles of 128 members for two base scenarios GRAD."""
+    prog_begin("PROGNOZ: ensembles 2×128 members")
+    base_sev = Grad.CASES[0]                       # classic supercell
+    base_mar = Grad.CASES[1]                       # marginal CI
     e_sev = Prognoz.ensemble(base_sev, 128, cfg.seed)
     e_mar = Prognoz.ensemble(base_mar, 128, cfg.seed + 1)
     prog_end()
@@ -7395,14 +7443,14 @@ def t16(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     return {"sev": {k: e_sev[k] for k in ("n", "seed", "d10", "d50", "d90", "spread", "probs")},
             "mar": {k: e_mar[k] for k in ("n", "seed", "d10", "d50", "d90", "spread", "probs")},
             "hist": hist,
-            "summary": (f"128 членов/сценарий · суперячейка: D50 {e_sev['d50']:.1f} см, "
-                        f"P(D≥2см)={p2:.2f}, P(D≥5см)={p5:.2f} · марг.: D50 {e_mar['d50']:.1f} см")}
+            "summary": (f"128 members/scenario · supercell: D50 {e_sev['d50']:.1f} cm, "
+                        f"P(D≥2cm)={p2:.2f}, P(D≥5cm)={p5:.2f} · marg.: D50 {e_mar['d50']:.1f} cm")}
 
 
-@task(17, "АТЛАС", ["fast"], "ATLAS: каталог 10 вихрей VIKHR с Ro, EF, Саффир–Симпсон, Бофорт + CSV")
+@task(17, "ATLAS", ["fast"], "ATLAS: catalog of 10 vortices VIKHR s Ro, EF, Saffir–Simpson, Beaufort + CSV")
 def t17(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T17: атлас вихрей — полный каталог + CSV-экспорт."""
-    prog_begin("ATLAS: каталог вихрей")
+    """T17: vortex atlas — full catalog + CSV-export."""
+    prog_begin("ATLAS: vortex catalog")
     rows = Atlas.catalogue()
     p = os.path.join(proto.run_dir, "atlas_vihrey.csv")
     Atlas.csv_export(rows, p)
@@ -7414,18 +7462,20 @@ def t17(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                                       "ef": r["ef"], "saffir": r["saffir"],
                                       "beaufort": r["beaufort"]} for r in rows],
             "table": table, "csv": p, "ro_span": ro_span,
-            "summary": (f"{len(rows)} вихрей · Ro {ro_span[0]:.1e}..{ro_span[1]:.1e} · "
+            "summary": (f"{len(rows)} vortices · Ro {ro_span[0]:.1e}..{ro_span[1]:.1e} · "
                         f"CSV {os.path.basename(p)}")}
 
 
-@task(18, "РАДАР", ["fast"], "LUCH: Маршалл–Палмер Z=200R^1.6, dBZ, градовой порог 55 dBZ, ASCII-обзор + GIF")
+@task(18, "RADAR", ["fast"], "LUCH: Marshall–Palmer Z=200R^1.6, dBZ, hail threshold 55 dBZ, ASCII-review + GIF")
 def t18(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T18: радарный движок — Z–R, dBZ-обзор суперячейки, GIF-эволюция."""
-    prog_begin("LUCH: dBZ-обзор + GIF")
+    """T18: radar engine — Z–R, dBZ-supercell sweep, GIF-evolution."""
+    prog_begin("LUCH: dBZ-review + GIF")
     out_dir = os.path.join(proto.run_dir, "fig")
     os.makedirs(out_dir, exist_ok=True)
     ascii_sweep = Luch.render_ascii(0.0)
-    peak0 = 30.0 + 28.0    # ядро: база + амплитуда (аналитический пик ячейки)
+    # the cell peak at t=0: base 30 dBZ + core 28 dBZ + hook-lobe 14 dBZ,
+    # both Gaussians are centered at the same point at t=0 → sum 72 dBZ
+    peak0 = Luch.cell_dbz(30.0, 30.0, 0.0)
     gif_path = os.path.join(out_dir, "radar_cell.gif")
     Luch.save_gif(gif_path, [0, 10, 20, 30, 40, 50])
     prog_end()
@@ -7434,20 +7484,20 @@ def t18(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     return {"peak_dbz": peak0, "hail_class": Luch.hail_class(peak0),
             "r_peak_mmh": Luch.r_from_dbz(peak0), "checks": checks,
             "ascii": ascii_sweep, "gif": gif_path,
-            "summary": (f"пик 58 dBZ · {Luch.hail_class(peak0)} · "
-                        f"R(пик) {Luch.r_from_dbz(peak0):.0f} мм/ч · GIF 6 кадров")}
+            "summary": (f"peak {peak0:.1f} dBZ · {Luch.hail_class(peak0)} · "
+                        f"R(peak) {Luch.r_from_dbz(peak0):.0f} mm/h · GIF 6 frames")}
 
 
-@task(19, "ЭТАЛОН", ["fast"],
-      "ETALON: формулы против РЕАЛЬНЫХ данных (8 семей, счёт 0..100, CSV+PNG)")
+@task(19, "ETALON", ["fast"],
+      "ETALON: formulas against REAL data (8 families, score 0..100, CSV+PNG)")
 def t19(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T19: калибровочная лаборатория ETALON — формулы монографии
-    подставляются в расчёт с реальными измеренными входами (HURDAT/NHC
-    ураганы, DOW/RaXPol торнадо, градины-рекордсмены NWS/Guinness, C_K
-    Sreenivasan 1995, CAPE 3 мая 1999) и сверяются с реальными измерениями:
-    отн. ошибки, MAPE, смещение, r(log), вердики PASS/MARGINAL/FAIL,
-    интегральный счёт 0..100, CSV- и PNG-экспорт в run-dir."""
-    prog_begin("ETALON: формула ↔ природа")
+    """T19: calibration laboratory ETALON — monograph formulas
+    substituted into computations with real measured inputs (HURDAT/NHC
+    hurricanes, DOW/RaXPol tornadoes, record hailstones NWS/Guinness, C_K
+    Sreenivasan 1995, CAPE 3 May 1999) and cross-checked against real measurements:
+    relative errors, MAPE, bias, r(log), verdicts PASS/MARGINAL/FAIL,
+    integral score 0..100, CSV- and PNG-export to run-dir."""
+    prog_begin("ETALON: formula ↔ by construction")
     res = Etalon.run_all(cfg.test_mode)
     lines = [ln for ln, _slot in Etalon.verdict_table(res)]
     out_dir = os.path.join(proto.run_dir, "fig")
@@ -7470,20 +7520,20 @@ def t19(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
                          for k in Etalon.FAMILIES},
             "cyc_metrics": res["families"]["DK.CYC"]["metrics"],
             "lines": lines, "csv": csv_path, "png": png_path,
-            "summary": (f"счёт формул {res['score']:.1f}/100 ({res['overall']}) · "
-                        f"{res['n_tests']} тестов · "
-                        f"[{fam_summary}] · CSV+PNG готовы")}
+            "summary": (f"the formula score {res['score']:.1f}/100 ({res['overall']}) · "
+                        f"{res['n_tests']} tests · "
+                        f"[{fam_summary}] · CSV+PNG ready")}
 
 
-@task(20, "ГОДОГРАФ", ["fast"],
-      "HODO: Bunkers RM/LM, SRH(0–1/0–3/0–6), EHI, годограф ASCII + PNG, пороги SPC")
+@task(20, "HODOGRAPH", ["fast"],
+      "HODO: Bunkers RM/LM, SRH(0–1/0–3/0–6), EHI, hodograph ASCII + PNG, thresholds SPC")
 def t20(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T20: годограф и штормовые движения — операционные формулы Bunkers 2000
-    (RM/LM), SRH Davies-Jones 1990, EHI; три пресета классов штормов
-    (суперячейка / тропический / прямой холодный фронт), проверка против
-    документированных порогов практики SPC (SRH 100–150, EHI 1/2),
-    ASCII-годограф и PNG в run-dir; мост в GRAD (CAPE → EHI)."""
-    prog_begin("HODO: годографы и Bunkers")
+    """T20: hodograph and storm motions — operational formulas Bunkers 2000
+    (RM/LM), SRH Davies-Jones 1990, EHI; three presets of storm classes
+    (supercell / tropical / straight cold front), checks against
+    documented practice thresholds SPC (SRH 100–150, EHI 1/2),
+    ASCII-hodograph and PNG in run-dir; bridge into GRAD (CAPE → EHI)."""
+    prog_begin("HODO: hodographs and Bunkers")
     out_dir = os.path.join(proto.run_dir, "fig")
     os.makedirs(out_dir, exist_ok=True)
     presets = {}
@@ -7504,27 +7554,27 @@ def t20(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             "bunkers_trace": cl["bunkers"]["trace"],
             "chart": Hodo.chart_lines(cl),
             "png": png_path,
-            "summary": (f"классика: RM {cl['bunkers']['rm'][0]:.1f}/{cl['bunkers']['rm'][1]:.1f} "
-                        f"м/с · SRH(0–1) {cl['srh_1km']:.0f} · EHI {cl['ehi']:.2f} · "
-                        f"3 пресета · PNG готов")}
+            "summary": (f"classic: RM {cl['bunkers']['rm'][0]:.1f}/{cl['bunkers']['rm'][1]:.1f} "
+                        f"m/s · SRH(0–1) {cl['srh_1km']:.0f} · EHI {cl['ehi']:.2f} · "
+                        f"3 preset · PNG ready")}
 
 
 # ════════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════════
-# §11b НОВЫЕ ЗАДАЧИ T21..T25 — аудит, b-семейство, реестр, баланс, монитор.
+# §11b NEW TASKS T21..T25 — audit, b-family, registry, balance, monitor.
 # ════════════════════════════════════════════════════════════════════════
 
-@task(21, "ФИ-АУДИТ", ["fast"],
-      "PHI: независимая репликация монографии — φ-алгебра, дрейф, LES (C_s≡0)")
+@task(21, "PHI-AUDIT", ["fast"],
+      "PHI: independent replication of the monograph — φ-algebra, drift, LES (C_s≡0)")
 def t21(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T21: аудит φ-аттрактора — пересчёт всех формул прил. B/Г/Д с нуля.
+    """T21: audit φ-attractor — recomputation of all formulas of app. B/C/D from scratch.
 
-    Воспроизводится: φ-алгебра, спектр Фибоначчи, RG-мультипликатор,
-    тождество «прямое ↔ редуцированное», теоремы L17-1/2/3, backscatter,
-    контроль пайплайна, тест мод и цепочка (D.6b)→(D.8). Строки, где
-    публикация опровергнута, получают честный вердикт FAIL.
+    Reproduces: φ-algebra, Fibonacci spectrum, RG-multiplier,
+    identity "direct ↔ reduced", theorems L17-1/2/3, backscatter,
+    pipeline control, mode test and chain (D.6b)→(D.8). Rows where
+    the publication was refuted receive an honest verdict FAIL.
     """
-    prog_begin("PHI: репликация и аудит φ-аттрактора")
+    prog_begin("PHI: replication and audit φ-attractor")
     fam = EtalonPhi.family_phi(cfg.test_mode)
     prog_end()
     fails = [r["name"] for r in fam["rows"] if r["verdict"] == "FAIL"]
@@ -7532,43 +7582,43 @@ def t21(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     return {"family": fam, "n_fail": fam["n_fail"],
             "n_refut": fam.get("n_refut", 0),
             "failed": fails, "refuted": refs,
-            "summary": (f"φ-аудит: счёт {fam['score']:.0f}/100 · "
+            "summary": (f"φ-audit: score {fam['score']:.0f}/100 · "
                         f"PASS {fam['n_pass']} · MARG {fam['n_marg']} · "
                         f"REFUTED {fam.get('n_refut', 0)} · "
                         f"FAIL {fam['n_fail']}"
-                        + (f" · опровергнуто: {'; '.join(refs)}" if refs else ""))}
+                        + (f" · refuted: {'; '.join(refs)}" if refs else ""))}
 
 
-@task(22, "b-СЕМЕЙСТВО", ["fast"],
-      "REG: β_b, x*(b), η_b против реальных данных p5 + балансы и сходимость")
+@task(22, "b-FAMILY", ["fast"],
+      "REG: β_b, x*(b), η_b against real data p5 + balances and convergence")
 def t22(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T22: b-семейство гипердиссипации против запиненных данных p5.
+    """T22: b-hyperdissipation family against pinned data p5.
 
-    β_b(b), x*(b), η_b пересчитываются из точной нормировки диссипации и
-    сопоставляются с results/p5_regularity.json (SHA-256 зафиксирован);
-    дополнительно проверяются балансы энергии/энстрофии, остаток
-    div-free и сходимость 48³ → 96³.
+    β_b(b), x*(b), η_b are recomputed from the exact dissipation normalization and
+    compared with results/p5_regularity.json (SHA-256 fixed);
+    energy/enstrophy balances, the residual
+    div-free and convergence are additionally checked 48³ → 96³.
     """
-    prog_begin("REG: b-семейство против данных p5")
+    prog_begin("REG: b-family against data p5")
     fam = EtalonPhi.family_reg(cfg.test_mode)
     prog_end()
     worst = max((r["rel_err"] or 0.0) for r in fam["rows"])
     return {"family": fam, "n_fail": fam["n_fail"],
-            "summary": (f"b-семейство: счёт {fam['score']:.0f}/100 · "
-                        f"худшая отн. ошибка {worst * 100:.2e}% · "
+            "summary": (f"b-family: score {fam['score']:.0f}/100 · "
+                        f"the worst rel. error {worst * 100:.2e}% · "
                         f"PASS {fam['n_pass']} · FAIL {fam['n_fail']}")}
 
 
-@task(23, "АУДИТ-РЕЕСТР", ["fast"],
-      "AUDIT: цепочка хранения SHA-256, провенанс, заземлённость, экспорт")
+@task(23, "AUDIT-REGISTRY", ["fast"],
+      "AUDIT: storage chain SHA-256, provenance, grounding, export")
 def t23(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T23: жёсткий аудит — реестр утверждений с проверяемой цепочкой хранения.
+    """T23: strict audit — a registry of claims with a verifiable storage chain.
 
-    Каждое утверждение обязано иметь источник и реальные данные; утверждение
-    без провенанса автоматически повышается до CRITICAL. Реестр защищён
-    цепочкой SHA-256: любая правка записи ломает цепочку.
+    Every claim must have a source and real data; a claim
+    without provenance is automatically escalated to CRITICAL. The registry is protected
+    by a chain SHA-256: any edit of an entry breaks the chain.
     """
-    prog_begin("AUDIT: реестр утверждений")
+    prog_begin("AUDIT: claim registry")
     audit = Audit(cfg.test_mode)
     for fam_key in ("DK.PHI", "DK.REG"):
         fam = (EtalonPhi.family_phi(cfg.test_mode) if fam_key == "DK.PHI"
@@ -7605,28 +7655,27 @@ def t23(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
             "counts": audit.counts(),
             "grounding": audit.grounding(), "provenance": audit.provenance(),
             "jsonl": jl, "csv": csv_path, "manifest": mf,
-            "summary": (f"аудит: {len(audit.entries)} утверждений · "
-                        f"цепочка {'цела' if ok_chain else 'РАЗОРВАНА'} · "
-                        f"провенанс {audit.provenance() * 100:.0f}% · "
-                        f"заземлено {audit.grounding() * 100:.0f}%")}
+            "summary": (f"audit: {len(audit.entries)} claims · "
+                        f"chain {'intact' if ok_chain else 'BROKEN'} · "
+                        f"provenance {audit.provenance() * 100:.0f}% · "
+                        f"grounded {audit.grounding() * 100:.0f}%")}
 
 
-@task(24, "БАЛАНС", ["fast"],
-      "BALANS: взвешенный счёт, энтропия доказательств, заземлённость, Фишер")
+@task(24, "BALANCE", ["fast"],
+      "BALANS: weighted score, evidence entropy, grounding, Fisher")
 def t24(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T24: система оценки и баланса — счёт, равномерность, заземлённость.
+    """T24: scoring and balance system — score, evenness, grounding.
 
-    Дополнительно: объединение независимых p-значений методом Фишера и
-    доверительный интервал Уилсона для долей. Проверяется, что лаборатория
-    не «слепнет» в одну сторону (перекос доказательств штрафуется).
+    Additionally: combination of independent p-values by Fisher's method and
+    the Wilson confidence interval for proportions. Checked: the laboratory
+    does not "go blind" in one direction (evidence skew is penalized).
     """
-    prog_begin("BALANS: оценка и баланс доказательств")
-    fams = {k: EtalonPhi.family_phi(cfg.test_mode) if k == "DK.PHI"
-            else EtalonPhi.family_reg(cfg.test_mode) if k == "DK.REG"
-            else getattr(Etalon, {"DK.TURB": "family_turb", "DK.CYC": "family_cyc",
-                                   "DK.TOR": "family_tor", "DK.GRAD": "family_grad",
-                                   "DK.SPC": "family_spc",
-                                   "DK.RADAR": "family_radar"}[k])()
+    prog_begin("BALANS: scoring and balance of evidence")
+    fams = {k: getattr(Etalon, {"DK.PHI": "family_phi", "DK.REG": "family_reg",
+                                "DK.TURB": "family_turb", "DK.CYC": "family_cyc",
+                                "DK.TOR": "family_tor", "DK.GRAD": "family_grad",
+                                "DK.SPC": "family_spc",
+                                "DK.RADAR": "family_radar"}[k])(cfg.test_mode)
             for k in Etalon.FAMILIES}
     audit = Audit(cfg.test_mode)
     for k, f in fams.items():
@@ -7647,26 +7696,26 @@ def t24(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     lines = Balans.report(res, ui)
     prog_end()
     return {"assessment": res, "lines": lines,
-            "summary": (f"баланс: счёт {res['score']:.1f}/100 · "
-                        f"{res['verdict']} · энтропия {res['entropy']:.3f} · "
-                        f"заземлено {res['grounding'] * 100:.0f}% · "
-                        f"Фишер p={res['fisher'].get('p', float('nan')):.3g}")}
+            "summary": (f"balance: score {res['score']:.1f}/100 · "
+                        f"{res['verdict']} · entropy {res['entropy']:.3f} · "
+                        f"grounded {res['grounding'] * 100:.0f}% · "
+                        f"Fisher p={res['fisher'].get('p', float('nan')):.3g}")}
 
 
-@task(25, "МОНИТОР", ["fast"],
-      "MONITOR + PROGRESS: живая доска состояния, прогресс-бар, JSONL-журнал")
+@task(25, "MONITOR", ["fast"],
+      "MONITOR + PROGRESS: live state board, progress bar, JSONL-log")
 def t25(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
-    """T25: монитор состояния и прогресс-бар — проверка работоспособности.
+    """T25: state monitor and progress bar — liveness check.
 
-    Прогоняется имитация многостадийного прогона: монитор пишет
-    monitor.jsonl, прогресс-бар обновляется, RSS читается честно.
+    A multi-stage run simulation is exercised: the monitor writes
+    monitor.jsonl, the progress bar updates, RSS read honestly.
     """
-    prog_begin("MONITOR: доска состояния и прогресс-бар")
+    prog_begin("MONITOR: state board and progress bar")
     mon = Monitor(os.path.join(proto.run_dir, "monitor.jsonl"))
-    bar = Progress(5, "монитор", ui=ui, enabled=False)
-    for i, stage in enumerate(("инициализация", "фильтрация", "LES-процедура",
-                               "сверка", "экспорт"), start=1):
-        mon.begin(stage, f"стадия {i}/5")
+    bar = Progress(5, "monitor", ui=ui, enabled=False)
+    for i, stage in enumerate(("initialization", "filtering", "LES-procedure",
+                               "cross-check", "export"), start=1):
+        mon.begin(stage, f"stage {i}/5")
         bar.update(i, stage=stage)
         mon.update(i / 5.0, stage)
     board = mon.render(ui)
@@ -7675,36 +7724,36 @@ def t25(cfg: Kurs, ui: Palitra, proto: Protokol) -> Dict[str, Any]:
     prog_end()
     return {"snapshot": snap, "board": board,
             "journal": os.path.join(proto.run_dir, "monitor.jsonl"),
-            "summary": (f"монитор: стадий 5 · событий {snap['n_events']} · "
-                        f"прогресс-бар отработал · RSS "
-                        f"{snap['rss_mb']:.1f} МБ" if snap["rss_mb"] else
-                        f"монитор: стадий 5 · событий {snap['n_events']} · "
-                        f"прогресс-бар отработал")}
+            "summary": (f"monitor: stages 5 · events {snap['n_events']} · "
+                        f"the progress bar worked · RSS "
+                        f"{snap['rss_mb']:.1f} MB" if snap["rss_mb"] else
+                        f"monitor: stages 5 · events {snap['n_events']} · "
+                        f"the progress bar worked")}
 
 # ════════════════════════════════════════════════════════════════════════
-# §12 KONTROL — самопроверка V1..V26 в двух режимах: NORM и HARD.
+# §12 KONTROL — self-test V1..V26 in two modes: NORM and HARD.
 #
-#     Режимы:
-#       NORM — стандартные пороги из реестра VERIFICA, умеренные выборки;
-#       HARD — ужесточённые пороги (коэффициент hard_factor), расширенные
-#              выборки, независимая перепроверка ключевых результатов
-#              ВТОРЫМ методом (например, сепарабельный фильтр ↔ прямая
-#              двумерная свёртка).
+#     Verification threshold registry with two tightening modes.:
+#       NORM — standard thresholds from the registry VERIFICA, moderate samples;
+#       HARD — tightened thresholds (factor hard_factor), extended
+#              samples, an independent recheck of key results
+#              by a SECOND method (e.g. a separable filter ↔ direct
+#              a 2D convolution).
 #
-#     Каждый гейт — численный, с задокументированным порогом. Гейт,
-#     который не может быть вычислен, честно падает, а не «пропускается».
+#     Each gate is numeric, with a documented threshold. Gate,
+#     that cannot be computed fails honestly, rather than being "skipped".
 # ════════════════════════════════════════════════════════════════════════
 
 class Kontrol:
-    """Самопроверка: каждый V — численный гейт с честным порогом."""
+    """independent check of the gate: Self-test V — each"""
 
     @staticmethod
     def all_checks(mode: str = Verifica.NORM, full: bool = False
                    ) -> List[Tuple[str, bool, str]]:
-        """Все гейты V1..V26 (+V13full); каждый — численный порог.
+        """All gates V1..V26 (+V13full); each is a numeric threshold.
 
-        mode — "norm" (стандарт) или "hard" (ужесточённые пороги VERIFICA).
-        full — включить расширенный (тяжёлый) гейт V13full.
+        mode — "norm" (standard) or "hard" (tightened thresholds VERIFICA).
+        full — include the extended (heavy) gate V13full.
         """
         out: List[Tuple[str, bool, str]] = []
 
@@ -7714,7 +7763,7 @@ class Kontrol:
         c = Tsifra.consts(60)
         err = abs(c["b"] * c["denom"] - Decimal(1))
         lim_v1 = Verifica.limit("kvant.v1_b", mode)
-        add("V1 b-тождество", err < Decimal(str(lim_v1)),
+        add("V1 b-identity", err < Decimal(str(lim_v1)),
             f"b·(4π+2√3)−1 = {err:.2e}")
         err2 = abs(Tsifra.sin_d(c["theta_b"], 50) - c["b"]) / c["b"]
         lim_v2 = Verifica.limit("kvant.v2_theta", mode)
@@ -7723,17 +7772,17 @@ class Kontrol:
         cs = Tsifra.master_cs(Decimal("1.5"), 60)
         err3 = abs(cs - Decimal("0.1732659558297")) / Decimal("0.1732659558297")
         lim_v3 = Verifica.limit("kvant.v3_master", mode)
-        add("V3 мастер: C_s(1.5)=0.17327", err3 < Decimal(str(lim_v3)),
-            f"отн. ошибка {float(err3):.2e} · Лилли Δ={float(abs(cs - Decimal('0.17326'))):.1e}")
+        add("V3 master: C_s(1.5)=0.17327", err3 < Decimal(str(lim_v3)),
+            f"rel. error {float(err3):.2e} · Lilly Δ={float(abs(cs - Decimal('0.17326'))):.1e}")
         ck_back = Tsifra.inverse_CK(cs, 60)
         err4 = abs(ck_back - Decimal("1.5"))
         lim_v4 = Verifica.limit("kvant.v4_inverse", mode)
-        add("V4 инверсия C_K", err4 < Decimal(str(lim_v4)),
+        add("V4 inversion C_K", err4 < Decimal(str(lim_v4)),
             f"|C_K−1.5| = {err4:.2e}")
         rows = Kvant.filter_table(1.5)
         worst_sg = max(abs(r["value"] / r["ref"] - 1.0) for r in rows[:2])
         worst_box = abs(rows[2]["value"] / rows[2]["ref"] - 1.0)
-        # DNS-якоря C_K (шаг 10): отклонение мастер-конвенции от центров
+        # DNS-anchors C_K (step 10): the master-convention deviation from the centers
         dev_dns = max(abs(1.5 - 1.62) / 1.62, abs(1.5 - 1.58) / 1.58)
         lim_dns = Verifica.limit("turb.dns_rel", mode)
         lim_dns_m = Verifica.limit("turb.dns_rel_marginal", mode)
@@ -7741,32 +7790,32 @@ class Kontrol:
                        "MARGINAL" if dev_dns <= lim_dns_m else "FAIL")
         lim_sg = Verifica.limit("volna.v5_filters", mode)
         lim_box = Verifica.limit("kvant.v5_box", mode)
-        add("V5 фильтры + DNS-якоря C_K",
+        add("V5 filters + DNS-anchors C_K",
             worst_sg < lim_sg and worst_box < lim_box and dns_verdict != "FAIL",
-            f"срез/гаусс worst={worst_sg:.1e} · прямоуг. Δ={worst_box*100:.1f}% · "
-            f"DNS-отклонение C_K={dev_dns*100:.1f}% ({dns_verdict}, допуск {lim_dns*100:.0f}%)")
+            f"sharp/gaussian worst={worst_sg:.1e} · box Δ={worst_box*100:.1f}% · "
+            f"DNS-deviation C_K={dev_dns*100:.1f}% ({dns_verdict}, tolerance {lim_dns*100:.0f}%)")
         resid = Volna.check_pao_normalization(1.5)
         lim_v6 = Verifica.limit("volna.v6_pao", mode)
-        add("V6 Пао: 2ν∫k²E=ε", resid < lim_v6, f"невязка {resid:.2e}")
+        add("V6 Pao: 2ν∫k²E=ε", resid < lim_v6, f"residual {resid:.2e}")
         hs = Volna.heisenberg_solve(0.4838, n=1500, iters=120)
         sl_lo, sl_hi = Verifica.limit("volna.v7_slope", mode)
         lim_ck7 = Verifica.limit("volna.v7_ck", mode)
         lim_conv = Verifica.limit("volna.v7_conv", mode)
-        # сходимость гейтится флагом решателя (ранний выход по rtol=1e-6):
-        # ужесточать err ниже rtol бессмысленно — решатель там и останавливается
+        # convergence is gated by the solver flag (early exit on rtol=1e-6):
+        # tightening err below rtol is meaningless — the solver stops right there
         ok7 = (sl_lo < hs["slope_visc"] < sl_hi
                and abs(hs["C_K_pred"] - 1.4997) < lim_ck7
                and hs["converged"] and hs["final_err"] <= hs["rtol"] * 1.5)
-        add("V7 Гейзенберг: −7.00 хвост, C_K(α), сходимость", ok7,
-            f"наклон {hs['slope_visc']:.2f} · C_K(α)={hs['C_K_pred']:.4f} · "
-            f"ит {hs['iters_used']}/{hs['iters_max']} · err={hs['final_err']:.1e} "
+        add("V7 Heisenberg: −7.00 tail, C_K(α), convergence", ok7,
+            f"slope {hs['slope_visc']:.2f} · C_K(α)={hs['C_K_pred']:.4f} · "
+            f"it {hs['iters_used']}/{hs['iters_max']} · err={hs['final_err']:.1e} "
             f"(rtol={lim_conv:.0e})")
         b1 = Volna.hyper_beta_b(1.0)
         x1 = Volna.hyper_xstar(1.0)
         lim_b8 = Verifica.limit("volna.v8_beta", mode)
         lim_x8 = Verifica.limit("volna.v8_xstar", mode)
         ok8 = abs(b1 / 2.8948 - 1) < lim_b8 and abs(x1 / 0.2399 - 1) < lim_x8
-        add("V8 гипер: β_b(1), x*(1)", ok8, f"β={b1:.4f} · x*={x1:.4f}")
+        add("V8 hyper: β_b(1), x*(1)", ok8, f"β={b1:.4f} · x*={x1:.4f}")
         rng = random.Random(7)
         sb, cb = float(c["b"]), float(c["cos_theta_b"])
         worst9 = 0.0
@@ -7783,7 +7832,7 @@ class Kontrol:
             ub = tuple(up[i] + cb * ut[i] + sb * cr[i] for i in range(3))
             worst9 = max(worst9, abs(sum(x * x for x in ub) / sum(x * x for x in u) - 1.0))
         lim_v9 = Verifica.limit("kvant.v9_rotation", mode)
-        add("V9 нейтральность поворота", worst9 < lim_v9, f"дрейф {worst9:.2e}")
+        add("V9 rotation neutrality", worst9 < lim_v9, f"drift {worst9:.2e}")
         v50 = Vikhr.lamb_oseen(1.0, 80.0, 50.0)
         v100 = Vikhr.lamb_oseen(1.0, 80.0, 100.0)
         err10 = abs((v100 * 100.0) / (v50 * 50.0) - 1.0)
@@ -7793,8 +7842,8 @@ class Kontrol:
         lim_rank = Verifica.limit("vikhr.v10_rankine", mode)
         ok10 = (err10 < lim_asym and abs(v_in - 80.0) < 1e-9
                 and abs(v_out - v_in) < lim_rank)
-        add("V10 вихри: асимптотики", ok10,
-            f"дальнее 1/r Δ={err10:.1e} · стык Ренкина {abs(v_out - v_in):.1e}")
+        add("V10 vortices: asymptotics", ok10,
+            f"far field 1/r Δ={err10:.1e} · Rankine junction {abs(v_out - v_in):.1e}")
         vt1 = Grad.vt_terminal(0.01)
         mono = Grad.vt_terminal(0.02) > vt1
         w50 = Grad.w_max(500.0)
@@ -7803,8 +7852,8 @@ class Kontrol:
         ok11 = (vt_lo <= vt1 <= vt_hi and mono
                 and abs(w50 - math.sqrt(1000.0)) < 1e-9
                 and abs(w50e - math.sqrt(500.0)) < 1e-9)
-        add("V11 град: v_t(1см)≈14, w_max, w_eff", ok11,
-            f"v_t(1см)={vt1:.2f} м/с [{vt_lo:.0f}..{vt_hi:.0f}] · "
+        add("V11 hail: v_t(1cm)≈14, w_max, w_eff", ok11,
+            f"v_t(1cm)={vt1:.2f} m/s [{vt_lo:.0f}..{vt_hi:.0f}] · "
             f"w_parcel={w50:.1f} · w_eff={w50e:.1f}")
         cv = Canvas(48, 24, 1)
         cv.line(0, 0, 47, 23, 2)
@@ -7828,10 +7877,10 @@ class Kontrol:
             worst13kd = max(r["kd_dev_pct"] for r in tab13 if r["kd_dev_pct"] is not None)
             lim_v13 = Verifica.limit("volna.v13_xdev", mode)
             lim_kd = Verifica.limit("volna.kd_eta_rel", mode)
-            add("V13full гипер: тренд x*(b) ≤ 10%, k_d·η_b против p5",
+            add("V13full hyper: trend x*(b) ≤ 10%, k_d·η_b against p5",
                 worst13 < lim_v13 and worst13kd < lim_kd * 100.0,
                 f"worst Δx* = {worst13:.1f}% · worst Δ(k_d·η_b) = {worst13kd:.1f}% "
-                f"(допуск {lim_kd * 100:.0f}%)")
+                f"(tolerance {lim_kd * 100:.0f}%)")
         t11k = Zond.isa_T(11000.0)
         p11k = Zond.isa_p(11000.0)
         lcl = Zond.lcl_height(25.0, 20.0)
@@ -7840,13 +7889,13 @@ class Kontrol:
         a1 = Zond.ascent(30.0, 21.0, env_lapse=0.0082, z_top_m=15000.0, dz_m=100.0)
         a_isa = Zond.ascent(15.0, 10.0, env_lapse=0.0065, z_top_m=15000.0, dz_m=100.0)
         w_ok = abs(a1["w_max_ms"] - math.sqrt(2.0 * a1["cape"])) < 1e-9
-        add("V14 ZOND: МСА 216.65 К/22632 Па, LCL=125ΔT, e_s(0°C)=611, МСА→CAPE≈0",
+        add("V14 ZOND: ISA 216.65 K/22632 Pa, LCL=125ΔT, e_s(0°C)=611, K/m up to the tropopause→CAPE≈0",
             abs(t11k - 216.65) < 0.01 and abs(p11k / 22632.0 - 1.0) < 0.01
             and abs(lcl - 625.0) < 1.0 and abs(es0 - 611.0) < 3.0
             and abs(es15 - 1705.0) < 10.0 and w_ok and a_isa["cape"] < 50.0
             and 300.0 < a1["cape"] < 6000.0,
-            f"T(11км)={t11k:.2f} · p(11км)={p11k:.0f} Па · LCL={lcl:.0f} м · "
-            f"CAPE(МСА)={a_isa['cape']:.0f} · CAPE(конв)={a1['cape']:.0f} · w={a1['w_max_ms']:.1f}")
+            f"T(11km)={t11k:.2f} · p(11km)={p11k:.0f} Pa · LCL={lcl:.0f} m · "
+            f"CAPE(ISA)={a_isa['cape']:.0f} · CAPE(conv)={a1['cape']:.0f} · w={a1['w_max_ms']:.1f}")
         sit = Karta.SITUATIONS["atlantika"]
         p_c = Karta.pressure(sit, 62.0, 12.0)
         p_a = Karta.pressure(sit, 48.0, 25.0)
@@ -7861,10 +7910,10 @@ class Kontrol:
                 png_ok = os.path.getsize(fp) > 200
         except Exception:
             png_ok = False
-        add("V15 KARTA: Ц<фон<А, u_g конечна, PNG",
+        add("V15 KARTA: L<background<H, u_g finite, PNG",
             p_c < p_far < p_a and (g["speed"] is not None) and 5.0 < g["speed"] < 100.0 and png_ok,
-            f"Ц {p_c/100:.0f} гПа · фон {p_far/100:.0f} · А {p_a/100:.0f} · "
-            f"|u_g|={g['speed']:.1f} м/с · png={png_ok}")
+            f"L {p_c/100:.0f} hPa · background {p_far/100:.0f} · H {p_a/100:.0f} · "
+            f"|u_g|={g['speed']:.1f} m/s · png={png_ok}")
         base = {"cape": 2000.0, "z": 3000.0, "shear": 20.0, "t": 24.0, "rh": 50.0}
         e1 = Prognoz.ensemble(base, 48, 42)
         e2 = Prognoz.ensemble(base, 48, 42)
@@ -7873,7 +7922,7 @@ class Kontrol:
         repro = d1s == d2s
         ord_ok = e1["d10"] <= e1["d50"] <= e1["d90"]
         br_ok = all(0.0 <= rec["brier"] <= 1.0 for rec in e1["probs"].values())
-        add("V16 PROGNOZ: seed-воспроизводимость, P10≤P50≤P90, Brier∈[0,1]",
+        add("V16 PROGNOZ: seed-reproducibility, P10≤P50≤P90, Brier∈[0,1]",
             repro and ord_ok and br_ok,
             f"repro={repro} · P10/P50/P90={e1['d10']:.2f}/{e1['d50']:.2f}/{e1['d90']:.2f} · "
             f"Brier max={max(r['brier'] for r in e1['probs'].values()):.3f}")
@@ -7882,32 +7931,32 @@ class Kontrol:
         s70 = Vikhr.saffir_simpson(70.0)
         s32 = Vikhr.saffir_simpson(32.0)
         ef_seq = [Vikhr.ef_scale(v) for v in (20, 35, 45, 55, 70, 95)]
-        ef_mono = ef_seq == ["ниже EF0", "EF0", "EF1", "EF2", "EF3", "EF5"]
-        add("V17 ATLAS: каталог ≥10, Саффир 33→C1/70→C5, EF-пороги",
+        ef_mono = ef_seq == ["below EF0", "EF0", "EF1", "EF2", "EF3", "EF5"]
+        add("V17 ATLAS: catalog ≥10, Saffir 33→C1/70→C5, EF-thresholds",
             len(cat) >= 10 and s33 == "C1" and s70 == "C5" and s32.startswith("TS") and ef_mono,
-            f"каталог {len(cat)} · {s32}→32, {s33}→33, {s70}→70 · EF-цепь {len(set(ef_seq))} ступеней")
+            f"catalog {len(cat)} · {s32}→32, {s33}→33, {s70}→70 · EF-chain {len(set(ef_seq))} steps")
         z1 = Luch.z_from_r(1.0)
         d200 = Luch.dbz(200.0)
         r40 = Luch.r_from_dbz(40.0)
         lim_z1 = Verifica.limit("radar.z1", mode)
         lim_d200 = Verifica.limit("radar.dbz200", mode)
         lim_r40 = Verifica.limit("radar.r40", mode)
-        add("V18 LUCH: Z(1мм/ч)=200, dBZ(200)=23.01, R(40dBZ)≈11.5",
+        add("V18 LUCH: Z(1mm/h)=200, dBZ(200)=23.01, R(40dBZ)≈11.5",
             abs(z1 - 200.0) < lim_z1 and abs(d200 - 23.0103) < lim_d200
             and abs(r40 - 11.53) < lim_r40,
-            f"Z(1)={z1:.1f} · dBZ(200)={d200:.4f} · R(40)={r40:.1f} мм/ч")
-        res = Etalon.run_all()
+            f"Z(1)={z1:.1f} · dBZ(200)={d200:.4f} · R(40)={r40:.1f} mm/h")
+        res = Etalon.run_all(mode)
         cyc = res["families"]["DK.CYC"]["metrics"]
         rlog_min = Verifica.limit("cyc.r_log", mode)
         score_min = Verifica.limit("audit.score_min", mode)
         ok19 = (res["score"] >= score_min and res["overall"] != "FAIL"
                 and cyc["mape_gradient_pct"] < 12.0
                 and cyc["log_r_gradient"] > rlog_min)
-        add("V19 ETALON: счёт≥score_min, без FAIL, MAPE(CYC)<12%, r(log)>cyc.r_log",
+        add("V19 ETALON: score≥score_min, tightening factor for the FAIL, MAPE(CYC)<12%, r(log)>cyc.r_log",
             ok19,
-            f"счёт {res['score']:.1f}/100 · вердикт {res['overall']} · "
+            f"score {res['score']:.1f}/100 · the verdict {res['overall']} · "
             f"MAPE(CYC) {cyc['mape_gradient_pct']:.1f}% · "
-            f"r(log) {cyc['log_r_gradient']:.2f} · тестов {res['n_tests']}")
+            f"r(log) {cyc['log_r_gradient']:.2f} · tests {res['n_tests']}")
         bkc = Hodo.bunkers(Hodo.PRESETS["classic"]["layers"])
         uv_layers = Hodo.layer_uv(Hodo.PRESETS["classic"]["layers"])
         rm = bkc["rm"]; mu, mv = bkc["mean"]
@@ -7926,22 +7975,22 @@ class Kontrol:
         ok20 = (ok_dev and srh_rm >= srh_mean - 1e-9 and abs(e - 2.5) < 1e-9
                 and trop["srh_1km"] < max(srh_rm, Hodo.srh(uv_layers, rm, 0.0, 1.0))
                 and abs(cold["srh_1km"]) < 60.0)
-        add("V20 HODO: Bunkers |отклонение|=7.5⟂сдвиг, SRH(RM)≥SRH(mean), EHI-тождество",
+        add("V20 HODO: Bunkers |deviation|=7.5⟂shear, SRH(RM)≥SRH(mean), EHI-identity",
             ok20,
-            f"|D|={dev_mag:.3f} м/с · cos={cos_par:.4f} · "
+            f"|D|={dev_mag:.3f} m/s · cos={cos_par:.4f} · "
             f"SRH(RM) {srh_rm:.0f} vs SRH(mean) {srh_mean:.0f} · EHI={e:.2f} · "
-            f"тропик SRH {trop['srh_1km']:.0f} · прямой {cold['srh_1km']:.0f}")
+            f"tropics SRH {trop['srh_1km']:.0f} · straight {cold['srh_1km']:.0f}")
 
-        # ── V21..V26: новые гейты (аудит, баланс, режимы) ───────────
+        # ── V21..V26: new gates (audit, balance, modes) ───────────
         alg_max = Phi.algebra_max()
         fib = Phi.fib_spectrum()
         ok21 = (alg_max < Verifica.limit("phi.alg", mode)
                 and fib["max_dev"] < Verifica.limit("phi.mu", mode)
                 and fib["binet_violations"] == 0)
-        add("V21 φ-алгебра и спектр Фибоначчи",
+        add("V21 φ-algebra and Fibonacci spectrum",
             ok21,
-            f"остаток {alg_max:.2e} · max|μ−φ|={fib['max_dev']:.2e} · "
-            f"нарушений Бине {fib['binet_violations']}")
+            f"residual {alg_max:.2e} · max|μ−φ|={fib['max_dev']:.2e} · "
+            f"Binet violations {fib['binet_violations']}")
 
         sym = [g for g, _, _ in Phi.TABLE2 if g[0] == g[1]]
         asym = [g for g, _, _ in Phi.TABLE2 if g[0] != g[1]]
@@ -7966,10 +8015,10 @@ class Kontrol:
         ok22 = (cs0 < Verifica.limit("phi.cs0", mode)
                 and neg == int(Verifica.limit("phi.csneg", mode))
                 and cs2_ctl >= Verifica.limit("phi.csctl", mode))
-        add("V22 LES-процедура: C_s≡0 на симметричных, backscatter, контроль",
+        add("V22 LES-procedure: C_s≡0 on symmetric, backscatter, control",
             ok22,
             f"max|C_s²|={cs0:.2e} · backscatter {neg}/{tot} · "
-            f"контроль C_s={math.sqrt(cs2_ctl):.6f}")
+            f"control C_s={math.sqrt(cs2_ctl):.6f}")
 
         worst_beta = 0.0
         worst_x = 0.0
@@ -7984,7 +8033,7 @@ class Kontrol:
         ok23 = (worst_beta < Verifica.limit("reg.beta_rel", mode)
                 and worst_x < Verifica.limit("reg.xstar_rel", mode)
                 and worst_eta < Verifica.limit("reg.eta_rel", mode))
-        add("V23 b-семейство: β_b, x*(b), η_b воспроизводятся машинно",
+        add("V23 b-family: β_b, x*(b), η_b are reproduced machine-exactly",
             ok23,
             f"β {worst_beta:.2e} · x* {worst_x:.2e} · η {worst_eta:.2e}")
 
@@ -8008,27 +8057,27 @@ class Kontrol:
         prov = audit.provenance()
         ok24 = (chain_ok and prov >= Verifica.limit("audit.provenance_min", mode)
                 and audit.grounding() >= Verifica.limit("audit.grounding_min", mode))
-        add("V24 AUDIT: цепочка цела, провенанс и заземлённость",
+        add("V24 AUDIT: chain intact, provenance and grounding",
             ok24,
-            f"цепочка {'цела' if chain_ok else f'разорвана @{broken}'} · "
-            f"провенанс {prov * 100:.0f}% · заземлено {audit.grounding() * 100:.0f}% · "
-            f"утверждений {len(audit.entries)}")
+            f"chain {'intact' if chain_ok else f'broken @{broken}'} · "
+            f"provenance {prov * 100:.0f}% · grounded {audit.grounding() * 100:.0f}% · "
+            f"claims {len(audit.entries)}")
 
-        fams = {k: (EtalonPhi.family_phi(mode) if k == "DK.PHI"
-                    else EtalonPhi.family_reg(mode) if k == "DK.REG"
-                    else getattr(Etalon, {"DK.TURB": "family_turb",
-                                           "DK.CYC": "family_cyc",
-                                           "DK.TOR": "family_tor",
-                                           "DK.GRAD": "family_grad",
-                                           "DK.SPC": "family_spc",
-                                           "DK.RADAR": "family_radar"}[k])())
+        fams = {k: getattr(Etalon, {"DK.PHI": "family_phi",
+                                    "DK.REG": "family_reg",
+                                    "DK.TURB": "family_turb",
+                                    "DK.CYC": "family_cyc",
+                                    "DK.TOR": "family_tor",
+                                    "DK.GRAD": "family_grad",
+                                    "DK.SPC": "family_spc",
+                                    "DK.RADAR": "family_radar"}[k])(mode)
                 for k in Etalon.FAMILIES}
         bal = Balans.assess(fams, audit, mode)
         ok25 = (bal["entropy"] >= Verifica.limit("balance.entropy_min", mode)
                 and bal["score"] >= Verifica.limit("audit.score_min", mode))
-        add("V25 BALANS: баланс доказательств и интегральный счёт", ok25,
-            f"счёт {bal['score']:.1f}/100 · энтропия {bal['entropy']:.3f} · "
-            f"Фишер p={bal['fisher'].get('p', float('nan')):.3g}")
+        add("V25 BALANS: evidence balance and integral score", ok25,
+            f"score {bal['score']:.1f}/100 · entropy {bal['entropy']:.3f} · "
+            f"Fisher p={bal['fisher'].get('p', float('nan')):.3g}")
 
         mon_ok = False
         try:
@@ -8036,44 +8085,44 @@ class Kontrol:
             with tempfile.TemporaryDirectory() as td:
                 mp = os.path.join(td, "monitor.jsonl")
                 mon = Monitor(mp)
-                mon.begin("гейт", "V26")
+                mon.begin("gate", "V26")
                 mon.update(0.5)
-                mon.note("проверка")
+                mon.note("check")
                 mon.close()
                 with open(mp, encoding="utf-8") as fh:
                     lines = [json.loads(x) for x in fh if x.strip()]
                 mon_ok = len(lines) >= 2 and lines[0]["kind"] == "begin"
         except Exception:
             mon_ok = False
-        bar = Progress(3, "гейт", enabled=False)
+        bar = Progress(3, "gate", enabled=False)
         bar.update(1); bar.update(2); bar.update(3)
-        add("V26 MONITOR + PROGRESS: журнал событий и прогресс-бар", mon_ok,
-            f"журнал {'валиден' if mon_ok else 'НЕ ВАЛИДЕН'} · "
-            f"прогресс-бар отработал 3/3")
+        add("V26 MONITOR + PROGRESS: event log and progress bar", mon_ok,
+            f"log {'valid' if mon_ok else 'NOT VALID'} · "
+            f"the progress bar worked 3/3")
         return out
 
 
 def zlib_crc_ref(data: bytes) -> int:
-    """Референсный CRC32 (stdlib zlib) — независимая проверка гейта V12."""
+    """which is why the profile is standard CRC32 (stdlib zlib) — Reference V12."""
     import zlib
     return zlib.crc32(data) & 0xFFFFFFFF
 
 # ════════════════════════════════════════════════════════════════════════
-# §13 ДВИЖОК ПРОГОНОВ — исполнение реестра, two-pass, dry-run, ETA,
-#    ПРОГРЕСС-БАР и МОНИТОР состояния.
+# §13 RUN ENGINE — execution of the registry, two-pass, dry-run, ETA,
+#    PROGRESS BAR and state MONITOR.
 # ════════════════════════════════════════════════════════════════════════
 
 class RunEngine:
-    """Каскадный диспетчер задач с прогресс-баром и монитором."""
+    """Cascade task dispatcher with a progress bar and monitor."""
 
     _seq = 0
 
     def __init__(self, cfg: Kurs, ui: Palitra):
-        """Run-dir run-ГГГГММДД-ЧЧMMSS-<pid>-<N>-p{prec} + Protokol + lock-путь.
+        """Run-dir run-YYYYMMDD-HHMMSS-<pid>-<N>-p{prec} + Protokol + lock-path.
 
-        PID и порядковый номер делают каталог уникальным: два запуска в одну
-        секунду — даже из одного процесса — не делят один .flock, ложный
-        «другой прогон держит lock» исключён по построению.
+        PID and the ordinal number make the catalog unique: two runs within the same
+        second — even from one process — do not share a .flock, false
+        «another run holds lock» excluded by construction.
         """
         RunEngine._seq += 1
         self.cfg = cfg
@@ -8096,7 +8145,7 @@ class RunEngine:
 
     @staticmethod
     def _pid_alive(pid: int) -> bool:
-        """Жив ли процесс с данным PID (сигнал 0 без доставки)."""
+        """Is the process with the given PID (signal 0 without delivery)."""
         if pid <= 0:
             return False
         if pid == os.getpid():
@@ -8112,7 +8161,7 @@ class RunEngine:
             return False
 
     def _lock_holder_pid(self) -> Optional[int]:
-        """PID владельца по последней строке lock-файла (если читается)."""
+        """PID owner by the last line lock-of the file (if readable)."""
         try:
             with open(self.lock_path, encoding="utf-8") as fh:
                 lines = [x.strip() for x in fh if x.strip()]
@@ -8123,46 +8172,46 @@ class RunEngine:
             return None
 
     def _lock_conflict_note(self) -> str:
-        """Понятная диагностика: кто держит lock и что с этим делать."""
+        """Understandable diagnostics: who holds lock and what to do about it."""
         pid = self._lock_holder_pid()
         if pid == os.getpid():
-            return ("lock держит этот же процесс — повторный захват "
-                    "внутри одного прогона")
+            return ("lock is held by this very process — re-acquisition "
+                    "within a single run")
         if pid is not None:
-            return (f"живой прогон PID {pid} держит lock — дождитесь "
-                    f"завершения или снимите его: kill {pid}")
-        return ("живой владелец lock не опознан — дождитесь прогона "
-                "или удалите .flock в run-каталоге")
+            return (f"a live run PID {pid} holds lock — wait for "
+                    f"it to finish or kill it: kill {pid}")
+        return ("a live owner lock unrecognized — wait for the run "
+                "or delete .flock in run-catalog")
 
     def acquire_lock(self) -> bool:
-        """Неблокирующий flock с самолечением, подробности в self.lock_note.
+        """Non-blocking flock with self-healing, details in self.lock_note.
 
-        EWOULDBLOCK — живой владелец: отказ с именем PID и подсказкой.
-        Мёртвый владелец (обрыв прогона, suspend) — lock протух,
-        захватывается повторно. Файловая система без поддержки flock
-        (ENOLCK/EOPNOTSUPP/EINVAL/ENOSYS) — предупреждение и работа
-        без блокировки: лаборатория не должна блокироваться ФС.
+        EWOULDBLOCK — a live owner: refusal with the name PID and a hint.
+        A dead owner (a crashed run, suspend) — lock stale,
+        is re-acquired. A filesystem without flock
+        (ENOLCK/EOPNOTSUPP/EINVAL/ENOSYS) — support: a warning and operation
+        without locking: the laboratory must not be blocked by the FS.
         """
         self.lock_note = ""
         if not _HAVE_FCNTL:
-            self.lock_note = "fcntl недоступен — lock пропущен"
+            self.lock_note = "fcntl unavailable — lock skipped"
             return True
         for attempt in (1, 2):
-            holder = self._lock_holder_pid()        # до открытия: не теряем PID
+            holder = self._lock_holder_pid()        # before opening: we do not lose PID
             lf = None
             try:
-                lf = open(self.lock_path, "a")      # «a» не обрезает lock-файл
+                lf = open(self.lock_path, "a")      # «a» does not clip lock-file
             except OSError as e:
-                self.lock_note = f"lock-файл не открыт ({e}) — работаем без блокировки"
+                self.lock_note = f"lock-file not opened ({e}) — working without locking"
                 return True
             try:
                 fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except OSError as e:
-                lf.close()                          # self._lf не трогаем: чужой lock жив
+                lf.close()                          # self._lf untouched: foreign lock alive
                 if e.errno in (errno.EAGAIN, getattr(errno, "EWOULDBLOCK", errno.EAGAIN)):
                     if (attempt == 1 and holder is not None and holder > 0
                             and not self._pid_alive(holder)):
-                        # протухший lock (обрыв прогона): забираем заново
+                        # stale lock (a crashed run): re-acquired
                         try:
                             os.unlink(self.lock_path)
                         except OSError:
@@ -8171,10 +8220,10 @@ class RunEngine:
                     self.lock_note = self._lock_conflict_note()
                     return False
                 if e.errno in self._FS_NOLOCK_ERRNOS:
-                    self.lock_note = (f"flock не поддержан ФС (errno {e.errno}) — "
-                                      "работаем без блокировки")
+                    self.lock_note = (f"flock not supported by the FS (errno {e.errno}) — "
+                                      "working without locking")
                     return True
-                self.lock_note = f"flock ошибка ({e}) — работаем без блокировки"
+                self.lock_note = f"flock error ({e}) — working without locking"
                 return True
             lf.write(f"{os.getpid()} {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
             lf.flush()
@@ -8183,7 +8232,7 @@ class RunEngine:
         return False
 
     def release_lock(self) -> None:
-        """Снять flock и закрыть lock-айл."""
+        """export). flock Take lock-and close"""
         if _HAVE_FCNTL and getattr(self, "_lf", None):
             try:
                 fcntl.flock(self._lf, fcntl.LOCK_UN)
@@ -8193,23 +8242,23 @@ class RunEngine:
 
     # ── dry-run ───────────────────────────────────────────────────────
     def dry_plan(self, tasks: List[Dict[str, Any]]) -> str:
-        """План прогона с оценкой ETA (без вычислений)."""
+        """Run plan with estimates ETA (without computations)."""
         L = [self.ui.head(self.ui.msg("run.dry_plan")), self.ui.rule()]
         t_sum = 0.0
         for t in tasks:
             est = 0.5 if "fast" in t["tags"] else 30.0
             t_sum += est
             L.append(f"  T{t['id']:>2} {t['name']:<22}[{'/'.join(t['tags']):<11}] "
-                     f"~{est:>5.1f}с  {t['desc']}")
+                     f"~{est:>5.1f}s  {t['desc']}")
         L.append(self.ui.rule())
-        L.append(f"{self.ui.msg('run.eta')}: ~{t_sum:.0f} с · задач: {len(tasks)}")
+        L.append(f"{self.ui.msg('run.eta')}: ~{t_sum:.0f} s · tasks: {len(tasks)}")
         if any("storm" in t["tags"] for t in tasks):
             L.append(self.ui.warn(self.ui.msg("menu.storm_warn")))
         return "\n".join(L)
 
-    # ── одна задача ───────────────────────────────────────────────────
+    # ── one task ───────────────────────────────────────────────────
     def run_one(self, t: Dict[str, Any], pass_no: int = 1) -> Dict[str, Any]:
-        """Одна задача: таймаут/ошибки → статус; события task_start/end."""
+        """One task: timeout/errors → status; events task_start/end."""
         tid, name = t["id"], t["name"]
         self.proto.event("task_start", id=tid, name=name, pass_no=pass_no)
         self.monitor.begin(f"T{tid} · {name}", t["desc"])
@@ -8225,7 +8274,7 @@ class RunEngine:
             summary = str(payload.get("summary", ""))[:120]
         except TaskTimeout:
             status = "TIMEOUT"
-            summary = f"> {self.cfg.timeout_s} с"
+            summary = f"> {self.cfg.timeout_s} s"
         except Exception as e:
             status = "FAIL"
             summary = f"{type(e).__name__}: {e}"
@@ -8239,21 +8288,21 @@ class RunEngine:
         self.proto.put_task(tid, name, status, secs, summary, payload)
         self.proto.event("task_end", id=tid, name=name, status=status,
                          seconds=round(secs, 3))
-        self.monitor.update(1.0, f"{status} · {secs:.2f} с")
+        self.monitor.update(1.0, f"{status} · {secs:.2f} s")
         return {"id": tid, "name": name, "status": status, "seconds": secs,
                 "summary": summary, "payload": payload}
 
-    # ── прогон списка ─────────────────────────────────────────────────
+    # ── list run ─────────────────────────────────────────────────
     def run_list(self, tasks: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """Прогон списка (two-pass опционально) с прогресс-баром и ETA."""
+        """Run of a list (two-pass optional) with a progress bar and ETA."""
         results: Dict[int, Dict[str, Any]] = {}
         passes = (1, 2) if self.cfg.two_pass else (1,)
-        self.bar = Progress(len(tasks), "прогон", ui=self.ui)
+        self.bar = Progress(len(tasks), "run", ui=self.ui)
         for p in passes:
             todo = [t for t in tasks if results.get(t["id"], {}).get("status") != "OK"] \
                 if p == 2 else tasks
             if p == 2:
-                print(self.ui.accent(f"── {self.ui.msg('run.pass2')} (доводка неудач) ──"))
+                print(self.ui.accent(f"── {self.ui.msg('run.pass2')} (failure fixing) ──"))
             total = len(todo)
             t_start = time.time()
             done = 0
@@ -8262,7 +8311,7 @@ class RunEngine:
                     continue
                 eta = (time.time() - t_start) / max(i, 1) * (total - i) if i else None
                 tag = f"[{i + 1}/{total}]"
-                eta_s = f" · ETA {eta:.0f}с" if eta else ""
+                eta_s = f" · ETA {eta:.0f}s" if eta else ""
                 print(self.ui.dim(f"{tag} T{t['id']:>2} {t['name']}…{eta_s}"), flush=True)
                 r = self.run_one(t, p)
                 results[r["id"]] = r
@@ -8273,18 +8322,18 @@ class RunEngine:
                 print("   " + mark, flush=True)
         if self.bar is not None:
             n_fail = sum(1 for r in results.values() if r["status"] != "OK")
-            self.bar.finish("OK" if n_fail == 0 else f"{n_fail} неудач")
+            self.bar.finish("OK" if n_fail == 0 else f"{n_fail} failures")
         ordered = [results[t["id"]] for t in tasks if t["id"] in results]
         return ordered
 
     def close(self) -> None:
-        """Закрыть монитор (журнал событий)."""
+        """Close the monitor (event log)."""
         self.monitor.close()
 
 
-# ── вывод результатов в CI-форматах ────────────────────────────────────
+# ── result output in CI-formats ────────────────────────────────────
 def emit_results(results: List[Dict[str, Any]], mode: str) -> None:
-    """Машиночитаемый вывод результатов (jsonl/tsv) на stdout."""
+    """Machine-readable output of results (jsonl/tsv) on stdout."""
     if mode == "jsonl":
         for r in results:
             slim = {k: r[k] for k in ("id", "name", "status", "seconds", "summary")}
@@ -8296,25 +8345,25 @@ def emit_results(results: List[Dict[str, Any]], mode: str) -> None:
 
 
 def print_results_human(ui: Palitra, results: List[Dict[str, Any]]) -> None:
-    """Человекочитаемая таблица результатов прогона."""
+    """of the 322 revolutions stated in the monograph."""
     print()
     print(ui.head(ui.msg("report.title")))
     print(ui.rule())
     for r in results:
         mark = ui.paint("OK", "ok") if r["status"] == "OK" else ui.paint(r["status"], "err")
-        print(f"  T{r['id']:>2} {r['name']:<22}{mark:<8}{r['seconds']:>8.2f}с  {r['summary'][:80]}")
+        print(f"  T{r['id']:>2} {r['name']:<22}{mark:<8}{r['seconds']:>8.2f}s  {r['summary'][:80]}")
     print(ui.rule())
 
-# §14 МЕНЮ-FIRST — интерактивная лаборатория; §15 ПРИКЛАДНЫЕ РЕЖИМЫ
+# §14 MENU-FIRST — interactive laboratory; §15 APPLIED MODES
 #     (--vortex, --grad-cases); §16 MAIN().
 # ════════════════════════════════════════════════════════════════════════
 
-LAST_RUN: Dict[int, str] = {}   # id → статус последнего прогона (для чипов меню)
+LAST_RUN: Dict[int, str] = {}   # id → the last-run status (for menu chips)
 
 
-# ── прикладные режимы: вихрь по требованию, градовые сценарии ──────────
+# ── applied modes: vortex on demand, hail scenarios ──────────
 def run_vortex_request(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим: стенд вихря по --vortex (+--lat/--rcore/--vmax)."""
+    """Applied mode: vortex bench by --vortex (+--lat/--rcore/--vmax)."""
     req = (cfg.vortex_req or "").strip().lower()
     if req in Vikhr.PRESETS:
         p = Vikhr.PRESETS[req]
@@ -8326,12 +8375,12 @@ def run_vortex_request(cfg: Kurs, ui: Palitra) -> int:
         rcore = cfg.rcore or 1.0
         vmax = cfg.vmax or 80.0
         lat = cfg.lat
-        label = f"произвольный вихрь ({req})"
+        label = f"an arbitrary vortex ({req})"
     else:
         rcore = cfg.rcore or 100.0
         vmax = cfg.vmax or 40.0
         lat = cfg.lat
-        label = "произвольный вихрь"
+        label = "an arbitrary vortex"
     print(ui.head(f"{ui.msg('vortex.title')}: {label}"))
     print(ui.rule())
     pr_key = (cfg.vortex or "").lower()
@@ -8340,105 +8389,105 @@ def run_vortex_request(cfg: Kurs, ui: Palitra) -> int:
                     profile=req if req in ("renkin", "lamboseen", "burgers") else "lamboseen",
                     avg_window=pr_win)
     f = r["f_coriolis"]
-    print(f"  v_max = {r['vmax']:.2f} м/с · r_c = {r['rcore']:.3g} м · "
-          f"широта {r['lat']:.1f}° · f = {f:.3e} рад/с")
-    print(f"  Γ = {r['circulation_gamma']:.4e} м²/с · Re_Γ = {r['re_gamma']:.3e} · "
+    print(f"  v_max = {r['vmax']:.2f} m/s · r_c = {r['rcore']:.3g} m · "
+          f"latitude {r['lat']:.1f}° · f = {f:.3e} rad/s")
+    print(f"  Γ = {r['circulation_gamma']:.4e} m²/s · Re_Γ = {r['re_gamma']:.3e} · "
           f"Ro = {r['rossby']:.3g}")
-    print(f"  режим: {r['regime']} · тип: {r['sense']} · "
-          f"шкала EF: {r['ef']} · Бофорт: {r['beaufort']}")
-    print(f"  Δp в центре ≈ {r['dp_center_Pa']:.1f} Па ({'депрессия' if r['dp_center_Pa'] < 0 else 'повышение'})")
-    print(f"  мост в турбулентность: ε ≈ V³/r_c = {r['eps_est']:.3e} м²/с³ · "
-          f"η ≈ {r['eta_est']:.3e} м · C_s = {r['cs_local']:.5f}")
+    print(f"  mode: {r['regime']} · kind: {r['sense']} · "
+          f"scale EF: {r['ef']} · Beaufort: {r['beaufort']}")
+    print(f"  Δp at the center ≈ {r['dp_center_Pa']:.1f} Pa ({'depression' if r['dp_center_Pa'] < 0 else 'elevation'})")
+    print(f"  the bridge into turbulence: ε ≈ V³/r_c = {r['eps_est']:.3e} m²/s³ · "
+          f"η ≈ {r['eta_est']:.3e} m · C_s = {r['cs_local']:.5f}")
     print()
-    print(f"  {'r/r_c':>8}{'v, м/с':>12}{'ζ, 1/с':>12}")
+    print(f"  {'r/r_c':>8}{'v, m/s':>12}{'ζ, 1/s':>12}")
     for s in r["samples"]:
         print(f"  {s['r_over_rcore']:>8.2f}{s['v']:>12.3f}{s['zeta']:>12.4g}")
     print(ui.rule())
-    print(ui.dim("  профили: Ренкин (твёрдое ядро), Лэмб–Озеен (вязкое расплывание), "
-                 "Бюргерс (осевое растяжение) — --vortex burgers|renkin|lamboseen"))
+    print(ui.dim("  profiles: Rankine (solid core), Lamb–Oseen (viscous spreading), "
+                 "Burgers (axial stretching) — --vortex burgers|renkin|lamboseen"))
     print(ui.rule())
-    # панель «формула ↔ природа»: ближайшие измеренные аналоги HURDAT/DOW
+    # the "formula ↔ nature": nearest measured analogues HURDAT/DOW
     for line in Etalon.nature_panel("vortex", vmax=vmax, rcore=rcore,
                                     dp_center_Pa=r["dp_center_Pa"]):
-        print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+        print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     return 0
 
 
 def run_grad_cases(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим: градовые сценарии (таблица GRAD.CASES)."""
+    """Applied mode: hail scenarios (table GRAD.CASES)."""
     print(ui.head(ui.msg("grad.title")))
     print(ui.dim("  " + ui.msg("honest.grad")))
     print(ui.rule())
     print(Grad.report_table())
     print(ui.rule())
-    print(ui.dim("  цепочка: w_eff=√(2·CAPE·0.5) → D_рост=(w/14)² → плавление δ=h̄ΔTH/(ρ_лL_f v_t)"
-                 " → D_финал → GRI"))
-    print(ui.dim("  свои данные: правьте Grad.CASES или зовите Grad.predict(CAPE, z0, shear, T, RH)"))
+    print(ui.dim("  chain: w_eff=√(2·CAPE·0.5) → D_growth=(w/14)² → melting δ=h̄ΔTH/(ρ_lL_f v_t)"
+                 " → D_final → GRI"))
+    print(ui.dim("  your own data: edit them Grad.CASES or call Grad.predict(CAPE, z0, shear, T, RH)"))
     if cfg.cape:
         z0 = 3000.0
         r = Grad.predict(cfg.cape, z0, 18.0, 24.0, 50.0)
         print(ui.rule())
-        print(ui.accent(f"  свой CAPE = {cfg.cape:.0f} Дж/кг (z0=3000 м, shear=18 м/с):"))
-        print(f"  w_max {r['w_max_parcel_ms']:.1f} м/с · w_eff {r['w_max_eff_ms']:.1f} м/с · "
-              f"D_финал {r['d_final_cm']:.2f} см · GRI {r['gri']:.0f} · {r['category']}")
+        print(ui.accent(f"  own CAPE = {cfg.cape:.0f} J/kg (z0=3000 m, shear=18 m/s):"))
+        print(f"  w_max {r['w_max_parcel_ms']:.1f} m/s · w_eff {r['w_max_eff_ms']:.1f} m/s · "
+              f"D_final {r['d_final_cm']:.2f} cm · GRI {r['gri']:.0f} · {r['category']}")
         d_panel = r["d_final_cm"]
     else:
-        d_panel = Grad.case_table()[0]["d_final_cm"]   # суперячейка-классика
+        d_panel = Grad.case_table()[0]["d_final_cm"]   # classic supercell
     print(ui.rule())
-    # панель «формула ↔ природа»: рекордные градины NWS/Guinness
+    # the "formula ↔ nature": record hailstones NWS/Guinness
     for line in Etalon.nature_panel("grad", d_final_cm=d_panel):
-        print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+        print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     return 0
 
 
 def run_sounding(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим: зондовый стенд ZOND (CAPE/CIN/LCL/LFC/EL + ASCII-зондограмма)."""
+    """Applied mode: sounding bench ZOND (CAPE/CIN/LCL/LFC/EL + ASCII-sounding diagram)."""
     print(ui.head(ui.msg("zond.title")))
-    print(ui.dim("  фон: МСА/заданный Γ_e · частица: сухоадиабата до LCL (Россби 125·ΔT),"))
-    print(ui.dim("  выше — псевдоадиабата Болтона; CAPE — Boussinesq-трапеции. Честно:"))
-    print(ui.dim("  синтетические профили, не реальные наблюдения; LCL ±0.5 км."))
+    print(ui.dim("  background: ISA/prescribed Γ_e · parcel: dry adiabat up to LCL (Rossby 125·ΔT),"))
+    print(ui.dim("  above — Bolton pseudoadiabat; CAPE — Boussinesq-trapezoids. Honestly:"))
+    print(ui.dim("  synthetic profiles, not real observations; LCL ±0.5 km."))
     print(ui.rule())
     if cfg.cape is not None:
-        # CAPE задан: обратная связь — подобрать (T, Td) нельзя честно, поэтому
-        # показываем зонды и градовые ворота от заданного CAPE.
-        print(ui.accent(f"  задан CAPE = {cfg.cape:.0f} Дж/кг → w_max = √(2·CAPE) = "
-                        f"{math.sqrt(2.0 * cfg.cape):.1f} м/с"))
+        # CAPE set: a feedback loop — fitting (T, Td) cannot be done honestly, therefore
+        # we show soundings and hail gates from the given CAPE.
+        print(ui.accent(f"  set CAPE = {cfg.cape:.0f} J/kg → w_max = √(2·CAPE) = "
+                        f"{math.sqrt(2.0 * cfg.cape):.1f} m/s"))
         print(ui.rule())
-    presets = [("МСА · устойчиво (T=15°, Td=10°, Γ_e=6.5)", Zond.ascent(15.0, 10.0, env_lapse=0.0065)),
-               ("погранично-нейтральный (T=26°, Td=18°, Γ_e=7.5)", Zond.ascent(26.0, 18.0, env_lapse=0.0075)),
-               ("сильноконвективный (T=30°, Td=21°, Γ_e=8.2)", Zond.ascent(30.0, 21.0, env_lapse=0.0082)),
-               ("экстремальный (T=34°, Td=23°, Γ_e=8.5)", Zond.ascent(34.0, 23.0, env_lapse=0.0085))]
+    presets = [("ISA · stable (T=15°, Td=10°, Γ_e=6.5)", Zond.ascent(15.0, 10.0, env_lapse=0.0065)),
+               ("boundary-neutral (T=26°, Td=18°, Γ_e=7.5)", Zond.ascent(26.0, 18.0, env_lapse=0.0075)),
+               ("strongly convective (T=30°, Td=21°, Γ_e=8.2)", Zond.ascent(30.0, 21.0, env_lapse=0.0082)),
+               ("extreme (T=34°, Td=23°, Γ_e=8.5)", Zond.ascent(34.0, 23.0, env_lapse=0.0085))]
     for label, a in presets:
-        print(ui.ok(f"{label}: CAPE {a['cape']:.0f} Дж/кг · CIN {a['cin']:.0f} · "
-                    f"LCL {a['h_lcl_m']:.0f} м · LFC {a['h_lfc_m'] or 0:.0f} м · "
-                    f"EL {a['h_el_m'] or 0:.0f} м · w_max {a['w_max_ms']:.1f} м/с"))
+        print(ui.ok(f"{label}: CAPE {a['cape']:.0f} J/kg · CIN {a['cin']:.0f} · "
+                    f"LCL {a['h_lcl_m']:.0f} m · LFC {a['h_lfc_m'] or 0:.0f} m · "
+                    f"EL {a['h_el_m'] or 0:.0f} m · w_max {a['w_max_ms']:.1f} m/s"))
     print(ui.rule())
     a = presets[2][1]
     for line in Zond.chart_lines(a):
         print(ui.paint(line, "info") if ("●" in line or "z:" in line) else ui.dim(line) if line.startswith("CAPE") else line)
     print(ui.rule())
     gate = Grad.predict(a["cape"], a["z_freeze_m"], 18.0, 26.0, 45.0)
-    print(ui.accent(f"  мост в GRAD: CAPE {a['cape']:.0f} → D_финал {gate['d_final_cm']:.1f} см · "
+    print(ui.accent(f"  bridge into GRAD: CAPE {a['cape']:.0f} → D_final {gate['d_final_cm']:.1f} cm · "
                     f"GRI {gate['gri']:.0f} · {gate['category']}"))
     print(ui.rule())
     cape_panel = cfg.cape if cfg.cape is not None else a["cape"]
-    # панель «формула ↔ природа»: документированный якорь 3 мая 1999
+    # the "formula ↔ nature": the documented anchor of May 3 1999
     for line in Etalon.nature_panel("sounding", cape=cape_panel):
-        print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+        print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     return 0
 
 
 def run_map(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
-    """Прикладной режим: синоптическая карта KARTA (H/L + геострофия)."""
+    """Applied mode: synoptic map KARTA (H/L + geostrophy)."""
     print(ui.head(ui.msg("map.title")))
-    print(ui.dim("  синтетические гауссовы барические центры + геострофический ветер;"))
-    print(ui.dim("  честно: приближение, не численная модель; |φ|<5° — отказ (f→0)."))
+    print(ui.dim("  synthetic Gaussian pressure centers + geostrophic wind;"))
+    print(ui.dim("  honest: an approximation, not a numerical model; |φ|<5° — refusal (f→0)."))
     print(ui.rule())
     made = []
     for key, sit in Karta.SITUATIONS.items():
         print(ui.accent(f"▸ {sit['label']}"))
         for line in Karta.render_ascii(sit):
-            # цветная разметка: L (циклон) — тёплый, H (антициклон) — холодный
+            # colored markup: L (cyclone) — warm, H (anticyclone) — cold
             chars = []
             for ch in line:
                 if ch == "L":
@@ -8450,8 +8499,8 @@ def run_map(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
             print("".join(chars))
         g0 = Karta.geostrophic(sit, sit["lat0"], sit["lon0"])
         if g0["speed"] is not None:
-            print(ui.dim(f"  в центре сетки: p = {g0['p']/100:.0f} гПа · "
-                         f"|u_g| = {g0['speed']:.1f} м/с · направление {g0['dir_deg']:.0f}°"))
+            print(ui.dim(f"  at the grid center: p = {g0['p']/100:.0f} hPa · "
+                         f"|u_g| = {g0['speed']:.1f} m/s · direction {g0['dir_deg']:.0f}°"))
         print()
         if out_dir:
             path = os.path.join(out_dir, f"karta_{key}.png")
@@ -8459,58 +8508,58 @@ def run_map(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
                 Karta.save_png(sit, path)
                 made.append(path)
             except Exception as e:
-                print(ui.warn(f"PNG пропущен: {e}"))
+                print(ui.warn(f"PNG skipped: {e}"))
     if made:
         print(ui.ok(f"PNG: {', '.join(os.path.basename(p) for p in made)}"))
     print(ui.rule())
-    print(ui.dim("  вращение ветра вокруг L по часовой в Ю-полушарии / против в С-полушарии —"))
-    print(ui.dim("  следствие u_g = −(1/ρf)∂p/∂y, v_g = (1/ρf)∂p/∂x при f > 0."))
+    print(ui.dim("  wind rotation around L clockwise in the S-hemisphere / counterclockwise in the N-hemisphere —"))
+    print(ui.dim("  corollary u_g = −(1/ρf)∂p/∂y, v_g = (1/ρf)∂p/∂x at f > 0."))
     print(ui.rule())
-    # панель «формула ↔ природа»: геострофия против шкалы Бофорта/HURDAT
+    # the "formula ↔ nature": geostrophy against the Beaufort scale/HURDAT
     g1 = Karta.geostrophic(list(Karta.SITUATIONS.values())[0],
                            list(Karta.SITUATIONS.values())[0]["lat0"],
                            list(Karta.SITUATIONS.values())[0]["lon0"])
     if g1["speed"] is not None:
         for line in Etalon.nature_panel("map", speed=g1["speed"]):
-            print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+            print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     return 0
 
 
 def run_forecast(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим: ансамблевый прогноз PROGNOZ (вероятности и полосы)."""
+    """Applied mode: ensemble forecast PROGNOZ (probabilities and bands)."""
     print(ui.head(ui.msg("forecast.title")))
-    print(ui.dim("  ансамбль: CAPE/shear/z/T/RH ~ N(база, σ) · каждый член = GRAD.predict ·"))
-    print(ui.dim("  честно: p̂ = доля членов; Brier против исходов; BSS — против климатологии."))
+    print(ui.dim("  ensemble: CAPE/shear/z/T/RH ~ N(base, σ) · each member = GRAD.predict ·"))
+    print(ui.dim("  honest: p̂ = fraction of members; Brier against member outcomes; BSS — against climatology."))
     print(ui.rule())
     base = dict(Grad.CASES[0])
     if cfg.cape is not None:
         base["cape"] = cfg.cape
     e = Prognoz.ensemble(base, 256, cfg.seed)
-    print(ui.accent(f"база: «{base['name']}» · CAPE {base['cape']:.0f} · z0 {base['z']:.0f} м · "
-                    f"shear {base['shear']:.0f} м/с · N = 256 · seed {cfg.seed}"))
+    print(ui.accent(f"base: «{base['name']}» · CAPE {base['cape']:.0f} · z0 {base['z']:.0f} m · "
+                    f"shear {base['shear']:.0f} m/s · N = 256 · seed {cfg.seed}"))
     for line in Prognoz.histogram(e):
         print(line)
     print(ui.rule())
-    print(ui.dim("  интерпретация: P(D≥d) — доля членов с D_финал ≥ d; полоса P10..P90 —"))
-    print(ui.dim("  разброс D_финал; BSS > 0 — ансамбль лучше климатологической базы."))
+    print(ui.dim("  interpretation: P(D≥d) — fraction of members with D_final ≥ d; band P10..P90 —"))
+    print(ui.dim("  spread D_final; BSS > 0 — ensemble beats the climatological baseline."))
     print(ui.rule())
-    # панель «формула ↔ природа»: рекордные градины против D50 ансамбля
+    # the "formula ↔ nature": record hailstones against D50 ensemble
     for line in Etalon.nature_panel("forecast", d_final_cm=e["d50"]):
-        print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+        print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     return 0
 
 
 def run_etalon(cfg: Kurs, ui: Palitra, family: Optional[str] = None,
                out_dir: Optional[str] = None) -> int:
-    """Прикладной режим ETALON: формулы против реальных данных.
+    """Applied mode ETALON: formulas against real data.
 
-    family — None/'all' (все 8 семей) или ключ DK.TURB/DK.CYC/DK.TOR/
-    DK.GRAD/DK.SPC/DK.RADAR; out_dir — каталог экспорта etalon_*.csv/.png
-    (по умолчанию ./etalon). Возвращает 0 (PASS/MARGINAL) или 1 (FAIL).
+    family — None/'all' (all 8 families) or a key DK.TURB/DK.CYC/DK.TOR/
+    DK.GRAD/DK.SPC/DK.RADAR; out_dir — export catalog etalon_*.csv/.png
+    (by default ./etalon). Returns 0 (PASS/MARGINAL) or 1 (FAIL).
     """
-    print(ui.head("ETALON · калибровка формул по реальным данным"))
-    print(ui.dim("  каждая подстановка числом трассируется; источники рядом с числами;"))
-    print(ui.dim("  вердики PASS/MARGINAL/FAIL — пороги задокументированы в каждой строке."))
+    print(ui.head("ETALON · calibration of formulas against real data"))
+    print(ui.dim("  every substitution is traced to a number; sources next to the numbers;"))
+    print(ui.dim("  verdicts PASS/MARGINAL/FAIL — thresholds documented in every row."))
     print(ui.rule())
     fam = (family or "all").upper()
     if fam in ("", "ALL"):
@@ -8520,24 +8569,24 @@ def run_etalon(cfg: Kurs, ui: Palitra, family: Optional[str] = None,
             "DK.TURB": "family_turb", "DK.CYC": "family_cyc",
             "DK.TOR": "family_tor", "DK.GRAD": "family_grad",
             "DK.SPC": "family_spc", "DK.RADAR": "family_radar",
-            "DK.PHI": "family_phi", "DK.REG": "family_reg"}[fam])()}
+            "DK.PHI": "family_phi", "DK.REG": "family_reg"}[fam])(cfg.test_mode)}
         res = {"families": fams, "score": fams[fam]["score"],
                "overall": fams[fam]["verdict"],
                "n_tests": len(fams[fam]["rows"])}
     else:
-        print(ui.err(f"неизвестная семья «{family}»; доступны: "
-                     f"{', '.join(Etalon.FAMILIES)} или all"))
+        print(ui.err(f"unknown family «{family}»; available: "
+                     f"{', '.join(Etalon.FAMILIES)} or all"))
         return 2
     for line, slot in Etalon.verdict_table(res):
-        # цветная подсветка вердиктов (ok/warn/err/dim/accent)
+        # colored highlighting of verdicts (ok/warn/err/dim/accent)
         print(ui.paint(line, slot) if slot else line)
     print(ui.rule())
     cyc = res["families"].get("DK.CYC", {}).get("metrics")
     if cyc:
-        print(ui.accent("метрики DK.CYC:"))
-        print(f"  MAPE градиентный баланс: {cyc['mape_gradient_pct']:.2f}% · "
-              f"эмпирика AH-1977: {cyc['mape_atkinson_holliday_pct']:.2f}% · "
-              f"смещение {cyc['bias_gradient_pct']:+.2f}% · "
+        print(ui.accent("of gradient balance and by the empirical DK.CYC:"))
+        print(f"  MAPE gradient balance: {cyc['mape_gradient_pct']:.2f}% · "
+              f"empirics AH-1977: {cyc['mape_atkinson_holliday_pct']:.2f}% · "
+              f"bias {cyc['bias_gradient_pct']:+.2f}% · "
               f"r(log) {cyc['log_r_gradient']:.3f}")
         print(ui.dim(f"  {cyc['verdict_note']}"))
     d = out_dir or cfg.etalon_dir or os.path.join(os.getcwd(), "etalon")
@@ -8545,56 +8594,56 @@ def run_etalon(cfg: Kurs, ui: Palitra, family: Optional[str] = None,
     csv_path = os.path.join(d, "etalon_kalibrovka.csv")
     Etalon.csv_export(res, csv_path)
     exported = csv_path
-    if "DK.CYC" in res["families"]:                     # PNG строится по ураганам
+    if "DK.CYC" in res["families"]:                     # PNG is built from hurricanes
         png_path = os.path.join(d, "etalon_formula_vs_data.png")
         Etalon.png_export(res, png_path)
         exported += f" · {png_path}"
-    print(ui.ok(f"экспорт: {exported}"))
+    print(ui.ok(f"export: {exported}"))
     return 0 if res["overall"] in ("PASS", "MARGINAL") else 1
 
 
 def run_hodo(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим HODO: годограф и штормовые движения (Bunkers/SRH/EHI).
+    """Applied mode HODO: hodograph and storm motions (Bunkers/SRH/EHI).
 
-    preset — classic|tropik|holodnyy (синтетические слои, честно помечены);
-    формулы операционные: Bunkers et al. 2000, SRH Davies-Jones 1990,
-    EHI (практика SPC). Печать: движения, SRH, EHI, ASCII-годограф,
-    мост в GRAD (CAPE → EHI), панель «формула ↔ природа» (пороги SPC)
-    и PNG-годограф (KRASKA). Возвращает 0.
+    preset — classic|tropik|holodnyy (synthetic layers, honestly labeled);
+    formulas operational: Bunkers et al. 2000, SRH Davies-Jones 1990,
+    EHI (practice SPC). Printing: motions, SRH, EHI, ASCII-hodograph,
+    bridge into GRAD (CAPE → EHI), the "formula ↔ nature" panel (thresholds SPC)
+    and PNG-hodograph (KRASKA). Returns 0.
     """
     preset = (cfg.hodo or "classic").strip().lower()
     if preset not in Hodo.PRESETS:
-        print(ui.err(f"неизвестный пресет «{preset}»; доступны: "
+        print(ui.err(f"unknown preset «{preset}»; available: "
                      f"{', '.join(Hodo.PRESETS)}"))
         return 2
     cape = cfg.cape if cfg.cape is not None else 2500.0
     res = Hodo.bench(preset, cape, id_method=cfg.bunkers_method)
     print(ui.head(ui.msg("hodo.title") + f" · «{res['label']}» · "
-                  f"метод Bunkers: {cfg.bunkers_method}"))
-    print(ui.dim("  слои синтетические (классы штормов), формулы операционные:"))
-    print(ui.dim("  Bunkers 2000 (RM/LM), SRH Davies-Jones 1990, EHI (практика SPC)."))
+                  f"method Bunkers: {cfg.bunkers_method}"))
+    print(ui.dim("  layers are synthetic (storm classes), formulas operational:"))
+    print(ui.dim("  Bunkers 2000 (RM/LM), SRH Davies-Jones 1990, EHI (practice SPC)."))
     print(ui.rule())
     print(res["bunkers"]["trace"])
-    print(f"  RM: {res['bunkers']['rm'][0]:.1f}/{res['bunkers']['rm'][1]:.1f} м/с "
-          f"({res['rm_kmh']:.0f} км/ч) · LM: {res['bunkers']['lm'][0]:.1f}/"
-          f"{res['bunkers']['lm'][1]:.1f} м/с")
-    print(ui.ok(f"  SRH(0–1 км) = {res['srh_1km']:.0f} м²/с² — {res['srh_verdict']}"))
-    print(f"  SRH(0–3 км) = {res['srh_3km']:.0f} м²/с² · SRH(0–6 км) = "
-          f"{res['srh_6km']:.0f} м²/с²")
+    print(f"  RM: {res['bunkers']['rm'][0]:.1f}/{res['bunkers']['rm'][1]:.1f} m/s "
+          f"({res['rm_kmh']:.0f} km/h) · LM: {res['bunkers']['lm'][0]:.1f}/"
+          f"{res['bunkers']['lm'][1]:.1f} m/s")
+    print(ui.ok(f"  SRH(0–1 km) = {res['srh_1km']:.0f} m²/s² — {res['srh_verdict']}"))
+    print(f"  SRH(0–3 km) = {res['srh_3km']:.0f} m²/s² · SRH(0–6 km) = "
+          f"{res['srh_6km']:.0f} m²/s²")
     print(ui.accent(f"  EHI = (CAPE/1000)·(SRH/160) = {res['ehi']:.2f} — {res['ehi_verdict']}"))
     print(ui.rule())
     for line in Hodo.chart_lines(res):
         print(ui.paint(line, "info") if any(ch in line for ch in "●RML") else ui.dim(line)
-              if line.startswith(("годограф", "RM")) else line)
+              if line.startswith(("hodograph", "RM")) else line)
     print(ui.rule())
     gate = Grad.predict(cape, 3000.0, res["bunkers"]["shear_mag"], 24.0, 50.0)
-    print(ui.accent(f"  мост в GRAD (CAPE {cape:.0f}, сдвиг |S| {res['bunkers']['shear_mag']:.0f} м/с): "
-                    f"D_финал {gate['d_final_cm']:.1f} см · GRI {gate['gri']:.0f} · "
+    print(ui.accent(f"  bridge into GRAD (CAPE {cape:.0f}, shear |S| {res['bunkers']['shear_mag']:.0f} m/s): "
+                    f"D_final {gate['d_final_cm']:.1f} cm · GRI {gate['gri']:.0f} · "
                     f"{gate['category']}"))
     print(ui.rule())
-    # панель «формула ↔ природа»: документированные пороги SPC
+    # the "formula ↔ nature": documented thresholds SPC
     for line in Etalon.nature_panel("hodo", srh_1km=res["srh_1km"], ehi=res["ehi"]):
-        print(ui.accent(line) if line.startswith("ФОРМУЛА") else ui.dim(line))
+        print(ui.accent(line) if line.startswith("FORMULA") else ui.dim(line))
     out_dir = cfg.hodo_dir or os.path.join(os.getcwd(), "etalon")
     os.makedirs(out_dir, exist_ok=True)
     png_path = os.path.join(out_dir, f"hodo_{preset}.png")
@@ -8602,55 +8651,55 @@ def run_hodo(cfg: Kurs, ui: Palitra) -> int:
         Hodo.save_png(res, png_path)
         print(ui.ok(f"PNG: {png_path}"))
     except Exception as exc:
-        print(ui.warn(f"PNG пропущен: {exc}"))
+        print(ui.warn(f"PNG skipped: {exc}"))
     return 0
 
 
 def run_doctor(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим: --doctor — диагностика окружения (честные факты)."""
+    """Applied mode: --doctor — environment diagnostics (honest facts)."""
     print(ui.head(ui.msg("doctor.title")))
     print(ui.rule())
     import platform
     rows = [
         ("python", f"{platform.python_version()} ({platform.python_implementation()})"),
-        ("платформа", f"{platform.system()} {platform.release()}"),
-        ("stdlib-ядро", "да (аргпсевдослучайность, decimal, hashlib, json)"),
-        ("numpy", "есть" if numpy_available() else "нет — T6/T13 откатятся на свой FFT"),
-        ("fcntl (flock)", "есть" if _HAVE_FCNTL else "нет — lock честно пропущен"),
-        ("zlib (PNG)", "есть" if (zlib_crc_ref(b"x") is not None) else "нет"),
-        ("TERM / цвет", f"{os.environ.get('TERM', '?')} · {'цвет есть' if ui._supports_color() else 'NO_COLOR/не-TTY — mono'}"),
-        ("stdin TTY", "да — меню доступно" if sys.stdin.isatty() else "нет — menu-first откатится на --task"),
-        ("тема/язык", f"{cfg.theme}/{cfg.lang} · prec {cfg.prec} · seed {cfg.seed} "
-                   f"· режим {cfg.test_mode.upper()}"),
-        ("cache-dir", f"{cfg.cache_dir} ({'записываем' if os.access(os.path.dirname(cfg.cache_dir) or '.', os.W_OK) else 'НЕ записываем'})"),
-        ("реестр задач", f"{len(TASKS)} задач · гейтов KONTROL: "
+        ("platform", f"{platform.system()} {platform.release()}"),
+        ("stdlib-core", "yes (os.urandom, decimal, hashlib, json)"),
+        ("numpy", "there is" if numpy_available() else "no — T6/T13 fall back to their FFT"),
+        ("fcntl (flock)", "there is" if _HAVE_FCNTL else "no — lock honestly skipped"),
+        ("zlib (PNG)", "there is" if (zlib_crc_ref(b"x") is not None) else "no"),
+        ("TERM / color", f"{os.environ.get('TERM', '?')} · {'color available' if ui._supports_color() else 'NO_COLOR/not-TTY — mono'}"),
+        ("stdin TTY", "yes — menu available" if sys.stdin.isatty() else "no — menu-first falls back to --task"),
+        ("theme/language", f"{cfg.theme}/{cfg.lang} · prec {cfg.prec} · seed {cfg.seed} "
+                   f"· mode {cfg.test_mode.upper()}"),
+        ("cache-dir", f"{cfg.cache_dir} ({'writing' if os.access(os.path.dirname(cfg.cache_dir) or '.', os.W_OK) else 'NOT writing'})"),
+        ("task registry", f"{len(TASKS)} tasks · gates KONTROL: "
                          f"{len(Kontrol.all_checks())} (+1 full)"),
-        ("версия", f"{LAB_NAME} v{LAB_VERSION} ({LAB_DATE}) · {LAB_LICENSE}"),
+        ("version", f"{LAB_NAME} v{LAB_VERSION} ({LAB_DATE}) · {LAB_LICENSE}"),
     ]
     for k, v in rows:
         print(f"  {ui.paint(f'{k:<14}', 'head')} {v}")
     print(ui.rule())
-    print(ui.ok("окружение в порядке: лаборатория готова (ACLL)"))
+    print(ui.ok("environment is healthy: laboratory is ready (ACLL)"))
     return 0
 
 
 # ════════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════════
-# §14 МЕНЮ-FIRST — интерактивная лаборатория.
-#     Цветные карточки задач со статусом последнего прогона, чипы меток,
-#     строка клавиш, подменю аудита и баланса, переключатель режима
-#     испытаний NORM ⇄ HARD. Меню запускается СРАЗУ при голом вызове.
+# §14 MENU-FIRST — an interactive laboratory.
+#     Colored task cards with the last-run status, tag chips,
+#     key row, audit and balance submenus, the mode switch
+#     test mode NORM ⇄ HARD. The menu starts IMMEDIATELY on a bare invocation.
 # ════════════════════════════════════════════════════════════════════════
 
 def run_menu(cfg: Kurs, ui: Palitra) -> int:
-    """Menu-first: цветное меню-карточки задач + ключи приложений.
+    """Menu-first: colored task-card menu + application keys.
 
-    Клавиши: цифры — задачи; a/f/s/x — прогоны; r — рецепты;
-    A — жёсткий аудит; B — система оценки и баланса; M — монитор
-    состояния; T — режим испытаний NORM/HARD; t — тема; L — язык;
-    p/n — точность/пресет; S — seed; z/m/g — зонд/карта/прогноз;
-    E — ЭТАЛОН; H — годограф; v — самопроверка; b — баннер;
-    d — doctor; h — справка; q — выход.
+    Keys: digits — tasks; a/f/s/x — runs; r — recipes;
+    A — strict audit; B — scoring and balance system; M — monitor
+    state; T — test mode NORM/HARD; t — theme; L — language;
+    p/n — precision/preset; S — seed; z/m/g — sounding/map/forecast;
+    E — ETALON; H — hodograph; v — self-test; b — banner;
+    d — doctor; h — help; q — exit.
     """
     if not sys.stdin.isatty():
         print(ui.warn(ui.msg("menu.non_tty_hint")))
@@ -8670,7 +8719,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
                 print(ui.err(ui.msg("menu.unknown")))
             continue
         if raw == "H":
-            preset = input("  пресет classic|tropik|holodnyy [classic]: ").strip().lower()
+            preset = input("  preset classic|tropik|holodnyy [classic]: ").strip().lower()
             cfg.hodo = preset or "classic"
             run_hodo(cfg, ui)
             continue
@@ -8687,7 +8736,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
         if raw == "T":
             cfg.test_mode = (Verifica.NORM if cfg.test_mode == Verifica.HARD
                              else Verifica.HARD)
-            print(ui.ok(f"режим испытаний: {cfg.test_mode.upper()} · "
+            print(ui.ok(f"test mode: {cfg.test_mode.upper()} · "
                         f"{Verifica.summary(cfg.test_mode)}"))
             continue
         if raw == "A":
@@ -8713,7 +8762,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
         elif choice == "r":
             for rn, rd in RECIPES.items():
                 print(f"  {rn:<10} — {rd['description']}")
-            rn = input("  рецепт: ").strip().lower()
+            rn = input("  recipe: ").strip().lower()
             if rn in RECIPES:
                 ids = RECIPES[rn]["tasks"]
                 cfg.recipe = rn
@@ -8726,7 +8775,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
             names = list(Palitra.THEMES)
             cfg.theme = names[(names.index(cfg.theme) + 1) % len(names)]
             ui.theme_name = cfg.theme
-            print(ui.ok(f"{ui.msg('preset.set')}: тема «{Palitra.THEMES[cfg.theme]['name']}»"))
+            print(ui.ok(f"{ui.msg('preset.set')}: theme «{Palitra.THEMES[cfg.theme]['name']}»"))
             continue
         elif choice == "l":
             cfg.lang = "en" if cfg.lang == "ru" else "ru"
@@ -8735,7 +8784,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
             continue
         elif choice == "p":
             try:
-                v = int(input("  знаков (30..1000): ").strip())
+                v = int(input("  digits (30..1000): ").strip())
                 if 30 <= v <= 1000:
                     cfg.prec = v
                     print(ui.ok(f"{ui.msg('prec.set')}: {v}"))
@@ -8745,7 +8794,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
                 print(ui.err(ui.msg("menu.unknown")))
             continue
         elif choice == "n":
-            v = input("  пресет quick|full|deep: ").strip().lower()
+            v = input("  preset quick|full|deep: ").strip().lower()
             if v in Kurs.PRESETS:
                 cfg.preset = v
                 cfg.prec = int(Kurs.PRESETS[v]["prec"])
@@ -8786,7 +8835,7 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
             continue
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err(eng.lock_note or "другой прогон держит lock — откаж (flock)"))
+            print(ui.err(eng.lock_note or "another run holds lock — refuse (flock)"))
             continue
         if eng.lock_note:
             print(ui.warn(eng.lock_note))
@@ -8803,22 +8852,22 @@ def run_menu(cfg: Kurs, ui: Palitra) -> int:
         if not cfg.no_report:
             eng.proto.results_json(cfg)
             eng.proto.final_report(ui, cfg)
-            print(ui.dim(f"  отчёт: {eng.run_dir}"))
+            print(ui.dim(f"  report: {eng.run_dir}"))
 
 
 def _menu_render(cfg: Kurs, ui: Palitra) -> None:
-    """Отрисовка меню: карточки задач, чипы меток, строка клавиш."""
+    """Menu rendering: task cards, tag chips, key row."""
     print(ui.rule())
     mode_slot = "warn" if cfg.test_mode == Verifica.HARD else "ok"
     head = ui.head(ui.msg("menu.title"))
     meta = (f"  · v{LAB_VERSION} · prec {cfg.prec} · seed {cfg.seed} · "
-            f"тема «{Palitra.THEMES[cfg.theme]['name']}»")
+            f"theme «{Palitra.THEMES[cfg.theme]['name']}»")
     print(head + ui.dim(meta))
-    print(ui.paint(f"  режим испытаний: {cfg.test_mode.upper()}", mode_slot)
+    print(ui.paint(f"  test mode: {cfg.test_mode.upper()}", mode_slot)
           + ui.dim(f" · {Verifica.summary(cfg.test_mode)}"))
     print(ui.rule())
     print(ui.accent(f"{ui.msg('menu.tasks_header')}:")
-          + ui.dim("  ✓/✗ — статус последнего прогона"))
+          + ui.dim("  ✓/✗ — status of the last run"))
     for t in TASKS:
         tags = "/".join(t["tags"])
         chip = ui.paint(f"[{tags:<11}]", "ok" if "fast" in t["tags"] else "warn")
@@ -8835,21 +8884,21 @@ def _menu_render(cfg: Kurs, ui: Palitra) -> None:
     print(f"  {ui.msg('menu.hodo')} · {ui.msg('menu.banner')} · {ui.msg('menu.doctor')}")
     print(f"  {ui.msg('menu.settings')}")
     print(f"  {ui.msg('menu.theme')} · {ui.msg('menu.lang')} · {ui.msg('menu.help')} · {ui.msg('menu.quit')}")
-    print(ui.dim("  [A] жёсткий аудит · [B] оценка и баланс · [M] монитор · "
-                  "[T] режим испытаний NORM/HARD"))
+    print(ui.dim("  [A] strict audit · [B] scoring and balance · [M] monitor · "
+                  "[T] test mode NORM/HARD"))
 
 
-# ── прикладные режимы: аудит, баланс, монитор ──────────────────────────
+# ── applied modes: audit, balance, monitor ──────────────────────────
 def run_audit(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
-    """Прикладной режим AUDIT: жёсткий аудит с цепочкой хранения.
+    """Applied mode AUDIT: strict audit with a storage chain.
 
-    Строится реестр утверждений по всем семействам ETALON, проверяется
-    целостность цепочки SHA-256, экспортируются ledger.jsonl/ledger.csv/
-    manifest.json. Возвращает 0, если провенанс и заземлённость в норме.
+    A claim registry is built over all families ETALON, checked
+    chain integrity SHA-256, exported ledger.jsonl/ledger.csv/
+    manifest.json. Returns 0 if provenance and grounding are healthy.
     """
-    print(ui.head("AUDIT · жёсткий аудит утверждений"))
-    print(ui.dim("  каждое утверждение обязано иметь источник и реальные данные;"))
-    print(ui.dim("  утверждение без провенанса повышается до CRITICAL и падает."))
+    print(ui.head("AUDIT · strict audit of claims"))
+    print(ui.dim("  every claim must have a source and real data;"))
+    print(ui.dim("  a claim without provenance is escalated to CRITICAL and fails."))
     print(ui.rule())
     audit = Audit(cfg.test_mode)
     families = {k: _etalon_family(k, cfg) for k in Etalon.FAMILIES}
@@ -8875,18 +8924,18 @@ def run_audit(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
         print(ui.paint(head_txt, slot)
               + ui.dim(f"  [{e['severity']}] {e['detail']}"))
     print(ui.rule())
-    print(f"  утверждений: {len(audit.entries)} · WIN {cnt.get('WIN', 0)} · "
+    print(f"  claims: {len(audit.entries)} · WIN {cnt.get('WIN', 0)} · "
           f"DRAW {cnt.get('DRAW', 0)} · LOSS {cnt.get('LOSS', 0)}")
-    print(f"  цепочка хранения: {'цела' if ok_chain else 'РАЗОРВАНА @' + str(broken)}"
-          f" · отпечаток {audit.chain[:32]}…")
-    print(f"  провенанс {audit.provenance() * 100:.0f}% · "
-          f"заземлённость {audit.grounding() * 100:.0f}%")
+    print(f"  storage chain: {'intact' if ok_chain else 'BROKEN @' + str(broken)}"
+          f" · fingerprint {audit.chain[:32]}…")
+    print(f"  provenance {audit.provenance() * 100:.0f}% · "
+          f"grounding {audit.grounding() * 100:.0f}%")
     d = out_dir or os.path.join(os.getcwd(), "etalon")
     os.makedirs(d, exist_ok=True)
     jl = audit.export_jsonl(os.path.join(d, "audit_ledger.jsonl"))
     csv_path = audit.export_csv(os.path.join(d, "audit_ledger.csv"))
     mf = audit.export_manifest(os.path.join(d, "audit_manifest.json"))
-    print(ui.ok(f"экспорт: {jl} · {csv_path} · {mf}"))
+    print(ui.ok(f"export: {jl} · {csv_path} · {mf}"))
     ok = (ok_chain
           and audit.provenance() >= Verifica.limit("audit.provenance_min", cfg.test_mode)
           and audit.grounding() >= Verifica.limit("audit.grounding_min", cfg.test_mode))
@@ -8894,29 +8943,29 @@ def run_audit(cfg: Kurs, ui: Palitra, out_dir: Optional[str] = None) -> int:
 
 
 def run_verify(cfg: Kurs, ui: Palitra) -> int:
-    """Независимая проверка выгруженного реестра аудита (--verify ПУТЬ).
+    """Independent verification of an exported audit registry (--verify PATH).
 
-    Цепочка SHA-256 пересчитывается по самим выгруженным строкам, поэтому
-    проверку может выполнить посторонний (или другая реализация лаборатории),
-    не имея доступа к внутреннему состоянию программы. Если рядом лежит
-    манифест, пересчитанный отпечаток сверяется с заявленным."""
+    Chain SHA-256 is recomputed from the exported rows themselves, so
+    the check can be performed by a third party (or another laboratory implementation),
+    without access to the program's internal state. If a manifest lies nearby,
+    the recomputed fingerprint is compared with the declared one."""
     import re as _re
     path = str(cfg.verify)
-    print(ui.head("AUDIT · проверка выгруженного реестра"))
-    print(ui.dim("  цепочка пересчитывается по самим строкам файла —"))
-    print(ui.dim("  проверка не зависит от внутреннего состояния программы."))
+    print(ui.head("AUDIT · verification of the exported registry"))
+    print(ui.dim("  the chain is recomputed from the file's own rows —"))
+    print(ui.dim("  the check does not depend on internal program state."))
     print(ui.rule())
     if not os.path.exists(path):
-        print(ui.err("файл не найден: " + path))
+        print(ui.err("file not found: " + path))
         return 2
     res = Audit.verify_ledger(path)
-    print(f"  файл      : {res['path']}")
-    print(f"  записей   : {res['n']}")
+    print(f"  file      : {res['path']}")
+    print(f"  records   : {res['n']}")
     if res["ok"]:
-        print(ui.ok("цепочка цела · пересчитанный отпечаток "
+        print(ui.ok("the chain is intact · recomputed fingerprint "
                     + str(res["fingerprint"])))
     else:
-        print(ui.err(f"цепочка РАЗОРВАНА в записи {res['broken_at']}: "
+        print(ui.err(f"the chain is BROKEN at record {res['broken_at']}: "
                      + str(res["reason"])))
     man = os.path.join(os.path.dirname(os.path.abspath(path)),
                        "audit_manifest.json")
@@ -8927,16 +8976,16 @@ def run_verify(cfg: Kurs, ui: Palitra) -> int:
         if m:
             claimed = m.group(1)
             same = claimed == str(res["fingerprint"])
-            print(f"  манифест  : {man}")
-            print("  отпечаток манифеста совпадает: " + ("да" if same else "НЕТ"))
+            print(f"  manifest  : {man}")
+            print("  manifest fingerprint matches: " + ("yes" if same else "NO"))
             if not same:
-                print(ui.err(f"заявлено {claimed}, пересчитано {res['fingerprint']}"))
+                print(ui.err(f"stated {claimed}, recomputed {res['fingerprint']}"))
                 return 1
     return 0 if res["ok"] else 1
 
 def run_balance(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим BALANS: оценка и баланс доказательств."""
-    print(ui.head("BALANS · оценка и баланс доказательств"))
+    """Applied mode BALANS: scoring and balance of evidence."""
+    print(ui.head("BALANS · scoring and balance of evidence"))
     print(ui.rule())
     families = {k: _etalon_family(k, cfg) for k in Etalon.FAMILIES}
     audit = Audit(cfg.test_mode)
@@ -8959,29 +9008,29 @@ def run_balance(cfg: Kurs, ui: Palitra) -> int:
 
 
 def run_monitor(cfg: Kurs, ui: Palitra) -> int:
-    """Прикладной режим MONITOR: доска состояния лаборатории."""
-    print(ui.head("MONITOR · монитор состояния лаборатории"))
+    """Applied mode MONITOR: state board of the laboratory."""
+    print(ui.head("MONITOR · laboratory state monitor"))
     print(ui.rule())
     mon = Monitor(os.path.join(os.getcwd(), "monitor.jsonl"))
-    stages = [("инициализация", "разбор CLI и конфигурации"),
-              ("KONTROL", f"{len(Kontrol.all_checks(cfg.test_mode, False))} гейтов"),
-              ("ETALON", "формулы против реальных данных"),
-              ("AUDIT", "реестр утверждений"),
-              ("BALANS", "оценка и баланс")]
-    bar = Progress(len(stages), "монитор", ui=ui)
+    stages = [("initialization", "parsing CLI and configuration"),
+              ("KONTROL", f"{len(Kontrol.all_checks(cfg.test_mode, False))} gates"),
+              ("ETALON", "formulas against real data"),
+              ("AUDIT", "claim registry"),
+              ("BALANS", "scoring and balance")]
+    bar = Progress(len(stages), "monitor", ui=ui)
     for i, (st, det) in enumerate(stages, start=1):
         mon.begin(st, det)
         bar.update(i, stage=st)
         mon.update(i / len(stages))
     print(mon.render(ui))
     print(ui.rule())
-    print(ui.dim(f"  журнал: {mon.path}"))
+    print(ui.dim(f"  log: {mon.path}"))
     mon.close()
     return 0
 
 
 def _etalon_family(key: str, cfg: Kurs) -> Dict[str, Any]:
-    """Семья ETALON по ключу с учётом режима испытаний."""
+    """independent replication of formulas on real data. ETALON Family"""
     if key == "DK.PHI":
         return EtalonPhi.family_phi(cfg.test_mode)
     if key == "DK.REG":
@@ -8989,16 +9038,16 @@ def _etalon_family(key: str, cfg: Kurs) -> Dict[str, Any]:
     fn = getattr(Etalon, {"DK.TURB": "family_turb", "DK.CYC": "family_cyc",
                           "DK.TOR": "family_tor", "DK.GRAD": "family_grad",
                           "DK.SPC": "family_spc", "DK.RADAR": "family_radar"}[key])
-    return fn()
+    return fn(cfg.test_mode)
 
 # ════════════════════════════════════════════════════════════════════════
-# §16 MAIN — точка входа: конфиг → режимы.
+# §16 MAIN — entry point: config → modes.
 # ════════════════════════════════════════════════════════════════════════
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """Точка входа лаборатории.
+    """A point (clipped to boundaries — safe).
 
-    Режимы: banner / doctor / palette / thresholds / list-tasks / sounding /
+    Verification threshold registry with two tightening modes.: banner / doctor / palette / thresholds / list-tasks / sounding /
     map / forecast / etalon / hodo / grad-cases / vortex / audit / balance /
     monitor / self-test / bench / task / ci / menu-first.
     """
@@ -9019,12 +9068,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  {tn:<8} ok={th['ok']} warn={th['warn']} acc={th['accent']} — «{th['name']}»")
         return 0
     if cfg.thresholds:
-        print(ui.head("VERIFICA · реестр порогов верификации"))
+        print(ui.head("VERIFICA · verification threshold registry"))
         print(ui.rule())
         for row in Verifica.catalogue(cfg.test_mode):
             print(f"  {row['key']:<24} {row['kind']:<9} {str(row['limit']):<22} "
                   f"{row['unit']:<10} {ui.dim(row['rationale'])}")
-            print(ui.dim(f"      источник: {row['source']}"))
+            print(ui.dim(f"      source: {row['source']}"))
         print(ui.rule())
         print(ui.dim(f"  {Verifica.summary(cfg.test_mode)}"))
         return 0
@@ -9077,15 +9126,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         Font57.draw_text(cv, 2, 2, "KASKAD", 2, 1)
         enc = gif_lzw_encode(list(cv.px), 8)
         t_lzw = time.time() - t2
-        print(f"bench: pi({min(cfg.prec, 200)})={t_pi:.3f}с · "
-              f"heisenberg(800)={t_hs:.3f}с · lzw-кадр={t_lzw * 1000:.1f}мс ({len(enc)} Б)")
+        print(f"bench: pi({min(cfg.prec, 200)})={t_pi:.3f}s · "
+              f"heisenberg(800)={t_hs:.3f}s · lzw-frame={t_lzw * 1000:.1f}ms ({len(enc)} B)")
         return 0
 
     ui.splash(cfg)
     if cfg.task_sel or cfg.recipe:
         tasks = cfg.select_tasks(TASKS)
         if not tasks:
-            print(ui.err("задачи не выбраны (см. --list-tasks)"))
+            print(ui.err("no tasks selected (see --list-tasks)"))
             return 2
         if cfg.dry_run:
             eng = RunEngine(cfg, ui)
@@ -9094,7 +9143,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 0
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err(eng.lock_note or "другой прогон держит lock — откаж (flock)"))
+            print(ui.err(eng.lock_note or "another run holds lock — refuse (flock)"))
             return 3
         if eng.lock_note:
             print(ui.warn(eng.lock_note))
@@ -9112,14 +9161,14 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not cfg.no_report:
             eng.proto.results_json(cfg)
             eng.proto.final_report(ui, cfg)
-            print(ui.dim(f"  отчёты: {eng.run_dir}"))
+            print(ui.dim(f"  reports: {eng.run_dir}"))
         n_fail = sum(1 for r in results if r["status"] != "OK")
         return 1 if n_fail else 0
     if cfg.ci:
         tasks = cfg.select_tasks(TASKS)
         eng = RunEngine(cfg, ui)
         if not eng.acquire_lock():
-            print(ui.err(eng.lock_note or "flock занят"))
+            print(ui.err(eng.lock_note or "flock busy"))
             return 3
         if eng.lock_note:
             print(ui.warn(eng.lock_note))
@@ -9135,7 +9184,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         emit_results(results, cfg.out_mode if cfg.out_mode != "text" else "jsonl")
         n_fail = sum(1 for r in results if r["status"] != "OK")
         return 1 if n_fail else 0
+    # forced menu (--menu) before task parsing
+    if args_menu_forced(cfg):
+        return run_menu(cfg, ui)
+    if not cfg.want_menu:
+        print(ui.err("--no-menu: no tasks selected (--task N|all|fast|storm, "
+                     "see --list-tasks)"))
+        return 2
     return run_menu(cfg, ui)
+
+
+def args_menu_forced(cfg: "Kurs") -> bool:
+    """True, whether the menu was explicitly requested by the flag --menu (forced mode)."""
+    return bool(getattr(cfg, "menu_forced", False))
 
 
 if __name__ == "__main__":

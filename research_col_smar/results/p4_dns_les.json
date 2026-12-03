@@ -1,73 +1,73 @@
 {
   "a_priori_C_s_real_fields": {
     "gaussian_d2": {
-      "C_s_mean": 0.0619922128839454,
-      "C_s_std": 0.0006323095554637071,
+      "C_s_mean": 0.028530026396980032,
+      "C_s_std": 0.0003989376139564435,
       "n": 24
     },
     "gaussian_d3": {
-      "C_s_mean": 0.05039472119592403,
-      "C_s_std": 0.0005932796960262344,
+      "C_s_mean": 0.027458608708803067,
+      "C_s_std": 0.00046221081953109686,
       "n": 24
     },
     "gaussian_d4": {
-      "C_s_mean": 0.03897166536404434,
-      "C_s_std": 0.000556303207719584,
+      "C_s_mean": 0.026677187105832872,
+      "C_s_std": 0.000506414953828512,
       "n": 24
     },
     "gaussian_d6": {
-      "C_s_mean": 0.015459393166268737,
-      "C_s_std": 0.000624055981588474,
+      "C_s_mean": 0.02572088566085419,
+      "C_s_std": 0.0005056032762106269,
       "n": 24
     }
   },
   "date": "2026-09-29",
   "dynamic_C_s": [
     {
-      "C_s_dynamic": -0.0004110155908320464,
+      "C_s_dynamic": 0.00010398447479934837,
       "snapshot": 0
     },
     {
-      "C_s_dynamic": -0.0004038606743851313,
+      "C_s_dynamic": 0.00010661891240386184,
       "snapshot": 3
     },
     {
-      "C_s_dynamic": -0.000397948903393762,
+      "C_s_dynamic": 0.00010863842698579184,
       "snapshot": 6
     },
     {
-      "C_s_dynamic": -0.0003911700949666665,
+      "C_s_dynamic": 0.00010982639171782562,
       "snapshot": 9
     },
     {
-      "C_s_dynamic": -0.0003846851566833617,
+      "C_s_dynamic": 0.00011179441265584295,
       "snapshot": 12
     },
     {
-      "C_s_dynamic": -0.00037593413192819024,
+      "C_s_dynamic": 0.0001160522696115636,
       "snapshot": 15
     },
     {
-      "C_s_dynamic": -0.00036812259954984057,
+      "C_s_dynamic": 0.0001177106518521972,
       "snapshot": 18
     },
     {
-      "C_s_dynamic": -0.00036081847005611166,
+      "C_s_dynamic": 0.00012060717690430503,
       "snapshot": 21
     }
   ],
   "integrity": {
-    "sha256_of_code": "c94a2e9496527ab2f82cc2fbc55a4ce9176c7857fccfa6da1dc2e19a7230cb3b"
+    "sha256_of_code": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66"
   },
   "kolmogorov_constant": {
-    "C_K_constrained_fit": 0.3450537584442956,
-    "caveat": "Re_lambda achievable on a 64^3 grid is modest; the inertial range spans about half a decade, so the fitted C_K carries a systematic bias discussed in ch. 9.",
+    "C_K_constrained_fit": 3.9791445517424773,
+    "caveat": "Re_lambda achievable on a 48^3 grid is modest; the inertial range spans about half a decade, so the fitted C_K carries a systematic bias discussed in ch. 9.",
     "fit_band": [
       4.0,
       9.0
     ],
-    "free_slope": -1.2577990875634781,
-    "rms_residual": 0.13592597327607447
+    "free_slope": -1.4759540951440957,
+    "rms_residual": 0.10710890988785227
   },
   "parameters": {
     "dealiasing": "2/3 rule",
@@ -80,10 +80,10 @@
   },
   "program": "P4_dns_les",
   "stationary_diagnostics": {
-    "Re_lambda": 145.48896721077753,
-    "eps_mean": 0.026067390347333255,
-    "taylor_scale_lambda": 0.8500891823102448,
-    "u_prime": 0.5990093696450332
+    "Re_lambda": 145.93367146384782,
+    "eps_mean": 0.02036046852351283,
+    "taylor_scale_lambda": 0.905638049188418,
+    "u_prime": 0.5639867390523056
   },
   "title": "3D DNS, a priori Smagorinsky test and dynamic procedure"
 }

@@ -80,7 +80,7 @@ MINI = {"n": 16, "nu": 0.01, "dt": 5.0e-3, "t_end": 1.0, "save_every": 10}
 # generalized Pao normalization (closed form, monograph ch. 12.5)
 # ---------------------------------------------------------------------------
 def beta_b(b_pow: float, ck: float = CK_SREENIVASAN) -> float:
-    """beta_b = (C_K Gamma(2b-2/3)/(2b))^(2b/(2b-2/3)).
+    """beta_b = (C_K Gamma((2b-2/3)/(2b)) / b)^(2b/(2b-2/3)).
 
     Exact dissipation normalization of the generalized Pao spectrum
     E = C_K eps^(2/3) k^(-5/3) exp(-beta_b (k eta_b)^(2b)) with

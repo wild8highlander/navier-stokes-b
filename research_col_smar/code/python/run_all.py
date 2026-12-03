@@ -32,7 +32,11 @@ STAGES = {
 
 def main() -> int:
     wanted = sys.argv[1:] or ["p1", "p2", "p3", "p4", "p5"]
+    # "figures" is a valid selector (see docstring) but not a script stage:
+    # it only triggers the figure regeneration below.
     for name in wanted:
+        if name == "figures":
+            continue
         if name not in STAGES:
             print(f"unknown stage {name}")
             return 1
@@ -40,10 +44,11 @@ def main() -> int:
         t0 = time.time()
         subprocess.run([PY, STAGES[name][0]], cwd=HERE, check=True)
         print(f"=== stage {name} done in {time.time() - t0:.1f} s ===", flush=True)
-    if "figures" in wanted or not wanted:
+    if "figures" in wanted:
         for lang in ("ru", "en"):
             subprocess.run([PY, "figures.py", lang], cwd=HERE, check=True)
     elif len(sys.argv) == 1:
+        # default full run regenerates both figure editions afterwards
         for lang in ("ru", "en"):
             subprocess.run([PY, "figures.py", lang], cwd=HERE, check=True)
     return 0

@@ -36,7 +36,7 @@
     "master_relation": "C_K(alpha) = (8 / (9 alpha))^(2/3),  alpha = 8 / (9 C_K^(3/2))"
   },
   "integrity": {
-    "sha256_of_code": "684e540b9d85090b5a0674441a4381ae8509a066715d50537b978da2f5b2955c"
+    "sha256_of_code": "4ebd5d7c580774a089e6dce8fc83e04c8054c7e688b5bde376ce1298aaa0ad0a"
   },
   "literature": {
     "Kraichnan_1959_DIA": 1.77,

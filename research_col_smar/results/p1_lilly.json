@@ -7,7 +7,7 @@
   },
   "date": "2026-09-29",
   "integrity": {
-    "sha256_of_code": "cb929afdcf9083b2b9ef2e6f396cd1a9b687a4e67d01ffd11a9c0ca0fb581441"
+    "sha256_of_code": "4a99213fef1498c874f584f578217632d43fe2aa8651bc26e40af36617d2bb52"
   },
   "master_relation": {
     "box": "C_s = val^(-3/4), val = 2 C_K int chi^(1/3) sinc^2(chi/2) dchi",

@@ -133,18 +133,28 @@ def pao_spectrum(k: np.ndarray, eps: float, nu: float, ck: float) -> np.ndarray:
 # Numerics helpers shared by P3 / P4
 # ---------------------------------------------------------------------------
 def fit_kolmogorov_constant(
-    k: np.ndarray, energy: np.ndarray, k_lo: float, k_hi: float
+    k: np.ndarray,
+    energy: np.ndarray,
+    k_lo: float,
+    k_hi: float,
+    eps: float | None = None,
 ) -> tuple[float, float, float]:
-    """Fit  E(k) = C_K eps^(2/3) k^(-5/3)  on [k_lo, k_hi] with known eps.
+    """Fit  E(k) = C_K eps^(2/3) k^(-5/3)  on [k_lo, k_hi].
 
     Returns (C_K, slope, log_residual_rms). The slope is forced to -5/3 for
     C_K; the free slope is reported separately for diagnostics.
+
+    When ``eps`` is given, the spectrum is pre-normalized by eps^(2/3) so
+    that the returned prefactor is the Kolmogorov constant C_K itself;
+    when ``eps`` is omitted (default), the caller must supply an already
+    eps^(2/3)-normalized spectrum (e.g. eps = 1 synthetic K41).
     """
+    scale = 1.0 if eps is None else float(eps) ** (2.0 / 3.0)
     mask = (k >= k_lo) & (k <= k_hi) & (energy > 0)
     if mask.sum() < 4:
         return float("nan"), float("nan"), float("nan")
     x = np.log(k[mask])
-    y = np.log(energy[mask])
+    y = np.log(energy[mask] / scale)
     # free fit for the slope diagnostic
     slope, intercept = np.polyfit(x, y, 1)
     # constrained fit with slope = -5/3

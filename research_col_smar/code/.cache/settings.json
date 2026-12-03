@@ -4,7 +4,7 @@
  "preset": "full",
  "profile": "balanced",
  "theme": "groza",
- "lang": "ru",
+ "lang": "en",
  "two_pass": false,
  "test_mode": "norm"
 }

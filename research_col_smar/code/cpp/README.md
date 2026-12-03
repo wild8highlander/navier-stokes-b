@@ -1,20 +1,15 @@
-<!-- nsb-brand:v1 -->
-<p align="center">
-  <img src="../../../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
-</p>
+# cpp/ — the C++ long-double track
 
-# `code/cpp/` — C++17 Verification Track
+The analytic core in `long double`, plus the snapshot/ensemble reducers.
 
-Long-double re-implementation of the analytical core with a `Makefile`:
+| File | Role |
+|------|------|
+| `sk_core.hpp` | Lilly/Pao/Heisenberg core (long double) |
+| `p1_lilly.cpp` | quadrature verification of the Lilly relation (err ~3e-10) |
+| `p2_closures.cpp` | Heisenberg/Pao closures + dissipation checks |
+| `p3_apriori_cpp.cpp` | a-priori C_s on synthetic fields |
+| `p5_regularity.cpp` | analytic block + snapshot reduce + mini-DNS 16³ |
+| `p5c_stretch.cpp`, `p5d_qr.cpp` | tensor reduces (inputs dumped by the Python track) |
 
-| File | Content |
-|---|---|
-| `sk_core.hpp` | shared constants and closures (header-only) |
-| `p1_lilly.cpp` | master relation in `long double` + quadrature checks |
-| `p2_closures.cpp` | Heisenberg/Pao closures, log-grid dissipation integrals |
-| `p3_apriori_cpp.cpp` | `C_s(Delta/eta)` convergence curves for both filters |
-| `p5_regularity.cpp` | P5 track: long-double analytic core (beta_b, x*(b), LPS), raw-snapshot diagnostics, hand-written radix-2 FFT miniature 16^3 DNS |
-| `Makefile` | `make` (build), `make run` (build + execute into ../../results) |
-
-No external libraries are required; a C++17 compiler (`g++`, `clang++`)
-is enough. On Termux: `make CXX=clang++`.
+Build & run all: `make run` (writes `results/p*_cpp.json`).
+Full documentation: see [../README.md](../README.md).
