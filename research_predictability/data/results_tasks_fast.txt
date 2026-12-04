@@ -1,0 +1,55 @@
+╔═ T26 · ROST error dynamics
+ROST - error dynamics (Kraichnan 1970; Leith 1971)
+--------------------------------------------------------------------------
+atmosphere: eps = 1.0e-02 m2/s3 (declared), eta = 0.76 mm, k* = 1527.4 1/m
+     grid 1 km: gamma = 8.985e-03 1/s, turnover 111 s, t_h(k0) = 128.84 s
+   storm 10 km: gamma = 1.936e-03 1/s, turnover 517 s, t_h(k0) = 129.96 s
+  three time scales:
+    epsilon (BL, declared)                       0.01 m^2/s^3
+    eta (Kolmogorov)                             0.0007622 m
+    k* (viscous barrier)                         1527 1/m
+    k_storm = 2pi/L_storm                        0.0006283 1/m
+    gamma(k_storm)                               0.001936 1/s
+    turnover at storm scale                      516.6 s
+    tau_cascade (grid->storm front)              1.124 s
+    tau_2 (large-scale doubling, declared)       1.728e+05 s
+    lambda_1 = ln2/tau_2                         4.011e-06 1/s
+    t_h window ln10/lambda_1                     6.644 days
+
+╔═ T27 · MERA ensemble statistics
+MERA - statistical ensemble theory
+--------------------------------------------------------------------------
+derived sigmas: sigma_CAPE = 213.7 J/kg (MC 183.6, dev 16.4%)
+                sigma_D = 0.867 cm (MC 1.023, dev 15.3%)
+calibrated alpha=1: B = 0.1033 = REL 0.0055 - RES 0.1496 + UNC 0.2500
+   BSS(climo 0.05, declared) = -1.175  AUC = 0.935  CRPS = 0.8052
+   Talagrand chi2/k = 1.08  spread/skill = 0.923
+   reliability: (0.05->0.02)  (0.30->0.44)  (0.50->0.41)  (0.72->0.86)  (0.94->0.92)
+under-dispersive alpha=0.5: B = 0.1091 = REL 0.0069 - RES 0.1423 + UNC 0.2500
+   BSS(climo 0.05, declared) = -1.296  AUC = 0.922  CRPS = 0.8328
+   Talagrand chi2/k = 3.95  spread/skill = 0.452
+   reliability: (0.02->0.08)  (0.29->0.44)  (0.47->0.36)  (0.70->0.79)  (0.97->0.89)
+CRPS definition residual (max over 24 cases, calibrated): 8.88e-16
+
+╔═ T28 · ANTIGRAD decisions
+ANTIGRAD - decision theory for anti-hail installations
+--------------------------------------------------------------------------
+kappa_eff = 0.4 (declared) => e_loss = 1-(1-k)^4 = 0.8704
+p* = C/(e*L) = 1.0/(0.8704*40.0) = 0.0287
+dose: n_seed collectors = 0.0133 1/L (13.3 1/m^3); operational window 1..10 1/L (declared)
+value of the perfect forecast: V_max = 1.000 at p = 0.00
+value of the imperfect forecast (slope 0.85): V_max = 1.000 at f = 0.00
+scenario                  Z(-6C)  p_hat  fire   radar
+marginal cell               28.0   0.01    no   Z_cr=30, top margin +200 m
+dangerous cell              38.0   0.05   YES   Z_cr=30, top margin +1200 m
+tall but weak               28.0   0.01    no   Z_cr=30, top margin +1200 m
+strong core, low top        38.0   0.05   YES   Z_cr=30, top margin +100 m
+
+╔═ T29 · operational season
+T29 - operational season (declared synthetic, seed 20260929)
+--------------------------------------------------------------------------
+days = 120, base rate = 0.05, events = 5, firings = 8
+p* = 0.0287   e_loss = 0.8704
+cost with forecast    = 33.9
+cost without forecast = 200.0
+seasonal savings      = 166.1  (V_season = 0.830)
