@@ -37,15 +37,22 @@ research_predictability/
 ├── code/
 │   ├── p6_predictability.py         ← THE module: engines ROST / MERA / ANTIGRAD,
 │   │                                   tasks T26–T29, gates V27–V42, self-test
-│   └── P6_INTEGRATION.md            ← ready-to-paste hooks for master_col_smar.py
+│   ├── P6_INTEGRATION.md            ← ready-to-paste hooks for master_col_smar.py
+│   ├── dns_twin_experiment.py       ← protocol T26 sandbox experiment (error growth)
+│   └── make_figures.py              ← regenerates every figure in assets/ (PNG+SVG+GIF)
 ├── theory/
 │   ├── predictability_theory_EN.md  ← the full theory, equations (2.1)–(5.4), results
 │   └── predictability_theory_RU.md  ← the same in Russian
 ├── assets/                          ← figures PNG+SVG + animations GIF (English labels)
 │   └── ru/                          ← the same set with Russian labels
-└── docs/
-    ├── monograph_predictability_EN.docx / .pdf
-    └── monograph_predictability_RU.docx / .pdf
+├── docs/
+│   ├── monograph_predictability_EN.docx / .pdf
+│   └── monograph_predictability_RU.docx / .pdf
+└── data/
+    ├── dns_twin_results.json        ← protocol T26 raw measurements
+    ├── figure_data.json             ← the numbers behind every figure
+    ├── results_dns.json             ← module DNS rerun (task T26 protocol)
+    └── results_tasks_fast.txt       ← T26..T29 console reports
 ```
 
 > **Branch note.** This branch carries the text deliverables (README, theory
