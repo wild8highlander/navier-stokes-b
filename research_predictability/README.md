@@ -56,10 +56,12 @@ research_predictability/
 ```
 
 > **Branch note.** This branch carries the text deliverables (README, theory
-> documents, code, integration notes). The figures (SVG/PNG/GIF) and the
-> monographs (DOCX/PDF) ship in the release ZIP of this project — drop the
-> `assets/` and `docs/` folders in and `git add assets/ docs/` to render the
-> gallery and the images inside the theory documents.
+> documents, code, integration notes, and the small run reports in `data/`).
+> The figures (SVG/PNG/GIF), the monographs (DOCX/PDF), and the two large
+> raw-measurement JSONs (`dns_twin_results.json`, `figure_data.json`) ship in
+> the release ZIP of this project — drop the `assets/`, `docs/` and `data/`
+> folders in and `git add assets/ docs/ data/` to render the gallery and the
+> images inside the theory documents.
 
 ## Quick start
 
