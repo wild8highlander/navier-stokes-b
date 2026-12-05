@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""triad_lab.gates -- реестр гейтов L01..L17.
+"""triad_lab.gates -- реестр гейтов L01..L19.
 
 Полосы объявлены в BANDS ДО прогона и после прогона не правятся. Если гейт
 падает, запись переносится в HISTORY.md с цитатой (а не удаляется).
@@ -31,6 +31,10 @@ BANDS = dict(
     L12_dev=1e-12,
     L14_fit=1e-10,
     L17_center_cells=0.5, L17_gamma_rel=0.06, L17_a_rel=0.02, L17_noise_frac=0.02,
+    # L18: качка measured (объявлено до прогона, сессия 2026-12-05)
+    L18_w_eff=0.05, L18_params=0.05, L18_psi=0.10,
+    # L19: критерий «плавности» стопки (объявлено до прогона, сессия 2026-12-05)
+    L19_slope=0.5, L19_stability=1.10,
 )
 
 
@@ -215,6 +219,27 @@ def _demo_stack(ea_top: float = 0.40) -> VerticalStack:
     return VerticalStack(lv)
 
 
+def _stack(spec) -> VerticalStack:
+    def tri(a, tilt, gs):
+        h = a * math.sqrt(3) / 2
+        xy = np.array([[-a / 2, 0], [a / 2, 0], [0, h]]) + np.array(tilt)
+        return xy, np.array(gs)
+    lv = []
+    for p, a, tilt, gs, br in spec:
+        xy, g = tri(a, tilt, gs)
+        lv.append(Level(TriadState(xy, g, p), br))
+    return VerticalStack(lv)
+
+
+def _jump_stack() -> VerticalStack:
+    """Негативный контроль L19: настоящий СКАЧОК профиля K (ea 0.30 -> 0.90 -> 0.30).
+    Все уровни допустимы (|ea| < 1), поэтому цепочка отвечает числом, но профиль
+    НЕ плавный -- гейт обязан это увидеть."""
+    return _stack([(850.0, 1.00, (0.0, 0.0), (1.0, 1.0, -0.6), Breathing(0.30, 0.20, 0.3, "declared")),
+                   (500.0, 1.15, (0.15, 0.10), (1.1, 1.1, -0.7), Breathing(0.90, 0.30, 0.3, "declared")),
+                   (250.0, 1.30, (0.35, 0.25), (1.2, 1.2, -0.8), Breathing(0.30, 0.40, 0.3, "declared"))])
+
+
 def L10():
     s = _demo_stack()
     res = s.chain()
@@ -336,14 +361,71 @@ def L17():
               "центр <= 0.5 яч.; Gamma <= 6%; a <= 2%; 0 сбоев (синтетика, не реальное поле)")
 
 
-ALL: List[Callable[[], Gate]] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14, L15, L16, L17]
+def L18():
+    """«measured»-качка как конвейер (README «Дальше» п.3): временной ряд СНИМКОВ
+    с ЗАЯВЛЕННЫМ шумом измерений -> fit_breathing -> цепочка -> w_eff.
+    2 цикла по 8 снимков (16 >= 4 на цикл), период известен, seed 20261205.
+    Полоса объявлена до прогона; синтетика, поэтому tier -- plumbing.
+    Дополнительно проверяется честность: без ряда цепочка отвечает NO_BREATHING."""
+    P, cyc, per = 24.0, 2, 8
+    ea, eg, psi = 0.37, 0.52, 0.8
+    a0, G0 = 1.7, 1.4
+    om = 2 * np.pi / P
+    t = np.arange(cyc * per) * (P / per)
+    rng = np.random.default_rng(20261205)
+    a = a0 * (1 + ea * np.cos(om * t)) + rng.normal(0, 0.01 * a0, t.size)
+    g = G0 * (1 + eg * np.cos(om * t - psi)) + rng.normal(0, 0.005 * G0, t.size)
+    br = fit_breathing(t, a, g, P)
+    z = kirchhoff.equilateral(a0)
+    st = TriadState(np.column_stack([z.real, z.imag]), np.full(3, G0 / 3.0))
+    r_true = chain.evaluate(st, Breathing(ea, eg, psi, "declared"))
+    r_meas = chain.evaluate(st, br)
+    rel = abs(r_meas.omega_eff / r_true.omega_eff - 1.0)
+    d_ea, d_eg = abs(br.ea - ea), abs(br.eg - eg)
+    d_psi = abs((br.psi - psi + np.pi) % (2 * np.pi) - np.pi)
+    nb = chain.evaluate(st, Breathing(0.0, 0.0, 0.0, "none")).status == "NO_BREATHING"
+    ok = (r_meas.status == "OK" and br.source == "measured"
+          and rel <= BANDS["L18_w_eff"] and max(d_ea, d_eg) <= BANDS["L18_params"]
+          and d_psi <= BANDS["L18_psi"] and nb)
+    return _g("L18", "качка measured: снимки с шумом -> fit_breathing -> w_eff (конвейер из README)", "plumbing",
+              ok, f"ea {br.ea:.4f} (dev {d_ea:.4f}); eg {br.eg:.4f} (dev {d_eg:.4f}); psi {br.psi:.3f} (dev {d_psi:.3f}); "
+                  f"w_eff изм./истина-1 = {rel:.2%}; отказ без ряда: NO_BREATHING={nb}",
+              f"w_eff <= {BANDS['L18_w_eff']:.0%}; (ea,eg) <= {BANDS['L18_params']}; psi <= {BANDS['L18_psi']} рад; "
+              f"шум a 1%, Гамма 0.5%; 16 снимков/2 цикла (синтетика)")
+
+
+def L19():
+    """«Плавно» ОПРЕДЕЛЕНО (README «Дальше» п.4): стопка регистрируется по метрике
+    kappa = max |d ln K / d ln p| на 128 уровнях. Наклон по ln p -- разрешение-
+    инвариантная величина: max|Delta ln K| из L10 механически падает при сгущении
+    сетки и не отличает плавный профиль от ramp-а скачка; наклон -- отличает.
+    Критерий: (1) стабильность при сгущении: kappa(2N) <= 1.1*kappa(N);
+    (2) kappa(128) <= 0.5. Негативный контроль -- стопка со СКАЧКОМ ea
+    (0.30 -> 0.90 -> 0.30, все уровни допустимы) обязана провалить (2).
+    Полоса объявлена до прогона; семантика стопки остаётся provisional."""
+    s = _demo_stack()
+    k32, k64, k128 = s.k_slope_max(32), s.k_slope_max(64), s.k_slope_max(128)
+    stable = k64 <= BANDS["L19_stability"] * k32 and k128 <= BANDS["L19_stability"] * k64
+    ok_stack = stable and k128 <= BANDS["L19_slope"]
+    ctrl = _jump_stack()
+    c32, c64, c128 = ctrl.k_slope_max(32), ctrl.k_slope_max(64), ctrl.k_slope_max(128)
+    discriminated = c128 > BANDS["L19_slope"]
+    ok = ok_stack and discriminated
+    return _g("L19", "стопка: «плавно» = стабильный наклон ln K по ln p; скачок отсекается контролем", "provisional",
+              ok, f"kappa(32)={k32:.4f}; kappa(64)={k64:.4f}; kappa(128)={k128:.4f}; стабильно {stable}; "
+                  f"контроль-скачок: kappa(128)={c128:.2f} -> отсечён {discriminated}",
+              f"kappa(128) <= {BANDS['L19_slope']}; kappa(2N) <= {BANDS['L19_stability']}*kappa(N); "
+              f"контроль обязан провалить (операциональное определение, не авторское)")
+
+
+ALL: List[Callable[[], Gate]] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19]
 
 
 def run_all(verbose: bool = True) -> List[Gate]:
     out = [g() for g in ALL]
     if verbose:
         print("=" * 86)
-        print("TRIAD-LAB SELF-TEST · гейты L01..L17 (полосы объявлены в BANDS до прогона)")
+        print("TRIAD-LAB SELF-TEST · гейты L01..L19 (полосы объявлены в BANDS до прогона)")
         print("=" * 86)
         for g in out:
             print(f"  [{g.status:4}] {g.id} ({g.tier}) {g.title}")

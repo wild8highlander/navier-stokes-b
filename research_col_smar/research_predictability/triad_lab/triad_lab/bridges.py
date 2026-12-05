@@ -26,13 +26,20 @@ def _candidates(env: str, names):
 
 
 @contextmanager
-def _on_path(p: str):
-    sys.path.insert(0, p)
+def _on_path(p):
+    """Временно добавляет ОДИН путь или список путей в sys.path."""
+    paths = [p] if isinstance(p, str) else list(p)
+    inserted = []
     try:
+        for q in paths:
+            if q not in sys.path:
+                sys.path.insert(0, q)
+                inserted.append(q)
         yield
     finally:
-        if sys.path and sys.path[0] == p:
-            sys.path.pop(0)
+        for q in reversed(inserted):
+            if q in sys.path:
+                sys.path.remove(q)
 
 
 def find_polyvortex() -> Optional[str]:
@@ -79,16 +86,40 @@ def find_p7() -> Optional[str]:
     return None
 
 
+def find_p6(p7_root: Optional[str] = None) -> Optional[str]:
+    """p6_predictability.py -- рядом с P7, в соседней папке code/, или P6_DIR.
+
+    С 2026-12-05 (сессия v0.2) мост ищет P6 в тех же базах, что и P7:
+    research_predictability/code/ -- штатное место модуля в этом репозитории,
+    поэтому SKIP L13 больше не зависит от ручного копирования файла."""
+    names = ["p6_predictability.py", os.path.join("code", "p6_predictability.py")]
+    if p7_root:
+        for n in names:
+            c = os.path.join(p7_root, n)
+            if os.path.isfile(c):
+                return c
+    for c in _candidates("P6_DIR", names):
+        if os.path.isfile(c):
+            return c
+    return None
+
+
 def p7_hook() -> Dict[str, Any]:
-    """Прогон гейтов V43..V58, если рядом лежат p7_methodforge.py И p6_predictability.py."""
+    """Прогон гейтов V43..V58, если найдены p7_methodforge.py И p6_predictability.py."""
     root = find_p7()
     if root is None:
         return {"status": "SKIP", "reason": "p7_methodforge.py не найден (задайте P7_DIR)"}
-    if not os.path.isfile(os.path.join(root, "p6_predictability.py")):
+    p6 = find_p6(root)
+    if p6 is None:
         return {"status": "SKIP",
-                "reason": "p6_predictability.py отсутствует рядом с P7 -- модуль не импортируется"}
-    with _on_path(root):
+                "reason": "p6_predictability.py не найден (рядом с P7, в code/ или P6_DIR) -- модуль не импортируется"}
+    paths = [root]
+    p6_dir = os.path.dirname(p6)
+    if p6_dir != root:
+        paths.append(p6_dir)                      # P6 лежит в code/: импорт через sys.path
+    with _on_path(paths):
         import importlib
         m = importlib.import_module("p7_methodforge")
         summ = m.ForgeGates.run(fast=True, verbose=False)
-    return {"status": "RUN", "summary": {k: summ[k] for k in ("total", "passed", "failed", "skipped")}}
+    return {"status": "RUN", "p6_dir": p6_dir,
+            "summary": {k: summ[k] for k in ("total", "passed", "failed", "skipped")}}

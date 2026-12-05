@@ -106,3 +106,23 @@ class VerticalStack:
             lnK.append(math.log(r.K)); lnW.append(math.log(abs(r.omega_eff)))
         return {"ok": True, "max_dlnK": float(np.max(np.abs(np.diff(lnK)))),
                 "max_dlnW": float(np.max(np.abs(np.diff(lnW)))), "n": n}
+
+    def k_slope_max(self, n: int = 128) -> float:
+        """max |d ln K / d ln p| на сетке из n уровней.
+
+        Метрика «плавности» L19: в отличие от max|Delta ln K| (который
+        механически падает при сгущении сетки и потому не различает плавный
+        профиль и ramp от скачка), наклон по ln p -- разрешение-инвариантная
+        величина: у настоящего скачка она велика на любом разрешении.
+        Требует допустимости на всех уровнях (иначе ValueError)."""
+        lv = self.fine(n)
+        lnK, lnp = [], []
+        for L in lv:
+            r = chain.evaluate(L.state, L.breathing)
+            if r.status != "OK" or r.K is None or r.K <= 0:
+                raise ValueError(f"K не определён на p={L.state.level_hpa:.0f} гПа ({r.status})")
+            lnK.append(math.log(r.K))
+            lnp.append(math.log(float(L.state.level_hpa)))
+        slopes = [abs(b - a) / abs(pb - pa)
+                  for a, b, pa, pb in zip(lnK, lnK[1:], lnp, lnp[1:])]
+        return float(max(slopes))

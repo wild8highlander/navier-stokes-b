@@ -1,0 +1,179 @@
+{
+ "id": "s20261205T073258Z",
+ "iso_utc": "2026-12-05T07:32:58+00:00",
+ "python": "3.12.16",
+ "numpy": "2.1.3",
+ "platform": "Linux-5.10.134-013.15.kangaroo.al8.x86_64-x86_64-with-glibc2.41",
+ "cwd": "/home/z/my-project/work/navier-stokes-b/research_col_smar/research_predictability/triad_lab",
+ "argv": [
+  "--self-test"
+ ],
+ "note": "",
+ "lab_version": "0.2.0-sessions",
+ "summary": {
+  "pass": 16,
+  "fail": 0,
+  "skip": 1,
+  "info": 2
+ },
+ "gates": [
+  {
+   "id": "L01",
+   "title": "лемма D: (1-ea^2)^(-3/2) == среднее по фазе",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "8.88e-16",
+   "band": "<= 1e-12 отн., 20 точек ea in [0;0.95]"
+  },
+  {
+   "id": "L02",
+   "title": "единая поправка K(ea,eg,psi) == квадратура",
+   "tier": "provisional",
+   "status": "PASS",
+   "value": "4.44e-16",
+   "band": "<= 1e-12 отн., 100 точек"
+  },
+  {
+   "id": "L03",
+   "title": "off-тест: качка -> 0  =>  поправка -> 1",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "exact 0.0e+00; ряд 1.9e-12; 1-й порядок True; цепочка K==1 True",
+   "band": "точные срезы <= 1e-15; ряд <= 3e-12"
+  },
+  {
+   "id": "L04",
+   "title": "гейт допустимости: eps<1 <=> C>pi ln2; вне области закон отказывает",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "нарушений 0/200; eps(C*)-1 = 0.0e+00; отказов 6/6; цепочка при C=1: INADMISSIBLE",
+   "band": "0 нарушений; |eps(C*)-1| <= 1e-14; 6/6 отказов; INADMISSIBLE"
+  },
+  {
+   "id": "L05",
+   "title": "якоря: 0.222817 (TRX-13), 0.159154943091895 (polyvortex), согласие N=3",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "8.0e-08; 3.3e-16; 2.2e-16",
+   "band": "5e-7; 1e-14; 1e-14"
+  },
+  {
+   "id": "L06",
+   "title": "динамика Кирхгофа с дыханием Gamma_i(t): K(ea=0)=1, триада равносторонняя",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "сторона 5.5e-11; поворот: 22.578781 vs 22.578781, отн. 1.6e-11",
+   "band": "сторона <= 1e-07; поворот <= 1e-07 (4 цикла, RK4)"
+  },
+  {
+   "id": "L07",
+   "title": "детектор: снимок -> триада (синтетика, гауссовы пятна)",
+   "tier": "plumbing",
+   "status": "PASS",
+   "value": "центр 0.000 яч.; Gamma 1.4e-09; a 0.0e+00; знаки ++-",
+   "band": "центр <= 0.5 яч.; Gamma <= 3%; a <= 1%; знаки '++-'"
+  },
+  {
+   "id": "L08",
+   "title": "слой Дженсена (P7 M7): смещение w от шума снимка = 3(sigma_a/a)^2",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "FD/замкнутая-1 = 1.7e-06; MC/замкнутая = 1.015; bias(0.10)/bias(0.05) = 4.17",
+   "band": "FD <= 1e-4; MC/зам. in [0.9,1.2]; масштаб in [3.5,5.5] (теория 4)"
+  },
+  {
+   "id": "L09",
+   "title": "зеркало P7 V46/V47: Pi(k) -- argmax=(8/27)k*, max=(4/9)k*, Pi(k*)=0",
+   "tier": "registered",
+   "status": "PASS",
+   "value": "1.0e-08; 3.3e-16; 0.0e+00",
+   "band": "1e-6; 1e-12; 1e-12 (k* задан извне)"
+  },
+  {
+   "id": "L10",
+   "title": "вертикальная стопка 850/500/250: допустимость на всех уровнях, плавность ln K",
+   "tier": "provisional",
+   "status": "PASS",
+   "value": "max|dlnK| = 0.0003; уровень с ea=1.05 -> INADMISSIBLE",
+   "band": "max|Delta ln K| <= 0.05 на 64 уровнях; смысл «плавно» -- мой, не авторский"
+  },
+  {
+   "id": "L11",
+   "title": "ML-проводка: ResidualRidge возвращает внедрённый остаток  [SYNTHETIC (проверка проводки, не умение)]",
+   "tier": "plumbing",
+   "status": "PASS",
+   "value": "RMSE физика 0.0199 -> +ML 0.0010 (падение 94.8%)",
+   "band": "падение RMSE >= 90% на отложенной выборке; умения НЕ доказывает"
+  },
+  {
+   "id": "L12",
+   "title": "сверка с polyvortex (формулы + таблица T_comp W7)",
+   "tier": "registered",
+   "status": "SKIP",
+   "value": "папка polyvortex не найдена (задайте POLYVORTEX_DIR)",
+   "band": ""
+  },
+  {
+   "id": "L13",
+   "title": "крюк P7: гейты V43..V58 (fast)",
+   "tier": "registered",
+   "status": "PASS",
+   "value": {
+    "total": 16,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 3
+   },
+   "band": "0 FAIL"
+  },
+  {
+   "id": "L14",
+   "title": "качка из временного ряда снимков (МНК) восстанавливает (ea, eg, psi)",
+   "tier": "plumbing",
+   "status": "PASS",
+   "value": "4.4e-16",
+   "band": "<= 1e-10 (без шума, 12 снимков/цикл)"
+  },
+  {
+   "id": "L15",
+   "title": "наблюдение: в пресете TRX-13 Gamma_tot(t) на части цикла < 0",
+   "tier": "observation",
+   "status": "INFO",
+   "value": "eg_eff = 1.044 > 1; min Gamma_tot(t)/mean = -0.044; psi = -0.291",
+   "band": "без вердикта: вращение триады кратковременно меняет знак"
+  },
+  {
+   "id": "L16",
+   "title": "наблюдение: один снимок при неизвестной фазе даёт интервал w_eff, а не число",
+   "tier": "observation",
+   "status": "INFO",
+   "value": "[0.1459; 0.3447] (ширина x2.36), значение при допущении a_снимка = a0: 0.2420, ill=False",
+   "band": "без вердикта"
+  },
+  {
+   "id": "L17",
+   "title": "детектор жёстко: центры между узлами + шум 2% пика (5 seed, худший)",
+   "tier": "plumbing",
+   "status": "PASS",
+   "value": "сбоев 0/5; центр 0.088 яч.; Gamma 4.1%; a 0.14%",
+   "band": "центр <= 0.5 яч.; Gamma <= 6%; a <= 2%; 0 сбоев (синтетика, не реальное поле)"
+  },
+  {
+   "id": "L18",
+   "title": "качка measured: снимки с шумом -> fit_breathing -> w_eff (конвейер из README)",
+   "tier": "plumbing",
+   "status": "PASS",
+   "value": "ea 0.3738 (dev 0.0038); eg 0.5182 (dev 0.0018); psi 0.803 (dev 0.003); w_eff изм./истина-1 = 0.44%; отказ без ряда: NO_BREATHING=True",
+   "band": "w_eff <= 5%; (ea,eg) <= 0.05; psi <= 0.1 рад; шум a 1%, Гамма 0.5%; 16 снимков/2 цикла (синтетика)"
+  },
+  {
+   "id": "L19",
+   "title": "стопка: «плавно» = стабильный наклон ln K по ln p; скачок отсекается контролем",
+   "tier": "provisional",
+   "status": "PASS",
+   "value": "kappa(32)=0.0167; kappa(64)=0.0167; kappa(128)=0.0168; стабильно True; контроль-скачок: kappa(128)=14.44 -> отсечён True",
+   "band": "kappa(128) <= 0.5; kappa(2N) <= 1.1*kappa(N); контроль обязан провалить (операциональное определение, не авторское)"
+  }
+ ],
+ "digest": "45abfb36b7aa0ba1cc803eba71f6e5b1de424dd43b473ae1b250fbb0129f0b93"
+}
