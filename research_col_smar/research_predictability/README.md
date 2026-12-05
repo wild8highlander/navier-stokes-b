@@ -48,12 +48,40 @@ research_predictability/
 ├── docs/
 │   ├── monograph_predictability_EN.docx / .pdf
 │   └── monograph_predictability_RU.docx / .pdf
+├── unified_lab/                     ← v0.3: ЕДИНАЯ лаборатория (triad_lab × methodforge)
+│   │                                   мастер-цепочка w_eff = w0·K·(1+J), мост «снимок → k*»,
+│   │                                   эмпирика NCEP/NCAR R2 (гейты E01–E06), forge V43–V58,
+│   │                                   сессии; см. unified_lab/README.md и docs/UNIFIED_THEORY_*.md
 └── data/
     ├── dns_twin_results.json        ← protocol T26 raw measurements
     ├── figure_data.json             ← the numbers behind every figure
     ├── results_dns.json             ← module DNS rerun (task T26 protocol)
     └── results_tasks_fast.txt       ← T26..T29 console reports
 ```
+
+## 🔬 unified_lab — the unified laboratory (v0.3)
+
+`triad_lab` (triad kinematics, sessions) and `methodforge` (P7 · GENA, methods
+F01–F14, gates V43–V58) are merged into ONE folder and ONE theory — and the
+measurement pipeline is translated **from synthetic data to empirical data**
+(real NCEP/NCAR Reanalysis-2 fields, NOAA PSL, Europe 25–80°N / 30°W–75°E,
+autumn 2023, 850/500/250 hPa, 4×daily). The unified master chain:
+
+```
+w_eff(p) = w0·K·(1+J)      k* = ξ* ε^(1/4) ν^(−3/4)      Φ = Π(k_a)/Π_max ∈ [0;1]
+```
+
+First recorded empirical session (2026-12-05): **L-gates 16 PASS · E-gates 6/6
+PASS on real data · forge 13/13 (+3 SKIP) — summary PASS 22 · FAIL 0 · SKIP 1 ·
+INFO 2** (see `unified_lab/HISTORY.md`, `unified_lab/sessions/`).
+
+```bash
+cd research_predictability/unified_lab
+python3 run_lab.py --self-test        # L01..L19 + E01..E06 (эмпирика) + запись сессии
+python3 run_lab.py --session resume   # продолжение исследования без потери прогресса
+```
+
+Full description: `unified_lab/README.md`, theory: `unified_lab/docs/UNIFIED_THEORY_{RU,EN}.md`.
 
 ## Quick start
 
