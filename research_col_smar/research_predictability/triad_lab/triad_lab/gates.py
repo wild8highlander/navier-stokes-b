@@ -1,20 +1,28 @@
 # -*- coding: utf-8 -*-
-"""triad_lab.gates -- реестр гейтов L01..L19.
+"""triad_lab.gates -- реестр гейтов L01..L29 + E01..E06 (v1.0.0-unified).
 
 Полосы объявлены в BANDS ДО прогона и после прогона не правятся. Если гейт
 падает, запись переносится в HISTORY.md с цитатой (а не удаляется).
 Уровни: registered (закон проверен независимо), provisional (моя конструкция,
 семантика не подтверждена автором), plumbing (проводка на синтетике),
-observation (наблюдение, без вердикта)."""
+observation (наблюдение, без вердикта), empirical-plumbing (проводка на
+РЕАЛЬНЫХ данных: кэш data_empirical/), empirical-observation (измерение на
+реальных данных без вердикта о природе).
+
+Сессия 2026-12-05 (v1.0.0-unified): +10 гейтов единой теории (L20..L29,
+модуль unified.py) и +6 эмпирических гейтов (E01..E06, модуль empirical.py);
+полосы новых гейтов объявлены в этом же коммите ДО записанного прогона."""
 from __future__ import annotations
 
 import math
+import os
+import sys
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, List
 
 import numpy as np
 
-from . import bridges, chain, detect, kirchhoff, laws, ml
+from . import bridges, chain, detect, empirical, kirchhoff, laws, ml, unified
 from .stack import Level, VerticalStack
 from .state import Breathing, TriadState, breathing_from_gauge, fit_breathing
 
@@ -35,6 +43,21 @@ BANDS = dict(
     L18_w_eff=0.05, L18_params=0.05, L18_psi=0.10,
     # L19: критерий «плавности» стопки (объявлено до прогона, сессия 2026-12-05)
     L19_slope=0.5, L19_stability=1.10,
+    # ── ЕДИНАЯ ТЕОРИЯ (объявлено до прогона, v1.0.0-unified) ──
+    L20_dev=1e-12,                                    # N-независимость K
+    L21_dev=1e-12,                                    # цикл-моменты: замкнутая форма
+    L22_grid=1e-9, L22_slice=1e-12,                   # точный диапазон
+    L23_rel2=5e-3, L23_rel3=5e-4, L23_mc=(0.99, 1.01), L23_scale=(4.0, 4.3),
+    L24_dev=1e-12,                                    # мост триада -> барьер
+    L25_quad=1e-6, L25_argmax=1e-9, L25_value=1e-12,  # замыкание цепи
+    L26_v_axis=1e-4,                                  # ось значения (воспроизведение F11-D)
+    L27_chi2=2.0, L27_det=0.48,                       # ансамбль фаз
+    L28_period=0.02, L28_params=0.05, L28_noise_r2=0.25,
+    L29_viol=0,                                       # Поповициу
+    # ── ЭМПИРИКА (объявлено до прогона) ──
+    E04_crps=1e-10, E04_min_cases=3,
+    E05_recount=0, E05_e=1e-15,
+    E06_floor=0.5,
 )
 
 
@@ -418,14 +441,395 @@ def L19():
               f"контроль обязан провалить (операциональное определение, не авторское)")
 
 
-ALL: List[Callable[[], Gate]] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19]
+# ════════════════════════════════════════════════════════════════════════════
+# ЕДИНАЯ ТЕОРИЯ: гейты L20..L29 (unified.py; полосы объявлены до прогона)
+# ════════════════════════════════════════════════════════════════════════════
+def L20():
+    """N-НЕЗАВИСИМОСТЬ поправки качки (U10): для правильного N-угольника
+    w_N ~ R^(-2) -- та же структура, что у триады, поэтому лемма D и
+    единая поправка K действуют БЕЗ ИЗМЕНЕНИЙ при всех N. Квадратура
+    среднего w_N по циклу против w_N0 * K(ea, eg, psi), N = 2..12."""
+    worst = 0.0
+    for N in range(2, 13):
+        for (ea, eg, psi) in ((0.3, 0.2, 0.5), (0.5, 0.6, 1.0), (0.7, 0.0, 0.0)):
+            phi = 2 * np.pi * np.arange(1 << 14) / (1 << 14)
+            R = 1.0 * (1 + ea * np.cos(phi))
+            wN = laws.ngon_omega(1.0 * (1 + eg * np.cos(phi - psi)), R, N)
+            ref = laws.ngon_omega(1.0, 1.0, N) * laws.k_unified(ea, eg, psi)
+            worst = max(worst, abs(float(np.mean(wN)) / ref - 1.0))
+    off = abs(laws.k_unified(0.0, 0.6, 1.0) - 1.0)
+    ok = worst <= BANDS["L20_dev"] and off == 0.0
+    return _g("L20", "N-независимость поправки качки: K_N = K для N=2..12 (обобщение леммы D)",
+              "registered", ok, f"max dev {worst:.1e}; off-тест ea=0 -> K=1: {off:.1e}",
+              f"<= {BANDS['L20_dev']:.0e} отн., 33 точки; off-тест точный")
+
+
+def L21():
+    """Цикл-дисперсия оборота (U1): замкнутая форма моментов W(phi) через
+    семейство J_n (рекурсия дифференцирования по ea) против квадратуры
+    по фазе: среднее (== K, связь с L02), второй момент, sigma."""
+    worst = 0.0
+    for ea in (0.1, 0.37, 0.6, 0.9):
+        for eg in (0.0, 0.52, 0.8, 1.0):
+            for psi in (0.0, 0.8, math.pi):
+                m = unified.cycle_moments(ea, eg, psi)
+                q = unified.cycle_moments_quadrature(ea, eg, psi)
+                worst = max(worst, abs(m["mean"] / q["mean"] - 1.0),
+                            abs(m["mean_sq"] / q["mean_sq"] - 1.0),
+                            abs(m["std"] / q["std"] - 1.0))
+    return _g("L21", "цикл-дисперсия w: моменты W(phi) в замкнутой форме == квадратура (U1)",
+              "registered", worst <= BANDS["L21_dev"], f"{worst:.1e}",
+              f"<= {BANDS['L21_dev']:.0e} отн., 48 точек (mean, moment, std)")
+
+
+def L22():
+    """Точный диапазон W по циклу (U2): стационарные точки -- корни точного
+    условия (бисекция до 1e-14 рад) против сверхмелкой сетки (2^18 фаз);
+    срез eg=0 -- замкнутая форма ((1+ea)/(1-ea))^2; негативный контроль --
+    eg=1.044 (пресет TRX-13) обязан дать ILL_POSED (согласуется с L15)."""
+    worst = 0.0
+    for (ea, eg, psi) in ((0.37, 0.52, 0.8), (0.5, 0.0, 0.0), (0.9, 0.3, 1.0),
+                          (0.3, 0.9, 2.0), (0.6, 0.2, -1.0)):
+        r = unified.cycle_range(ea, eg, psi)
+        phi = 2 * np.pi * np.arange(1 << 18) / (1 << 18)
+        w = (1 + eg * np.cos(phi - psi)) / (1 + ea * np.cos(phi)) ** 2
+        worst = max(worst, abs(r["max"] / float(w.max()) - 1.0),
+                    abs(r["min"] / float(w.min()) - 1.0))
+    ea = 0.6
+    slice_dev = abs(unified.cycle_range(ea, 0.0, 0.0)["ratio"]
+                    - ((1 + ea) / (1 - ea)) ** 2)
+    neg = unified.cycle_range(0.5, 1.044, 0.8)["status"]
+    ok = worst <= BANDS["L22_grid"] and slice_dev <= BANDS["L22_slice"] and neg == "ILL_POSED"
+    return _g("L22", "точный диапазон w_eff по циклу: корни условия == сетка; срез eg=0 == замкнутая форма",
+              "registered", ok,
+              f"корни/сетка {worst:.1e}; срез {slice_dev:.1e}; негативный контроль eg=1.044: {neg}",
+              f"<= {BANDS['L22_grid']:.0e}; <= {BANDS['L22_slice']:.0e}; ILL_POSED (согласуется с L15)")
+
+
+def L23():
+    """Уточнение Дженсена 2-го порядка (U3): E[(1+eps)^-2]-1 = 3s^2+15s^4+
+    105s^6+... ; ряд 2-го порядка и ряда 3-го порядка против точного
+    Гаусс-Эрмита; MC (4M, seed объявлен) против точного; масштабный закон
+    bias(2s)/bias(s) = 4.162 (не 4.0)."""
+    s2_05, s3_05 = unified.jensen_bias_series(0.05)
+    s2_10, s3_10 = unified.jensen_bias_series(0.10)
+    ex05, ex10 = unified.jensen_bias_exact(0.05), unified.jensen_bias_exact(0.10)
+    rel2 = max(abs(s2_05 / ex05 - 1.0), abs(s2_10 / ex10 - 1.0))
+    rel3 = max(abs(s3_05 / ex05 - 1.0), abs(s3_10 / ex10 - 1.0))
+    mc05, mc10 = unified.jensen_bias_mc(0.05), unified.jensen_bias_mc(0.10)
+    lo, hi = BANDS["L23_mc"]
+    slo, shi = BANDS["L23_scale"]
+    mc_dev = max(abs(mc05 / ex05 - 1.0), abs(mc10 / ex10 - 1.0))
+    mc_scale = mc10 / mc05
+    scale_dev = abs(ex10 / ex05 - 4.162457564794418)
+    ok = (rel2 <= BANDS["L23_rel2"] and rel3 <= BANDS["L23_rel3"]
+          and lo <= mc05 / ex05 <= hi and lo <= mc10 / ex10 <= hi
+          and slo <= mc_scale <= shi and scale_dev <= 1e-12)
+    return _g("L23", "Дженсен 2-го порядка: 3s^2+15s^4 (+105s^6) против точного и MC",
+              "registered", ok,
+              f"ряд2 {rel2:.1e}; ряд3 {rel3:.1e}; MC/точн {mc05 / ex05:.4f}/{mc10 / ex10:.4f}; "
+              f"MC масштаб {mc_scale:.3f}; GH-масштаб dev {scale_dev:.1e}",
+              f"ряд2 <= {BANDS['L23_rel2']}; ряд3 <= {BANDS['L23_rel3']}; MC in [{lo},{hi}]; "
+              f"масштаб in [{slo},{shi}]; GH vs замкнутая 1e-12")
+
+
+def L24():
+    """Мост «триада -> барьер» (U4, замыкает ограничение 7 README v0.2):
+    eps = w_eff^3/(C_K^1.5 k_a^2); k* = w_eff^(3/4) nu_eff^(-3/4) k_a^(-1/2)
+    (C_K выпадает). Проверки: замыкание (gamma(k_a) == w_eff), совпадение
+    замкнутой формы с прямым барьером, масштабный закон w_eff x2 -> k* x 2^(3/4),
+    негативный контроль nu_eff <= 0 -> отказ. nu_eff -- ОБЪЯВЛЕННАЯ единица
+    (гипотеза, как ell в gauge), поэтому tier -- provisional."""
+    w_eff = 0.2228 * laws.k_unified(0.30, 0.20, 0.3)
+    t = unified.triad_to_barrier(w_eff, 1.0, 1e-4)
+    gamma_back = math.sqrt(unified.C_K_DEFAULT) * t["eps"] ** (1 / 3) * t["k_a"] ** (2 / 3)
+    d_round = abs(gamma_back / w_eff - 1.0)
+    d_closed = abs(t["kstar"] / t["kstar_direct"] - 1.0)
+    t2 = unified.triad_to_barrier(2 * w_eff, 1.0, 1e-4)
+    d_scale = abs(t2["kstar"] / t["kstar"] - 2 ** 0.75)
+    raised = False
+    try:
+        unified.triad_to_barrier(w_eff, 1.0, 0.0)
+    except ValueError:
+        raised = True
+    ok = (d_round <= BANDS["L24_dev"] and d_closed <= BANDS["L24_dev"]
+          and d_scale <= BANDS["L24_dev"] and raised)
+    return _g("L24", "мост «триада -> барьер»: k* = w_eff^(3/4) nu^(-3/4) k_a^(-1/2), C_K выпадает",
+              "provisional", ok,
+              f"замыкание {d_round:.1e}; закрытая/прямая {d_closed:.1e}; масштаб 2^(3/4) {d_scale:.1e}; "
+              f"отказ nu=0: {raised}",
+              f"все <= {BANDS['L24_dev']:.0e}; nu_eff=1e-4 ОБЪЯВЛЕНА (гипотеза отождествления оборота)")
+
+
+def L25():
+    """Замыкание цепи (U5): снимок -> K -> w_eff -> eps -> k* -> Pi(k) -> t_h(k).
+    Горизонт P6 (2.4) против численного интеграла (2.3); законы Pi (M3)
+    через золотое сечение; t_h(k*)=0; монотонность t_h по k."""
+    w_eff = 0.2228 * laws.k_unified(0.30, 0.20, 0.3)
+    t = unified.triad_to_barrier(w_eff, 1.0, 1e-4)
+    ks = t["kstar"]
+    k = np.linspace(0.05, 0.99, 128) * ks
+    ch = unified.pi_horizon_chain(k, ks, t["eps"])
+    hn = unified.horizon_numeric(0.05 * ks, ks, t["eps"])
+    d_quad = abs(ch["t_h"][0] / hn - 1.0)
+    # золотое сечение по Pi (замкнутая форма)
+    f = lambda x: 3.0 * x ** (2 / 3) * (ks ** (1 / 3) - x ** (1 / 3))
+    gr = (math.sqrt(5) - 1) / 2
+    lo, hi = 0.0, ks
+    for _ in range(200):
+        c, d = hi - gr * (hi - lo), lo + gr * (hi - lo)
+        if f(c) > f(d):
+            hi = d
+        else:
+            lo = c
+    d_arg = abs(0.5 * (lo + hi) / ks - 8 / 27)
+    d_val = abs(f(8 / 27 * ks) / (4 / 9 * ks) - 1.0)
+    d_zero = abs(unified.pi_horizon_chain(np.array([ks]), ks, t["eps"])["t_h"][0])
+    mono = bool(np.all(np.diff(ch["t_h"]) <= 1e-15))
+    ok = (d_quad <= BANDS["L25_quad"] and d_arg <= BANDS["L25_argmax"]
+          and d_val <= BANDS["L25_value"] and d_zero <= BANDS["L25_value"] and mono)
+    return _g("L25", "замыкание цепи: снимок -> ... -> k* -> Pi -> t_h; горизонт (2.4) == интеграл (2.3)",
+              "provisional", ok,
+              f"горизонт {d_quad:.1e}; argmax {d_arg:.1e}; max {d_val:.1e}; t_h(k*) {d_zero:.1e}; "
+              f"монотонность {mono}",
+              f"интеграл <= {BANDS['L25_quad']:.0e}; argmax <= {BANDS['L25_argmax']:.0e}; "
+              f"значения <= {BANDS['L25_value']:.0e}; t_h убывает")
+
+
+def L26():
+    """Связь «качка -> дисперсия -> ценность» (U6): (1) воспроизведение
+    ЗАРЕГИСТРИРОВАННОГО закона F11-D (P7) на объявленной конфигурации P7
+    (seed 20260929, 192x32): V*(1) >= max(V*(0.5), V*(1.3)); (2) CRPS --
+    строгий минимум при alpha=1 на своей объявленной оси (4/4);
+    (3) сцепка: неучтённая фаза цикла (ea, eg, psi)=(0.37, 0.52, 0.8) даёт
+    alpha_need = sqrt(1+CV^2) = 1.080 -> V*(alpha_need) < V*(1) -- ценность,
+    теряемая от неучтённой фазы."""
+    sys.path.insert(0, bridges.find_p7())
+    sys.path.insert(0, os.path.join(os.path.dirname(bridges.find_p7()), "..", "code"))
+    import p7_methodforge as p7                                     # noqa
+    g = p7.FORGE["f14"]
+    vals = {}
+    for a in g["alpha_grid"]:
+        arc = p7.MeraForge._archive(a, g["archive_cases"], 32, g["seed"])
+        vr = p7.Antigrad.value_roc_curve([(c["p_hat"], c["event"]) for c in arc["cases"]])
+        vals[a] = vr["best_V"]
+    registered = {0.5: 0.2728, 0.7: 0.3248, 1.0: 0.4271, 1.3: 0.3646}
+    d_reg = max(abs(vals[a] - registered[a]) for a in vals)
+    law_d = vals[1.0] >= max(vals[0.5], vals[1.3])
+    vc = unified.value_curve([0.6, 0.8, 1.0, 1.2, 1.4])
+    crps_strict = (vc["crps"][2] < min(vc["crps"][0], vc["crps"][1])
+                   and vc["crps"][2] < min(vc["crps"][3], vc["crps"][4]))
+    cv2 = unified.cycle_moments(0.37, 0.52, 0.8)["cv2"]
+    a_need = math.sqrt(1.0 + cv2)
+    lo = max(x for x in vals if x <= a_need)
+    hi = min(x for x in vals if x >= a_need)
+    v_need = vals[lo] + (vals[hi] - vals[lo]) * (a_need - lo) / (hi - lo)
+    coupled = v_need <= vals[1.0]
+    ok = d_reg <= BANDS["L26_v_axis"] and law_d and crps_strict and coupled
+    return _g("L26", "качка -> дисперсия -> ценность: F11-D воспроизведён; CRPS min; alpha_need=1.080",
+              "provisional", ok,
+              f"F11-D dev {d_reg:.1e}; закон {law_d}; CRPS min при 1: {crps_strict}; "
+              f"V*(1)={vals[1.0]:.4f} -> V*(alpha_need)={v_need:.4f} ({(1 - v_need / vals[1.0]):.1%})",
+              f"ось P7 <= {BANDS['L26_v_axis']}; alpha_need = sqrt(1+CV^2) -- МОЯ сцепка (declared); "
+              f"контекст: на широкой оси V*(1.4) > V*(1) -- зарегистрированная полоса закона уже")
+
+
+def L27():
+    """Ансамбль фаз (U7): истина из цикла калибруется ФАЗОВЫМ ансамблем --
+    Talagrand против ТОЧНОГО дискретно-равномерного ожидания (без биннинга);
+    негативный контроль: фазово-слепой детерминистический прогноз w0*<W>
+    смещён (доля истины выше < 0.5 -- правый хвост распределения)."""
+    r = unified.phase_ensemble_talagrand(0.37, 0.52, 0.8)
+    ok = r["chi2_per_k"] <= BANDS["L27_chi2"] and r["det_above"] <= BANDS["L27_det"]
+    return _g("L27", "ансамбль фаз: цикл = калиброванный ансамбль; фазово-слепой прогноз смещён",
+              "plumbing", ok,
+              f"chi2/k = {r['chi2_per_k']:.3f}; доля истины выше <W> = {r['det_above']:.3f} (< 0.5)",
+              f"chi2/k <= {BANDS['L27_chi2']}; det <= {BANDS['L27_det']} "
+              f"(2000 случаев x 32 члена, seed 20261205)")
+
+
+def L28():
+    """Восстановление периода (U8): R^2-скан по ОБЪЯВЛЕННОЙ сетке
+    (3..60 сут, шаг 0.5) восстанавливает истинный период из шумного ряда
+    (шум a 1%, Гамма 0.5%, 30 снимков с шагом 0.5 сут); негативный
+    контроль: чистый шум -> R^2 на уровне шума (полоса 0.25 обоснована
+    смещением 3 параметров на 30 точках)."""
+    rng = np.random.default_rng(20261205)
+    P_true, n = 12.0, 30
+    om = 2 * np.pi / P_true
+    t = np.arange(n) * 0.5
+    ea, eg, psi = 0.4, 0.5, 0.9
+    a0, G0 = 1.7, 1.4
+    a = a0 * (1 + ea * np.cos(om * t)) + rng.normal(0, 0.01 * a0, n)
+    g = G0 * (1 + eg * np.cos(om * t - psi)) + rng.normal(0, 0.005 * G0, n)
+    grid = np.arange(3.0, 60.25, 0.5)
+    scan = unified.period_scan(t, a, g, grid)
+    br = fit_breathing(t, a, g, scan["P"])
+    d_P = abs(scan["P"] - P_true) / P_true
+    d_ea, d_eg = abs(br.ea - ea), abs(br.eg - eg)
+    a_n = a0 * (1 + rng.normal(0, 0.01, n))
+    g_n = G0 * (1 + rng.normal(0, 0.005, n))
+    scan_n = unified.period_scan(t, a_n, g_n, grid)
+    ok = (d_P <= BANDS["L28_period"] and max(d_ea, d_eg) <= BANDS["L28_params"]
+          and scan_n["r2"] <= BANDS["L28_noise_r2"])
+    return _g("L28", "восстановление периода качки из шумного ряда: R^2-скан по объявленной сетке",
+              "plumbing", ok,
+              f"P {scan['P']:.2f} (истина {P_true}); dev {d_P:.1e}; ea/eg dev {d_ea:.3f}/{d_eg:.3f}; "
+              f"шум-контроль R^2 {scan_n['r2']:.2f}",
+              f"P <= {BANDS['L28_period']:.0%}; (ea,eg) <= {BANDS['L28_params']}; шум R^2 <= {BANDS['L28_noise_r2']}")
+
+
+def L29():
+    """Неравенство Поповициу (U9): sigma <= (max-min)/2 для ЛЮБОГО
+    распределения; на цикле W -- 90 точек (ea, eg, psi) квадратурой;
+    нарушений 0; запас (max-min)/(2 sigma) >= 1 регистрируется."""
+    worst = 0.0
+    margin_min = math.inf
+    for ea in np.linspace(0.05, 0.9, 10):
+        for eg in (0.0, 0.3, 0.7):
+            for psi in (0.0, 1.0, 2.5):
+                q = unified.cycle_moments_quadrature(ea, eg, psi)
+                half = (q["max"] - q["min"]) / 2
+                worst = max(worst, max(0.0, q["std"] - half))
+                margin_min = min(margin_min, half / max(q["std"], 1e-12))
+    ok = worst <= BANDS["L29_viol"] and margin_min >= 1.0
+    return _g("L29", "Поповициу на цикле w: sigma <= (max-min)/2, 0 нарушений",
+              "registered", ok,
+              f"нарушений {worst:.1e}; минимальный запас {margin_min:.3f}",
+              f"нарушений <= {BANDS['L29_viol']}; запас >= 1 (теорема, 90 точек квадратуры)")
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ЭМПИРИКА: гейты E01..E06 (empirical.py; кэш data_empirical/, PROVENANCE.md)
+# ════════════════════════════════════════════════════════════════════════════
+def E01():
+    """РЕАЛЬНАЯ триада на 500 гПа (NCEP/NCAR R1, 2025): выбор стартовой даты
+    с самым долгим треком среди 14 дат от 2025-01-15 (правило объявлено до
+    прогона). РЕГИСТРИРУЮТСЯ ИЗМЕРЕНИЯ: a, Gamma_tot, omega0 в физических
+    единицах (км, м^2/с, c^-1). Полосы нет -- это измерение, не проверка."""
+    r = empirical.select_real_triad()
+    if r["status"] == "SKIP":
+        return Gate("E01", "реальная триада 500 гПа (NCEP R1 2025)", "empirical-plumbing",
+                    "SKIP", r["reason"], "")
+    st = r["res"].state
+    return _g("E01", "реальная триада 500 гПа (NCEP R1 2025): детекция лаборатории на реальном поле",
+              "empirical-plumbing", True,
+              f"дата {r['date']} (сдвиг {r['scan_offset_days']} дн); a = {st.a / 1000:.0f} км; "
+              f"Gamma_tot = {st.gamma_tot:.2e} м2/с; omega0 = {st.omega_lagrange:.2e} c^-1; "
+              f"знаки {st.sign_pattern}; трек {r['tr']['n_days']} дн",
+              "полосы нет: РЕАЛЬНЫЕ измерения (бокс 30-80N 20W-70E, метрика объявлена)")
+
+
+def E02():
+    """РЕАЛЬНАЯ вертикальная стопка 850/500/250 на дате E01: детекция на
+    каждом уровне, сопоставление к 500-му (минимум смещения при совпадении
+    знаков), кручение tau = d ln omega0 / d ln p и наклоны центроидов."""
+    r = empirical.real_vertical_stack()
+    if r["status"] == "SKIP":
+        return Gate("E02", "реальная стопка 850/500/250 (NCEP R1 2025)", "empirical-plumbing",
+                    "SKIP", r["reason"], "")
+    ok_levels = all(row.get("ok") for row in r["rows"])
+    om = {row["level"]: row["omega0_s"] for row in r["rows"] if row.get("ok")}
+    return _g("E02", "реальная стопка 850/500/250 (NCEP R1 2025): цепочка на трёх уровнях",
+              "empirical-plumbing", ok_levels,
+              f"дата {r['date']}; omega0: 850 {om.get(850.0, float('nan')):.2e}, "
+              f"500 {om.get(500.0, float('nan')):.2e}, 250 {om.get(250.0, float('nan')):.2e} c^-1; "
+              f"кручение dln w/dln p = {r['twist_dln_omega_dlnp']}; "
+              f"наклон 850-500 = {r['tilt_850_500_km']:.0f} км, 500-250 = {r['tilt_500_250_km']:.0f} км",
+              "полосы нет: РЕАЛЬНЫЕ измерения; кручение/наклон -- наблюдение")
+
+
+def E03():
+    """РЕАЛЬНАЯ качка measured (закрывает «L18/L19 ждут данные» из v0.2):
+    трек жизни синоптической тройки (правило объявлено: секвенциальный,
+    допуск 2500 км/сут, знаки стабильны); ряд a(t), Gamma(t);
+    R^2-скан по объявленной сетке периодов; fit_breathing -> source=measured
+    -> цепочка w_eff. R^2 и параметры РЕАЛЬНОГО ряда -- наблюдение, не полоса."""
+    r = empirical.real_breathing()
+    if r["status"] == "SKIP":
+        return Gate("E03", "реальная качка measured (трек жизни, NCEP R1 2025)",
+                    "empirical-plumbing", "SKIP", r["reason"], "")
+    ok = r["valid"] and r["source"] == "measured"
+    return _g("E03", "реальная качка measured: трек жизни -> fit_breathing -> цепочка w_eff",
+              "empirical-plumbing", ok,
+              f"трек {r['n_days']} дн от {r['date_ref']}; P* = {r['P_days']:.1f} сут (R^2 = "
+              f"{r['r2']:.2f}, наблюдение); ea = {r['ea']:.3f}; eg = {r['eg']:.3f}; "
+              f"psi = {r['psi']:.2f}; K = {r['K']:.4f}; "
+              f"w_eff = {r['w_eff_s']:.2e} c^-1 (omega0 = {r['omega0_s']:.2e})",
+              "полосы нет: РЕАЛЬНЫЙ ряд; гармоническая модель на ряде жизни -- НАБЛЮДЕНИЕ")
+
+
+def E04():
+    """РЕАЛЬНЫЙ ансамбль ICON-EPS (39 членов) против истины ERA5: разброс/
+    мастерство, Talagrand-ранги, CRPS двумя ТОЧНЫМИ способами (кусочно-точный
+    интеграл определения == замкнутая форма поглощения, полоса 1e-10 --
+    проверка ФОРМУЛ на реальных данных), шаги контроллера alpha."""
+    r = empirical.real_ensemble_stats()
+    if r["status"] == "SKIP":
+        return Gate("E04", "реальный ансамбль ICON-EPS vs ERA5", "empirical-plumbing",
+                    "SKIP", r["reason"], "")
+    ok = (r["crps_piecewise_vs_absorption_max_rel_dev"] <= BANDS["E04_crps"]
+          and r["n_cases"] >= BANDS["E04_min_cases"])
+    return _g("E04", "реальный ансамбль ICON-EPS vs ERA5: разброс/мастерство, Talagrand, CRPS",
+              "empirical-plumbing", ok,
+              f"случаев {r['n_cases']} x {r['n_members']} членов; spread {r['spread_mean_C']:.2f} C, "
+              f"RMSE {r['rmse_mean_C']:.2f} C, ratio {r['spread_skill_ratio']:.3f}; "
+              f"Talagrand obs {r['talagrand_obs']} (chi2/k = {r['talagrand_chi2_per_k']:.2f}, наблюдение); "
+              f"CRPS def==abs: {r['crps_piecewise_vs_absorption_max_rel_dev']:.1e}; "
+              f"CRPS {r['crps_mean_C']:.3f} C; контроллер alpha: {['%.2f' % a for a in r['controller_alphas']]}",
+              f"CRPS-тождество <= {BANDS['E04_crps']:.0e}; случаев >= {BANDS['E04_min_cases']}; "
+              f"ранги/контроллер -- наблюдения")
+
+
+def E05():
+    """РЕАЛЬНАЯ климатология (IBTrACS v04r00, Мексиканский залив, сезоны
+    2022-2024): базовая ставка p_clim (циклонов/сезон) против порога пуска
+    p* = C/(eL) (конвенции P6 неизменны); пересчёт двумя способами;
+    p*/p_clim -- «цена информации» решения о пуске на реальной климатологии."""
+    r = empirical.real_climatology()
+    if r["status"] == "SKIP":
+        return Gate("E05", "реальная климатология IBTrACS -> порог пуска", "empirical-plumbing",
+                    "SKIP", r["reason"], "")
+    ok = (r["recount_dev"] == BANDS["E05_recount"] and r["e_check"] <= BANDS["E05_e"]
+          and abs(r["p_star"] - 1.0 / (0.8704 * 40.0)) <= 1e-15)
+    return _g("E05", "реальная климатология IBTrACS -> базовая ставка против порога пуска p*",
+              "empirical-plumbing", ok,
+              f"циклонов в боксе за сезон: {r['counts_per_season']} -> p_clim = "
+              f"{r['p_clim_per_season']:.2f}/сезон; e = {r['e_loss']:.4f} (проверка {r['e_check']:.1e}); "
+              f"p* = {r['p_star']:.5f}; p*/p_clim = {r['p_star_over_p_clim']:.4f}",
+              f"пересчёт {BANDS['E05_recount']} расхождений; e-тождество <= {BANDS['E05_e']:.0e}; "
+              f"значения -- РЕАЛЬНАЯ климатология")
+
+
+def E06():
+    """РЕАЛЬНЫЕ метки (IBTrACS USA_STATUS: TD/TS/HU): признаки трека ->
+    ml.ClassifierSlot(EmpiricalCentroid), разрез ПО ШТОРМАМ (SID, seed
+    20261205, 70/30). Порог 0.5 -- ПОРОГ ПРОВОДКИ, не заявка умения;
+    базовая линия большинства печатается рядом; provenance = real."""
+    r = empirical.real_labels_pipeline()
+    if r["status"] == "SKIP":
+        return Gate("E06", "реальные метки IBTrACS -> ClassifierSlot", "empirical-plumbing",
+                    "SKIP", r["reason"], "")
+    ok = r["test_accuracy"] >= BANDS["E06_floor"]
+    return _g("E06", "реальные метки IBTrACS (TD/TS/HU) -> ClassifierSlot, разрез по штормам",
+              "empirical-plumbing", ok,
+              f"точек {r['n_points']} / штормов {r['n_storms']} (train {r['n_train']} / test "
+              f"{r['n_test']}); классы {r['classes']} {r['class_counts']}; точность теста = "
+              f"{r['test_accuracy']:.3f} против большинства {r['majority_baseline']:.3f}; provenance: real",
+              f"порог проводки >= {BANDS['E06_floor']}; заявка умения НЕ регистрируется "
+              f"(синтетика-гейт L11 проверяет проводку отдельно)")
+
+
+ALL: List[Callable[[], Gate]] = [L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19,
+                                L20, L21, L22, L23, L24, L25, L26, L27, L28, L29,
+                                E01, E02, E03, E04, E05, E06]
 
 
 def run_all(verbose: bool = True) -> List[Gate]:
     out = [g() for g in ALL]
     if verbose:
         print("=" * 86)
-        print("TRIAD-LAB SELF-TEST · гейты L01..L19 (полосы объявлены в BANDS до прогона)")
+        print("TRIAD-LAB SELF-TEST · гейты L01..L29 + E01..E06 (полосы объявлены в BANDS до прогона)")
         print("=" * 86)
         for g in out:
             print(f"  [{g.status:4}] {g.id} ({g.tier}) {g.title}")

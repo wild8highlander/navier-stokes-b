@@ -31,8 +31,14 @@ from typing import Any, Dict, List, Optional
 
 RESUME_HINTS = {
     "L12": "SKIP снимается заданием POLYVORTEX_DIR: папка polyvortex (python/polyvortex/__init__.py)",
-    "L13": "SKIP снимается заданием P7_DIR (папка methodforge) и P6_DIR (папка code с p6_predictability.py); "
-           "в этом репозитории оба находятся автоматически",
+    "L13": "SKIP снимается заданием P7_DIR (папка forge внутри triad_lab или methodforge) и P6_DIR "
+           "(папка code с p6_predictability.py); в этом репозитории оба находятся автоматически",
+    "E01": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
+    "E02": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
+    "E03": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
+    "E04": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
+    "E05": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
+    "E06": "SKIP снимается наполнением кэша: python3 fetch_empirical.py (см. data_empirical/PROVENANCE.md)",
 }
 
 

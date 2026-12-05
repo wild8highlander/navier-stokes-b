@@ -80,7 +80,11 @@ def polyvortex_crosscheck() -> Dict[str, Any]:
 
 
 def find_p7() -> Optional[str]:
-    for c in _candidates("P7_DIR", ["methodforge", os.path.join("work", "methodforge")]):
+    """С 2026-12-05 (v1.0.0-unified) P7 живёт ВНУТРИ triad_lab: forge/.
+    Прежние места (methodforge/, work/methodforge) остаются резервными."""
+    for c in _candidates("P7_DIR", ["forge", "methodforge",
+                                    os.path.join("work", "forge"),
+                                    os.path.join("work", "methodforge")]):
         if os.path.isfile(os.path.join(c, "p7_methodforge.py")):
             return c
     return None

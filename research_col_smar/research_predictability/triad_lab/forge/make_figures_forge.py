@@ -291,11 +291,10 @@ def fig_f6(proto, d, out):
 
 
 def main(argv):
+    here = os.path.dirname(os.path.abspath(__file__))
     proto_path = argv[1] if len(argv) > 1 else \
-        os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     "..", "data", "methodforge_protocol.json")
-    out_base = argv[2] if len(argv) > 2 else \
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+        os.path.join(here, "methodforge_protocol.json")
+    out_base = argv[2] if len(argv) > 2 else os.path.join(here, "assets")
     with open(proto_path, encoding="utf-8") as fh:
         proto = json.load(fh)
     for lang, out_dir in (("en", out_base), ("ru", os.path.join(out_base, "ru"))):

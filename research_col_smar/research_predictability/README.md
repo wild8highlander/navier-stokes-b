@@ -48,11 +48,21 @@ research_predictability/
 ├── docs/
 │   ├── monograph_predictability_EN.docx / .pdf
 │   └── monograph_predictability_RU.docx / .pdf
-└── data/
-    ├── dns_twin_results.json        ← protocol T26 raw measurements
-    ├── figure_data.json             ← the numbers behind every figure
-    ├── results_dns.json             ← module DNS rerun (task T26 protocol)
-    └── results_tasks_fast.txt       ← T26..T29 console reports
+├── data/
+│   ├── dns_twin_results.json        ← protocol T26 raw measurements
+│   ├── figure_data.json             ← the numbers behind every figure
+│   ├── results_dns.json             ← module DNS rerun (task T26 protocol)
+│   └── results_tasks_fast.txt       ← T26..T29 console reports
+└── triad_lab/                       ← THE UNIFIED LAB (v1.0.0-unified, 2026-12-05):
+                                      triad frame + P7 METHODFORGE (forge/) + the
+                                      unified-theory layer (gates L20-L29) + the
+                                      EMPIRICAL layer (gates E01-E06 on real data:
+                                      NCEP R1 reanalysis, ICON-EPS vs ERA5, IBTrACS)
+                                      with a fixed cache (data_empirical/PROVENANCE.md),
+                                      append-only sessions and its own theory
+                                      (theory/unified_theory_RU.md / _EN.md).
+                                      (The former methodforge/ folder is merged inside
+                                      it; p7_methodforge.py now lives in forge/.)
 ```
 
 ## Quick start
