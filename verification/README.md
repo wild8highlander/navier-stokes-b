@@ -77,7 +77,7 @@ verification/
 
 | Component | Language | Role | Entry point |
 |---|---|---|---|
-| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 249 `theorem`s, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
+| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 272 `theorem`s, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
 | [`scripts/python_levels/`](scripts/README.md) | Python | **L1–L5 reference chain** — the executable definition of the levels | `verify_all.py` |
 | [`scripts/julia_levels/`](scripts/README.md) | Julia | L1–L5 + L7 through an independent arithmetic path | `julia verify_all.jl` |
 | [`scripts/julia_lab/`](scripts/README.md) | Julia | interactive laboratory app (solvers, diagnostics, reports) | `./run.sh` |
@@ -109,7 +109,7 @@ core theorems and the auditors check they are only the standard
 ## 3. The Lean 4 formal core (Tier 1)
 
 The package (`NsbCore`, defined in [`lean4/lakefile.lean`](lean4/lakefile.lean))
-is twelve modules over Mathlib v4.14.0:
+is thirteen modules over Mathlib v4.14.0:
 
 | Module | Content |
 |---|---|
@@ -126,7 +126,7 @@ is twelve modules over Mathlib v4.14.0:
 | `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `|m(t)|² = 12·e^{2√3·t}` |
 | `Weak3D.lean` (S8) | ★ **the marked gap is closed**: the full pointwise 3D Navier–Stokes system `NSSol3D`; the braked screw wave is a smooth global solution with forced `γ = νk²` and triad-driven drift; weak-formulation machinery |
 
-Static audit (run it yourself: `make audit`): **files 15, theorems 249,
+Static audit (run it yourself: `make audit`): **files 16, theorems 272,
 defs 105, project axioms 0, sorries 0, bad imports 0.** 
 
 ## 4. The reference chains (Tier 2)
@@ -309,7 +309,7 @@ cleanup may delete it — nothing depends on it.
 | `verify_ns_full.py --task 16..22` (exact NS benchmarks) | **PASS**, exit 0 | 2026-11-11 |
 | `python_levels/verify_all.py` (NSE3D_SKIP=1) | L1–L4 **PASS** in 8 s | 2026-11-11 |
 | `code/code/verify_all.py` | 13 + 13 checks **PASS** | 2026-11-11 |
-| `tools/audit/audit_lean.py` | 249 theorems, 0 sorry, 0 bad imports | 2026-11-28 |
+| `tools/audit/audit_lean.py` | 272 theorems, 0 sorry, 0 bad imports | 2026-12-06 |
 | `tools/audit/verify_repo.py` | 5/5 groups **PASS** | 2026-11-11 |
 | `pytest verification/tests/` | 12 passed, 1 skipped (no lake) | 2026-11-11 |
 | `make_animations.py` | 7/7 GIFs **PASS** | 2026-11-11 |

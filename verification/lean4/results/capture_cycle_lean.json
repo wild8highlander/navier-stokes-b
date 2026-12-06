@@ -1,0 +1,162 @@
+{
+ "module": "verification/lean4/CaptureCycle.lean",
+ "precision_dps": 80,
+ "all_ok": true,
+ "results": {
+  "b": "0.062381194121028227546339671639402081186993306823604",
+  "P_over_R": "16.030472229497",
+  "topo_nearest_miss": {
+   "topo": [
+    1,
+    6
+   ],
+   "delta": "0.0024129419"
+  },
+  "theta_b_rad": "0.062421723636155434482141312472029840799307480257861",
+  "theta_b_deg": "3.57650131428",
+  "cos_theta_b": "0.99805239673077013922986386661311573465686579183884",
+  "braking_per_cycle": "0.0019476032692298607701361333868842653431342081611641",
+  "gamma_step": "0.0019495023146022726642643589896271923750268809305388",
+  "T_cyc_over_T": "2.55132889542179204951132649831",
+  "eps_ratio": "0.99416856228022547797959712736234364579258246305333",
+  "kstar_ratio": "0.99853894165057534744881589870573961268534473244378",
+  "eta_ratio": "1.0014631961643974916328730623113150545262699738894",
+  "decay_8_cycles": [
+   "0.99805239673077013923",
+   "0.9961085866200345933",
+   "0.99416856228022547798",
+   "0.99223231633816296039",
+   "0.99029984143502723682",
+   "0.98837113022633056504",
+   "0.98644617538188935117",
+   "0.98452496958579629087"
+  ]
+ },
+ "checks": [
+  {
+   "name": "b_eq_denominator",
+   "ok": true,
+   "detail": "b = 0.062381194121028227546339671639402081186993306823604"
+  },
+  {
+   "name": "P_over_R_16_0304",
+   "ok": true,
+   "detail": "P/R = 16.030472229497"
+  },
+  {
+   "name": "cyclePath_decomposition",
+   "ok": true,
+   "detail": "path = 16.0304722294969275409054662161"
+  },
+  {
+   "name": "chord_eq_side",
+   "ok": true,
+   "detail": "2R sin(pi/3) = 1.73205080756887729352744634151"
+  },
+  {
+   "name": "braking_share",
+   "ok": true,
+   "detail": "R/P = b точно"
+  },
+  {
+   "name": "scale_invariance",
+   "ok": true,
+   "detail": "R/P не зависит от R"
+  },
+  {
+   "name": "topo_2_2_eq_b",
+   "ok": true,
+   "detail": "b(2,2) = 0.0623811941210282275463396716394"
+  },
+  {
+   "name": "topo_unique_among_1..20",
+   "ok": true,
+   "detail": "посторонние попадания: []"
+  },
+  {
+   "name": "topo_nearest_miss",
+   "ok": true,
+   "detail": "ближайший промах: b(1, 6) отклонение 0.00241294 (3.868% от b)"
+  },
+  {
+   "name": "theta_b_bounds",
+   "ok": true,
+   "detail": "theta_b = 0.0624217236362 rad = 3.5765013 deg"
+  },
+  {
+   "name": "cos_theta_b_eq_sqrt",
+   "ok": true,
+   "detail": "cos theta_b = 0.99805239673077013922986386661311573465686579183884"
+  },
+  {
+   "name": "braking_per_cycle",
+   "ok": true,
+   "detail": "торможение за цикл = 0.00194760326923 (0.19476033%)"
+  },
+  {
+   "name": "gamma_step_eq_closed",
+   "ok": true,
+   "detail": "gamma_step = 0.0019495023146022726642643589896271923750268809305388"
+  },
+  {
+   "name": "T_cyc_2_551",
+   "ok": true,
+   "detail": "T_cyc/T = 2.55132889542"
+  },
+  {
+   "name": "transit_prediction_P1",
+   "ok": true,
+   "detail": "транзит = 16.030472229497 ядерных радиуса"
+  },
+  {
+   "name": "epsRatio_eq_cos_cubed",
+   "ok": true,
+   "detail": "eps_b/eps = 0.99416856228022547797959712736234364579258246305333"
+  },
+  {
+   "name": "epsRatio_lt_one",
+   "ok": true,
+   "detail": "0 < eps_b/eps < 1"
+  },
+  {
+   "name": "kStarRatio_eq_(1-b^2)^(3/8)",
+   "ok": true,
+   "detail": "k*_b/k* = 0.99853894165057534744881589870573961268534473244378"
+  },
+  {
+   "name": "kStarRatio_eq_cos^(3/4)",
+   "ok": true,
+   "detail": "k*_b/k* = cos^(3/4) theta_b"
+  },
+  {
+   "name": "kStar_eta_exact",
+   "ok": true,
+   "detail": "k*_b * eta_b = k* * eta точно"
+  },
+  {
+   "name": "decay_8_cycles",
+   "ok": true,
+   "detail": "Omega_8/Omega_0 = 0.98452496958579629087"
+  },
+  {
+   "name": "triad_execution_scan",
+   "ok": true,
+   "detail": "kirchhoff_triad.json блоки: ['lagrange_relative_equilibrium_10_periods', 'normalization_check', 'protocol_step_artifact', 'rk4_order_check', 'ok'] (числовое сопоставление cos^8 см. Paper 2)"
+  },
+  {
+   "name": "b_gt_062",
+   "ok": true,
+   "detail": "b > 0.062"
+  },
+  {
+   "name": "b_lt_0624",
+   "ok": true,
+   "detail": "b < 0.0624"
+  },
+  {
+   "name": "b_lt_063",
+   "ok": true,
+   "detail": "b < 0.063"
+  }
+ ]
+}

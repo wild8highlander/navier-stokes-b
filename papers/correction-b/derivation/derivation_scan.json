@@ -1,0 +1,203 @@
+{
+ "meta": {
+  "digits": 50,
+  "b_reference": "0.062381194121028227546339671639402081186993306823604"
+ },
+ "block_A_exact_identities": {
+  "b": "0.062381194121028227546339671639402081186993306823604",
+  "theta_b_rad": "0.062421723636155434482141312472029840799307480257861",
+  "theta_b_deg": "3.57650131428372102010646639537",
+  "cos_theta_b": "0.99805239673077013922986386661311573465686579183884",
+  "braking_geometric 1-cos": "0.001947603269229860770136133386884265343134",
+  "gamma_step = -ln cos(theta_b)": "0.0019495023146022726642643589896271923750268809305391",
+  "gamma_step closed form -1/2 ln(1-b^2)": "0.0019495023146022726642643589896271923750268809305386",
+  "gamma_step identity residual": "4.2545e-52",
+  "eps_b_over_eps = (1-b^2)^(3/2)": "0.99416856228022547797959712736234364579258246305333",
+  "kstar_b_over_kstar = (1-b^2)^(3/8)": "0.99853894165057534744881589870573961268534473244378",
+  "eta_b_over_eta = (1-b^2)^(-3/8)": "1.0014631961643974916328730623113150545262699738894",
+  "kstar_b * eta_b (invariance check, must be 1)": "1.0",
+  "gamma_eff(dt=1)": "0.001949502314602272664264358989627192375027",
+  "gamma_eff(dt=1/2)": "0.0009742760874670368336752106714358652468264",
+  "gamma_eff(dt=1/8)": "0.0002435319450054318428873929462444746644912",
+  "gamma_eff(dt=1/1024)": "0.000001902574015684452128863331330259820356164",
+  "gamma_eff leading term dt*theta_b^2/2 at dt=1/1024": "0.00000190257401450613576028881041461570895636",
+  "CK_obs_over_CK reading-1 (sink unseen, eps at injection)": "0.99610858662003459330126345004412374856389576924128",
+  "CK_obs_over_CK reading-2 (eps measured in cascade)": "1.0039066156363229759988081028460400413746826477239",
+  "CS_obs_over_CS reading-1 = (1-b^2)^(-3/4)": "1.0029285332718104907971071665443740114690472127689",
+  "CS_obs_over_CS reading-2 = (1-b^2)^(+3/4)": "0.99708001799265111838774364110333253422579110046854",
+  "shift_CK_percent reading-1": "-0.38914133799654066987",
+  "shift_CS_percent reading-1": "0.29285332718104907971"
+ },
+ "block_B_monomial_scan": {
+  "grid_step": "1/2 on [-6,6] per exponent",
+  "dimensionless_monomials_scanned": 9765624,
+  "distinct_values_found": 8,
+  "exact_hits": 0,
+  "theorem": "value = 2^x 3^y pi^p (rational x,y,p) cannot equal transcendental b",
+  "closest_candidates": [
+   {
+    "exponents": {
+     "T": "-2.5",
+     "Omega": "-2.5",
+     "A": "-1.0",
+     "R": "5.0",
+     "P": "7.5",
+     "I": "-3.5",
+     "u": "3.5"
+    },
+    "relative_residual": "0.999850203355"
+   },
+   {
+    "exponents": {
+     "T": "2.5",
+     "Omega": "0.0",
+     "A": "-2.0",
+     "R": "2.0",
+     "P": "-9.5",
+     "I": "3.0",
+     "u": "-0.5"
+    },
+    "relative_residual": "1.00017891527"
+   },
+   {
+    "exponents": {
+     "T": "0.0",
+     "Omega": "5.0",
+     "A": "0.5",
+     "R": "1.5",
+     "P": "-8.0",
+     "I": "3.5",
+     "u": "-8.5"
+    },
+    "relative_residual": "0.999668794851"
+   },
+   {
+    "exponents": {
+     "T": "-4.5",
+     "Omega": "-3.0",
+     "A": "-3.5",
+     "R": "4.0",
+     "P": "3.0",
+     "I": "0.5",
+     "u": "-2.0"
+    },
+    "relative_residual": "1.00036041634"
+   },
+   {
+    "exponents": {
+     "T": "-5.0",
+     "Omega": "-3.0",
+     "A": "1.5",
+     "R": "-1.0",
+     "P": "9.0",
+     "I": "-3.0",
+     "u": "1.0"
+    },
+    "relative_residual": "0.999340250589"
+   },
+   {
+    "exponents": {
+     "T": "5.0",
+     "Omega": "-1.5",
+     "A": "-4.5",
+     "R": "6.0",
+     "P": "-11.0",
+     "I": "2.5",
+     "u": "4.0"
+    },
+    "relative_residual": "1.000689296"
+   },
+   {
+    "exponents": {
+     "T": "2.0",
+     "Omega": "3.0",
+     "A": "3.0",
+     "R": "0.0",
+     "P": "-3.5",
+     "I": "-0.5",
+     "u": "-0.5"
+    },
+    "relative_residual": "0.999158934608"
+   },
+   {
+    "exponents": {
+     "T": "-3.5",
+     "Omega": "-6.0",
+     "A": "-6.0",
+     "R": "4.5",
+     "P": "0.5",
+     "I": "1.5",
+     "u": "1.0"
+    },
+    "relative_residual": "1.00087088969"
+   }
+  ]
+ },
+ "block_C1_additive": {
+  "exact_hits": [
+   {
+    "form": "c1*(2*pi)+c2*sqrt3",
+    "c1": 2,
+    "c2": 2
+   },
+   {
+    "form": "c1*pi+c2*sqrt3",
+    "c1": 4,
+    "c2": 2
+   }
+  ],
+  "note": "the only exact hits restate the definition X = 4pi + 2*sqrt3",
+  "closest_nontrivial": [
+   {
+    "form": "c1*pi+c2*sqrt3",
+    "c1": 3,
+    "c2": 4,
+    "value": "16.352981191044888889",
+    "residual_vs_(1/b)": "0.322508961548"
+   },
+   {
+    "form": "c1*pi+c2*sqrt3",
+    "c1": 5,
+    "c2": 0,
+    "value": "15.707963267948966192",
+    "residual_vs_(1/b)": "0.322508961548"
+   }
+  ]
+ },
+ "block_C2_eigenmodes": {
+  "Omega_theory": "0.477464829275686007306651290118",
+  "charpoly": "lam**2*(4*pi**2*lam**2 + 9)**2/(16*pi**4)",
+  "eigenvalue_ratios_lambda_over_iOmega_exact": [
+   "-1",
+   "1",
+   "0"
+  ],
+  "eigenvalues_numeric_re_im": [
+   [
+    -0.0,
+    -0.477464829
+   ],
+   [
+    0.0,
+    -0.477464829
+   ],
+   [
+    0.0,
+    -0.0
+   ],
+   [
+    -0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.477464829
+   ],
+   [
+    0.0,
+    0.477464829
+   ]
+  ],
+  "conclusion": "all ratios are algebraic numbers (0, +/-1); b is transcendental, hence the spectral class cannot contain b"
+ }
+}

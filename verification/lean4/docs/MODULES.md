@@ -2,9 +2,9 @@
 
 > **Navigation:** [lean4](../README.md) › [docs](README.md) › **MODULES.md**
 
-The package `NsbCore` is twelve modules over Mathlib `v4.14.0`
+The package `NsbCore` is thirteen modules over Mathlib `v4.14.0`
 (`autoImplicit = false`, `relaxedAutoImplicit = false` — every binder is
-explicit). Together they carry **249 `theorem` declarations**, counted
+explicit). Together they carry **272 `theorem` declarations**, counted
 independently by three mechanisms that must agree:
 `Main.totalVerifiedTheorems` (static, in-source),
 `test_theorem_count_matches_main` (pytest, re-derived from the sources),
@@ -17,22 +17,22 @@ definitions and the role of every theorem group.
 | 1 | [`Foundation.lean`](../Foundation.lean) | 2 | — | the constant `b` |
 | 2 | [`Basic.lean`](../Basic.lean) (S1) | 22 | Foundation | rotation algebra of `R_b` |
 | 3 | [`BrakingForm.lean`](../BrakingForm.lean) | 47 | Foundation, Basic | the braking protocol, γ_eff, Kirchhoff value |
-| 4 | [`ProofChain.lean`](../ProofChain.lean) (S2) | 6 | Foundation | `α`, `L_min`, `γ = α·b·L_min = b` |
-| 5 | [`Soliton.lean`](../Soliton.lean) (S4) | 20 | Foundation | KdV soliton, full KdV proof |
-| 6 | [`KleinQuartic.lean`](../KleinQuartic.lean) (S5) | 5 | Foundation | Klein quartic dimension bridge |
-| 7 | [`InfiniteTime.lean`](../InfiniteTime.lean) (S6) | 13 | Foundation, Basic, BrakingForm | `n → ∞` limits, global 2D protocol |
-| 8 | [`Screw3D.lean`](../Screw3D.lean) | 32 | Mathlib only | the screw triad, invariants, confinement |
-| 9 | [`LagrangeScrew.lean`](../LagrangeScrew.lean) | 26 | Screw3D | the exact 3D choreography |
-| 10 | [`Stability3D.lean`](../Stability3D.lean) | 15 | Screw3D, LagrangeScrew | 6-mode table, bifurcation detector |
-| 11 | [`Bridge3D.lean`](../Bridge3D.lean) (S7) | 5 | Foundation…LagrangeScrew | decay hypothesis ⇒ BKM integral part |
-| 12 | [`Weak3D.lean`](../Weak3D.lean) (S8) | 56 | Screw3D, LagrangeScrew, Bridge3D | ★ closure: full 3D NS solution |
-| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 249 |
-| — | [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) | 0 | all | 85 `#print axioms` lines |
+| 5 | [`ProofChain.lean`](../ProofChain.lean) (S2) | 6 | Foundation | `α`, `L_min`, `γ = α·b·L_min = b` |
+| 6 | [`Soliton.lean`](../Soliton.lean) (S4) | 20 | Foundation | KdV soliton, full KdV proof |
+| 7 | [`KleinQuartic.lean`](../KleinQuartic.lean) (S5) | 5 | Foundation | Klein quartic dimension bridge |
+| 8 | [`InfiniteTime.lean`](../InfiniteTime.lean) (S6) | 13 | Foundation, Basic, BrakingForm | `n → ∞` limits, global 2D protocol |
+| 9 | [`Screw3D.lean`](../Screw3D.lean) | 32 | Mathlib only | the screw triad, invariants, confinement |
+| 10 | [`LagrangeScrew.lean`](../LagrangeScrew.lean) | 26 | Screw3D | the exact 3D choreography |
+| 11 | [`Stability3D.lean`](../Stability3D.lean) | 15 | Screw3D, LagrangeScrew | 6-mode table, bifurcation detector |
+| 12 | [`Bridge3D.lean`](../Bridge3D.lean) (S7) | 5 | Foundation…LagrangeScrew | decay hypothesis ⇒ BKM integral part |
+| 13 | [`Weak3D.lean`](../Weak3D.lean) (S8) | 56 | Screw3D, LagrangeScrew, Bridge3D | ★ closure: full 3D NS solution |
+| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 272 |
+| — | [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) | 0 | all | 91 `#print axioms` lines |
 
 ```mermaid
 graph LR
   subgraph "2D storey"
-    F[Foundation] --> B[Basic] --> BF[BrakingForm] --> IT[InfiniteTime]
+    F[Foundation] --> B[Basic] --> BF[BrakingForm] --> CC[CaptureCycle] --> IT[InfiniteTime]
     F --> PC[ProofChain] & SOL[Soliton] & KQ[KleinQuartic]
   end
   subgraph "3D storey"
@@ -97,19 +97,47 @@ Three namespaces; this is the largest 2D module.
   `tendsto_log_div_sub_one`, `tendsto_log_cos_div_sub_one`,
   `tendsto_log_cos_div_sq`, `tendsto_log_cos_dt_div_sq`,
   `gammaEff_ratio_core`, `gammaEff_ratio_tendsto` —
-  `γ_eff(dt) → b` as `dt → 0`.
+  `γ_eff(dt)/dt → θ_b²/2`, hence `γ_eff(dt) → 0` as `dt → 0` (the step artifact).
 * **`VortexTube`** (the Kirchhoff value): `moment_total`,
   `moment_nonpos`, `b_eq_kirchhoff_value` (`sin θ_b` equals the
   Kirchhoff vortex-tube value), `ode_solution`, `gammaOfSlip_pos`.
 
-## 4. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
+## 4. `CaptureCycle.lean` — the capture-cycle derivation of b (23 theorems)
+
+Formalization of Paper 2 (`papers/correction-b/derivation/capture_cycle.tex`).
+The geometry: `revolutionArc R = 2πR`, `collapseChord R = 2R·sin(π/3) = √3R`
+(the side of the equilateral triad), `cyclePath R = (4π+2√3)·R`; the braking
+share `R / cyclePath R = 1/(4π+2√3) = bCorrection` for every radius —
+`b_eq_capture_share` is the main theorem, `braking_share_scale_invariant`
+is its scale-free form, and `sin_θ_b_eq_capture_share` gives the protocol
+angle its geometric meaning (`sin θ_b` = the chord share).
+
+* topology: `cycleTopo r c = 1/(2πr+√3c)`; `cycleTopo_two_two` matches the
+  constant, and `cycle_topo_unique` shows the minimal cycle (2,2) is the only
+  one — via the explicit hypothesis `Irrational (π/√3)` (Lindemann's
+  corollary; transcendence of π is not in Mathlib v4.14);
+* protocol link: `cos_θ_b_eq_sqrt_one_sub_b_sq` (`cos θ_b = √(1−b²)`),
+  `gammaStep_eq` (`γ_step = −½ln(1−b²)`), `gammaStep_pos`,
+  `vort_decay_capture_cycles` (the decay law `Ω_n = Ω₀cosⁿθ_b` from
+  `Braking2D.vort_brakingIter` with one step = one cycle),
+  `theta_b_bounds` (`b < θ_b < 1/16`, numerically θ_b ≈ 0.06242 ≈ b);
+* time: `transitTime_eq` (`T_cyc = (2+√3/π)·T ≈ 2.551` turnovers) under the
+  declared uniform-transit convention;
+* spectral closed forms: `epsRatio_eq` (`ε_b/ε = cos³θ_b`),
+  `epsRatio_lt_one`, `kStarRatio_pos`, `kStar_eta_exact` (`k*_b·η_b = k*·η`).
+
+Honesty register (mirrors Paper 2): everything above is **exact** algebra;
+the step convention is **declared**; the capture mechanism itself stays a
+**hypothesis** with the falsifiable predictions P1–P4.
+
+## 5. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
 
 `α = √168/(2π)`, `L_min = 2π/√168 = 1/α`, `γ = α·b·L_min = b`:
 `L_min_eq_inv_`, `L_min_times_`, `L_min_lt_one`, plus the analytic
 bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
 `Basic`). The chain needs no numerics: `γ = b` follows symbolically.
 
-## 5. `Soliton.lean` (S4) — a fully proved KdV soliton (20 theorems)
+## 6. `Soliton.lean` (S4) — a fully proved KdV soliton (20 theorems)
 
 `u = (c/2)·sech²(√c·(x−ct)/2)`:
 
@@ -124,7 +152,7 @@ bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
   `soliton_x3_hasDeriv`, and ★ `soliton_solves_kdv` — the full PDE proof.
   The Miura map is not claimed anywhere; the header says so openly.
 
-## 6. `KleinQuartic.lean` (S5) — the spectral bridge (5 theorems)
+## 7. `KleinQuartic.lean` (S5) — the spectral bridge (5 theorems)
 
 `kleinPolynomial_cyclic`, `kleinPolynomial_scale`,
 `box_counting_dim_lt_three`, `box_counting_dim_gt_two`
@@ -133,7 +161,7 @@ bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
 quartic spectral condition holds *then* NSE regularity; the hypothesis
 itself is honest input, not an axiom.
 
-## 7. `InfiniteTime.lean` (S6) — the infinite horizon (13 theorems)
+## 8. `InfiniteTime.lean` (S6) — the infinite horizon (13 theorems)
 
 * `ofReal_eq_of_im_zero`, `K2c_ofReal` — the real-wavenumber
   discipline (the complex-`k` Leray projection is not
@@ -147,7 +175,7 @@ itself is honest input, not an axiom.
   `protocol_global_2d_angle` — div-free preservation + no energy
   injection + vorticity decay, for all time in the 2D model.
 
-## 8. `Screw3D.lean` — the Chaplygin screw triad (32 theorems)
+## 9. `Screw3D.lean` — the Chaplygin screw triad (32 theorems)
 
 The genuinely new 3D object. **Definitions** (17): the planar Kirchhoff
 field `d2`, `vortexDist`, `kx1…ky3`; the Chaplygin gauge
@@ -177,7 +205,7 @@ field `d2`, `vortexDist`, `kx1…ky3`; the Chaplygin gauge
   bounded by `|p|·(|g_i|+|g_j|)·T/(π·ρ_min·√d_min)`: **the axis does not
   run away**.
 
-## 9. `LagrangeScrew.lean` — the exact 3D choreography (26 theorems)
+## 10. `LagrangeScrew.lean` — the exact 3D choreography (26 theorems)
 
 **Definitions** (5): `lagrangeOmega g a = 3Γ/(2πa²)`, the rotating
 triangle `lagX/lagY`, the gauge-locked axial coordinate `lagZ`, and the
@@ -207,7 +235,7 @@ instance whose every field is a proof.
   time), `lag_xy_periodic`, `lag_screw_period` (period `T = 2π/ω_L`
   returns the configuration shifted axially by `2πp`).
 
-## 10. `Stability3D.lean` — the linear theory (15 theorems)
+## 11. `Stability3D.lean` — the linear theory (15 theorems)
 
 **Definitions** (12): the rotating-frame field `rotX1…rotY3`, the 6×6
 linearization rows `linX1…linY3`, and the mixed-sign witness for the
@@ -229,7 +257,7 @@ bifurcation detector.
 * **Confinement:** `lag_screw_axial_confinement_1` — composition of the
   triad confinement with the Lagrange screw.
 
-## 11. `Bridge3D.lean` (S7) — the bridge hypothesis, sourced (5 theorems)
+## 12. `Bridge3D.lean` (S7) — the bridge hypothesis, sourced (5 theorems)
 
 **Definitions** (3): `HypothesisExpDecay` (the exponential-decay
 hypothesis: positive amplitude, positive rate, continuity, decay —
@@ -248,7 +276,7 @@ from a machine-checked object).
   screw-sourced instance with `uniform_integrability`: the explicit
   bound `∫₀ᵀ ω ≤ ω_L/γ` for the triad.
 
-## 12. `Weak3D.lean` (S8) — the closure (56 theorems)
+## 13. `Weak3D.lean` (S8) — the closure (56 theorems)
 
 **Definitions** (20): `Q4` (the space-time point), `Part1`/`Comp1`
 (C¹ smoothness structures), ★ `NSSol3D` — the **full pointwise 3D
@@ -290,8 +318,8 @@ braked screw wave `wave1/wave2/wave3` with its derivative fields
 ## Audit files
 
 * [`Main.lean`](../Main.lean) — the `check` executable: imports all
-  twelve modules, prints the module list and
-  `totalVerifiedTheorems = 249`.
+  thirteen modules, prints the module list and
+  `totalVerifiedTheorems = 272`.
 * [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) — 85
   `#print axioms` lines over the central theorems of every module; the
   allowed trust base is `{propext, Quot.sound, Classical.choice}` (plus

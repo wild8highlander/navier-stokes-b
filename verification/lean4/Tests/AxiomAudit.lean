@@ -1,6 +1,9 @@
 import Basic
 import Soliton
 import BrakingForm
+import CaptureCycle
+import CaptureCycle
+import CaptureCycle
 import ProofChain
 import KleinQuartic
 import InfiniteTime
@@ -32,6 +35,30 @@ import Weak3D
 
 -- Braking2D (BrakingForm.lean): тормозной протокол на модах
 #print axioms Braking2D.vort_brakingStep_div_free
+
+-- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
+#print axioms CaptureCycle.b_eq_capture_share
+#print axioms CaptureCycle.sin_θ_b_eq_capture_share
+#print axioms CaptureCycle.cycle_topo_unique
+#print axioms CaptureCycle.gammaStep_eq
+#print axioms CaptureCycle.theta_b_bounds
+#print axioms CaptureCycle.vort_decay_capture_cycles
+
+-- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
+#print axioms CaptureCycle.b_eq_capture_share
+#print axioms CaptureCycle.sin_θ_b_eq_capture_share
+#print axioms CaptureCycle.cycle_topo_unique
+#print axioms CaptureCycle.gammaStep_eq
+#print axioms CaptureCycle.theta_b_bounds
+#print axioms CaptureCycle.vort_decay_capture_cycles
+
+-- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
+#print axioms CaptureCycle.b_eq_capture_share
+#print axioms CaptureCycle.sin_θ_b_eq_capture_share
+#print axioms CaptureCycle.cycle_topo_unique
+#print axioms CaptureCycle.gammaStep_eq
+#print axioms CaptureCycle.theta_b_bounds
+#print axioms CaptureCycle.vort_decay_capture_cycles
 #print axioms Braking2D.vort_brakingIter
 #print axioms Braking2D.vort_brakingIter_superpos
 #print axioms Braking2D.bkm_factor

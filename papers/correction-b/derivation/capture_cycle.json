@@ -1,0 +1,133 @@
+{
+ "lemma_chord": {
+  "central_angle_deg": "120",
+  "chord_squared_over_R2": "3.0",
+  "chord_over_R": "1.7320508075688772935274463415058723669428052538104",
+  "exact": "True"
+ },
+ "lemma_cycle": {
+  "cycle_path_over_R": "16.030472229496927540905466216129756270674288105121",
+  "decomposition": "2 x (2 pi R) + 2 x (sqrt(3) R)",
+  "b = R / P": "0.062381194121028227546339671639402081186993306823604",
+  "repo_pinned_digits": "0.062381194121028227546339671639402081186993306823604",
+  "exact_match_with_repo": true
+ },
+ "braking_bookkeeping": {
+  "sin(theta_b) = b": "exact by definition theta_b = arcsin(b)",
+  "cos(theta_b)": "0.99805239673077013922986386661311573465686579183884",
+  "cos(theta_b) - sqrt(1-b^2) residual": "0.0",
+  "theta_b rad": "0.062421723636155434482141312472029840799307480257861",
+  "theta_b deg": "3.57650131428372102010646639537",
+  "per-cycle vorticity decrement -ln cos(theta_b)": "0.0019495023146022726642643589896271923750268809305391",
+  "series sum_{k>=1} b^{2k}/(2k) residual": "2.5318e-52",
+  "cycle duration in turnover periods 2 + sqrt(3)/pi": "2.55132889542179204951132649831"
+ },
+ "topology_table_b_rc": {
+  "formula": "b(r, c) = 1 / (2 pi r + sqrt(3) c)",
+  "note": "the repository constant reproduces ONLY the (2,2) topology: the minimal closed capture cycle with both a down-leg and an up-leg",
+  "table": {
+   "r=1, c=1": {
+    "denominator_over_R": "8.01523611475",
+    "b": "0.124762388242056",
+    "matches_repo_b_exactly": false
+   },
+   "r=1, c=2": {
+    "denominator_over_R": "9.74728692232",
+    "b": "0.102592650444136",
+    "matches_repo_b_exactly": false
+   },
+   "r=1, c=3": {
+    "denominator_over_R": "11.4793377299",
+    "b": "0.0871130394044005",
+    "matches_repo_b_exactly": false
+   },
+   "r=2, c=1": {
+    "denominator_over_R": "14.2984214219",
+    "b": "0.0699377903679913",
+    "matches_repo_b_exactly": false
+   },
+   "r=2, c=2": {
+    "denominator_over_R": "16.0304722295",
+    "b": "0.0623811941210282",
+    "matches_repo_b_exactly": true
+   },
+   "r=2, c=3": {
+    "denominator_over_R": "17.7625230371",
+    "b": "0.0562983084054702",
+    "matches_repo_b_exactly": false
+   },
+   "r=3, c=1": {
+    "denominator_over_R": "20.5816067291",
+    "b": "0.0485870716101938",
+    "matches_repo_b_exactly": false
+   },
+   "r=3, c=2": {
+    "denominator_over_R": "22.3136575367",
+    "b": "0.0448156022093787",
+    "matches_repo_b_exactly": false
+   },
+   "r=3, c=3": {
+    "denominator_over_R": "24.0457083442",
+    "b": "0.0415874627473522",
+    "matches_repo_b_exactly": false
+   }
+  }
+ },
+ "strong_trunk": {
+  "Omega theory Gamma_tot/(2 pi a^2)": 0.477464829275686,
+  "Omega measured over 3 periods": 0.4774648292755973,
+  "Omega relative residual": 1.857403120197887e-13,
+  "side drift over 3 periods": 3.774758283725532e-15,
+  "status": "the cross-section is a rigidly rotating equilateral triangle"
+ },
+ "trunk_under_impact": {
+  "perturbation": "vertex 1 displaced by 1e-3",
+  "max side deviation over 10 periods": 0.0005776278407010338,
+  "max side deviation over the FIRST period": 0.000577627838526773,
+  "side deviation at t = 10 periods": 0.0005003848838434077,
+  "status": "bounded oscillation, no secular growth: the trunk bends and survives (neutrally stable Lagrange relative equilibrium)"
+ },
+ "skeleton_path": {
+  "walked path / R (numeric)": 16.03047222892565,
+  "exact 4 pi + 2 sqrt(3)": 16.030472229496926,
+  "abs residual": 5.712763595511205e-10
+ },
+ "phase_90": {
+  "axial . tangential": 0.0,
+  "conclusion": "the collision normal is radial; the impulse exchange at 90 deg phase is purely tangential: pure braking, the axial momentum passes through unchanged"
+ },
+ "protocol_per_cycle": {
+  "cycle duration (path / edge speed)": 33.57414252650849,
+  "cycle duration in turnover periods 2 + sqrt(3)/pi": 2.5513288954217916,
+  "omega_measured_per_cycle": [
+   0.47746482927205114,
+   0.47653491720964164,
+   0.4756068162470099,
+   0.4746805228568519,
+   0.473756033518717,
+   0.47283334471908495,
+   0.4719124529510863,
+   0.4709933547150027
+  ],
+  "omega_expected Omega_0 cos^n(theta_b) (n = steps applied before the cycle)": [
+   0.477464829275686,
+   0.4765349172132464,
+   0.4756068162505797,
+   0.4746805228603821,
+   0.4737560335222195,
+   0.47283334472251426,
+   0.4719124529545319,
+   0.47099335471836734
+  ],
+  "worst relative residual": 7.612799279854698e-12,
+  "max side deviation over the run": 2.220446049250313e-16,
+  "status": "the triad stays equilateral while Omega decays by exactly cos(theta_b) per capture cycle: the mechanism reproduces the protocol dynamics"
+ },
+ "predictions": {
+  "P1_transit_path": "tracer/heavy-particle transits through a vortex column cluster at P~ = 4 pi + 2 sqrt(3) = 16.03 core radii, topology 2 revolutions + 2 crossings",
+  "P2_ejecta_azimuth": "collapse ejecta cluster at the chord endpoints: 120 deg azimuthal separation",
+  "P3_phase": "axial-azimuthal phase decorrelation at capture (the 90 deg event)",
+  "P4_decrement": "vorticity decrement per capture cycle = 1 - cos(theta_b) = 0.0019476 (rate -ln cos(theta_b) = 0.0019495 per cycle)"
+ },
+ "ok": true
+}

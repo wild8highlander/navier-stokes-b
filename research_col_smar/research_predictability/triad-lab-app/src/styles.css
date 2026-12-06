@@ -1,0 +1,584 @@
+/* ============================================================================
+   Triad Lab Console — the lab theme, generation 3.
+
+   One visual language for the whole project (advisor point 1): every color,
+   font, radius, shadow, duration and type size here comes from
+   design/tokens.json through src/css-tokens.generated.css; the Python figure
+   pipeline reads the same file via tools/tokens_to_mpl.py.
+
+   Depth instead of flatness (point 2): three elevation levels, a 1px inset
+   stroke on every surface, a barely-there surface gradient and a soft glow on
+   active elements. Color semantics stay: slate = the raw chain, amber = the
+   b-protocol. All text pairs pass WCAG AA (>= 4.5:1, tools/check-contrast.mjs).
+
+   Publisher typography (point 3): self-hosted Fraunces (optical size axis on),
+   Source Sans 3 and IBM Plex Mono — no external font service is contacted.
+   Numbers everywhere set in tabular figures; the scale is fluid (clamp) with
+   explicit 4K / ultrawide steps.
+
+   Motion (point 14): durations and easings are tokens; view transitions
+   between panels; prefers-reduced-motion collapses everything to instants.
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "./css-tokens.generated.css";
+
+/* ------------------------------------------------------------------ */
+/* Self-hosted fonts (advisor point 3: no external services)           */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  font-variation-settings: "opsz" 40;
+  src: url("/fonts/fraunces-var-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/sourcesans3-var-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plexmono-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plexmono-500-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plexmono-600-latin.woff2") format("woff2");
+}
+
+/* ------------------------------------------------------------------ */
+/* The paper theme: every token swaps through the same custom property  */
+/* the utilities already read, so one attribute re-faces the console.   */
+/* ------------------------------------------------------------------ */
+
+:root[data-theme="paper"] {
+  --color-bg: var(--paper-bg);
+  --color-surface: var(--paper-surface);
+  --color-surface-2: var(--paper-surface-2);
+  --color-raised: var(--paper-raised);
+  --color-fg: var(--paper-fg);
+  --color-muted: var(--paper-muted);
+  --color-subtle: var(--paper-subtle);
+  --color-line: var(--paper-line);
+  --color-line-strong: var(--paper-line-strong);
+  --color-accent: var(--paper-accent);
+  --color-accent-ink: var(--paper-accent-ink);
+  --color-amber: var(--paper-amber);
+  --color-amber-ink: var(--paper-amber-ink);
+  --color-raw: var(--paper-raw);
+  --color-pass: var(--paper-pass);
+  --color-fail: var(--paper-fail);
+  --color-info: var(--paper-info);
+  --shadow-e1: var(--paper-e1);
+  --shadow-e2: var(--paper-e2);
+  --glow-amber: var(--paper-glow-amber);
+  --glow-slate: var(--paper-glow-slate);
+  --grad-surface-a: var(--paper-grad-a);
+  --grad-surface-b: var(--paper-grad-b);
+  color-scheme: light;
+}
+:root[data-theme="slate"] {
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  body {
+    min-height: 100vh;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-amber) 32%, transparent);
+    color: var(--color-fg);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="switch"]:not(:disabled),
+  [role="tab"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  h1,
+  h2,
+  h3 {
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  /* Publisher discipline: numbers line up in columns (advisor point 3). */
+  .tnum,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    border: 1px solid var(--color-line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0.05em 0.4em;
+    background: var(--color-surface-2);
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* 4K and ultrawide: the root scale steps up, the layout breathes (point 3). */
+@media (min-width: 100rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 160rem) {
+  html {
+    font-size: 125%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Depth system (advisor point 2)                                      */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Elevation 1: a resting surface — gradient + 1px inset stroke + shadow. */
+  .card {
+    background-color: var(--color-surface);
+    background-image: linear-gradient(180deg, var(--grad-surface-a) 0%, var(--grad-surface-b) 100%);
+    box-shadow: var(--shadow-e1);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-out-soft);
+  }
+  /* Elevation 2: raised — hover states, dialogs, the verification stamp. */
+  .card-raised {
+    background-color: var(--color-surface-2);
+    background-image: linear-gradient(180deg, var(--grad-surface-a) 0%, var(--grad-surface-b) 140%);
+    box-shadow: var(--shadow-e2);
+    border-radius: var(--radius-lg);
+  }
+  /* Elevation 0: a well — where data lives (plots, fields, the tower). */
+  .well {
+    background:
+      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--color-surface-2) 55%, transparent) 0%, transparent 60%),
+      var(--color-bg);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    border-radius: var(--radius-md);
+  }
+  /* Soft glows: amber for the b-protocol, slate for the raw chain. */
+  .glow-amber {
+    box-shadow: var(--glow-amber), var(--shadow-e1);
+  }
+  .glow-slate {
+    box-shadow: var(--glow-slate), var(--shadow-e1);
+  }
+  .lift:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-e2);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The theory-aware slider (advisor point 11)                          */
+/* ------------------------------------------------------------------ */
+
+.lab-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2rem;
+  background: transparent;
+  margin: 0;
+}
+.lab-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-line-strong);
+  border-radius: 999px;
+}
+.lab-range::-moz-range-track {
+  height: 2px;
+  background: var(--color-line-strong);
+  border-radius: 999px;
+}
+.lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: -0.42rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  box-shadow: 0 0 0 0 transparent;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+.lab-range::-moz-range-thumb {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+.lab-range:hover::-webkit-slider-thumb,
+.lab-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.lab-range:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+  box-shadow: var(--glow-slate);
+}
+.lab-range:disabled::-webkit-slider-thumb {
+  background: var(--color-line-strong);
+  transform: none;
+}
+.lab-range[data-voice="amber"]::-webkit-slider-thumb,
+.lab-range[data-voice="amber"]::-moz-range-thumb {
+  background: var(--color-amber);
+}
+.lab-range[data-voice="amber"]:active::-webkit-slider-thumb {
+  box-shadow: var(--glow-amber);
+}
+
+/* ------------------------------------------------------------------ */
+/* The chain tape (advisor point 10)                                   */
+/* ------------------------------------------------------------------ */
+
+.tape {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  box-shadow: inset 0 -1px 0 var(--color-line);
+  transition: background var(--dur-med) var(--ease-out-soft);
+}
+.tape-node {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out-soft), background var(--dur-fast) var(--ease-out-soft), box-shadow var(--dur-fast) var(--ease-out-soft);
+}
+.tape-node:hover {
+  border-color: var(--color-line-strong);
+  background: var(--color-surface-2);
+}
+.tape-node[data-status="refuse"] {
+  border-color: color-mix(in srgb, var(--color-fail) 45%, transparent);
+}
+.tape-node[data-status="ok"][data-voice="amber"] {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-amber) 40%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ghost states (advisor point 12): refusals are drawn, not blanked     */
+/* ------------------------------------------------------------------ */
+
+.ghost-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--color-fail) 7%, transparent) 7px 9px
+  );
+  border: 1px dashed color-mix(in srgb, var(--color-fail) 40%, transparent);
+}
+.ghost-curve {
+  opacity: 0.4;
+}
+
+/* ------------------------------------------------------------------ */
+/* The gate mosaic (advisor point 13)                                  */
+/* ------------------------------------------------------------------ */
+
+.gate-cell {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface-2);
+  transition: background var(--dur-med) var(--ease-spring), border-color var(--dur-med) var(--ease-out-soft),
+    box-shadow var(--dur-med) var(--ease-out-soft), transform var(--dur-med) var(--ease-spring);
+}
+.gate-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-e2);
+}
+.gate-cell[data-status="PASS"] {
+  background: color-mix(in srgb, var(--color-pass) 22%, var(--color-surface-2));
+  border-color: color-mix(in srgb, var(--color-pass) 55%, transparent);
+  color: var(--color-pass);
+}
+.gate-cell[data-status="FAIL"] {
+  background: color-mix(in srgb, var(--color-fail) 26%, var(--color-surface-2));
+  border-color: color-mix(in srgb, var(--color-fail) 60%, transparent);
+  color: var(--color-fail);
+}
+.gate-cell[data-status="SKIP"] {
+  border-style: dashed;
+  color: var(--color-subtle);
+}
+.gate-cell[data-status="INFO"] {
+  color: var(--color-muted);
+  border-color: var(--color-line-strong);
+}
+.gate-cell[data-lit="false"] {
+  opacity: 0.45;
+}
+/* the sequential light-up wave during a battery run */
+@keyframes gate-lit {
+  0% {
+    transform: scale(0.86);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pass) 45%, transparent);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.gate-cell[data-just-lit="true"] {
+  animation: gate-lit 340ms var(--ease-out-soft);
+}
+
+/* the verification stamp: the run result as a seal, not a paragraph */
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid color-mix(in srgb, var(--color-pass) 65%, transparent);
+  border-radius: var(--radius-md);
+  transform: rotate(-1.2deg);
+  font-family: var(--font-mono);
+  color: var(--color-pass);
+  background: color-mix(in srgb, var(--color-pass) 7%, transparent);
+  box-shadow: var(--shadow-e1);
+}
+
+/* ------------------------------------------------------------------ */
+/* View transitions between panels (advisor point 14)                  */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: vt-out var(--dur-fast) var(--ease-out-soft) both;
+  }
+  ::view-transition-new(root) {
+    animation: vt-in var(--dur-med) var(--ease-out-soft) both;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* panel entrance (kept subtle; collapses under reduced motion) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise var(--dur-med) var(--ease-out-soft) both;
+}
+
+/* ------------------------------------------------------------------ */
+/* The command palette (advisor point 15)                              */
+/* ------------------------------------------------------------------ */
+
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--color-bg) 62%, transparent);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 1rem 1rem;
+}
+.palette-card {
+  width: min(38rem, 100%);
+  background: var(--color-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e2);
+  overflow: hidden;
+}
+.palette-item[data-active="true"] {
+  background: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* The stage wells                                                     */
+/* ------------------------------------------------------------------ */
+
+.stage-well {
+  height: 27rem;
+}
+@media (min-width: 64rem) {
+  .stage-well {
+    height: 37rem;
+  }
+}
+@media (min-width: 100rem) {
+  .stage-well {
+    height: 42rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Poster mode (advisor point 15): the talk face of the same console    */
+/* ------------------------------------------------------------------ */
+
+.poster .tape,
+.poster footer.app-footer,
+.poster .no-poster {
+  display: none !important;
+}
+.poster .card {
+  box-shadow: var(--shadow-e2);
+}
+.poster html,
+.poster body {
+  font-size: 118%;
+}
+.poster .stage-well {
+  height: 44rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Print: tabs print as pages of an article (advisor point 15)         */
+/* ------------------------------------------------------------------ */
+
+@media print {
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-2: #f6f3ec;
+    --color-raised: #ffffff;
+    --color-fg: #1c2025;
+    --color-muted: #4c473e;
+    --color-subtle: #6b665b;
+    --color-line: #ccc4b2;
+    --color-line-strong: #b0a78f;
+    --color-accent: #4a6572;
+    --color-accent-ink: #ffffff;
+    --color-amber: #8a5a1e;
+    --color-amber-ink: #ffffff;
+    --color-raw: #35566b;
+    --color-pass: #3d6a4f;
+    --color-fail: #a33b2c;
+    --grad-surface-a: #ffffff;
+    --grad-surface-b: #ffffff;
+  }
+  .tape,
+  .app-footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .card,
+  .card-raised,
+  .well {
+    box-shadow: none !important;
+    border: 1px solid var(--color-line) !important;
+    background-image: none !important;
+    break-inside: avoid;
+  }
+  section {
+    break-inside: avoid;
+    margin-bottom: 1.2rem;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  @page {
+    margin: 1.6cm;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: everything settles to its final state (point 14)     */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .gate-cell[data-just-lit="true"] {
+    animation: none !important;
+  }
+  .card,
+  .card-raised,
+  .tape-node,
+  .gate-cell,
+  .lab-range::-webkit-slider-thumb,
+  .lab-range::-moz-range-thumb {
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

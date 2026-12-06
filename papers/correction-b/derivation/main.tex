@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tabularx}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{accent}{HTML}{5B2D8E}
+\definecolor{softink}{HTML}{444444}
+
+% hyperref last among content packages
+\usepackage[
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=softink,
+    urlcolor=accent,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{finding}[theorem]{Finding}
+
+\newcommand{\bd}{{b}}
+\newcommand{\tbd}{\theta_{\!b}}
+
+% compact bibliography (keeps it on the final content page)
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}\setlength{\itemsep}{1pt}\footnotesize}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\vspace*{-1.2em}
+\begin{center}
+{\LARGE\bfseries The Constant $\bd = 1/(4\pi+2\sqrt{3})$: Exact Status,\\[4pt]
+a No-Go Theorem for Kirchhoff--Lagrange Derivations,\\[4pt]
+and the Protocol Interpretation\par}
+\vspace{10pt}
+{\large Derivation audit for the repository \texttt{navier-stokes-b}\par}
+\vspace{6pt}
+{\normalsize\color{softink} Companion paper to \texttt{papers/correction-b/main\_v2.pdf}\\
+Execution scripts: \texttt{derive\_b\_scan.py}, \texttt{kirchhoff\_triad.py} (this folder)\par}
+\vspace{6pt}
+{\normalsize\color{softink} December 2026\par}
+\end{center}
+
+\vspace{4pt}
+
+% ---------------------------------------------------------------- abstract
+\begin{center}\begin{minipage}{0.92\textwidth}
+\small
+\textbf{Abstract.} A scientific audit of the repository \texttt{navier-stokes-b} established
+four facts: (i) no derivation of the correction $\bd = 1/(4\pi+2\sqrt3)$ from the Kirchhoff
+point-vortex system exists in the repository, and the sources themselves state this;
+(ii) the identity ``$\gamma=\bd$'' is trivial by construction; (iii) the effective braking
+rate $\gamma_{\mathrm{eff}}(\mathrm{d}t)\to 0$ as $\mathrm{d}t\to0$, so the braking is an
+artifact of the discretization step, and the README claim of a continuous braking rate
+contradicts the repository's own Lean formalization; (iv) the Smagorinsky--Kolmogorov
+master relation contains no $\bd$. This paper answers the audit's closing question --- ``if
+the derivation is not on paper, reconstruct it: enumerate the dimensionless Kirchhoff--Lagrange
+relations of the triad and accept only the exact equality'' --- and reaches a rigorous negative
+result: \emph{no dimensionless monomial of the Lagrange equilateral triad can equal} $\bd$,
+because every such monomial has the value $2^x3^y\pi^p$ with rational $x,y,p$, while $\bd$
+is transcendental. The enumeration is executed ($9{,}765{,}624$ monomials, zero exact hits,
+nearest miss $0.015\%$); the spectral class is excluded exactly (the characteristic polynomial
+of the linearized relative equilibrium is $\lambda^2(4\pi^2\lambda^2+9)^2/(16\pi^4)$, so all
+mode ratios are algebraic); the additive small-integer class contains only restatements of the
+definition. What \emph{does} hold exactly is then established: the identities
+$\sin\tbd=\bd$, $\gamma_{\mathrm{step}}=-\tfrac12\ln(1-\bd^2)$, the exact commutation of the
+$\bd$-protocol with Kolmogorov similarity ($k^*_\bd\eta_\bd=k^*\eta$), and the closed-form
+version-A predictions $C_K^{\mathrm{obs}}=C_K(1-\bd^2)^{\pm1}$, $C_s^{\mathrm{obs}}
+=C_s(1-\bd^2)^{\mp3/4}$. Two new defects are reported: the Hamiltonian normalization in
+\texttt{main\_v2.tex} eq.~(2) rotates the triad at half the Biot--Savart rate, and the
+monograph uses $\bd\approx0.0785$ while the Lean core defines $\bd\approx0.0624$. The honest
+status is fixed: $\bd$ is a named protocol parameter whose step is anchored by the declared
+convention ``one protocol step per triad turnover period'', status \emph{provisional} ---
+exactly parallel to $\ell$ in hypothesis G.
+\end{minipage}\end{center}
+
+\vspace{6pt}
+
+% ==================================================================
+\section{Introduction: the audit and what it demands}\label{sec:intro}
+
+The repository \texttt{navier-stokes-b} is built around one number,
+$\bd = 1/(4\pi+2\sqrt3) = 0.0623811941\ldots$, applied as a rotation of the velocity
+field by the angle $\tbd=\arcsin\bd$. The scientific audit of December 2026 asked a single
+sharp question: \emph{where is $\bd$ derived?} The auditor read the archive specifically
+for that derivation, reported that it is absent, and the repository itself confirms this
+in writing. The audit then drew three consequences --- the master relation has no $\bd$;
+the identity $\gamma=\bd$ is trivial; the braking is a step artifact --- and ended with an
+offer: \emph{reconstruct the derivation by symbolically enumerating the dimensionless
+Lagrange--Kirchhoff relations of the triad (turnover, area, circumradius, Hamiltonian,
+angular impulse), accepting only the exact equality $1/(4\pi+2\sqrt3)$, not a $1\%$
+coincidence} --- with the explicit warning that no guarantee of success exists.
+
+This paper accepts the offer and executes it to completion. The outcome is a
+\emph{proved negative} for the proposed class (Section~\ref{sec:nogo}), exact exclusions
+for two richer classes (Sections~\ref{sec:spectral}--\ref{sec:additive}), a complete
+inventory of the identities that \emph{are} provable (Section~\ref{sec:identities}), the
+honest mechanism that survives (Section~\ref{sec:mechanism}), and a falsifiable version-A
+program with closed-form predictions (Section~\ref{sec:versionA}). Section~\ref{sec:repo}
+records the audit verification against the actual sources and adds two new findings; all
+numbers in this paper are produced by the two scripts bundled with it and stored in the
+JSON files \texttt{derivation\_scan.json} and \texttt{kirchhoff\_triad.json}.
+
+\paragraph{Notation.} $\Gamma=\gamma_1+\gamma_2+\gamma_3$ is the total circulation;
+$a$ the side of the equilateral triangle; $R=a/\sqrt3$ its circumradius;
+$A=\sqrt3 a^2/4$ its area; $P=3a$ its perimeter; $T$ the turnover (rotation) period;
+$\Omega=2\pi/T$ the angular velocity; $I=\sum_i\gamma_i|\mathbf x_i-\mathbf x_{\mathrm{cm}}|^2$
+the angular impulse; $u$ the speed of each vortex; $H$ the Kirchhoff Hamiltonian.
+The protocol constants are $\bd=1/(4\pi+2\sqrt3)$, $\tbd=\arcsin\bd$,
+$\cos\tbd=\sqrt{1-\bd^2}$.
+
+% ==================================================================
+\section{What the repository itself establishes}\label{sec:audit}
+
+Every audit claim was re-verified against the current sources before this paper was
+written. The verification is recorded here with file-level evidence, because the honest
+status of $\bd$ must be stated by the repository, not argued around it.
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\item \textbf{The Lean core states the non-derivation explicitly.} The module header of
+\texttt{verification/lean4/BrakingForm.lean} reads: ``Честность терминологии: $\sin\tbd
+= 1/(4\pi+2\sqrt3)$ --- это тождество двух записей ОДНОГО определения \texttt{bCorrection}
+плюс $\sin(\arcsin b)=b$. Вывод самой константы $b$ из геометрии относительных равновесий
+Кирхгофа здесь НЕ формализован (это отдельная задача).'' The theorem
+\texttt{b\_eq\_kirchhoff\_value} (line 625) is proved by \texttt{field\_simp; ring} --- it is
+the identity $\pi/(4\pi^2+2\pi\sqrt3)=1/(4\pi+2\sqrt3)$, i.e.\ the same number written twice.
+
+\item \textbf{$\bd$ is a definition in \texttt{Foundation.lean} (line 11):}
+$\texttt{bCorrection} := \pi/(4\pi^2+2\pi\sqrt3) = 1/(4\pi+2\sqrt3)$.
+
+\item \textbf{$\gamma=\bd$ is trivial by construction.} \texttt{ProofChain.lean} defines
+$\alpha=\sqrt{168}/(2\pi)$, $L_{\min}=2\pi/\sqrt{168}$, $\gamma=\alpha\cdot\bd\cdot L_{\min}$;
+since $L_{\min}=1/\alpha$ by construction (theorem \texttt{L\_min\_eq\_inv\_alpha}),
+$\gamma=\bd$ follows by field simplification alone (\texttt{gamma\_eq\_b}).
+
+\item \textbf{The continuous braking limit does not exist --- Lean is right, the prose was
+wrong.} The protocol rotates by $\varphi=\mathrm{d}t\cdot\tbd$ per step; the exact
+effective rate is $\gamma_{\mathrm{eff}}(\mathrm{d}t)=-\ln\cos(\mathrm{d}t\cdot\tbd)/\mathrm{d}t
+\approx \mathrm{d}t\cdot\tbd^2/2\to0$. Any prose claiming a continuous braking rate
+$\gamma=\bd$ contradicts the repository's own formalization; the README passages have been
+corrected in this delivery.
+
+\item \textbf{The ``Kirchhoff'' level-3 script is not the Kirchhoff vortex problem.}
+\texttt{verification/scripts/python\_levels/l3\_kirchhoff\_vortices.py} integrates the
+one-particle toy Hamiltonian $H=(x^2+y^2)/2+\tfrac14\sin x\sin y$. It contains no
+circulations, no pair distances, no logarithmic interaction --- nothing from which
+$4\pi+2\sqrt3$ could emerge. A faithful replacement (the genuine three-vortex system) is
+part of this delivery.
+
+\item \textbf{The monograph ``derivation'' is generic structure plus a circular definition.}
+In \texttt{papers/src/main/main\_v2.tex}, Section~``Аналитическое происхождение поправки
+$\bd$'' proves only that the Kirchhoff equations are the gradient rotated by $-90^\circ$ ---
+the generic symplectic fact $\dot{\mathbf q}=J\nabla H$, which carries \emph{no} number.
+Section~``Поправка $\bd$ из дзета-функции Сельберга'' defines
+$\bd=\ln(Z_{\mathrm{full}}/Z_{\mathrm{leading}})/(\beta_K L_{\min})$ and then substitutes
+$\bd=0.0785$ to compute the ratio $e^{\bd\beta_KL_{\min}}\approx1.461$, calling it
+``plausible''. A definition with two unknowns fixes neither; the numerical value is an
+input, not an output.
+
+\item \textbf{The Smagorinsky--Kolmogorov master relation contains no $\bd$} --- confirmed.
+The Lilly formula $C_s=\bigl[\pi(3C_K/2)^{3/4}\bigr]^{-1}$ with $C_K=3/2$ is checked for
+the exponent law, monotonicity and the $0.16$--$0.20$ band; no check connects $\bd$ to
+$C_K$ or $C_s$. There is no derivation and not even a stated hypothesis of such a link.
+\end{enumerate}
+
+\begin{finding}[two incompatible constants]
+\label{find:two-b}
+The monograph (\texttt{main\_v2.tex}, abstract and Section~3) uses
+$\bd\approx0.0785$; the Lean core and the web application use
+$\bd=1/(4\pi+2\sqrt3)\approx0.0624$. Both are called ``the universal polarization
+correction''. This is a second, independent inconsistency that the audit's arithmetic did
+not reach, and it must be resolved before any derivation question can even be posed:
+\emph{which} number is supposed to be derived?
+\end{finding}
+
+\begin{finding}[Hamiltonian normalization defect in the monograph]
+\label{find:norm}
+Eq.~(2) of \texttt{main\_v2.tex} writes the single-sum Hamiltonian
+$H=-\frac{1}{4\pi}\sum_{i<j}\Gamma_i\Gamma_j\ln r_{ij}$. With the double-sum convention the
+coefficient $\tfrac{1}{4\pi}$ is correct; with the single sum the correct coefficient is
+$\tfrac{1}{2\pi}$. As printed, the equations of motion produce exactly \emph{half} the
+Biot--Savart rotation rate. Executed numerically (\texttt{kirchhoff\_triad.py},
+block \texttt{normalization\_check}): the ratio is $0.5$, while the correctly normalized
+system reproduces $\Omega=\Gamma/(2\pi a^2)$ to $2.9\times10^{-12}$ relative error over ten
+turnover periods.
+\end{finding}
+
+% ==================================================================
+\section{The Lagrange equilateral triad: exact kinematics}\label{sec:triad}
+
+Three point vortices of equal circulation $\gamma$ placed at the vertices of an
+equilateral triangle of side $a$ form a Lagrange relative equilibrium: the triangle
+rotates rigidly with angular velocity
+\begin{equation}
+\Omega \;=\; \frac{\Gamma}{2\pi a^2}, \qquad \Gamma = 3\gamma,
+\label{eq:omega}
+\end{equation}
+so that the turnover period, the vortex speed and the invariants are
+\begin{equation}
+T=\frac{2\pi}{\Omega}=\frac{4\pi^2a^2}{\Gamma},\qquad
+u=\Omega R=\frac{\Gamma}{2\pi a\sqrt3},\qquad
+A=\frac{\sqrt3}{4}a^2,\qquad
+I=\gamma a^2 .
+\label{eq:kinematics}
+\end{equation}
+Derivation of \eqref{eq:omega}: each vortex is induced by the other two; by symmetry the
+resultant is tangent to the circumcircle, and the two pulls of magnitude $\gamma/(2\pi a)$
+directed $\pm30^\circ$ off the tangent compose to $2\cdot\frac{\gamma}{2\pi a}\cos30^\circ
+=\frac{\sqrt3\,\gamma}{2\pi a}=\Omega R$, giving $\Omega=\Gamma/(2\pi a^2)$. The Hamiltonian
+$H=-\frac{1}{2\pi}\sum_{i<j}\gamma_i\gamma_j\ln r_{ij}=-\frac{3\gamma^2}{2\pi}\ln a$ carries
+a logarithmic scale anomaly (no intrinsic length), so $H$ contributes no dimensionless
+constant by itself; only its combination with an externally fixed length could, and none is
+fixed by the Kirchhoff system. Everything above is verified numerically to machine zero in
+\texttt{kirchhoff\_triad.json}: $\Omega$ relative residual $2.9\times10^{-12}$ over ten
+periods, side drift $8.0\times10^{-14}$, $H$-drift $3.4\times10^{-14}$,
+$I$-drift $1.4\times10^{-13}$, linear-impulse drift $5.2\times10^{-15}$, RK4 measured
+order $4.06$.
+
+% ==================================================================
+\section{The no-go theorem for the monomial class}\label{sec:nogo}
+
+The auditor's program --- enumerate the dimensionless relations of the triad and accept
+only the exact equality --- can be settled completely, because the class itself is
+computable.
+
+\begin{lemma}[monomial form]\label{lem:mono}
+Let $\alpha,\beta,\delta,\varepsilon,\kappa,\varphi,\upsilon$ be rational numbers such that
+$M=T^{\alpha}\Omega^{\beta}A^{\delta}R^{\varepsilon}P^{\kappa}I^{\varphi}u^{\upsilon}$ is
+dimensionless, i.e.
+\begin{align}
+-\alpha+\beta+\varphi+\upsilon &= 0 \quad(\text{$\gamma$-homogeneity}),\\
+2\alpha-2\beta+2\delta+\varepsilon+\kappa+2\varphi-\upsilon &= 0
+\quad(\text{$a$-homogeneity}).
+\end{align}
+Then $M=2^{x}3^{y}\pi^{p}$ for rational $x,y,p$; explicitly
+\begin{equation}
+x=2\alpha-\beta-2\delta-\upsilon,\quad
+y=-\alpha+\beta+\tfrac{\delta}{2}-\tfrac{\varepsilon}{2}+\kappa+\tfrac{\upsilon}{2},\quad
+p=2\alpha-\beta-\upsilon .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitute \eqref{eq:kinematics} and collect prime factors: $T=2^23^{-1}\pi^2\,a^2\gamma^{-1}$,
+$\Omega=2^{-1}3^{1}\pi^{-1}a^{-2}\gamma$, $A=2^{-2}3^{1/2}a^{2}$, $R=3^{-1/2}a$,
+$P=3\,a$, $I=a^2\gamma$, $u=2^{-1}3^{1/2}\pi^{-1}a^{-1}\gamma$. The two constraints
+eliminate $a$ and $\gamma$; what remains is the displayed product.
+\end{proof}
+
+\begin{theorem}[no-go]\label{thm:nogo}
+No dimensionless monomial $M$ as in Lemma~\ref{lem:mono} equals
+$\bd=1/(4\pi+2\sqrt3)$.
+\end{theorem}
+
+\begin{proof}
+First, $\bd$ is transcendental: if $\bd$ were algebraic, then
+$\tfrac1\bd-2\sqrt3=4\pi$ would be algebraic, contradicting the transcendence of $\pi$
+(Lindemann~\cite{lindemann1882}). Now let $M=2^x3^y\pi^p$ with rational $x,y,p$. If $p\neq0$
+and $M=\bd$, then $\pi^{p}=\bd\,2^{-x}3^{-y}$ is algebraic; but $\pi^{p}$ is transcendental
+for every non-zero rational $p$ (else $\pi=(\pi^{p})^{1/p}$ would be algebraic). If $p=0$,
+then $M=2^x3^y$ is algebraic, again contradicting the transcendence of $\bd$. In all cases
+$M\ne\bd$. \hfill$\square$
+\end{proof}
+
+\begin{corollary}\label{cor:class}
+The derivation of $\bd$ cannot exist in the class the audit proposed: any ratio, product
+or rational power of $\{T,\Omega,A,R,P,I,u\}$ (with rational exponents) is out, including
+all sums of \emph{homogeneous} contributions such as ``total swept angle per period''
+($=6\pi$), ``total path per period'' ($=6\pi R$) and similar per-vortex aggregates, which
+are integer multiples within the same monomial ring. Any genuine derivation would have to
+leave this class --- e.g.\ mix dynamical and geometric terms non-homogeneously, evaluate a
+transcendental function at an algebraic argument, or introduce physics beyond the
+Kirchhoff point-vortex system.
+\end{corollary}
+
+\subsection{Execution of the enumeration}\label{sec:scan}
+
+The theorem is complemented by an exhaustive numerical scan
+(\texttt{derive\_b\_scan.py}, Block~B): all dimensionless monomials with exponents on the
+$\tfrac12$-grid over $[-6,6]$ were generated ($9{,}765{,}624$ non-trivial dimensionless
+tuples after the two homogeneity constraints; $27{,}675$ distinct values). \textbf{Exact
+hits: 0.} The nearest miss is
+\begin{equation}
+2^{-4}\,3^{25/4}\,\pi^{-6} \;=\; 0.062371849627464177153\ldots
+\;=\; 0.9998502033554\ldots\,\times\,\bd ,
+\end{equation}
+i.e.\ $0.01498\%$ below $\bd$ --- a close near-miss of exactly the kind the audit warned
+against accepting. The residual distribution of the $400$ closest candidates is shown in
+Figure~\ref{fig:gap}: the gap never closes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_monomial_gap.pdf}
+\caption{Deduplicated residual profile of the monomial scan. The horizontal line at zero
+(the exact equality demanded by the audit's acceptance rule) is never reached; the nearest
+candidate sits at $|\ln(\text{value}/\bd)|=1.498\times10^{-4}$. Per Theorem~\ref{thm:nogo}
+no point of the class can reach it.}
+\label{fig:gap}
+\end{figure}
+
+% ==================================================================
+\section{The spectral class is out}\label{sec:spectral}
+
+A richer candidate class than monomials is the linear oscillation spectrum of the triad:
+ratios of perturbation frequencies to the rotation rate. For the equal-circulation
+equilibrium this class can be evaluated exactly. Linearizing the Kirchhoff flow about the
+rotating state \eqref{eq:omega} in the co-rotating frame and computing the characteristic
+polynomial of the $6\times6$ real Jacobian symbolically (\texttt{derive\_b\_scan.py},
+Block~C2) gives
+\begin{equation}
+\chi(\lambda)\;=\;\frac{\lambda^{2}\,\bigl(4\pi^{2}\lambda^{2}+9\bigr)^{2}}{16\pi^{4}} .
+\label{eq:charpoly}
+\end{equation}
+The spectrum is $\lambda=0$ (double: the shape/phase degeneracy of the relative-equilibrium
+family) and $\lambda=\pm i\Omega$ (double: translations carried by the rotating frame);
+numerically $\Omega=3/(2\pi)=0.477464829275686\ldots$, confirmed to $10^{-9}$. Hence every
+spectral ratio $\lambda/(i\Omega)$ lies in $\{0,\pm1\}$ --- algebraic numbers. The same
+transcendence argument as Theorem~\ref{thm:nogo} excludes the spectral class: \emph{the
+triad's internal clock contains no new dimensionless number at all}. This is worth stating
+plainly, because it removes the last hope of reading $\bd$ off the dynamics of the
+three-vortex system: the dynamics has exactly one rate, $\Omega$, and one degenerate zero.
+
+% ==================================================================
+\section{The additive class contains only the definition}\label{sec:additive}
+
+Since $\bd$ mixes $\pi$ and $\sqrt3$ additively, the natural next class is
+$X=c_1\pi+c_2\sqrt3$ (equivalently $c_1\,2\pi+c_2\sqrt3$) with integer coefficients ---
+``winding numbers'' (multiples of a full turn) plus ``triangle numbers'' (multiples of the
+equilateral factor). The scan (\texttt{derive\_b\_scan.py}, Block~C1, $|c_i|\le6$) finds
+exactly two representations of $1/\bd$:
+\begin{equation}
+4\pi+2\sqrt3=(4)\cdot\pi+(2)\cdot\sqrt3=(2)\cdot 2\pi+(2)\cdot\sqrt3,
+\end{equation}
+i.e.\ the definition itself, restated. There is no independent additive mechanism inside
+the class; every other candidate in the scanned range deviates by more than $9\%$. A
+mechanistic story can of course be \emph{narrated} for $4\pi+2\sqrt3$ (``four half-turns
+plus two side-lengths in circumradius units''), and the repository has narrated such
+stories before; the scan shows that narration is the entire content of those stories.
+
+% ==================================================================
+\section{The exact identities that do hold}\label{sec:identities}
+
+The honest positive core of the $\bd$-protocol is a set of identities, all proved at 50
+digits in \texttt{derivation\_scan.json} (Block~A). They follow from $\sin\tbd=\bd$ alone,
+which is definitional; their value is that they close the protocol algebraically and make
+its physical content falsifiable.
+
+\begin{proposition}[protocol identities]\label{prop:id}
+With $\bd=1/(4\pi+2\sqrt3)$ and $\tbd=\arcsin\bd$:
+\begin{align}
+\cos\tbd&=\sqrt{1-\bd^2}=0.9980523967307701392298638666\ldots\\
+\gamma_{\mathrm{step}}\;\equiv\;-\ln\cos\tbd
+&=-\tfrac12\ln(1-\bd^2)=\sum_{k\ge1}\frac{\bd^{2k}}{2k}
+=0.001949502314602272664264\ldots\\
+\frac{\varepsilon_\bd}{\varepsilon}&=\cos^3\tbd=(1-\bd^2)^{3/2}
+=0.994168562280225477979597127\ldots\\
+\frac{k^*_\bd}{k^*}&=\cos^{3/4}\tbd=(1-\bd^2)^{3/8}
+=0.998538941650575347448815898\ldots\\
+\frac{\eta_\bd}{\eta}&=(1-\bd^2)^{-3/8}=1.001463196164397491632873062\ldots
+\end{align}
+and, exactly, $k^*_\bd\,\eta_\bd=k^*\,\eta$: \emph{the $\bd$-protocol commutes with
+Kolmogorov similarity} --- it rescales $\varepsilon$ and $k^*$ along the K41 scaling lines
+without breaking the Kolmogorov wavenumber--scale product.
+\end{proposition}
+
+\begin{proposition}[step artifact, quantitative]\label{prop:step}
+Applying the protocol with step $\mathrm{d}t$ (rotation by $\mathrm{d}t\cdot\tbd$ per
+step) for a total time $\tau$ multiplies a mode vorticity by
+$\cos^{N}(\mathrm{d}t\cdot\tbd)$ with $N=\tau/\mathrm{d}t$, i.e.
+\begin{equation}
+\gamma_{\mathrm{eff}}(\mathrm{d}t)=\frac{-\ln\cos(\mathrm{d}t\cdot\tbd)}{\mathrm{d}t}
+=\frac{\mathrm{d}t\cdot\tbd^{2}}{2}+\frac{\mathrm{d}t^{3}\cdot\tbd^{4}}{12}+O(\mathrm{d}t^{5})
+\;\longrightarrow\;0 .
+\end{equation}
+The continuous limit of the braking protocol is the identity flow. At the protocol step
+$\mathrm{d}t=1$ (one turnover period), $\gamma_{\mathrm{eff}}=\gamma_{\mathrm{step}}
+=0.0019495\ldots$ ($0.19495\%$ per period); at $\mathrm{d}t=\tfrac1{1024}$ it is
+$1.9\times10^{-6}$. Figure~\ref{fig:geff} plots the function; the numerical experiment
+(\texttt{kirchhoff\_triad.py}, block \texttt{protocol\_step\_artifact}) reproduces the
+analytic values exactly. Together with the triviality of $\gamma=\bd$
+(Section~\ref{sec:audit}, item~3) this settles the audit's consequence~2: the braking is
+a property of the step, the quantity $\gamma=\bd$ is a definition, and the README's
+``continuous braking rate'' claim was wrong while \texttt{BrakingForm.lean} was right.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_gamma_eff.pdf}
+\caption{$\gamma_{\mathrm{eff}}(\mathrm{d}t)$ over the protocol step size, with the
+$\mathrm{d}t\cdot\tbd^2/2$ asymptote and the protocol operating point
+$\mathrm{d}t=1$ (one triad turnover per step). The curve has no horizontal asymptote
+other than zero: there is no continuous braking rate.}
+\label{fig:geff}
+\end{figure}
+
+% ==================================================================
+\section{The mechanism that survives: convention, not nature}\label{sec:mechanism}
+
+What mechanism in fluids does the protocol actually express? The exact answer, consistent
+with everything above:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+\item \textbf{The triad is a real fluid object} --- the Lagrange relative equilibrium
+\eqref{eq:omega}--\eqref{eq:kinematics}, verified here to machine zero. Its turnover
+period $T=4\pi^2a^2/\Gamma$ is the only clock the three-vortex system owns.
+\item \textbf{The protocol step is a declared convention:} one protocol step $=$ one triad
+turnover period, $\mathrm{d}t=1$ in repo units. This convention --- not any constant of
+nature --- fixes where $\varphi=\mathrm{d}t\cdot\tbd$ lands, hence the numbers
+$0.19495\%$ (per-period vorticity loss), $-0.5831\%$ ($\varepsilon_\bd$),
+$-0.1461\%$ ($k^*_\bd$). Under step refinement everything washes out
+(Proposition~\ref{prop:step}).
+\item \textbf{What the protocol does to the cascade is exact and step-independent:} it
+acts as a K41-similarity rescaling (Proposition~\ref{prop:id}); the invariants
+$k^*\eta$ and the $-5/3$ line are preserved; the shifts of $\varepsilon$, $k^*$, $\eta$
+are closed-form functions of $\bd$ alone.
+\item \textbf{Status.} Exactly as the audit demands, $\tbd$ must be named the way $\ell$
+is named in hypothesis G: \emph{``one protocol step per triad turnover period''}, status
+\textbf{provisional}. Until the step unit is fixed by physics rather than declaration,
+$\varepsilon_\bd$, $k^*_\bd$ and $t_h$ with the protocol are conventions with exact
+algebra --- not physical predictions.
+\end{enumerate}
+
+% ==================================================================
+\section{Version A made falsifiable}\label{sec:versionA}
+
+The audit's verdict on the Kolmogorov connection --- version B ($\bd$ determines $C_K$)
+impossible until $\bd$ is derived; version A (the protocol shifts $C_K$) meaningful once
+the step unit is fixed --- can now be made exact. Fix the step convention
+$\mathrm{d}t=1$ per turnover. Then the protocol sink
+$\operatorname{div}\mathbf u'=-\bd\,\omega$ removes a per-step fraction of the cascade
+flux, and the Lilly-compatible shift of the \emph{inferred} constants is closed-form:
+
+\begin{proposition}[version-A shifts]\label{prop:versionA}
+If the sink is not seen by the observer and $\varepsilon$ is measured at injection, the
+inferred Kolmogorov and Smagorinsky constants are
+\begin{equation}
+C_K^{\mathrm{obs}}=C_K\,(1-\bd^{2})^{\,+1},\qquad
+C_s^{\mathrm{obs}}=C_s\,(1-\bd^{2})^{-3/4},
+\end{equation}
+the second line following from the first through the Lilly relation
+$C_s=[\pi(3C_K/2)^{3/4}]^{-1}$. If instead $\varepsilon$ is measured inside the cascade
+(sink included), the mirror reading gives $C_K^{\mathrm{obs}}=C_K(1-\bd^{2})^{-1}$,
+$C_s^{\mathrm{obs}}=C_s(1-\bd^{2})^{+3/4}$. Both readings are recorded; they differ by
+which side of the sink the measurement lives on, and the experiment below separates them.
+\end{proposition}
+
+At $\bd=1/(4\pi+2\sqrt3)$: $1-\bd^2=0.996108586620034593301263\ldots$, so the
+predictions are $\Delta C_K/C_K=-0.3891\%$ and $\Delta C_s/C_s=+0.2929\%$ (reading~1);
+$+0.3914\%$ and $-0.2926\%$ (reading~2). The complete $\bd$-scan is closed-form ---
+\begin{equation}
+C_K^{\mathrm{obs}}(\bd)=C_K\,(1-\bd^2)^{\pm1},\qquad \text{off-test } \bd=0:\quad
+C_K^{\mathrm{obs}}=C_K,\; C_s^{\mathrm{obs}}=C_s \text{ exactly} .
+\end{equation}
+
+\begin{remark}[measurability, and why it matters]\label{rem:meas}
+The physical value of $\bd$ makes the predicted shift $0.39\%$, while the spread of
+measured $C_K$ across DNS and experiments is of order $5$--$20\%$
+\cite{sreenivasan1995,pope2000}. At $\bd=1/(4\pi+2\sqrt3)$ the version-A effect is
+therefore \emph{practically unfalsifiable} --- which is itself the honest result: the
+protocol's Kolmogorov claim lives or dies at amplified $\bd$ (the $\bd$-scan), never at
+the physical value. A DNS pair (protocol off/on) with $\varepsilon$ measured both at
+injection and inside the cascade, run at $\bd\in\{0,\,0.03,\,0.0624,\,0.10,\,0.15\}$,
+would separate reading~1 from reading~2 by the sign of the shift and would either
+confirm $1-\bd^2$ or kill version A. This is the concrete, executable remnant of the
+program after the no-go theorem --- and it is small, exact and cheap.
+\end{remark}
+
+% ==================================================================
+\section{Repository findings and amendments delivered}\label{sec:repo}
+
+\paragraph{Audit verification.} All six audit claims verified against the sources
+(Section~\ref{sec:audit}, items 1--7), with two additions: Finding~\ref{find:two-b}
+(two incompatible $\bd$'s) and Finding~\ref{find:norm} (the factor-2 Hamiltonian
+normalization in eq.~(2) of \texttt{main\_v2.tex}; also a naming collision: the
+monograph's $L_{\min}=2\,\mathrm{arccosh}\,\alpha\approx2.898$ (Klein geodesic) versus
+\texttt{ProofChain.lean}'s $L_{\min}=2\pi/\sqrt{168}\approx0.4848$ --- same symbol, two
+values, the latter fixed \emph{by design} to make $\gamma=\bd$).
+
+\paragraph{Delivered in this package.}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+\item \texttt{papers/correction-b/derivation/} (this paper, its two execution scripts and
+their JSON outputs) --- the audit's reconstruction program, executed to a theorem.
+\item \texttt{verification/section1\_correction\_b/README.md} and
+\texttt{verification/section7\_smagorinsky\_kolmogorov/README.md} --- the two sections
+referenced by \texttt{research\_col\_smar/README.md} but missing from the archive, now
+written with the honest status.
+\item \texttt{verification/scripts/python\_levels/l3\_kirchhoff\_vortices.py} rewritten:
+the genuine three-vortex Kirchhoff system (no toy Hamiltonian), with the Lagrange
+relative-equilibrium checks, the monomial scan, and the $\gamma_{\mathrm{eff}}$
+step-artifact table; its JSON result regenerated.
+\item README corrections: the ``continuous braking rate $\gamma=\bd$'' passages replaced
+by the exact $\gamma_{\mathrm{eff}}(\mathrm{d}t)$ statement; the $\bd$-protocol status
+``one protocol step per triad turnover period --- provisional'' added everywhere the
+protocol is introduced; the broken \texttt{src/} and \texttt{verification/section2\_preprint/}
+pointers annotated.
+\item \texttt{lean4} companion notes (\texttt{BrakingForm.NOTES.md},
+\texttt{ProofChain.NOTES.md}) recording that the Lean formalization is the correct
+authority and what remains open; no \texttt{.lean} sources were touched.
+\item Web application (\texttt{triad-lab-app}): protocol panel relabelled with the
+provisional status and the step-artifact note.
+\end{enumerate}
+
+\paragraph{What would still make a derivation.} By Corollary~\ref{cor:class}, an exact
+derivation of $1/(4\pi+2\sqrt3)$ must come from outside the Kirchhoff--Lagrange class:
+a new physical input (a quantization rule, a dissipation anomaly, an ensemble average
+with a scale set by the flow itself), or a different constant. Absent that, the
+recommendation to the program is the one the audit already gave, now with a theorem
+behind it: keep $\bd$ as a named, provisionally-anchored protocol parameter with exact
+algebra attached --- and stop narrating Kirchhoff stories for it.
+
+% ==================================================================
+\section{Conclusion}\label{sec:concl}
+
+The audit asked for the derivation of $\bd$ and offered to reconstruct it by symbolic
+enumeration, accepting only exact equality. The enumeration is done, and the answer is
+rigorous and negative: the class is empty (Theorem~\ref{thm:nogo}), the spectrum is
+algebraic (Section~\ref{sec:spectral}), the additive class holds only the definition
+itself (Section~\ref{sec:additive}). What survives is exactly the algebra of
+Section~\ref{sec:identities} and the convention of Section~\ref{sec:mechanism}: the
+protocol is an exact K41-similarity rescaling whose step is a declared turnover period,
+whose continuous limit is the identity, and whose Kolmogorov shift is $1-\bd^2$ ---
+real, closed-form, and $0.39\%$. The repository's Lean layer said all of this first;
+the prose now agrees with it.
+
+\begin{thebibliography}{9}\small
+
+\bibitem{kirchhoff1876} G.~Kirchhoff.
+\emph{Vorlesungen \"{u}ber mathematische Physik: Mechanik}. Teubner, Leipzig, 1876.
+
+\bibitem{groebli1877} W.~Gr\"obli.
+\emph{Specielle L\"osungen des Problems der drei K\"orper}. Dissertation, G\"ottingen, 1877.
+
+\bibitem{synge1949} J.~L. Synge. On the motion of three vortices.
+\emph{Canadian Journal of Mathematics}, 1:257, 1949.
+
+\bibitem{aref1979} H.~Aref. Motion of three vortices.
+\emph{Physics of Fluids}, 22:393--400, 1979.
+
+\bibitem{aref1983} H.~Aref. Integrable, chaotic, and turbulent vortex motion in
+two-dimensional flows. \emph{Annual Review of Fluid Mechanics}, 15:345--365, 1983.
+
+\bibitem{newton2001} P.~K. Newton. \emph{The \mbox{N}-Vortex Problem: Analytical Aspects}.
+Springer, New York, 2001.
+
+\bibitem{kolmogorov1941} A.~N. Kolmogorov. The local structure of turbulence in
+incompressible viscous fluid for very large Reynolds numbers.
+\emph{Doklady Akademii Nauk SSSR}, 30:301--305, 1941.
+
+\bibitem{lilly1967} D.~K. Lilly. The representation of small-scale turbulence in
+numerical simulation experiments. In \emph{Proc. IBM Scientific Computing Symposium on
+Environmental Sciences}, pages 195--210, 1967.
+
+\bibitem{sreenivasan1995} K.~R. Sreenivasan. On the universality of the Kolmogorov
+constant. \emph{Physics of Fluids}, 7:2778--2784, 1995.
+
+\bibitem{pope2000} S.~B. Pope. \emph{Turbulent Flows}. Cambridge University Press, 2000.
+
+\bibitem{lindemann1882} F.~Lindemann. \"{U}ber die Zahl $\pi$.
+\emph{Mathematische Annalen}, 20:213--225, 1882.
+
+\bibitem{repo} Repository artifacts: \texttt{verification/lean4/\{Foundation,BrakingForm,ProofChain\}.lean},
+\texttt{papers/src/main/main\_v2.tex}, \texttt{research\_col\_smar/README.md},
+\texttt{README.md} of \texttt{wild8highlander/navier-stokes-b}, and the JSON protocols
+bundled with this paper, 2026.
+
+\end{thebibliography}
+
+\end{document}

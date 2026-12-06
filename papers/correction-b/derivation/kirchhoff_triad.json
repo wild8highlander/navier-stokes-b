@@ -1,0 +1,62 @@
+{
+ "lagrange_relative_equilibrium_10_periods": {
+  "Gamma_total": 3.0,
+  "T_theory_one_period": 13.159472534785811,
+  "omega_theory": 0.477464829275686,
+  "omega_measured": 0.47746482927429473,
+  "omega_relative_residual": 2.913881605519678e-12,
+  "side_drift_over_run": 7.993605777301127e-14,
+  "H_drift": 3.3996595595197706e-14,
+  "I_drift": 1.4233059175694507e-13,
+  "P_drift": 5.22778311359917e-15,
+  "total_time": 131.59472534785812
+ },
+ "normalization_check": {
+  "Biot-Savart Omega = Gamma/(2 pi a^2)": 0.477464829275686,
+  "single-sum H with 1/(4 pi) yields": 0.238732414637843,
+  "ratio (defect)": 0.5,
+  "conclusion": "the single-sum Hamiltonian in main_v2.tex eq. (2) carries the double-sum coefficient 1/(4 pi); the correct single-sum coefficient is 1/(2 pi). As printed, the paper's Kirchhoff equations rotate the triad at HALF the physical Biot-Savart rate."
+ },
+ "protocol_step_artifact": {
+  "T_protocol_units": 1.0,
+  "note": "gamma_eff(dt) -> 0 as dt -> 0: the braking lives in the step, not in the continuous fluid (matches BrakingForm.lean).",
+  "steps": {
+   "dt = T/1": {
+    "omega_ratio_after_T": 0.9980523967307702,
+    "gamma_eff_measured": 0.001949502314602237,
+    "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 0.0019495023146022727
+   },
+   "dt = T/2": {
+    "omega_ratio_after_T": 0.9990261983653851,
+    "gamma_eff_measured": 0.0009742760874670189,
+    "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 0.0009742760874670368
+   },
+   "dt = T/8": {
+    "omega_ratio_after_T": 0.9997564977064918,
+    "gamma_eff_measured": 0.00024353194500526554,
+    "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 0.00024353194500543185
+   },
+   "dt = T/64": {
+    "omega_ratio_after_T": 0.9999695592742681,
+    "gamma_eff_measured": 3.044118906017821e-05,
+    "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 3.0441189058483236e-05
+   },
+   "dt = T/1024": {
+    "omega_ratio_after_T": 0.9999980974277951,
+    "gamma_eff_measured": 1.9025740147854426e-06,
+    "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 1.902574015684452e-06
+   }
+  },
+  "gamma_step_exact = -1/2 ln(1-b^2)": "0.0019495023146022726642643589896271923750268809305386"
+ },
+ "rk4_order_check": {
+  "case": "equilateral triad, phase error over 2 turnover periods",
+  "angle_errors_100_200_400": [
+   6.252545914797736e-06,
+   3.738204545911117e-07,
+   2.2838420044024588e-08
+  ],
+  "measured_order": 4.0640263294047045
+ },
+ "ok": true
+}

@@ -10,7 +10,7 @@
 [![Toolchain](https://img.shields.io/badge/Lean-v4.14.0-blue?style=flat-square&logo=leanlang)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.14.0-1C6E8C?style=flat-square)](https://github.com/leanprover-community/mathlib)
 [![Modules](https://img.shields.io/badge/NsbCore-12_modules-2B579A?style=flat-square)](#module-census)
-[![Theorems](https://img.shields.io/badge/249_theorems-2EA043?style=flat-square)](#module-census)
+[![Theorems](https://img.shields.io/badge/272_theorems-2EA043?style=flat-square)](#module-census)
 [![sorry](https://img.shields.io/badge/sorry-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![admit](https://img.shields.io/badge/admit-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![Project axioms](https://img.shields.io/badge/project_axioms-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
@@ -23,8 +23,8 @@
 Lean 4 is the formal tier of the verification framework: the structural
 facts behind the b-correction program are stated as named theorems and
 machine-checked against Mathlib. The package `NsbCore` (defined in
-[`lakefile.lean`](lakefile.lean)) is **twelve modules** carrying
-**249 kernel-checked theorems** (4862 lines of Lean); the trust base is
+[`lakefile.lean`](lakefile.lean)) is **thirteen modules** carrying
+**272 kernel-checked theorems** (5258 lines of Lean); the trust base is
 honest and enumerable — there are **no `sorry`s, no `admit`s and no
 project axioms** anywhere in the core, and the axiom dependencies of 85
 central theorems are printed in
@@ -38,7 +38,7 @@ were removed on 2026-11-07, together with the theorems that depended on
 them. What remains is exactly what the kernel checked.
 
 <p align="center"><b>
-<span title="verified">■</span> 249 theorems · 12 modules · 0 gaps · 85 axiom prints · 7 numeric replays · 22 figures
+<span title="verified">■</span> 272 theorems · 13 modules · 0 gaps · 91 axiom prints · 7 numeric replays · 22 figures
 </b></p>
 
 ---
@@ -55,7 +55,7 @@ them. What remains is exactly what the kernel checked.
 8. [Stability atlas](#stability-atlas) — the proved Thomson table, live
 9. [The trust base, mechanically](#the-trust-base-mechanically) — axiom audit
 10. [Module census](#module-census) — every file, counted
-11. [The twelve modules, with proofs](#the-twelve-modules-with-proofs) — spoilers with real Lean code
+11. [The thirteen modules, with proofs](#the-thirteen-modules-with-proofs) — spoilers with real Lean code
 12. [Testing and integrity](#testing-and-integrity) — the pytest + audit matrix
 13. [Repository map](#repository-map) — what lives where
 14. [FAQ](#faq)
@@ -65,7 +65,7 @@ them. What remains is exactly what the kernel checked.
 
 ## Architecture at a glance
 
-Real import graph of the twelve modules (as declared by the `import`
+Real import graph of the thirteen modules (as declared by the `import`
 lines; `Main.lean` is the `check` executable over the whole set):
 
 ```mermaid
@@ -74,6 +74,8 @@ flowchart TD
     Foundation["Foundation<br/>the constant b"]
     Basic["Basic (S1)<br/>rotation algebra"]
     BrakingForm["BrakingForm<br/>Braking2D · Protocol · VortexTube"]
+    CaptureCycle["CaptureCycle<br/>the capture-cycle derivation of b"]
+    CaptureCycle["CaptureCycle<br/>the capture-cycle derivation of b"]
     ProofChain["ProofChain (S2)<br/>α = √168/(2π)"]
     Soliton["Soliton (S4)<br/>KdV soliton, full proof"]
     KleinQuartic["KleinQuartic (S5)<br/>ln 168 / ln 7"]
@@ -89,6 +91,12 @@ flowchart TD
   Foundation --> Basic
   Foundation --> BrakingForm
   Basic --> BrakingForm
+  Foundation --> CaptureCycle
+  Basic --> CaptureCycle
+  BrakingForm --> CaptureCycle
+  Foundation --> CaptureCycle
+  Basic --> CaptureCycle
+  BrakingForm --> CaptureCycle
   Foundation --> ProofChain
   Foundation --> Soliton
   Foundation --> KleinQuartic
@@ -165,7 +173,7 @@ sequenceDiagram
 |---|---|---|---|
 | `lake build` | minutes (first run: Mathlib cache) | `Build completed successfully.` — all 12 modules + `Main` | kernel |
 | `lake env lean Tests/AxiomAudit.lean` | ~1 min | 85 axiom-dependency lines | trust base |
-| `lake exe check` | seconds | module banner + `Total formal theorems: 249` | counter |
+| `lake exe check` | seconds | module banner + `Total formal theorems: 272` | counter |
 | `make audit` (no toolchain) | seconds | static recount: theorem counts, imports, no-sorry | structure |
 | `python -m pytest verification/tests/ -v` | seconds–minutes | 13 PASS | everything above |
 | `make verify-repo` | minutes | groups A–E `[PASS]`, JSON verdict | the whole tree |
@@ -500,6 +508,8 @@ number the audit tool re-derives and [`Main.lean`](Main.lean) prints:
 | [`Foundation.lean`](Foundation.lean) | 2 | 28 | 0 | the constant `bCorrection = π/(4π² + 2π√3) = 1/(4π + 2√3)`: positivity and `b < 1` (namespace `Nsb`) |
 | [`Basic.lean` (S1)](Basic.lean) | 22 | 227 | 11 | `0.062 < b < 0.063`, `sin θ_b = b`, and the Rodrigues rotation algebra: `R_b` orthogonal, `det R_b = 1`, norm-preserving |
 | [`BrakingForm.lean`](BrakingForm.lean) | 47 | 659 | 59 | three namespaces: **`Braking2D`** — braking on Leray modes (div-free step, iterated superposition, energy bounds, the BKM factor); **`Protocol`** — the ODE form and the `γ_eff` limit theorems; **`VortexTube`** — tube identities, `sin θ_b` equals the Kirchhoff value |
+| [`CaptureCycle.lean`](CaptureCycle.lean) | 23 | 396 | 24 | ★ the capture-cycle derivation of b (Paper 2): path `2πR+√3R+2πR+√3R = (4π+2√3)R` and the braking share `b = R/P` for every radius (scale invariance); the topology table `b(r,c) = 1/(2πr+√3c)` with the uniqueness of the minimal cycle (2,2) via `Irrational (π/√3)`; `cos θ_b = √(1−b²)`, `γ_step = −½ln(1−b²)`, `T_cyc = (2+√3/π)T`, the decay law `Ω_n = Ω₀cosⁿθ_b`, the closed forms `ε_b/ε = cos³θ_b` and `k*_b/k* = (1−b²)^{3/8}`, `k*_b·η_b = k*·η` |
+| [`CaptureCycle.lean`](CaptureCycle.lean) | 23 | 396 | 24 | ★ the capture-cycle derivation of b (Paper 2): path `2πR+√3R+2πR+√3R = (4π+2√3)R` and the braking share `b = R/P` for every radius (scale invariance); the topology table `b(r,c) = 1/(2πr+√3c)` with the uniqueness of the minimal cycle (2,2) via `Irrational (π/√3)`; `cos θ_b = √(1−b²)`, `γ_step = −½ln(1−b²)`, `T_cyc = (2+√3/π)T`, the decay law `Ω_n = Ω₀cosⁿθ_b`, the closed forms `ε_b/ε = cos³θ_b` and `k*_b/k* = (1−b²)^{3/8}`, `k*_b·η_b = k*·η` |
 | [`ProofChain.lean` (S2)](ProofChain.lean) | 6 | 62 | 0 | `α = √168/(2π)`, `L_min = 2π/√168 = 1/α`, `γ = α·b·L_min = b`, analytic bounds `2 < α < 2.1`, `L_min < 1` |
 | [`Soliton.lean` (S4)](Soliton.lean) | 20 | 303 | 25 | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)`: full machine-checked proof that it solves `u_t + 6u·u_x + u_xxx = 0`; the Miura map remains open, stated openly |
 | [`KleinQuartic.lean` (S5)](KleinQuartic.lean) | 5 | 60 | 5 | the Klein polynomial `x³y + y³z + z³x`, box-counting dimension `ln 168/ln 7`, and `klein_bridge_implies_nse_regularity` |
@@ -510,7 +520,7 @@ number the audit tool re-derives and [`Main.lean`](Main.lean) prints:
 | [`Stability3D.lean`](Stability3D.lean) | 15 | 377 | 27 | the proved Thomson table (translations `±3i` ×2, phase `0`, size→`−6·phase`, shape `±3i`); ★ bifurcation detector at `(1,1,−1)`: `±√3`, exact identity `\|m(t)\|² = 12e^{2√3t}` |
 | [`Weak3D.lean` (S8)](Weak3D.lean) | 56 | 951 | 63 | ★ **the closure**: full pointwise 3D Navier–Stokes (`NSSol3D`); the braked screw wave is a smooth global solution; decay forced `γ = νk²`; drift forced `U = p·ω_L`; uniform vorticity integrability; weak-formulation machinery |
 
-| **Total** | **249** | **4862** | **289** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 249` |
+| **Total** | **272** | **5258** | **313** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 272` |
 
 Auxiliary files: [`Main.lean`](Main.lean) (the `check` executable — prints
 the module list and the theorem count, a count the pytest suite re-derives
@@ -520,7 +530,7 @@ axiom prints), and
 symbolic spot-check of the braking-form algebra.
 ---
 
-## The twelve modules, with proofs
+## The thirteen modules, with proofs
 
 Every file is a self-contained story: definitions first, then theorems,
 then the audit. Expand a module to see what it states, how the proof
@@ -652,6 +662,45 @@ theorem b_eq_kirchhoff_value : bCorrection = 1 / (4 * Real.pi + 2 * Real.sqrt 3)
 **Audit.** printed in `Tests/AxiomAudit.lean` (`vort_brakingIter_superpos`, `gammaEff_ratio_tendsto`, `b_eq_kirchhoff_value`); `braking_symbolic_check.py` spot-checks the same algebra symbolically without Lean.
 
 </details>
+<details>
+<summary><b>The capture-cycle derivation of b (Paper 2)</b> — <code>CaptureCycle.lean</code> · 23 theorems · 396 lines · expand for definitions, statements and proofs</summary>
+
+
+The December-2026 capture-cycle construction, formalized. A particle caught in the strong trunk executes a closed cycle: revolution down `2πR`, collapse chord `√3R`, revolution up `2πR`, exit chord `√3R`. The chords are the sides of the equilateral triad inscribed in the orbit circle — `2R·sin(π/3) = √3·R` — so the full path is `(4π+2√3)·R` and the braking share is the chord fraction `b = R/P = 1/(4π+2√3)` for **every** radius: scale invariance, exactly what the audit asked for.
+
+
+**`b_eq_capture_share`** — the main theorem: the repository constant is the chord share of the capture cycle
+
+```lean
+theorem b_eq_capture_share {R : ℝ} (hR : 0 < R) :
+    bCorrection = R / cyclePath R := by
+```
+
+
+**`cycle_topo_unique`** — the constant selects the topology: among closed cycles with `r ≥ 1` revolutions and `c ≥ 1` chords, only the minimal cycle (2, 2) reproduces `b`. The proof reduces `2πr + √3c = 4π + 2√3` to `π/√3 = (2−c)/(2(r−2))` and finishes with `Irrational.ne_rat`; the input `Irrational (π/√3)` (Lindemann's corollary) is stated as an explicit hypothesis — the same honesty register as the physics axioms of Papers 1–2, since transcendence of π is not yet in Mathlib v4.14.
+
+```lean
+theorem cycle_topo_unique {r c : ℕ}
+    (hpi : Irrational (Real.pi / Real.sqrt 3))
+    (hr : 1 ≤ r) (hc : 1 ≤ c)
+    (h : cycleTopo r c = bCorrection) : r = 2 ∧ c = 2 := by
+```
+
+
+**`gammaStep_eq`** — the closed form of the per-cycle decrement at the declared convention "one protocol step = one capture cycle": `γ_step = −ln cos θ_b = −½·ln(1−b²)` (all fifty pinned digits re-derived by `capture_cycle_check.py`)
+
+```lean
+theorem gammaStep_eq : gammaStep = -(Real.log (1 - bCorrection ^ 2)) / 2 := by
+```
+
+
+**Proof engine.** the chord lemma `collapseChord_eq_sqrt3` reduces the geometry to `sin(π/3) = √3/2`; the protocol bridge reuses `Braking2D.vort_brakingIter` verbatim, so the decay law `Ω_n = Ω₀·cosⁿθ_b` on capture cycles is the already-proved step algebra with `φ = θ_b`. The honesty register of Paper 2 is mirrored in the module docstring: exact (all algebra), declared (one step = one cycle, uniform transit — `transitTime_eq`), hypothesis (the capture mechanism itself, P1–P4).
+
+
+**Audit.** the six central theorems are printed in `Tests/AxiomAudit.lean`; every numeric claim is re-derived at 80-digit precision by `capture_cycle_check.py` (`results/capture_cycle_lean.json`, 25/25).
+
+</details>
+
 <details>
 <summary><b>The analytic chain (S2)</b> — <code>ProofChain.lean</code> · 6 theorems · 62 lines · expand for definitions, statements and proofs</summary>
 
@@ -1244,7 +1293,7 @@ The build is deliberately strict — keep it that way:
   author = {wild8highlander and contributors},
   year   = {2026},
   url    = {https://github.com/wild8highlander/navier-stokes-b},
-  note   = {Lean 4 formal core: 249 theorems, 12 modules,
+  note   = {Lean 4 formal core: 272 theorems, 13 modules,
             trust base {propext, Quot.sound, Classical.choice}}
 }
 ```
@@ -1257,5 +1306,5 @@ Part of **navier-stokes-b**, license IPL-RP-1.0
 ([LICENSE.md](../../LICENSE.md)).
 
 <p align="center">
-  <em>Kernel-checked: 249 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
+  <em>Kernel-checked: 272 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
 </p>

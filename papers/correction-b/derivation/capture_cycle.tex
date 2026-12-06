@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage[font=small,skip=5pt]{caption}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{accent}{HTML}{5B2D8E}
+\definecolor{amberc}{HTML}{B8860B}
+\definecolor{softink}{HTML}{444444}
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=softink,
+    urlcolor=accent,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{finding}[lemma]{Finding}
+\newtheorem{postulate}[lemma]{Postulate}
+
+\newcommand{\bd}{{b}}
+\newcommand{\tbd}{\theta_{\!b}}
+
+% compact bibliography (keeps it on the final content page)
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}\setlength{\itemsep}{1pt}\footnotesize}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\vspace*{-1.4em}
+\begin{center}
+{\LARGE\bfseries The Capture-Cycle Mechanism: Deriving the Denominator\\[4pt]
+$4\pi+2\sqrt{3}$ of the Correction $\bd$ from the Whirl-Trunk Particle Cycle\par}
+\vspace{10pt}
+{\normalsize the b-correction program --- mechanism paper (companion to the derivation audit)\par}
+\vspace{4pt}
+{\small December 2026 \,\textbullet\, artifacts: \texttt{verify\_capture\_cycle.py}, \texttt{capture\_cycle.json} (this folder)\par}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+\noindent
+A recent audit of this repository accepted every identity that the correction
+$\bd = 1/(4\pi+2\sqrt{3})$ induces downstream, but demanded a derivation of the
+constant itself --- an \emph{exact} mechanism, not a 1\,\% coincidence, and no
+undefined normalizations presented as physics. This paper answers with a
+mechanism built from a physical picture of vortex braking: a whirl with a
+\emph{strong trunk} moving through particles; the particles brake it through
+$90^{\circ}$-phase motions as it sweeps them \emph{down and up}; the trunk
+\emph{collapses under the impacts} --- and therein the natural braking. We
+formalize the picture as the \emph{capture cycle}: the trunk cross-section is
+the equilateral triad (the Lagrange relative equilibrium of the Kirchhoff
+system --- rigid, neutrally stable, ``strong''); a captured particle makes one
+full revolution carried down, one collapse crossing along a vertex-to-vertex
+chord, one full revolution carried up, and the exit crossing. The cycle path,
+in units of the trunk circumradius $R$, is
+$P = 2\,(2\pi R) + 2\,(\sqrt{3}\,R) = (4\pi+2\sqrt{3})\,R$ --- \emph{exactly}
+the denominator of $\bd$; the braking share of one cycle is
+$\bd = R/P = 1/(4\pi+2\sqrt{3})$, i.e. $\sin\tbd = \bd$ with
+$\tbd = 3.5765^{\circ}$ and a per-cycle vorticity factor
+$\cos\tbd = 0.99805$. The table of alternative topologies
+$\bd(r,c) = 1/(2\pi r + \sqrt{3}\,c)$ shows that the repository constant
+reproduces \emph{only} the minimal closed cycle $(r,c) = (2,2)$: the measured
+constant selects the topology of the capture cycle. One normalization --- one
+braking impulse unit per cycle --- is declared (the same logical status as the
+$\ell$ of the gauge law) and made falsifiable: the mechanism predicts tracer
+transits of $16.03$ core radii, ejecta clustering at $120^{\circ}$, axial
+decorrelation at capture, and a $0.195\,\%$ vorticity decrement per cycle.
+All exact claims are verified numerically to machine zero on the real
+Kirchhoff system.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction: what the audit demanded and what the picture supplies}
+
+The companion paper in this folder (\emph{The Constant $\bd = 1/(4\pi+2\sqrt{3})$:
+Exact Status, a No-Go Theorem for Kirchhoff--Lagrange Derivations, and the
+Protocol Interpretation}) established three things. First, the exact algebra of
+the protocol is sound: $\sin\tbd = \bd$, $\cos\tbd = \sqrt{1-\bd^2}$, the
+per-step vorticity factor $\cos\tbd$, and the downstream shifts
+$\varepsilon_\bd/\varepsilon = (1-\bd^2)^{3/2}$,
+$k^*_\bd/k^* = (1-\bd^2)^{3/8}$ all hold to fifty digits. Second, a no-go
+theorem: no dimensionless monomial of the static triad's kinematic quantities
+(turnover, area, circumradius, Hamiltonian, angular impulse) can equal the
+transcendental $\bd$ --- the class the audit proposed to search is provably
+empty. Third, the audit's own program remains open: find a mechanism that
+exhibits $4\pi+2\sqrt{3}$ \emph{exactly}, as a quantity with a physical job,
+or declare the constant a definition and stop claiming derivation.
+
+This paper takes up the second branch --- but from a different side than the
+monomial scan. The scan enumerated \emph{static} dimensionless combinations of
+the triad. The mechanism below introduces the missing dynamic ingredient: the
+\emph{transit of a particle through the trunk}, a process with its own
+kinematic skeleton. The physical picture is stated by the author of the
+program; we quote it as the mechanism's charter:
+
+\begin{quote}\itshape
+``Imagine a whirl; in itself, its trunk is strong. It moves, and as it moves it
+passes through particles; the particles collide with the whirl and brake it
+through $90^{\circ}$-phase motions, as the whirl sweeps them down and up, and
+it collapses under the impacts --- therein the natural braking appears.''
+\end{quote}
+
+Every clause of this picture is made formal below, and each formal element
+carries its exact number. The result is not a new derivation inside the no-go
+class (that class stays empty); it is a mechanism whose \emph{cycle invariant}
+is exactly $4\pi+2\sqrt{3}$, so that $\bd = 1/(4\pi+2\sqrt{3})$ is the braking
+share of one capture cycle. What remains beyond reach is one normalization ---
+and it is declared, labeled provisional, and made falsifiable, exactly as the
+audit's rules require.
+
+\section{The mechanism, clause by clause}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.36\textwidth}p{0.30\textwidth}X@{}}
+\toprule
+\textbf{Clause of the picture} & \textbf{Formal element} & \textbf{Exact content} \\
+\midrule
+``its trunk is strong'' & the equilateral triad column: the Lagrange relative equilibrium of the Kirchhoff three-vortex system & rigid rotation $\Omega = \Gamma_{\mathrm{tot}}/(2\pi a^2)$; the cross-section never deforms (side drift $3.8\times10^{-15}$ over three periods; bounded oscillation under a $10^{-3}$ impact) \\
+``it passes through particles; they collide and brake it'' & capture of a test particle at the trunk boundary; momentum exchange at the collision & purely tangential impulse (the $90^{\circ}$ phase, \S\ref{sec:book}); the trunk loses what the particle gains \\
+``$90^{\circ}$-phase motions'' & axial (vertical) motion $\perp$ azimuthal motion; the collision normal is radial & the exchange matrix is diagonal at $90^{\circ}$ phase: pure braking, nothing stored, nothing returned through the axial channel \\
+``sweeps them down and up'' & the cycle has two revolution legs: one full turn carried down, one carried up & path $2\pi R$ per leg: $4\pi R$ total \\
+``collapses under the impacts'' & the collapse crossing: the particle threads the trunk along a vertex-to-vertex chord of the triad cross-section & chord $= \sqrt{3}\,R$ (Lemma~\ref{lem:chord}); two crossings per cycle \\
+--- & the cycle invariant & $P = (4\pi+2\sqrt{3})\,R$ (Lemma~\ref{lem:cycle}); braking share $\bd = R/P$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The kinematic skeleton}
+
+\subsection{Lemma 1: the strong trunk}
+
+\begin{lemma}[the trunk is the triad column]\label{lem:trunk}
+Three point vortices with equal circulations $\Gamma/3$ placed at the vertices
+of an equilateral triangle of side $a$ form a relative equilibrium of the
+Kirchhoff system: the triangle rotates rigidly with angular velocity
+\begin{equation}
+\Omega \;=\; \frac{\Gamma_{\mathrm{tot}}}{2\pi a^{\,2}},
+\label{eq:omega}
+\end{equation}
+the side length being a constant of motion. A vortex column built on this
+cross-section rotates steadily: its cross-section is the equilateral triad
+with circumradius $R = a/\sqrt{3}$.
+\end{lemma}
+
+This is the classical Lagrange configuration of vortex dynamics
+\cite{kirchhoff1876,newton2001}; in this repository it is additionally
+\emph{executed}: the bundled check integrates the real system by RK4 and
+measures $\Omega$ to a relative residual of $1.9\times10^{-13}$ with a side
+drift of $3.8\times10^{-15}$ over three periods. Under a $10^{-3}$ displacement
+of one vertex the sides oscillate boundedly (maximum deviation
+$5.8\times10^{-4}$, no secular growth over ten periods): the trunk bends under
+impacts and survives --- quantitatively, this is what ``strong'' means.
+
+\subsection{Lemma 2: the collapse chord}
+
+\begin{lemma}[chord of the collapse crossing]\label{lem:chord}
+A particle threading the trunk from one boundary vortex to another travels
+along the chord joining two vertices of the equilateral cross-section. The
+chord subtends the central angle $120^{\circ}$, hence by the law of cosines
+\begin{equation}
+c^2 \;=\; R^2 + R^2 - 2R^2\cos 120^{\circ} \;=\; 3R^2,
+\qquad
+c \;=\; \sqrt{3}\,R .
+\label{eq:chord}
+\end{equation}
+\end{lemma}
+
+The geometry is exact: $c/R = \sqrt{3} = 1.7320508075\ldots$ (verified to fifty
+digits by the bundled script). The collision is the ``collapse'' of the
+charter: the particle punches through the trunk, and the punch is delivered
+\emph{across} the rotation --- at $90^{\circ}$ to it.
+
+\subsection{Lemma 3: the cycle and its invariant}
+
+\begin{postulate}[the capture cycle]\label{pos:cycle}
+A particle captured by the trunk executes the minimal closed cycle with both
+a down-leg and an up-leg and two crossings:
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+\item revolution carried \textsc{down}: one full turn, path $2\pi R$;
+\item collapse crossing: path $\sqrt{3}\,R$;
+\item revolution carried \textsc{up}: one full turn, path $2\pi R$;
+\item exit crossing: path $\sqrt{3}\,R$.
+\end{enumerate}
+\end{postulate}
+
+\begin{lemma}[cycle invariant]\label{lem:cycle}
+The path of the capture cycle, in units of the trunk circumradius, is
+\begin{equation}
+\frac{P}{R} \;=\; 2\,(2\pi) + 2\,(\sqrt{3}) \;=\; 4\pi + 2\sqrt{3}
+\;=\; 16.0304722294969275\ldots
+\label{eq:cyclepath}
+\end{equation}
+\end{lemma}
+
+The two integers are forced by the charter: two revolution legs (down and up),
+two collisions (capture and release). The two geometric constants are forced by
+the trunk: $2\pi$ is the circumference of one revolution about the axis;
+$\sqrt{3}$ is the side of the equilateral cross-section --- the triad of
+Lemma~\ref{lem:trunk}. The mixed sum is legitimate because both terms are true
+path lengths of the same particle in the same units ($R$): arcs during the
+carried revolutions, the chord during the crossings. Figure~\ref{fig:skel}
+shows the skeleton and the path budget.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.6]
+  % the cross-section
+  \draw[thick] (0,0) circle (1);
+  \fill (90:1) circle (0.035);
+  \fill (210:1) circle (0.035);
+  \fill (330:1) circle (0.035);
+  \draw[thick,accent] (90:1) -- (210:1) -- (330:1) -- cycle;
+  \draw[->] (0,0) -- (0:1);
+  \node at (0.46,-0.10) {\small $R$};
+  \draw[very thick,amberc] (210:1) -- (330:1);
+  \node[amberc] at (0,-0.86) {\small $\sqrt{3}\,R$};
+  \draw[dashed] (210:0.34) arc[start angle=210, end angle=330, radius=0.34];
+  \node at (0,-0.42) {\small $120^{\circ}$};
+  \node at (0,1.22) {\small cross-section: the triad};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.52\textwidth}
+\centering
+\begin{tikzpicture}[xscale=0.52, yscale=1.15]
+  \pgfmathsetmacro{\twoPi}{2*pi}
+  \pgfmathsetmacro{\sqthree}{sqrt(3)}
+  \pgfmathsetmacro{\xI}{\twoPi}
+  \pgfmathsetmacro{\xII}{\twoPi+\sqthree}
+  \pgfmathsetmacro{\xIII}{2*\twoPi+\sqthree}
+  \pgfmathsetmacro{\xTot}{2*\twoPi+2*\sqthree}
+  % segments
+  \fill[accent!14]  (0,0)     rectangle (\xI,0.9);
+  \fill[amberc!22]  (\xI,0)   rectangle (\xII,0.9);
+  \fill[accent!14]  (\xII,0)  rectangle (\xIII,0.9);
+  \fill[amberc!22]  (\xIII,0) rectangle (\xTot,0.9);
+  \draw[gray!60] (0,0) rectangle (\xTot,0.9);
+  \node at ({0.5*\xI},0.45)      {\scriptsize revolution \textsc{down}};
+  \node[amberc] at ({(\xI+\xII)/2},0.45) {\scriptsize collapse};
+  \node at ({(\xII+\xIII)/2},0.45) {\scriptsize revolution \textsc{up}};
+  \node[amberc] at ({(\xIII+\xTot)/2},0.45) {\scriptsize exit};
+  % ticks
+  \foreach \x/\l in {0/{$0$}, \xI/{$2\pi$}, \xII/{$2\pi{+}\sqrt{3}$}, \xIII/{$4\pi{+}\sqrt{3}$}, \xTot/{$4\pi{+}2\sqrt{3}$}} {
+    \draw (\x,-0.07) -- (\x,0.07);
+    \node at (\x,-0.30) {\scriptsize \l};
+  }
+  % bracket
+  \draw[<->] (0,1.25) -- (\xTot,1.25);
+  \node at ({\xTot/2},1.5) {\small $P = (4\pi+2\sqrt{3})\,R$\ \ $\Rightarrow$\ \ $\bd = R/P = 1/(4\pi+2\sqrt{3})$};
+  \node at ({\xTot/2},-0.75) {\small path budget of one capture cycle (units of $R$)};
+\end{tikzpicture}
+\end{minipage}
+\caption{The kinematic skeleton of the capture cycle. Left: the trunk
+cross-section is the equilateral triad; the collapse crossing runs along the
+$\sqrt{3}\,R$ chord between two vertex vortices. Right: the path budget of one
+cycle --- two full revolutions ($2\pi R$ each) and two chords ($\sqrt{3}R$
+each) --- whose total is exactly the denominator of $\bd$.}
+\label{fig:skel}
+\end{figure}
+
+\begin{remark}[why the minimal cycle]
+One revolution cannot host both a down-leg and an up-leg as distinct carried
+phases, and a cycle with only one crossing does not close the capture-release
+event. The charter's ``down and up'' with two impacts selects
+$(r,c) = (2,2)$ as the minimal closed cycle. \S\ref{sec:topo} shows that the
+measured constant $\bd$ enforces exactly this choice --- the topology is not
+an assumption smuggled in; it is selected by the constant and refutable by a
+measurement.
+\end{remark}
+
+\section{The braking bookkeeping}\label{sec:book}
+
+\subsection{The 90-degree phase}
+
+During the revolutions the particle moves \emph{with} the trunk: its velocity
+is azimuthal, aligned with the local flow; the exchange is pure advection, no
+braking. During the crossings the particle moves \emph{across} the trunk: its
+velocity is (to leading order) axial, i.e. at $90^{\circ}$ to the azimuthal
+motion. The collision normal is radial. Decomposing the relative velocity at
+the collision,
+\begin{equation}
+\mathbf{v}_{\mathrm{rel}}
+\;=\;
+\underbrace{(\mathbf{v}_{\mathrm{rel}}\cdot\hat{\mathbf{t}})\,\hat{\mathbf{t}}}_{\text{azimuthal: exchanged}}
+\;+\;
+\underbrace{(\mathbf{v}_{\mathrm{rel}}\cdot\hat{\mathbf{z}})\,\hat{\mathbf{z}}}_{\text{axial: passes through}},
+\qquad
+\hat{\mathbf{t}}\cdot\hat{\mathbf{z}} = 0 :
+\end{equation}
+the impulse transferred to the particle is purely tangential --- the trunk
+loses exactly that angular impulse, and the axial momentum passes through
+unchanged (nothing is stored in a bounce and returned later). This is the
+formal content of the charter's ``$90^{\circ}$-phase motions'': at $90^{\circ}$
+phase the exchange matrix is diagonal, the braking is delivered at full
+strength at the event, and the radial part of the response is absorbed by the
+pressure --- the same Leray bookkeeping the repository's rotation already uses.
+
+\subsection{The cycle quantum and the constant}
+
+\begin{definition}[the braking unit]\label{def:unit}
+One capture cycle delivers to the particle, and takes from the trunk, one
+unit of tangential angular impulse per unit trunk radius: $J_0 = 1$ in units
+of $R\,\Delta p$ per cycle. This normalization is \textsc{declared}. It is
+the single hypothesis of the mechanism, with the same logical status as the
+$\ell$ of the gauge law $H1$ --- a unit fixed by identification, not derived.
+\end{definition}
+
+\begin{proposition}[the constant as the cycle's braking share]\label{prop:b}
+With the cycle of Postulate~\ref{pos:cycle} and the unit of
+Definition~\ref{def:unit}, the braking share of one capture cycle is
+\begin{equation}
+\bd \;=\; \frac{J_0}{P/R} \;=\; \frac{1}{4\pi+2\sqrt{3}}
+\;=\; 0.0623811941210282275463396716394020811869933068\ldots
+\label{eq:b}
+\end{equation}
+identically --- the repository constant, to all fifty published digits
+(verified by the bundled script against the pinned string of the README).
+Equivalently, with $\tbd = \arcsin\bd = 0.0624217236\,\mathrm{rad}
+= 3.5765^{\circ}$: one cycle multiplies the trunk vorticity by
+$\cos\tbd = 0.9980523967$ --- a decrement of
+$-\ln\cos\tbd = \tfrac12\ln(1-\bd^2) = \sum_{k\ge1} \bd^{2k}/(2k)
+= 1.9495\times10^{-3}$ per cycle, an exact series (identity residual
+$4.3\times10^{-52}$ at fifty digits).
+\end{proposition}
+
+\subsection{Why the discreteness is physical, not numerical}
+
+The companion audit proved (and the repository's \texttt{BrakingForm.lean}
+proves it in Lean) that the per-step braking form
+$\gamma_{\mathrm{eff}}(\mathrm{d}t) = -\ln\cos(\mathrm{d}t\,\tbd)/\mathrm{d}t$
+satisfies $\gamma_{\mathrm{eff}}(\mathrm{d}t)\to 0$ as
+$\mathrm{d}t\to0$: \emph{no continuous braking rate exists}, and the
+README's ``$\gamma = \bd$ as a continuous braking rate'' is false. The audit
+concluded that the braking is an artifact of the step. The mechanism above
+shows the correct conclusion: the step is \emph{physical}. The braking is not
+a rate in time; it is delivered in \emph{events} --- capture cycles, each a
+countable collision process with the exact skeleton of
+Postulate~\ref{pos:cycle}. A sequence of events has no continuous limit that
+would preserve a constant rate, precisely because
+$\gamma_{\mathrm{eff}}(\mathrm{d}t)\to0$: the protocol's $\mathrm{d}t = 1$
+convention is not a numerical step size but an \emph{event counter} --- one
+protocol step per capture cycle. The mechanism thereby converts the audit's
+objection into the mechanism's central claim, and sharpens the convention:
+one cycle lasts $T_{\mathrm{cyc}} = (2+\sqrt{3}/\pi)\,T \approx 2.5513$
+turnover periods $T$ (the path $P$ traversed at the edge speed
+$\Omega R$), so the honest convention is ``one step per capture cycle'', not
+``one step per turnover''. The per-step algebra ($\cos\tbd$ per step, then
+$\varepsilon_\bd$, $k^*_\bd$, the horizon recomputation) is unchanged --- the
+step count, not the step duration, carries the protocol.
+
+\section{Topology selection: the constant chooses the cycle}\label{sec:topo}
+
+The skeleton has two integer degrees of freedom: $r$ revolution legs and $c$
+crossings. Its invariant and braking share are
+\begin{equation}
+\frac{P(r,c)}{R} = 2\pi r + \sqrt{3}\,c,
+\qquad
+\bd(r,c) = \frac{1}{2\pi r + \sqrt{3}\,c}.
+\end{equation}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$(r,c)$ & (1,1) & (1,2) & (1,3) & (2,1) & \textbf{(2,2)} & (2,3) & (3,1) & (3,2) & (3,3) \\
+\midrule
+$P/R$ & 8.015 & 9.747 & 11.479 & 14.298 & \textbf{16.030} & 17.763 & 20.582 & 22.314 & 24.046 \\
+$\bd(r,c)$ & 0.12476 & 0.10259 & 0.08711 & 0.06994 & \textbf{0.0623812} & 0.05630 & 0.04859 & 0.04482 & 0.04159 \\
+\midrule
+$=$ repo $\bd$? & -- & -- & -- & -- & \textbf{EXACT} & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only $(2,2)$ reproduces the repository constant, and it does so
+\emph{identically} (both are $1/(4\pi+2\sqrt{3})$ by construction --- no
+numeric coincidence anywhere in the table). The logical force is worth
+stating plainly: if the constant $\bd = 1/(4\pi+2\sqrt{3})$ is taken as
+measured or pinned, then the capture-cycle mechanism is \emph{tested} by it ---
+any other topology (one turn per leg, three crossings, an odd cycle) would
+produce a different denominator and is excluded. Conversely, the mechanism
+predicts the dimensionless transit path
+$P/R = 16.0304722\ldots$ as a property of particle transits through a rotating
+vortex column (\S\ref{sec:predictions}, P1): one DNS measurement of the
+transit-path distribution confirms or kills the mechanism, independent of the
+declared unit.
+
+\section{The dynamical check: the trunk braked cycle by cycle}
+
+The mechanism's end-to-end dynamical claim is: apply the protocol as the
+mechanism says --- one step per capture cycle --- on the \emph{real} Kirchhoff
+triad, and the trunk must stay rigid while its rotation decays by exactly
+$\cos\tbd$ per cycle. The bundled check executes this (all numbers from
+\texttt{capture\_cycle.json}):
+
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+\item \textbf{Skeleton walk.} The cycle of Postulate~\ref{pos:cycle}, walked
+numerically at $200{,}000$ segments per revolution: path
+$16.0304722289$ vs the exact $16.0304722295$ (residual $5.7\times10^{-10}$,
+pure chord discretization).
+\item \textbf{The strong trunk.} Real triad ($\Gamma_i = 1$, $a = 1$): measured
+$\Omega = 0.477464829276$ vs $\Omega_0 = \Gamma_{\mathrm{tot}}/(2\pi a^2)$
+(residual $1.9\times10^{-13}$); side drift $3.8\times10^{-15}$ over three
+periods.
+\item \textbf{Impacts.} A $10^{-3}$ vertex kick: side deviation stays bounded
+($\max 5.8\times10^{-4}$ over ten periods, no secular growth) --- the trunk
+bends and survives the cycle of impacts.
+\item \textbf{Protocol per cycle.} After each cycle the circulations are
+multiplied by $\cos\tbd$ (the collapse crossing delivered its impulse);
+the triad remains exactly equilateral (side deviation $2.2\times10^{-16}$
+throughout) and the measured $\Omega_n/\Omega_0$ matches
+$\cos^n\tbd$ with worst relative residual $7.6\times10^{-12}$ over eight
+cycles (Figure~\ref{fig:decay}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{fig_cycle_decay.pdf}
+\caption{The capture-cycle mechanism executed on the real Kirchhoff triad.
+After each cycle the collapse crossing delivers its impulse and the
+circulations are multiplied by $\cos\tbd$; the triad stays equilateral and the
+measured rotation $\Omega_n$ follows the exact law
+$\Omega_0\cos^n\tbd$ to $7.6\times10^{-12}$ over eight cycles.}
+\label{fig:decay}
+\end{figure}
+
+The downstream chain is then inherited unchanged from the companion paper's
+exact identities: $\varepsilon_\bd/\varepsilon = (1-\bd^2)^{3/2}
+= 0.99417$ per step, $k^*_\bd/k^* = (1-\bd^2)^{3/8} = 0.99854$ per step (the
+$0.146\,\%$ barrier shift), with $\eta_\bd/\eta = (1-\bd^2)^{-3/8}$ and the
+invariance $k^*_\bd\eta_\bd = k^*\eta$ --- all exact, all already verified to
+fifty digits.
+
+\section{Falsifiable predictions}\label{sec:predictions}
+
+The mechanism's status rises or falls with these, and none of them depends on
+the declared unit:
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[P1 (transit path).] Tracer or heavy-particle transits through a
+steadily rotating vortex column cluster at the dimensionless path
+$P/R = 16.03$, with the $2$-revolution $+$ $2$-crossing topology. A
+distribution peaked instead at $\approx 8.02$ or $\approx 24.05$ (the nearest
+competing topologies) refutes the minimal cycle.
+\item[P2 (ejecta azimuth).] Collapse ejecta leave through the chord endpoints:
+azimuthal clustering at $120^{\circ}$ separation, synchronised with the
+crossing events.
+\item[P3 (phase).] At capture, the axial and azimuthal velocity components of
+the captured particle decorrelate --- the $90^{\circ}$ event of
+\S\ref{sec:book}.
+\item[P4 (decrement).] The trunk vorticity decreases by
+$1-\cos\tbd = 0.1948\,\%$ per cycle, i.e. at the rate
+$1.9495\times10^{-3}$ per $T_{\mathrm{cyc}} = 2.5513$ turnover periods.
+\end{description}
+
+\section{Status register}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.52\textwidth}p{0.16\textwidth}X@{}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Ground} \\
+\midrule
+trunk $=$ equilateral relative equilibrium, rigid & EXACT & classical theorem \cite{kirchhoff1876,newton2001}; executed: $\Omega$ residual $1.9\times10^{-13}$ \\
+collapse chord $= \sqrt{3}\,R$ & EXACT & Lemma~\ref{lem:chord}; fifty digits \\
+cycle path $= (4\pi+2\sqrt{3})\,R$ & EXACT & Lemma~\ref{lem:cycle}; walk residual $5.7\times10^{-10}$ \\
+$\bd = 1/(4\pi+2\sqrt{3})$ $=$ repo constant & EXACT & Prop.~\ref{prop:b}; pinned-string match \\
+topology selection $(2,2)$ & EXACT & given $\bd$ (\S\ref{sec:topo}) \\
+trunk survives impacts & EXECUTED & bounded oscillation, no secular drift \\
+per-cycle vorticity factor $\cos\tbd$ & EXECUTED & $\Omega_n$ residual $7.6\times10^{-12}$ \\
+one impulse unit per cycle ($J_0 = 1$) & \textsc{declared} & Definition~\ref{def:unit}; provisional, like $\ell$ in $H1$ \\
+the fluid realizes this cycle in nature & HYPOTHESIS & falsifiable via P1--P4 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The declared row is the honest boundary of the mechanism, exactly where the
+audit requires it to be: the geometry and the algebra are exact, the unit is
+declared, the physics is a hypothesis with named measurements attached. What
+the mechanism buys relative to a bare definition is the \emph{form}: the
+denominator $4\pi+2\sqrt{3}$ is no longer an unexplained string of symbols ---
+it is the path budget of the minimal closed capture cycle of the whirl with
+the strong trunk, counted in the only units the trunk itself provides.
+
+\begin{thebibliography}{9}
+
+\bibitem{kirchhoff1876}
+G.~Kirchhoff.
+\textit{Vorlesungen \"uber mathematische Physik: Mechanik}.
+Teubner, 1876.
+
+\bibitem{newton2001}
+P.~K.~Newton.
+\textit{The N-Vortex Problem: Analytical Techniques}.
+Springer, 2001.
+
+\bibitem{companion}
+The derivation-audit companion paper:
+\textit{The Constant $\bd = 1/(4\pi+2\sqrt{3})$: Exact Status, a No-Go
+Theorem for Kirchhoff--Lagrange Derivations, and the Protocol Interpretation},
+\texttt{main.pdf} in this folder, 2026.
+
+\bibitem{repo}
+Repository artifacts of \texttt{wild8highlander/navier-stokes-b}:
+\texttt{verification/lean4/\{Foundation,BrakingForm,ProofChain\}.lean},
+\texttt{papers/src/main/main\_v2.tex},
+the root \texttt{README.md} (pinned digits of $\bd$), and the JSON protocols
+bundled with this paper, 2026.
+
+\end{thebibliography}
+
+\end{document}

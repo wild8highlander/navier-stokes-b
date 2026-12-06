@@ -8,7 +8,7 @@ go one level deeper.
 
 | Document | What it covers |
 |---|---|
-| [`MODULES.md`](MODULES.md) | A guided tour of **every** Lean file: purpose, key definitions, the full theorem inventory (249 theorems), and how each module participates in the audit chain. |
+| [`MODULES.md`](MODULES.md) | A guided tour of **every** Lean file: purpose, key definitions, the full theorem inventory (272 theorems), and how each module participates in the audit chain. |
 | [`3D_CLOSURE.md`](3D_CLOSURE.md) | The mathematical narrative of the 3D program: the gap that was explicitly marked in the code and README, the new mathematics that closes it (Chaplygin screw gauge → Lagrange screw → forced decay → full 3D Navier–Stokes solution), and the exact boundary between what is machine-checked and what remains open. |
 
 Both documents reference only names that the kernel actually checked —

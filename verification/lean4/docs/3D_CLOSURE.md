@@ -212,7 +212,7 @@ question keeps its honest "open" label.
 
 ```bash
 cd verification/lean4
-lake build                              # 12 modules, 249 theorems, 0 sorry
+lake build                              # 13 modules, 272 theorems, 0 sorry
 lake env lean Tests/AxiomAudit.lean     # 85 axiom prints, all clean
 python3 ../../verification/tests/test_lean_core.py   # static + dynamic audit
 ```
