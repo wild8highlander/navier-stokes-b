@@ -123,6 +123,22 @@
   "max side deviation over the run": 2.220446049250313e-16,
   "status": "the triad stays equilateral while Omega decays by exactly cos(theta_b) per capture cycle: the mechanism reproduces the protocol dynamics"
  },
+ "time_conventions": {
+  "per_cycle": {
+   "step": "one capture cycle T_cyc = (2+sqrt(3)/pi) T ≈ 2.5513 revolutions",
+   "vorticity factor": "0.99805239673077013922986386661311573465686579183884",
+   "decrement": "0.0019476032692298607701361333868842653431342081611643",
+   "gamma": "0.0019495023146022726642643589896271923750268809305391"
+  },
+  "per_revolution": {
+   "step": "one turnover period T",
+   "vorticity factor cos^(1/(2+sqrt(3)/pi)) theta_b": "0.99923617935413086866069771273368897164778842088478",
+   "decrement": "0.00076382064586913133930228726631102835221157911522442",
+   "gamma": "0.00076411250548705759259538282809968011469181922921313",
+   "e_folding_time_revolutions": "1308.707805223766004165741738"
+  },
+  "note": "the two conventions are exact conversions of each other; the spectral ratios eps_b/eps = cos^3 theta_b and k*_b/k* = cos^(3/4) theta_b attach to the CYCLE; per revolution read cos^(3/(2+sqrt(3)/pi)) theta_b and cos^((3/4)/(2+sqrt(3)/pi)) theta_b"
+ },
  "predictions": {
   "P1_transit_path": "tracer/heavy-particle transits through a vortex column cluster at P~ = 4 pi + 2 sqrt(3) = 16.03 core radii, topology 2 revolutions + 2 crossings",
   "P2_ejecta_azimuth": "collapse ejecta cluster at the chord endpoints: 120 deg azimuthal separation",

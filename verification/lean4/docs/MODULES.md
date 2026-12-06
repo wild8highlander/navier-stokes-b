@@ -102,33 +102,54 @@ Three namespaces; this is the largest 2D module.
   `moment_nonpos`, `b_eq_kirchhoff_value` (`sin θ_b` equals the
   Kirchhoff vortex-tube value), `ode_solution`, `gammaOfSlip_pos`.
 
-## 4. `CaptureCycle.lean` — the capture-cycle derivation of b (23 theorems)
+## 4. `CaptureCycle.lean` — the capture-cycle derivation of b (48 theorems, 20 definitions)
 
-Formalization of Paper 2 (`papers/correction-b/derivation/capture_cycle.tex`).
+Formalization of Paper 2 (`papers/correction-b/derivation/capture_cycle.tex`);
+revised after the December-2026 audit review — see `docs/AUDIT_FIXES.md`.
 The geometry: `revolutionArc R = 2πR`, `collapseChord R = 2R·sin(π/3) = √3R`
-(the side of the equilateral triad), `cyclePath R = (4π+2√3)·R`; the braking
-share `R / cyclePath R = 1/(4π+2√3) = bCorrection` for every radius —
-`b_eq_capture_share` is the main theorem, `braking_share_scale_invariant`
-is its scale-free form, and `sin_θ_b_eq_capture_share` gives the protocol
-angle its geometric meaning (`sin θ_b` = the chord share).
+(the side of the equilateral triad), `cyclePath R = (4π+2√3)·R`; the constant
+is the **radius share** `R / cyclePath R = 1/(4π+2√3) = bCorrection` (one
+radius of path per cycle) for every radius — `b_eq_capture_share` is the
+main theorem, `braking_share_scale_invariant` is its scale-free form, and
+`sin_θ_b_eq_capture_share` gives the protocol angle its geometric meaning
+(`sin θ_b` = the radius share R/P: the angle subtended by the radius against
+the full cycle path). The chord share is a DIFFERENT number:
+`chordShare_eq` pins `2√3/(4π+2√3) = 0.21609 = 2√3·b`, and
+`chordShare_ne_b` proves it is not the constant.
 
+* complex plane (§8): `triadRotation` (`ω = e^{2iπ/3}`, `|ω| = 1`),
+  `complexChord_modulus` (`|R(ω−1)| = √3·R` — the chord built from the
+  radius by the rotation alone), `brakingUnit_eq_radius_vector`
+  (`cos θ_b + i·sin θ_b = (√(P²−R²)+iR)/P`, Im = R/P),
+  `decrement_eq_radius_shortfall` (`1 − cos θ_b = (P−√(P²−R²))/P`);
 * topology: `cycleTopo r c = 1/(2πr+√3c)`; `cycleTopo_two_two` matches the
-  constant, and `cycle_topo_unique` shows the minimal cycle (2,2) is the only
-  one — via the explicit hypothesis `Irrational (π/√3)` (Lindemann's
-  corollary; transcendence of π is not in Mathlib v4.14);
+  constant, and `cycle_topo_unique` proves uniqueness of the DECOMPOSITION —
+  via the explicit hypothesis `Irrational (π²)` (**Legendre, 1794**;
+  `irrational_pi_div_sqrt_three_of_irrational_pi_sq` derives
+  `Irrational (π/√3)` from it; transcendence of π is NOT needed);
+  the (2,2) identification itself is the post-factum physical input;
 * protocol link: `cos_θ_b_eq_sqrt_one_sub_b_sq` (`cos θ_b = √(1−b²)`),
   `gammaStep_eq` (`γ_step = −½ln(1−b²)`), `gammaStep_pos`,
   `vort_decay_capture_cycles` (the decay law `Ω_n = Ω₀cosⁿθ_b` from
   `Braking2D.vort_brakingIter` with one step = one cycle),
   `theta_b_bounds` (`b < θ_b < 1/16`, numerically θ_b ≈ 0.06242 ≈ b);
+* dual time convention (§6): `decayFactor_eq_cos_rpow` (the exact conversion
+  `cos^{e/(2+√3/π)}θ_b`), `gammaPerRevolution`, `decayPerRevolution`,
+  `epsRatioPerRevolution`, `kStarRatioPerRevolution`, `eFoldRevolutions` —
+  per cycle: decrement 0.194760%, per revolution: 0.076382%, e-folding
+  1308.7 ≈ 1309 revolutions;
 * time: `transitTime_eq` (`T_cyc = (2+√3/π)·T ≈ 2.551` turnovers) under the
   declared uniform-transit convention;
-* spectral closed forms: `epsRatio_eq` (`ε_b/ε = cos³θ_b`),
-  `epsRatio_lt_one`, `kStarRatio_pos`, `kStar_eta_exact` (`k*_b·η_b = k*·η`).
+* spectral closed forms: `epsRatio_eq` (`ε_b/ε = cos³θ_b`, per cycle),
+  `epsRatio_lt_one`, `kStarRatio_pos`, and `kStar_eta_product`
+  (`k*_b·η_b = k*·η` — DEFINITIONAL: η_b/η is the K41 exponent
+  (1−b²)^{−3/8}; the old `kStar_eta_exact` tautology x·(1/x) = 1 is removed).
 
 Honesty register (mirrors Paper 2): everything above is **exact** algebra;
-the step convention is **declared**; the capture mechanism itself stays a
-**hypothesis** with the falsifiable predictions P1–P4.
+the time convention is **declared** (both readings first-class, exact
+conversion); the capture mechanism itself stays a **hypothesis** with the
+falsifiable predictions P1–P4, each with its named machine check in
+`capture_cycle_check.py`.
 
 ## 5. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
 

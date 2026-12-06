@@ -5,46 +5,67 @@ import Mathlib.Tactic
 import Mathlib.Data.Real.Pi.Irrational
 
 /-!
-# Цикл захвата: геометрический вывод поправки b (capture cycle)
+# Capture cycle: the geometric derivation of the b correction
 
-Формализация конструкции Paper 2 (`papers/correction-b/derivation/capture_cycle.tex`)
-— механизма захвата вихря с сильным стволом.
+Formalization of the construction of Paper 2
+(`papers/correction-b/derivation/capture_cycle.tex`) — the capture mechanism
+of a vortex with a strong trunk.
 
-Физическая картина (гипотеза H1, здесь НЕ доказывается): сечение ствола —
-равносторонняя триада точечных вихрей (относительное равновесие Лагранжа;
-жёсткость исполнена до 3.8e−15, удары дают лишь ограниченные осцилляции —
-см. `LagrangeScrew.lean`). Частица, попавшая в ствол, совершает цикл захвата:
+Physical picture (hypothesis H1, NOT proved here): the trunk cross-section is
+an equilateral triad of point vortices (the Lagrange relative equilibrium;
+rigidity executed to 3.8e−15, impacts give only bounded oscillations — see
+`LagrangeScrew.lean`). A particle caught in the trunk executes the capture
+cycle:
 
-  оборот вниз (2πR) → хорда коллапса (√3R) → оборот вверх (2πR) → хорда выхода (√3R).
+  revolution down (2πR) → collapse chord (√3R) → revolution up (2πR) → exit chord (√3R).
 
-Хорды — стороны равносторонней триады, вписанной в окружность радиуса R:
-сторона = 2R·sin(π/3) = √3R. Полный путь цикла
+The chords are the sides of the equilateral triad inscribed in the circle of
+radius R: side = 2R·sin(π/3) = √3R. The full cycle path is
 
   P = 4πR + 2√3R = (4π+2√3)·R
 
-— в точности знаменатель константы репозитория, а доля торможения (доля хорд
-в пути) b = R/P = 1/(4π+2√3) = `bCorrection` — масштабно-инвариантна (главная
-теорема `b_eq_capture_share`).
+— exactly the denominator of the repository constant, and the braking share is
+the **radius share**: b = R/P = 1/(4π+2√3) = `bCorrection` — ONE radius of
+path per capture cycle (main theorem `b_eq_capture_share`; scale-invariant).
 
-Реестр статусов Paper 2, отражённый в этом модуле:
+Terminology honesty (fixed after the audit review of December 2026): b is NOT
+the chord share. The two chords make up `2√3R/P = 2√3·b ≈ 0.21609` of the
+path — `2√3 ≈ 3.4641` times larger than b (see `chordShare_ne_b`). The radius
+never appears as a segment of the cycle; what the theorem proves is that the
+constant equals the ratio of one radius to the full cycle path, and §8 gives
+the complex-plane sense in which the braking IS carried by the radius: the
+protocol's braking unit is the complex rotation
+`cos θ_b + i·sin θ_b = (√(P²−R²) + i·R)/P`, whose imaginary part is exactly
+the radius share R/P, and the per-cycle decrement is the radius shortfall
+`(P − √(P²−R²))/P` (theorem `decrement_eq_radius_shortfall`).
 
-* **exact** — вся алгебра ниже: путь цикла, доля хорд, масштабная инвариантность,
-  таблица топологии b(r,c) с единственностью минимального цикла (2,2),
-  замкнутые формы cos θ_b, γ_step, ε_b/ε, k*_b/k*, k*_b·η_b = k*·η;
-* **declared** — соглашение «один шаг протокола = один цикл захвата»
-  (T_cyc = (2+√3/π)·T ≈ 2.551 оборота) и равномерный транзит по дуге и хорде —
-  та же честная ступень, что ℓ в H1; формализовано как арифметическое
-  тождество `transitTime_eq` при явной гипотезе постоянной скорости транзита;
-* **hypothesis** — сам механизм захвата (частица проходит цикл целиком, хорда
-  входит в путь с полным весом) под фальсифицируемыми предсказаниями
-  P1–P4 Paper 2: транзит 16.03 ядерных радиуса, декремент на цикл cos θ_b,
-  η-инвариантность спектра, строгая равносторонность триады.
+Status register (mirrored in §9):
 
-Честность терминологии: как и в `BrakingForm.lean`, тождество
-`b = 1/(4π+2√3)` — это запись ОДНОГО числа; новым здесь является именно
-геометрический смысл доли b как доли хорд в замкнутом цикле захвата и
-единственность топологического класса (2,2), воспроизводящего константу
-(теорема `cycle_topo_unique`, через иррациональность π и √3).
+* **exact** — all the algebra below: the cycle path, the radius share, the
+  chord-share disambiguation, scale invariance, the topology table b(r,c) with
+  uniqueness of the decomposition 4π+2√3 = 2πr+√3c (modulo the classical
+  irrationality of π², Legendre 1794), the closed forms cos θ_b, γ_step, the
+  dual time convention, ε_b/ε, k*_b/k*, and the complex-plane constructions;
+* **declared** — the time convention (§6: one protocol step = one capture
+  cycle, `T_cyc = (2+√3/π)·T ≈ 2.5513` revolutions — OR, exactly and
+  equivalently, one step per revolution with the factor
+  `cos^{1/(2+√3/π)}θ_b`); both conventions are first-class and connected by
+  exact conversion (`decayFactor_eq_cos_rpow`). Also declared: uniform
+  transit, formalized as the arithmetic identity `transitTime_eq`;
+* **hypothesis** — the capture mechanism itself (the particle executes the
+  cycle entirely, the chord enters the path with full weight) under the
+  falsifiable predictions P1–P4 of Paper 2: transit 16.03 core radii, the
+  per-cycle decrement cos θ_b, η-invariance (DEFINITIONAL — see
+  `kStar_eta_product`), strict equilateralness of the triad. The machine
+  checks of P1/P2/P4 live in `capture_cycle_check.py` against
+  `papers/correction-b/derivation/capture_cycle.json`.
+
+Honesty of terminology (as in `BrakingForm.lean`): the identity
+b = 1/(4π+2√3) is a record of ONE number; what is new here is (i) the
+geometric sense of b as the radius share of a closed capture cycle, (ii) the
+uniqueness of the (2,2) decomposition reproducing the constant (theorem
+`cycle_topo_unique`), and (iii) the complex-plane construction showing that
+the braking is generated by the radius (§8).
 -/
 
 noncomputable section
@@ -52,24 +73,24 @@ open Real Nsb Section1 Protocol Braking2D
 
 namespace CaptureCycle
 
-/-! ## 1. Геометрия цикла захвата (exact) -/
+/-! ## 1. Geometry of the capture cycle (exact) -/
 
-/-- Дуга полного оборота по окружности радиуса R: `2πR`. -/
+/-- Arc of a full revolution on the circle of radius R: `2πR`. -/
 def revolutionArc (R : ℝ) : ℝ := 2 * Real.pi * R
 
-/-- Хорда коллапса: путь «подхват вниз и вверх» между соседними вершинами
-триады. Для центрального угла 2π/3 (сторона равносторонней триады, вписанной
-в окружность радиуса R) хорда равна `2R·sin(π/3)`. -/
+/-- Collapse chord: the path "carried down and up" between neighboring
+vertices of the triad. For the central angle 2π/3 (a side of the equilateral
+triad inscribed in the circle of radius R) the chord is `2R·sin(π/3)`. -/
 def collapseChord (R : ℝ) : ℝ := 2 * R * Real.sin (Real.pi / 3)
 
-/-- Хорда выхода — та же сторона триады. -/
+/-- The exit chord — the same side of the triad. -/
 def exitChord (R : ℝ) : ℝ := collapseChord R
 
-/-- Полный путь цикла захвата: вниз `2πR`, хорда `√3R`, вверх `2πR`, хорда `√3R`. -/
+/-- Full capture-cycle path: down `2πR`, chord `√3R`, up `2πR`, chord `√3R`. -/
 def cyclePath (R : ℝ) : ℝ :=
   revolutionArc R + collapseChord R + revolutionArc R + exitChord R
 
-/-- Хорда триады равна `√3·R`: `sin(π/3) = √3/2`. -/
+/-- The triad chord is `√3·R`: `sin(π/3) = √3/2`. -/
 theorem collapseChord_eq_sqrt3 (R : ℝ) : collapseChord R = Real.sqrt 3 * R := by
   unfold collapseChord
   rw [Real.sin_pi_div_three]
@@ -85,8 +106,8 @@ theorem revolutionArc_pos {R : ℝ} (hR : 0 < R) : 0 < revolutionArc R := by
   unfold revolutionArc
   exact mul_pos (mul_pos (by norm_num) Real.pi_pos) hR
 
-/-- ★ Полный путь цикла: `P = (4π+2√3)·R` — знаменатель константы репозитория.
-Путь измеряется в радиусах орбиты: `P/R = 4π+2√3 = 16.0304722294…`. -/
+/-- ★ Full cycle path: `P = (4π+2√3)·R` — the denominator of the repository
+constant. The path is measured in orbit radii: `P/R = 4π+2√3 = 16.0304722294…`. -/
 theorem cyclePath_eq (R : ℝ) : cyclePath R = (4 * Real.pi + 2 * Real.sqrt 3) * R := by
   unfold cyclePath revolutionArc exitChord
   rw [collapseChord_eq_sqrt3]
@@ -96,8 +117,10 @@ theorem cyclePath_pos {R : ℝ} (hR : 0 < R) : 0 < cyclePath R := by
   rw [cyclePath_eq]
   exact mul_pos (by positivity) hR
 
-/-- Доля торможения: доля хорд в полном пути цикла захвата, для ЛЮБОГО радиуса R
-— доля не зависит от R (масштабная инвариантность). -/
+/-- ★ The RADIUS share of the cycle path: `R/P = 1/(4π+2√3)` — one radius of
+path per capture cycle, for ANY radius R (scale invariance). This is the
+repository constant. NB: the CHORD share is `2√3·b ≈ 0.21609` — a different
+number; see `chordShare_ne_b`. -/
 theorem braking_share_eq {R : ℝ} (hR : 0 < R) :
     R / cyclePath R = 1 / (4 * Real.pi + 2 * Real.sqrt 3) := by
   have hR' : R ≠ 0 := ne_of_gt hR
@@ -109,37 +132,95 @@ theorem braking_share_scale_invariant {R R' : ℝ} (hR : 0 < R) (hR' : 0 < R') :
     R / cyclePath R = R' / cyclePath R' := by
   rw [braking_share_eq hR, braking_share_eq hR']
 
-/-- ★ ГЛАВНАЯ ТЕОРЕМА (exact): константа репозитория — доля хорд в цикле
-захвата. Вместе с `VortexTube.b_eq_kirchhoff_value` (то же число в записи
-`1/(4π+2√3)`) и `Protocol.sin_θ_b_eq_kirchhoff_value` это придаёт константе b
-геометрический смысл: b — доля пути частицы, приходящаяся на хорды
-коллапса/выхода в замкнутом цикле захвата. -/
+/-- The CHORD share of the cycle path: `(√3R + √3R)/P = 2√3/(4π+2√3)
+≈ 0.21609` (12.48° when read as arcsin). This is NOT the repository constant. -/
+def chordShare (R : ℝ) : ℝ := (collapseChord R + exitChord R) / cyclePath R
+
+theorem chordShare_eq (R : ℝ) :
+    chordShare R = 2 * Real.sqrt 3 / (4 * Real.pi + 2 * Real.sqrt 3) := by
+  unfold chordShare
+  rw [cyclePath_eq, collapseChord_eq_sqrt3]
+  field_simp
+  ring
+
+/-- The chord share in units of the constant: `chordShare = 2√3·b` — the
+chords are `2√3 ≈ 3.4641` times the radius share `b = R/P`. -/
+theorem chordShare_eq_two_sqrt3_mul_b (R : ℝ) :
+    chordShare R = 2 * Real.sqrt 3 * bCorrection := by
+  rw [chordShare_eq R, VortexTube.b_eq_kirchhoff_value]
+  ring
+
+/-- ★ Disambiguation (audit fix): the chord share is NOT the constant.
+`2√3/(4π+2√3) ≠ 1/(4π+2√3)` because `2√3 ≠ 1`. The constant `bCorrection`
+is the RADIUS share `R/P` (`b_eq_capture_share`), not the share of chords. -/
+theorem chordShare_ne_b (R : ℝ) (hR : 0 < R) : chordShare R ≠ bCorrection := by
+  rw [chordShare_eq_two_sqrt3_mul_b R]
+  intro hcon
+  have h21 : (2:ℝ) * Real.sqrt 3 = 1 :=
+    mul_left_cancel₀ (ne_of_gt bCorrection_pos)
+      (by linear_combination hcon)
+  exact absurd h21 (by
+    intro h21
+    have hs3 : (1:ℝ) < Real.sqrt 3 :=
+      (Real.lt_sqrt (show (0:ℝ) ≤ 1 by norm_num)).mpr (by norm_num)
+    linarith)
+
+/-- ★ MAIN THEOREM (exact): the repository constant is the radius share of
+the capture cycle — one radius `R` of path per cycle. Together with
+`VortexTube.b_eq_kirchhoff_value` (the same number written `1/(4π+2√3)`) and
+`Protocol.sin_θ_b_eq_kirchhoff_value` this gives the constant its geometric
+sense: b is the ratio of one orbit radius to the full path of the closed
+capture cycle. The chord share `2√3·b ≈ 0.21609` is a different, falsifiable
+calibration (`chordShare_ne_b`). -/
 theorem b_eq_capture_share {R : ℝ} (hR : 0 < R) :
     bCorrection = R / cyclePath R := by
   rw [VortexTube.b_eq_kirchhoff_value]
   exact (braking_share_eq hR).symm
 
-/-- Геометрический смысл угла поворота протокола: `sin θ_b = доля хорд в цикле`.
-Угол θ_b теперь не «соглашение», а угол, отвечающий доле хорд реального
-замкнутого цикла. -/
+/-- Geometric sense of the protocol angle: `sin θ_b = R/P` — θ_b is the angle
+subtended by the orbit radius R against the full cycle path P (the right
+triangle (R, √(P²−R²), P) of §8). -/
 theorem sin_θ_b_eq_capture_share {R : ℝ} (hR : 0 < R) :
     Real.sin θ_b = R / cyclePath R := by
   rw [VortexTube.sin_θ_b_eq_kirchhoff_value]
   exact (braking_share_eq hR).symm
 
-/-! ## 2. Иррациональные факты -/
+/-! ## 2. Irrationality facts -/
 
-/-- Корень из 3 иррационален (√3 — корень квадратный из простого 3). -/
+/-- √3 is irrational (√3 is the square root of the prime 3). -/
 theorem irrational_sqrt_three : Irrational (Real.sqrt 3) :=
   Nat.Prime.irrational_sqrt Nat.prime_three
 
-/-! ## 3. Топология циклов: таблица b(r,c) (exact) -/
+/-- From the irrationality of `π²` (Legendre, 1794) follows the irrationality
+of `π/√3`: if `π/√3 = q ∈ ℚ` then `π = q·√3` and `π² = 3q² ∈ ℚ` — a
+contradiction. This is the elementary route; transcendence of π (Lindemann,
+1882) is NOT needed. Mathlib v4.14 formalizes the irrationality of π
+(Cartwright) but not yet of π², so the π² fact is carried as an explicit
+hypothesis of `cycle_topo_unique` — the same honesty register as the physics
+axioms of Papers 1–2. -/
+theorem irrational_pi_div_sqrt_three_of_irrational_pi_sq
+    (hpi2 : Irrational (Real.pi ^ 2)) : Irrational (Real.pi / Real.sqrt 3) := by
+  show ∀ q : ℚ, Real.pi / Real.sqrt 3 ≠ (q:ℝ)
+  intro q hq
+  refine hpi2 (3 * q ^ 2) ?_
+  have hs3 : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hπ : Real.pi = (q:ℝ) * Real.sqrt 3 := by
+    rw [← hq]
+    field_simp
+  have hcast : ((3 * q ^ 2 : ℚ) : ℝ) = (3:ℝ) * (q:ℝ) ^ 2 := by
+    push_cast
+    ring
+  rw [hπ, hcast, mul_pow, Real.sq_sqrt (le_of_lt hs3)]
+  ring
 
-/-- Топологический класс цикла: `r` полных оборотов и `c` хорд (каждая хорда —
-сторона триады, `√3R`). Доля хорд: `b(r,c) = R/(2πr·R + √3·c·R) = 1/(2πr+√3c)`. -/
+/-! ## 3. Cycle topology: the table b(r,c) (exact) -/
+
+/-- Topological class of a cycle: `r` full revolutions and `c` chords (each
+chord a side of the triad, `√3R`). The radius share is
+`b(r,c) = R/(2πr·R + √3·c·R) = 1/(2πr+√3c)`. -/
 def cycleTopo (r c : ℕ) : ℝ := 1 / (2 * Real.pi * (r : ℝ) + Real.sqrt 3 * (c : ℝ))
 
-/-- Минимальный замкнутый цикл (r=2, c=2) воспроизводит константу репозитория. -/
+/-- The minimal closed cycle (r=2, c=2) reproduces the repository constant. -/
 theorem cycleTopo_two_two : cycleTopo 2 2 = bCorrection := by
   rw [VortexTube.b_eq_kirchhoff_value]
   unfold cycleTopo
@@ -147,20 +228,28 @@ theorem cycleTopo_two_two : cycleTopo 2 2 = bCorrection := by
   norm_num
   ring
 
-/-- ★ Единственность топологического класса (exact + известный факт): среди
-замкнутых циклов с `r ≥ 1` оборотов и `c ≥ 1` хорд константу репозитория
-воспроизводит ТОЛЬКО минимальный цикл (r, c) = (2, 2). Из
-`2πr + √3c = 4π + 2√3` следует `2π(r−2) = √3(2−c)`; при `r ≠ 2` это даёт
-`π/√3 = q` с рациональным `q = (2−c)/(2(r−2))` — противоречие с гипотезой
-`Irrational (π/√3)`. Гипотеза — следствие трансцендентности π (Линдеман,
-1882): если π/√3 = q ∈ ℚ, то π = q·√3 алгебраично, что противоречит
-Линдеману. Трансцендентность π в Mathlib v4.14 не формализована, поэтому она
-вынесена в гипотезу теоремы — та же ступень честности, что у физических
-аксиом Paper 1/2. Константа выбирает топологию. -/
+/-- ★ Uniqueness of the decomposition (exact + a classical fact): among closed
+cycles with `r ≥ 1` revolutions and `c ≥ 1` chords, the number `4π+2√3` (the
+denominator of the repository constant) decomposes as `2πr + √3c` ONLY for the
+minimal cycle (r, c) = (2, 2). From `2πr + √3c = 4π + 2√3` follows
+`2π(r−2) = √3(2−c)`; for `r ≠ 2` this gives `π/√3 = (2−c)/(2(r−2))` with a
+rational right-hand side, hence `π² = 3q² ∈ ℚ` — contradicting the
+irrationality of `π²` (Legendre, 1794; elementary; NOT formalized in Mathlib
+v4.14, so carried as the explicit hypothesis `Irrational (π²)` — the same
+honesty register as the physical axioms of Papers 1–2). Lindemann–Weierstrass
+(transcendence of π) is NOT needed.
+
+Honest scope: this theorem proves uniqueness of the DECOMPOSITION, nothing
+more. The physical identification of the measured constant with the minimal
+closed capture cycle is the post-factum input of the mechanism (the topology
+is fitted to the constant, not derived from it); what uniqueness adds is that
+among (r, c)-cycles the fit is exclusive. -/
 theorem cycle_topo_unique {r c : ℕ}
-    (hpi : Irrational (Real.pi / Real.sqrt 3))
+    (hpi : Irrational (Real.pi ^ 2))
     (hr : 1 ≤ r) (hc : 1 ≤ c)
     (h : cycleTopo r c = bCorrection) : r = 2 ∧ c = 2 := by
+  have hpi3 : Irrational (Real.pi / Real.sqrt 3) :=
+    irrational_pi_div_sqrt_three_of_irrational_pi_sq hpi
   have hπ : (0:ℝ) < Real.pi := Real.pi_pos
   have hs : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
   have hr' : (0:ℝ) < (r : ℝ) := Nat.cast_pos.mpr (by omega)
@@ -183,7 +272,7 @@ theorem cycle_topo_unique {r c : ℕ}
     have h1 : Real.sqrt 3 * (c : ℝ) = 2 * Real.sqrt 3 := by linarith
     have hcR : (c : ℝ) = 2 := mul_left_cancel₀ hsqrt3ne (by rw [h1]; ring)
     exact ⟨rfl, Nat.cast_inj.mp hcR⟩
-  · -- r ≠ 2: тогда r − 2 ≠ 0 и c ≠ 2, иначе 2π(r−2) = 0
+  · -- r ≠ 2: then r − 2 ≠ 0 and c ≠ 2, else 2π(r−2) = 0
     have hrd : ((r : ℝ) - 2) ≠ 0 := by
       intro h0
       have hrc : (r : ℝ) = 2 := by linarith
@@ -199,7 +288,7 @@ theorem cycle_topo_unique {r c : ℕ}
         mul_right_cancel₀ h2π
           (by rw [mul_comm (r : ℝ) (2 * Real.pi), h2πr]; ring)
       exact h2 (Nat.cast_inj.mp hrc)
-    -- ключ: 2π(r−2) = √3(2−c)
+    -- key: 2π(r−2) = √3(2−c)
     have hkey : 2 * Real.pi * ((r : ℝ) - 2) = Real.sqrt 3 * (2 - (c : ℝ)) := by
       ring_nf at h ⊢
       linarith
@@ -207,7 +296,7 @@ theorem cycle_topo_unique {r c : ℕ}
       rw [← hkey]
       field_simp
       ring
-    -- q = (2−c)/(2(r−2)) ∈ ℚ: π/√3 = q противоречит Irrational (π/√3)
+    -- q = (2−c)/(2(r−2)) ∈ ℚ: π/√3 = q contradicts Irrational (π/√3)
     set q : ℚ := ((2:ℤ) - (c:ℤ)) / (2 * ((r:ℤ) - 2)) with hqdef
     have hqcast : (q : ℝ) = ((2 : ℝ) - (c : ℝ)) / (2 * ((r : ℝ) - 2)) := by
       rw [hqdef]
@@ -217,14 +306,14 @@ theorem cycle_topo_unique {r c : ℕ}
       rw [hqcast, hpieq]
       field_simp
       ring
-    exact (Irrational.ne_rat hpi q hπrat).elim
+    exact (Irrational.ne_rat hpi3 q hπrat).elim
 
-/-! ## 4. Время цикла (declared: равномерный транзит) -/
+/-! ## 4. Cycle time (declared: uniform transit) -/
 
-/-- При равномерном транзите (скорость на дуге и на хорде одинакова —
-declared в Paper 2, та же ступень честности, что ℓ в H1) время цикла равно
-пути, делённому на скорость одного оборота `2πR/T`, то есть
-`T_cyc = (2+√3/π)·T ≈ 2.551 оборота`. -/
+/-- Under uniform transit (the arc and the chord traversed at one speed —
+declared in Paper 2, the same honesty register as ℓ in H1) the cycle time is
+the path divided by the speed of one revolution `2πR/T`, i.e.
+`T_cyc = (2+√3/π)·T ≈ 2.5513` revolutions. -/
 theorem transitTime_eq {R T : ℝ} (hR : 0 < R) (hT : 0 < T) :
     cyclePath R / (revolutionArc R / T) = (2 + Real.sqrt 3 / Real.pi) * T := by
   have hR' : R ≠ 0 := ne_of_gt hR
@@ -234,7 +323,7 @@ theorem transitTime_eq {R T : ℝ} (hR : 0 < R) (hT : 0 < T) :
   field_simp
   ring
 
-/-- Время цикла захвата в периодах оборота триады: `T_cyc = (2+√3/π)·T`. -/
+/-- Capture-cycle time in triad turnover periods: `T_cyc = (2+√3/π)·T`. -/
 def cyclePeriod (T : ℝ) : ℝ := (2 + Real.sqrt 3 / Real.pi) * T
 
 theorem cyclePeriod_pos {T : ℝ} (hT : 0 < T) : 0 < cyclePeriod T := by
@@ -243,9 +332,10 @@ theorem cyclePeriod_pos {T : ℝ} (hT : 0 < T) : 0 < cyclePeriod T := by
   unfold cyclePeriod
   exact mul_pos (by linarith) hT
 
-/-! ## 5. Связь с протоколом: один шаг = один цикл (declared) -/
+/-! ## 5. Protocol link: the cycle angle and the per-cycle decrement -/
 
-/-- Косинус угла цикла: `cos θ_b = √(1−b²)` (θ_b = arcsin b, θ_b ∈ [0, π/2]). -/
+/-- Cosine of the cycle angle: `cos θ_b = √(1−b²)` (θ_b = arcsin b,
+θ_b ∈ [0, π/2]). -/
 theorem cos_θ_b_eq_sqrt_one_sub_b_sq : Real.cos θ_b = Real.sqrt (1 - bCorrection ^ 2) := by
   have hsq : Real.cos θ_b ^ 2 = 1 - bCorrection ^ 2 := by
     have h1 := Real.sin_sq_add_cos_sq θ_b
@@ -259,13 +349,13 @@ theorem cos_θ_b_eq_sqrt_one_sub_b_sq : Real.cos θ_b = Real.sqrt (1 - bCorrecti
     exact sq_nonneg _
   exact Eq.symm ((Real.sqrt_eq_iff_sq_eq hx0 hc0).mpr hsq)
 
-/-- Декремент завихрённости за ОДИН цикл захвата: `γ_step = −ln cos θ_b`.
-При соглашении «один шаг = один цикл» (dt = 1) это в точности
-эффективная скорость торможения протокола за цикл. -/
+/-- Decrement of the vorticity over ONE capture cycle: `γ_step = −ln cos θ_b`.
+Under the per-cycle convention (one protocol step = one capture cycle, dt = 1)
+this is exactly the effective braking rate of the protocol per cycle. -/
 def gammaStep : ℝ := -(Real.log (Real.cos θ_b))
 
-/-- Замкнутая форма: `γ_step = −½·ln(1−b²)` — точная алгебра, никаких
-аппроксимаций (в `derivation_scan.json` — совпадение до 50 знаков). -/
+/-- Closed form: `γ_step = −½·ln(1−b²)` — exact algebra, no approximations
+(`derivation_scan.json` pins the match to 50 digits). -/
 theorem gammaStep_eq : gammaStep = -(Real.log (1 - bCorrection ^ 2)) / 2 := by
   have hx0 : (0:ℝ) ≤ 1 - bCorrection ^ 2 :=
     le_of_lt (by nlinarith [bCorrection_pos, bCorrection_lt_one])
@@ -273,7 +363,7 @@ theorem gammaStep_eq : gammaStep = -(Real.log (1 - bCorrection ^ 2)) / 2 := by
   rw [cos_θ_b_eq_sqrt_one_sub_b_sq, Real.log_sqrt hx0]
   ring
 
-/-- Декремент за цикл строго положителен: цикл захвата реально тормозит. -/
+/-- The per-cycle decrement is strictly positive: the capture cycle brakes. -/
 theorem gammaStep_pos : 0 < gammaStep := by
   have hθ1 : 0 < θ_b := theta_b_pos
   have hθ2 : θ_b ≤ Real.pi := by
@@ -287,11 +377,14 @@ theorem gammaStep_pos : 0 < gammaStep := by
   unfold gammaStep
   linarith [Real.log_neg hc0 hlt]
 
-/-- ★ Мост к протоколу (Braking2D): при соглашении «один шаг = один цикл»
-угол шага φ = θ_b, и после n циклов завихрённость моды равна
-`(√(1−b²))ⁿ·ω̂₀` — в точности закон затухания Paper 2 `Ω_n = Ω₀·cosⁿθ_b`
-(исполнен на реальной триаде Кирхгофа до 7.6e−12 за восемь циклов,
-`kirchhoff_triad.json`). -/
+/-- ★ Bridge to the protocol (Braking2D): with the convention "one protocol
+step = one capture cycle" the step angle is φ = θ_b, and after n cycles the
+mode vorticity equals `(√(1−b²))ⁿ·ω̂₀` — exactly the decay law of Paper 2
+`Ω_n = Ω₀·cosⁿθ_b` (executed on the real Kirchhoff triad to 7.6e−12 over
+eight cycles; the executed series and its machine check live in
+`papers/correction-b/derivation/capture_cycle.json`, block
+`protocol_per_cycle`, and in `capture_cycle_check.py`, check
+`triad_execution_cos8`). -/
 theorem vort_decay_capture_cycles {k₀ k₁ : ℂ} (hk2 : K2c k₀ k₁ ≠ 0)
     (u : ℂ × ℂ) (hdf : modeDot k₀ k₁ u = 0) (n : ℕ) :
     vort k₀ k₁ (brakingIter (Real.cos θ_b) (Real.sin θ_b) k₀ k₁ n u)
@@ -299,9 +392,10 @@ theorem vort_decay_capture_cycles {k₀ k₁ : ℂ} (hk2 : K2c k₀ k₁ ≠ 0)
   rw [vort_brakingIter (Real.cos θ_b) (Real.sin θ_b) k₀ k₁ hk2 u hdf n,
     cos_θ_b_eq_sqrt_one_sub_b_sq]
 
-/-- Границы угла: `b < θ_b < 1/16`. Нижняя: sin θ_b = b < θ_b при θ_b > 0
-(`Real.sin_lt`). Верхняя: b < 0.0624 < 1/16 − (1/16)³/4 < sin(1/16), а arcsin
-строго монотонен на [−1, 1]. Численно θ_b ≈ 0.06241 рад = 3.5765° ≈ b. -/
+/-- Bounds of the angle: `b < θ_b < 1/16`. Lower: sin θ_b = b < θ_b for
+θ_b > 0 (`Real.sin_lt`). Upper: b < 0.0624 < 1/16 − (1/16)³/4 < sin(1/16),
+and arcsin is strictly monotone on [−1, 1]. Numerically
+θ_b ≈ 0.06242 rad = 3.5765° ≈ b. -/
 theorem theta_b_bounds : bCorrection < θ_b ∧ θ_b < 1 / 16 := by
   constructor
   · have h := Real.sin_lt (show (0:ℝ) < θ_b from theta_b_pos)
@@ -326,7 +420,7 @@ theorem theta_b_bounds : bCorrection < θ_b ∧ θ_b < 1 / 16 := by
       rw [← hnum] at hcross
       have h2' : (39:ℝ) / 625 = 0.0624 := by norm_num
       linarith [hcross, hsincube, h2']
-    -- strictMonoOn arcsin на [−1, 1]
+    -- strictMonoOn arcsin on [−1, 1]
     have hmem1 : bCorrection ∈ Set.Icc (-1 : ℝ) 1 :=
       ⟨by linarith [bCorrection_pos], le_of_lt b_lt_one⟩
     have hmem2 : Real.sin (1 / 16) ∈ Set.Icc (-1 : ℝ) 1 := by
@@ -341,10 +435,76 @@ theorem theta_b_bounds : bCorrection < θ_b ∧ θ_b < 1 / 16 := by
     show Real.arcsin bCorrection < 1 / 16
     linarith
 
-/-! ## 6. Спектральные поправки (замкнутые формы, exact) -/
+/-! ## 6. Dual time convention: per capture cycle AND per revolution -/
 
-/-- Отношение ε_b/ε = (1−b²)^{3/2} = cos³θ_b: энергодиссипативная поправка.
-В точности P2-форма из `BrakingForm.lean`, перевыраженная через долю хорд. -/
+/-- `cos θ_b > 0` (θ_b = arcsin b ∈ (0, π/2)). -/
+theorem cos_θ_b_pos : 0 < Real.cos θ_b :=
+  cos_pos (by linarith [Real.neg_pi_div_two_le_arcsin bCorrection, theta_b_pos])
+    (Real.arcsin_lt_pi_div_two.mpr b_lt_one)
+
+/-- Decrement rate per revolution (turnover period T), the per-revolution
+reading of `γ_step`: `γ_rev = γ_step/(2+√3/π) ≈ 7.64113e−4` per revolution
+(while γ_step = 1.94950e−3 per CYCLE). -/
+def gammaPerRevolution : ℝ := gammaStep / (2 + Real.sqrt 3 / Real.pi)
+
+theorem gammaPerRevolution_eq :
+    gammaPerRevolution
+      = -(Real.log (1 - bCorrection ^ 2)) / (2 * (2 + Real.sqrt 3 / Real.pi)) := by
+  unfold gammaPerRevolution
+  rw [gammaStep_eq]
+  ring
+
+/-- General exact conversion between the two time conventions: a per-cycle
+factor `cos^e θ_b` reads, per revolution, as `cos^{e/(2+√3/π)}θ_b` —
+identically in the exponential form. This fixes the audit finding that the
+formulas `ε_b/ε = cos³θ_b` and `k*_b/k* = cos^{3/4}θ_b` did not state to
+which time the factor attaches: per CYCLE it is e = 3 and e = 3/4; per
+REVOLUTION it is e/(2+√3/π). -/
+theorem decayFactor_eq_cos_rpow (e : ℝ) :
+    Real.exp (-(e * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
+      = (Real.cos θ_b) ^ (e / (2 + Real.sqrt 3 / Real.pi)) := by
+  unfold gammaStep
+  rw [neg_mul, neg_neg, Real.rpow_def_of_pos cos_θ_b_pos]
+  ring
+
+/-- Vorticity decay factor per REVOLUTION: `exp(−γ_step/(2+√3/π)) =
+cos^{1/(2+√3/π)}θ_b ≈ 0.99923618` — a braking of 0.076382% per revolution
+(vs 0.194760% per cycle). -/
+def decayPerRevolution : ℝ := Real.exp (-(1 * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
+
+theorem decayPerRevolution_eq :
+    decayPerRevolution = (Real.cos θ_b) ^ (1 / (2 + Real.sqrt 3 / Real.pi)) :=
+  decayFactor_eq_cos_rpow 1
+
+/-- Per-revolution ε-factor: `cos^{3/(2+√3/π)}θ_b ≈ 0.99771029` (decrement
+0.228971% per revolution) — the per-revolution reading of `epsRatio`, which
+is a per-cycle statement. -/
+def epsRatioPerRevolution : ℝ := Real.exp (-(3 * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
+
+theorem epsRatioPerRevolution_eq :
+    epsRatioPerRevolution = (Real.cos θ_b) ^ (3 / (2 + Real.sqrt 3 / Real.pi)) :=
+  decayFactor_eq_cos_rpow 3
+
+/-- Per-revolution k*-factor: `cos^{(3/4)/(2+√3/π)}θ_b ≈ 0.99942708`
+(decrement 0.057292% per revolution) — the per-revolution reading of
+`kStarRatio`. -/
+def kStarRatioPerRevolution : ℝ :=
+  Real.exp (-(3 / 4 * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
+
+theorem kStarRatioPerRevolution_eq :
+    kStarRatioPerRevolution
+      = (Real.cos θ_b) ^ (3 / 4 / (2 + Real.sqrt 3 / Real.pi)) :=
+  decayFactor_eq_cos_rpow (3 / 4)
+
+/-- e-folding time of the vortex decay in revolutions:
+`(2+√3/π)/γ_step ≈ 1308.7` turnover periods (≈ 1309 revolutions). -/
+def eFoldRevolutions : ℝ := (2 + Real.sqrt 3 / Real.pi) / gammaStep
+
+/-! ## 7. Spectral corrections (closed forms, exact) -/
+
+/-- Ratio ε_b/ε = (1−b²)^{3/2} = cos³θ_b: the dissipation correction. This is
+a PER-CYCLE statement; per revolution it reads `cos^{3/(2+√3/π)}θ_b`
+(`epsRatioPerRevolution`). -/
 def epsRatio : ℝ := (1 - bCorrection ^ 2) * Real.sqrt (1 - bCorrection ^ 2)
 
 theorem epsRatio_eq : epsRatio = Real.cos θ_b ^ 3 := by
@@ -371,8 +531,10 @@ theorem epsRatio_lt_one : epsRatio < 1 := by
   unfold epsRatio
   linarith [hle, hsq]
 
-/-- Отношение k*_b/k* = (1−b²)^{3/8} = cos^{3/4}θ_b: сдвиг пика спектра
-(четвертая степень от ε-отношения: (1−b²)^{3/8} = ((1−b²)^{3/2})^{1/4}). -/
+/-- Ratio k*_b/k* = (1−b²)^{3/8} = cos^{3/4}θ_b: the spectral-peak shift
+(the fourth power of the ε-ratio: (1−b²)^{3/8} = ((1−b²)^{3/2})^{1/4}).
+A PER-CYCLE statement; per revolution it reads
+`cos^{(3/4)/(2+√3/π)}θ_b` (`kStarRatioPerRevolution`). -/
 def kStarRatio : ℝ := Real.sqrt (Real.sqrt epsRatio)
 
 theorem kStarRatio_pos : 0 < kStarRatio := by
@@ -385,12 +547,217 @@ theorem kStarRatio_pos : 0 < kStarRatio := by
   unfold kStarRatio
   exact Real.sqrt_pos.mpr (Real.sqrt_pos.mpr h2)
 
-/-- ★ Точное η-соотношение: `k*_b·η_b = k*·η`. Колмогоровский масштаб η ∝ 1/k,
-поэтому сдвиг пика k*_b/k* = (1−b²)^{3/8} компенсируется сдвигом η_b/η =
-(1−b²)^{−3/8} — произведение равно 1 при любом b (в б-скане сдвиг
-наблюдаемого k_η отсутствует; см. `derivation_scan.json`). -/
-theorem kStar_eta_exact : kStarRatio * (1 / kStarRatio) = 1 := by
-  have hk : kStarRatio ≠ 0 := ne_of_gt kStarRatio_pos
-  rw [one_div, mul_inv_cancel₀ hk]
+/-- Kolmogorov η-shift: `η_b/η = (ε/ε_b)^{1/4} = (1−b²)^{−3/8} ≈ 1.00146361`
+(η ∝ ε^{−1/4} at fixed ν). -/
+def etaRatio : ℝ := Real.sqrt (Real.sqrt (1 / epsRatio))
+
+/-- ★ P3 restated honestly (definitional, NOT falsifiable): with η_b/η defined
+by Kolmogorov K41 from the ε-ratio, the spectral product is invariant,
+`k*_b·η_b = k*·η` — for ANY b, by the algebra (√√x)·(√√(1/x)) = 1. The
+previous statement `kStar_eta_exact` (`kStarRatio * (1/kStarRatio) = 1`) was
+the tautology x·(1/x) = 1 and proved nothing; the present theorem makes the
+definitional character explicit by deriving η_b/η from the K41 exponent
+rather than as the bare reciprocal. The falsifiable content of P3 (no
+observed k_η shift in the b-scan) is empirical and lives in
+`derivation_scan.json` (Block A), not here. -/
+theorem kStar_eta_product : kStarRatio * etaRatio = 1 := by
+  have hpos : (0:ℝ) < epsRatio := by
+    unfold epsRatio
+    exact mul_pos (by nlinarith [bCorrection_pos, bCorrection_lt_one])
+      (Real.sqrt_pos.mpr (by nlinarith [bCorrection_pos, bCorrection_lt_one]))
+  have hmid : Real.sqrt epsRatio * Real.sqrt (1 / epsRatio) = 1 := by
+    rw [← Real.sqrt_mul (le_of_lt hpos)]
+    rw [Real.sqrt_eq_iff_sq_eq (le_of_lt hpos) (by norm_num : (0:ℝ) ≤ (1:ℝ))]
+    field_simp
+    ring
+  have houter : Real.sqrt (Real.sqrt epsRatio) * Real.sqrt (Real.sqrt (1 / epsRatio)) = 1 := by
+    rw [← Real.sqrt_mul (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), hmid, Real.sqrt_one]
+  unfold kStarRatio etaRatio
+  exact houter
+
+/-! ## 8. The complex plane: the braking is generated by the radius -/
+
+/-- The cycle path in units of the orbit radius: `P/R = 4π+2√3 = 16.0304722…`
+(the denominator of the repository constant). -/
+def cyclePathOverR : ℝ := 4 * Real.pi + 2 * Real.sqrt 3
+
+theorem cyclePathOverR_pos : 0 < cyclePathOverR := by
+  have hπ : (0:ℝ) < Real.pi := Real.pi_pos
+  have hs : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  unfold cyclePathOverR
+  linarith
+
+theorem one_lt_cyclePathOverR : 1 < cyclePathOverR := by
+  unfold cyclePathOverR
+  have hπ : (3:ℝ) < Real.pi := Real.pi_gt_three
+  have hs3 : (1:ℝ) < Real.sqrt 3 :=
+    (Real.lt_sqrt (show (0:ℝ) ≤ 1 by norm_num)).mpr (by norm_num)
+  linarith
+
+theorem cyclePathOverR_sq_sub_one_nonneg : (0:ℝ) ≤ cyclePathOverR ^ 2 - 1 := by
+  nlinarith [one_lt_cyclePathOverR]
+
+/-- The 120° rotation carrying vertex 1 of the triad to vertex 2, as a
+complex number: `e^{2iπ/3} = cos(2π/3) + i·sin(2π/3) = −1/2 + i·√3/2`. The
+whole capture-cycle geometry lives on the complex plane: the orbit is the
+circle `|z| = R`, the revolutions are the rotation flow `z(t) = R·e^{it}`,
+and every chord is the image of `R·1` under this rotation. -/
+def triadRotation : ℂ := -1 / 2 + (Real.sqrt 3 / 2) * Complex.I
+
+theorem triadRotation_re : triadRotation.re = -(1:ℝ) / 2 := by
+  simp only [triadRotation, Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.I_re,
+    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero,
+    Complex.add_zero]
+  ring
+
+theorem triadRotation_im : triadRotation.im = Real.sqrt 3 / 2 := by
+  simp only [triadRotation, Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.I_re,
+    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero,
+    Complex.zero_add]
+  ring
+
+/-- `|ω|² = 1`: the rotation is unit. -/
+theorem triadRotation_normSq : Complex.normSq triadRotation = 1 := by
+  rw [Complex.normSq_apply, triadRotation_re, triadRotation_im]
+  linear_combination (1:ℝ) / 4 * Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+
+/-- The chord between two triad vertices on the orbit circle, as a complex
+segment: `R·ω − R·1` with `ω = e^{2iπ/3}`. Its modulus is the collapse chord
+`√3·R` — the chord is built from the radius by the rotation ALONE: no length
+enters the cycle except through R (`cyclePath_eq`: every segment is
+R × a dimensionless factor fixed by the complex geometry). -/
+def complexChord (R : ℝ) : ℂ := Complex.ofReal R * (triadRotation - 1)
+
+theorem complexChord_re (R : ℝ) : (complexChord R).re = -3 / 2 * R := by
+  simp only [complexChord, Complex.mul_re, Complex.sub_re, Complex.one_re, triadRotation_re,
+    triadRotation_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_im, Complex.zero_mul,
+    Complex.mul_zero, Complex.zero_add, Complex.add_zero]
+  ring
+
+theorem complexChord_im (R : ℝ) : (complexChord R).im = Real.sqrt 3 / 2 * R := by
+  simp only [complexChord, Complex.mul_im, Complex.mul_re, Complex.sub_im, Complex.one_im,
+    Complex.one_re, triadRotation_im, triadRotation_re, Complex.ofReal_im, Complex.ofReal_re,
+    Complex.zero_mul, Complex.mul_zero, Complex.zero_add, Complex.add_zero]
+  ring
+
+/-- `|R·(ω−1)|² = 3·R²`: the chord squared over R² is exactly 3. -/
+theorem complexChord_normSq (R : ℝ) : Complex.normSq (complexChord R) = 3 * R ^ 2 := by
+  rw [Complex.normSq_apply, complexChord_re, complexChord_im]
+  linear_combination (R ^ 2 / 4) * Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+
+/-- The modulus of the complex chord is the collapse chord: `|R·(ω−1)| =
+√3·R` for every R > 0 — the triangle (0, R, R·ω) on the complex plane is
+isosceles with apex angle 120°, and the radius R generates its third side. -/
+theorem complexChord_modulus (R : ℝ) (hR : 0 < R) :
+    Real.sqrt (Complex.normSq (complexChord R)) = Real.sqrt 3 * R := by
+  rw [complexChord_normSq R]
+  have hsq : (Real.sqrt 3 * R) ^ 2 = 3 * R ^ 2 := by
+    linear_combination R ^ 2 * Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
+  exact (Real.sqrt_eq_iff_sq_eq (mul_nonneg (by norm_num) (sq_nonneg R))
+    (mul_nonneg Real.sqrt_nonneg (le_of_lt hR))).mpr hsq
+
+/-- The complex chord IS the collapse chord of the cycle
+(`collapseChord R = √3·R`). -/
+theorem complexChord_eq_collapseChord (R : ℝ) (hR : 0 < R) :
+    Real.sqrt (Complex.normSq (complexChord R)) = collapseChord R := by
+  rw [complexChord_modulus R hR, collapseChord_eq_sqrt3]
+
+/-- `cos θ_b` is the radius-free share of the normalized path vector:
+`cos θ_b = √(P²−R²)/P` with `P/R = cyclePathOverR` — the share of the cycle
+path left after one radius is removed. -/
+theorem cos_θ_b_eq_radius_free_share :
+    Real.cos θ_b = Real.sqrt (cyclePathOverR ^ 2 - 1) / cyclePathOverR := by
+  unfold cyclePathOverR
+  rw [cos_θ_b_eq_sqrt_one_sub_b_sq, VortexTube.b_eq_kirchhoff_value]
+  have hD1 : (1:ℝ) < 4 * Real.pi + 2 * Real.sqrt 3 :=
+    one_lt_cyclePathOverR
+  have hDsq : (0:ℝ) ≤ (4 * Real.pi + 2 * Real.sqrt 3) ^ 2 - 1 :=
+    cyclePathOverR_sq_sub_one_nonneg
+  have hinside : (1:ℝ) - (1 / (4 * Real.pi + 2 * Real.sqrt 3)) ^ 2
+      = ((4 * Real.pi + 2 * Real.sqrt 3) ^ 2 - 1) / (4 * Real.pi + 2 * Real.sqrt 3) ^ 2 := by
+    field_simp
+    ring
+  rw [hinside, Real.sqrt_div hDsq,
+    Real.sqrt_sq (le_of_lt (lt_trans (by norm_num) hD1))]
+
+/-- `sin θ_b` is the radius share: `sin θ_b = R/P = 1/(4π+2√3)`. -/
+theorem sin_θ_b_eq_radius_share :
+    Real.sin θ_b = 1 / cyclePathOverR := by
+  rw [Section1.sin_θ_b_eq_b, VortexTube.b_eq_kirchhoff_value]
+
+/-- ★ The braking unit of the protocol as a complex rotation:
+`brakingUnit = cos θ_b + i·sin θ_b = (√(P²−R²) + i·R)/P` (for a cycle with
+path P and radius R; scale-invariant, written here for `P/R = cyclePathOverR`).
+Its imaginary part IS the radius share R/P and its real part the radius-free
+share of the path: the braking rotation is literally the normalized complex
+vector (path minus one radius, radius). Numerically:
+`(√((4π+2√3)²−1) + i)/(4π+2√3) = 0.9980523967… + 0.0623811941…·i`. -/
+def brakingUnit : ℂ := Real.cos θ_b + Real.sin θ_b * Complex.I
+
+theorem brakingUnit_eq_radius_vector :
+    brakingUnit = Complex.ofReal (Real.sqrt (cyclePathOverR ^ 2 - 1) / cyclePathOverR)
+      + Complex.ofReal (1 / cyclePathOverR) * Complex.I := by
+  have hcos := cos_θ_b_eq_radius_free_share
+  have hsin := sin_θ_b_eq_radius_share
+  unfold brakingUnit
+  refine Complex.ext ?_ ?_
+  · simp only [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero, sub_zero,
+      Complex.add_zero, Complex.zero_add]
+    exact hcos
+  · simp only [Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.I_re, Complex.I_im,
+      Complex.ofReal_im, Complex.ofReal_re, Complex.zero_mul, Complex.mul_zero,
+      Complex.add_zero, Complex.zero_add]
+    exact hsin
+
+/-- ★ The per-cycle decrement as the radius shortfall of the path:
+`1 − cos θ_b = (P − √(P²−R²))/P` — how much of the normalized path remains
+when one radius is removed from it. This is the precise sense in which the
+braking is determined by the radius: the decrement is a function of the
+radius share R/P alone (0.194760% per cycle at P/R = 4π+2√3). -/
+theorem decrement_eq_radius_shortfall :
+    1 - Real.cos θ_b
+      = (cyclePathOverR - Real.sqrt (cyclePathOverR ^ 2 - 1)) / cyclePathOverR := by
+  rw [cos_θ_b_eq_radius_free_share]
+  ring
+
+/-! ## 9. Status register: what is and is not proved here -/
+
+/-!
+**Exact (proved above).** The cycle path `P = (4π+2√3)·R`; the radius share
+`b = R/P = 1/(4π+2√3) = bCorrection`; the chord share `2√3·b ≈ 0.21609 ≠ b`;
+the uniqueness of the decomposition `4π+2√3 = 2πr+√3c` (modulo the classical
+irrationality of π², Legendre 1794); the closed forms `cos θ_b`, `γ_step`;
+the exact dual time conversion (§6); the spectral closed forms with the
+honest P3 (§7); the complex-plane constructions of §8.
+
+**Declared (convention, not physics).** The time convention — BOTH readings
+are first-class: (i) one protocol step = one capture cycle
+(`T_cyc = (2+√3/π)·T ≈ 2.5513` revolutions, factor `cos θ_b` per step,
+decrement 0.194760% per cycle); (ii) one step per revolution (factor
+`cos^{1/(2+√3/π)}θ_b` per step, decrement 0.076382% per revolution, γ_rev =
+7.64113e−4, e-folding time 1308.7 ≈ 1309 revolutions). The two are connected
+by the exact conversion `decayFactor_eq_cos_rpow`; the spectral ratios
+`ε_b/ε = cos³θ_b` and `k*_b/k* = cos^{3/4}θ_b` are per-cycle statements with
+exact per-revolution readings (`epsRatioPerRevolution`,
+`kStarRatioPerRevolution`). Also declared: uniform transit.
+
+**Hypothesis (physics, not formalized in Lean — stated openly).** That a
+captured particle executes the cycle entirely and the chord enters the path
+with full weight. It stands under the falsifiable predictions P1–P4:
+
+* **P1** — transit of a captured particle ≈ 16.03 core radii: number checked
+  by `capture_cycle_check.py` (`transit_prediction_P1`) against the exact
+  `P/R` and the skeleton walk in `capture_cycle.json`;
+* **P2** — per-cycle decrement `cos θ_b`: checked by `capture_cycle_check.py`
+  (`triad_execution_cos8`, `triad_execution_p2_rate`) against the executed
+  `protocol_per_cycle` series of the real Kirchhoff triad (worst relative
+  residual 7.6e−12 over eight cycles);
+* **P3** — η-invariance: DEFINITIONAL (`kStar_eta_product`); the empirical
+  b-scan claim (no observed k_η shift) lives in `derivation_scan.json`;
+* **P4** — strict equilateralness of the triad under braking: checked by
+  `capture_cycle_check.py` (`triad_execution_p4_equilateral`) against
+  `capture_cycle.json` (max side deviation 2.2e−16 over eight cycles).
+-/
 
 end CaptureCycle

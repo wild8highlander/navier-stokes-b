@@ -168,9 +168,22 @@ results["normalization_check"] = {
 }
 
 # ---------------------------------------------------------------------------
-# b-protocol step artifact: |omega(T)|/|omega(0)| = cos(dt*theta_b)^(T/dt)
+# b-protocol step artifact (dual time convention, audit fix #4)
+#
+# The capture cycle lasts T_cyc = (2 + sqrt(3)/pi) * T ≈ 2.5513 turnover
+# periods T. Two first-class conventions connect the protocol factor cos(theta_b)
+# to time:
+#   (a) per CAPTURE CYCLE: one protocol step = one cycle; the factor is
+#       cos(theta_b) per step — the mechanism reading of Paper 2;
+#   (b) per REVOLUTION: one protocol step = one turnover period T; the factor
+#       is cos(theta_b)^(1/(2+sqrt(3)/pi)) per step (decrement 0.076382% per
+#       revolution, gamma_rev = gamma_step/2.5513, e-folding 1308.7 revolutions).
+# The artifact below executes BOTH: the per-revolution block reproduces
+# gamma_eff(dt) -> 0 as dt -> 0 (the braking lives in the step, not in the
+# continuous fluid — matches BrakingForm.lean); the per-cycle block pins the
+# mechanism convention.
 # ---------------------------------------------------------------------------
-T_protocol = 1.0  # one protocol step = one triad turnover period (the convention)
+T_protocol = 1.0  # (b) one protocol step = one triad turnover period T (revolution units)
 step_demo = {}
 for denom in [1, 2, 8, 64, 1024]:
     dt = T_protocol / denom
@@ -185,10 +198,42 @@ for denom in [1, 2, 8, 64, 1024]:
     }
 results["protocol_step_artifact"] = {
     "T_protocol_units": T_protocol,
+    "time_unit": "one revolution T (turnover period); per-REVOLUTION convention",
     "note": "gamma_eff(dt) -> 0 as dt -> 0: the braking lives in the step, "
-            "not in the continuous fluid (matches BrakingForm.lean).",
+            "not in the continuous fluid (matches BrakingForm.lean). With THIS "
+            "time unit the factor after one revolution is cos(theta_b); after "
+            "one capture cycle (2.5513 T) it would be cos(theta_b)^2.5513 — the "
+            "dual per-cycle artifact below carries cos(theta_b) per cycle instead.",
     "steps": step_demo,
-    "gamma_step_exact = -1/2 ln(1-b^2)": mp.nstr(-mp.log(1 - B ** 2) / 2, 50),
+    "gamma_step_exact = -1/2 ln(1-b^2) (per cycle)": mp.nstr(-mp.log(1 - B ** 2) / 2, 50),
+}
+
+# per-CYCLE artifact: one protocol step = one capture cycle T_cyc = (2+sqrt3/pi) T
+# the step rotation is phi = theta_b * dt / T_cyc, so that ONE CYCLE of time
+# carries exactly the angle theta_b (after one cycle the factor is cos(theta_b))
+T_cycle_units = float(2 + math.sqrt(3) / math.pi)
+step_demo_cycle = {}
+for denom in [1, 2, 8]:
+    dt = T_cycle_units / denom
+    phi_per_step = float(dt) * float(THETA_B) / T_cycle_units
+    n_steps = T_cycle_units / dt
+    omega_ratio = math.cos(phi_per_step) ** n_steps
+    step_demo_cycle[f"dt = T_cyc/{denom}"] = {
+        "omega_ratio_after_cycle": omega_ratio,
+        "gamma_per_cycle": -math.log(omega_ratio),
+        "gamma_per_revolution": -math.log(omega_ratio) / T_cycle_units,
+        "gamma_per_revolution_theory":
+            float(-mp.log(mp.cos(THETA_B)) / (2 + mp.sqrt(3) / mp.pi)),
+    }
+results["protocol_step_artifact_per_cycle"] = {
+    "T_cycle_units": T_cycle_units,
+    "time_unit": "one capture cycle T_cyc = (2+sqrt(3)/pi) T ≈ 2.5513 revolutions; "
+                 "per-CYCLE convention (the mechanism reading of Paper 2)",
+    "note": "after one capture cycle the factor is exactly cos(theta_b) "
+            "(decrement 0.194760% per cycle); per revolution the same protocol "
+            "reads cos(theta_b)^(1/2.5513) (decrement 0.076382%, e-folding "
+            "1308.7 revolutions) — exact dual convention, no free parameter.",
+    "steps": step_demo_cycle,
 }
 
 
@@ -258,6 +303,10 @@ print()
 for k, v in step_demo.items():
     print(f"protocol {k}: omega ratio {v['omega_ratio_after_T']:.12f}, "
           f"gamma_eff {v['gamma_eff_measured']:.6e}")
+print()
+for k, v in step_demo_cycle.items():
+    print(f"protocol per cycle {k}: omega ratio {v['omega_ratio_after_cycle']:.12f}, "
+          f"gamma/rev {v['gamma_per_revolution']:.6e}")
 print()
 print(f"RK4 measured order (equilateral phase): {results['rk4_order_check']['measured_order']:.4f}")
 print()

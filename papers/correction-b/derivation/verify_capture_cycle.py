@@ -306,6 +306,32 @@ results["protocol_per_cycle"] = {
 }
 
 # ---------------------------------------------------------------------------
+# dual time convention (audit fix #4): per cycle AND per revolution
+# ---------------------------------------------------------------------------
+T_ratio = cycle_path / (2 * PI * R)          # 2 + sqrt(3)/pi turnover periods per cycle
+gamma_rev = dec / T_ratio
+results["time_conventions"] = {
+    "per_cycle": {
+        "step": "one capture cycle T_cyc = (2+sqrt(3)/pi) T ≈ 2.5513 revolutions",
+        "vorticity factor": mp.nstr(cos_tb, 50),
+        "decrement": mp.nstr(1 - cos_tb, 50),
+        "gamma": mp.nstr(dec, 50),
+    },
+    "per_revolution": {
+        "step": "one turnover period T",
+        "vorticity factor cos^(1/(2+sqrt(3)/pi)) theta_b":
+            mp.nstr(mp.e ** (-gamma_rev), 50),
+        "decrement": mp.nstr(1 - mp.e ** (-gamma_rev), 50),
+        "gamma": mp.nstr(gamma_rev, 50),
+        "e_folding_time_revolutions": mp.nstr(T_ratio / dec, 30),
+    },
+    "note": "the two conventions are exact conversions of each other; the "
+            "spectral ratios eps_b/eps = cos^3 theta_b and k*_b/k* = "
+            "cos^(3/4) theta_b attach to the CYCLE; per revolution read "
+            "cos^(3/(2+sqrt(3)/pi)) theta_b and cos^((3/4)/(2+sqrt(3)/pi)) theta_b",
+}
+
+# ---------------------------------------------------------------------------
 # predictions (falsifiable)
 # ---------------------------------------------------------------------------
 results["predictions"] = {

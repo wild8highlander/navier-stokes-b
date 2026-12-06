@@ -21,17 +21,24 @@ numerical stress tests that cross-reference the pinned protocols.
 |---|---|---|
 | [`main.pdf`](main.pdf) | ~2.3 MB | the circulating copy under the plain name (byte-identical to `main_v2`) |
 | [`main_v2.pdf`](main_v2.pdf) | ~2.3 MB | the revision-stamped name — quote and cite this one |
-| [`derivation/`](derivation/README.md) | ~750 KB | **Paper 2 — the capture-cycle mechanism** (December 2026): `b = 1/(4π+2√3)` as the chord share of the closed cycle, `main.pdf` (the audit) + `capture_cycle.pdf` (the mechanism), scripts and pinned JSON |
+| [`derivation/`](derivation/README.md) | ~750 KB | **Paper 2 — the capture-cycle mechanism** (December 2026): `b = 1/(4π+2√3)` as the radius share of the closed cycle (one radius of path per cycle; the chords themselves are `2√3·b ≈ 0.216` of the path), `main.pdf` (the audit) + `capture_cycle.pdf` (the mechanism), scripts and pinned JSON |
 
 **Lean 4 formalization.** The capture-cycle construction is machine-checked
 in [`verification/lean4/CaptureCycle.lean`](../../verification/lean4/CaptureCycle.lean)
-(23 theorems, 0 `sorry`): the path `2πR+√3R+2πR+√3R = (4π+2√3)R`, the braking
-share `b = R/P` with scale invariance, the uniqueness of the minimal
-topological class (2,2), the closed forms `cos θ_b = √(1−b²)`,
+(48 theorems, 20 definitions, 0 `sorry`): the path `2πR+√3R+2πR+√3R = (4π+2√3)R`, the radius
+share `b = R/P` with scale invariance (and the exact disambiguation
+`chordShare_ne_b`: the chord share `2√3·b ≈ 0.216` is not the constant), the
+uniqueness of the decomposition `4π+2√3 = 2πr+√3c` (via the classical
+irrationality of `π²`, Legendre 1794), the complex-plane section (the chord
+is `R|e^{2iπ/3}−1|`, the braking unit is `(√(P²−R²)+iR)/P` with `Im = R/P`),
+the dual time convention (per cycle: decrement 0.194760%; per revolution:
+`cos^{1/2.5513}θ_b`, decrement 0.076382%, e-folding 1308.7 revolutions), the
+closed forms `cos θ_b = √(1−b²)`,
 `γ_step = −½ln(1−b²)`, `T_cyc = (2+√3/π)T`, the decay law `Ω_n = Ω₀cosⁿθ_b`,
 and the spectral corrections — with the honesty register (exact / declared /
 hypothesis) mirrored from Paper 2. Companion notes:
-[`CaptureCycle.NOTES.md`](../../verification/lean4/CaptureCycle.NOTES.md).
+[`CaptureCycle.NOTES.md`](../../verification/lean4/CaptureCycle.NOTES.md),
+fix log: [`docs/AUDIT_FIXES.md`](../../verification/lean4/docs/AUDIT_FIXES.md).
 
 ## Reading path
 

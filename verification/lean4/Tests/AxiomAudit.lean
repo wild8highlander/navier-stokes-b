@@ -2,8 +2,6 @@ import Basic
 import Soliton
 import BrakingForm
 import CaptureCycle
-import CaptureCycle
-import CaptureCycle
 import ProofChain
 import KleinQuartic
 import InfiniteTime
@@ -13,14 +11,15 @@ import LagrangeScrew
 import Stability3D
 import Weak3D
 
-/- Tests/AxiomAudit.lean — печать аксиомной базы центральных теорем.
-   Каждая строка `#print axioms` выводит список аксиом, от которых зависит
-   теорема. Допустимая база — только встроенные аксиомы Lean/Mathlib:
+/- Tests/AxiomAudit.lean — print the axiom base of the central theorems.
+   Each `#print axioms` line lists the axioms the theorem depends on.
+   Admissible base — the built-in Lean/Mathlib axioms only:
    propext, Quot.sound, Classical.choice, Lean.ofReduceBool.
-   Автоматический контроль: verification/tests/test_lean_core.py
-   (запускает этот файл через `lake env lean`, если lake установлен)
-   и verification/tools/audit/audit_lean.py (статический аудит).
-   Замена и расширение списка — вместе с обновлением теста. -/
+   Automatic control: verification/tests/test_lean_core.py
+   (runs this file via `lake env lean` if lake is installed)
+   and verification/tools/audit/audit_lean.py (static audit).
+   CaptureCycle is printed ONCE (a December-2026 audit fix: the block was
+   previously duplicated three times by a re-run script). -/
 
 -- Section1 (Basic.lean): константа b и алгебра вращения Родрига
 #print axioms Section1.rodrigues_orthogonal
@@ -36,29 +35,15 @@ import Weak3D
 -- Braking2D (BrakingForm.lean): тормозной протокол на модах
 #print axioms Braking2D.vort_brakingStep_div_free
 
--- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
+-- CaptureCycle (CaptureCycle.lean): capture cycle — derivation of the b correction
 #print axioms CaptureCycle.b_eq_capture_share
 #print axioms CaptureCycle.sin_θ_b_eq_capture_share
+#print axioms CaptureCycle.chordShare_ne_b
 #print axioms CaptureCycle.cycle_topo_unique
 #print axioms CaptureCycle.gammaStep_eq
 #print axioms CaptureCycle.theta_b_bounds
 #print axioms CaptureCycle.vort_decay_capture_cycles
-
--- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
-#print axioms CaptureCycle.b_eq_capture_share
-#print axioms CaptureCycle.sin_θ_b_eq_capture_share
-#print axioms CaptureCycle.cycle_topo_unique
-#print axioms CaptureCycle.gammaStep_eq
-#print axioms CaptureCycle.theta_b_bounds
-#print axioms CaptureCycle.vort_decay_capture_cycles
-
--- CaptureCycle (CaptureCycle.lean): цикл захвата — вывод поправки b
-#print axioms CaptureCycle.b_eq_capture_share
-#print axioms CaptureCycle.sin_θ_b_eq_capture_share
-#print axioms CaptureCycle.cycle_topo_unique
-#print axioms CaptureCycle.gammaStep_eq
-#print axioms CaptureCycle.theta_b_bounds
-#print axioms CaptureCycle.vort_decay_capture_cycles
+#print axioms CaptureCycle.brakingUnit_eq_radius_vector
 #print axioms Braking2D.vort_brakingIter
 #print axioms Braking2D.vort_brakingIter_superpos
 #print axioms Braking2D.bkm_factor

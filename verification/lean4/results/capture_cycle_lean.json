@@ -2,9 +2,14 @@
  "module": "verification/lean4/CaptureCycle.lean",
  "precision_dps": 80,
  "all_ok": true,
+ "passed": 40,
+ "failed": 0,
+ "skipped": 0,
  "results": {
   "b": "0.062381194121028227546339671639402081186993306823604",
   "P_over_R": "16.030472229497",
+  "chord_share": "0.21609479530887568413999608648039020855579725639783",
+  "chord_calibration_decrement": "0.0236276123115652552035870906463",
   "topo_nearest_miss": {
    "topo": [
     1,
@@ -18,19 +23,25 @@
   "braking_per_cycle": "0.0019476032692298607701361333868842653431342081611641",
   "gamma_step": "0.0019495023146022726642643589896271923750268809305388",
   "T_cyc_over_T": "2.55132889542179204951132649831",
+  "dual_time_convention": {
+   "per_cycle": {
+    "factor": "0.99805239673077013922986386661311573465686579183884",
+    "decrement": "0.0019476032692298607701361333868842653431342081611641",
+    "gamma": "0.0019495023146022726642643589896271923750268809305388"
+   },
+   "per_revolution": {
+    "factor": "0.99923617935413086866069771273368897164778842088478",
+    "decrement": "0.00076382064586913133930228726631102835221157911522398",
+    "gamma": "0.00076411250548705759259538282809968011469181922921303",
+    "e_fold_revolutions": "1308.707805223766004165741738",
+    "eps_factor": "0.997710287882700020936178882601",
+    "kstar_factor": "0.999427079802372719985993087525"
+   }
+  },
   "eps_ratio": "0.99416856228022547797959712736234364579258246305333",
   "kstar_ratio": "0.99853894165057534744881589870573961268534473244378",
-  "eta_ratio": "1.0014631961643974916328730623113150545262699738894",
-  "decay_8_cycles": [
-   "0.99805239673077013923",
-   "0.9961085866200345933",
-   "0.99416856228022547798",
-   "0.99223231633816296039",
-   "0.99029984143502723682",
-   "0.98837113022633056504",
-   "0.98644617538188935117",
-   "0.98452496958579629087"
-  ]
+  "eta_ratio_k41": "1.0014631961643974916328730623113150545262699738894",
+  "triad_execution_worst_residual": "7.61279927985e-12"
  },
  "checks": [
   {
@@ -54,14 +65,34 @@
    "detail": "2R sin(pi/3) = 1.73205080756887729352744634151"
   },
   {
-   "name": "braking_share",
+   "name": "braking_share_radius",
    "ok": true,
-   "detail": "R/P = b точно"
+   "detail": "R/P = b exactly (the constant is the radius share, NOT the chord share)"
   },
   {
    "name": "scale_invariance",
    "ok": true,
-   "detail": "R/P не зависит от R"
+   "detail": "R/P does not depend on R"
+  },
+  {
+   "name": "chord_share_0_2161",
+   "ok": true,
+   "detail": "chord share = 2sqrt3/(4pi+2sqrt3) = 0.21609479530887568414 (21.6094795309% of the path)"
+  },
+  {
+   "name": "chord_share_is_2sqrt3_b",
+   "ok": true,
+   "detail": "chord_share / b = 3.4641016151377545871 = 2*sqrt3 ≈ 3.4641 — b is NOT the chord share"
+  },
+  {
+   "name": "chord_share_ne_b",
+   "ok": true,
+   "detail": "|chord_share - b| = 0.153713601188"
+  },
+  {
+   "name": "chord_calibration_rejected",
+   "ok": true,
+   "detail": "the chord-share calibration would decrement 2.362761231% per cycle (phi_c = 12.47976446 deg) — 12.131635x the radius-share decrement; excluded by the constant"
   },
   {
    "name": "topo_2_2_eq_b",
@@ -71,12 +102,12 @@
   {
    "name": "topo_unique_among_1..20",
    "ok": true,
-   "detail": "посторонние попадания: []"
+   "detail": "stray hits: [] (uniqueness of the DECOMPOSITION 4pi+2sqrt3 = 2pi r + sqrt3 c; the (2,2) identification is the post-factum physical input)"
   },
   {
    "name": "topo_nearest_miss",
    "ok": true,
-   "detail": "ближайший промах: b(1, 6) отклонение 0.00241294 (3.868% от b)"
+   "detail": "nearest miss: b(1, 6) deviation 0.00241294 (3.868% of b)"
   },
   {
    "name": "theta_b_bounds",
@@ -89,29 +120,59 @@
    "detail": "cos theta_b = 0.99805239673077013922986386661311573465686579183884"
   },
   {
-   "name": "braking_per_cycle",
+   "name": "braking_per_CYCLE",
    "ok": true,
-   "detail": "торможение за цикл = 0.00194760326923 (0.19476033%)"
+   "detail": "braking per CAPTURE CYCLE = 0.00194760326923 (0.19476033%)"
   },
   {
    "name": "gamma_step_eq_closed",
    "ok": true,
-   "detail": "gamma_step = 0.0019495023146022726642643589896271923750268809305388"
+   "detail": "gamma_step (per cycle) = 0.0019495023146022726642643589896271923750268809305388"
   },
   {
    "name": "T_cyc_2_551",
    "ok": true,
-   "detail": "T_cyc/T = 2.55132889542"
+   "detail": "T_cyc/T = 2.55132889542 turnover periods"
+  },
+  {
+   "name": "gamma_per_revolution",
+   "ok": true,
+   "detail": "gamma per revolution = gamma_step/T_cyc = 0.0007641125054870575926"
+  },
+  {
+   "name": "decay_per_revolution_eq_cos^1/T",
+   "ok": true,
+   "detail": "factor per revolution = cos^(1/2.5513) theta_b = 0.99923617935413086866"
+  },
+  {
+   "name": "braking_per_REVOLUTION",
+   "ok": true,
+   "detail": "braking per REVOLUTION = 0.0007638206458691313393 (0.07638206459%) — not 0.195%: that is per CYCLE"
+  },
+  {
+   "name": "e_fold_revolutions",
+   "ok": true,
+   "detail": "e-folding time = T_cyc/gamma_step = 1308.70780522 revolutions (≈ 1309)"
+  },
+  {
+   "name": "eps_per_revolution",
+   "ok": true,
+   "detail": "eps_b/eps per revolution = cos^(3/2.5513) theta_b = 0.99771028788270002094 (decrement 0.2289712117%)"
+  },
+  {
+   "name": "kstar_per_revolution",
+   "ok": true,
+   "detail": "k*_b/k* per revolution = cos^(0.75/2.5513) theta_b = 0.99942707980237271999 (decrement 0.05729201976%)"
   },
   {
    "name": "transit_prediction_P1",
    "ok": true,
-   "detail": "транзит = 16.030472229497 ядерных радиуса"
+   "detail": "transit = 16.030472229497 core radii"
   },
   {
-   "name": "epsRatio_eq_cos_cubed",
+   "name": "epsRatio_eq_cos_cubed_PER_CYCLE",
    "ok": true,
-   "detail": "eps_b/eps = 0.99416856228022547797959712736234364579258246305333"
+   "detail": "eps_b/eps = 0.99416856228022547797959712736234364579258246305333 (per capture cycle)"
   },
   {
    "name": "epsRatio_lt_one",
@@ -121,27 +182,52 @@
   {
    "name": "kStarRatio_eq_(1-b^2)^(3/8)",
    "ok": true,
-   "detail": "k*_b/k* = 0.99853894165057534744881589870573961268534473244378"
+   "detail": "k*_b/k* = 0.99853894165057534744881589870573961268534473244378 (per capture cycle)"
   },
   {
    "name": "kStarRatio_eq_cos^(3/4)",
    "ok": true,
-   "detail": "k*_b/k* = cos^(3/4) theta_b"
+   "detail": "k*_b/k* = cos^(3/4) theta_b (per capture cycle)"
   },
   {
-   "name": "kStar_eta_exact",
+   "name": "kStar_eta_product_k41_DEFINITIONAL",
    "ok": true,
-   "detail": "k*_b * eta_b = k* * eta точно"
+   "detail": "k*_b * eta_b = k* * eta holds by construction (P3 is definitional: any K41 calibration of eta_b makes the product 1 — not a falsifiable check)"
   },
   {
-   "name": "decay_8_cycles",
+   "name": "decay_8_cycles_algebra",
    "ok": true,
-   "detail": "Omega_8/Omega_0 = 0.98452496958579629087"
+   "detail": "Omega_8/Omega_0 = 0.98452496958579629087 (algebraic identity)"
   },
   {
-   "name": "triad_execution_scan",
+   "name": "triad_execution_cos8",
    "ok": true,
-   "detail": "kirchhoff_triad.json блоки: ['lagrange_relative_equilibrium_10_periods', 'normalization_check', 'protocol_step_artifact', 'rk4_order_check', 'ok'] (числовое сопоставление cos^8 см. Paper 2)"
+   "detail": "measured Omega_n vs Omega_0 cos^n(theta_b) on the LIVE triad: worst relative residual 7.6128e-12 over 8 cycles (tolerance 1e-9; artifact: papers/correction-b/derivation/capture_cycle.json)"
+  },
+  {
+   "name": "triad_execution_p2_rate",
+   "ok": true,
+   "detail": "measured per-cycle decrement rate vs gamma_step = -ln cos(theta_b): worst deviation 1.57579e-13 (tolerance 1e-9)"
+  },
+  {
+   "name": "triad_execution_p4_equilateral",
+   "ok": true,
+   "detail": "max side deviation over the 8-cycle braked run = 2.220e-16 (tolerance 1e-12; the trunk stays equilateral)"
+  },
+  {
+   "name": "skeleton_path_residual",
+   "ok": true,
+   "detail": "walked path 16.0304722289 vs exact 16.0304722295, residual 5.713e-10"
+  },
+  {
+   "name": "kirchhoff_step_artifact_per_revolution",
+   "ok": true,
+   "detail": "step artifact dt = T/1: after one REVOLUTION ratio = 0.9980523967307702 = cos theta_b — the artifact's time unit is the revolution; the capture cycle is 2.5513 revolutions, so per cycle this convention would give cos^2.5513 (NOT the mechanism's cos theta_b per cycle)"
+  },
+  {
+   "name": "kirchhoff_step_artifact_per_cycle",
+   "ok": true,
+   "detail": "step artifact dt = T_cyc/1: after one CAPTURE CYCLE ratio = 0.9980523967307702 = cos theta_b (the per-cycle convention, dual to the above)"
   },
   {
    "name": "b_gt_062",
@@ -158,5 +244,6 @@
    "ok": true,
    "detail": "b < 0.063"
   }
- ]
+ ],
+ "skipped_checks": []
 }

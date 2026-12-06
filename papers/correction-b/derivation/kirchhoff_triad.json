@@ -19,7 +19,8 @@
  },
  "protocol_step_artifact": {
   "T_protocol_units": 1.0,
-  "note": "gamma_eff(dt) -> 0 as dt -> 0: the braking lives in the step, not in the continuous fluid (matches BrakingForm.lean).",
+  "time_unit": "one revolution T (turnover period); per-REVOLUTION convention",
+  "note": "gamma_eff(dt) -> 0 as dt -> 0: the braking lives in the step, not in the continuous fluid (matches BrakingForm.lean). With THIS time unit the factor after one revolution is cos(theta_b); after one capture cycle (2.5513 T) it would be cos(theta_b)^2.5513 — the dual per-cycle artifact below carries cos(theta_b) per cycle instead.",
   "steps": {
    "dt = T/1": {
     "omega_ratio_after_T": 0.9980523967307702,
@@ -47,7 +48,32 @@
     "gamma_eff_theory_-ln cos(dt*theta_b)/dt": 1.902574015684452e-06
    }
   },
-  "gamma_step_exact = -1/2 ln(1-b^2)": "0.0019495023146022726642643589896271923750268809305386"
+  "gamma_step_exact = -1/2 ln(1-b^2) (per cycle)": "0.0019495023146022726642643589896271923750268809305386"
+ },
+ "protocol_step_artifact_per_cycle": {
+  "T_cycle_units": 2.551328895421792,
+  "time_unit": "one capture cycle T_cyc = (2+sqrt(3)/pi) T ≈ 2.5513 revolutions; per-CYCLE convention (the mechanism reading of Paper 2)",
+  "note": "after one capture cycle the factor is exactly cos(theta_b) (decrement 0.194760% per cycle); per revolution the same protocol reads cos(theta_b)^(1/2.5513) (decrement 0.076382%, e-folding 1308.7 revolutions) — exact dual convention, no free parameter.",
+  "steps": {
+   "dt = T_cyc/1": {
+    "omega_ratio_after_cycle": 0.9980523967307702,
+    "gamma_per_cycle": 0.001949502314602237,
+    "gamma_per_revolution": 0.0007641125054870436,
+    "gamma_per_revolution_theory": 0.0007641125054870575
+   },
+   "dt = T_cyc/2": {
+    "omega_ratio_after_cycle": 0.9990261983653851,
+    "gamma_per_cycle": 0.0009742760874670189,
+    "gamma_per_revolution": 0.00038187004788575057,
+    "gamma_per_revolution_theory": 0.0007641125054870575
+   },
+   "dt = T_cyc/8": {
+    "omega_ratio_after_cycle": 0.9997564977064918,
+    "gamma_per_cycle": 0.00024353194500526554,
+    "gamma_per_revolution": 9.545297959909015e-05,
+    "gamma_per_revolution_theory": 0.0007641125054870575
+   }
+  }
  },
  "rk4_order_check": {
   "case": "equilateral triad, phase error over 2 turnover periods",

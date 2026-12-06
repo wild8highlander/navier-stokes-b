@@ -66,16 +66,34 @@ as it sweeps them down and up, and it collapses under the impacts.*
   braking share of one cycle is `b = R/P = 1/(4π+2√3)` — the repository
   constant to **all fifty pinned digits** (`sin θ_b = b`,
   `cos θ_b = 0.99805`, decrement `−ln cos θ_b = 1.9495e−3` per cycle).
-* **Topology selection.** `b(r,c) = 1/(2πr+√3·c)`: of all (r, c) cycles only
-  the minimal closed cycle **(2, 2)** reproduces the constant — the measured
-  `b` chooses the topology, and the dimensionless transit path 16.03 core
-  radii becomes a DNS-falsifiable prediction (P1–P4 in the paper).
+  Terminology (post-audit): `b` is the **radius share** — one radius of path
+  per cycle. The two chords make up `2√3/(4π+2√3) = 0.21609 = 2√3·b` of the
+  path; reading b as the chord share is a different, falsifiable calibration
+  (it would predict a 2.363% decrement per cycle, 12.13× the radius-share
+  one) — excluded by the constant.
+* **Topology — uniqueness of the decomposition.** `b(r,c) = 1/(2πr+√3·c)`:
+  of all (r, c) cycles only the minimal closed cycle **(2, 2)** decomposes
+  `4π+2√3` as `2πr+√3c` (uniqueness proved in Lean modulo the classical
+  irrationality of `π²`, Legendre 1794 — Lindemann–Weierstrass is not
+  needed). Honest scope: the theorem proves uniqueness of the decomposition;
+  the physical identification of the measured constant with the minimal
+  closed cycle is the post-factum input, and what uniqueness adds is that
+  the fit is exclusive. The dimensionless transit path 16.03 core radii
+  remains a DNS-falsifiable prediction (P1–P4 in the paper).
 * **The step is physical.** `γ_eff(dt) → 0` (Paper 1, Lean-confirmed) means no
   *continuous* braking rate exists — the braking lives in countable collision
   events. One protocol step = one capture cycle
-  (`T_cyc = (2+√3/π)·T ≈ 2.551` turnover periods). Executed end-to-end on the
-  real triad: the trunk stays equilateral (side deviation 2.2e−16) while
-  `Ω_n = Ω_0·cos^n θ_b` to **7.6e−12** over eight cycles.
+  (`T_cyc = (2+√3/π)·T ≈ 2.551` turnover periods). **Dual time convention**
+  (post-audit, both first-class, exact conversion): per CYCLE the vorticity
+  factor is `cos θ_b` (decrement 0.194760% per cycle, `γ_step = 1.9495e−3`);
+  per REVOLUTION it is `cos^{1/2.5513}θ_b` (decrement **0.076382%**,
+  `γ_rev = 7.6411e−4`, e-folding time **1308.7 ≈ 1309 revolutions**); the
+  spectral ratios `ε_b/ε = cos³θ_b`, `k*_b/k* = cos^{3/4}θ_b` attach to the
+  cycle (per revolution: `cos^{3/2.5513}θ_b`, `cos^{0.75/2.5513}θ_b`).
+  Executed end-to-end on the real triad: the trunk stays equilateral (side
+  deviation 2.2e−16) while `Ω_n = Ω_0·cos^n θ_b` to **7.6e−12** over eight
+  cycles (`capture_cycle.json`, block `protocol_per_cycle`; machine-checked
+  in `verification/lean4/capture_cycle_check.py`, 40/40 checks).
 * **Status register** (§8 of the paper): geometry and algebra EXACT; the unit
   `J₀ = 1` impulse per cycle is **declared** (provisional, like `ℓ` in H1);
   the realization of the cycle in nature is a **hypothesis** with named
