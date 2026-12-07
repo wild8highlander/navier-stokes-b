@@ -1,0 +1,60 @@
+# Lean 4 verification of the nsb_verification package (NsbCore):
+# real toolchain run: lake build + axiom audit + runner.
+# The same checks run locally via verification/pipeline/run_pipeline.py (S07b)
+# and in CI here, so a machine without elan/lake gets honest executed:false
+# instead of a fake pass.
+
+name: lean-verify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'verification/lean4/**'
+      - '.github/workflows/lean-verify.yml'
+  workflow_dispatch: {}
+
+jobs:
+  lean-build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build NsbCore (lean-action: elan + mathlib cache)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: verification/lean4
+          auto-config: true
+          use-github-cache: true
+
+      - name: Axiom audit (#print axioms — admissible base only)
+        working-directory: verification/lean4
+        run: |
+          lake env lean Tests/AxiomAudit.lean | tee axiom_audit.log
+          python3 - <<'PYEOF'
+          import re, sys
+          admissible = {"propext", "Classical.choice", "Quot.sound", "Lean.ofReduceBool"}
+          ok, n = True, 0
+          for line in open("axiom_audit.log", encoding="utf-8"):
+              m = re.search(r"depends on axioms: \[(.*)\]", line)
+              if not m:
+                  continue
+              n += 1
+              used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              if not used <= admissible:
+                  print("NON-ADMISSIBLE:", line.strip())
+                  ok = False
+          print(f"audited {n} theorems; {'CLEAN' if ok else 'DIRTY'}")
+          sys.exit(0 if ok and n > 0 else 1)
+          PYEOF
+
+      - name: Runner (lake exe check)
+        working-directory: verification/lean4
+        run: lake exe check
+
+      - name: Upload the axiom audit log
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-audit
+          path: verification/lean4/axiom_audit.log

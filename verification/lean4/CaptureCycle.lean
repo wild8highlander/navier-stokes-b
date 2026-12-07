@@ -136,25 +136,25 @@ theorem braking_share_scale_invariant {R R' : ℝ} (hR : 0 < R) (hR' : 0 < R') :
 ≈ 0.21609` (12.48° when read as arcsin). This is NOT the repository constant. -/
 def chordShare (R : ℝ) : ℝ := (collapseChord R + exitChord R) / cyclePath R
 
-theorem chordShare_eq (R : ℝ) :
+theorem chordShare_eq (R : ℝ) (hR : R ≠ 0) :
     chordShare R = 2 * Real.sqrt 3 / (4 * Real.pi + 2 * Real.sqrt 3) := by
-  unfold chordShare
+  unfold chordShare exitChord
   rw [cyclePath_eq, collapseChord_eq_sqrt3]
   field_simp
   ring
 
 /-- The chord share in units of the constant: `chordShare = 2√3·b` — the
 chords are `2√3 ≈ 3.4641` times the radius share `b = R/P`. -/
-theorem chordShare_eq_two_sqrt3_mul_b (R : ℝ) :
+theorem chordShare_eq_two_sqrt3_mul_b (R : ℝ) (hR : R ≠ 0) :
     chordShare R = 2 * Real.sqrt 3 * bCorrection := by
-  rw [chordShare_eq R, VortexTube.b_eq_kirchhoff_value]
+  rw [chordShare_eq R hR, VortexTube.b_eq_kirchhoff_value]
   ring
 
 /-- ★ Disambiguation (audit fix): the chord share is NOT the constant.
 `2√3/(4π+2√3) ≠ 1/(4π+2√3)` because `2√3 ≠ 1`. The constant `bCorrection`
 is the RADIUS share `R/P` (`b_eq_capture_share`), not the share of chords. -/
 theorem chordShare_ne_b (R : ℝ) (hR : 0 < R) : chordShare R ≠ bCorrection := by
-  rw [chordShare_eq_two_sqrt3_mul_b R]
+  rw [chordShare_eq_two_sqrt3_mul_b R (ne_of_gt hR)]
   intro hcon
   have h21 : (2:ℝ) * Real.sqrt 3 = 1 :=
     mul_left_cancel₀ (ne_of_gt bCorrection_pos)
@@ -200,18 +200,21 @@ hypothesis of `cycle_topo_unique` — the same honesty register as the physics
 axioms of Papers 1–2. -/
 theorem irrational_pi_div_sqrt_three_of_irrational_pi_sq
     (hpi2 : Irrational (Real.pi ^ 2)) : Irrational (Real.pi / Real.sqrt 3) := by
-  show ∀ q : ℚ, Real.pi / Real.sqrt 3 ≠ (q:ℝ)
-  intro q hq
-  refine hpi2 (3 * q ^ 2) ?_
+  intro hmem
+  obtain ⟨q, hq⟩ := hmem
+  have hq' : Real.pi / Real.sqrt 3 = (q:ℝ) := hq.symm
   have hs3 : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hs3ne : Real.sqrt 3 ≠ 0 := ne_of_gt hs3
   have hπ : Real.pi = (q:ℝ) * Real.sqrt 3 := by
-    rw [← hq]
+    rw [← hq']
     field_simp
   have hcast : ((3 * q ^ 2 : ℚ) : ℝ) = (3:ℝ) * (q:ℝ) ^ 2 := by
     push_cast
     ring
-  rw [hπ, hcast, mul_pow, Real.sq_sqrt (le_of_lt hs3)]
-  ring
+  have hπ2 : Real.pi ^ 2 = (3:ℝ) * (q:ℝ) ^ 2 := by
+    rw [hπ, mul_pow, Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num)]
+    ring
+  exact hpi2 (Set.mem_range.mpr ⟨3 * q ^ 2, hcast.trans hπ2.symm⟩)
 
 /-! ## 3. Cycle topology: the table b(r,c) (exact) -/
 
@@ -354,6 +357,13 @@ Under the per-cycle convention (one protocol step = one capture cycle, dt = 1)
 this is exactly the effective braking rate of the protocol per cycle. -/
 def gammaStep : ℝ := -(Real.log (Real.cos θ_b))
 
+/-- `cos θ_b > 0` (θ_b = arcsin b ∈ (0, π/2)). -/
+theorem cos_θ_b_pos : 0 < Real.cos θ_b := by
+  have hlo : -(Real.pi / 2) < θ_b :=
+    lt_trans (by linarith [Real.pi_pos]) theta_b_pos
+  have hhi : θ_b < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr b_lt_one
+  exact Real.cos_pos_of_mem_Ioo ⟨hlo, hhi⟩
+
 /-- Closed form: `γ_step = −½·ln(1−b²)` — exact algebra, no approximations
 (`derivation_scan.json` pins the match to 50 digits). -/
 theorem gammaStep_eq : gammaStep = -(Real.log (1 - bCorrection ^ 2)) / 2 := by
@@ -371,9 +381,7 @@ theorem gammaStep_pos : 0 < gammaStep := by
     show Real.arcsin bCorrection ≤ Real.pi
     linarith [Real.pi_pos]
   have hlt : Real.cos θ_b < 1 := cos_lt_one hθ1 hθ2
-  have hc0 : 0 < Real.cos θ_b :=
-    cos_pos (by linarith [Real.neg_pi_div_two_le_arcsin bCorrection, theta_b_pos])
-      (Real.arcsin_lt_pi_div_two.mpr b_lt_one)
+  have hc0 : 0 < Real.cos θ_b := cos_θ_b_pos
   unfold gammaStep
   linarith [Real.log_neg hc0 hlt]
 
@@ -437,11 +445,6 @@ theorem theta_b_bounds : bCorrection < θ_b ∧ θ_b < 1 / 16 := by
 
 /-! ## 6. Dual time convention: per capture cycle AND per revolution -/
 
-/-- `cos θ_b > 0` (θ_b = arcsin b ∈ (0, π/2)). -/
-theorem cos_θ_b_pos : 0 < Real.cos θ_b :=
-  cos_pos (by linarith [Real.neg_pi_div_two_le_arcsin bCorrection, theta_b_pos])
-    (Real.arcsin_lt_pi_div_two.mpr b_lt_one)
-
 /-- Decrement rate per revolution (turnover period T), the per-revolution
 reading of `γ_step`: `γ_rev = γ_step/(2+√3/π) ≈ 7.64113e−4` per revolution
 (while γ_step = 1.94950e−3 per CYCLE). -/
@@ -450,9 +453,10 @@ def gammaPerRevolution : ℝ := gammaStep / (2 + Real.sqrt 3 / Real.pi)
 theorem gammaPerRevolution_eq :
     gammaPerRevolution
       = -(Real.log (1 - bCorrection ^ 2)) / (2 * (2 + Real.sqrt 3 / Real.pi)) := by
+  have hD : (0:ℝ) < 2 + Real.sqrt 3 / Real.pi := by positivity
   unfold gammaPerRevolution
   rw [gammaStep_eq]
-  ring
+  field_simp
 
 /-- General exact conversion between the two time conventions: a per-cycle
 factor `cos^e θ_b` reads, per revolution, as `cos^{e/(2+√3/π)}θ_b` —
@@ -463,8 +467,14 @@ REVOLUTION it is e/(2+√3/π). -/
 theorem decayFactor_eq_cos_rpow (e : ℝ) :
     Real.exp (-(e * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
       = (Real.cos θ_b) ^ (e / (2 + Real.sqrt 3 / Real.pi)) := by
-  unfold gammaStep
-  rw [neg_mul, neg_neg, Real.rpow_def_of_pos cos_θ_b_pos]
+  have hD : (0:ℝ) < 2 + Real.sqrt 3 / Real.pi := by positivity
+  have hx0 : (0:ℝ) ≤ 1 - bCorrection ^ 2 :=
+    le_of_lt (by nlinarith [bCorrection_pos, bCorrection_lt_one])
+  have hlog : Real.log (Real.cos θ_b) = Real.log (1 - bCorrection ^ 2) / 2 := by
+    rw [cos_θ_b_eq_sqrt_one_sub_b_sq, Real.log_sqrt hx0]
+  rw [Real.rpow_def_of_pos cos_θ_b_pos, hlog, gammaStep_eq]
+  congr 1
+  field_simp
   ring
 
 /-- Vorticity decay factor per REVOLUTION: `exp(−γ_step/(2+√3/π)) =
@@ -547,7 +557,7 @@ theorem kStarRatio_pos : 0 < kStarRatio := by
   unfold kStarRatio
   exact Real.sqrt_pos.mpr (Real.sqrt_pos.mpr h2)
 
-/-- Kolmogorov η-shift: `η_b/η = (ε/ε_b)^{1/4} = (1−b²)^{−3/8} ≈ 1.00146361`
+/-- Kolmogorov η-shift: `η_b/η = (ε/ε_b)^{1/4} = (1−b²)^{−3/8} ≈ 1.00146320`
 (η ∝ ε^{−1/4} at fixed ν). -/
 def etaRatio : ℝ := Real.sqrt (Real.sqrt (1 / epsRatio))
 
@@ -565,13 +575,16 @@ theorem kStar_eta_product : kStarRatio * etaRatio = 1 := by
     unfold epsRatio
     exact mul_pos (by nlinarith [bCorrection_pos, bCorrection_lt_one])
       (Real.sqrt_pos.mpr (by nlinarith [bCorrection_pos, bCorrection_lt_one]))
+  have hne : epsRatio ≠ 0 := ne_of_gt hpos
+  have hpos2 : (0:ℝ) ≤ epsRatio * (1 / epsRatio) :=
+    le_of_lt (mul_pos hpos (div_pos (by norm_num) hpos))
   have hmid : Real.sqrt epsRatio * Real.sqrt (1 / epsRatio) = 1 := by
-    rw [← Real.sqrt_mul (le_of_lt hpos)]
-    rw [Real.sqrt_eq_iff_sq_eq (le_of_lt hpos) (by norm_num : (0:ℝ) ≤ (1:ℝ))]
+    rw [← Real.sqrt_mul (le_of_lt hpos) (1 / epsRatio),
+        Real.sqrt_eq_iff_eq_sq hpos2 (by norm_num : (0:ℝ) ≤ (1:ℝ))]
     field_simp
-    ring
   have houter : Real.sqrt (Real.sqrt epsRatio) * Real.sqrt (Real.sqrt (1 / epsRatio)) = 1 := by
-    rw [← Real.sqrt_mul (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), hmid, Real.sqrt_one]
+    rw [← Real.sqrt_mul (Real.sqrt_nonneg epsRatio) (Real.sqrt (1 / epsRatio)), hmid,
+      Real.sqrt_one]
   unfold kStarRatio etaRatio
   exact houter
 
@@ -602,18 +615,18 @@ complex number: `e^{2iπ/3} = cos(2π/3) + i·sin(2π/3) = −1/2 + i·√3/2`. 
 whole capture-cycle geometry lives on the complex plane: the orbit is the
 circle `|z| = R`, the revolutions are the rotation flow `z(t) = R·e^{it}`,
 and every chord is the image of `R·1` under this rotation. -/
-def triadRotation : ℂ := -1 / 2 + (Real.sqrt 3 / 2) * Complex.I
+def triadRotation : ℂ :=
+  Complex.ofReal (-(1:ℝ) / 2) + Complex.ofReal (Real.sqrt 3 / 2) * Complex.I
 
 theorem triadRotation_re : triadRotation.re = -(1:ℝ) / 2 := by
   simp only [triadRotation, Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.I_re,
-    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero,
-    Complex.add_zero]
-  ring
+    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, sub_zero,
+    add_zero]
 
 theorem triadRotation_im : triadRotation.im = Real.sqrt 3 / 2 := by
   simp only [triadRotation, Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.I_re,
-    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero,
-    Complex.zero_add]
+    Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, sub_zero,
+    zero_add]
   ring
 
 /-- `|ω|² = 1`: the rotation is unit. -/
@@ -630,14 +643,14 @@ def complexChord (R : ℝ) : ℂ := Complex.ofReal R * (triadRotation - 1)
 
 theorem complexChord_re (R : ℝ) : (complexChord R).re = -3 / 2 * R := by
   simp only [complexChord, Complex.mul_re, Complex.sub_re, Complex.one_re, triadRotation_re,
-    triadRotation_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_im, Complex.zero_mul,
-    Complex.mul_zero, Complex.zero_add, Complex.add_zero]
+    triadRotation_im, Complex.ofReal_re, Complex.ofReal_im, Complex.one_im, zero_mul,
+    mul_zero, zero_add, add_zero, sub_zero]
   ring
 
 theorem complexChord_im (R : ℝ) : (complexChord R).im = Real.sqrt 3 / 2 * R := by
   simp only [complexChord, Complex.mul_im, Complex.mul_re, Complex.sub_im, Complex.one_im,
     Complex.one_re, triadRotation_im, triadRotation_re, Complex.ofReal_im, Complex.ofReal_re,
-    Complex.zero_mul, Complex.mul_zero, Complex.zero_add, Complex.add_zero]
+    zero_mul, mul_zero, zero_add, add_zero, sub_zero]
   ring
 
 /-- `|R·(ω−1)|² = 3·R²`: the chord squared over R² is exactly 3. -/
@@ -653,8 +666,8 @@ theorem complexChord_modulus (R : ℝ) (hR : 0 < R) :
   rw [complexChord_normSq R]
   have hsq : (Real.sqrt 3 * R) ^ 2 = 3 * R ^ 2 := by
     linear_combination R ^ 2 * Real.mul_self_sqrt (show (0:ℝ) ≤ 3 by norm_num)
-  exact (Real.sqrt_eq_iff_sq_eq (mul_nonneg (by norm_num) (sq_nonneg R))
-    (mul_nonneg Real.sqrt_nonneg (le_of_lt hR))).mpr hsq
+  exact (Real.sqrt_eq_iff_eq_sq (mul_nonneg (by norm_num) (sq_nonneg R))
+    (mul_nonneg (Real.sqrt_nonneg 3) (le_of_lt hR))).mpr hsq.symm
 
 /-- The complex chord IS the collapse chord of the cycle
 (`collapseChord R = √3·R`). -/
@@ -676,13 +689,13 @@ theorem cos_θ_b_eq_radius_free_share :
   have hinside : (1:ℝ) - (1 / (4 * Real.pi + 2 * Real.sqrt 3)) ^ 2
       = ((4 * Real.pi + 2 * Real.sqrt 3) ^ 2 - 1) / (4 * Real.pi + 2 * Real.sqrt 3) ^ 2 := by
     field_simp
-    ring
   rw [hinside, Real.sqrt_div hDsq,
     Real.sqrt_sq (le_of_lt (lt_trans (by norm_num) hD1))]
 
 /-- `sin θ_b` is the radius share: `sin θ_b = R/P = 1/(4π+2√3)`. -/
 theorem sin_θ_b_eq_radius_share :
     Real.sin θ_b = 1 / cyclePathOverR := by
+  show Real.sin θ_b = 1 / (4 * Real.pi + 2 * Real.sqrt 3)
   rw [Section1.sin_θ_b_eq_b, VortexTube.b_eq_kirchhoff_value]
 
 /-- ★ The braking unit of the protocol as a complex rotation:
@@ -700,15 +713,7 @@ theorem brakingUnit_eq_radius_vector :
   have hcos := cos_θ_b_eq_radius_free_share
   have hsin := sin_θ_b_eq_radius_share
   unfold brakingUnit
-  refine Complex.ext ?_ ?_
-  · simp only [Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
-      Complex.ofReal_re, Complex.ofReal_im, Complex.zero_mul, Complex.mul_zero, sub_zero,
-      Complex.add_zero, Complex.zero_add]
-    exact hcos
-  · simp only [Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.I_re, Complex.I_im,
-      Complex.ofReal_im, Complex.ofReal_re, Complex.zero_mul, Complex.mul_zero,
-      Complex.add_zero, Complex.zero_add]
-    exact hsin
+  rw [hcos, hsin]
 
 /-- ★ The per-cycle decrement as the radius shortfall of the path:
 `1 − cos θ_b = (P − √(P²−R²))/P` — how much of the normalized path remains
@@ -718,8 +723,10 @@ radius share R/P alone (0.194760% per cycle at P/R = 4π+2√3). -/
 theorem decrement_eq_radius_shortfall :
     1 - Real.cos θ_b
       = (cyclePathOverR - Real.sqrt (cyclePathOverR ^ 2 - 1)) / cyclePathOverR := by
+  have hP : (0:ℝ) < cyclePathOverR := lt_trans (by norm_num) one_lt_cyclePathOverR
+  have hPne : cyclePathOverR ≠ 0 := ne_of_gt hP
   rw [cos_θ_b_eq_radius_free_share]
-  ring
+  field_simp
 
 /-! ## 9. Status register: what is and is not proved here -/
 

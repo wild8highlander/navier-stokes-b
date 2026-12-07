@@ -1,0 +1,5 @@
+# machine state of the checkpointed run - never committed
+state.json
+state.json.tmp
+logs/
+artifacts/
