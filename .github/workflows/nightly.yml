@@ -69,6 +69,16 @@ jobs:
         run: python verification/pipeline/steps/research_golden.py
       - name: S15 — the Julia mirror
         run: python verification/pipeline/steps/research_julia.py
+      - name: exp M — the forced-turbulence ε bridge (n=64, ~12 min)
+        run: |
+          cd nsb-lab-research/research
+          python3 b_volume_3d_dns.py --exp forced --n-forced 64 --outdir /tmp/dns_nightly
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/dns_nightly/exp_forced.json'))
+          assert d['pass'], d['verdicts']
+          print('exp M PASS: ratio =', round(d['ratio_mean'], 4), '±', round(d['ratio_std'], 4))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: research-full-protocols

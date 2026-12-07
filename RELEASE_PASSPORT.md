@@ -39,6 +39,11 @@
 | **S_sign** — the sign regression of the flux identity (`+sin θ_b`, fixed 2026-12-07) | **PASS**: slope div on +(n_b·ω) = 0.06238119412102829 ≈ sin θ_b; flipped = − | 2026-12-07 |
 | Julia mirror (B = 118.638640, monitor = 0.999688) | **MANDATORY with Julia** (CI `research-golden` job); honest skip without | per push (CI) / nightly |
 | Kolmogorov bridge numbers (η = 10…84 µm; V₁ = 4.2·10⁻¹⁵…2.5·10⁻¹² m³; m_abs = 1.2301157) | corrected 2026-12-07 (review item 2) | 2026-12-07 |
+| **VQ battery** (item 7: Q1–Q4, NEG×3 controls, ARB×8 axes, TURB bound) | **ALL PASS** (`b_volume_predictions.py`, `summary_predictions.json`) | 2026-12-07 |
+| **exp L — 3D annihilation** (item 6: Crow anti-parallel pair, n=128, B(t) collapse + control retention) | see `summary_dns.json` | 2026-12-07 |
+| **exp M — forced turbulence** (item 8: ε measured directly, 𝔅/W vs ½ω_η scatter) | see `summary_dns.json` | 2026-12-07 |
+| **b_monitor package** (item 14: standalone CLI, [PASS]/JSON contract, port vectors) | selftest **PASS** 4/4 (`test_b_monitor.py`) | 2026-12-07 |
+| **Monographs from data** (item 13: `generate_monograph.py`, three epistemic levels) | RU+EN built from JSON (`monographs/generated/`) | 2026-12-07 |
 
 ## 4. The physics prediction registry (P1–P7)
 

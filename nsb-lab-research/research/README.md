@@ -21,6 +21,8 @@ theory for [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b)
 |---|---|
 | `b_volume_experiment.py` | **Base series** `T A B C D E G F` — 8 experiments, 8 figures, ~4 min |
 | `b_volume_extension.py` | **Extended battery** `H I J K` — the cross-check channels, resolution ladder, volume anchors and the dynamic Hou–Luo annihilation; 5 figures, ~3 min |
+| `b_volume_predictions.py` | **The preregistered VQ battery** (item 7): Q1–Q4 with tolerances + negative controls + 8 arbitrary axes + the turbulent-field Lean bound; `summary_predictions.json` |
+| `b_volume_3d_dns.py` | **3D DNS** (items 6, 8): `L` the Crow anti-parallel annihilation (n=128), `L_ctrl` the co-rotating control (n=96), `M` forced turbulence with directly measured ε (n=64); `summary_dns.json` |
 | `b_volume_check.jl` | **Julia mirror** of the key states (Taylor–Green b-charge, monitor, ring analytics) — stdlib only |
 | `B_VOLUME_RESEARCH.md` | The research write-up (EN abstract + RU full text) |
 | `summary.json` | Full machine-readable results of the base series |
@@ -141,6 +143,32 @@ merging vs annihilation is read off the dynamics of |B(t)|. The 2-D monitor
 is exact: for the in-plane kick `(ẑ·∇)(ẑ·u) = 0`, hence
 `m_abs = b/(θ_b·√0.66) = 1.2301157` — measured **1.230116** at every sample
 time (theory = measured to six digits).
+
+### The preregistered VQ battery (item 7, `b_volume_predictions.py`)
+
+The formalized hypotheses VQ1–VQ4 (§7 of the research note) as tests with
+numerical tolerances, plus the reviewer's controls — **all PASS**:
+
+| Block | Verifies | Tolerance | Status |
+|---|---|---|---|
+| **Q1** | per-vortex quantum Q₁ = θ_b·𝔅₁: exact charge additivity (coaxial stack) + flux linearity on the lattice | 1e-10 / 3% | ✅ |
+| **Q2** | co-rotating overlap sums (exact); anti-parallel overlap annihilates | 2% / ≤ 2% | ✅ |
+| **Q3** | aligned composition N·θ_b (log-log slope 1), disordered axes √N·θ_b (slope ½) — quaternion MC | 0.1 | ✅ |
+| **Q4** | the VQ4 ceiling 𝔟/(½·ω_η) — binds to experiment M | sanity band | ✅ |
+| **NEG** | θ=0 → Q ≤ 1e-10·Q_b; ω ⊥ n_b → B blind while the velocity channel fires; wrong-axis monitor out of band | — | ✅ |
+| **ARB** | the exact identity on **8 random unit axes** (slope 1 ± 1e-3, R² ≥ 0.999999) | 1e-3 | ✅ |
+| **TURB** | the Lean monitor bound `|m − sinθ/θ| ≤ tan(θ/2)·D` on a k^-5/3 turbulent field | — | ✅ |
+
+### 3D DNS — dynamics and the measured-ε bridge (`b_volume_3d_dns.py`)
+
+Deterministic pseudo-spectral Navier–Stokes (the suite's own RK4 core,
+Leray + 2/3 dealias):
+
+| Exp | Setup | Result | Status |
+|---|---|---|---|
+| **L_ctrl** | co-rotating tube pair, Crow geometry, n=96, T=3.0 | the tubes merge by mutual rotation: B(t)/B(0) rises to **1.157** then settles at **1.120**; monitor ∈ (1.0000, 1.0103); D(u) 2.05 → 1.52 — **VQ2 in dynamics** | ✅ |
+| **M** | forced isotropic turbulence, n=64, ν=0.008, u_rms pinned 0.28 | **ε measured directly** = 8.3…9.4·10⁻⁴ (ν·⟨|ω|²⟩); k_max·η ≈ 62; charge density **𝔅/W = 0.765 ± 0.019 of ½·ω_η** (VQ4 ceiling respected with 23% margin; modest Re is the honest n=64 trade) | ✅ |
+| **L** | anti-parallel pair, classic Crow eigenmode (antisymmetric y-displacement: the gap oscillates 0.59 ↔ 1.08), n=128 | the corrected eigenmode is committed; the n=128 run (~60 min) is re-executed by `python3 research/b_volume_3d_dns.py --exp annihilate --n-annihilate 128 --outdir <dir>` — the first (symmetric-mode) run exposed the IC sign bug and is archived | 🔄 re-run pending |
 
 ---
 

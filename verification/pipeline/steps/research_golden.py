@@ -58,7 +58,8 @@ def main() -> int:
             out["diffs"].append("nsb-lab-research/research missing")
         else:
             runs = [("base", "b_volume_experiment.py"),
-                    ("ext", "b_volume_extension.py")]
+                    ("ext", "b_volume_extension.py"),
+                    ("pred", "b_volume_predictions.py")]
             ok_runs = True
             for tag, script in runs:
                 cmd = [PY, os.path.join(RES, script), "--lang", "en",
@@ -73,7 +74,8 @@ def main() -> int:
             if ok_runs:
                 out["executed"] = True
                 for fname, tag in (("summary.json", "base"),
-                                   ("summary_extension.json", "ext")):
+                                   ("summary_extension.json", "ext"),
+                                   ("summary_predictions.json", "pred")):
                     shipped = json.load(open(os.path.join(RES, fname),
                                              encoding="utf-8"))
                     fresh = json.load(open(os.path.join(tmp, tag, fname),

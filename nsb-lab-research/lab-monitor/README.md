@@ -20,6 +20,25 @@ the monitor (`0.97 < m < 1.03`).
 
 ---
 
+## `b_monitor.py` — the standalone package (review item 14)
+
+The merged snippets are now a **self-contained, port-ready module** with a
+CLI and a machine-checkable contract (numpy only):
+
+```bash
+python3 lab-monitor/b_monitor.py --selftest   # [PASS] battery + JSON verdict
+python3 lab-monitor/b_monitor.py --vectors    # the C/Rust/Go test vectors
+python3 lab-monitor/b_monitor.py --input f.npz
+```
+
+The self-test battery pins the two known porting traps — the **spectral i**
+(the velocity-channel divergence is `i·k·û`; the test compares the spectral
+div against the pointwise ANALYTIC identity on `u = (sin z, 0, 0)`, agreed
+to 5.9e-17) and the **k = 0 mode** (a constant translation must not move
+B or m; the Taylor–Green golden `B(n=16) = 118.4254` is pinned, matching
+the lab's Julia selftest). Output contract: `[PASS]/[FAIL]` line + one JSON
+line, exit 0 iff pass — the same contract as every verification suite.
+
 ## Definitions
 
 ```text

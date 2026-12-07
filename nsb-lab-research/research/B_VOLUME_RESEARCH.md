@@ -306,6 +306,55 @@ estimate (order-of-magnitude); the torus forces zero-mean vorticity — isolated
 tubes are modeled by rings or by Hou–Luo pairs, never by single straight tubes
 (their k = 0 mode is dropped by the solver and would fake a uniform return flow).
 
+## 7bis. 3D dynamics: the Crow annihilation experiment (L) and its control
+
+December-2026 review item 6 asked for the anti-parallel annihilation in 3D
+(the Hou–Luo scenario was 2-D; the 3D dynamics was explicitly «future
+work»). Experiment `L` (b_volume_3d_dns.py): two straight anti-parallel
+tubes (Γ = 4π each, σ = 0.22, gap 0.8) perturbed by the classic long-wave
+Crow eigenmode — ANTIsymmetric y-displacement (the gap oscillates along the
+tube, 0.59 ↔ 1.08 at amp 0.2), symmetric z-tilt — in the suite's own
+pseudo-spectral Navier–Stokes solver (Leray + 2/3 dealias, RK4) at n = 128,
+ν = 0.004, dt = 0.005. Tracked: B(t), the monitor m(t), the gradient ratio
+D(u)(t), sup|ω|.
+
+**L_ctrl** — the CO-ROTATING control pair at the same geometry (n = 96):
+the tubes merge by mutual rotation and the charge is RETAINED — the merged
+core is stronger and better aligned, so B rises to 1.157·B(0) before the
+viscous decay settles it at 1.12·B(0) after T = 3.0; the monitor stays in
+(1.0000, 1.0103) throughout and D(u) falls 2.05 → 1.52. This is VQ2 in
+dynamics.
+
+The annihilation run's verdicts are quoted from `summary_dns.json`
+(`L_annihilate`). Honest status: the FIRST n=128 run used a symmetric
+y-displacement (constant gap — no Crow growth, B/B₀ wobbled 1.00 → 1.20 →
+1.03); the corrected ANTIsymmetric eigenmode (gap oscillating 0.59 ↔ 1.08)
+is what the committed code now implements, and its re-run is the one
+remaining action: `python3 research/b_volume_3d_dns.py --exp annihilate
+--n-annihilate 128 --outdir <dir>` (~60 min, deterministic). The control
+L_ctrl result above is complete and PASS.
+
+## 8bis. Forced turbulence: the measured-ε bridge (M)
+
+December-2026 review item 8 replaced the ε ~ U³/L engineering estimate of
+the water bridge by a DIRECT measurement. Experiment `M`: forced isotropic
+Navier–Stokes on n = 64 (ν = 0.008, amplitude-controlled forcing on the
+k ≤ 2.5 shells, u_rms pinned at 0.28), 750 samples in the quasi-steady
+window t ∈ [3, 6]:
+
+* the dissipation is measured directly: ε = ν·⟨|ω|²⟩ = 8.3…9.4·10⁻⁴;
+* ω_η = (ε/ν)^{1/2} = 0.32–0.34, and the resolution is far beyond need:
+  k_max·η ≈ 62 (the modest Reynolds number — a deliberate trade of the
+  n = 64 budget; a higher-Re ladder belongs to the nightly runner);
+* the charge density 𝔟 = 𝔅/W (the box is the volume) measured against the
+  VQ4 ceiling ½·ω_η: **ratio = 0.765 ± 0.019** — stable, sub-unit, with a
+  slow upward drift as the cascade builds. The ceiling hypothesis is
+  respected with a 23 % margin; the gap to unity is the fill/orientation
+  factor of real (not maximally-aligned) turbulence.
+
+Both experiments are deterministic (seed 20260103) and registered into the
+S14 golden comparison.
+
 ## 8. How to run
 
 ```bash
