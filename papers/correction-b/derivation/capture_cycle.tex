@@ -90,6 +90,13 @@ braking impulse unit per cycle --- is declared (the same logical status as the
 $\ell$ of the gauge law) and made falsifiable: the mechanism predicts tracer
 transits of $16.03$ core radii, ejecta clustering at $120^{\circ}$, axial
 decorrelation at capture, and a $0.195\,\%$ vorticity decrement per cycle.
+The companion Paper 3 (\texttt{wave\_coupling.pdf} in this folder) fixes the
+\emph{scope} of the mechanism (the vortical carriers of the wave field --- the
+breaking-wave barrel and Langmuir cells --- not the potential wave, which is
+irrotational), separates the three meanings of ``coupling'', pre-registers
+the chain-vs-parallel test of $C_S$ with a derived exponent, and records the
+orbit-centre drift reading of $\bd$ with its three competing, DNS-distinguishable
+values.
 All exact claims are verified numerically to machine zero on the real
 Kirchhoff system.
 \end{abstract}
@@ -152,6 +159,17 @@ audit's rules require.
 \bottomrule
 \end{tabularx}
 \end{center}
+
+\begin{remark}[scope of the picture: a wave is not a vortex]
+The carrier of the sweep is a \emph{wave}, and a potential wave is
+irrotational: its particle orbits are closed tracer trajectories, not
+circulation, and they brake nothing. The capture-cycle picture is claimed
+only for the \emph{vortical} structures that ride the wave field --- the
+breaking-wave barrel (axis along the crest) and Langmuir cells --- while the
+irrotational orbital motion enters only as the sweep (``down and up''). The
+full scope register, with the null control built into prediction P1, is
+Paper 3, \S2.
+\end{remark}
 
 \section{The kinematic skeleton}
 
@@ -291,10 +309,18 @@ each) --- whose total is exactly the denominator of $\bd$.}
 One revolution cannot host both a down-leg and an up-leg as distinct carried
 phases, and a cycle with only one crossing does not close the capture-release
 event. The charter's ``down and up'' with two impacts selects
-$(r,c) = (2,2)$ as the minimal closed cycle. \S\ref{sec:topo} shows that the
-measured constant $\bd$ enforces exactly this choice --- the topology is not
-an assumption smuggled in; it is selected by the constant and refutable by a
-measurement.
+$(r,c) = (2,2)$ as the minimal closed cycle. Paper 3, \S5, adds a
+mechanism-internal argument that the second review proved with this reading:
+in the complex-plane algebra of the triad the three consecutive chords
+$R(\omega-1)$, $R(\omega^2-\omega)$, $R(1-\omega^2)$ telescope to zero (equivalently
+$1+\omega+\omega^2=0$, machine-exact; \texttt{WaveCoupling.three\_chords\_sum\_zero})
+--- a $(3,3)$ cycle has zero net displacement of the orbit centre, hence no
+drift and no braking --- while two chords end at the third vertex with a net
+displacement of $\sqrt3\,R$, and the middle chord is purely vertical (the
+charter's ``up or down''). \S\ref{sec:topo} shows that the
+measured constant $\bd$ enforces exactly the $(2,2)$ choice --- the topology is
+selected by the constant, internally excluded for $(3,3)$ by the drift
+algebra, and refutable by a measurement.
 \end{remark}
 
 \section{The braking bookkeeping}\label{sec:book}
@@ -352,6 +378,21 @@ $-\ln\cos\tbd = \tfrac12\ln(1-\bd^2) = \sum_{k\ge1} \bd^{2k}/(2k)
 $4.3\times10^{-52}$ at fifty digits).
 \end{proposition}
 
+\begin{remark}[the drift reading of $R$; the honest tension]
+The second review fixed what $R$ physically is: the \emph{displacement of the
+orbit centre} --- a captured particle walks the circle of radius $R$; per
+cycle the centre of that orbit shifts so that the orbit passes through the
+axis of the trunk, and $\bd$ = drift of the orbit centre per cycle / particle
+speed $= R/P$ --- a measurable $6.24\,\%$. The same review stated the honest
+tension this paper adopts as open: the net displacement of the two chords is
+$\sqrt3\,R \ne R$, so if the shift were made by the chords alone the reading
+would be $\sqrt3\,\bd = 0.108$, or $(\sqrt3/2)\,\bd = 0.054$ for its vertical
+(axial) part --- three exact, mutually exclusive values
+($0.0624\,/\,0.108\,/\,0.054$), separated by a single DNS measurement of the
+orbit-centre drift (Paper 3, \S5, prediction P6; the cube-roots algebra that
+kills the three-chord alternative is \texttt{WaveCoupling.\allowbreak{}lean}, \S2).
+\end{remark}
+
 \subsection{Why the discreteness is physical, not numerical}
 
 The companion audit proved (and the repository's \texttt{BrakingForm.lean}
@@ -375,7 +416,12 @@ turnover periods $T$ (the path $P$ traversed at the edge speed
 $\Omega R$), so the honest convention is ``one step per capture cycle'', not
 ``one step per turnover''. The per-step algebra ($\cos\tbd$ per step, then
 $\varepsilon_\bd$, $k^*_\bd$, the horizon recomputation) is unchanged --- the
-step count, not the step duration, carries the protocol.
+step count, not the step duration, carries the protocol. The two clocks are
+both first-class and exactly converted: per CYCLE the decrement is
+$1-\cos\tbd = 0.194760\,\%$ (rate $\gamma_{\mathrm{step}} = 1.9495023\times10^{-3}$);
+per REVOLUTION it is $0.076382\,\%$ (rate $\gamma_{\mathrm{rev}} = 7.6411251\times10^{-4}$,
+e-folding $1308.7 \approx 1309$ revolutions) --- one law, two clocks, and the
+mechanism reading is the per-cycle one (Paper 3, \S6).
 
 \section{Topology selection: the constant chooses the cycle}\label{sec:topo}
 
@@ -480,6 +526,13 @@ the captured particle decorrelate --- the $90^{\circ}$ event of
 \item[P4 (decrement).] The trunk vorticity decreases by
 $1-\cos\tbd = 0.1948\,\%$ per cycle, i.e. at the rate
 $1.9495\times10^{-3}$ per $T_{\mathrm{cyc}} = 2.5513$ turnover periods.
+\item[P5--P7 (the second review's tests).] Registered in Paper 3, \S9:
+P5 --- the pre-registered chain test $C_S/C_{S,\mathrm{Lilly}} = \cos^{\alpha N}\tbd$
+with the derived exponent $\alpha = 1/(2+\sqrt3/\pi) = 0.39195$ and $N =
+L_{\mathrm{coh}}/d$ measured independently; P6 --- the orbit-centre drift
+ratio separating $0.0624\,/\,0.108\,/\,0.054$; P7 --- the per-flow
+transit-path distributions and the topology mix $\bd_{\mathrm{eff}}$
+(Paper 3, \S9).
 \end{description}
 
 \section{Status register}
@@ -529,10 +582,18 @@ The derivation-audit companion paper:
 Theorem for Kirchhoff--Lagrange Derivations, and the Protocol Interpretation},
 \texttt{main.pdf} in this folder, 2026.
 
+\bibitem{paper3}
+The follow-up paper of the second review:
+\textit{From the Capture Cycle to the Wave: Scope, Coupling Semantics, and
+the Pre-Registered Tests of the $\bd$-Mechanism},
+\texttt{wave\_coupling.pdf} in this folder, 2026.
+
 \bibitem{repo}
 Repository artifacts of \texttt{wild8highlander/navier-stokes-b}:
-\texttt{verification/lean4/\{Foundation,BrakingForm,ProofChain\}.lean},
-\texttt{papers/src/main/main\_v2.tex},
+the Lean modules \texttt{Foundation.lean}, \texttt{BrakingForm.lean},
+\texttt{CaptureCycle.lean}, \texttt{WaveCoupling.lean},
+\texttt{ProofChain.lean} (under \texttt{verification/lean4/}),
+\texttt{main\_v2.tex} of \texttt{papers/src/main/},
 the root \texttt{README.md} (pinned digits of $\bd$), and the JSON protocols
 bundled with this paper, 2026.
 

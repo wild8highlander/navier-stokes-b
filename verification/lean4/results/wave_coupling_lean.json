@@ -1,0 +1,207 @@
+{
+ "module": "verification/lean4/WaveCoupling.lean",
+ "paper": "papers/correction-b/derivation/wave_coupling.tex",
+ "precision_dps": 80,
+ "all_ok": true,
+ "passed": 29,
+ "failed": 0,
+ "skipped": 0,
+ "results": {
+  "b": "0.062381194121028227546339671639402081186993306823604",
+  "omega_identity_residual": "0.0",
+  "three_chords_net": "0.0",
+  "drift_candidates": {
+   "T1": "0.062381194121028227546339671639402081186993306823604",
+   "T2": "0.10804739765443784206999804324019510427789862819891",
+   "T3": "0.054023698827218921034999021620097552138949314099457"
+  },
+  "alpha": "0.39195260234556215793000195675980489572210137180109",
+  "chain_table": {
+   "N=10": {
+    "parallel decrement %": "0.19476033",
+    "chain decrement alpha=1 %": "1.9306224",
+    "chain decrement alpha derived %": "0.76120059",
+    "chain factor alpha=1": "0.98069378",
+    "chain factor alpha derived": "0.99238799"
+   },
+   "N=100": {
+    "parallel decrement %": "0.19476033",
+    "chain decrement alpha=1 %": "17.712439",
+    "chain decrement alpha derived %": "7.3564869",
+    "chain factor alpha=1": "0.82287561",
+    "chain factor alpha derived": "0.92643513"
+   },
+   "N=280": {
+    "parallel decrement %": "0.19476033",
+    "chain decrement alpha=1 %": "42.065704",
+    "chain decrement alpha derived %": "19.261246",
+    "chain factor alpha=1": "0.57934296",
+    "chain factor alpha derived": "0.80738754"
+   },
+   "N=1000": {
+    "parallel decrement %": "0.19476033",
+    "chain decrement alpha=1 %": "85.76551",
+    "chain decrement alpha derived %": "53.42529",
+    "chain factor alpha=1": "0.1423449",
+    "chain factor alpha derived": "0.4657471"
+   }
+  },
+  "N_equiv_for_0_579": "714.3720907",
+  "dual_time": {
+   "gamma_step": "0.0019495023146022726642643589896271923750268809305388",
+   "gamma_rev": "0.00076411250548705759259538282809968011469181922921303",
+   "e_fold_revolutions": "1308.70780522"
+  },
+  "cGamma_at_CK_1_5": "26.2026617225246155820390482977",
+  "triad_benchmark": "0.00403144180414993614805275658607",
+  "bridge_u4_residual": "1.0542e-81"
+ },
+ "checks": [
+  {
+   "name": "b_eq_denominator",
+   "ok": true,
+   "detail": "b = 0.062381194121028227546339671639402081186993306823604"
+  },
+  {
+   "name": "triadRotation_re_im",
+   "ok": true,
+   "detail": "omega = -1/2 + i sqrt(3)/2 (CaptureCycle.triadRotation)"
+  },
+  {
+   "name": "omega_sq_add_omega_add_one_eq_zero",
+   "ok": true,
+   "detail": "|1 + omega + omega^2| = 0.0 (exact identity; the review quoted the 3e-16 double-precision residual)"
+  },
+  {
+   "name": "triadRotation_sq_re_im",
+   "ok": true,
+   "detail": "omega^2 = -1/2 - i sqrt(3)/2 (triadRotation_sq_re/_im)"
+  },
+  {
+   "name": "three_chords_sum_zero",
+   "ok": true,
+   "detail": "R(w-1) + R(w^2-w) + R(1-w^2) = 0.0 — a (3,3) cycle has ZERO net orbit-centre displacement: no drift, no braking"
+  },
+  {
+   "name": "two_chords_modulus",
+   "ok": true,
+   "detail": "|R(w^2-1)|/R = 1.7320508075688772935 = sqrt(3) exactly"
+  },
+  {
+   "name": "two_chords_re_im",
+   "ok": true,
+   "detail": "re = -1.5 = -3/2; im = -0.86602540378443864676 = -sqrt(3)/2 (argument -150.0 deg: the third vertex)"
+  },
+  {
+   "name": "two_chords_normSq",
+   "ok": true,
+   "detail": "|R(w^2-1)|^2 / R^2 = 3 exactly (two_chords_normSq)"
+  },
+  {
+   "name": "middle_chord_pure_vertical",
+   "ok": true,
+   "detail": "w^2 - w = 0.0 - 1.732050807568877 i — purely vertical, modulus sqrt(3) R (the charter's 'up or down')"
+  },
+  {
+   "name": "drift_T1_tangency",
+   "ok": true,
+   "detail": "T1 = b = 0.062381194121028227546339671639402081186993306823604 (the repository reading: the orbit passes through the trunk axis)"
+  },
+  {
+   "name": "drift_T2_chord_sum",
+   "ok": true,
+   "detail": "T2 = sqrt(3) b = 0.10804739765443784206999804324019510427789862819891 (the two-chord displacement)"
+  },
+  {
+   "name": "drift_T3_vertical",
+   "ok": true,
+   "detail": "T3 = (sqrt(3)/2) b = 0.054023698827218921034999021620097552138949314099457 (the vertical part)"
+  },
+  {
+   "name": "drift_candidates_pairwise_ne",
+   "ok": true,
+   "detail": "T2/T1 = sqrt(3), T3/T1 = sqrt(3)/2 — one clean measurement (P6) separates them"
+  },
+  {
+   "name": "two_chords_drift_ratio",
+   "ok": true,
+   "detail": "sqrt(3) R / P = 0.10804739765443784206999804324019510427789862819891 = sqrt(3) b exactly"
+  },
+  {
+   "name": "vertical_drift_ratio",
+   "ok": true,
+   "detail": "(sqrt(3)/2) R / P = 0.054023698827218921034999021620097552138949314099457 = (sqrt(3)/2) b exactly"
+  },
+  {
+   "name": "alpha_derived",
+   "ok": true,
+   "detail": "alpha = 1/(2 + sqrt(3)/pi) = 0.39195260234556215793000195675980489572210137180109"
+  },
+  {
+   "name": "chainAlpha_bounds",
+   "ok": true,
+   "detail": "1/3 < alpha < 2/5 — the exact Lean bounds (chainAlpha_gt_third, chainAlpha_lt_two_fifths)"
+  },
+  {
+   "name": "chainFactor_lt_one",
+   "ok": true,
+   "detail": "cos^(alpha*280) theta_b = 0.80738754 < 1 (chainFactor_lt_one: the chain brakes)"
+  },
+  {
+   "name": "chain_decays_in_N",
+   "ok": true,
+   "detail": "cos^(alpha*10) = 0.99238799 > cos^(alpha*280) = 0.80738754 > cos^(alpha*1000) = 0.4657471 — strict decay in N"
+  },
+  {
+   "name": "parallel_independent_of_N",
+   "ok": true,
+   "detail": "parallel mean = cos theta_b = 0.99805239673077013923 for EVERY N (the Biot–Savart side coupling superposes linearly)"
+  },
+  {
+   "name": "review_fit_warning_recorded",
+   "ok": true,
+   "detail": "cos^280 theta_b = 0.57934296 (the review's one-parameter fit); at the DERIVED alpha the same ratio needs N = 714.372"
+  },
+  {
+   "name": "dual_time_conversion",
+   "ok": true,
+   "detail": "gamma_step = 0.0019495023146022726642643589896271923750268809305388 per cycle; gamma_rev = 0.00076411250548705759259538282809968011469181922921303 per revolution; decrement per cycle 0.19476033% vs per revolution 0.076382065%; e-fold 1308.7078 revolutions (alpha is derived from this exact conversion)"
+  },
+  {
+   "name": "cGammaFromCK_value",
+   "ok": true,
+   "detail": "c_Gamma = (2 pi)^(5/3) sqrt(C_K = 1.5) = 26.202661722525"
+  },
+  {
+   "name": "cGamma_roundtrip",
+   "ok": true,
+   "detail": "c_Gamma^2 / (2 pi)^(10/3) = 1.5 = C_K (roundtrip residual 2.1084e-81) — the normalization is exact algebra; OPEN as a measurement (O1)"
+  },
+  {
+   "name": "triad_benchmark_O1",
+   "ok": true,
+   "detail": "bare triad benchmark w/(Gamma_tot k_a^2) = 1/(8 pi^3) = 0.0040314418041499361481 does NOT match (2 pi)^(5/3) sqrt(C_K) under the w/(Gamma_tot k^2) reading — the reviewer's c_Gamma is a different normalization; O1 open"
+  },
+  {
+   "name": "bridge_u4_consistency",
+   "ok": true,
+   "detail": "eps -> w -> eps roundtrip residual 1.0542e-81 (the triad-to-flux bridge: algebra exact, identification provisional)"
+  },
+  {
+   "name": "bioSavart_halving",
+   "ok": true,
+   "detail": "u(d/2) = 2 u(d) exactly — the side coupling is linear in 1/d (Biot–Savart), NOT multiplicative"
+  },
+  {
+   "name": "b_family_members",
+   "ok": true,
+   "detail": "b(1,1) = 0.124762388242056; b(2,2) = 0.0623811941210282 = b; b(3,3) = 0.0415874627473522 — the constant is the minimal closed member"
+  },
+  {
+   "name": "topology_mix_examples",
+   "ok": true,
+   "detail": "mix 70/20/10 gives b_eff = 0.0644605672583958 (+3.33333% vs repo b) — of the order of the flow-to-flow C_S variation to explain"
+  }
+ ],
+ "skipped_checks": []
+}

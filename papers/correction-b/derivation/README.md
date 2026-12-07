@@ -3,25 +3,33 @@
 > **Navigation:** [`papers`](../../README.md) › [`correction-b`](../README.md) › **`derivation`**
 
 This folder answers the December-2026 scientific audit: *where is `b = 1/(4π+2√3)`
-derived?* Two papers, in order:
+derived?* Three papers, in order:
 
 1. **The audit** (`main.pdf`): what is exact, what is provably impossible
    (the no-go theorem for the static-triad class), what is defective.
 2. **The mechanism** (`capture_cycle.pdf`): the physical derivation demanded by
    the audit — the capture cycle of the whirl with the strong trunk, whose
    cycle invariant is *exactly* `4π+2√3`.
+3. **The wave coupling** (`wave_coupling.pdf`): the answer to the second
+   review — scope (wave ≠ vortex), coupling semantics, the pre-registered
+   chain-vs-parallel test, the drift reading of b with its three competing
+   values, and the b-family reconciliation with the C_S spread.
+   Russian summary: [`wave_coupling.ru.md`](wave_coupling.ru.md).
 
 ## Contents
 
 | File | Role |
 |---|---|
 | [`main.tex`](main.tex) / [`main.pdf`](main.pdf) | **Paper 1 — the audit** (8 pages): no-go theorem, scans, exact identities, version-A predictions |
-| [`capture_cycle.tex`](capture_cycle.tex) / [`capture_cycle.pdf`](capture_cycle.pdf) | **Paper 2 — the capture-cycle mechanism** (7 pages): the whirl-trunk particle cycle, cycle path `(4π+2√3)R`, topology selection, falsifiable predictions |
+| [`capture_cycle.tex`](capture_cycle.tex) / [`capture_cycle.pdf`](capture_cycle.pdf) | **Paper 2 — the capture-cycle mechanism** (8 pages): the whirl-trunk particle cycle, cycle path `(4π+2√3)R`, topology selection, falsifiable predictions |
+| [`wave_coupling.tex`](wave_coupling.tex) / [`wave_coupling.pdf`](wave_coupling.pdf) | **Paper 3 — the wave coupling** (10 pages, the second review): scope (wave ≠ vortex), the three meanings of coupling, the pre-registered chain test `cos^{αN}θ_b` with derived α, the ω-algebra and the three drift readings, the b-family and the C_S spread |
+| [`wave_coupling.ru.md`](wave_coupling.ru.md) | Russian summary of Paper 3 |
 | [`derive_b_scan.py`](derive_b_scan.py) | Paper 1: Block A exact identities (50 digits, mpmath) · Block B monomial no-go scan · Block C additive + spectral classes → `derivation_scan.json` |
 | [`kirchhoff_triad.py`](kirchhoff_triad.py) | Paper 1: the **real** Kirchhoff three-vortex system (RK4): Lagrange relative equilibrium to 2.9e−12, invariant drifts, the factor-2 normalization check, the γ_eff(dt) step artifact → `kirchhoff_triad.json` |
 | [`verify_capture_cycle.py`](verify_capture_cycle.py) | Paper 2: exact chord/cycle identities, the topology table, the strong trunk under impacts, the protocol applied **per capture cycle** on the live triad → `capture_cycle.json` |
+| [`verify_wave_coupling.py`](verify_wave_coupling.py) | Paper 3: the ω-identity and chord algebra, the three drift readings, the derived α and the chain table, the coupling algebra (c_Γ round-trip, O1 benchmark, Biot–Savart), the b-family mixes → `wave_coupling.json` |
 | [`fig_gamma_eff.pdf`](fig_gamma_eff.pdf), [`fig_monomial_gap.pdf`](fig_monomial_gap.pdf), [`fig_cycle_decay.pdf`](fig_cycle_decay.pdf) | the figures of the two papers (source PNGs alongside) |
-| [`derivation_scan.json`](derivation_scan.json), [`kirchhoff_triad.json`](kirchhoff_triad.json), [`capture_cycle.json`](capture_cycle.json) | pinned numerical protocols of both papers |
+| [`derivation_scan.json`](derivation_scan.json), [`kirchhoff_triad.json`](kirchhoff_triad.json), [`capture_cycle.json`](capture_cycle.json), [`wave_coupling.json`](wave_coupling.json) | pinned numerical protocols of the papers |
 
 ## Paper 1 — headline results
 
@@ -99,14 +107,61 @@ as it sweeps them down and up, and it collapses under the impacts.*
   the realization of the cycle in nature is a **hypothesis** with named
   measurements attached.
 
+## Paper 3 — the wave coupling (the second review)
+
+The December-2026 second review accepted the hierarchy *b local and
+universal; C_K couples along the wave; C_S is the population of the flow*
+and demanded precision in eight places. The paper supplies all eight:
+
+* **Scope (D1).** A wave is not a vortex: the potential wave is irrotational
+  and its orbits carry no circulation; the capture cycle is claimed only for
+  the **vortical carriers** — the breaking-wave barrel and Langmuir cells —
+  with the irrotational sweep entering as "down and up". P1 carries the null
+  control.
+* **Coupling semantics (D2).** The U4 bridge `ε = w³/(C_K^{3/2}k²)` (algebra
+  exact, identification provisional), the measured C_K as a spectral
+  amplitude, and the Biot–Savart side coupling `Γ/(2πd)` — linear,
+  superposing, not part of C_K. The reviewer normalization
+  `C_K = c_Γ²/(2π)^{10/3}` is recorded as the exact round-trip
+  `c_Γ = (2π)^{5/3}√C_K = 26.203` — OPEN as a measurement (O1; the bare
+  triad benchmark `1/(8π³)` does not match).
+* **Chain vs parallel, pre-registered (D3).** The exponent is DERIVED from
+  the dual time convention alone: `α = 1/(2+√3/π) = 0.39195` (Lean bounds
+  `1/3 < α < 2/5`); the chain factor `cos^{αN}θ_b` strictly decays in N
+  while the parallel mean is `cos θ_b` for ANY N (≈ −0.195 %). The
+  pre-registered test P5: correlate published C_S with the independently
+  measured `N = L_coh/d`. The review's α = 1 fit through N ≈ 280
+  (`cos²⁸⁰θ_b = 0.5793`) is one free parameter — at the derived α the same
+  ratio needs N ≈ 714.
+* **The drift reading (D4, D5).** R is the orbit-centre displacement; b =
+  drift ratio = 6.24 %. The ω-algebra (`1+ω+ω² = 0`, machine-exact) proves
+  three consecutive chords give zero net displacement — (3,3) cannot brake;
+  two chords end at the third vertex with `√3·R`, the middle chord purely
+  vertical. The honest tension (chord sum `√3·b = 0.108` vs tangency
+  `b = 0.0624` vs vertical `(√3/2)·b = 0.054`) is three exact, pairwise
+  distinct readings, separated by one DNS measurement (P6).
+* **When braking (D6).** One law, two clocks: per cycle `0.194760 %`
+  (`γ_step = 1.9495·10⁻³`), per revolution `0.076382 %` (`γ_rev =
+  7.6411·10⁻⁴`, e-fold 1308.7 revolutions) — the mechanism reading is the
+  per-cycle one.
+* **The b-family (D8).** `b(r,c) = 1/(2πr+√3c)` with the constant as the
+  minimal closed member; the topology mix `b_eff = Σ w_j·b(r_j,c_j)` gives
+  +3.33 % (70/20/10) and +6.67 % (40/40/20) — of the order of the C_S
+  spread; both placements of b (into C_K vs into the multiplier inside C_S)
+  carried OPEN with the discriminator D-b (Version-A exponents ±1 vs ∓3/4,
+  the amplified-b b-scan, the per-flow `b_eff` measurement). Transcendence
+  and "fluid-only" caveats recorded (D7).
+
 ## Reproduce
 
 ```bash
 python3 derive_b_scan.py          # ~1 min: exact identities + scans (writes derivation_scan.json)
 python3 kirchhoff_triad.py        # ~1 min: real triad dynamics (writes kirchhoff_triad.json)
 python3 verify_capture_cycle.py   # ~2 min: capture-cycle identities, topology, protocol-per-cycle (writes capture_cycle.json)
+python3 verify_wave_coupling.py   # ~1 min: Paper 3 — chord algebra, drift readings, chain table, coupling algebra (writes wave_coupling.json)
 tectonic main.tex                 # rebuild Paper 1
 tectonic capture_cycle.tex        # rebuild Paper 2
+tectonic wave_coupling.tex        # rebuild Paper 3
 ```
 
 ---

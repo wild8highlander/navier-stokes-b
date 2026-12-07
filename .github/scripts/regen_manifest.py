@@ -15,14 +15,24 @@ SKIP_PARTS = {
     ".vscode", ".cache", "dist", "build", "target", "dist-newstyle",
     ".lake", "output", "site/node_modules",
 }
-# Dependency-managed subtrees excluded from the integrity manifest.
-# verification/web-dashboard is a Node app whose package.json is updated by
-# Dependabot PRs; pinning it into the sha256 manifest broke the
-# manifest-integrity job on every dependency PR (2026-09 CI failures #14-#16).
-# Integrity checking of hashes is meaningful only for the research artifact
-# (data, code, documents, workflows), not for dependency manifests.
+# Subtrees excluded from the integrity manifest:
+#  * verification/web-dashboard is a Node app whose package.json is updated by
+#    Dependabot PRs; pinning it into the sha256 manifest broke the
+#    manifest-integrity job on every dependency PR (2026-09 CI failures #14-#16).
+#  * git-ignored local artifacts (2026-12 fix): the root results/ run
+#    directory (created by pytest), verification/results/ and
+#    verification/code/code/results/ (both in .gitignore), and the lake
+#    manifest (created by `lake update`) must never enter the sha256
+#    manifest — otherwise the manifest-integrity job fails on every fresh
+#    checkout. NB: tracked result directories (data/results/,
+#    research_col_smar/results/, verification/*/results/) STAY in the
+#    manifest — only the exact git-ignored prefixes are excluded.
 SKIP_PREFIXES = (
     "verification/web-dashboard/",
+    "results/",
+    "verification/results/",
+    "verification/code/code/results/",
+    "verification/lean4/lake-manifest.json",
 )
 
 

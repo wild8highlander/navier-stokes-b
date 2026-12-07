@@ -2,7 +2,7 @@
   "package": "navier-stokes-b/b-correction-program",
   "repo": "https://github.com/wild8highlander/navier-stokes-b",
   "origin": "https://github.com/wild8highlander/research-papers",
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "provenance": {
     "L1_L4": "verification/python_levels/verify_all.py",
     "L5": "data/results/baseline/l5_nse_3d_bkm.json (зафиксированный прогон)",
@@ -64,12 +64,12 @@
       "bytes": 2908
     },
     ".github/scripts/regen_manifest.py": {
-      "sha256": "8a6dbb86d6e895ad8d7a1c9696b5ee0e1ac5d324fb3395eed743d8d532083d83",
-      "bytes": 2009
+      "sha256": "d19f634d468da1048e9303c56bccbece8c7735af3a78c9ae610fe62f9477ae2b",
+      "bytes": 2533
     },
     ".github/scripts/verify_manifest.py": {
-      "sha256": "04eb82fa5d3b1fef9537b455e249c2956b7cb17f68e6d39be46dc07127d9e172",
-      "bytes": 1574
+      "sha256": "ef80068befed8cd4ee3e965bc5f762f196662b099328d1836798f9ffacc895fe",
+      "bytes": 1703
     },
     ".github/workflows/README.md": {
       "sha256": "8a1d1d10582b068c841d1dc3809a8ce9667c433a1c99b5e7aaa56341551bd241",
@@ -78,6 +78,10 @@
     ".github/workflows/ci.yml": {
       "sha256": "c808aeec0a954cd2fd85ec431287a599a53dfcbffd05672b8fb734573869c91d",
       "bytes": 4810
+    },
+    ".github/workflows/lean-verify.yml": {
+      "sha256": "a2515bd4df14d37805b36d9c30de9bc403a8aea87904136925509ffa1f90d7f1",
+      "bytes": 2022
     },
     ".github/workflows/pages.yml": {
       "sha256": "0c3ac947afc751cdd71f4bf9e34c4382633fe20a4c6155c95c7836185790a37c",
@@ -112,8 +116,8 @@
       "bytes": 42912
     },
     "MECHANISM_MANIFEST.md": {
-      "sha256": "686a9858b4fcb04493cf18b85b83c7ecf2fb6e4b583a5fc806414472b446cdba",
-      "bytes": 4358
+      "sha256": "39cd66f26e2d98a0b5c854e0440450cfcd97359bae732722ec36a564dbf16e74",
+      "bytes": 8878
     },
     "Makefile": {
       "sha256": "46c21ebe8dbf2db4e666b83a09d6a4b8e83a72e60cb51cb2b91842906a22cefc",
@@ -124,16 +128,16 @@
       "bytes": 7856
     },
     "README.md": {
-      "sha256": "23e500fe984562a70592a9b901b35a32cf341e218df44735857e059994e4761d",
-      "bytes": 50851
+      "sha256": "c0a1edc86e3d8faf481bd3df17db50985c963842104c75897c631f806f4cf6e5",
+      "bytes": 50872
     },
     "SECURITY.md": {
       "sha256": "59b75c9cb56b97ee1a39ed3eda33255cd0939bf9bcbe4f4e618288632372ed68",
       "bytes": 2136
     },
     "VERIFICATION.md": {
-      "sha256": "afd97e6976b841a226a9dbf19e85d029bd21f860639f45853f11759191b8704b",
-      "bytes": 6358
+      "sha256": "1cd35e826ab881e492efdb5fd94b8cb86e68fa9cc4575b0119f0f9a7d1a63757",
+      "bytes": 6494
     },
     "assets/README.md": {
       "sha256": "03ba86358a64739507a89551c55bc62633d05f58def8217d6f57d55f9fac9f85",
@@ -571,6 +575,10 @@
       "sha256": "ca87ecbeb9ee4402eef0acfa1e744d00105ce1c3c7b6dd67d2ad9d1bfe07bdba",
       "bytes": 10517
     },
+    "nsb-lab-multilang/c/README.ru.md": {
+      "sha256": "ca87ecbeb9ee4402eef0acfa1e744d00105ce1c3c7b6dd67d2ad9d1bfe07bdba",
+      "bytes": 10517
+    },
     "nsb-lab-multilang/c/nsb_lab.c": {
       "sha256": "b2000aec147a9de4f5960b2e1b6116f0ddc6818a6dc00d28866c2b108923671a",
       "bytes": 126444
@@ -679,6 +687,10 @@
       "sha256": "a89b63701dc13c9a38630c6c0439d378c9a48fd5d0038346c89be869cdb1f558",
       "bytes": 9855
     },
+    "nsb-lab-research/README.ru.md": {
+      "sha256": "a89b63701dc13c9a38630c6c0439d378c9a48fd5d0038346c89be869cdb1f558",
+      "bytes": 9855
+    },
     "nsb-lab-research/assets/README.md": {
       "sha256": "7e8ca94de474e8e40b1e8f1833ae41563a58c7a07cf283ae56951fe8b391f426",
       "bytes": 812
@@ -716,6 +728,10 @@
       "bytes": 914
     },
     "nsb-lab-research/monographs/README.md": {
+      "sha256": "6e43f9f02877ebb58765a2b4145eeac0dbdde34660c4c4bd302b4ac3396c8f31",
+      "bytes": 3555
+    },
+    "nsb-lab-research/monographs/README.ru.md": {
       "sha256": "6e43f9f02877ebb58765a2b4145eeac0dbdde34660c4c4bd302b4ac3396c8f31",
       "bytes": 3555
     },
@@ -880,8 +896,8 @@
       "bytes": 6482
     },
     "papers/correction-b/README.md": {
-      "sha256": "62df4b4d203784e2b6e8fbe25e84d8bfd0143f894cc7b4da9972d97d25df350a",
-      "bytes": 3200
+      "sha256": "a872f67efb8ff1baa64481622e086faddfe079c7a54bb143ad30c9ebb16e038a",
+      "bytes": 3928
     },
     "papers/correction-b/correction-b/README.md": {
       "sha256": "382ef70878bbd11eff52c64554f2efd5617e510823a455a4c10058c7bb77e2e9",
@@ -912,20 +928,20 @@
       "bytes": 8842647
     },
     "papers/correction-b/derivation/README.md": {
-      "sha256": "81758f0ece5424290f971dfc8d3642f67e94f25556570b9dbf0669ba644e7ae7",
-      "bytes": 6509
+      "sha256": "82a27bbc1d37f05f1e1eff9a30b2baaf2cf52072672d9c07f8746d28daa82564",
+      "bytes": 12012
     },
     "papers/correction-b/derivation/capture_cycle.json": {
-      "sha256": "e9bc50b60826f407851f2a683c00321899c9c6c7505a132a3878235ce7cada42",
-      "bytes": 5088
+      "sha256": "9a0ae16881ce85a47016afe0eefa802e5adb8c246b4ab2be8d9c098d3f57ff51",
+      "bytes": 6081
     },
     "papers/correction-b/derivation/capture_cycle.pdf": {
-      "sha256": "d0a90687476ffaa62bcde8ffd40882d92ccef144dfe1d77ff59f356da7825fa3",
-      "bytes": 149013
+      "sha256": "a7f2db4be3ce9cd95c6055bcf47d1f84a6598090e7fc163f8b5db1e08f36df42",
+      "bytes": 158873
     },
     "papers/correction-b/derivation/capture_cycle.tex": {
-      "sha256": "587c2a29b25e651d5acc5909e6d8c883c015669c9d82a85f5f0a57216b1b4847",
-      "bytes": 26007
+      "sha256": "2bfceb7d68b9934eaf44d62e8dbeb4819b115d7b241b2ee5bdf7bcf58cfa7942",
+      "bytes": 29900
     },
     "papers/correction-b/derivation/derivation_scan.json": {
       "sha256": "37a6cc36407f89b2e82b09b29128e1b741c68044a03a5c22f519430799e95ab3",
@@ -960,12 +976,12 @@
       "bytes": 76669
     },
     "papers/correction-b/derivation/kirchhoff_triad.json": {
-      "sha256": "381ed4977549fb9e7c7dd81248697068dca4f9e93af36a8835825f6a9fec8018",
-      "bytes": 2389
+      "sha256": "a505165692e27332361af6425f7596e79978ad0ef684d09f79bffec24a058b0e",
+      "bytes": 3896
     },
     "papers/correction-b/derivation/kirchhoff_triad.py": {
-      "sha256": "f53b7eb7434765f782a10166bf161f849afc4e29151270bdfaa750d1a8f3e236",
-      "bytes": 10138
+      "sha256": "8372e9f42850b771a3530c02de33e82e4979a22b48d0ce6097d2114ebed4ff96",
+      "bytes": 12915
     },
     "papers/correction-b/derivation/main.pdf": {
       "sha256": "01ccfc33614a74b18a2e99e15f165fde846a057072c325ae2ee5530bb6ca9597",
@@ -976,8 +992,28 @@
       "bytes": 32967
     },
     "papers/correction-b/derivation/verify_capture_cycle.py": {
-      "sha256": "53d490ab03e228bbe0e6c8a0921b6d51b63e7427b2a4b982655721c2f208552c",
-      "bytes": 15684
+      "sha256": "2956610078a31bc5f9238b6f22b88b377a3d6654bfaaa0bad97b33dad69691e1",
+      "bytes": 16950
+    },
+    "papers/correction-b/derivation/verify_wave_coupling.py": {
+      "sha256": "2bdfadb1bb8565c5f4c30393a2bc8a2bf65593901ebcc143ffb9f75789a9b593",
+      "bytes": 16575
+    },
+    "papers/correction-b/derivation/wave_coupling.json": {
+      "sha256": "aa723e20b7bdaabe9d0a9db159bd5c0a28166ad066b6e375c2476e1d84b44686",
+      "bytes": 7735
+    },
+    "papers/correction-b/derivation/wave_coupling.pdf": {
+      "sha256": "ae888514dc7e4bbc547978d144c57be12345e13e2ebb98785b38d8a93707299d",
+      "bytes": 164248
+    },
+    "papers/correction-b/derivation/wave_coupling.ru.md": {
+      "sha256": "8ba2cf147c7edd918e992ca1f4a523ca27e103eb497f4fc04c808338d87d3136",
+      "bytes": 15536
+    },
+    "papers/correction-b/derivation/wave_coupling.tex": {
+      "sha256": "d511928a581183174fa7f7bf38f469c5360e316a80ba2801f49ab69a44a99986",
+      "bytes": 39015
     },
     "papers/correction-b/main.pdf": {
       "sha256": "f0824eacb6df9a52fe36ddbe1d22def3bee39091e84a6e9557b2605b6791a511",
@@ -986,6 +1022,10 @@
     "papers/correction-b/main_v2.pdf": {
       "sha256": "2ce60ca6db4e6588b978627a97561eb15f08d550c16641fb868004a191708513",
       "bytes": 2342333
+    },
+    "papers/correction-b/main_v3.pdf": {
+      "sha256": "7e1288c003405636f3b9f6160915095433bc5227a34e8fcb8da115657e9c7208",
+      "bytes": 80532
     },
     "papers/correction-b/plots/README.md": {
       "sha256": "e4ce6a842d2e61e81cb3dec06e7d374d5189f4c5413c05a2f4159c14b0cb2a1b",
@@ -1075,9 +1115,97 @@
       "sha256": "ab38521c444a624c8a643ffff6b644d9b9567d8ed25a6f0e08c8ec21841bfa60",
       "bytes": 119850
     },
+    "papers/preprint/preprint_v3.pdf": {
+      "sha256": "a49827b6b9d8a0b010061f5e662e4d77c5469253af2385f69cb09b2771b424ae",
+      "bytes": 65284
+    },
     "papers/src/README.md": {
       "sha256": "b66caafb0496f84d0becc574c37714e081d8d81384942ec3d3ffffed83c1efdb",
       "bytes": 6442
+    },
+    "papers/src/figures/README.md": {
+      "sha256": "ea92002c95326f2092c4a41c301f313dea6698cfa71cc3f0c0a8d75c62a179b3",
+      "bytes": 904
+    },
+    "papers/src/figures/make_figures.py": {
+      "sha256": "76152b1c33dca85f2b61fc88ef5509da6f81b07684b10505c3dedc6bc4ed96b2",
+      "bytes": 15796
+    },
+    "papers/src/figures/task_01_kirchhoff_rotation.png": {
+      "sha256": "55ee0962108c58594207b9be0095b2a341348996cc92459cdcf68f8c0ac9ac4a",
+      "bytes": 22458
+    },
+    "papers/src/figures/task_03_five_analogies.png": {
+      "sha256": "49f1529930f453ebe218f618658b353e42962005ee61f27a97581cca3288a19d",
+      "bytes": 21078
+    },
+    "papers/src/figures/task_14_b_from_selberg.png": {
+      "sha256": "275f6265b16f522443fd098319afff88f0fa839a17f92cab660328ac7c2ca4de",
+      "bytes": 66325
+    },
+    "papers/src/figures/task_22_gamma_solution.png": {
+      "sha256": "1aa0764ea13d2efb0c6f8e99aafde598d54e606147197f3e777f61b6336311d7",
+      "bytes": 40224
+    },
+    "papers/src/figures/task_31_lyapunov_anosov.png": {
+      "sha256": "b1db1cdaac4c1f5aa87270c2728666e1c72ffc4d3695eb38033b455344d12f2f",
+      "bytes": 17106
+    },
+    "papers/src/figures/task_41_rodrigues_3d.png": {
+      "sha256": "1c17c09a58aa25bb67583e17100fe0feee5e9a1626ae690e2cf7a47d6861d196",
+      "bytes": 85733
+    },
+    "papers/src/figures/task_42_length_preservation.png": {
+      "sha256": "761d39073b7a48c73d259f5b8a0f5ef13a6088fb6cdd023aed66e0fdae0dae4b",
+      "bytes": 39841
+    },
+    "papers/src/figures/task_43_no_work.png": {
+      "sha256": "132237c003808a8cd76bb5e86977108be242892d287c72c64cd3fd57cb84da8b",
+      "bytes": 37630
+    },
+    "papers/src/figures/task_46_stabilization_theorem.png": {
+      "sha256": "6ccfee88d5a9ca623b025323173301f24a2cad7637d25dcf95be70567fe57abc",
+      "bytes": 53918
+    },
+    "papers/src/figures/task_51_2d_nse_true.png": {
+      "sha256": "ac29fea0ddc81af84918e302c6e99864fe72dda3598b494d501a3f88da52b378",
+      "bytes": 117936
+    },
+    "papers/src/figures/task_56_fibonacci_attractor.png": {
+      "sha256": "1f247852357205f98589cb8d9c9abe94064fad07f4cb7e36e756556d92716bc7",
+      "bytes": 48942
+    },
+    "papers/src/figures/task_57_phi_attractor_viz.png": {
+      "sha256": "5c37b32c8e4f2c1e33ee8e2e4c53e33052ac797ed5f41e4b37177404c77cbb90",
+      "bytes": 29984
+    },
+    "papers/src/figures/task_61_3d_nse_true.png": {
+      "sha256": "e77636d7194aff7d5cc6b91d10b887b4a6d69ec0335cd334cb92224212e15b23",
+      "bytes": 30937
+    },
+    "papers/src/figures/task_62_3d_nse_b_rotation.png": {
+      "sha256": "cf59b3c86806a7e821b309ae318a46a1e6a557b4ef953b1afe96d398b0109854",
+      "bytes": 39467
+    },
+    "papers/src/figures/task_65_3d_comparison_all.png": {
+      "sha256": "67856afe3e78b160a1ee3ab7c3bb3a008504690ebdac9b2a80313dab65bb5560",
+      "bytes": 37988
+    },
+    "papers/src/figures/task_71_universality_surfaces.png": {
+      "sha256": "e1e36a752a6f83c91a948f8cbee565346ee7d6e82a2a5d9d6db57dda531609aa",
+      "bytes": 19141
+    },
+    "papers/src/figures/task_72_dissipation_amplitude.png": {
+      "sha256": "3b5e743f76acee2ebdcdeeb79db71a7df110e22f6159b54da8df222775ed639a",
+      "bytes": 33408
+    },
+    "papers/src/figures/task_74_full_chain_visualization.png": {
+      "sha256": "fe719be8ea064065b66d05de8924371da9bee65abd48f1331aac225598e561af",
+      "bytes": 30939
+    },
+    "papers/src/figures/task_75_final_verdict.png": {
+      "sha256": "986e5bf554f99e335c7a709702ae3e1751ebca7f638e2bd824cbf6746a8dccc4",
+      "bytes": 31105
     },
     "papers/src/main/README.md": {
       "sha256": "5f1c0c0524e065beb4a39e1d1165af7bd66f4311ab2614851966631d3679a729",
@@ -1831,10 +1959,6 @@
       "sha256": "75c511d7a4d5287f61b9729cd57093420b7a0d1d69316a2f78413622ce8bbb4c",
       "bytes": 5414
     },
-    "research_col_smar/reports/PHI_FORMULA_FIXES.md": {
-      "sha256": "6d1566b9df3b5a182dbedd9ff53e8c1ba27e49b9c06d939d4689cfed397d19af",
-      "bytes": 20111
-    },
     "research_col_smar/reports/PHI_MONOGRAPH_AUDIT.md": {
       "sha256": "262adb6203e1797ee7ab279308bceab0d0bbed0e9276a54f566fd1d4832af0d5",
       "bytes": 20787
@@ -2031,9 +2155,417 @@
       "sha256": "620064bf1f16d993c372eac86f3b49c81edceb374c57b76c3c2da078f85bbaf3",
       "bytes": 24244
     },
+    "research_col_smar/research_predictability/triad-lab-app/.gitignore": {
+      "sha256": "41e1b782bdf457b98fe9fbb8cba15214d5550481f11cb9c0bdb6f4b3c4af91ba",
+      "bytes": 26
+    },
+    "research_col_smar/research_predictability/triad-lab-app/CHANGELOG.md": {
+      "sha256": "9569d1f46260c8ac9c583896e9b8c5a23bfbee26f9864ee4b453a2457551d984",
+      "bytes": 3942
+    },
+    "research_col_smar/research_predictability/triad-lab-app/README.md": {
+      "sha256": "7511feef5915d492fb7b53fc3099b9de8a94d7486a46591e30f64417d6c9c7fb",
+      "bytes": 21755
+    },
+    "research_col_smar/research_predictability/triad-lab-app/README.ru.md": {
+      "sha256": "b2504fa44ce76729a4049fa8bb6e27a1bf45962b8f98a7b595f926fdb53624e3",
+      "bytes": 30919
+    },
+    "research_col_smar/research_predictability/triad-lab-app/design/tokens.json": {
+      "sha256": "174cd9f655acda43544899869c4e494530022ac669d5bb045ec42bfcb141cfc6",
+      "bytes": 7041
+    },
+    "research_col_smar/research_predictability/triad-lab-app/index.html": {
+      "sha256": "a5e41e97e2a86c0509836ba35f2caca1de7c9b7d0d70444cc63338ae1ac35259",
+      "bytes": 1327
+    },
+    "research_col_smar/research_predictability/triad-lab-app/package-lock.json": {
+      "sha256": "452200a6258f67d0933d205edb6a35a5607fa0397a1b832b3748a6f301ccaca3",
+      "bytes": 84450
+    },
+    "research_col_smar/research_predictability/triad-lab-app/package.json": {
+      "sha256": "05064b7714712a11b4e119e2895aaa8d1b920f5d9c80b4cf0894b709c6926cf4",
+      "bytes": 1150
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/favicon.svg": {
+      "sha256": "5350c5c0ffde26b13e009a0ea1a62863cded00fd18e0f09bbffab52f26defcc9",
+      "bytes": 818
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/fonts/fraunces-var-latin.woff2": {
+      "sha256": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783",
+      "bytes": 67304
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/fonts/plexmono-400-latin.woff2": {
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f",
+      "bytes": 14648
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/fonts/plexmono-500-latin.woff2": {
+      "sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+      "bytes": 14904
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/fonts/plexmono-600-latin.woff2": {
+      "sha256": "cecb8f0bc58b996a828bc0a23e2814e4acec33f0f531adf565c0248e242061e1",
+      "bytes": 15588
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/fonts/sourcesans3-var-latin.woff2": {
+      "sha256": "19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5",
+      "bytes": 28872
+    },
+    "research_col_smar/research_predictability/triad-lab-app/public/logo.svg": {
+      "sha256": "2481ce5f9066eae924f2ce7c0465a6a12e57be94ef8c05e304a91642ee722818",
+      "bytes": 2896
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/b-panel.tsx": {
+      "sha256": "a6946c69a133837e6e53ca26fe6c7d57c1b55723fac88d7fbfce2fe92a2c29a0",
+      "bytes": 12971
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/chain-panel.tsx": {
+      "sha256": "fabb102fb21e813ba061a356177cd67de85ad89495780fb8523b95bc7b876c5f",
+      "bytes": 15103
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/chain-tape.tsx": {
+      "sha256": "48b5cfff3464f2be75eece803abcb6b18aa675c4533929f0090c35c48e3d662c",
+      "bytes": 6738
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/charts.tsx": {
+      "sha256": "49222c433290529f9d8d237e76ac8eb5ce1c3c74e74dba2547c636a912a2030d",
+      "bytes": 456
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/command-palette.tsx": {
+      "sha256": "daccfb2b6e7a7eba5c4d28dd9c26764113de682b6831812b411cdff884ab570f",
+      "bytes": 7481
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/console.ts": {
+      "sha256": "726225352ac203c5dcae753ec3968f73f6ee49732a9d75dc3c03b9d6dd019ea1",
+      "bytes": 1088
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/cycle-panel.tsx": {
+      "sha256": "609df792ef030d120ceedd6114d8d0f8f0198af2e4aa870c8855c630dcad84af",
+      "bytes": 10175
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/detector-panel.tsx": {
+      "sha256": "4d32a1a4a8b504807fa18ec2a027bfdb0b4b86f1a149c434f3089e0c3b3f4ab0",
+      "bytes": 7512
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/docs-panel.tsx": {
+      "sha256": "534caf4322ed12f05d507c82fb9a831368c10d0888360e8e621f91fabb409dbd",
+      "bytes": 9533
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/dynamics-panel.tsx": {
+      "sha256": "b426cd403162bfbba6b7ba913525780aadfcc63c997fecb7be92728ba928c89e",
+      "bytes": 10202
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/fieldhd.tsx": {
+      "sha256": "0ec4f97f519973092d9bc279a6f984357d0dcf72805bce13bfd6dee9a6bd7ba0",
+      "bytes": 7616
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/formula.tsx": {
+      "sha256": "de96bd1ae8b8b666fb1dc6759bb2c8d927c47bd53b6e2034035510fa5a51d2d8",
+      "bytes": 9355
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/gate-mosaic.tsx": {
+      "sha256": "ef36ca0009bf2d390fba3ba58c4dd5df567597d2fa83ee022f044d37f4547e4a",
+      "bytes": 6368
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/gates-panel.tsx": {
+      "sha256": "75abd8f98d1d3e110a95e9badeaac8c2984f2660aaef9af08b3982c0e4280f27",
+      "bytes": 9016
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/hero-scene.tsx": {
+      "sha256": "4359ffcdea50f5dd6b1d11c9bfe637daedc214990e65d82dfef5b0063aeb9350",
+      "bytes": 8329
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/lab-app.tsx": {
+      "sha256": "a5492ceda77426154a659fc30a771e7564930d7e2926353e7ad07bd52aed7a4c",
+      "bytes": 15163
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/lab-slider.tsx": {
+      "sha256": "fc77089ad98945cf950a9bf400c7d54e9c32da123ec67ea343084605af3b026c",
+      "bytes": 5923
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/plot2.tsx": {
+      "sha256": "6be24c61da544f5abbc1632d85bfaec714117aad9ca8030608bdbcca0792fae7",
+      "bytes": 18156
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/spectrum-panel.tsx": {
+      "sha256": "edb7c74519b46a9076cf745aaa45a553074839824cef029d6a0ea2feb26eae8b",
+      "bytes": 11608
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/stack-panel.tsx": {
+      "sha256": "4ef5d5221eeabd65290a72ef0484a0709b2f03cd86126b4fcc203678dcbfd42f",
+      "bytes": 10050
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/state-chip.tsx": {
+      "sha256": "5610e371056990d6b92c0122ab3b80fea265c5bac5046af8758a9906b4cec215",
+      "bytes": 5188
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/triad-tower.tsx": {
+      "sha256": "90a2fa18b5a04118ae2b18ee090c76f0e7e469c466f8582c70e38358a8a3c2c9",
+      "bytes": 15724
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/components/ui-context.tsx": {
+      "sha256": "ea690d9812450c22a92af0a9ad9e76b32067cf64901ba4a4517e435f92aa04bc",
+      "bytes": 1065
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/css-tokens.generated.css": {
+      "sha256": "c95fd17f7eb278c75226060e64caa3020f401117f238fbb97c80c74953ecba69",
+      "bytes": 3837
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/bprotocol.test.ts": {
+      "sha256": "73cfb5edcd7c2dd2a77cab3aca74c7b6b59a17d7b4a05081ebdb5c15b3f0a478",
+      "bytes": 5420
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/bprotocol.ts": {
+      "sha256": "58167ee6fbdf1ac6e8f198c204b7056a137928846ce6b19eb0cd1f35b0d3b4a3",
+      "bytes": 8632
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/bridge.test.ts": {
+      "sha256": "f8916623604db8d8d98635b97d6b806cad5e59b127d6334e94d28f28d9361dc0",
+      "bytes": 3389
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/bridge.ts": {
+      "sha256": "b079e152510af8f36a18f3ce54d318e4c23776b14da1ed36de272b5beef014b3",
+      "bytes": 4672
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/chain.test.ts": {
+      "sha256": "4e33ea225e5c5f2b27eafa353391d3304c5f2a6e481b8ccf4b2f3ab4c7771b32",
+      "bytes": 4287
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/chain.ts": {
+      "sha256": "b703c6d97a5a2e99e579aa8561f651bf07a9f6b4ba43730efdb9f65004c360c1",
+      "bytes": 5218
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/constants.ts": {
+      "sha256": "491d34873abdc1c1297c8b08896e7140b3a2844ef24cf94030f26140b373ece4",
+      "bytes": 4308
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/cycle.test.ts": {
+      "sha256": "764c25724afba53f21f2622464c4735e3c709cca90c43853e5765aaaeca313bb",
+      "bytes": 2898
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/cycle.ts": {
+      "sha256": "fb0ca5e082595b99b9d391871e707ca801414fb7592ee75574204eeb45976346",
+      "bytes": 7641
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/detect.test.ts": {
+      "sha256": "945dc6cd3ce7d27ec22d45bfbe2c4974bd1cf65c5d09cc0e268c4cc1aae3ae46",
+      "bytes": 3999
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/detect.ts": {
+      "sha256": "9d8050a3d0976cd33a5dd01e905e37d25453d985334a54066dbb7269167443e5",
+      "bytes": 9359
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/ensemble.test.ts": {
+      "sha256": "e6ab2633c801a185a99100344e5963cab5ccbac038f68d55988e0cd549581f7b",
+      "bytes": 3157
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/ensemble.ts": {
+      "sha256": "2acef302a3ce19a2dbe0553cde3e914ac50f038db78122229d0faa27a179d31a",
+      "bytes": 9958
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/exporters.ts": {
+      "sha256": "57c9f8d286bf4b98eb17eadd8225f0502d15da024861c7b2cd266d3e535d990e",
+      "bytes": 9696
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/format.ts": {
+      "sha256": "95eee78d778a94b01a69247b555885ed7eaf3586059c764c4f8a2729efeaaeb5",
+      "bytes": 1124
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/gates.test.ts": {
+      "sha256": "7ff7cd5f5bd6327d59d401e26bb19da61d641c1e49750b9d0a7da05ab23ba8a9",
+      "bytes": 1290
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/gates.ts": {
+      "sha256": "107913c142d9648c0cfef6f64d7c0b8508d39ca2590082f161d1dc197feba834",
+      "bytes": 40023
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/jensen.test.ts": {
+      "sha256": "dc580541d43733d2f6cea9e11e9a9ba1f12a08300980f3de594b345f7c99ae15",
+      "bytes": 2119
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/jensen.ts": {
+      "sha256": "d66d2a4923aa32904d94834e8253706a09f0b7fd3cde782685f2fd50ac95712c",
+      "bytes": 3702
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/kirchhoff.test.ts": {
+      "sha256": "efe3318e0512be4d2eb3951d75db2c0b94dd857d633c5046afcc1129945f5314",
+      "bytes": 2724
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/kirchhoff.ts": {
+      "sha256": "77bd7b29c02e0908afb89972a6cb69a308f86ec18bde5b894b6e76523551c086",
+      "bytes": 6439
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/laws.test.ts": {
+      "sha256": "80a4aed0a718d07b183c42ae63351dbcc69356f908a620105572e3fe44423128",
+      "bytes": 3912
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/laws.ts": {
+      "sha256": "f82dcf97257ae6a855c1e1afd3fc59d1b14e33f2e5b3c5d3a8b8c6d1f609fc23",
+      "bytes": 11643
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/ml.ts": {
+      "sha256": "c46d36ccd0e05fc2d5de79e67454ac58d177ad8991748997f79b5a2bd7c2afea",
+      "bytes": 3756
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/motion.ts": {
+      "sha256": "74ce23e8d02cfa905f005818faab5355122af24720ae18beb24b9fa0d7adda7d",
+      "bytes": 2222
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/palette.ts": {
+      "sha256": "6a3a882e4d2aad6ed84a29c95d1cfaecb5dcb6c86e82b92d95a9cb9915fc8a54",
+      "bytes": 5672
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/rng.ts": {
+      "sha256": "0aa1671e0b36333b95d4baa7e076405b2f47017d12dc648b1f6d3fbbcdbb8528",
+      "bytes": 1554
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/stack.test.ts": {
+      "sha256": "39b2b085fccee0188b713bfa49457b2f16e31e6097b446acac4356eb68ba939a",
+      "bytes": 3261
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/stack.ts": {
+      "sha256": "87867c68c751b9e3cc478f93faa602f7aae36798dce71aed45c75a1a9e33b0c2",
+      "bytes": 8954
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/state.ts": {
+      "sha256": "8f15e2301725aa969dec4fab7ee1eaee6b765ac1e8d15b60b391f29b177d36d3",
+      "bytes": 6739
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/theme.ts": {
+      "sha256": "da3d2eacb40f2eaef9243c1445f4eee2ce6435871b81025c467ce2d3854342e2",
+      "bytes": 1250
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/triad.test.ts": {
+      "sha256": "0d521c1e97cf715b66f4b7f27739d7ad9d11d83c83207c1aa33f2ed7091f98e6",
+      "bytes": 7378
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/triad.ts": {
+      "sha256": "95cb9d98b0231d08d94fa2ddd89f68e8758cdc960b7f6d662672f95c043107c0",
+      "bytes": 702
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/lib/urlstate.ts": {
+      "sha256": "b7181142817bc9f4017079c08621dd28336e6ca9ebcf1e9ef2be5702548c84bb",
+      "bytes": 3147
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/main.tsx": {
+      "sha256": "a80f032d417421977c9d2afd8bfed44b130ecaa6a01449e825e79196ffe05232",
+      "bytes": 257
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/styles.css": {
+      "sha256": "1b5b88f9390b3156c42466ccff0577021bf901331e510e0079bcda0965d96f56",
+      "bytes": 17314
+    },
+    "research_col_smar/research_predictability/triad-lab-app/src/workers/gates.worker.ts": {
+      "sha256": "d603c6e6ebf30e7289ac34af6f43735d105248ed721da06157565d4b5e6c86d6",
+      "bytes": 1467
+    },
+    "research_col_smar/research_predictability/triad-lab-app/tools/MAKE_FIGURES_INTEGRATION.md": {
+      "sha256": "63a04c6909cd2a4787266dd6d1f5b10ce0421f8193f4fce974d62967790a245d",
+      "bytes": 1864
+    },
+    "research_col_smar/research_predictability/triad-lab-app/tools/check-contrast.mjs": {
+      "sha256": "fe28490570e9bfe7ad83ace20989a1152fb14f02ee3e756bfa3a0a6645f93b1e",
+      "bytes": 2070
+    },
+    "research_col_smar/research_predictability/triad-lab-app/tools/gen-css-tokens.mjs": {
+      "sha256": "a8b09c821bb3ab248431843b45326c1277ce10de5a0ca5af6ef896fdebc5ff76",
+      "bytes": 5312
+    },
+    "research_col_smar/research_predictability/triad-lab-app/tools/tokens_to_mpl.py": {
+      "sha256": "96ce6fe0d977789faaeb0f93aad39f2ccbbfc965aa11305449baa0855511dde4",
+      "bytes": 5613
+    },
+    "research_col_smar/research_predictability/triad-lab-app/tsconfig.json": {
+      "sha256": "27bd6e750d2fcf811da7f840be899d0ae5086b743fbf271229f52796cca2864c",
+      "bytes": 593
+    },
+    "research_col_smar/research_predictability/triad-lab-app/vite.config.ts": {
+      "sha256": "0078c26653c7d4121fcc3305499ee69640a5f58ab64e2cb3ff78dffeea1a1fa0",
+      "bytes": 337
+    },
+    "research_col_smar/research_predictability/triad_lab/README.md": {
+      "sha256": "b945f8676e1619d69cbcf478e56e57288e8fc0e1097d0703ba430a94f5dafac8",
+      "bytes": 89634
+    },
+    "research_col_smar/research_predictability/triad_lab/README.ru.md": {
+      "sha256": "d1bdf1b05599f2855d4554eda13492a5f9f97a330d54c29e9aec1d65f85d822f",
+      "bytes": 117618
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/README.md": {
+      "sha256": "6d1f5653dacedd53c697183f0e7e2150b038576cc149d0319272088d4bee469a",
+      "bytes": 4770
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/README.ru.md": {
+      "sha256": "6ed4d2b1599723633bf67100a48288b61d48c58565e52fc87f0d242ec47d3add",
+      "bytes": 6368
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/anim_kirchhoff.gif": {
+      "sha256": "419a40d7fd3173d016b191f81b55ccad1f43a2ac02a5b2d93cbd4a76cc371d62",
+      "bytes": 486800
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/anim_tower.gif": {
+      "sha256": "8ed7c461a118f5646f64e096c092d49651b22219d5df731182df738857a0e30a",
+      "bytes": 1286093
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_cycle_w.png": {
+      "sha256": "56feeda1d63012bf5cc0353b16e4523d41bb8a1ea7b06def0f4f32af902417e1",
+      "bytes": 136938
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_detector.png": {
+      "sha256": "1de9843b45530cbb5a2eda60dcbc78d88ef2df3bb6d26f907f8474ebc15fbd78",
+      "bytes": 189344
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_empirical.png": {
+      "sha256": "aa257e0a2d7314f4bf4522fe16adcd67971ced2432203da7c7689e4be45abb1d",
+      "bytes": 151898
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_empirical_breathing.png": {
+      "sha256": "a73c55216c3cf9de83711c0672530ace6be9b0fd981f19259d1ccc083d76e145",
+      "bytes": 137407
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_ensemble_period.png": {
+      "sha256": "c4a46f6e12f88f4724b68221b8cb1ff3d91c2a752601ae43837c84aa12dfe223",
+      "bytes": 135948
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_master_formula.png": {
+      "sha256": "2e88475a676243feb103c33424e7a3894460850d1f17c9a81781d302b0c8d1c6",
+      "bytes": 215899
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_pi_spectrum.png": {
+      "sha256": "3d9ebb6e7c9592355807f9f9843f65aeadb402b06d93ad47487ace4ff4f43e55",
+      "bytes": 143186
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_sessions.png": {
+      "sha256": "b6df79e43f88e3530341b2a9e09b588aa7784569a08ce3bd00a20c39bf23cd68",
+      "bytes": 95530
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_stack.png": {
+      "sha256": "69d57c8a5a8401a4dc47255806f7a72a12c134960baec9d94b41c50fa97c14b8",
+      "bytes": 138304
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/fig_value.png": {
+      "sha256": "ba6bc9b06c2e5b833f8e0c1fe14e95c30bc75912d2901393c9c7de89133bbcf6",
+      "bytes": 176134
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/logo.png": {
+      "sha256": "28d2036c0c5fd77d4121313df0d23e59d498663c939ad9dc73a0fd69d4983396",
+      "bytes": 67726
+    },
+    "research_col_smar/research_predictability/triad_lab/assets/logo.svg": {
+      "sha256": "cb779bece2a429a90c23a883fde2633992f90fe72b06ec522fc6fe0e8e2d8b73",
+      "bytes": 15333
+    },
     "research_col_smar/research_predictability/triad_lab/data_empirical/PROVENANCE.md": {
       "sha256": "8ef490e7bf4bf38151604804b05683e90b3f0d9353c5e1179ee7ccd2f791ec5a",
       "bytes": 1362
+    },
+    "research_col_smar/research_predictability/triad_lab/data_empirical/README.md": {
+      "sha256": "f2635c3b01e348aeeabded22c2322772154bc28a83c1bcf2037e7b26ca09320f",
+      "bytes": 6893
+    },
+    "research_col_smar/research_predictability/triad_lab/data_empirical/README.ru.md": {
+      "sha256": "4890c650412f65863a3fa73b8904582df10af7b08024234c4c84c0e997303e51",
+      "bytes": 8574
     },
     "research_col_smar/research_predictability/triad_lab/data_empirical/era5_truth_20261205.json": {
       "sha256": "9bf62896b8b43602e8d9955041020502ad506549a1b5fc937c470064becbffc2",
@@ -2051,6 +2583,14 @@
       "sha256": "220a1bf6a4871a24ecc1026ef33ac2d16c73bbf311958c1d353279e9efd20101",
       "bytes": 3933801
     },
+    "research_col_smar/research_predictability/triad_lab/docs/README.md": {
+      "sha256": "0f1625e84f37ce47119746338409588a4ee551827531069bc5c5b5a65b938445",
+      "bytes": 4324
+    },
+    "research_col_smar/research_predictability/triad_lab/docs/README.ru.md": {
+      "sha256": "856c14be471de1ffaedfb16f0f4cc4e354b36640d950cfd7aee43ce0e725834b",
+      "bytes": 5623
+    },
     "research_col_smar/research_predictability/triad_lab/docs/methodforge_theory_EN.md": {
       "sha256": "1aae4756675085f692dfc92b16e3c1e8461d9d2706c918e17c305f2e5903bfed",
       "bytes": 27349
@@ -2062,6 +2602,14 @@
     "research_col_smar/research_predictability/triad_lab/fetch_empirical.py": {
       "sha256": "d14665e422456693f9d7a7229a713c9f087a85088543cff362c62baf36c1b025",
       "bytes": 7209
+    },
+    "research_col_smar/research_predictability/triad_lab/forge/README.md": {
+      "sha256": "bc87795b0f0b6284e1478033c3304474aa919ecc67bd558cb7d1eafb2d8f111c",
+      "bytes": 11311
+    },
+    "research_col_smar/research_predictability/triad_lab/forge/README.ru.md": {
+      "sha256": "4c94b3604db284f34c6f0a463d21dbff9c3c26e16604dc1e2cf92ebdfb9472dc",
+      "bytes": 15656
     },
     "research_col_smar/research_predictability/triad_lab/forge/assets/fig_f1_barrier_spectroscopy.png": {
       "sha256": "7079b46a01bc3a9de0cc75a812b926252b6bf9b6e24310ab58b67a7cbc6c8da9",
@@ -2131,9 +2679,25 @@
       "sha256": "7f1509f4b4d78c4b11fb7320c48292fe246efcfeb9e099f638be028a068b7c26",
       "bytes": 14834
     },
+    "research_col_smar/research_predictability/triad_lab/sessions/README.md": {
+      "sha256": "a0c0a2e3334436b2d61db3c05ab7435ec64374a01c1037c72f72cb4f1d3541ee",
+      "bytes": 6526
+    },
+    "research_col_smar/research_predictability/triad_lab/sessions/README.ru.md": {
+      "sha256": "169eec84fb8c7bbd20b0cb5bf43950733654d835166c7b5c09b644b00df4f474",
+      "bytes": 8609
+    },
     "research_col_smar/research_predictability/triad_lab/sessions/sessions.jsonl": {
       "sha256": "2c980d7118a820e51ce79b99a92801a69e44618fe4bd043b35389892873ae1c0",
       "bytes": 56573
+    },
+    "research_col_smar/research_predictability/triad_lab/theory/README.md": {
+      "sha256": "922469ab8ef1d4e67ae898a5a6919de266677f79de44c7788b7ffeeb4040b8b4",
+      "bytes": 8053
+    },
+    "research_col_smar/research_predictability/triad_lab/theory/README.ru.md": {
+      "sha256": "090892bfeaed95cf9444e04cc4013ff427e0e6cbc3abea56b55e0e84c589ad3c",
+      "bytes": 10518
     },
     "research_col_smar/research_predictability/triad_lab/theory/unified_theory_EN.md": {
       "sha256": "3004a36916c070162c829651da89f471fc1139531b72274fae9c8c17d1f21d06",
@@ -2146,6 +2710,14 @@
     "research_col_smar/research_predictability/triad_lab/tower.png": {
       "sha256": "997adbd6d30a4fe577ce8db6468f83a3edbe17721bd6e4ec4f7fac833fc86dd8",
       "bytes": 259597
+    },
+    "research_col_smar/research_predictability/triad_lab/triad_lab/README.md": {
+      "sha256": "810056b99f92cbfda840372a1372e96d33f09d39a264593972218eced56a6492",
+      "bytes": 19252
+    },
+    "research_col_smar/research_predictability/triad_lab/triad_lab/README.ru.md": {
+      "sha256": "15b2614c91cc1115036672d57ea93e343416a7bfb3b3e4a573ce415d4dccd1a1",
+      "bytes": 24000
     },
     "research_col_smar/research_predictability/triad_lab/triad_lab/__init__.py": {
       "sha256": "98f50069222e45c5821601310a31b745bd2fbde02c5a7ad0999e08f56d26232d",
@@ -3280,8 +3852,8 @@
       "bytes": 3176
     },
     "verification/README.md": {
-      "sha256": "2f10b002d30f5576c0cb592cd0fe749b2eae84f8f4997bdc08e2e3025821ea44",
-      "bytes": 19861
+      "sha256": "d5ef8500fd850b4f4c1a31fc5ca29bcb4a55ebea6efc86968b3e9dd946ca8cac",
+      "bytes": 20571
     },
     "verification/code/README.md": {
       "sha256": "8f72a0e6d7dccf78e1cab3a6c6b4d42a3b915486bcc555af9e77c3b24a75bbab",
@@ -3792,12 +4364,12 @@
       "bytes": 9916
     },
     "verification/lean4/CaptureCycle.NOTES.md": {
-      "sha256": "29a6e91cf34e0b1a3514acb0a0b0bcf31092fcd7d5c308d6c21e3e14b24cf99f",
-      "bytes": 5191
+      "sha256": "d7ed608836a4137d06cf099dba75c7d908f8c199860e61c6b49659cffccbad13",
+      "bytes": 9063
     },
     "verification/lean4/CaptureCycle.lean": {
-      "sha256": "2f49d615c0f0dbc44087d4c13e2961dcd5c4131a9223a9e944662ba4b4f4df2d",
-      "bytes": 21914
+      "sha256": "ca824295d655c12501b59e80f1ba61bcc2cf68036ca348e112986ec095c95d60",
+      "bytes": 37548
     },
     "verification/lean4/Foundation.lean": {
       "sha256": "ef0bb83cd7fdf6dd728e5919d6c5ee3881008f78cca39a81baa9af76d09ea4d6",
@@ -3816,16 +4388,16 @@
       "bytes": 35093
     },
     "verification/lean4/Main.lean": {
-      "sha256": "927882c36842d4764fec65a37d2e2d5b817290b1e1a3d6087f7e4d12c0414dce",
-      "bytes": 1263
+      "sha256": "2020a409aa87735ca8e721cfdec38e45b645187758912cd315af2dccc90c3c00",
+      "bytes": 1315
     },
     "verification/lean4/ProofChain.lean": {
       "sha256": "1eb8abb94b36826a6ef17ea3a0d028efc6fd4ab176632cc4f14138175e7b5196",
       "bytes": 2133
     },
     "verification/lean4/README.md": {
-      "sha256": "01dedafb6f8c9ca8fa853cd4d1860704bc0ebfb53ca0ae30303ad403d6d242ff",
-      "bytes": 69169
+      "sha256": "68badd37fed48961e77153c4cebfb58808d93d1110a9671d236d97a64ab7f714",
+      "bytes": 77194
     },
     "verification/lean4/Screw3D.lean": {
       "sha256": "86988dac4c0687ef3946ba4704fc633bc53a19d4a3038dfce9cb77c8ca51871b",
@@ -3840,20 +4412,32 @@
       "bytes": 17401
     },
     "verification/lean4/Tests/AxiomAudit.lean": {
-      "sha256": "ddc9e3b71502574e7c7bb1df59daaaa4a3d3a5ebb8044521f99bf058f768de31",
-      "bytes": 6772
+      "sha256": "5cde46b88a17b9e724c03c050a80943fb1419b30e2d02c0bf6173424b74de6b0",
+      "bytes": 6664
     },
     "verification/lean4/Tests/README.md": {
       "sha256": "4164fc447dad02247eef7612283543ec39157b2b9b091f2b6c6afe14e48b42c2",
       "bytes": 1235
+    },
+    "verification/lean4/WaveCoupling.NOTES.md": {
+      "sha256": "715c4fc08741cd46a36eca8cbbc518b55ece03d3e5130b12a0d9c9691e21695c",
+      "bytes": 7443
+    },
+    "verification/lean4/WaveCoupling.NOTES.ru.md": {
+      "sha256": "549a581a600188c5ac67e97dfd78da55a0cd1e520a2d6cdc2ad03909434766eb",
+      "bytes": 10855
+    },
+    "verification/lean4/WaveCoupling.lean": {
+      "sha256": "fa80d4635c69a0f57eae357ffcdc08d228f38f8873bf8010a6f12d3b3b65d900",
+      "bytes": 24055
     },
     "verification/lean4/Weak3D.lean": {
       "sha256": "05bbda91ad7441a636a5ce5a2713e6a671c959ccd86031ed742dbd8a13c9dc66",
       "bytes": 49202
     },
     "verification/lean4/assets/README.md": {
-      "sha256": "093d9b0b2c69e54b0ac8337996ba2b0adf1966c39dfbf6721fb77886e938d6c7",
-      "bytes": 5499
+      "sha256": "f249d53b0c643d7b3a54c0ae11a8d207d9bb29d6916690d0a433d6ae6a5f162f",
+      "bytes": 5883
     },
     "verification/lean4/assets/audit_dashboard.png": {
       "sha256": "89b4f812fa328be6998bf2cd2563a634b1aa6d8757238296b908da9999c07dce",
@@ -3882,6 +4466,10 @@
     "verification/lean4/assets/braking_protocol.gif": {
       "sha256": "6de3e702a9e65fd09bced5347be21864ddfa9236e9d777dc3d6439ef2de479b2",
       "bytes": 522212
+    },
+    "verification/lean4/assets/complex_plane_braking.png": {
+      "sha256": "ba94bb197c44935b83f052d083e3edba4410d190fccc8d7b550d20c0fc474473",
+      "bytes": 187784
     },
     "verification/lean4/assets/decay_rates.png": {
       "sha256": "0fca3a93a82baa99fe9862c4b3c0037cc02ad7c1a10bab8cdb99b81d18e04e9a",
@@ -3948,8 +4536,8 @@
       "bytes": 8958
     },
     "verification/lean4/capture_cycle_check.py": {
-      "sha256": "37d2f49df0839c988de7b88ccdb54af8ce3f6292e2e98dedeaf06634ef2c9002",
-      "bytes": 8909
+      "sha256": "d4ec8e4b211d8c8ead7cef5c863a0251e91fc94aa11a9aac2b10523e616b1c0d",
+      "bytes": 17209
     },
     "verification/lean4/demos/README.md": {
       "sha256": "d91e5f6c67debc5a53ded6cf21d9e26657f696d4c48fa8432c04783c21197862",
@@ -3988,28 +4576,72 @@
       "bytes": 10234
     },
     "verification/lean4/docs/MODULES.md": {
-      "sha256": "5a772785a1501a1d7a710871cc598e852ca41e74c359ae38d344e5131fd9ddf8",
-      "bytes": 17890
+      "sha256": "a9962625e87af6be9d64d54d9cedf0c167b33c4eb886c30d0afe9d99331e8846",
+      "bytes": 23669
     },
     "verification/lean4/docs/README.md": {
       "sha256": "39dfd5164f64f402fc31f2a0d479c1274f604dcb72a3f0e139933d4f01596bf3",
       "bytes": 1168
     },
-    "verification/lean4/lake-manifest.json": {
-      "sha256": "0c4fdf490f063edaab0d848387f2530119709d2f4bcf33c25cc33f19a8e70f68",
-      "bytes": 3115
+    "verification/lean4/docs/formalization_map.json": {
+      "sha256": "528fb4d83e761083df6594d5934b55830fa37805f38806550d6a67dc5292e95a",
+      "bytes": 14714
     },
     "verification/lean4/lakefile.lean": {
-      "sha256": "6e4f7469315e718d5517c464afa2ae8f4cca751a645518548777acd9a10fda8b",
-      "bytes": 763
+      "sha256": "b62abd0b65967e996d0d1450561e6cbfd7ec12de9aa7ed5038da44a5c27d400c",
+      "bytes": 778
     },
     "verification/lean4/lean-toolchain": {
       "sha256": "190c6c74963949503698e8e5c3e208b07d14b4863ac0ce82d9664b2087ee8cc7",
       "bytes": 24
     },
     "verification/lean4/results/capture_cycle_lean.json": {
-      "sha256": "13b10046f9885907edc0900a8d7dfddb82d5b65c4e4159591274a245c1045310",
-      "bytes": 4162
+      "sha256": "8a3cabe4aaf5f4d99e991c17ac9be94d1963142b746973fece1cff49c9641842",
+      "bytes": 7925
+    },
+    "verification/lean4/results/wave_coupling_lean.json": {
+      "sha256": "e9ff589c15a588531177b9ae08dcf5922a56866e4971f6d4ef8e541e7d57e54c",
+      "bytes": 7319
+    },
+    "verification/lean4/wave_coupling_check.py": {
+      "sha256": "2efa103c6fe00804f3a973cbd9318f28a6ab842be07191ce1b59abc56f154a36",
+      "bytes": 13575
+    },
+    "verification/pipeline/RUNBOOK.md": {
+      "sha256": "cc4aba01861c45a90ea009418e6a3985809db9ecfaca6dab3633b65baee1613b",
+      "bytes": 5831
+    },
+    "verification/pipeline/run_pipeline.py": {
+      "sha256": "3986255324ee2e94a06640943b743704436479a3704653d1528ef88deb8bf6d2",
+      "bytes": 41355
+    },
+    "verification/pipeline/runstate/.gitignore": {
+      "sha256": "0b03299193c5e014aa2ff2f822885db52b078da18f90cd0abd121639e4dad602",
+      "bytes": 101
+    },
+    "verification/pipeline/runstate/SESSION.md": {
+      "sha256": "8ca667f4c59d7f4b3eadfe35c5e580b6b373ca9502e135a2a3006c86bdb2db2e",
+      "bytes": 9644
+    },
+    "verification/pipeline/steps/crosscheck_numbers.py": {
+      "sha256": "7f187271e8ad949e4a322499c34b48791d80106bf71c1a01fa1833ca540b3ba8",
+      "bytes": 13976
+    },
+    "verification/pipeline/steps/derive_constants.py": {
+      "sha256": "e6e81847b125e87be0fa535a10b2b15e13afc9fd85169fcb9835b241c3e50ed3",
+      "bytes": 6889
+    },
+    "verification/pipeline/steps/lean_static_audit.py": {
+      "sha256": "28cedfd67dcd2202159a5c0fed3238cf863fcf8c4051406f2d5aea1477b041d4",
+      "bytes": 8668
+    },
+    "verification/pipeline/steps/make_complex_plane_figure.py": {
+      "sha256": "d0f8c501b171047221787e45a831eb7d9b9232f9b827b347728590c067321801",
+      "bytes": 10201
+    },
+    "verification/pipeline/steps/map_closure.py": {
+      "sha256": "354286c6f287ea9095b24c8fd0a5f1f24368563f809b20db580fa0878c0d4154",
+      "bytes": 7874
     },
     "verification/scripts/README.md": {
       "sha256": "16436d2ccd638581f213bceaca8e1305844f84c17b6664142b13e5fccd9c3d2e",
@@ -4244,8 +4876,8 @@
       "bytes": 2268
     },
     "verification/tests/test_lean_core.py": {
-      "sha256": "1fa738c7755ddd31755183e87e8161ccb83f9fe378b74a4ab44e0306ad64841d",
-      "bytes": 6207
+      "sha256": "5509437ea73061a45f7bec21ed196d7138439a9440249aca838baa091edb0c87",
+      "bytes": 6228
     },
     "verification/tests/test_numerical_consistency.py": {
       "sha256": "fd692729656e9cfad66363f7548b92ae750cc5696d36b7d1de5568df97386afd",

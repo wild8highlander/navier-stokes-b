@@ -73,3 +73,73 @@ cd verification/lean4 && lake build CaptureCycle       # 0 errors, 0 sorries
 lake env lean Tests/AxiomAudit.lean                    # clean axiom base
 python3 verification/lean4/capture_cycle_check.py      # 25/25, ALL OK
 ```
+
+## Addendum 2 — Paper 3: the wave coupling (the December-2026 second review)
+
+The December-2026 second review accepted the hierarchy *b local and
+universal; C_K couples along the wave; C_S is the population of the flow*
+and demanded precision in eight places. **Paper 3 —
+`papers/correction-b/derivation/wave_coupling.pdf`** (10 pages, source
+`wave_coupling.tex`; Russian summary `wave_coupling.ru.md`) answers all
+eight, with the exact layer machine-checked:
+
+* **scope (D1):** a wave is not a vortex — the capture cycle is claimed only
+  for the vortical carriers (breaking-wave barrel, Langmuir cells); the
+  potential wave enters as the sweep only;
+* **coupling semantics (D2):** the U4 bridge `ε = w³/(C_K^{3/2}k²)` vs the
+  measured C_K (spectral amplitude) vs the Biot–Savart side coupling
+  `Γ/(2πd)` — linear, superposing; the reviewer normalization
+  `C_K = c_Γ²/(2π)^{10/3}` recorded as the exact round-trip
+  `c_Γ = (2π)^{5/3}√C_K = 26.203` (OPEN as a measurement — O1);
+* **chain vs parallel, pre-registered before any C_S data (D3):**
+  `C_S/C_S,Lilly = cos^{αN}θ_b` with the DERIVED exponent
+  `α = 1/(2+√3/π) = 0.39195` (exact Lean bounds `1/3 < α < 2/5`) and
+  `N = L_coh/d` measured independently; the parallel mean is `cos θ_b` for
+  any N; the review's α = 1 fit through N ≈ 280 is one free parameter
+  (N ≈ 714 at the derived α); prediction P5;
+* **the drift reading (D4, D5):** R = the orbit-centre displacement;
+  the ω-algebra `1+ω+ω² = 0` (machine-exact) proves the three consecutive
+  chords telescope to zero — (3,3) cannot brake; the two-chord displacement
+  is `√3·R` with a purely vertical middle chord; the honest tension is three
+  exact, pairwise distinct readings T1 `b = 0.0624` / T2 `√3·b = 0.108` /
+  T3 `(√3/2)·b = 0.054`, separated by one DNS measurement (P6);
+* **when braking (D6):** one law, two clocks — per cycle `0.194760 %`,
+  per revolution `0.076382 %` (exact conversion); the mechanism reading is
+  the per-cycle one;
+* **the b-family (D8):** `b(r,c) = 1/(2πr+√3c)` with the constant as the
+  minimal closed member; the topology mix `b_eff = Σ w_j·b(r_j,c_j)`
+  (+3.33 % / +6.67 % in the worked examples); both placements of b (into C_K
+  vs into the multiplier inside C_S) carried OPEN with the discriminator
+  D-b; transcendence and "fluid-only" caveats recorded (D7).
+
+### Files
+
+| File | Role |
+|---|---|
+| `papers/correction-b/derivation/wave_coupling.tex/.pdf` | **Paper 3 — the wave coupling** |
+| `papers/correction-b/derivation/wave_coupling.ru.md` | Russian summary of Paper 3 |
+| `papers/correction-b/derivation/verify_wave_coupling.py` | the Paper-3 check (writes `wave_coupling.json`) |
+| `papers/correction-b/derivation/wave_coupling.json` | pinned numbers of Paper 3 |
+| `verification/lean4/WaveCoupling.lean` | **the formalization**: the chord algebra (`1+ω+ω²=0`, three chords → 0, two-chord modulus `√3·R`, the vertical middle chord), the three drift readings (pairwise distinct), the derived exponent `α` with exact bounds, the chain factor `cos^{αN}θ_b` vs the N-independent parallel mean, the coupling algebra (`fluxFromCK`, the `c_Γ` round-trip, Biot–Savart) — 28 theorems, 0 `sorry` |
+| `verification/lean4/WaveCoupling.NOTES.md` / `.ru.md` | companion notes (EN/RU): exact / registered / open register |
+| `verification/lean4/wave_coupling_check.py` | 80-digit re-derivation of every numeric claim — 29/29 |
+| `verification/lean4/results/wave_coupling_lean.json` | the pinned check results |
+| `verification/lean4/Tests/AxiomAudit.lean` | now 107 `#print axioms` lines (14 WaveCoupling theorems added) |
+
+Lean core after the delivery: **14 modules, 325 kernel-checked theorems,
+0 `sorry`, 0 project axioms** (`lake build` clean on the real Mathlib
+v4.14.0 toolchain; the axiom base of the 107 printed central theorems is
+only `{propext, Quot.sound, Classical.choice}`). Note: the theorem counter
+in `Main.lean` had drifted (declared 272, actual 297 before this delivery);
+it is re-pinned to the audited 325 and the census tables of
+`verification/lean4/README.md` and `verification/README.md` are re-derived
+from the sources.
+
+Reproduce:
+
+```bash
+python3 papers/correction-b/derivation/verify_wave_coupling.py   # ok = true
+python3 verification/lean4/wave_coupling_check.py                # 29/29, ALL OK
+tectonic papers/correction-b/derivation/wave_coupling.tex        # rebuild Paper 3
+cd verification/lean4 && lake build && lake env lean Tests/AxiomAudit.lean
+```

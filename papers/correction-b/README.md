@@ -19,9 +19,9 @@ numerical stress tests that cross-reference the pinned protocols.
 
 | File | Size | Role |
 |---|---|---|
-| [`main.pdf`](main.pdf) | ~2.3 MB | the circulating copy under the plain name (byte-identical to `main_v2`) |
+| [`main.pdf`](main.pdf) | ~2.3 MB | the circulating copy under the plain name (the same document as `main_v2`, independently compiled — differs only in the embedded timestamp) |
 | [`main_v2.pdf`](main_v2.pdf) | ~2.3 MB | the revision-stamped name — quote and cite this one |
-| [`derivation/`](derivation/README.md) | ~750 KB | **Paper 2 — the capture-cycle mechanism** (December 2026): `b = 1/(4π+2√3)` as the radius share of the closed cycle (one radius of path per cycle; the chords themselves are `2√3·b ≈ 0.216` of the path), `main.pdf` (the audit) + `capture_cycle.pdf` (the mechanism), scripts and pinned JSON |
+| [`derivation/`](derivation/README.md) | ~900 KB | **Papers 2–3 — the capture-cycle mechanism and the wave coupling** (December 2026): `b = 1/(4π+2√3)` as the radius share of the closed cycle (one radius of path per cycle; the chords themselves are `2√3·b ≈ 0.216` of the path), `main.pdf` (the audit) + `capture_cycle.pdf` (the mechanism), scripts and pinned JSON |
 
 **Lean 4 formalization.** The capture-cycle construction is machine-checked
 in [`verification/lean4/CaptureCycle.lean`](../../verification/lean4/CaptureCycle.lean)

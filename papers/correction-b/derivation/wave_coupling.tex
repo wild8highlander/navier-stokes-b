@@ -1,0 +1,763 @@
+\documentclass[11pt]{article}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage[font=small,skip=5pt]{caption}
+
+\geometry{a4paper, top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\definecolor{accent}{HTML}{5B2D8E}
+\definecolor{amberc}{HTML}{B8860B}
+\definecolor{softink}{HTML}{444444}
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=accent,
+    citecolor=softink,
+    urlcolor=accent,
+    bookmarks=true,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{finding}[lemma]{Finding}
+\newtheorem{postulate}[lemma]{Postulate}
+
+\newcommand{\bd}{{b}}
+\newcommand{\tbd}{\theta_{\!b}}
+\newcommand{\wop}{{\omega}}
+
+% compact bibliography (keeps it on the final content page)
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldthebibliography{#1}\setlength{\itemsep}{1pt}\footnotesize}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title
+\vspace*{-1.4em}
+\begin{center}
+{\LARGE\bfseries From the Capture Cycle to the Wave: Scope, Coupling Semantics,\\[4pt]
+and the Pre-Registered Tests of the $\bd$-Mechanism\par}
+\vspace{10pt}
+{\normalsize the b-correction program --- Paper 3 (companion to the audit and the capture-cycle mechanism)\par}
+\vspace{4pt}
+{\small December 2026 \,\textbullet\, artifacts: \texttt{verify\_wave\_coupling.py}, \texttt{wave\_coupling.json} (this folder);\par}
+\vspace{2pt}
+{\small Lean: \texttt{verification/lean4/WaveCoupling.lean} + \texttt{wave\_coupling\_check.py}\par}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+\noindent
+The December-2026 second review of this repository accepted the hierarchy
+``$\bd$ lives inside each vortex (locally, universally); $C_K$ couples the
+vortices along the wave; $C_S$ is the \emph{population} of the vortices of the
+flow'' --- and demanded precision in five places. This paper supplies it.
+\textbf{(i)~Scope:} a wave is not a vortex; a potential wave is irrotational
+and its particle orbits carry no circulation, so the capture-cycle picture is
+claimed only for the \emph{vortical} carriers of the wave field --- the barrel
+of a breaking wave (axis along the crest) and Langmuir cells --- with the
+irrotational orbital motion acting as the sweep that carries the captured
+particles down and up. \textbf{(ii)~Coupling semantics:} three meanings of
+``coupling'' are separated --- the triad-to-flux bridge
+$\varepsilon = \mathrm{w}^3/(C_K^{3/2}k_a^2)$ of the repository (algebra
+exact, identification provisional), the measured $C_K$ as the amplitude of the
+inertial-range spectrum, and the side coupling of neighbouring parallel
+vortices, which is Biot--Savart $\Gamma/(2\pi d)$ --- linear, superposing, and
+\emph{not} part of $C_K$. \textbf{(iii)~Chain vs.\ parallel, pre-registered:}
+before any $C_S$ data are consulted, the chain hypothesis is written out as
+$C_S/C_{S,\mathrm{Lilly}} = \cos^{\alpha N}\tbd$ with the exponent
+\emph{derived} from the mechanism alone, $\alpha = 1/(2+\sqrt{3}/\pi)
+= 0.39195$, and $N = L_{\mathrm{coh}}/d$ the ratio of the coherence length
+along the wave to the vortex spacing, to be measured independently; the
+parallel (independent-braking) reading gives the universal
+$0.195\,\%$ per cycle for \emph{any} $N$. \textbf{(iv)~The drift reading:}
+the complex-plane algebra of the triad (the cube roots of unity) proves that
+three consecutive chords close the triangle ($1+\wop+\wop^2=0$, zero net
+displacement, no drift, no braking) --- the first mechanism-internal reason
+why $(3,3)$ cannot brake --- while two chords leave a net displacement of
+$\sqrt{3}\,R$ at $-150^{\circ}$ with a purely vertical middle chord
+$-\sqrt{3}\,\mathrm{i}R$; the honest tension between the chord sum
+($\sqrt{3}\,\bd = 0.108$), its vertical part ($(\sqrt{3}/2)\,\bd = 0.054$) and
+the tangency value ($\bd = 0.0624$) is stated as three competing, mutually
+exclusive predictions, separated by a single DNS measurement of the orbit-centre
+drift. \textbf{(v)~The $\bd$-family:} $\bd(r,c) = 1/(2\pi r+\sqrt{3}\,c)$ is a
+family with the repository constant as its minimal closed member; the spread
+of $C_S$ across flows is carried by the topology mix and the remaining
+parameters, in either placement of $\bd$ (into $C_K$ or into the multiplier
+inside $C_S$), both stated with an explicit discriminator. Transcendence and
+``fluid-only'' caveats are recorded in the status register. All algebra of
+this paper is exact and machine-checked (\texttt{WaveCoupling.lean};
+\texttt{verify\_wave\_coupling.py}, 50 digits).
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{What the second review demanded, and where it is answered}
+
+The second December-2026 review accepted the three-level reading of the
+program --- $\bd$ local and universal inside each vortex, $C_K$ the coupling
+along the wave, $C_S$ the population coefficient of the flow --- because it
+explains the observed hierarchy: $C_K$ nearly constant ($1.5$--$1.6$,
+\cite{sreenivasan1995}) while the working $C_S$ ranges over roughly
+$0.1$--$0.2$ across flows, which is Lilly's logic: $C_S$ integrates the
+spectrum over all vortices below the cutoff, and the shape of that spectrum
+is flow-dependent \cite{lilly1966,smagorinsky1963}. The review then demanded
+precision in eight places; the demands, verbatim as diagnoses, and the
+sections that answer them:
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.05\textwidth}p{0.44\textwidth}X@{}}
+\toprule
+ & \textbf{Demand of the review} & \textbf{Answered in} \\
+\midrule
+D1 & a wave is not a vortex; say to which waves the picture applies & \S\ref{sec:scope} \\
+D2 & fix what ``coupling'' means: bridge vs.\ measured $C_K$ vs.\ Biot--Savart side coupling & \S\ref{sec:coupling} \\
+D3 & sum or product: write out $C_S/C_{S,\mathrm{Lilly}} = \cos^{\alpha N}\tbd$ with a \emph{derived} $\alpha$ and an independently measured $N$, \emph{before} looking at data & \S\ref{sec:chain} \\
+D4 & say what $R$ physically is (the orbit-centre displacement), and connect it with the chord sum $\sqrt{3}\,R \ne R$ & \S\ref{sec:drift} \\
+D5 & say why $(2,2)$ and not $(3,3)$ --- three arcs of the triad suggest three chords & \S\ref{sec:drift} (the $\wop$-algebra) \\
+D6 & say when the braking is applied: once per cycle ($0.195\,\%$) or continuously ($0.076\,\%$ per revolution) & \S\ref{sec:clock} \\
+D7 & transcendence of $\bd$ is a property of the formula class, not evidence of fundamental status; ``only for fluid'' must be made precise & \S\ref{sec:caveats} \\
+D8 & $\bd$ is one number in the repository, but the picture wants a family $\bd(r,c)$; reconcile with the $C_S$ spread; answer the final question --- does $\bd$ attach to $C_K$ or to the multiplier inside $C_S$? & \S\ref{sec:family} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+{\sloppy
+Everything exact below is executed: the script \texttt{verify\_wave\_coupling.py}
+(this folder) re-derives every number at fifty digits into
+\texttt{wave\_coupling.json}, and the Lean module \texttt{WaveCoupling.lean}
+of the verification core proves the complex-plane
+algebra (the zero sum of the three chords, the modulus of the two-chord
+displacement, the three competing drift values and their mutual
+distinctness, the derived exponent $\alpha$, and the parallel
+$N$-independence) from the same definitions as \texttt{CaptureCycle.lean}.\par}
+
+\section{Scope: a wave is not a vortex}\label{sec:scope}
+
+The first demand is the most important one, and it is accepted as stated.
+A potential surface wave is irrotational: $\nabla\times\mathbf{u}=0$
+everywhere in the fluid, and the closed circular orbits of its particles are
+\emph{not} circulation --- the velocity field along a material loop of
+irrotational flow has zero circulation (Kelvin's theorem; the orbit is a
+tracer trajectory, not a vortex line). A wave therefore does not, by itself,
+brake anything: the capture-cycle mechanism of Paper 2 does not apply to the
+wave as a whole.
+
+What the picture claims is narrower, and it must be stated as such:
+
+\begin{postulate}[the vortical carriers]\label{pos:carriers}
+The capture cycle applies to the \emph{vortical} structures that ride the
+wave field --- structures with genuinely rotational motion:
+\begin{enumerate}[itemsep=1pt, topsep=2pt]
+\item the \textbf{barrel of a breaking (spilling/plunging) wave}: the
+rotational roller generated at the crest, whose axis lies \emph{along the
+crest} and whose extent is \emph{along the front} --- a quasi-columnar
+vortical core moving with the wave phase; and
+\item \textbf{Langmuir cells}: the wind-driven counter-rotating vortex pairs
+with axes along the wind, whose downwelling and upwelling limbs are organised
+by the wave orbital motion \cite{langmuir1938}.
+\end{enumerate}
+The \emph{irrotational} orbital motion of the carrier wave enters the picture
+only as the sweep: it carries the captured particles \textsc{down} and
+\textsc{up} (the two revolution legs of the cycle) without adding circulation
+of its own.
+\end{postulate}
+
+\begin{remark}[what changes and what does not]
+Nothing in the algebra of Paper 2 depends on this restriction --- the cycle
+path $(4\pi+2\sqrt{3})R$ and the braking share $\bd = R/P$ are properties of
+the kinematic skeleton, not of the carrier. What changes is the \emph{claim
+register}: the hypothesis ``the fluid realizes this cycle'' is now attached to
+named carriers (barrel, Langmuir cell) and to named measurements (P1--P4 of
+Paper 2, P5--P7 below) on those carriers. The prediction P1 (transit path
+$16.03$ core radii) is a statement about tracers advected through a rotating
+vortical column --- the barrel or the Langmuir limb --- not about particles in
+the potential part of the wave, where the transit distribution is expected to
+be flat with no $16.03$ peak: a null control built into the prediction.
+\end{remark}
+
+\section{Coupling semantics: the three meanings of ``coupling''}\label{sec:coupling}
+
+The review fixed the vocabulary; this section freezes it into the
+repository's terms.
+
+\subsection{The bridge: $C_K$ as the triad-to-flux converter}
+
+The repository's triad-to-barrier bridge (the \texttt{triad\_lab} theory
+document, item U4) identifies the triad rotation rate $\mathrm{w}$ with the
+K41 turnover at the triad scale $k_a = 2\pi/a$,
+\begin{equation}
+\gamma(k) = \sqrt{C_K}\,\varepsilon^{1/3}\,k^{2/3},
+\qquad
+\gamma(k_a) = \mathrm{w}
+\quad\Longleftrightarrow\quad
+\varepsilon \;=\; \frac{\mathrm{w}^{3}}{C_K^{3/2}\,k_a^{2}},
+\label{eq:bridge}
+\end{equation}
+and reconstructs the viscous barrier $k^* = (\sqrt{C_K}\,\varepsilon^{1/3}/
+\nu_{\mathrm{eff}})^{3/4}$ from it. In this bridge $C_K$ converts the measured
+turnover frequency into the energy flux: it is an \emph{algebraic} role, and
+the conversion is exact (the gate residuals of the bridge are $0.0$; the
+physical identification of the triad rotation with the cascade is the
+declared hypothesis, with $\nu_{\mathrm{eff}}$ as the declared unit).
+
+\subsection{The measured $C_K$ is a spectral amplitude}
+
+The $C_K$ that experiments report ($1.5$--$1.6$, \cite{sreenivasan1995}) is
+the amplitude of the inertial-range spectrum
+$E(k) = C_K\,\varepsilon^{2/3}k^{-5/3}$ --- a property of the \emph{population}
+of vortices, not of a single pair. The two roles are consistent (the bridge
+uses the same $C_K$ in both), but they must not be conflated: the bridge
+conversion is per-vortex algebra; the measured constant is an ensemble
+amplitude.
+
+\subsection{Side coupling is Biot--Savart, and it is linear}
+
+\begin{definition}[side coupling]\label{def:biotsavart}
+The velocity induced at distance $d$ by a straight line vortex of circulation
+$\Gamma$ is
+\begin{equation}
+u(d) \;=\; \frac{\Gamma}{2\pi\,d}
+\label{eq:biotsavart}
+\end{equation}
+(Biot--Savart; \cite{newton2001}). The side coupling of two \emph{parallel}
+neighbouring vortices is this linear superposition --- it is \emph{not} a
+spectral amplitude and \emph{not} a multiplicative factor.
+\end{definition}
+
+Linearity is what decides the chain question of \S\ref{sec:chain}: the
+induced fields of parallel vortices \emph{add}, so an ensemble of independent
+vortices behaves as the \emph{average} of its members' factors, not as their
+product. The product appears only if the braking \emph{transmission} itself is
+sequential --- each link braking what the previous link already braked.
+
+\subsection{The reviewer's normalization
+$C_K = c_\Gamma^2/(2\pi)^{10/3}$: recorded, with an open convention item}
+
+The review proposes to read $C_K$ itself as a squared dimensionless
+circulation,
+\begin{equation}
+C_K \;=\; \frac{c_\Gamma^{2}}{(2\pi)^{10/3}},
+\qquad\text{exactly equivalent to}\qquad
+c_\Gamma \;=\; (2\pi)^{5/3}\sqrt{C_K} ;
+\label{eq:cgamma}
+\end{equation}
+at the experimental $C_K = 1.50$ this gives $c_\Gamma = 26.203$ (verified
+round-trip at fifty digits in \texttt{wave\_coupling.json}, block
+\texttt{coupling\_ck}). This is recorded here as a \emph{declared
+normalization} with one open item:
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[O1 (the $c_\Gamma$ convention).] For $c_\Gamma$ to be measurable, its
+definition as a ratio must be fixed: which product of the rotation rate, the
+circulation and the wavenumber it equals. The natural triad benchmark from
+the proved Lagrange rate $\Omega = \Gamma_{\mathrm{tot}}/(2\pi a^2)$
+(Lean: \texttt{lag\_omega\_unique}) is
+$c_\Gamma^{\mathrm{triad}} = \mathrm{w}/(\Gamma_{\mathrm{tot}}\,k_a^2)
+= 1/(8\pi^3) = 4.0314\times10^{-3}$ --- which does \emph{not} match
+$(2\pi)^{5/3}\sqrt{C_K}$ under that normalization, so the reviewer's
+$c_\Gamma$ is a different (spectrum-amplitude) normalization, not the bare
+ratio $\mathrm{w}/(\Gamma_{\mathrm{tot}}k_a^2)$. O1 asks: fix the
+normalizing product once; then the measurement of $\mathrm{w}$, $\Gamma$
+and $k$ in one DNS array either reproduces the value
+$(2\pi)^{5/3}\sqrt{C_K}$ or kills the reading.
+Until O1 is closed, \eqref{eq:cgamma} stays a normalization, not a test.
+\end{description}
+
+\section{Chain or parallel: the pre-registered test}\label{sec:chain}
+
+The review asked the question on which ``everything else depends'': does the
+braking transmit \emph{sequentially} from vortex to vortex (a chain, so the
+corrections multiply: $\cos^{N}\tbd$), or do all vortices brake
+\emph{parallel} and independently (so the mean factor is the same
+$0.2\,\%$ for any $N$)? The program's answer is \emph{parallel}: the vortices
+brake independently, and this is now part of the declared picture. But the
+review's methodological demand is stronger than the answer --- write the
+chain alternative out \emph{before} any $C_S$ data are consulted, with the
+exponent \emph{derived}, so that the comparison with published $C_S$ is a
+test and not a fit. This section does exactly that.
+
+\begin{definition}[the derived exponent]\label{def:alpha}
+One capture cycle lasts $T_{\mathrm{cyc}} = (2+\sqrt{3}/\pi)\,T
+\approx 2.5513$ turnover periods (Paper 2, uniform transit). Per
+\emph{one turnover period} of the carrier, a link therefore executes
+$T/T_{\mathrm{cyc}}$ capture cycles, so the per-link per-turnover factor is
+$\cos^{\alpha}\tbd$ with
+\begin{equation}
+\alpha \;:=\; \frac{1}{2+\sqrt{3}/\pi} \;=\; 0.39195260\ldots
+\label{eq:alpha}
+\end{equation}
+derived from the dual time convention alone --- no flow data enter. (The
+review's illustration used $\alpha = 1$, i.e.\ one braking event per link per
+turnover; that variant is recorded below as the conservative one.)
+\end{definition}
+
+\begin{postulate}[the pre-registered chain test]\label{pos:chain}
+For a wave-aligned chain of $N$ vortices with sequential transmission, the
+flux attenuation over one turnover is
+\begin{equation}
+\frac{C_S(\mathrm{flow})}{C_{S,\mathrm{Lilly}}}
+\;=\; \cos^{\alpha N}\tbd,
+\qquad
+N \;:=\; \frac{L_{\mathrm{coh}}}{d},
+\label{eq:chain}
+\end{equation}
+where $L_{\mathrm{coh}}$ is the coherence length along the wave (the
+distance over which the vortex chain stays phase-coherent) and $d$ the
+vortex spacing along the chain; \textbf{both are to be measured
+independently} of any $C_S$ data (tracer correlation functions, spectra),
+and $\alpha$ is the derived constant \eqref{eq:alpha}. The relation
+\eqref{eq:chain} was fixed here, in this section, before any comparison with
+published $C_S$ values was made.
+\end{postulate}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$N$ & parallel (any $\alpha$) & chain, $\alpha=1$ (review's table) & chain, $\alpha = 0.39195$ (derived) & $C_S/C_{S,\mathrm{Lilly}}$ at $\alpha=1$ \\
+\midrule
+10   & $-0.195\,\%$ & $-1.931\,\%$ & $-0.761\,\%$ & $0.98069$ \\
+100  & $-0.195\,\%$ & $-17.712\,\%$ & $-7.356\,\%$ & $0.82288$ \\
+280  & $-0.195\,\%$ & $-42.066\,\%$ & $-19.261\,\%$ & $0.57934$ \\
+1000 & $-0.195\,\%$ & $-85.766\,\%$ & $-53.425\,\%$ & $0.14234$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(The decrement column reads $1-\cos^{\alpha N}\tbd$ per turnover; the last
+column is the ratio itself at $\alpha = 1$. All values are pinned in
+\texttt{wave\_coupling.json}, block \texttt{chain\_table}.)
+
+\begin{finding}[what the program's answer already implies]
+The review's own arithmetic --- parallel vortices give the same $0.2\,\%$ for
+any $N$; only sequential transmission multiplies --- has a corollary the
+program accepts: \emph{under independent braking, $\cos^{N}\tbd$ cannot
+generate the spread of $C_S$ across flows.} The spread must come from the
+other parameters (filter shape, anisotropy, Reynolds number, stratification)
+and from the topology mix of \S\ref{sec:family}; $\bd$ contributes a
+universal, flow-independent factor.
+\end{finding}
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[P5 (the chain test).] Measure $N = L_{\mathrm{coh}}/d$ independently
+for at least three flow types (isotropic, channel, shear layer) whose
+published $C_S$ spans $\approx 0.1$--$0.2$; correlate $C_S/C_{S,\mathrm{Lilly}}$
+with $N$. \emph{If no correlation is found, the chain reading is refuted} and
+the parallel reading stands (the universal factor); if a correlation is
+found with the slope of \eqref{eq:chain} at the derived $\alpha$ (or, less
+strictly, any consistent slope), the sequential-transmission hypothesis is
+promoted from alternative to candidate. Note the fit warning recorded by the
+review: the reviewer's $\alpha=1$ fit through $N \approx 280$
+($\cos^{280}\tbd = 0.5793 \approx$ the $C_S$ ratio $0.1/0.173$) is
+\emph{one free parameter} and becomes a test only with $N$ measured
+independently --- under the derived $\alpha$ the same ratio needs
+$N \approx 714$.
+\end{description}
+
+\section{The drift reading of $\bd$: the $\wop$-algebra and the three
+competing values}\label{sec:drift}
+
+\subsection{What $R$ is, and why not three chords}
+
+The review resolved the meaning of $R$ (the ``vortex without funnel''
+clarification): \emph{$R$ is the displacement of the orbit centre} --- a
+particle captured by the trunk walks the circle of radius $R$; per cycle the
+centre of that orbit shifts by $R$ (the orbit passes through the axis of the
+trunk --- the ``impact on the trunk''), so
+\begin{equation}
+\bd \;=\; \frac{\text{drift of the orbit centre per cycle}}{\text{particle speed}}
+\;=\; \frac{R}{P} \;=\; \frac{1}{4\pi+2\sqrt{3}},
+\label{eq:drift}
+\end{equation}
+a measurable quantity: $6.24\,\%$ of the particle speed per cycle. This
+reading is accepted into the register (\S\ref{sec:caveats}: it is also the
+direct confirmation path for the constant). The review then proved with this
+reading a genuine mechanism-internal argument, formalized here in Lean
+(\texttt{WaveCoupling.lean}, \S2):
+
+\begin{lemma}[the three chords close the triangle]\label{lem:threechords}
+Let $\wop = e^{2\mathrm{i}\pi/3} = -\tfrac12 + \mathrm{i}\tfrac{\sqrt3}{2}$
+(the triad rotation of \texttt{CaptureCycle.\S8}). The three consecutive
+vertex-to-vertex chords of the triad cross-section are
+$R(\wop-1)$, $R(\wop^2-\wop)$, $R(1-\wop^2)$, and their sum vanishes
+\emph{identically}:
+\begin{equation}
+R\bigl[(\wop-1)+(\wop^2-\wop)+(1-\wop^2)\bigr] = 0,
+\qquad\text{equivalently}\qquad
+1+\wop+\wop^2 = 0
+\label{eq:onesum}
+\end{equation}
+(residual $4.2\times10^{-51}$ at the 50-digit working precision of \texttt{verify\_wave\_coupling.py}; machine-zero). A $(3,3)$ cycle
+--- three revolution legs, three crossings --- has \emph{zero net
+displacement of the orbit centre}: no drift, and in the drift reading
+\eqref{eq:drift} no braking. This is the first argument against $(3,3)$ that
+comes from the mechanism itself rather than from matching the measured
+constant.
+\end{lemma}
+
+\begin{lemma}[the two chords and the vertical chord]\label{lem:twochords}
+The two consecutive chords sum to
+$R(\wop^2-1) = -\tfrac32 R - \mathrm{i}\tfrac{\sqrt3}{2}R$: modulus
+exactly $\sqrt3\,R$, argument exactly $-150^{\circ}$ --- after two chords the
+orbit centre sits at the third vertex, ``on the other side of the trunk''.
+The middle chord alone is \emph{purely vertical}:
+$\wop^2-\wop = -\sqrt3\,\mathrm{i}\,R$ (real part machine-zero) --- the
+charter's ``up or down''. (Figure~\ref{fig:omega}.)
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.7]
+  \draw[thick] (0,0) circle (1);
+  \fill (90:1) circle (0.035) node[above right] {\small $1$};
+  \fill (210:1) circle (0.035) node[below left] {\small $\wop$};
+  \fill (330:1) circle (0.035) node[below right] {\small $\wop^2$};
+  \draw[very thick,accent,->] (90:1) -- (210:1);
+  \draw[very thick,accent,->] (210:1) -- (330:1);
+  \draw[thick,amberc,dashed,->] (90:1) -- (330:1);
+  \draw[->,gray] (0,0) -- (210:0.85);
+  \node[accent] at (135:0.93) {\small $\wop-1$};
+  \node[accent] at (270:0.93) {\small $\wop^2-\wop$};
+  \node[amberc] at (25:1.18) {\small two chords:};
+  \node[amberc] at (25:0.96) {\small $\wop^2-1$};
+  \node at (0,1.28) {\small three chords: $(\wop-1)+(\wop^2-\wop)+(1-\wop^2)=0$};
+  \node at (0,-1.30) {\small the middle chord is $-\sqrt3\,\mathrm{i}R$: purely vertical};
+\end{tikzpicture}
+\caption{The chord algebra of the triad on the orbit circle (units of $R$).
+Three consecutive chords return to the start --- zero net displacement, no
+drift, no braking: $(3,3)$ cannot brake in the drift reading. Two chords end
+at the third vertex with net displacement $\sqrt3\,R$ at $-150^{\circ}$; the
+middle chord is purely vertical, the charter's ``up or down''.}
+\label{fig:omega}
+\end{figure}
+
+\subsection{The honest tension: $\sqrt3\,R$ vs.\ $R$, and the three
+competing values}
+
+The review did not stop at the confirmation --- it stated what does
+\emph{not} yet close, and this paper adopts it verbatim as the open core of
+the drift reading. The net displacement of the two chords is $\sqrt3\,R
+= 1.732\,R$, not $R$. If the shift were produced by the chords alone, the
+drift ratio would be
+\begin{equation}
+\sqrt3\,\bd \;=\; 0.108047\ldots
+\quad\text{(chord sum)},\qquad
+\frac{\sqrt3}{2}\,\bd \;=\; 0.054024\ldots
+\quad\text{(its vertical part)},
+\label{eq:competing}
+\end{equation}
+while the value $0.062381\ldots$ follows only from the tangency construction
+--- the orbit centre displaced by exactly $R$ so that the orbit passes
+through the axis. These are \emph{two different arguments}: the chords are
+responsible for the cycle not closing; the \emph{magnitude} $R$ comes from
+the axis passage. The connection between them is not yet derived --- and the
+review's third question (why not one chord, which also gives a nonzero
+shift) belongs to the same gap: one chord gives a nonzero displacement but
+does not deliver the down-and-up structure of the charter (the revolution
+legs), which is what fixes the pair.
+
+\begin{definition}[the three competing readings]\label{def:three}
+Per captured tracer, the per-cycle drift of the orbit centre divided by the
+mean particle speed is one of three exact, mutually exclusive values
+(\texttt{WaveCoupling.lean}, theorem \texttt{drift\_candidates\_pairwise\_ne}):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & value & source of the displacement & status \\
+\midrule
+T1 & $\bd = 0.062381\ldots$ & tangency: the orbit passes through the axis & the repository reading \\
+T2 & $\sqrt3\,\bd = 0.108047\ldots$ & the two-chord net displacement & the chord-sum reading \\
+T3 & $(\sqrt3/2)\,\bd = 0.054024\ldots$ & the vertical (axial) part of the chord sum & the axial reading \\
+\bottomrule
+\end{tabular}
+\end{center}
+The three differ by $74\%$ and $100\%$ --- a single clean measurement cycle
+separates them.
+\end{definition}
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[P6 (the drift-ratio measurement).] In a DNS (or a resolved large-eddy
+run) of a breaking-wave barrel or a Langmuir cell: capture tracer
+trajectories; for each captured tracer, per capture cycle measure the
+displacement of the centre of its orbit and divide by the mean particle
+speed. The histogram of that ratio decides T1 vs.\ T2 vs.\ T3 ---
+\emph{the first measurement in the program that distinguishes readings of
+$\bd$ without any declared unit}. Caveats, all three from the review and
+adopted: (i)~in an ideal stationary triad the orbits are closed in the
+co-rotating frame, so the measurement needs the \emph{perturbed} trunk ---
+which the repository's impact run already exhibits (bounded oscillation, max
+side deviation $5.8\times10^{-4}$ over ten periods, no secular growth);
+(ii)~what must drift is the \emph{orbit centre of the tracer}, not the triad
+--- \texttt{LagrangeScrew.lean} proves the configuration rigid (the impacts
+give only bounded oscillations), so any measured secular drift belongs to the
+tracer orbit, and a measured drift of the triad itself would \emph{refute}
+the rigidity claim and with it this branch; (iii)~the 90-degree phase
+(\S\ref{sec:clock}) predicts the drift accumulates in two impulses per cycle
+(at the crossings), not continuously --- the measured per-cycle drift should
+be stepwise, which is itself checkable.
+\end{description}
+
+\section{When the braking is applied: one law, two clocks}\label{sec:clock}
+
+The review's third gap --- once per cycle ($0.195\,\%$) or continuously
+($0.076\,\%$ per revolution) --- is already closed by the repository's dual
+time convention, and this paper only fixes the \emph{mechanism reading}:
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+clock & factor & decrement \\
+\midrule
+per capture cycle & $\cos\tbd$ & $1-\cos\tbd = 0.194760\,\%$ \\
+per revolution & $\cos^{1/(2+\sqrt3/\pi)}\tbd$ & $0.076382\,\%$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+(rates: $\gamma_{\mathrm{step}} = -\ln\cos\tbd = 1.9495023\times10^{-3}$
+per cycle; $\gamma_{\mathrm{rev}} = 7.6411251\times10^{-4}$ per revolution;
+e-folding $1308.7 \approx 1309$ revolutions.)
+
+The mechanism reading is: the braking is delivered \emph{at the collapse
+crossing} --- one impulse event per cycle, at the $90^{\circ}$ phase --- not
+continuously along the path. The audit itself proved that no continuous
+braking rate exists ($\gamma_{\mathrm{eff}}(\mathrm{d}t)\to0$ as
+$\mathrm{d}t\to0$; \texttt{BrakingForm.lean}), so the continuous reading is
+not a competing physics: the per-revolution figure is the \emph{exact
+re-expression of the same law on the revolution clock}
+(\texttt{decayFactor\_eq\_cos\_rpow}), needed when the flow's clock is the
+turnover period. One law, two clocks; the mechanism value is the per-cycle
+one, and the drift/transit measurements of \S\ref{sec:drift} read that clock.
+
+\section{The $\bd$-family and the $C_S$ spread}\label{sec:family}
+
+\subsection{The family, and what ``one number'' means}
+
+The topology table of Paper 2 is a family,
+\begin{equation}
+\bd(r,c) \;=\; \frac{1}{2\pi r+\sqrt3\,c}:
+\quad
+\begin{aligned}
+&\bd(1,1) = 0.12476,\;\; \bd(2,2) = 0.06238,\;\; \bd(3,3) = 0.04159,\\
+&\bd(2,3) = 0.05630,\;\; \bd(3,2) = 0.04482,
+\end{aligned}
+\end{equation}
+and the review is right that the repository currently carries a single
+number. The reconciliation adopted here: the \emph{constant} of the
+repository is the $(2,2)$ member (the minimal closed cycle --- selected by
+the measured constant, with the uniqueness of the decomposition proved in
+\texttt{CaptureCycle.lean}); a \emph{flow} may realize a mixture of
+topologies --- different slices of the same wave field have different
+dominant cycles (the crest barrel is not the Langmuir limb) --- and the flow's
+effective braking share is the topology-weighted mean
+\begin{equation}
+\bd_{\mathrm{eff}}(\mathrm{flow}) \;=\; \sum_j w_j\,\bd(r_j,c_j),
+\qquad \sum_j w_j = 1,
+\label{eq:mix}
+\end{equation}
+so the single constant is the special (pure) case $w_{(2,2)} = 1$. The family
+span is real: with weights $(0.7,0.2,0.1)$ over $\{(2,2),(3,3),(1,1)\}$,
+$\bd_{\mathrm{eff}} = 0.064461$ ($+3.33\,\%$ vs.\ the pure $(2,2)$); with
+$(0.4,0.4,0.2)$, $\bd_{\mathrm{eff}} = 0.066540$ ($+6.67\,\%$) --- of the
+order of the flow-to-flow variation one wants to explain.
+
+\subsection{The two placements of $\bd$, stated neutrally with a
+discriminator}
+
+The review's final question --- does $\bd$ attach to $C_K$ (the universal
+part) or to the multiplier inside $C_S$? --- is left open, and the honest
+statement of both placements is itself part of the verification:
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.10\textwidth}p{0.40\textwidth}X@{}}
+\toprule
+ & \textbf{Hypothesis} & \textbf{Consistency and observable signature} \\
+\midrule
+H-CK & $\bd$ traces into $C_K$, the universal part: $C_K^{\mathrm{obs}} = C_K\cdot F_{\!b}$ with $F_{\!b}$ the $\bd$-factor (Paper 1's Version A: $(1-\bd^2)^{\pm1}$); $C_S(\mathrm{flow}) = g(\cdot)$, with $g$ the filter shape, anisotropy, Re, stratification & consistent with $C_K \approx 1.5$--$1.6$ nearly constant across flows; the $C_S$ spread is entirely on $g$; the topology mix enters $F_{\!b}$ only if it is flow-independent --- otherwise it contaminates $C_K$ \\
+H-CS & $\bd$ multiplies inside $C_S$: $C_S(\mathrm{flow}) = F_{\!b}\cdot g(\cdot)$, with $F_{\!b}$ universal and the spread on $g$ \emph{and} on the topology weights $w_j$ of \eqref{eq:mix} & the $C_S$ spread acquires a contribution $\propto$ the variability of $\bd_{\mathrm{eff}}$ (up to $\sim7\,\%$ in the examples above); $C_K$ must then show \emph{no} $\bd$-signature \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[D-$\bd$ (the discriminator).] The two placements differ in \emph{which
+channel carries the signature}. Paper 1's Version A gives the closed forms
+$C_K^{\mathrm{obs}} = C_K(1-\bd^2)^{\pm1}$ (shift $-0.389\,\%$) and
+$C_s^{\mathrm{obs}} = C_s(1-\bd^2)^{\mp3/4}$ (shift $-0.292\,\%$): at the
+physical $\bd$ both are below DNS uncertainty, so the discriminator is
+(a)~the amplified-$\bd$ b-scan (\texttt{derive\_b\_scan.py}, Block~A), which
+measures which channel shifts with the $(1-\bd^2)$ exponent, and
+(b)~the per-flow measurement of $\bd_{\mathrm{eff}}$ (P6/P7): if
+$\bd_{\mathrm{eff}}$ varies measurably across flows while $C_K$ does not,
+H-CS wins; if $C_K$ shows the $F_{\!b}$ signature while $C_S$ tracks only
+$g$, H-CK wins. Until one of these fires, \emph{both} placements are carried
+by the repository as open hypotheses --- exactly the neutral form the review
+asked for.
+\end{description}
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[P7 (the topology-mix signature).] The transit-path distribution of P1
+becomes flow-specific: it peaks at $P/R = 16.03$ only where $(2,2)$
+dominates; flows dominated by other topologies peak at $8.02$ $(1,1)$ or
+$24.05$ $(3,3)$. The measured mix $\{w_j\}$ per flow, combined with
+\eqref{eq:mix}, predicts $\bd_{\mathrm{eff}}$ per flow \emph{before} the
+$C_S$ of that flow is compared --- the topology mix must not be tuned to the
+$C_S$ data if the test is to stay honest.
+\end{description}
+
+\section{Transcendence and the ``only for fluid'' caveat}\label{sec:caveats}
+
+The review's two logical caveats are accepted and recorded in the status
+register; they bound what the capture cycle may claim.
+
+\begin{itemize}[itemsep=2pt, topsep=2pt]
+\item \textbf{Transcendence is a property of the formula class, not
+evidence.} $\bd$ is transcendental (Lindemann 1882: $\pi$ is transcendental,
+hence $4\pi+2\sqrt3$ is transcendental --- otherwise $\pi$ would be
+algebraic --- and so is its reciprocal). But any combination with $\pi$ is
+equally transcendental: $1/(3\pi+5\sqrt2)$ is as transcendental as $\bd$.
+$\pi$ and $e$ became fundamental because their derivations are
+\emph{forced} (the circle; the exponential). $\bd$ earns that status only if
+its derivation is forced as well --- what the program has today is
+\emph{exclusivity} (the uniqueness of the $(2,2)$ decomposition:
+\texttt{cycle\_topo\_unique}), not forcedness. The exclusivity is a test
+passed, not a proof of necessity.
+\item \textbf{``Only for fluid'' must be read structurally.} The formula
+$1/(4\pi+2\sqrt3)$ contains nothing fluid: $\pi$ comes from the circle,
+$\sqrt3$ from the equilateral triangle. The fluid enters \emph{only} through
+the claim that the vortex trunk realizes the $(2,2)$ cycle. The confirmation
+is therefore unique in kind: find an \emph{independently measured}
+dimensionless quantity in real flows equal to $0.0624$ --- or to the transit
+path $16.03$. The direct candidate on the table is the drift ratio of
+\S\ref{sec:drift} (P6), which the review called ``the first of the tests
+seen that distinguishes the variants''; the transit-path family (P7) is the
+second.
+\end{itemize}
+
+\section{The prediction registry and the status register}\label{sec:register}
+
+The registry now carries seven predictions. P1--P4 belong to Paper 2 (transit
+path, ejecta azimuth, phase decorrelation, per-cycle decrement); the second
+review added:
+
+\begin{description}[itemsep=2pt, topsep=3pt]
+\item[P5 (chain vs.\ parallel, \S\ref{sec:chain}).] Correlate published
+$C_S/C_{S,\mathrm{Lilly}}$ with the independently measured
+$N = L_{\mathrm{coh}}/d$ against the pre-registered
+$\cos^{\alpha N}\tbd$, $\alpha = 0.39195$ derived. No correlation $\Rightarrow$
+chain refuted; the parallel reading (universal $0.195\,\%$) stands either way
+as the program's position.
+\item[P6 (drift ratio, \S\ref{sec:drift}).] The orbit-centre drift per cycle
+over mean particle speed separates T1 $0.0624$ / T2 $0.108$ / T3 $0.054$.
+Refutation cases: the measured ratio matches none of the three (the drift
+reading dies); or the triad itself drifts (rigidity dies, with this branch).
+\item[P7 (topology mix, \S\ref{sec:family}).] Per-flow transit-path
+distributions and $\bd_{\mathrm{eff}}$ from the measured $\{w_j\}$; the
+$C_S$-spread and the H-CK/H-CS discriminator D-$\bd$.
+\end{description}
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{0.48\textwidth}p{0.20\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Ground} \\
+\midrule
+three chords close the triangle ($1+\wop+\wop^2=0$) & EXACT & Lemma~\ref{lem:threechords}; \texttt{three\_chords\_\allowbreak sum\_zero} (\texttt{WaveCoupling}); residual $4.2\times10^{-51}$ \\
+two-chord displacement: $\sqrt3\,R$ at $-150^\circ$; middle chord $-\sqrt3\,\mathrm{i}R$ & EXACT & Lemma~\ref{lem:twochords}; \texttt{two\_chords\_\allowbreak modulus}, \texttt{two\_chords\_re}, \texttt{two\_chords\_im}, \texttt{middle\_chord\_\allowbreak pure\_vertical} \\
+three competing drift values, pairwise distinct & EXACT & \texttt{drift\_candidates\_\allowbreak pairwise\_ne}; shares of the path: \texttt{two\_chords\_\allowbreak drift\_ratio}, \texttt{vertical\_drift\_\allowbreak ratio}; \texttt{wave\_coupling.json} \\
+derived exponent $\alpha = 1/(2+\sqrt3/\pi)$ & EXACT & Definition~\ref{def:alpha}; \texttt{alpha\_derived}; exact Lean bounds $1/3<\alpha<2/5$ (\texttt{chainAlpha\_gt\_third}, \texttt{chainAlpha\_lt\_\allowbreak two\_fifths}) \\
+chain factor $\cos^{\alpha N}\tbd$ decays in $N$; parallel factor $N$-independent & EXACT & \texttt{chain\_decays\_in\_N}, \texttt{chainFactor\_lt\_one}, \texttt{parallel\_\allowbreak independent\_\allowbreak of\_N} \\
+$c_\Gamma = (2\pi)^{5/3}\sqrt{C_K}$ (round-trip of \eqref{eq:cgamma}) & EXACT (as algebra) & \texttt{wave\_coupling.json} block \texttt{coupling\_ck} \\
+$c_\Gamma$ as a \emph{measured} dimensionless circulation & OPEN (O1) & the normalizing product is not yet fixed; triad benchmark $1/(8\pi^3)$ recorded \\
+scope: cycle applies to vortical carriers only & REGISTER & Postulate~\ref{pos:carriers}; P1 carries the null control \\
+chain pre-registration before $C_S$ data & REGISTER & Postulate~\ref{pos:chain}; P5 \\
+tangency vs.\ chord-sum connection (why the shift is $R$, not $\sqrt3 R$) & OPEN & the two arguments of \S\ref{sec:drift} are distinct; P6 decides \\
+placement of $\bd$: into $C_K$ or into $C_S$ & OPEN & H-CK / H-CS with discriminator D-$\bd$ \\
+the fluid realizes the $(2,2)$ cycle & HYPOTHESIS & P1--P7 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+What this paper buys relative to Paper 2 is the \emph{boundary}: the
+mechanism now states where it applies (vortical carriers, not the wave),
+what its constants mean (bridge vs.\ amplitude vs.\ side coupling), which
+alternative it excludes by algebra alone ($(3,3)$), which alternatives it
+carries openly (chain vs.\ parallel; H-CK vs.\ H-CS; T1/T2/T3), and which
+measurements would move each of them from open to closed.
+
+\begin{thebibliography}{9}
+
+\bibitem{smagorinsky1963}
+J.~Smagorinsky.
+\textit{General circulation experiments with the primitive equations.
+I.~The basic experiment.}
+Monthly Weather Review \textbf{91}, 99--164, 1963.
+
+\bibitem{lilly1966}
+D.~K.~Lilly.
+\textit{The representation of small-scale turbulence in numerical simulation
+experiments.}
+NCAR Manuscript No.~281, 1966.
+
+\bibitem{sreenivasan1995}
+K.~R.~Sreenivasan.
+\textit{On the universality of the Kolmogorov constant.}
+Physics of Fluids \textbf{7}, 2778--2784, 1995.
+
+\bibitem{langmuir1938}
+I.~Langmuir.
+\textit{Surface motion of water induced by wind.}
+Science \textbf{87}, 119--123, 1938.
+
+\bibitem{newton2001}
+P.~K.~Newton.
+\textit{The N-Vortex Problem: Analytical Techniques}.
+Springer, 2001.
+
+\bibitem{lindemann1882}
+F.~Lindemann.
+\textit{\"Uber die Zahl $\pi$}. Math.\ Ann.\ \textbf{20}, 213--225, 1882.
+
+\bibitem{companion2}
+The capture-cycle mechanism paper:
+\textit{The Capture-Cycle Mechanism: Deriving the Denominator
+$4\pi+2\sqrt3$ of the Correction $\bd$ from the Whirl-Trunk Particle Cycle},
+\texttt{capture\_cycle.pdf} in this folder, 2026.
+
+\bibitem{repo}
+Repository artifacts of \texttt{wild8highlander/navier-stokes-b}:
+the Lean modules \texttt{CaptureCycle.lean}, \texttt{WaveCoupling.lean},
+\texttt{LagrangeScrew.lean} (under \texttt{verification/lean4/}),
+\texttt{derive\_b\_scan.py} (Version A, folder \texttt{papers/}
+\texttt{correction-b/derivation/}),
+the \texttt{triad\_lab} theory document (the U4 bridge), and the JSON
+protocols bundled with the papers, 2026.
+
+\end{thebibliography}
+
+\end{document}

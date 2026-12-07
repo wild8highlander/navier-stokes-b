@@ -1,256 +1,318 @@
 {
- "$schema": "formalization-map/v1",
- "title": "The December-2026 audit: fix -> formal object -> machine check -> evidence",
- "note": "Every entry is verified mechanically by verification/pipeline/steps/map_closure.py (step S10_map_closure of run_pipeline.py): the Lean symbols must exist in the sources, the check names must be wired in capture_cycle_check.py, and every evidence number must be re-derivable from the canonical 80-digit ledger (runstate/artifacts/constants.json) or from the executed artifacts. Nothing here is prose-only.",
- "units": [
-  {
-   "id": "F1",
-   "audit_complaint": "the claimed meaning of b is wrong (chord share vs radius share)",
-   "resolution": "b = R/P is the RADIUS share (one radius of path per capture cycle); the chord share 2*sqrt(3)/(4*pi+2*sqrt(3)) = 2*sqrt(3)*b is a different number, pinned and proved distinct; the alternative chord-share calibration is excluded by the constant",
-   "lean": [
-    "CaptureCycle.braking_share_eq",
-    "CaptureCycle.braking_share_scale_invariant",
-    "CaptureCycle.chordShare_eq",
-    "CaptureCycle.chordShare_eq_two_sqrt3_mul_b",
-    "CaptureCycle.chordShare_ne_b",
-    "CaptureCycle.b_eq_capture_share"
-   ],
-   "checks": [
-    "braking_share_radius",
-    "scale_invariance",
-    "chord_share_0_2161",
-    "chord_share_is_2sqrt3_b",
-    "chord_share_ne_b",
-    "chord_calibration_rejected"
-   ],
-   "evidence": [
+  "$schema": "formalization-map/v1",
+  "title": "The December-2026 audit: fix -> formal object -> machine check -> evidence",
+  "note": "Every entry is verified mechanically by verification/pipeline/steps/map_closure.py (step S10_map_closure of run_pipeline.py): the Lean symbols must exist in the sources, the check names must be wired in capture_cycle_check.py, and every evidence number must be re-derivable from the canonical 80-digit ledger (runstate/artifacts/constants.json) or from the executed artifacts. Nothing here is prose-only. | December-2026 second-review units S1–S4 added with the WaveCoupling module (Paper 3).",
+  "units": [
     {
-     "symbol": "b",
-     "value": "0.062381194121028227546339671639402081186993306823604"
+      "id": "F1",
+      "audit_complaint": "the claimed meaning of b is wrong (chord share vs radius share)",
+      "resolution": "b = R/P is the RADIUS share (one radius of path per capture cycle); the chord share 2*sqrt(3)/(4*pi+2*sqrt(3)) = 2*sqrt(3)*b is a different number, pinned and proved distinct; the alternative chord-share calibration is excluded by the constant",
+      "lean": [
+        "CaptureCycle.braking_share_eq",
+        "CaptureCycle.braking_share_scale_invariant",
+        "CaptureCycle.chordShare_eq",
+        "CaptureCycle.chordShare_eq_two_sqrt3_mul_b",
+        "CaptureCycle.chordShare_ne_b",
+        "CaptureCycle.b_eq_capture_share"
+      ],
+      "checks": [
+        "braking_share_radius",
+        "scale_invariance",
+        "chord_share_0_2161",
+        "chord_share_is_2sqrt3_b",
+        "chord_share_ne_b",
+        "chord_calibration_rejected"
+      ],
+      "evidence": [
+        {
+          "symbol": "b",
+          "value": "0.062381194121028227546339671639402081186993306823604"
+        },
+        {
+          "symbol": "chord_share",
+          "value": "0.21609479530887568413999608648039020855579725639783"
+        },
+        {
+          "symbol": "chord_share_over_b",
+          "value": "3.4641016151377545870548926830117447338856105076208"
+        },
+        {
+          "symbol": "chord_calibration_decrement",
+          "value": "0.023627612311565255203587090646295176619917182459387"
+        }
+      ]
     },
     {
-     "symbol": "chord_share",
-     "value": "0.21609479530887568413999608648039020855579725639783"
+      "id": "F2",
+      "audit_complaint": "uniqueness of topology (2,2) selects nothing; the Lindemann note is redundant",
+      "resolution": "hypothesis downgraded to Irrational (pi^2) (Legendre 1794); Irrational (pi/sqrt(3)) is DERIVED inside the proof; the docstring states the honest scope: uniqueness of the DECOMPOSITION 4*pi+2*sqrt(3) = 2*pi*r + sqrt(3)*c, the (2,2) identification is the post-factum physical input",
+      "lean": [
+        "CaptureCycle.cycle_topo_unique",
+        "CaptureCycle.irrational_pi_div_sqrt_three_of_irrational_pi_sq",
+        "CaptureCycle.irrational_sqrt_three",
+        "CaptureCycle.cycleTopo_two_two"
+      ],
+      "checks": [
+        "topo_2_2_eq_b",
+        "topo_unique_among_1..20",
+        "topo_nearest_miss"
+      ],
+      "evidence": [
+        {
+          "symbol": "b",
+          "value": "0.062381194121028227546339671639402081186993306823604"
+        }
+      ]
     },
     {
-     "symbol": "chord_share_over_b",
-     "value": "3.4641016151377545870548926830117447338856105076208"
+      "id": "F3",
+      "audit_complaint": "two empty checks; the 7.6e-12 claim was not verifiable; kStar_eta_exact is a tautology",
+      "resolution": "capture_cycle_check.py reads the executed protocol series of the LIVE triad and compares with explicit tolerances; absent artifacts are SKIP and excluded from the counter; kStar_eta_exact replaced by etaRatio + kStar_eta_product labelled DEFINITIONAL",
+      "lean": [
+        "CaptureCycle.kStar_eta_product",
+        "CaptureCycle.etaRatio"
+      ],
+      "checks": [
+        "triad_execution_cos8",
+        "triad_execution_p2_rate",
+        "triad_execution_p4_equilateral",
+        "skeleton_path_residual",
+        "kStar_eta_product_k41_DEFINITIONAL"
+      ],
+      "evidence": [
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "protocol_per_cycle/worst relative residual",
+          "bound": 1e-09
+        },
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "protocol_per_cycle/worst relative residual",
+          "equals": 7.6128e-12,
+          "rel_tol": 0.0001
+        },
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "protocol_per_cycle/max side deviation over the run",
+          "bound": 1e-12
+        },
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "skeleton_path/abs residual",
+          "bound": 1e-09
+        },
+        {
+          "counter": "capture_cycle_check_40_of_0_skipped"
+        }
+      ]
     },
     {
-     "symbol": "chord_calibration_decrement",
-     "value": "0.023627612311565255203587090646295176619917182459387"
+      "id": "F4",
+      "audit_complaint": "the time unit is not consistent (cycle vs revolution)",
+      "resolution": "dual time convention, both first-class, exact conversion decayFactor_eq_cos_rpow; per cycle 0.194760%, per revolution cos^(1/2.5513) theta_b = 0.076382%, e-folding 1308.7 revolutions; step artifacts in BOTH conventions machine-checked",
+      "lean": [
+        "CaptureCycle.gammaStep_eq",
+        "CaptureCycle.gammaPerRevolution_eq",
+        "CaptureCycle.decayFactor_eq_cos_rpow",
+        "CaptureCycle.decayPerRevolution_eq",
+        "CaptureCycle.epsRatioPerRevolution_eq",
+        "CaptureCycle.kStarRatioPerRevolution_eq",
+        "CaptureCycle.eFoldRevolutions"
+      ],
+      "checks": [
+        "T_cyc_2_551",
+        "gamma_per_revolution",
+        "decay_per_revolution_eq_cos^1/T",
+        "braking_per_REVOLUTION",
+        "e_fold_revolutions",
+        "eps_per_revolution",
+        "kstar_per_revolution",
+        "kirchhoff_step_artifact_per_revolution",
+        "kirchhoff_step_artifact_per_cycle"
+      ],
+      "evidence": [
+        {
+          "symbol": "T_ratio",
+          "value": "2.5513288954217920495113264983129694413973864803666"
+        },
+        {
+          "symbol": "gamma_step",
+          "value": "0.0019495023146022726642643589896271923750268809305388"
+        },
+        {
+          "symbol": "gamma_rev",
+          "value": "0.00076411250548705759259538282809968011469181922921303"
+        },
+        {
+          "symbol": "decay_per_rev",
+          "value": "0.99923617935413086866069771273368897164778842088478"
+        },
+        {
+          "symbol": "braking_per_rev",
+          "value": "0.00076382064586913133930228726631102835221157911522398"
+        },
+        {
+          "symbol": "e_fold_revolutions",
+          "value": "1308.7078052237660041657417380040400460408827576166"
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "audit_complaint": "the mechanism remains a hypothesis",
+      "resolution": "honesty register sharpened: the physics stays OUT of Lean; a status register (Section 9 of CaptureCycle.lean) lists P1-P4 with the exact machine-check location of each; P3 is openly DEFINITIONAL",
+      "lean": [
+        "CaptureCycle.transitTime_eq",
+        "CaptureCycle.vort_decay_capture_cycles",
+        "CaptureCycle.theta_b_bounds"
+      ],
+      "checks": [
+        "transit_prediction_P1",
+        "triad_execution_cos8",
+        "triad_execution_p2_rate",
+        "triad_execution_p4_equilateral",
+        "decay_8_cycles_algebra",
+        "theta_b_bounds"
+      ],
+      "evidence": [
+        {
+          "symbol": "D_over_R",
+          "value": "16.030472229496927540905466216129756270674288105121"
+        },
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "protocol_per_cycle/max side deviation over the run",
+          "bound": 1e-09
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "audit_complaint": "AxiomAudit.lean duplicates (import + #print axioms block three times)",
+      "resolution": "deduplicated; the audit prints CaptureCycle once and adds chordShare_ne_b and brakingUnit_eq_radius_vector; every reference resolves (static audit)",
+      "lean": [],
+      "checks": [],
+      "evidence": [
+        {
+          "static": "axiom_audit_unresolved_zero"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "audit_complaint": "prove that the braking is conditioned by the radius (the radius can be moved to the complex plane and build the triangle from it)",
+      "resolution": "new Section 8 of CaptureCycle.lean (theorems, not prose): the whole cycle is R-linear on the complex plane; the chord is R|e^(2 i pi/3) - 1| = sqrt(3) R built from the radius by the rotation alone; the braking unit equals the normalized radius vector (sqrt(P^2-R^2) + i R)/P with Im = R/P = b; the per-cycle decrement is the radius shortfall (P - sqrt(P^2-R^2))/P; figure assets/complex_plane_braking.png",
+      "lean": [
+        "CaptureCycle.triadRotation_normSq",
+        "CaptureCycle.complexChord_normSq",
+        "CaptureCycle.complexChord_modulus",
+        "CaptureCycle.complexChord_eq_collapseChord",
+        "CaptureCycle.brakingUnit_eq_radius_vector",
+        "CaptureCycle.decrement_eq_radius_shortfall"
+      ],
+      "checks": [
+        "chord_eq_side",
+        "cos_theta_b_eq_sqrt",
+        "braking_per_CYCLE",
+        "P_over_R_16_0304"
+      ],
+      "evidence": [
+        {
+          "symbol": "chord_modulus",
+          "value": "1.7320508075688772935274463415058723669428052538104"
+        },
+        {
+          "symbol": "sqrt_D2m1_over_D",
+          "value": "0.99805239673077013922986386661311573465686579183884"
+        },
+        {
+          "symbol": "DmSqrt_over_D",
+          "value": "0.0019476032692298607701361333868842653431342081611641"
+        },
+        {
+          "symbol": "normSq_omega_minus_1",
+          "value": "3.0"
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "audit_complaint": "the verification run itself was not reproducible and not interruptible",
+      "resolution": "checkpointed pipeline (verification/pipeline/run_pipeline.py): atomic state.json after every step, --resume continues an interrupted run, byte-determinism of the derivation artifacts is enforced, and the whole fix set is verified in a clean-room clone (S12)",
+      "lean": [],
+      "checks": [
+        "b_eq_denominator",
+        "P_over_R_16_0304"
+      ],
+      "evidence": [
+        {
+          "artifact": "papers/correction-b/derivation/capture_cycle.json",
+          "pointer": "protocol_per_cycle/worst relative residual",
+          "bound": 1e-09
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "review": "December-2026 second review",
+      "review_complaint": "why (2,2) and not (3,3): three arcs of the triad suggest three chords; the argument must come from the mechanism, not only from matching the constant",
+      "resolution": "in the orbit-centre drift reading the three consecutive chords telescope to zero net displacement (1+omega+omega^2=0), so a (3,3) cycle cannot drift and cannot brake; two chords end at the third vertex with net displacement sqrt(3)*R, the middle chord is purely vertical (-sqrt(3)*i*R); the algebra is machine-exact",
+      "lean": [
+        "WaveCoupling.omega_sq_add_omega_add_one_eq_zero",
+        "WaveCoupling.three_chords_sum_zero",
+        "WaveCoupling.two_chords_modulus",
+        "WaveCoupling.two_chords_re",
+        "WaveCoupling.two_chords_im",
+        "WaveCoupling.middle_chord_pure_vertical"
+      ],
+      "checks": "wave_coupling_check.py (three_chords_sum_zero, two_chords_modulus, middle_chord_pure_vertical); verify_wave_coupling.py (three_chords, two_chords blocks)"
+    },
+    {
+      "id": "S2",
+      "review": "December-2026 second review",
+      "review_complaint": "say what R physically is (the orbit-centre displacement) and connect it with the chord sum sqrt(3)*R != R",
+      "resolution": "R is the displacement of the orbit centre per cycle; b = drift ratio = R/P = 0.0624 (tangency). The chord sum gives two competing exact readings sqrt(3)*b = 0.108 and (sqrt(3)/2)*b = 0.054; the three values are proven pairwise distinct and are separated by the DNS drift measurement P6 — the tangency-vs-chord-sum connection itself stays OPEN",
+      "lean": [
+        "WaveCoupling.driftTangency",
+        "WaveCoupling.driftChordSum",
+        "WaveCoupling.driftVertical",
+        "WaveCoupling.two_chords_drift_ratio",
+        "WaveCoupling.vertical_drift_ratio",
+        "WaveCoupling.drift_candidates_pairwise_ne"
+      ],
+      "checks": "wave_coupling_check.py (drift_T1/T2/T3, drift_candidates_pairwise_ne, two_chords_drift_ratio, vertical_drift_ratio)"
+    },
+    {
+      "id": "S3",
+      "review": "December-2026 second review",
+      "review_complaint": "sum or product: write out C_S/C_S,Lilly = cos^(alpha N) theta_b with a DERIVED alpha and an independently measured N before looking at data",
+      "resolution": "alpha is derived from the dual time convention alone: alpha = 1/(2+sqrt(3)/pi) = 0.39195 with exact Lean bounds 1/3 < alpha < 2/5; the chain factor cos^(alpha N) theta_b strictly decays in N (< 1 for N >= 1) while the parallel (independent-braking) mean is cos theta_b for EVERY N; the pre-registration is Postulate 3.2 of Paper 3, fixed before any C_S comparison",
+      "lean": [
+        "WaveCoupling.chainAlpha",
+        "WaveCoupling.alpha_derived",
+        "WaveCoupling.chainAlpha_gt_third",
+        "WaveCoupling.chainAlpha_lt_two_fifths",
+        "WaveCoupling.chainFactor_eq_exp",
+        "WaveCoupling.chainFactor_lt_one",
+        "WaveCoupling.chain_decays_in_N",
+        "WaveCoupling.parallel_independent_of_N"
+      ],
+      "checks": "wave_coupling_check.py (alpha_derived, chainAlpha_bounds, chainFactor_lt_one, chain_decays_in_N, chain_table, review_fit_warning_recorded)"
+    },
+    {
+      "id": "S4",
+      "review": "December-2026 second review",
+      "review_complaint": "fix what 'coupling' means: bridge vs measured C_K vs Biot-Savart side coupling; record the normalization C_K = c_Gamma^2/(2 pi)^(10/3)",
+      "resolution": "three meanings separated: the U4 bridge conversion eps = w^3/(C_K^(3/2) k^2) (algebra exact, identification provisional), the measured C_K as a spectral amplitude, and the side coupling Gamma/(2 pi d) — linear, superposing, not part of C_K; the reviewer normalization is recorded as the exact round-trip c_Gamma = (2 pi)^(5/3) sqrt(C_K) = 26.203 at C_K = 1.5 and stays OPEN as a measurement (O1: the bare triad benchmark 1/(8 pi^3) does not match under the w/(Gamma_tot k^2) reading)",
+      "lean": [
+        "WaveCoupling.fluxFromCK",
+        "WaveCoupling.cGammaFromCK",
+        "WaveCoupling.cGammaFromCK_pos",
+        "WaveCoupling.cGamma_roundtrip",
+        "WaveCoupling.bioSavartSpeed",
+        "WaveCoupling.bioSavart_halving"
+      ],
+      "checks": "wave_coupling_check.py (cGammaFromCK_value, cGamma_roundtrip, triad_benchmark_O1, bridge_u4_consistency, bioSavart_halving)"
     }
-   ]
-  },
-  {
-   "id": "F2",
-   "audit_complaint": "uniqueness of topology (2,2) selects nothing; the Lindemann note is redundant",
-   "resolution": "hypothesis downgraded to Irrational (pi^2) (Legendre 1794); Irrational (pi/sqrt(3)) is DERIVED inside the proof; the docstring states the honest scope: uniqueness of the DECOMPOSITION 4*pi+2*sqrt(3) = 2*pi*r + sqrt(3)*c, the (2,2) identification is the post-factum physical input",
-   "lean": [
-    "CaptureCycle.cycle_topo_unique",
-    "CaptureCycle.irrational_pi_div_sqrt_three_of_irrational_pi_sq",
-    "CaptureCycle.irrational_sqrt_three",
-    "CaptureCycle.cycleTopo_two_two"
-   ],
-   "checks": [
-    "topo_2_2_eq_b",
-    "topo_unique_among_1..20",
-    "topo_nearest_miss"
-   ],
-   "evidence": [
-    {
-     "symbol": "b",
-     "value": "0.062381194121028227546339671639402081186993306823604"
-    }
-   ]
-  },
-  {
-   "id": "F3",
-   "audit_complaint": "two empty checks; the 7.6e-12 claim was not verifiable; kStar_eta_exact is a tautology",
-   "resolution": "capture_cycle_check.py reads the executed protocol series of the LIVE triad and compares with explicit tolerances; absent artifacts are SKIP and excluded from the counter; kStar_eta_exact replaced by etaRatio + kStar_eta_product labelled DEFINITIONAL",
-   "lean": [
-    "CaptureCycle.kStar_eta_product",
-    "CaptureCycle.etaRatio"
-   ],
-   "checks": [
-    "triad_execution_cos8",
-    "triad_execution_p2_rate",
-    "triad_execution_p4_equilateral",
-    "skeleton_path_residual",
-    "kStar_eta_product_k41_DEFINITIONAL"
-   ],
-   "evidence": [
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "protocol_per_cycle/worst relative residual",
-     "bound": 1e-09
-    },
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "protocol_per_cycle/worst relative residual",
-     "equals": 7.6128e-12,
-     "rel_tol": 0.0001
-    },
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "protocol_per_cycle/max side deviation over the run",
-     "bound": 1e-12
-    },
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "skeleton_path/abs residual",
-     "bound": 1e-09
-    },
-    {
-     "counter": "capture_cycle_check_40_of_0_skipped"
-    }
-   ]
-  },
-  {
-   "id": "F4",
-   "audit_complaint": "the time unit is not consistent (cycle vs revolution)",
-   "resolution": "dual time convention, both first-class, exact conversion decayFactor_eq_cos_rpow; per cycle 0.194760%, per revolution cos^(1/2.5513) theta_b = 0.076382%, e-folding 1308.7 revolutions; step artifacts in BOTH conventions machine-checked",
-   "lean": [
-    "CaptureCycle.gammaStep_eq",
-    "CaptureCycle.gammaPerRevolution_eq",
-    "CaptureCycle.decayFactor_eq_cos_rpow",
-    "CaptureCycle.decayPerRevolution_eq",
-    "CaptureCycle.epsRatioPerRevolution_eq",
-    "CaptureCycle.kStarRatioPerRevolution_eq",
-    "CaptureCycle.eFoldRevolutions"
-   ],
-   "checks": [
-    "T_cyc_2_551",
-    "gamma_per_revolution",
-    "decay_per_revolution_eq_cos^1/T",
-    "braking_per_REVOLUTION",
-    "e_fold_revolutions",
-    "eps_per_revolution",
-    "kstar_per_revolution",
-    "kirchhoff_step_artifact_per_revolution",
-    "kirchhoff_step_artifact_per_cycle"
-   ],
-   "evidence": [
-    {
-     "symbol": "T_ratio",
-     "value": "2.5513288954217920495113264983129694413973864803666"
-    },
-    {
-     "symbol": "gamma_step",
-     "value": "0.0019495023146022726642643589896271923750268809305388"
-    },
-    {
-     "symbol": "gamma_rev",
-     "value": "0.00076411250548705759259538282809968011469181922921303"
-    },
-    {
-     "symbol": "decay_per_rev",
-     "value": "0.99923617935413086866069771273368897164778842088478"
-    },
-    {
-     "symbol": "braking_per_rev",
-     "value": "0.00076382064586913133930228726631102835221157911522398"
-    },
-    {
-     "symbol": "e_fold_revolutions",
-     "value": "1308.7078052237660041657417380040400460408827576166"
-    }
-   ]
-  },
-  {
-   "id": "F5",
-   "audit_complaint": "the mechanism remains a hypothesis",
-   "resolution": "honesty register sharpened: the physics stays OUT of Lean; a status register (Section 9 of CaptureCycle.lean) lists P1-P4 with the exact machine-check location of each; P3 is openly DEFINITIONAL",
-   "lean": [
-    "CaptureCycle.transitTime_eq",
-    "CaptureCycle.vort_decay_capture_cycles",
-    "CaptureCycle.theta_b_bounds"
-   ],
-   "checks": [
-    "transit_prediction_P1",
-    "triad_execution_cos8",
-    "triad_execution_p2_rate",
-    "triad_execution_p4_equilateral",
-    "decay_8_cycles_algebra",
-    "theta_b_bounds"
-   ],
-   "evidence": [
-    {
-     "symbol": "D_over_R",
-     "value": "16.030472229496927540905466216129756270674288105121"
-    },
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "protocol_per_cycle/max side deviation over the run",
-     "bound": 1e-09
-    }
-   ]
-  },
-  {
-   "id": "F6",
-   "audit_complaint": "AxiomAudit.lean duplicates (import + #print axioms block three times)",
-   "resolution": "deduplicated; the audit prints CaptureCycle once and adds chordShare_ne_b and brakingUnit_eq_radius_vector; every reference resolves (static audit)",
-   "lean": [],
-   "checks": [],
-   "evidence": [
-    {
-     "static": "axiom_audit_unresolved_zero"
-    }
-   ]
-  },
-  {
-   "id": "C1",
-   "audit_complaint": "prove that the braking is conditioned by the radius (the radius can be moved to the complex plane and build the triangle from it)",
-   "resolution": "new Section 8 of CaptureCycle.lean (theorems, not prose): the whole cycle is R-linear on the complex plane; the chord is R|e^(2 i pi/3) - 1| = sqrt(3) R built from the radius by the rotation alone; the braking unit equals the normalized radius vector (sqrt(P^2-R^2) + i R)/P with Im = R/P = b; the per-cycle decrement is the radius shortfall (P - sqrt(P^2-R^2))/P; figure assets/complex_plane_braking.png",
-   "lean": [
-    "CaptureCycle.triadRotation_normSq",
-    "CaptureCycle.complexChord_normSq",
-    "CaptureCycle.complexChord_modulus",
-    "CaptureCycle.complexChord_eq_collapseChord",
-    "CaptureCycle.brakingUnit_eq_radius_vector",
-    "CaptureCycle.decrement_eq_radius_shortfall"
-   ],
-   "checks": [
-    "chord_eq_side",
-    "cos_theta_b_eq_sqrt",
-    "braking_per_CYCLE",
-    "P_over_R_16_0304"
-   ],
-   "evidence": [
-    {
-     "symbol": "chord_modulus",
-     "value": "1.7320508075688772935274463415058723669428052538104"
-    },
-    {
-     "symbol": "sqrt_D2m1_over_D",
-     "value": "0.99805239673077013922986386661311573465686579183884"
-    },
-    {
-     "symbol": "DmSqrt_over_D",
-     "value": "0.0019476032692298607701361333868842653431342081611641"
-    },
-    {
-     "symbol": "normSq_omega_minus_1",
-     "value": "3.0"
-    }
-   ]
-  },
-  {
-   "id": "R1",
-   "audit_complaint": "the verification run itself was not reproducible and not interruptible",
-   "resolution": "checkpointed pipeline (verification/pipeline/run_pipeline.py): atomic state.json after every step, --resume continues an interrupted run, byte-determinism of the derivation artifacts is enforced, and the whole fix set is verified in a clean-room clone (S12)",
-   "lean": [],
-   "checks": [
-    "b_eq_denominator",
-    "P_over_R_16_0304"
-   ],
-   "evidence": [
-    {
-     "artifact": "papers/correction-b/derivation/capture_cycle.json",
-     "pointer": "protocol_per_cycle/worst relative residual",
-     "bound": 1e-09
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -18,10 +18,10 @@ LEAN = VER / "lean4"
 # Допустимая доверенная база (#print axioms центральных теорем).
 ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice", "Lean.ofReduceBool"}
 
-# Все 13 модулей пакета NsbCore (roots в lakefile.lean); счётчик
+# Все 14 модулей пакета NsbCore (roots в lakefile.lean); счётчик
 # totalVerifiedTheorems в Main.lean считается ровно по этому списку.
 CORE_MODULES = ["Foundation.lean", "Basic.lean", "BrakingForm.lean",
-                "CaptureCycle.lean", "ProofChain.lean", "Soliton.lean",
+                "CaptureCycle.lean", "WaveCoupling.lean", "ProofChain.lean", "Soliton.lean",
                 "KleinQuartic.lean",
                 "InfiniteTime.lean", "Bridge3D.lean",
                 "Screw3D.lean", "LagrangeScrew.lean", "Stability3D.lean",

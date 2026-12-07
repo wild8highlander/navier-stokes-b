@@ -151,14 +151,79 @@ conversion); the capture mechanism itself stays a **hypothesis** with the
 falsifiable predictions P1–P4, each with its named machine check in
 `capture_cycle_check.py`.
 
-## 5. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
+## 5. `WaveCoupling.lean` — the Paper-3 module: scope algebra, drift readings, chain vs parallel (28 theorems, 12 definitions)
+
+Formalization of the exact layer of Paper 3
+(`papers/correction-b/derivation/wave_coupling.tex`, the answer to the
+December-2026 second review). The physical readings of the review — the
+vortical-carrier scope, the pre-registered chain test with an independently
+measured `N`, the DNS drift measurement, the `c_Γ` convention, the H-CK/H-CS
+placement question — stay in the paper's honesty register and are
+deliberately NOT formalized here; this module carries the algebra they rest on.
+
+* **the chord algebra of the triad on the orbit circle (§1):**
+  `omega_sq_add_omega_add_one_eq_zero` (`ω² + ω + 1 = 0` for
+  `ω = CaptureCycle.triadRotation = e^{2iπ/3}` — the review's identity,
+  machine-exact), `three_chords_sum_zero` (`R(ω−1) + R(ω²−ω) + R(1−ω²) = 0`
+  — a (3,3) cycle has ZERO net displacement of the orbit centre: no drift,
+  no braking in the drift reading; the first mechanism-internal argument
+  against (3,3), independent of the measured constant),
+  `two_chords_add` / `two_chords_re` / `two_chords_im` (the two consecutive
+  chords sum to `R(ω²−1)`: real part `−3R/2`, imaginary part `−√3R/2`),
+  `two_chords_normSq` / `two_chords_modulus` (`|R(ω²−1)|² = 3R²`, modulus
+  EXACTLY `√3·R` — the review's tension: the chords give `√3·R`, the
+  tangency gives `R`), `middle_chord_pure_vertical`
+  (`ω²−ω = −√3·i·R`, the charter's "up or down");
+* **the three competing drift readings (§2):** `driftTangency` (T1, the
+  repository reading: the orbit centre displaced by exactly `R` per cycle,
+  the orbit passes through the trunk axis), `driftChordSum` (T2, `√3·b`),
+  `driftVertical` (T3, `(√3/2)·b`);
+  `two_chords_drift_ratio` (`√3·R/P = √3·b` exactly),
+  `vertical_drift_ratio` (`(√3/2)·R/P = (√3/2)·b` exactly),
+  `drift_candidates_pairwise_ne` (the three values are pairwise distinct —
+  one clean measurement of the orbit-centre drift, prediction P6 of Paper 3,
+  separates them);
+* **chain vs parallel, pre-registered (§3):** `chainAlpha`
+  (`α = 1/(2+√3/π) ≈ 0.39195`, DERIVED from the dual time convention alone —
+  per one turnover a link executes `T/T_cyc = 1/(2+√3/π)` capture cycles),
+  `alpha_derived`, `chainAlpha_pos`, `chainAlpha_lt_one`,
+  `chainAlpha_gt_third` / `chainAlpha_lt_two_fifths` (the exact Lean bounds
+  `1/3 < α < 2/5`), `chainFactor` (`cos^{α·N}θ_b` — the exact factor of the
+  pre-registered relation `C_S/C_S,Lilly = cos^{αN}θ_b`; the independent
+  measurement of `N = L_coh/d` is the physics input, not Lean),
+  `chainAlpha_mul_nat`, `chainFactor_eq_exp` (the exponential form
+  `exp(−N·γ_step/(2+√3/π))` via `CaptureCycle.decayFactor_eq_cos_rpow`),
+  `chainFactor_lt_one` (`cos^{αN}θ_b < 1` for `N ≥ 1`),
+  `chain_decays_in_N` (strict decay in the link count — the exact form of
+  the review's product table), `parallelMean` / `parallelMean_eq` /
+  `parallel_independent_of_N` (the parallel ensemble mean is `cos θ_b` for
+  EVERY N — the Biot–Savart side coupling superposes linearly, so
+  independent braking averages the factors rather than multiplying them);
+* **the coupling algebra (§4):** `fluxFromCK` (the U4 bridge conversion
+  `ε = w³/(C_K^{3/2}k²)` as fixed in the review and in the `triad_lab`
+  theory document), `cGammaFromCK` / `cGammaFromCK_pos` / `cGamma_roundtrip`
+  (the reviewer's normalization `C_K = c_Γ²/(2π)^{10/3}` recorded as the
+  exact inversion `c_Γ = (2π)^{5/3}√C_K` with its round-trip — OPEN as a
+  measurement, O1: the normalizing product fixing `c_Γ` as a dimensionless
+  circulation is not yet fixed, and the bare triad benchmark
+  `w/(Γ_tot k_a²) = 1/(8π³)` does not match under that reading),
+  `bioSavartSpeed` / `bioSavart_pos` / `bioSavart_halving` (the Biot–Savart
+  side coupling `Γ/(2πd)` with the linearity marker: halving the distance
+  doubles the induced speed — linear in `1/d`, NOT multiplicative).
+
+Honesty register (mirrors Paper 3 §9): everything above is **exact**;
+the scope, the chain pre-registration, the drift measurement (T1/T2/T3),
+the topology mix and both placements of b are **registered / open** with
+named measurements P5–P7, O1 and D-b.
+
+## 6. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
 
 `α = √168/(2π)`, `L_min = 2π/√168 = 1/α`, `γ = α·b·L_min = b`:
 `L_min_eq_inv_`, `L_min_times_`, `L_min_lt_one`, plus the analytic
 bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
 `Basic`). The chain needs no numerics: `γ = b` follows symbolically.
 
-## 6. `Soliton.lean` (S4) — a fully proved KdV soliton (20 theorems)
+## 7. `Soliton.lean` (S4) — a fully proved KdV soliton (20 theorems)
 
 `u = (c/2)·sech²(√c·(x−ct)/2)`:
 
@@ -173,7 +238,7 @@ bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
   `soliton_x3_hasDeriv`, and ★ `soliton_solves_kdv` — the full PDE proof.
   The Miura map is not claimed anywhere; the header says so openly.
 
-## 7. `KleinQuartic.lean` (S5) — the spectral bridge (5 theorems)
+## 8. `KleinQuartic.lean` (S5) — the spectral bridge (5 theorems)
 
 `kleinPolynomial_cyclic`, `kleinPolynomial_scale`,
 `box_counting_dim_lt_three`, `box_counting_dim_gt_two`
@@ -182,7 +247,7 @@ bounds (`2 < α < 2.1` in comments, machine-checked inequalities in
 quartic spectral condition holds *then* NSE regularity; the hypothesis
 itself is honest input, not an axiom.
 
-## 8. `InfiniteTime.lean` (S6) — the infinite horizon (13 theorems)
+## 9. `InfiniteTime.lean` (S6) — the infinite horizon (13 theorems)
 
 * `ofReal_eq_of_im_zero`, `K2c_ofReal` — the real-wavenumber
   discipline (the complex-`k` Leray projection is not
@@ -196,7 +261,7 @@ itself is honest input, not an axiom.
   `protocol_global_2d_angle` — div-free preservation + no energy
   injection + vorticity decay, for all time in the 2D model.
 
-## 9. `Screw3D.lean` — the Chaplygin screw triad (32 theorems)
+## 10. `Screw3D.lean` — the Chaplygin screw triad (32 theorems)
 
 The genuinely new 3D object. **Definitions** (17): the planar Kirchhoff
 field `d2`, `vortexDist`, `kx1…ky3`; the Chaplygin gauge
@@ -226,7 +291,7 @@ field `d2`, `vortexDist`, `kx1…ky3`; the Chaplygin gauge
   bounded by `|p|·(|g_i|+|g_j|)·T/(π·ρ_min·√d_min)`: **the axis does not
   run away**.
 
-## 10. `LagrangeScrew.lean` — the exact 3D choreography (26 theorems)
+## 11. `LagrangeScrew.lean` — the exact 3D choreography (26 theorems)
 
 **Definitions** (5): `lagrangeOmega g a = 3Γ/(2πa²)`, the rotating
 triangle `lagX/lagY`, the gauge-locked axial coordinate `lagZ`, and the
@@ -256,7 +321,7 @@ instance whose every field is a proof.
   time), `lag_xy_periodic`, `lag_screw_period` (period `T = 2π/ω_L`
   returns the configuration shifted axially by `2πp`).
 
-## 11. `Stability3D.lean` — the linear theory (15 theorems)
+## 12. `Stability3D.lean` — the linear theory (15 theorems)
 
 **Definitions** (12): the rotating-frame field `rotX1…rotY3`, the 6×6
 linearization rows `linX1…linY3`, and the mixed-sign witness for the
@@ -278,7 +343,7 @@ bifurcation detector.
 * **Confinement:** `lag_screw_axial_confinement_1` — composition of the
   triad confinement with the Lagrange screw.
 
-## 12. `Bridge3D.lean` (S7) — the bridge hypothesis, sourced (5 theorems)
+## 13. `Bridge3D.lean` (S7) — the bridge hypothesis, sourced (5 theorems)
 
 **Definitions** (3): `HypothesisExpDecay` (the exponential-decay
 hypothesis: positive amplitude, positive rate, continuity, decay —
@@ -297,7 +362,7 @@ from a machine-checked object).
   screw-sourced instance with `uniform_integrability`: the explicit
   bound `∫₀ᵀ ω ≤ ω_L/γ` for the triad.
 
-## 13. `Weak3D.lean` (S8) — the closure (56 theorems)
+## 14. `Weak3D.lean` (S8) — the closure (56 theorems)
 
 **Definitions** (20): `Q4` (the space-time point), `Part1`/`Comp1`
 (C¹ smoothness structures), ★ `NSSol3D` — the **full pointwise 3D
@@ -339,9 +404,9 @@ braked screw wave `wave1/wave2/wave3` with its derivative fields
 ## Audit files
 
 * [`Main.lean`](../Main.lean) — the `check` executable: imports all
-  thirteen modules, prints the module list and
-  `totalVerifiedTheorems = 272`.
-* [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) — 85
+  fourteen modules, prints the module list and
+  `totalVerifiedTheorems = 325`.
+* [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) — 107
   `#print axioms` lines over the central theorems of every module; the
   allowed trust base is `{propext, Quot.sound, Classical.choice}` (plus
   the compiler-only `Lean.ofReduceBool`).

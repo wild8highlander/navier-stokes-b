@@ -2,6 +2,7 @@ import Basic
 import Soliton
 import BrakingForm
 import CaptureCycle
+import WaveCoupling
 import ProofChain
 import KleinQuartic
 import InfiniteTime
@@ -44,6 +45,23 @@ import Weak3D
 #print axioms CaptureCycle.theta_b_bounds
 #print axioms CaptureCycle.vort_decay_capture_cycles
 #print axioms CaptureCycle.brakingUnit_eq_radius_vector
+
+-- WaveCoupling (WaveCoupling.lean): chord algebra, drift readings, chain vs parallel
+#print axioms WaveCoupling.omega_sq_add_omega_add_one_eq_zero
+#print axioms WaveCoupling.three_chords_sum_zero
+#print axioms WaveCoupling.two_chords_modulus
+#print axioms WaveCoupling.middle_chord_pure_vertical
+#print axioms WaveCoupling.drift_candidates_pairwise_ne
+#print axioms WaveCoupling.two_chords_drift_ratio
+#print axioms WaveCoupling.alpha_derived
+#print axioms WaveCoupling.chainAlpha_gt_third
+#print axioms WaveCoupling.chainAlpha_lt_two_fifths
+#print axioms WaveCoupling.chainFactor_eq_exp
+#print axioms WaveCoupling.chain_decays_in_N
+#print axioms WaveCoupling.parallel_independent_of_N
+#print axioms WaveCoupling.cGamma_roundtrip
+#print axioms WaveCoupling.bioSavart_halving
+
 #print axioms Braking2D.vort_brakingIter
 #print axioms Braking2D.vort_brakingIter_superpos
 #print axioms Braking2D.bkm_factor

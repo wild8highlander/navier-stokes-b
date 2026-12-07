@@ -77,7 +77,7 @@ verification/
 
 | Component | Language | Role | Entry point |
 |---|---|---|---|
-| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 272 `theorem`s, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
+| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 325 `theorem`s in fourteen modules, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
 | [`scripts/python_levels/`](scripts/README.md) | Python | **L1–L5 reference chain** — the executable definition of the levels | `verify_all.py` |
 | [`scripts/julia_levels/`](scripts/README.md) | Julia | L1–L5 + L7 through an independent arithmetic path | `julia verify_all.jl` |
 | [`scripts/julia_lab/`](scripts/README.md) | Julia | interactive laboratory app (solvers, diagnostics, reports) | `./run.sh` |
@@ -109,13 +109,15 @@ core theorems and the auditors check they are only the standard
 ## 3. The Lean 4 formal core (Tier 1)
 
 The package (`NsbCore`, defined in [`lean4/lakefile.lean`](lean4/lakefile.lean))
-is thirteen modules over Mathlib v4.14.0:
+is fourteen modules over Mathlib v4.14.0:
 
 | Module | Content |
 |---|---|
 | `Foundation.lean` | the constant `bCorrection = π/(4π² + 2π√3)`, positivity, `b < 1` |
 | `Basic.lean` (S1) | `0.062 < b < 0.063`, `sin θ_b = b`, the Rodrigues rotation algebra: `RᵀR = I`, `det R = 1`, norm preservation |
 | `BrakingForm.lean` | the braking protocol on Leray modes (div-free steps, iterated superposition, BKM factor), the γ_eff limit theorems, the vortex-tube identities (`sin θ_b` equals the Kirchhoff value) |
+| `CaptureCycle.lean` | ★ the capture-cycle derivation of b (Paper 2): path `(4π+2√3)·R`, the radius share `b = R/P`, the topology table `b(r,c)` with the uniqueness of (2,2), the dual time convention, the spectral closed forms, the complex-plane section |
+| `WaveCoupling.lean` | ★ the Paper-3 module (December-2026 second review): the chord algebra of the triad (`1+ω+ω²=0`; three chords telescope to zero — (3,3) cannot brake), the three competing drift readings of b (pairwise distinct), the derived chain exponent `α = 1/(2+√3/π)` with the pre-registered chain test vs the N-independent parallel mean, the coupling algebra (bridge, `c_Γ` round-trip, Biot–Savart) |
 | `ProofChain.lean` (S2) | `α = √168/(2π)`, `L_min = 2π/√168`, `γ = α·b·L_min = b`, analytic bounds |
 | `Soliton.lean` (S4) | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)` — ★ full machine-checked PDE proof (`soliton_solves_kdv`) |
 | `KleinQuartic.lean` (S5) | the Klein polynomial, box-counting dimension `ln 168/ln 7`, the bridge implication |
@@ -126,8 +128,8 @@ is thirteen modules over Mathlib v4.14.0:
 | `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `|m(t)|² = 12·e^{2√3·t}` |
 | `Weak3D.lean` (S8) | ★ **the marked gap is closed**: the full pointwise 3D Navier–Stokes system `NSSol3D`; the braked screw wave is a smooth global solution with forced `γ = νk²` and triad-driven drift; weak-formulation machinery |
 
-Static audit (run it yourself: `make audit`): **files 16, theorems 272,
-defs 105, project axioms 0, sorries 0, bad imports 0.** 
+Static audit (run it yourself: `make audit`): **files 17, theorems 325,
+defs 137, project axioms 0, sorries 0, bad imports 0.** 
 
 ## 4. The reference chains (Tier 2)
 
@@ -309,7 +311,7 @@ cleanup may delete it — nothing depends on it.
 | `verify_ns_full.py --task 16..22` (exact NS benchmarks) | **PASS**, exit 0 | 2026-11-11 |
 | `python_levels/verify_all.py` (NSE3D_SKIP=1) | L1–L4 **PASS** in 8 s | 2026-11-11 |
 | `code/code/verify_all.py` | 13 + 13 checks **PASS** | 2026-11-11 |
-| `tools/audit/audit_lean.py` | 272 theorems, 0 sorry, 0 bad imports | 2026-12-06 |
+| `tools/audit/audit_lean.py` | 325 theorems, 0 sorry, 0 bad imports | 2026-12-07 |
 | `tools/audit/verify_repo.py` | 5/5 groups **PASS** | 2026-11-11 |
 | `pytest verification/tests/` | 12 passed, 1 skipped (no lake) | 2026-11-11 |
 | `make_animations.py` | 7/7 GIFs **PASS** | 2026-11-11 |

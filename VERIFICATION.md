@@ -14,7 +14,7 @@ and continuous integration.
 | Constant b | b = 1/(4π+2√3), θ_b = arcsin(b) | `data/results/summary_numbers.json`, §1 of the root README |
 | Chain L1–L5 | residuals 10⁻¹⁶–10⁻¹⁴, RK4 order 4.0008, I_BKM values | `data/results/baseline/*.json` |
 | Runs P1–P6 | the headline table in the root README | `data/results/p*.json`, plots in `data/plots/` |
-| Formal facts | `b_pos`, `b_lt_one`, `sin_θ_b_eq_b`, the Rodrigues algebra, `γ = b` | [`verification/lean4/`](verification/lean4/README.md) — 72 theorems, 0 `sorry`, 0 project axioms |
+| Formal facts | `b_pos`, `b_lt_one`, `sin_θ_b_eq_b`, the Rodrigues algebra, `γ = b`, the capture-cycle derivation, the wave-coupling algebra (chords, drift readings, chain vs parallel) | [`verification/lean4/`](verification/lean4/README.md) — 325 theorems, 14 modules, 0 `sorry`, 0 project axioms |
 | Trust base | 30 axiom prints, allowed set `propext`/`Quot.sound`/`Classical.choice` | [`verification/lean4/Tests/AxiomAudit.lean`](verification/lean4/Tests/AxiomAudit.lean) |
 
 If a number in documentation disagrees with a JSON protocol, **the JSON is
@@ -99,9 +99,9 @@ suite registry and presets live in
 make verify-lean              # lake build + Tests/AxiomAudit.lean (needs elan/lake)
 ```
 
-The Lean 4 core (`verification/lean4/`, Mathlib v4.14.0) carries 72
-theorems with zero `sorry`, zero project axioms and a fully resolving
-import graph; the axiom dependencies of 30 central theorems are printed
+The Lean 4 core (`verification/lean4/`, Mathlib v4.14.0) carries 325
+theorems in fourteen modules with zero `sorry`, zero project axioms and a fully resolving
+import graph; the axiom dependencies of 107 central theorems are printed
 by [`Tests/AxiomAudit.lean`](verification/lean4/Tests/AxiomAudit.lean)
 and re-checked statically by
 [`tools/audit/audit_lean.py`](verification/tools/audit/README.md) —

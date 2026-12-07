@@ -13,6 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]  # .github/scripts -> repo ro
 # package.json on every dependency PR, which is expected and not an integrity issue.
 SKIP_PREFIXES = (
     "verification/web-dashboard/",
+    "results/",
+    "verification/results/",
+    "verification/code/code/results/",
+    "verification/lean4/lake-manifest.json",
 )
 
 
