@@ -1,0 +1,103 @@
+{
+ "generated_by": "verification/tools/audit/lean_census.py",
+ "counting_rule": "indent-insensitive theorem|lemma|corollary, comments stripped, over the lakefile.lean roots",
+ "modules": [
+  {
+   "name": "Foundation",
+   "theorems": 2,
+   "defs": 1,
+   "lines": 28
+  },
+  {
+   "name": "Basic",
+   "theorems": 22,
+   "defs": 7,
+   "lines": 227
+  },
+  {
+   "name": "BrakingForm",
+   "theorems": 47,
+   "defs": 17,
+   "lines": 659
+  },
+  {
+   "name": "CaptureCycle",
+   "theorems": 48,
+   "defs": 20,
+   "lines": 770
+  },
+  {
+   "name": "WaveCoupling",
+   "theorems": 44,
+   "defs": 13,
+   "lines": 746
+  },
+  {
+   "name": "FluxIdentity",
+   "theorems": 9,
+   "defs": 2,
+   "lines": 244
+  },
+  {
+   "name": "ProofChain",
+   "theorems": 6,
+   "defs": 4,
+   "lines": 62
+  },
+  {
+   "name": "Soliton",
+   "theorems": 20,
+   "defs": 6,
+   "lines": 303
+  },
+  {
+   "name": "InfiniteTime",
+   "theorems": 13,
+   "defs": 0,
+   "lines": 261
+  },
+  {
+   "name": "Bridge3D",
+   "theorems": 5,
+   "defs": 2,
+   "lines": 172
+  },
+  {
+   "name": "KleinQuartic",
+   "theorems": 5,
+   "defs": 2,
+   "lines": 60
+  },
+  {
+   "name": "Screw3D",
+   "theorems": 32,
+   "defs": 16,
+   "lines": 1050
+  },
+  {
+   "name": "LagrangeScrew",
+   "theorems": 26,
+   "defs": 5,
+   "lines": 712
+  },
+  {
+   "name": "Stability3D",
+   "theorems": 15,
+   "defs": 12,
+   "lines": 377
+  },
+  {
+   "name": "Weak3D",
+   "theorems": 56,
+   "defs": 25,
+   "lines": 951
+  }
+ ],
+ "n_modules": 15,
+ "theorems_total": 350,
+ "defs_total": 132,
+ "lines_total": 6622,
+ "axiom_prints": 128,
+ "main_counter": 350,
+ "all_consistent": true
+}

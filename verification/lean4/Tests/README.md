@@ -5,7 +5,7 @@
 ![Role](https://img.shields.io/badge/Role-trust_base_audit-FF8C00?style=flat-square)
 ![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)
 
-[`AxiomAudit.lean`](AxiomAudit.lean) prints `#print axioms` for 30 central
+[`AxiomAudit.lean`](AxiomAudit.lean) prints `#print axioms` for 128 central
 theorems of the core — the constant, the Rodrigues algebra, the braking
 protocol, the γ_eff limits, the vortex-tube identities, the proof chain
 and the Klein bridge. Allowed dependencies are only Lean/Mathlib's

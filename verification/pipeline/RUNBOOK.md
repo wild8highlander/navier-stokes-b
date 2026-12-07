@@ -35,6 +35,8 @@ ledger without running anything.
 | `S08_figure` | `assets/complex_plane_braking.png` regenerated | size 1980x690, not blank, pixel-identical to the committed asset |
 | `S09_crosscheck` | rationalization closure (`steps/crosscheck_numbers.py`) | every ≥6-decimal literal in `CaptureCycle.lean`, `capture_cycle_check.py`, `verify_capture_cycle.py` is re-derived from the 80-digit ledger; every number quoted in `docs/AUDIT_FIXES.md` matches the artifacts |
 | `S10_map_closure` | formalization map closure (`steps/map_closure.py`) | every Lean symbol / check name / evidence number in `docs/formalization_map.json` resolves |
+| `S14_research_golden` | the nsb-lab-research experiments T–K re-executed (`steps/research_golden.py`; deterministic, seed 20260103) | fresh `summary.json`/`summary_extension.json` match the shipped golden within rel 1e-9; the `S_sign` regression (the +sin θ_b sign of the flux identity) passes |
+| `S15_research_julia` | the Julia mirror of the research key states (`steps/research_julia.py`) | MANDATORY with Julia (CI installs it): B = 118.638640 and monitor = 0.999688 within 5·10⁻⁴; **honest skip** (`executed:false`) without Julia — never counted as a pass |
 | `S11_patch` | the audit-fixes git patch regenerated | written to `../download/navier-stokes-b-audit-fixes.patch` |
 | `S12_patch_verify` | clean-room test | fresh local clone + `git apply --check` + full inner pipeline run, all inner steps pass |
 | `S13_ledger` | final report | `runstate/artifacts/run_report.json` + deliverable copies in `../download/` + zip refresh |
@@ -61,8 +63,8 @@ ledger without running anything.
 REAL compilation. In the December-2026 sandbox run the toolchain WAS available
 (elan, `leanprover/lean4:v4.14.0`, mathlib v4.14.0 at the pinned tag with
 prebuilt oleans via `lake exe cache get`), and S07b executed: all 13 NsbCore
-modules build, 93 `#print axioms` lines are all admissible, `lake exe check`
-prints `Lean 4 type-check OK` (272 formal theorems). The compilation itself
+modules build, 128 `#print axioms` lines are all admissible, `lake exe check`
+prints `Lean 4 type-check OK` (350 formal theorems). The compilation itself
 caught 41 errors in `CaptureCycle.lean` that static checks cannot see — they
 are catalogued in `verification/lean4/docs/AUDIT_FIXES.md` §8.
 

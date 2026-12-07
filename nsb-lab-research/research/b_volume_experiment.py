@@ -66,7 +66,7 @@ from matplotlib.lines import Line2D
 # ----------------------------------------------------------------------------
 B_CONST = 1.0 / (4.0 * math.pi + 2.0 * math.sqrt(3.0))   # 0.062381...
 THETA_B = math.asin(B_CONST)                             # 0.062422 rad = 3.577 deg
-AXIS_B = np.array([0.3, -0.5, math.sqrt(1.0 - 0.3 ** 2 - 0.5 ** 2)])  # unit
+AXIS_B = np.array([0.3, -0.5, math.sqrt(1.0 - 0.3 ** 2 - 0.5 ** 2)])  # unit; THE normalization n_b = (0.3, -0.5, sqrt(0.66)), n_z = 0.8124038404
 V_BOX = (2.0 * math.pi) ** 3                             # 248.050...
 
 SEED = 20260103

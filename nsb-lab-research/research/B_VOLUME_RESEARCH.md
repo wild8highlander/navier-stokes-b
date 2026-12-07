@@ -1,7 +1,7 @@
 # The b-Correction and Vortex Volume — Quantitative Research Add-on
 
 **Repository:** [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b)
-**Status:** research note v1.0.0 (2026-10-03) · **License:** MIT
+**Status:** research note v1.0.0 (2026-10-03; v1.1.0 2026-12-07) · **License:** IPL-RP-1.0 (repository-wide)
 **Companion script:** [`b_volume_experiment.py`](b_volume_experiment.py) (numpy-only, deterministic)
 **Julia mirror:** [`b_volume_check.jl`](b_volume_check.jl) (uses the lab's own solver functions)
 
@@ -17,7 +17,8 @@ corresponds to ONE b-correction, and what happens to the correction when vortice
 merge?** We prove (and verify numerically to 3 × 10⁻⁴) that a pointwise rotation
 injects divergence proportional to the vorticity component along the rotation axis,
 
-> **div(R_b u) = −θ_b · (n̂_b · ω) + O(θ_b²)**,
+> **div(R_b u) = + sin θ_b · (n̂_b · ω) + (1 − cos θ_b) · (n̂_b·∇)(n̂_b·u)
+> ≈ + θ_b · (n̂_b · ω) + O(θ_b²)**,
 
 so the measurable carrier of the correction is not volume itself but the
 **vorticity-weighted volume** — the *b-charge* 𝔅 = ∫|n̂_b·ω| dV (units m³/s in SI).
@@ -38,7 +39,7 @@ correction is directly proportional to the liquid volume.
 одной поправке «б» и что происходит с поправками при слиянии вихрей.** Доказана и
 проверена численно (точность 3·10⁻⁴) теорема: точечный поворот инъецирует
 дивергенцию, пропорциональную компоненте завихренности вдоль оси поворота,
-div(R_b u) = −θ_b·(n̂_b·ω) + O(θ_b²). Носитель поправки — не объём сам по себе,
+div(R_b u) = +sinθ_b·(n̂_b·ω) + (1−cosθ_b)·(n̂_b·∇)(n̂_b·u). Носитель поправки — не объём сам по себе,
 а «вращающийся объём» (объём, взвешенный завихренностью): б-заряд
 𝔅 = ∫|n̂_b·ω|dV; один пинок на один вихрь даёт поток Q_b = θ_b·𝔅. В кодовых
 единицах элементарный б-объём при единичной завихренности равен V_b = 4π + 2√3 ≈
@@ -99,8 +100,17 @@ additional scale (vorticity) is needed. The theorem of §3 supplies exactly that
 Rodrigues matrix R_b = cos θ I + (1 − cos θ) n̂n̂ᵀ − sin θ [n̂]× applied pointwise,
 
 ```
-div(R_b u) = (1 − cos θ_b) · (n̂_b·∇)(n̂_b·u)  −  sin θ_b · (n̂_b · ω)
-           = − θ_b (n̂_b·ω) + O(θ_b²),
+div(R_b u) = (1 − cos θ_b) · (n̂_b·∇)(n̂_b·u)  +  sin θ_b · (n̂_b · ω)
+           = + θ_b (n̂_b·ω) + O(θ_b²),
+```
+**Знак (исправлено 2026-12-07 по замечанию рецензии):** по записанной
+матрице Родрига `R_b = cos θ I + (1 − cos θ) n̂n̂ᵀ − sin θ [n̂]×` верен
+именно **плюс** при `(n̂_b·ω)`; `−` в черновике Part I был ошибкой
+нормировки, которую маскировал `|·|`-монитор. Знак теперь закреплён
+отдельным регрессионным тестом `S_sign` (battery ниже) и формализацией
+`verification/lean4/FluxIdentity.lean` (`flux_identity_research`: research
+матрица = `rodriguesRotation (−θ) n` даёт `+ sin θ (n·ω)`; `R_b` ядра
+(`+sin[n]×`) даёт `−` — монитор знаконечувствителен).
 ```
 
 since sin θ_b = b = 1/(4π+2√3) and 1 − cos θ_b = 1.95 × 10⁻³ = O(θ_b²).
@@ -108,7 +118,9 @@ since sin θ_b = b = 1/(4π+2√3) and 1 − cos θ_b = 1.95 × 10⁻³ = O(θ_b
 *Proof.* div(R u) = R_ij ∂_i u_j. Insert the Rodrigues form: the cos θ·I term gives
 cos θ·div u = 0; the (1−cos θ)n̂n̂ᵀ term gives (1−cos θ) ∂_i(n̂_i n̂_j u_j) =
 (1−cos θ)(n̂·∇)(n̂·u); the −sin θ[n̂]× term gives −sin θ ε_ikj n̂_k ∂_i u_j =
-−sin θ n̂_k (curl u)_k (anti-symmetry of ε in its first two indices). ∎
+**+** sin θ n̂_k (curl u)_k, since ε_ikj = −ε_kij (anti-symmetry of ε in its
+first two indices) — the plus sign of 2026-12-07 (see the note above and
+the `S_sign` regression). ∎
 
 **Definition (b-charge).** For a flow confined to volume W,
 
@@ -212,6 +224,61 @@ quantum vortex V₁ = (4π/3)η³, dissipation estimated as ε ~ U³/L
   θ_b/2π = 1/100.65 ≈ **1/100 of one full vortex turn per Kolmogorov time** —
   the correction is a *specific* (per-unit-circulation) rotation rate, scale-free
   by construction.
+
+## 6.5 The three volumes of one correction (dimensional audit, 2026-12-07)
+
+The December review (item 5) found three coexisting definitions of «the
+volume of one b-correction» — one dimensionless, one dimensionally broken
+(`V = 2/ω_ref` is a TIME, since 𝔅 is measured in m³/s), one geometric —
+and asked for a dimensionally correct construction with an explicit
+ω_ref and a conversion table. Here it is.
+
+**D1 — code units (dimensionless).** One kick on a volume V with
+axis-vorticity density ω̄∥ injects the flux Q_b = sin θ_b · ω̄∥ · V
+(the exact identity of §3, |·|-integrated). The elementary volume is
+
+    V_b ≡ 1 / (sin θ_b · ω̄∥) |_{ω̄∥ = 1} = 4π + 2√3 ≈ 16.0305,
+
+i.e. 6.463 % of the periodic cell (2π)³ — the very constant in the
+denominator of b. Dimensionless; needs the CODE vorticity unit.
+
+**D2 — real water, explicit ω_ref.** The b-charge DENSITY, not the volume,
+is the primary quantity: 𝔟 ≡ 𝔅/W = ½·ω_ref (isotropic anchor; the factor
+½ is the random-orientation mean of |n̂_b·ω|) or 𝔟 = ω_ref (coherent
+anchor). The volume carrying a b-charge 𝔅₁ is therefore
+
+    W(𝔅₁) = 𝔅₁ / 𝔟 = 𝔅₁/ω_ref (coherent) = 2𝔅₁/ω_ref (isotropic)  [m³],
+
+with 𝔅₁ in m³/s — this is the dimensionally correct form of the old
+«V = 2/ω_ref»: **2/ω_ref alone is a TIME** (the volume PER UNIT b-charge,
+W/𝔅 = 2/ω_ref [s]); a volume needs a charge.
+
+**D2′ — the scale fixed by D1 (the conversion).** Rescale the code torus
+as x = ℓ·x_code, t = τ·t_code with ℓ³ = ν·τ; then ω_phys = ω_code·ν/ℓ²,
+and unit code vorticity (D1's ω̄∥ = 1) corresponds to
+
+    ω_ref = ν/ℓ²  ⇒  ℓ = √(ν/ω_ref)  ⇒  V_b^phys = (4π + 2√3)·(ν/ω_ref)^{3/2}  [m³].
+
+Dimensionally correct, ω_ref explicit — this is D1 dressed in SI.
+
+**D3 — the Kolmogorov geometric volume.** V₁ = (4π/3)·η³ with
+η = (ν³/ε)^{1/4}.
+
+**The conversion table** (at ω_ref = ω_η = (ε/ν)^{1/2} for the D2′↔D3 row;
+stirred tea, ν = 1.004·10⁻⁶, ε = 0.02, η = 84.3 µm):
+
+| From → To | Rule | Factor |
+|---|---|---|
+| D1 → D2′ | multiply by ℓ³ = (ν/ω_ref)^{3/2} | — |
+| D2′ → D3 (ω_ref = ω_η) | (ν/ω_η)^{3/2} = (ν³/ε)^{3/4} = η³, then the shape factor | ×(4π/3)/(4π+2√3) = 0.2613 |
+| D3 → D2′ | inverse of the row above | ×3.827 |
+| old «2/ω_ref» | that is W/𝔅 — a TIME; multiply by 𝔅₁ [m³/s] to get W | ×𝔅₁ [m³/s] |
+
+Consistency check (stirred tea): V_b^phys = 16.0305·(8.43·10⁻⁵ m)³ =
+9.6 µL (the b-path volume) vs V₁ = 2.5 µL (the Kolmogorov sphere) — the
+two «volumes of one correction» differ exactly by the shape factor 3.827.
+Every published real-water number in §6 is D3; the D2′ column is the same
+physics without the sphere idealization.
 
 ## 7. Formalized hypothesis (VQ1–VQ4) and falsifiable predictions
 
@@ -330,8 +397,9 @@ Hou–Luo dipole vs identical co-rotating pair on the torus
 the co-rotating pair **62.96%**. Budget identities dE/dt = −νΩ′ and
 dΩ′/dt = −2νP close at R² = 1.000000/0.999999 — the solver is honest, so
 B(t) is measured honestly. The in-plane kick makes the monitor **exact**:
-m_abs = b/(θ_b·(n_b·ẑ)) = 1.230112, measured **1.230116** at every sample
-time. And the **torus theorem**: ∫ω′ ≡ 0 on a periodic box ⇒ the net kick
+m_abs = b/(θ_b·√0.66) = 1.2301157, measured **1.230116** at every sample
+time (theory = measured to six digits; the axis normalization
+n_b = (0.3, −0.5, √0.66) is exact-unit). And the **torus theorem**: ∫ω′ ≡ 0 on a periodic box ⇒ the net kick
 flux vanishes identically (measured ≤ 10⁻¹⁶) — corrections are
 quasi-neutral, and merging vs annihilation is read off the dynamics of
 |B(t)|.

@@ -86,7 +86,13 @@ def main():
         return 1
     mp_doc = json.load(open(MAP, encoding="utf-8"))
     decls = build_decl_set()
-    check_src = open(CHECK_PY, encoding="utf-8").read()
+    check_src_cache = {CHECK_PY: open(CHECK_PY, encoding="utf-8").read()}
+
+    def check_src_for(rel):
+        path = os.path.join(REPO, rel)
+        if path not in check_src_cache:
+            check_src_cache[path] = open(path, encoding="utf-8").read()
+        return check_src_cache[path]
     constants = {c["symbol"]: c["value"] for c in
                  json.load(open(os.path.join(ART, "constants.json"), encoding="utf-8"))["constants"]}
     static = json.load(open(os.path.join(ART, "lean_static.json"), encoding="utf-8"))
@@ -108,9 +114,13 @@ def main():
                 "declaration exists" if sym in decls else "NOT FOUND in verification/lean4 sources")
         for chk in unit.get("checks", []):
             n_checks += 1
-            rec(f'"{chk}"' in check_src, f"{uid}:check:{chk}",
-                "wired in capture_cycle_check.py" if f'"{chk}"' in check_src
-                else "check name NOT present in capture_cycle_check.py")
+            src = check_src_for(unit.get("checks_file",
+                                         "verification/lean4/capture_cycle_check.py"))
+            where = os.path.basename(unit.get("checks_file",
+                                              "verification/lean4/capture_cycle_check.py"))
+            rec(f'"{chk}"' in src, f"{uid}:check:{chk}",
+                f"wired in {where}" if f'"{chk}"' in src
+                else f"check name NOT present in {where}")
         for ev in unit.get("evidence", []):
             n_ev += 1
             label = f"{uid}:evidence:{ev.get('symbol') or ev.get('artifact') or ev.get('static') or ev.get('counter')}"

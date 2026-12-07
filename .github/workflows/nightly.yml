@@ -1,0 +1,78 @@
+# Nightly heavy verification (December-2026 review item 11): the suites
+# too slow for the per-push CI (L5 3D ~10-20 min, the full monolith ~15 min,
+# the full research series ~7 min) run here nightly with JSON protocols kept
+# as artifacts. Everything here is deterministic; failures are real.
+name: nightly
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC daily
+  workflow_dispatch: {}
+
+jobs:
+  L5-full:
+    name: L5 3D BKM (full, no skip)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: pip install numpy
+      - name: The L-chain WITH L5 (NSE3D on)
+        run: |
+          set -o pipefail
+          python verification/scripts/python_levels/verify_all.py 2>&1 | tee L5_chain.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l5-full-logs
+          path: |
+            L5_chain.log
+            verification/scripts/python_levels/results/*.json
+          if-no-files-found: warn
+
+  monolith-full:
+    name: Monolith full (tasks 1-22, two-pass)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: The full monolith (exact NS benchmarks 16-22 included)
+        run: |
+          set -o pipefail
+          python verification/verify_ns_full.py --task all 2>&1 | tee monolith_full.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monolith-full-logs
+          path: |
+            monolith_full.log
+            verification/results/run_*.json
+          if-no-files-found: warn
+
+  research-full:
+    name: Research T-K full + Julia mirror
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+      - name: Install numpy + matplotlib
+        run: pip install numpy matplotlib
+      - name: S14 — the full research series with golden comparison
+        run: python verification/pipeline/steps/research_golden.py
+      - name: S15 — the Julia mirror
+        run: python verification/pipeline/steps/research_julia.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-full-protocols
+          path: |
+            verification/pipeline/runstate/artifacts/research_golden.json
+            verification/pipeline/runstate/artifacts/research_julia.json
+          if-no-files-found: warn

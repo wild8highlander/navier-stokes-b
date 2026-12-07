@@ -19,7 +19,6 @@ help:
 	@echo "verification/ — commands:"
 	@echo "  make verify-levels    - the L1-L5 reference chain (python_levels; L5 ~10-20 min)"
 	@echo "  make verify-monolith  - the self-contained verifier, CI preset (tasks 1-15, ~2 min)"
-	@echo "  make verify-code      - the code/code suite (exact constants + Lean audit)"
 	@echo "  make verify-common    - the aggregate runner over every suite (contract-enforcing)"
 	@echo "  make verify-lean      - the Lean 4 core (needs lake + Mathlib; skips honestly if absent)"
 	@echo "  make verify-all       - levels (fast) + code + lean"
@@ -36,10 +35,6 @@ verify-levels:
 verify-monolith:
 	$(PYTHON) verify_ns_full.py --ci
 
-# The code/code suite: exact constants (mpmath, 50 digits) + Lean audit.
-verify-code:
-	cd code/code && $(PYTHON) verify_all.py
-
 # The contract-enforcing aggregate runner (banner -> PASS/FAIL -> JSON).
 verify-common:
 	$(PYTHON) common/python/main.py --all
@@ -55,7 +50,7 @@ verify-lean:
 		exit 3; \
 	fi
 
-verify-all: verify-levels verify-code verify-lean
+verify-all: verify-levels verify-monolith verify-lean
 
 test:
 	$(PYTHON) -m pytest tests/ -v --tb=short
@@ -67,6 +62,6 @@ verify-repo:
 	$(PYTHON) tools/audit/verify_repo.py
 
 clean:
-	rm -rf results code/code/results
+	rm -rf results
 	find . -name "*.pyc" -delete 2>/dev/null
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null

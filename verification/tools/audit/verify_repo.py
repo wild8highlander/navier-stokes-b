@@ -33,11 +33,17 @@ from pathlib import Path
 
 VER = Path(__file__).resolve().parents[2]
 
-CORE_MODULES = ["Foundation.lean", "Basic.lean", "BrakingForm.lean",
-                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean",
-                "InfiniteTime.lean", "Bridge3D.lean",
-                "Screw3D.lean", "LagrangeScrew.lean", "Stability3D.lean",
-                "Weak3D.lean"]
+def lakefile_roots():
+    """The Lean module list — parsed from lakefile.lean `roots := #[...]`.
+
+    Never a hardcoded list again: the December-2026 audit failure
+    «249 ≠ 341» happened because CaptureCycle and WaveCoupling were missing
+    from the hardcoded CORE_MODULES while Main.lean counted them."""
+    lake = (VER / "lean4" / "lakefile.lean").read_text(encoding="utf-8")
+    m = re.search(r"roots\s*:=\s*#\[(.*?)\]", lake, re.S)
+    if not m:
+        return []
+    return re.findall(r"`(\w+)", m.group(1))
 PY_LEVELS = ["verify_all.py", "config.py",
              "l1_exact_constants.py", "l2_rotation_algebra.py",
              "l3_kirchhoff_vortices.py", "l4_nse_2d.py", "l5_nse_3d_bkm.py",
@@ -60,8 +66,9 @@ FORBIDDEN = re.compile(
 
 
 def group_a_structure():
+    roots = lakefile_roots()
     required = (
-        [f"lean4/{f}" for f in CORE_MODULES]
+        [f"lean4/{f}.lean" for f in roots]
         + ["lean4/lakefile.lean", "lean4/lean-toolchain", "lean4/Main.lean",
            "lean4/Tests/AxiomAudit.lean", "lean4/README.md"]
         + [f"scripts/python_levels/{f}" for f in PY_LEVELS]
@@ -86,8 +93,8 @@ def group_b_trust_base():
     offenders = []
     for pat in ("*.py", "*.jl", "*.sh"):
         for f in VER.rglob(pat):
-            if ".git" in f.parts or "code/verification" in f.relative_to(VER).parts[:2]:
-                continue  # исторический снапшот проверяется отдельно, см. README
+            if ".git" in f.parts:
+                continue
             text = f.read_text(encoding="utf-8", errors="ignore")
             for m in re.finditer(r"^(?:import|from|include)\s+\S*", text, re.M):
                 if FORBIDDEN.search(m.group(0)):
@@ -123,17 +130,21 @@ def group_c_lean_core():
     lean = VER / "lean4"
     lake = (lean / "lakefile.lean").read_text(encoding="utf-8")
     roots = re.findall(r"roots\s*:=\s*#\[(.*?)\]", lake, re.S)
-    if not roots:
+    declared = re.findall(r"`(\w+)", roots[0]) if roots else []
+    if not declared:
         problems.append("lakefile: roots не найдены")
-    else:
-        declared = re.findall(r"`(\w+)", roots[0])
-        for mod in declared:
-            if not (lean / f"{mod}.lean").is_file():
-                problems.append(f"lakefile: корень {mod} без файла")
+    for mod in declared:
+        if not (lean / f"{mod}.lean").is_file():
+            problems.append(f"lakefile: корень {mod} без файла")
     main = (lean / "Main.lean").read_text(encoding="utf-8")
     m = re.search(r"totalVerifiedTheorems\s*:\s*Nat\s*:=\s*(\d+)", main)
-    actual = sum(len(re.findall(r"^theorem ", (lean / f).read_text(encoding="utf-8"), re.M))
-                 for f in CORE_MODULES)
+    # count over the lakefile roots, comments stripped — the same rule as
+    # tools/audit/lean_census.py (the single source of truth)
+    actual = sum(
+        len(re.findall(r"^\s*(?:theorem|lemma|corollary)\s+",
+                       _strip_lean_comments(
+                           (lean / f"{mod}.lean").read_text(encoding="utf-8")), re.M))
+        for mod in declared)
     if not m or int(m.group(1)) != actual:
         problems.append(f"Main.lean totalVerifiedTheorems={m.group(1) if m else '?'} ≠ {actual}")
     audit = (lean / "Tests/AxiomAudit.lean").read_text(encoding="utf-8")

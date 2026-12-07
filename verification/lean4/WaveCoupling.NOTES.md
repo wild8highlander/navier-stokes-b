@@ -60,6 +60,27 @@ papers.** Russian version: [`WaveCoupling.NOTES.ru.md`](WaveCoupling.NOTES.ru.md
    linear in `1/d`, NOT multiplicative: the algebraic reason parallel
    vortices average rather than multiply).
 
+5. **One b: probe-invariance, family uniqueness, stability (§5).** The
+   December-2026 follow-up "is b one stable value, not several different
+   ones?" answered at the exact layer: `probe_invariance` — the three
+   competing readings are three PROBES of ONE constant (`T2/T1 = √3`,
+   `T3/T1 = √3/2`, `T2/T3 = 2`, `b` recovered from every probe; a violated
+   ratio refutes the chord algebra, not the value of b);
+   `bFamily_eq_iff_path_eq` (the family value is unique per topology:
+   equal values iff equal cycle paths); `bFamily_harmonic`
+   (`b(n,n) = b(1,1)/n` exactly) with `bFamily_two_two_eq_bCorrection`
+   (the repository constant IS the (2,2) member) and
+   `bFamily_equal_legs_distinct`; `bFamily_perturb_r` / `bFamily_perturb_c`
+   plus `bFamily_stability_r` / `bFamily_stability_c` (the exact
+   perturbation identity through the share of the changed part in the
+   cycle path — the relative change of b is strictly less than the
+   relative change of the input; shares 0.784/0.216 at the base point:
+   geometry noise is damped, never amplified); `mix_in_bounds` +
+   `mix1_eq_31_30` / `mix2_eq_16_15` (the published mixes are EXACT
+   rational multiples: `+1/30` and `+1/15`) and `mix_pure_two_two` (the
+   pure (2,2) case returns the constant identically). One constant;
+   every multiplicity a determined label of a probe, a topology or a mix.
+
 ## What is registered (physics, not formalized)
 
 * the **scope**: the capture cycle applies to the vortical carriers of the
@@ -91,8 +112,8 @@ papers.** Russian version: [`WaveCoupling.NOTES.ru.md`](WaveCoupling.NOTES.ru.md
 ## Machine checks
 
 * **Compile:** `lake build` — clean (0 errors, 0 sorries; verified with the
-  real Mathlib v4.14.0 toolchain). 14 central theorems are printed in
-  `Tests/AxiomAudit.lean` (107 prints total); trust base
+  real Mathlib v4.14.0 toolchain). 26 central theorems are printed in
+  `Tests/AxiomAudit.lean` (119 prints total); trust base
   `{propext, Classical.choice, Quot.sound}` only.
 * **Numbers:** `wave_coupling_check.py` — 29/29 checks at 80-digit working
   precision (`results/wave_coupling_lean.json`): the ω-identity and chord
@@ -101,8 +122,13 @@ papers.** Russian version: [`WaveCoupling.NOTES.ru.md`](WaveCoupling.NOTES.ru.md
   vs derived), the dual-time conversion that α is derived from, the c_Γ
   round-trip and the O1 triad benchmark, the U4 bridge consistency, the
   Biot–Savart halving linearity, the b-family members and the mix examples.
-* **Paper layer:** `verify_wave_coupling.py` → `wave_coupling.json` — every
-  number of Paper 3 at fifty digits.
+* **One-b layer:** `b_stability_lean_check.py` — 17/17 checks at 80-digit
+  working precision (`results/b_stability_lean.json`): the probe recoveries
+  and exact ratios, the harmonic family, the perturbation identities and
+  the damping bounds, the bounded and exact mixes.
+* **Paper layer:** `verify_wave_coupling.py` → `wave_coupling.json` and
+  `verify_b_stability.py` → `b_stability.json` — every number of Paper 3
+  at fifty digits.
 
 ## Relation to the review red lines
 

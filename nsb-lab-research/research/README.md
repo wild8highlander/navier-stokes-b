@@ -1,6 +1,6 @@
 <!-- nsb-brand:v1 -->
 <p align="center">
-  <img src="../../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
+  <img src="../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
 
 # 🧪 `research/` — the experiment suite
@@ -67,8 +67,10 @@ D(u) = ∫|(n_b·∇)(n_b·u)|dV / ∫|n_b·ω|dV
 **4. The elementary b-volume** — the answer to «which volume is one correction»:
 
 ```text
-V₁ = 4π + 2√3 ≈ 16.02 code units = 6.46% of the box   (at unit vorticity)
-V(one correction) = 1/ω_ref (coherent)  or  2/ω_ref (isotropic)   [m³ in water]
+V₁ = 4π + 2√3 ≈ 16.03 code units = 6.46% of the box   (at unit vorticity)
+W(one correction) = 𝔅₁/ω_ref (coherent) or 2𝔅₁/ω_ref (isotropic)   [m³]
+   (1/ω_ref alone is a TIME — the volume needs the b-charge 𝔅₁ [m³/s];
+    the D1→SI bridge is V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}, §6.5)
 ```
 
 ---
@@ -84,7 +86,7 @@ V(one correction) = 1/ω_ref (coherent)  or  2/ω_ref (isotropic)   [m³ in wate
 | **D** | merging | co-rotating: additive at any separation; anti-parallel: 2 → 0 | ✅ |
 | **E** | decay dynamics | 8 rings, T = 2.0, ν = 0.005: B(T)/B(0) = 0.98275 | ✅ |
 | **G** | composition on SO(3) | aligned Θ = N·θ_b; random Θ_rms = √N·θ_b (4000 MC trials, < 0.2%) | ✅ |
-| **F** | Kolmogorov bridge | tea/pipe/Draupner/Katrina: η = 0.084 mm … 22 mm; V₁ = 2.5·10⁻¹² … 4.6·10⁻¹⁴ m³ | ✅ |
+| **F** | Kolmogorov bridge | tea/pipe/Draupner/Katrina: η = 0.010 mm … 0.084 mm; V₁ = 4.2·10⁻¹⁵ … 2.5·10⁻¹² m³ (min at the pipe) | ✅ |
 
 ## Extended battery results (experiments H–K)
 
@@ -129,7 +131,7 @@ Two states with identical Gaussian cores on the torus:
 | dE/dt = −ν·Ω′ (R²) | 1.000000 | 1.000000 |
 | dΩ′/dt = −2ν·P (R²) | 0.999999 | 1.000000 |
 | slope of ω_max(t) | −1.267 | −0.878 |
-| monitor m_abs (theory 1.230112) | **1.230116** | **1.230116** |
+| monitor m_abs (theory 1.2301157) | **1.230116** | **1.230116** |
 | net flux m_net (torus theorem: 0) | 9.8·10⁻¹⁷ | 0 |
 | circulation drift | 1.2·10⁻¹⁶ | 1.2·10⁻¹⁶ |
 
@@ -137,8 +139,8 @@ Two states with identical Gaussian cores on the torus:
 flux of any kick vanishes identically — corrections are quasi-neutral, and
 merging vs annihilation is read off the dynamics of |B(t)|. The 2-D monitor
 is exact: for the in-plane kick `(ẑ·∇)(ẑ·u) = 0`, hence
-`m_abs = b/(θ_b·(n_b·ẑ)) = 1.230112` — measured **1.230116** at every sample
-time (six digits).
+`m_abs = b/(θ_b·√0.66) = 1.2301157` — measured **1.230116** at every sample
+time (theory = measured to six digits).
 
 ---
 

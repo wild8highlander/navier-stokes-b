@@ -3597,7 +3597,7 @@
      }
     ]
    },
-   "wall_s": 33.05740427970886
+   "wall_s": 30.65189027786255
   },
   "identities": {
    "dipole": {
@@ -3650,6 +3650,15 @@
    "corot": 0.6296367697893287
   },
   "m_abs_theory": 1.2301156946875804,
+  "pass": true
+ },
+ "S_sign": {
+  "n": 32,
+  "slope_div_on_plus_n_omega": 0.06238119412102829,
+  "slope_div_on_minus_n_omega": -0.06238119412102829,
+  "expected_plus_sin_theta_b": 0.06238119412102824,
+  "sign_positive": true,
+  "flipped_negative": true,
   "pass": true
  },
  "_all_pass": true

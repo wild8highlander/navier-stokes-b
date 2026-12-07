@@ -4,7 +4,7 @@
 
 The package `NsbCore` is thirteen modules over Mathlib `v4.14.0`
 (`autoImplicit = false`, `relaxedAutoImplicit = false` — every binder is
-explicit). Together they carry **272 `theorem` declarations**, counted
+explicit). Together they carry **350 `theorem` declarations**, counted
 independently by three mechanisms that must agree:
 `Main.totalVerifiedTheorems` (static, in-source),
 `test_theorem_count_matches_main` (pytest, re-derived from the sources),
@@ -26,7 +26,7 @@ definitions and the role of every theorem group.
 | 11 | [`Stability3D.lean`](../Stability3D.lean) | 15 | Screw3D, LagrangeScrew | 6-mode table, bifurcation detector |
 | 12 | [`Bridge3D.lean`](../Bridge3D.lean) (S7) | 5 | Foundation…LagrangeScrew | decay hypothesis ⇒ BKM integral part |
 | 13 | [`Weak3D.lean`](../Weak3D.lean) (S8) | 56 | Screw3D, LagrangeScrew, Bridge3D | ★ closure: full 3D NS solution |
-| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 272 |
+| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 350 |
 | — | [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) | 0 | all | 91 `#print axioms` lines |
 
 ```mermaid
@@ -151,7 +151,7 @@ conversion); the capture mechanism itself stays a **hypothesis** with the
 falsifiable predictions P1–P4, each with its named machine check in
 `capture_cycle_check.py`.
 
-## 5. `WaveCoupling.lean` — the Paper-3 module: scope algebra, drift readings, chain vs parallel (28 theorems, 12 definitions)
+## 5. `WaveCoupling.lean` — the Paper-3 module: scope algebra, drift readings, chain vs parallel, one-b stability (44 theorems, 13 definitions)
 
 Formalization of the exact layer of Paper 3
 (`papers/correction-b/derivation/wave_coupling.tex`, the answer to the
@@ -209,12 +209,30 @@ deliberately NOT formalized here; this module carries the algebra they rest on.
   `w/(Γ_tot k_a²) = 1/(8π³)` does not match under that reading),
   `bioSavartSpeed` / `bioSavart_pos` / `bioSavart_halving` (the Biot–Savart
   side coupling `Γ/(2πd)` with the linearity marker: halving the distance
-  doubles the induced speed — linear in `1/d`, NOT multiplicative).
+  doubles the induced speed — linear in `1/d`, NOT multiplicative);
+* **one b: probe-invariance, family uniqueness, stability (§5):**
+  `probe_invariance` (the three readings share ONE constant:
+  `T2/T1 = √3`, `T3/T1 = √3/2`, `T2/T3 = 2` exact, `b` recovered from
+  every probe — the multiplicity of `drift_candidates_pairwise_ne` is the
+  multiplicity of the probe normalizations, not of the constant);
+  `bFamily` / `bFamily_pos` / `bFamily_eq_iff_path_eq` (the family value
+  is unique per topology: equal values iff equal cycle paths),
+  `bFamily_harmonic` (`b(n,n) = b(1,1)/n` exactly),
+  `bFamily_two_two_eq_bCorrection` (the repository constant IS the (2,2)
+  member), `bFamily_equal_legs_distinct`, `bFamily_perturb_r` /
+  `bFamily_perturb_c` (the exact perturbation identity through the share
+  of the changed part in the cycle path), `bFamily_stability_r` /
+  `bFamily_stability_c` (`|Δb/b| < ε` strictly — geometry noise is damped,
+  never amplified; shares 0.784/0.216 at the base point),
+  `mix_in_bounds`, `mix1_eq_31_30` / `mix2_eq_16_15` (the published mixes
+  are EXACT rational multiples: `+1/30` and `+1/15`), `mix_pure_two_two`
+  (weight 1 on (2,2) returns the repository constant identically);
 
 Honesty register (mirrors Paper 3 §9): everything above is **exact**;
-the scope, the chain pre-registration, the drift measurement (T1/T2/T3),
-the topology mix and both placements of b are **registered / open** with
-named measurements P5–P7, O1 and D-b.
+the scope, the chain pre-registration, the drift measurement (T1/T2/T3 —
+the channel choice; the value is probe-invariant), the topology mix and
+both placements of b are **registered / open** with named measurements
+P5–P7, O1 and D-b.
 
 ## 6. `ProofChain.lean` (S2) — the closed-form chain (6 theorems)
 

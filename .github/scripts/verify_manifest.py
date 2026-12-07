@@ -17,6 +17,7 @@ SKIP_PREFIXES = (
     "verification/results/",
     "verification/code/code/results/",
     "verification/lean4/lake-manifest.json",
+    "verification/pipeline/runstate/artifacts/",
 )
 
 

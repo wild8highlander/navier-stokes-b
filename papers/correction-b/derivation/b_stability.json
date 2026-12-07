@@ -1,0 +1,130 @@
+{
+ "probe_invariance": {
+  "T1_tangency": "0.062381194121028227546339671639402081186993306823604",
+  "T2_chord_sum": "0.10804739765443784206999804324019510427789862819891",
+  "T3_vertical": "0.054023698827218921034999021620097552138949314099457",
+  "recovery T2/sqrt(3) - b": "0.0",
+  "recovery T3/(sqrt(3)/2) - b": "0.0",
+  "T2/T1": "1.7320508075688772935274463415058723669428052538104",
+  "T2/T1 exact sqrt(3)": "0.0",
+  "T3/T1": "0.86602540378443864676372317075293618347140262690519",
+  "T3/T1 exact sqrt(3)/2": "0.0",
+  "T2/T3": "2.0",
+  "T2/T3 exact 2": "0.0",
+  "claim": "the three readings carry ONE constant; the multiplicity is the probe normalization (which part of the displacement the measurement reads), exact factors sqrt(3) and sqrt(3)/2"
+ },
+ "family_uniqueness": {
+  "b(1,1)": "0.12476238824205645509267934327880416237398661364721",
+  "b(2,2)": "0.062381194121028227546339671639402081186993306823604",
+  "b(3,3)": "0.041587462747352151697559781092934720791328871215736",
+  "b(2,2) == repo constant": "0.0",
+  "harmonic b(2,2)*2 - b(1,1)": "0.0",
+  "harmonic b(3,3)*3 - b(1,1)": "1.6705e-52",
+  "b(1,1)-b(2,2)": "0.062381194121028227546",
+  "b(2,2)-b(3,3)": "0.020793731373676075849",
+  "claim": "b(n,n) = b(1,1)/n exactly (equal legs divide the path by n); each topology holds exactly ONE value, pairwise distinct"
+ },
+ "sensitivity_contraction": {
+  "r-share of the path 4pi/(4pi+2sqrt3)": "0.78390520469112431586000391351960979144420274360217",
+  "c-share of the path 2sqrt3/(4pi+2sqrt3)": "0.21609479530887568413999608648039020855579725639783",
+  "perturb r +1%: |db|/b measured": "0.007778079278621130261832496356335526239445510098432",
+  "perturb r +1%: predicted e*s/(1+e*s)": "0.0077780792786211302618324963563355262394455100984312",
+  "residual (measured - predicted)": "5.3246e-52",
+  "perturb c +1%: |db|/b measured": "0.0021562883262438909237884598972861638588880156568787",
+  "perturb c +1%: predicted e*s/(1+e*s)": "0.0021562883262438909237884598972861638588880156568792",
+  "1% input in r moves b by <=": "0.7839052047 % (damped)",
+  "1% input in c moves b by <=": "0.2160947953 % (damped)",
+  "claim": "relative change of b = relative change of the input TIMES its share of the cycle path (< 1): the constant is a contraction of its geometry — parameter noise is damped, never amplified"
+ },
+ "mix_exactness": {
+  "mix (0.7,0.2,0.1) over {(2,2),(3,3),(1,1)}": "0.064460567258395835131217660694048817226559750384391",
+  "  deviation from pure (2,2)": "0.066666666666666666666666666666666666666666666666666",
+  "  deviation * 30 (exact 1?)": "1.0",
+  "  residual mix1 - (31/30)*b": "0.0",
+  "mix (0.4,0.4,0.2)": "0.066539940395763442716095649748695553266126193945178",
+  "  deviation * 15 (exact 1?)": "1.0",
+  "  residual mix2 - (16/15)*b": "0.0",
+  "pure case w_(2,2)=1": "0.0",
+  "bounds: b(3,3) <= mix1 <= b(1,1)": "true",
+  "bounds: b(3,3) <= mix2 <= b(1,1)": "true",
+  "claim": "b_eff = sum w_j b_j is bounded by the family min/max and, for the equal-leg family, is an EXACT rational multiple of the base constant: +1/30 and +1/15 — every deviation is a determined rational function of the weights, nothing scatters"
+ },
+ "all_ok": true,
+ "checks": [
+  {
+   "name": "probe_recovery_t2",
+   "ok": true
+  },
+  {
+   "name": "probe_recovery_t3",
+   "ok": true
+  },
+  {
+   "name": "probe_ratio_21",
+   "ok": true
+  },
+  {
+   "name": "probe_ratio_31",
+   "ok": true
+  },
+  {
+   "name": "probe_ratio_23",
+   "ok": true
+  },
+  {
+   "name": "harmonic_n2",
+   "ok": true
+  },
+  {
+   "name": "harmonic_n3",
+   "ok": true
+  },
+  {
+   "name": "repo_member",
+   "ok": true
+  },
+  {
+   "name": "family_distinct",
+   "ok": true
+  },
+  {
+   "name": "perturb_r_exact",
+   "ok": true
+  },
+  {
+   "name": "perturb_c_exact",
+   "ok": true
+  },
+  {
+   "name": "contraction_r",
+   "ok": true
+  },
+  {
+   "name": "contraction_c",
+   "ok": true
+  },
+  {
+   "name": "shares_sum",
+   "ok": true
+  },
+  {
+   "name": "mix1_exact_31_30",
+   "ok": true
+  },
+  {
+   "name": "mix2_exact_16_15",
+   "ok": true
+  },
+  {
+   "name": "pure_case",
+   "ok": true
+  },
+  {
+   "name": "mix_bounds",
+   "ok": true
+  }
+ ],
+ "precision_dps": 50,
+ "module": "verification/lean4/WaveCoupling.lean (section 6)",
+ "paper": "papers/correction-b/derivation/wave_coupling.tex (sec 5.3, 7.3)"
+}

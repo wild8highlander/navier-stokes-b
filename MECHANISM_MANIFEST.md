@@ -124,14 +124,14 @@ eight, with the exact layer machine-checked:
 | `verification/lean4/WaveCoupling.NOTES.md` / `.ru.md` | companion notes (EN/RU): exact / registered / open register |
 | `verification/lean4/wave_coupling_check.py` | 80-digit re-derivation of every numeric claim — 29/29 |
 | `verification/lean4/results/wave_coupling_lean.json` | the pinned check results |
-| `verification/lean4/Tests/AxiomAudit.lean` | now 107 `#print axioms` lines (14 WaveCoupling theorems added) |
+| `verification/lean4/Tests/AxiomAudit.lean` | now 128 `#print axioms` lines (14 WaveCoupling + 12 one-b stability + 9 flux-identity theorems printed) |
 
-Lean core after the delivery: **14 modules, 325 kernel-checked theorems,
+Lean core after the delivery: **15 modules, 350 kernel-checked theorems,
 0 `sorry`, 0 project axioms** (`lake build` clean on the real Mathlib
-v4.14.0 toolchain; the axiom base of the 107 printed central theorems is
+v4.14.0 toolchain; the axiom base of the 128 printed central theorems is
 only `{propext, Quot.sound, Classical.choice}`). Note: the theorem counter
 in `Main.lean` had drifted (declared 272, actual 297 before this delivery);
-it is re-pinned to the audited 325 and the census tables of
+it is re-pinned to the audited 350 and the census tables of
 `verification/lean4/README.md` and `verification/README.md` are re-derived
 from the sources.
 

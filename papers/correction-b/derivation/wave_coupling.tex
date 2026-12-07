@@ -99,14 +99,25 @@ $-\sqrt{3}\,\mathrm{i}R$; the honest tension between the chord sum
 ($\sqrt{3}\,\bd = 0.108$), its vertical part ($(\sqrt{3}/2)\,\bd = 0.054$) and
 the tangency value ($\bd = 0.0624$) is stated as three competing, mutually
 exclusive predictions, separated by a single DNS measurement of the orbit-centre
-drift. \textbf{(v)~The $\bd$-family:} $\bd(r,c) = 1/(2\pi r+\sqrt{3}\,c)$ is a
-family with the repository constant as its minimal closed member; the spread
-of $C_S$ across flows is carried by the topology mix and the remaining
+drift --- and resolved one level deeper: the three readings are
+\emph{probes of one constant} (each is the same $\bd$ times the exact
+factors $1$, $\sqrt{3}$, $\sqrt{3}/2$, \S\ref{sec:probes}), so the
+measurement selects the displacement channel, not the value of $\bd$.
+\textbf{(v)~The $\bd$-family:} $\bd(r,c) = 1/(2\pi r+\sqrt{3}\,c)$ is a
+family with the repository constant as its minimal closed member, and the
+value is \emph{stable}: each topology holds exactly one value (equal values
+iff equal paths), the equal-leg subfamily is harmonic
+($\bd(n,n) = \bd(1,1)/n$), geometry noise is damped by the path shares
+($0.784/0.216$: a $1\,\%$ input error moves $\bd$ by at most $0.784\,\%$),
+and the topology mixes are exact rational multiples of the base constant
+($+1/30$ and $+1/15$, \S\ref{sec:stab}); the spread of $C_S$ across flows is
+carried by the topology mix and the remaining
 parameters, in either placement of $\bd$ (into $C_K$ or into the multiplier
 inside $C_S$), both stated with an explicit discriminator. Transcendence and
 ``fluid-only'' caveats are recorded in the status register. All algebra of
 this paper is exact and machine-checked (\texttt{WaveCoupling.lean};
-\texttt{verify\_wave\_coupling.py}, 50 digits).
+\texttt{verify\_wave\_coupling.py} and \texttt{verify\_b\_stability.py},
+50 digits).
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -520,6 +531,57 @@ the rigidity claim and with it this branch; (iii)~the 90-degree phase
 be stepwise, which is itself checkable.
 \end{description}
 
+\subsection{One $\bd$, three probes: the readings share the constant}
+\label{sec:probes}
+
+{\sloppy
+The three competing values of Definition~\ref{def:three} answer the
+December-2026 question ``is $\bd$ one stable value, or several different
+ones?'' at the exact layer, and the answer is: \emph{one value, three
+probes}. Each reading is the \emph{same} constant times an exact known
+factor --- the part of the displacement the measurement reads
+(\texttt{WaveCoupling.lean}, theorem \texttt{probe\_invariance};
+\texttt{verify\_b\_\allowbreak stability.py}, residuals at machine zero at
+the 50-digit working precision).
+\par}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+probe & value & exact factor & recovered constant \\
+\midrule
+T1 (tangency) & $\bd = 0.062381\ldots$ & $1$ & $\bd$ \\
+T2 (chord sum) & $\sqrt3\,\bd = 0.108047\ldots$ & $\sqrt3$ & $\bd$ \\
+T3 (axial part) & $(\sqrt3/2)\,\bd = 0.054024\ldots$ & $\sqrt3/2$ & $\bd$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent so
+\begin{equation}
+\bd \;=\; \mathrm{T1} \;=\; \frac{\mathrm{T2}}{\sqrt3}
+  \;=\; \frac{\mathrm{T3}}{\sqrt3/2},
+\qquad
+\frac{\mathrm{T2}}{\mathrm{T1}} = \sqrt3,\quad
+\frac{\mathrm{T3}}{\mathrm{T1}} = \frac{\sqrt3}{2},\quad
+\frac{\mathrm{T2}}{\mathrm{T3}} = 2.
+\label{eq:probes}
+\end{equation}
+The multiplicity proved by \texttt{drift\_candidates\_pairwise\_ne} is the
+multiplicity of the probe \emph{normalizations} --- the constant underneath
+is one and the same. This sharpens P6 twice. First, the DNS histogram
+selects the displacement \emph{channel} (tangency vs.\ chord sum vs.\ axial),
+not the value of $\bd$: whichever channel fires, the same
+$\bd = 0.062381\ldots$ is recovered by dividing out the exact factor.
+Second, the ratios \eqref{eq:probes} are internal consistency checks with
+\emph{no free parameters}: a measurement finding $\mathrm{T2}/\mathrm{T1}
+\ne\sqrt3$ (or $\mathrm{T3}/\mathrm{T1} \ne \sqrt3/2$) refutes the chord
+algebra itself, not the value of $\bd$ --- a stronger test than the original
+three-way choice. What remains open is only \emph{which channel nature
+realizes} (the tangency-vs.-chord-sum connection of \S\ref{sec:drift});
+the value is probe-invariant.
+
 \section{When the braking is applied: one law, two clocks}\label{sec:clock}
 
 The review's third gap --- once per cycle ($0.195\,\%$) or continuously
@@ -630,6 +692,80 @@ $C_S$ of that flow is compared --- the topology mix must not be tuned to the
 $C_S$ data if the test is to stay honest.
 \end{description}
 
+\subsection{One stable value: uniqueness, damping of the geometry noise,
+and the exact mixes}
+\label{sec:stab}
+
+{\sloppy
+``One number'' now has an exact meaning, in four parts; the algebra is
+machine-checked in \texttt{WaveCoupling.lean} \S5, and the numerics in
+\texttt{verify\_b\_\allowbreak stability.py} (50 digits,
+\texttt{b\_stability.json}).
+\par}
+
+\textbf{(1)~Uniqueness per topology.} The value determines the cycle path
+and vice versa,
+\begin{equation*}
+\bd(r,c) = \bd(r',c') \quad\Longleftrightarrow\quad
+2\pi r+\sqrt3\,c = 2\pi r' +\sqrt3\,c',
+\end{equation*}
+(\texttt{bFamily\_eq\_iff\_\allowbreak path\_eq}) --- the
+family is a relabeling of paths, not an ambiguity of the constant; each
+topology holds exactly one value.
+
+\textbf{(2)~The equal-leg subfamily is harmonic.} The legs divide the
+whole path by $n$: $\bd(n,n) = \bd(1,1)/n$ exactly
+(\texttt{bFamily\_harmonic}), so $0.124763 = 2 \times 0.062381
+= 3 \times 0.041588$ --- the
+family members are pairwise distinct
+(\texttt{bFamily\_\allowbreak equal\_\allowbreak legs\_\allowbreak distinct})
+and the repository constant IS the $(2,2)$ member
+(\texttt{bFamily\_two\_two\_eq\_\allowbreak bCorrection}):
+the family adds resolution, it does not move the constant.
+
+\textbf{(3)~Geometry noise is damped, never amplified.} The perturbation
+identity
+\begin{equation}
+\bd\bigl(r(1+\varepsilon),c\bigr) \;=\;
+\frac{\bd(r,c)}{1+\varepsilon\,\dfrac{2\pi r}{2\pi r+\sqrt3\,c}}
+\label{eq:perturb}
+\end{equation}
+(and its crossing analogue, \texttt{bFamily\_perturb\_r/\_c}) shows that
+the relative change of $\bd$ equals the relative change of the input times
+its \emph{share of the cycle path}. Both shares are below one:
+$4\pi/(4\pi+2\sqrt3) = 0.7839$ and $2\sqrt3/(4\pi+2\sqrt3) = 0.2161$, so
+$|\Delta\bd/\bd| < \varepsilon$ strictly for either input
+(\texttt{bFamily\_stability\_r/\_c}). A $1\,\%$ error in $r$ moves $\bd$ by
+at most $0.784\,\%$; in $c$, by at most $0.216\,\%$ --- the constant is a
+\emph{contraction} of its geometry: measurement scatter in the topology
+never propagates into $\bd$ amplified.
+
+\textbf{(4)~Mixes are bounded and EXACT.} For weights in $[0,1]$ the
+two-topology mean stays inside the family span (\texttt{mix\_in\_bounds}).
+Because of (2), the mix arithmetic over the equal-leg family is rational,
+and both published mixes are exact rational multiples of the base constant:
+\begin{equation}
+0.7\cdot\tfrac{\beta}{2} + 0.2\cdot\tfrac{\beta}{3} + 0.1\cdot\beta
+= \beta\cdot\tfrac{21+4+6}{60} = \beta\cdot\tfrac{31}{60}
+= \tfrac{31}{30}\,\bd,
+\qquad \beta := \bd(1,1) = 2\,\bd,
+\end{equation}
+i.e.\ $+1/30 = +3.33\,\%$ EXACTLY (\texttt{mix1\_eq\_31\_30}), and likewise
+$(0.4,0.4,0.2) \to (16/15)\,\bd$, i.e.\ $+1/15 = +6.67\,\%$ EXACTLY
+(\texttt{mix2\_eq\_16\_15}); the pure case $w_{(2,2)} = 1$ returns the
+repository constant identically (\texttt{mix\_pure\_two\_two}). Nothing
+scatters: every deviation of $\bd_{\mathrm{eff}}$ from $\bd$ is a
+determined rational function of the measured weights --- exactly what makes
+the P7 prediction falsifiable per flow.
+
+Together with \S\ref{sec:probes} this closes the stability question the
+review's final round left hanging: the constant is ONE --- unique per
+topology, probe-invariant across the readings, contracting under geometry
+noise, and exactly predictable under topology mixing. Every apparent
+multiplicity ($\sqrt3\,\bd$ vs.\ $\bd$ vs.\ $(\sqrt3/2)\,\bd$; $0.1248$,
+$0.0624$, $0.0416$; $+3.33\,\%$, $+6.67\,\%$) is an exact, determined label
+--- of a probe, a topology, or a mix --- never a different value of $\bd$.
+
 \section{Transcendence and the ``only for fluid'' caveat}\label{sec:caveats}
 
 The review's two logical caveats are accepted and recorded in the status
@@ -672,10 +808,16 @@ $N = L_{\mathrm{coh}}/d$ against the pre-registered
 $\cos^{\alpha N}\tbd$, $\alpha = 0.39195$ derived. No correlation $\Rightarrow$
 chain refuted; the parallel reading (universal $0.195\,\%$) stands either way
 as the program's position.
-\item[P6 (drift ratio, \S\ref{sec:drift}).] The orbit-centre drift per cycle
-over mean particle speed separates T1 $0.0624$ / T2 $0.108$ / T3 $0.054$.
-Refutation cases: the measured ratio matches none of the three (the drift
-reading dies); or the triad itself drifts (rigidity dies, with this branch).
+\item[P6 (drift ratio, \S\ref{sec:drift} and \S\ref{sec:probes}).] The
+orbit-centre drift per cycle over mean particle speed separates T1 $0.0624$
+/ T2 $0.108$ / T3 $0.054$ --- three probes of ONE constant: the measurement
+selects the displacement channel, the value $\bd$ is probe-invariant, and
+the exact ratios $\mathrm{T2}/\mathrm{T1} = \sqrt3$,
+$\mathrm{T3}/\mathrm{T1} = \sqrt3/2$ serve as internal consistency checks
+with no free parameters. Refutation cases: the measured ratio matches none
+of the three (the drift reading dies); a probe ratio violating $\sqrt3$ or
+$\sqrt3/2$ (the chord algebra dies, with this branch); or the triad itself
+drifts (rigidity dies, with this branch).
 \item[P7 (topology mix, \S\ref{sec:family}).] Per-flow transit-path
 distributions and $\bd_{\mathrm{eff}}$ from the measured $\{w_j\}$; the
 $C_S$-spread and the H-CK/H-CS discriminator D-$\bd$.
@@ -690,13 +832,18 @@ $C_S$-spread and the H-CK/H-CS discriminator D-$\bd$.
 three chords close the triangle ($1+\wop+\wop^2=0$) & EXACT & Lemma~\ref{lem:threechords}; \texttt{three\_chords\_\allowbreak sum\_zero} (\texttt{WaveCoupling}); residual $4.2\times10^{-51}$ \\
 two-chord displacement: $\sqrt3\,R$ at $-150^\circ$; middle chord $-\sqrt3\,\mathrm{i}R$ & EXACT & Lemma~\ref{lem:twochords}; \texttt{two\_chords\_\allowbreak modulus}, \texttt{two\_chords\_re}, \texttt{two\_chords\_im}, \texttt{middle\_chord\_\allowbreak pure\_vertical} \\
 three competing drift values, pairwise distinct & EXACT & \texttt{drift\_candidates\_\allowbreak pairwise\_ne}; shares of the path: \texttt{two\_chords\_\allowbreak drift\_ratio}, \texttt{vertical\_drift\_\allowbreak ratio}; \texttt{wave\_coupling.json} \\
+the readings share ONE constant: $\mathrm{T2}/\mathrm{T1} = \sqrt3$, $\mathrm{T3}/\mathrm{T1} = \sqrt3/2$, $\mathrm{T2}/\mathrm{T3} = 2$; $\bd$ recovered from every probe & EXACT & \texttt{probe\_invariance}; \texttt{verify\_b\_stability.py} at machine zero (\texttt{b\_stability.json}) \\
+family value unique per topology: equal values iff equal cycle paths & EXACT & \texttt{bFamily\_eq\_iff\_\allowbreak path\_eq} \\
+equal-leg subfamily harmonic $\bd(n,n) = \bd(1,1)/n$; $(2,2)$ member $=$ the repository constant; equal-leg values pairwise distinct & EXACT & \texttt{bFamily\_harmonic}, \texttt{bFamily\_two\_two\_eq\_\allowbreak bCorrection}, \texttt{bFamily\_equal\_legs\_distinct} \\
+geometry noise damped: $|\Delta\bd/\bd| <$ relative input change (path shares $0.784/0.216$) & EXACT & \texttt{bFamily\_perturb\_r/\_c}, \texttt{bFamily\_stability\_r/\_c}; \eqref{eq:perturb} \\
+mixes bounded by the family span; deviations $+1/30$ and $+1/15$ EXACT; pure $(2,2)$ returns $\bd$ & EXACT & \texttt{mix\_in\_bounds}, \texttt{mix1\_eq\_31\_30}, \texttt{mix2\_eq\_16\_15}, \texttt{mix\_pure\_two\_two} \\
 derived exponent $\alpha = 1/(2+\sqrt3/\pi)$ & EXACT & Definition~\ref{def:alpha}; \texttt{alpha\_derived}; exact Lean bounds $1/3<\alpha<2/5$ (\texttt{chainAlpha\_gt\_third}, \texttt{chainAlpha\_lt\_\allowbreak two\_fifths}) \\
 chain factor $\cos^{\alpha N}\tbd$ decays in $N$; parallel factor $N$-independent & EXACT & \texttt{chain\_decays\_in\_N}, \texttt{chainFactor\_lt\_one}, \texttt{parallel\_\allowbreak independent\_\allowbreak of\_N} \\
 $c_\Gamma = (2\pi)^{5/3}\sqrt{C_K}$ (round-trip of \eqref{eq:cgamma}) & EXACT (as algebra) & \texttt{wave\_coupling.json} block \texttt{coupling\_ck} \\
 $c_\Gamma$ as a \emph{measured} dimensionless circulation & OPEN (O1) & the normalizing product is not yet fixed; triad benchmark $1/(8\pi^3)$ recorded \\
 scope: cycle applies to vortical carriers only & REGISTER & Postulate~\ref{pos:carriers}; P1 carries the null control \\
 chain pre-registration before $C_S$ data & REGISTER & Postulate~\ref{pos:chain}; P5 \\
-tangency vs.\ chord-sum connection (why the shift is $R$, not $\sqrt3 R$) & OPEN & the two arguments of \S\ref{sec:drift} are distinct; P6 decides \\
+tangency vs.\ chord-sum connection (why the shift is $R$, not $\sqrt3 R$) & OPEN (the channel, not the value) & the two arguments of \S\ref{sec:drift} are distinct; P6 decides --- the value itself is probe-invariant (\S\ref{sec:probes}) \\
 placement of $\bd$: into $C_K$ or into $C_S$ & OPEN & H-CK / H-CS with discriminator D-$\bd$ \\
 the fluid realizes the $(2,2)$ cycle & HYPOTHESIS & P1--P7 \\
 \bottomrule
@@ -707,8 +854,11 @@ What this paper buys relative to Paper 2 is the \emph{boundary}: the
 mechanism now states where it applies (vortical carriers, not the wave),
 what its constants mean (bridge vs.\ amplitude vs.\ side coupling), which
 alternative it excludes by algebra alone ($(3,3)$), which alternatives it
-carries openly (chain vs.\ parallel; H-CK vs.\ H-CS; T1/T2/T3), and which
-measurements would move each of them from open to closed.
+carries openly (chain vs.\ parallel; H-CK vs.\ H-CS; the T1/T2/T3 channel
+choice), that every apparent multiplicity of $\bd$ is an exact, determined
+label --- of a probe (\S\ref{sec:probes}), a topology, or a mix
+(\S\ref{sec:stab}) --- while the constant itself is one and stable, and
+which measurements would move each of them from open to closed.
 
 \begin{thebibliography}{9}
 

@@ -30,7 +30,7 @@ through OTHER parameters, closing the gaps listed in the limitations section:
   K  HOU-LUO DYNAMIC ANNIHILATION (2D pseudo-spectral, vorticity form).
      Hou-Luo-type dipole (counter-rotating Gaussian pair) vs identical
      co-rotating pair on the periodic square. Quantities over time:
-     B(t) = 0.8124 * int |omega_z| (b-charge; EXACTLY conserved for the
+     B(t) = 0.8124038 * int |omega_z| (b-charge; EXACTLY conserved for the
      co-rotating pair since omega >= 0 and int omega_z is a spectral
      invariant), enstrophy Omega(t), energy E(t), palinstrophy P(t),
      omega_max(t). Identities verified as cross-checks:
@@ -77,7 +77,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt            # noqa: E402
 
 C1, C2, C3, C4 = "#0F2440", "#C25E00", "#5B7C99", "#7A9E7E"
-W_PAR_Z = AXIS_B[2]                        # n_b . z_hat = 0.8124 (2D flows)
+W_PAR_Z = AXIS_B[2]                        # n_b . z_hat = sqrt(0.66) = 0.8124038 (2D flows)
 V1_CONST = 4.0 * math.pi + 2.0 * math.sqrt(3.0)
 
 # ----------------------------------------------------------------------------
@@ -475,7 +475,9 @@ def ns2d_rhs(wh, kx, ky, k2, nu):
 
 
 M_ABS_THEORY = SIN_TH / (THETA_B * W_PAR_Z)   # exact: Q_abs/(th_b*B) in 2D
-                                              # = b/(th_b*0.812404) = 1.230112
+                                              # = b/(th_b*sqrt(0.66)) = 1.2301157
+                                              # (axis n_b = (0.3, -0.5, sqrt(0.66)) exact;
+                                              #  the measured m_abs = 1.230116 agrees to 6 digits)
 
 
 def rk4_2d(wh, dt, kx, ky, k2, kmax, nu, mask=None):
@@ -549,6 +551,42 @@ def kick2d(wh, kx, ky, k2, theta=THETA_B):
     return {"Q_abs": Q_abs, "Q_net": Q_net, "B": B,
             "m_abs": Q_abs / (THETA_B * B) if B > 0 else float("nan"),
             "m_net": Q_net / (THETA_B * B) if B > 0 else float("nan")}
+
+
+def exp_sign(n=32):
+    """S (December 2026, the reviewer's item): the SIGN regression test.
+
+    The Rodrigues matrix as recorded everywhere in the program is
+    R_b = cos I + (1 - cos) n n^T - sin [n]x, for which the EXACT flux
+    identity carries the PLUS sign:
+        div(R_b u) = + sin th_b (n_b.w) + (1 - cos th_b) (n_b.grad)(n_b.u).
+    The |.|-based monitor MASKS this sign, so it is pinned here directly:
+    the regression slope of div(R_b u) on +(n_b.w) must be ~ + sin th_b > 0,
+    and the slope on the flipped convention (~ - sin th_b) must be negative.
+    Formalized in Lean: verification/lean4/FluxIdentity.lean
+    (flux_identity, flux_identity_research, flux_identity_Rb)."""
+    from b_volume_experiment import prepare_velocity
+    kx, ky, kz, k2 = make_k(n)
+    kmax = n / 3.0
+    uh = prepare_velocity(ic_taylor_green(n), kx, ky, kz, k2, kmax)
+    u = ifft_field(uh)
+    ru = rotate_pointwise(u, R_B)
+    ruh = fft_field(ru)
+    divx = np.real(np.fft.ifftn(div_hat(ruh, kx, ky, kz))).ravel()
+    w = vorticity_real(uh, kx, ky, kz)
+    wpar = (AXIS_B[0] * w[0] + AXIS_B[1] * w[1] + AXIS_B[2] * w[2]).ravel()
+    slope_plus = float(np.dot(wpar, divx) / np.dot(wpar, wpar))
+    slope_minus = float(np.dot(-wpar, divx) / np.dot(-wpar, -wpar))
+    expected = math.sin(THETA_B)
+    ok = (slope_plus > 0.0 and slope_minus < 0.0
+          and abs(slope_plus - expected) < 0.5 * expected)
+    return {"n": n,
+            "slope_div_on_plus_n_omega": slope_plus,
+            "slope_div_on_minus_n_omega": slope_minus,
+            "expected_plus_sin_theta_b": expected,
+            "sign_positive": bool(slope_plus > 0.0),
+            "flipped_negative": bool(slope_minus < 0.0),
+            "pass": bool(ok)}
 
 
 def exp_houluo(n=128, nu=0.004, dt=0.0025, t_end=2.0, sample_every=5,
@@ -902,7 +940,15 @@ def run_all(args):
     print(f"    PASS = {resK['pass']}")
     summary["K_houluo"] = {k: v for k, v in resK.items() if k != "snaps"}
 
-    all_pass = all([resH["pass"], resI["pass"], resJ["pass"], resK["pass"]])
+    resS = exp_sign()
+    print(f"  S (sign regression): slope div on +(n_b.w) = "
+          f"{resS['slope_div_on_plus_n_omega']:.6f} "
+          f"(expected +{resS['expected_plus_sin_theta_b']:.6f});  "
+          f"PASS = {resS['pass']}")
+    summary["S_sign"] = resS
+
+    all_pass = all([resH["pass"], resI["pass"], resJ["pass"], resK["pass"],
+                    resS["pass"]])
     print("\n" + "=" * 72)
     print(f"  EXTENDED BATTERY: {'ALL CHECKS PASS' if all_pass else 'FAILURES PRESENT'}"
           f"   (wall {sum([0]):.0f}s)")

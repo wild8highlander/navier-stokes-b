@@ -21,8 +21,8 @@ ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice", "Lean.ofReduceBoo
 # Все 14 модулей пакета NsbCore (roots в lakefile.lean); счётчик
 # totalVerifiedTheorems в Main.lean считается ровно по этому списку.
 CORE_MODULES = ["Foundation.lean", "Basic.lean", "BrakingForm.lean",
-                "CaptureCycle.lean", "WaveCoupling.lean", "ProofChain.lean", "Soliton.lean",
-                "KleinQuartic.lean",
+                "CaptureCycle.lean", "WaveCoupling.lean", "FluxIdentity.lean",
+                "ProofChain.lean", "Soliton.lean", "KleinQuartic.lean",
                 "InfiniteTime.lean", "Bridge3D.lean",
                 "Screw3D.lean", "LagrangeScrew.lean", "Stability3D.lean",
                 "Weak3D.lean"]

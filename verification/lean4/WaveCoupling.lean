@@ -49,6 +49,21 @@ and are NOT formalized here (they are physics, not algebra):
   OPEN as a measurement (O1: the normalizing product is not yet fixed) —
   and the Biot–Savart side coupling `Γ/(2πd)` with its linearity marker
   (halving the distance doubles the speed).
+* **one b: probe-invariance, uniqueness, stability** (§5): the three
+  competing drift readings T1/T2/T3 are three exact PROBES of one constant —
+  the probe ratios `T2/T1 = √3`, `T3/T1 = √3/2` are exact and `b` is
+  recovered from every probe (`probe_invariance`); the family
+  `b(r,c) = 1/(2πr+√3c)` carries one exact value per topology (equal value
+  iff equal path, `bFamily_eq_iff_path_eq`), the equal-leg subfamily is
+  harmonic `b(n,n) = b(1,1)/n` (`bFamily_harmonic`), the repository constant
+  is the (2,2) member, the equal-leg values are pairwise distinct; relative
+  perturbations of the geometry are DAMPED by the share of the changed part
+  in the cycle path (`bFamily_stability_r/_c`; shares 0.784 / 0.216 at the
+  base point); topology mixes stay inside the family span and the published
+  mixes are exact rational multiples of the base constant, `+1/30` and
+  `+1/15` (`mix1_eq_31_30`, `mix2_eq_16_15`) — the constant is ONE stable
+  value, and every apparent multiplicity is an exact, determined probe
+  normalization or topology label.
 
 Status register: everything below is EXACT algebra over ℝ/ℂ from the same
 definitions as `CaptureCycle.lean` (no new axioms; hypotheses are passed as
@@ -441,13 +456,245 @@ theorem bioSavart_pos {G d : ℝ} (hG : 0 < G) (hd : 0 < d) : 0 < bioSavartSpeed
 the induced speed — the coupling is algebraically linear in `1/d`
 (Biot–Savart), NOT multiplicative: this is why parallel vortices superpose
 as a mean (§3) rather than as a product. -/
-theorem bioSavart_halving {G d : ℝ} (hd : d ≠ 0) :
+theorem bioSavart_halving {G d : ℝ} (_hd : d ≠ 0) :
     bioSavartSpeed G (2 * d) = bioSavartSpeed G d / 2 := by
   unfold bioSavartSpeed
   rw [div_div]
   ring
 
-/-! ## 5. Status register: what is and is not proved here -/
+/-! ## 5. One `b`: probe-invariance, family uniqueness, and stability -/
+
+/-- The `b(r,c)` family of Paper 3 §7: one exact value per topology
+`(r,c)` = (revolution legs, crossings) of the capture cycle. -/
+def bFamily (r c : ℝ) : ℝ := 1 / (2 * Real.pi * r + Real.sqrt 3 * c)
+
+/-- The family is well-defined: `b(r,c) > 0` for positive legs and crossings. -/
+theorem bFamily_pos {r c : ℝ} (hr : 0 < r) (hc : 0 < c) : 0 < bFamily r c := by
+  unfold bFamily
+  positivity
+
+/-- ★ Uniqueness within the family: two topologies carry the same value IFF
+they have the same cycle path `2πr + √3·c`. In particular each topology
+`(r,c)` holds exactly ONE value — the family is a relabeling of paths, not
+an ambiguity of the constant. -/
+theorem bFamily_eq_iff_path_eq {r r' c c' : ℝ} (hr : 0 < r) (hc : 0 < c)
+    (hr' : 0 < r') (hc' : 0 < c') :
+    bFamily r c = bFamily r' c' ↔
+      2 * Real.pi * r + Real.sqrt 3 * c = 2 * Real.pi * r' + Real.sqrt 3 * c' := by
+  have h1 : (0:ℝ) < 2 * Real.pi * r + Real.sqrt 3 * c := by positivity
+  have h2 : (0:ℝ) < 2 * Real.pi * r' + Real.sqrt 3 * c' := by positivity
+  have hD0 : (2 * Real.pi * r + Real.sqrt 3 * c) ≠ 0 := ne_of_gt h1
+  have hD0' : (2 * Real.pi * r' + Real.sqrt 3 * c') ≠ 0 := ne_of_gt h2
+  unfold bFamily
+  constructor
+  · intro h
+    field_simp at h ⊢
+    linarith
+  · intro h
+    field_simp at h ⊢
+    try linarith
+
+/-- ★ The equal-leg subfamily is HARMONIC: `b(n,n) = b(1,1)/n` — the legs
+divide the whole cycle path by `n`. -/
+theorem bFamily_harmonic {n : ℝ} (hn : 0 < n) :
+    bFamily n n = bFamily 1 1 / n := by
+  have hD : (0:ℝ) < 2 * Real.pi + Real.sqrt 3 := by positivity
+  unfold bFamily
+  field_simp
+  ring
+
+/-- Corollary: the repository constant IS the (2,2) member —
+`b(2,2) = bCorrection = 1/(4π+2√3)`, the minimal closed cycle of
+`CaptureCycle` (its decomposition uniqueness is proved there; the family
+adds resolution, it does not move the constant). -/
+theorem bFamily_two_two_eq_bCorrection : bFamily 2 2 = bCorrection := by
+  have hD : (0:ℝ) < 4 * Real.pi + 2 * Real.sqrt 3 := by positivity
+  unfold bFamily
+  rw [VortexTube.b_eq_kirchhoff_value]
+  ring
+
+/-- ★ The equal-leg values are pairwise distinct — each topology has its own
+exact value, no two coincide: 0.1248, 0.0624, 0.0416. -/
+theorem bFamily_equal_legs_distinct :
+    bFamily 1 1 ≠ bFamily 2 2 ∧ bFamily 2 2 ≠ bFamily 3 3
+      ∧ bFamily 1 1 ≠ bFamily 3 3 := by
+  have h2 : bFamily 2 2 = bFamily 1 1 / 2 := bFamily_harmonic (by norm_num)
+  have h3 : bFamily 3 3 = bFamily 1 1 / 3 := bFamily_harmonic (by norm_num)
+  have hpos : (0:ℝ) < bFamily 1 1 := bFamily_pos (by norm_num) (by norm_num)
+  refine ⟨?_, ?_, ?_⟩
+  · intro h; rw [h2] at h; field_simp at h; try linarith
+  · intro h; rw [h2, h3] at h; field_simp at h; try linarith
+  · intro h; rw [h3] at h; field_simp at h; try linarith
+
+/-- ★ PROBE INVARIANCE — the exact answer to "is `b` one value, not several
+different ones?". The three competing drift readings T1/T2/T3 are three
+PROBES of ONE constant, not three constants: each reading is the same `b`
+times an exact known factor (the part of the displacement the measurement
+reads) — T1 = b (tangency), T2 = √3·b (chord sum), T3 = (√3/2)·b (axial
+part). Hence `b` is recovered from every probe exactly, and the probe
+ratios T2/T1 = √3, T3/T1 = √3/2 are exact internal consistency checks: a
+measurement violating them refutes the chord algebra, NOT the value of b.
+The multiplicity proved in `drift_candidates_pairwise_ne` is the
+multiplicity of the probe normalizations — the constant underneath is one
+and the same. -/
+theorem probe_invariance :
+    driftTangency = driftChordSum / Real.sqrt 3
+      ∧ driftTangency = driftVertical / (Real.sqrt 3 / 2)
+      ∧ driftChordSum / driftTangency = Real.sqrt 3
+      ∧ driftVertical / driftTangency = Real.sqrt 3 / 2 := by
+  have hs : (0:ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
+  have hb : (0:ℝ) < bCorrection := bCorrection_pos
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold driftChordSum driftTangency; field_simp
+  · unfold driftVertical driftTangency; field_simp
+  · unfold driftChordSum driftTangency; field_simp; try ring
+  · unfold driftVertical driftTangency; field_simp; try ring
+
+/-- General damping lemma: rescaling a positive quantity as `q ↦ q/(1+x)`
+with `0 < x < ε` changes it by strictly less than the relative `ε`. -/
+theorem abs_rescale_lt {q x ε : ℝ} (hq : 0 < q) (hx : 0 < x) (hxe : x < ε) :
+    |q / (1 + x) - q| < q * ε := by
+  have h1x : (0:ℝ) < 1 + x := by linarith
+  have hε : (0:ℝ) < ε := by linarith
+  have hlt : q / (1 + x) < q := by
+    rw [div_lt_iff₀ h1x]
+    nlinarith
+  have hneg : q / (1 + x) - q < 0 := by linarith
+  have hexp : -(q / (1 + x) - q) = q * x / (1 + x) := by
+    field_simp
+    ring
+  have hεx : (0:ℝ) < ε - x := by linarith
+  have hstep1 : q * x < q * ε := by nlinarith [mul_pos hq hεx]
+  have hstep2 : (0:ℝ) < q * ε * x := mul_pos (mul_pos hq hε) hx
+  have hkey : q * x / (1 + x) < q * ε := by
+    have hexp2 : q * ε * (1 + x) = q * ε + q * ε * x := by ring
+    rw [div_lt_iff₀ h1x, hexp2]
+    linarith
+  rw [abs_of_neg hneg, hexp]
+  exact hkey
+
+/-- ★ The exact perturbation identity (legs): perturbing the leg count `r`
+by a relative `ε` rescales `b` through the SHARE of the `r`-part in the
+cycle path:
+`b(r(1+ε),c) = b(r,c)/(1 + ε·2πr/(2πr+√3c))`. -/
+theorem bFamily_perturb_r (r c ε : ℝ) (hr : 0 < r) (hc : 0 < c) (hε : 0 < ε) :
+    bFamily (r * (1 + ε)) c
+      = bFamily r c
+          / (1 + ε * (2 * Real.pi * r) / (2 * Real.pi * r + Real.sqrt 3 * c)) := by
+  have hD : (0:ℝ) < 2 * Real.pi * r + Real.sqrt 3 * c := by positivity
+  have h1 : (0:ℝ)
+      < 1 + ε * (2 * Real.pi * r) / (2 * Real.pi * r + Real.sqrt 3 * c) := by
+    positivity
+  unfold bFamily
+  field_simp
+  ring
+
+/-- The exact perturbation identity (crossings): same statement for the
+crossing count `c`, through the share of the `√3·c`-part in the path. -/
+theorem bFamily_perturb_c (r c ε : ℝ) (hr : 0 < r) (hc : 0 < c) (hε : 0 < ε) :
+    bFamily r (c * (1 + ε))
+      = bFamily r c
+          / (1 + ε * (Real.sqrt 3 * c) / (2 * Real.pi * r + Real.sqrt 3 * c)) := by
+  have hD : (0:ℝ) < 2 * Real.pi * r + Real.sqrt 3 * c := by positivity
+  have h1 : (0:ℝ)
+      < 1 + ε * (Real.sqrt 3 * c) / (2 * Real.pi * r + Real.sqrt 3 * c) := by
+    positivity
+  unfold bFamily
+  field_simp
+  ring
+
+/-- ★ STABILITY (legs): the relative change of `b` under a relative
+perturbation of the leg count is strictly LESS than the relative
+perturbation itself — the share `2πr/(2πr+√3c) < 1` damps the noise. At the
+base point the share is `4π/(4π+2√3) = 0.784`: a 1 % error in `r` moves `b`
+by at most 0.784 %. The constant is a contraction of its geometry —
+parameter noise is damped, never amplified. -/
+theorem bFamily_stability_r (r c ε : ℝ) (hr : 0 < r) (hc : 0 < c) (hε : 0 < ε) :
+    |bFamily (r * (1 + ε)) c - bFamily r c| < bFamily r c * ε := by
+  have hD : (0:ℝ) < 2 * Real.pi * r + Real.sqrt 3 * c := by positivity
+  have hs3c : (0:ℝ) < Real.sqrt 3 * c := by positivity
+  have h1 : (2 * Real.pi * r) / (2 * Real.pi * r + Real.sqrt 3 * c) < 1 := by
+    rw [div_lt_one hD]
+    linarith
+  have hx_lt : ε * (2 * Real.pi * r) / (2 * Real.pi * r + Real.sqrt 3 * c) < ε := by
+    rw [mul_div_assoc]
+    simpa using mul_lt_mul_of_pos_left h1 hε
+  rw [bFamily_perturb_r r c ε hr hc hε]
+  exact abs_rescale_lt (bFamily_pos hr hc) (by positivity) hx_lt
+
+/-- ★ STABILITY (crossings): same damping for the crossing count — the
+share `√3c/(2πr+√3c) < 1` is `0.216` at the base point: a 1 % error in `c`
+moves `b` by at most 0.216 %. -/
+theorem bFamily_stability_c (r c ε : ℝ) (hr : 0 < r) (hc : 0 < c) (hε : 0 < ε) :
+    |bFamily r (c * (1 + ε)) - bFamily r c| < bFamily r c * ε := by
+  have hD : (0:ℝ) < 2 * Real.pi * r + Real.sqrt 3 * c := by positivity
+  have hπr : (0:ℝ) < 2 * Real.pi * r := by positivity
+  have h1 : (Real.sqrt 3 * c) / (2 * Real.pi * r + Real.sqrt 3 * c) < 1 := by
+    rw [div_lt_one hD]
+    linarith
+  have hx_lt : ε * (Real.sqrt 3 * c) / (2 * Real.pi * r + Real.sqrt 3 * c) < ε := by
+    rw [mul_div_assoc]
+    simpa using mul_lt_mul_of_pos_left h1 hε
+  rw [bFamily_perturb_c r c ε hr hc hε]
+  exact abs_rescale_lt (bFamily_pos hr hc) (by positivity) hx_lt
+
+/-- Boundedness of the mix: for weights `w ∈ [0,1]` the two-topology
+effective value stays between the two family members — a mix can never
+leave the family span. -/
+theorem mix_in_bounds {b1 b2 w : ℝ} (h12 : b1 ≤ b2) (hw0 : 0 ≤ w) (hw1 : w ≤ 1) :
+    b1 ≤ w * b1 + (1 - w) * b2 ∧ w * b1 + (1 - w) * b2 ≤ b2 := by
+  constructor
+  · have h : w * b1 + (1 - w) * b2 - b1 = (1 - w) * (b2 - b1) := by ring
+    have h2 : 0 ≤ (1 - w) * (b2 - b1) := mul_nonneg (by linarith) (by linarith)
+    linarith
+  · have h : b2 - (w * b1 + (1 - w) * b2) = w * (b2 - b1) := by ring
+    have h2 : 0 ≤ w * (b2 - b1) := mul_nonneg (by linarith) (by linarith)
+    linarith
+
+/-- ★ The published topology mix (0.7, 0.2, 0.1) over {(2,2),(3,3),(1,1)}
+is an EXACT rational multiple of the base constant: `(31/30)·b(2,2)` — the
+deviation `+1/30 = +3.33 %` is a determined rational function of the
+weights, not a scatter. -/
+theorem mix1_eq_31_30 :
+    (7:ℝ) / 10 * bFamily 2 2 + (2:ℝ) / 10 * bFamily 3 3 + (1:ℝ) / 10 * bFamily 1 1
+      = (31:ℝ) / 30 * bFamily 2 2 := by
+  have h22 : bFamily 2 2 = bFamily 1 1 / 2 := bFamily_harmonic (by norm_num)
+  have h33 : bFamily 3 3 = bFamily 1 1 / 3 := bFamily_harmonic (by norm_num)
+  rw [h22, h33]
+  field_simp
+  ring
+
+/-- ★ The published topology mix (0.4, 0.4, 0.2) is `(16/15)·b(2,2)` — the
+deviation `+1/15 = +6.67 %` is exact, same mechanism. -/
+theorem mix2_eq_16_15 :
+    (4:ℝ) / 10 * bFamily 2 2 + (4:ℝ) / 10 * bFamily 3 3 + (2:ℝ) / 10 * bFamily 1 1
+      = (16:ℝ) / 15 * bFamily 2 2 := by
+  have h22 : bFamily 2 2 = bFamily 1 1 / 2 := bFamily_harmonic (by norm_num)
+  have h33 : bFamily 3 3 = bFamily 1 1 / 3 := bFamily_harmonic (by norm_num)
+  rw [h22, h33]
+  field_simp
+  ring
+
+/-- The published mixes stay inside the family span:
+`b(3,3) ≤ mix ≤ b(1,1)` for both. -/
+theorem mix1_in_family_bounds :
+    bFamily 3 3 ≤ (7:ℝ) / 10 * bFamily 2 2 + (2:ℝ) / 10 * bFamily 3 3
+        + (1:ℝ) / 10 * bFamily 1 1
+      ∧ (7:ℝ) / 10 * bFamily 2 2 + (2:ℝ) / 10 * bFamily 3 3
+          + (1:ℝ) / 10 * bFamily 1 1 ≤ bFamily 1 1 := by
+  have h22 : bFamily 2 2 = bFamily 1 1 / 2 := bFamily_harmonic (by norm_num)
+  have h33 : bFamily 3 3 = bFamily 1 1 / 3 := bFamily_harmonic (by norm_num)
+  have hpos : (0:ℝ) < bFamily 1 1 := bFamily_pos (by norm_num) (by norm_num)
+  rw [h22, h33]
+  constructor <;> linarith
+
+/-- The single constant is the pure case: weight 1 on (2,2) returns exactly
+the repository constant — the family adds resolution, not ambiguity. -/
+theorem mix_pure_two_two :
+    (0:ℝ) * bFamily 3 3 + 0 * bFamily 1 1 + 1 * bFamily 2 2 = bFamily 2 2 := by
+  ring
+
+/-! ## 6. Status register: what is and is not proved here -/
 
 /-!
 **Exact (proved above).** The cube-roots identity `ω²+ω+1 = 0`; the zero net
@@ -457,21 +704,39 @@ and, in the drift reading, does not brake); the two-chord displacement
 `−√3R/2`; the purely vertical middle chord `ω²−ω = −√3·i·R`; the two-chord
 and vertical drift ratios `√3·b` and `(√3/2)·b` as exact shares of the cycle
 path; the pairwise distinctness of the three competing drift readings T1/T2/T3;
+**the probe invariance of the readings** — T2/T1 = √3, T3/T1 = √3/2 exactly
+with `b` recovered from every probe (`probe_invariance`): the three readings
+are three PROBES of one constant, not three constants;
 the derived chain exponent `α = 1/(2+√3/π)` with the exact bounds
 `1/3 < α < 2/5`; the strict decay of the chain factor `cos^{αN}θ_b` in N
 (`< 1` for N ≥ 1) against the N-independence of the parallel mean; the
 bridge conversion `ε = w³/(C_K^{3/2}k²)`; the exact round-trip of the
 reviewer's normalization `c_Γ = (2π)^{5/3}√C_K`; the Biot–Savart side
-coupling `Γ/(2πd)` with its halving linearity marker.
+coupling `Γ/(2πd)` with its halving linearity marker;
+**the uniqueness and stability of the family value** — equal value iff equal
+cycle path (`bFamily_eq_iff_path_eq`), the harmonic equal-leg subfamily
+`b(n,n) = b(1,1)/n` with the (2,2) member equal to the repository constant
+(`bFamily_two_two_eq_bCorrection`) and pairwise-distinct equal-leg values;
+the exact perturbation identity (`bFamily_perturb_r/_c`) with the damping
+bound — the relative change of `b` is strictly less than the relative change
+of the input (`bFamily_stability_r/_c`, shares 0.784 / 0.216 at the base
+point); the boundedness of topology mixes (`mix_in_bounds`) and the EXACT
+mix deviations `+1/30` and `+1/15` (`mix1_eq_31_30`, `mix2_eq_16_15`) with
+the pure (2,2) case returning the constant (`mix_pure_two_two`).
 
 **Registered (physics, NOT formalized here).** The vortical-carrier scope
 (breaking-wave barrel, Langmuir cells); the pre-registered chain test
 `C_S/C_S,Lilly = cos^{αN}θ_b` with `N = L_coh/d` measured independently (P5);
 the drift-ratio measurement separating T1 = 0.0624, T2 = 0.108, T3 = 0.054
-(P6) with its caveats (perturbed trunk required — stationary-triad orbits
+(P6) — the measurement selects the displacement CHANNEL, the exact probe
+ratios √3 and √3/2 of `probe_invariance` serve as internal consistency
+checks, a violation refutes the chord algebra and not the value of `b` —
+with its caveats (perturbed trunk required — stationary-triad orbits
 are closed in the co-rotating frame; the drift belongs to the tracer orbit
 centre, not to the rigid triad of `LagrangeScrew.lean`); the topology-mix
-signature `b_eff(flow) = Σ w_j·b(r_j,c_j)` (P7); the OPEN convention item O1
+signature `b_eff(flow) = Σ w_j·b(r_j,c_j)` (P7; per the exact mixes the
+deviations +1/30 and +1/15 are determined predictions, and the pure (2,2)
+case is the repository constant); the OPEN convention item O1
 for `c_Γ` as a measured dimensionless circulation (the bare triad benchmark
 `w/(Γ_tot k_a²) = 1/(8π³)` does not match `(2π)^{5/3}√C_K` under that
 reading); the OPEN placement question (H-CK vs H-CS) with its discriminator

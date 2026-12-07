@@ -1,6 +1,6 @@
 <!-- nsb-brand:v1 -->
 <p align="center">
-  <img src="../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
+  <img src="assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
 
 <div align="center">
@@ -23,7 +23,7 @@ deterministic, two-language numerical theory.
 ![julia](https://img.shields.io/badge/julia-1.10-9558B2?style=flat-square&logo=julia)
 ![deps](https://img.shields.io/badge/dependencies-numpy%20%2B%20matplotlib-blue?style=flat-square)
 ![determinism](https://img.shields.io/badge/deterministic-seed%2020260103-8b8881?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+[![license](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)](../LICENSE.md)
 ![lab](https://img.shields.io/badge/lab%20monitor-v2.2.0-d5c080?style=flat-square)
 
 **PDF + DOCX monographs in Russian and English** · 13 publication-grade
@@ -50,7 +50,7 @@ Navier–Stokes b-Lab audit (v2.2.0).
 ## 🧭 The idea in one minute
 
 <p align="center">
-  <img src="../assets/brand/chaos_order_animated.svg" alt="chaotic streamlines stabilizing into ordered vortex rings" width="100%"/>
+  <img src="assets/brand/chaos_order_animated.svg" alt="chaotic streamlines stabilizing into ordered vortex rings" width="100%"/>
 </p>
 
 The [b-Lab](https://github.com/wild8highlander/navier-stokes-b) defines the
@@ -77,17 +77,17 @@ This repository **proves the mechanism and measures the constant**:
 |---|---|---|
 | Where does the correction «live»? | On **vorticity**, not on volume as such: the kick injects `div(R_b u) = +sin θ_b·(n_b·ω) + (1−cos θ_b)·(n_b·∇)(n_b·u)` — an **exact** identity | Exp H: pointwise regression **R² = 1.00000000** on 5 states |
 | What is «one correction»? | The flux of one kick, **Q_b = θ_b·B**, where **B = ∫\|n_b·ω\|dV** is the *b-charge* — the vorticity-weighted («rotating») volume | Exp T, A, H |
-| **Which volume is one correction?** | At unit vorticity: **V₁ = 4π + 2√3 ≈ 16.02** code units = **6.46% of the periodic box**. In real water: **V = 2/ω_ref** — from millilitres (tea) to thousands of m³ (a hurricane eyewall) | Exp C, F, J |
+| **Which volume is one correction?** | At unit vorticity: **V₁ = 4π + 2√3 ≈ 16.03** code units = **6.46% of the periodic box**. In real water the volume carries a CHARGE: **W = 2𝔅/ω_ref** (per unit b-charge that is 2/ω_ref — a time), or dimension-free **V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}** — from millilitres (tea) to thousands of m³ (a hurricane eyewall); see §6.5 of the research note (dimensional audit, 2026-12-07) | Exp C, F, J |
 | Do merged vortices add corrections? | **Yes** — the b-charge is additive in N (R² = 0.99999) | Exp A |
 | When do corrections cancel? | **Anti-parallel** merging annihilates the charge 2 → 0; co-rotating merging keeps it | Exp D, K |
-| Does it hold in dynamics? | Yes: Hou–Luo dipole keeps **28.8%** of B while the identical co-rotating pair keeps **63.0%** over the same horizon; the 2-D monitor equals the exact theory **1.230112** to six digits at every sample time | Exp K |
+| Does it hold in dynamics? | Yes: Hou–Luo dipole keeps **28.8%** of B while the identical co-rotating pair keeps **63.0%** over the same horizon; the 2-D monitor equals the exact theory **1.230116** (m_abs = b/(θ_b·√0.66) = 1.2301157) to six digits at every sample time | Exp K |
 
 ---
 
 ## 🧪 Twelve experiments — all PASS
 
 <p align="center">
-  <img src="../assets/charts/chart_scoreboard.png" alt="scoreboard" width="100%"/>
+  <img src="assets/charts/chart_scoreboard.png" alt="scoreboard" width="100%"/>
 </p>
 
 | # | Exp | Verifies | Key result | Status |
@@ -99,7 +99,7 @@ This repository **proves the mechanism and measures the constant**:
 | 5 | **D** | merging vs annihilation | co-pair additive; anti-pair 2 → 0 | ✅ |
 | 6 | **E** | free decay of 8 rings | B(T)/B(0) = 0.983 over T = 2.0 | ✅ |
 | 7 | **G** | composition on SO(3) | Θ = N·θ_b aligned; Θ_rms = √N·θ_b random (MC) | ✅ |
-| 8 | **F** | Kolmogorov bridge to water | η = 8.4 µm … 22 mm; V₁ = 2.5·10⁻¹² … 4.6·10⁻¹⁴ m³ | ✅ |
+| 8 | **F** | Kolmogorov bridge to water | η = 10 µm … 84 µm; V₁ = 4.2·10⁻¹⁵ … 2.5·10⁻¹² m³ (min at the tap pipe) | ✅ |
 | 9 | **H** | **cross channels** (velocity vs vorticity) | exact identity R² = 1.00000000; \|m − sin θ/θ\| ≤ tan(θ/2)·D(u) — inside everywhere | ✅ |
 | 10 | **I** | resolution convergence n = 32→96 | err(B): 13.1% → 0.20% monotone; err(Q_pred) ≤ 0.014% | ✅ |
 | 11 | **J** | volume anchors & grid invariance | b-charge = **projected** tube volume (≤ 0.002%); n48/n64 invariance 0.13% | ✅ |

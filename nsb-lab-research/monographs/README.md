@@ -48,18 +48,24 @@ b  = 0.06238119412102824        θ_b = 3.5765°
 V₁ = 4π + 2√3 ≈ 16.02  (6.4626% of the box)
 B(Taylor–Green) = 118.638640    monitor = 0.999688
 exact identity regression:  R² = 1.00000000  (5 states)
-2-D dynamic monitor: 1.230112 (theory) = 1.230116 (measured)
+2-D dynamic monitor: 1.2301157 (theory) = 1.230116 (measured, 6 digits)
 Hou–Luo: dipole keeps 28.78% of B, co-rotating pair 62.96%
 12/12 experiments PASS · seed 20260103 · Python + Julia
 ```
 
 ## Rebuild
 
-```bash
-python3 scripts/generate_monograph.py --lang both   # PDF + DOCX, RU + EN
-```
+The monographs are **pinned artifacts**; the generator script
+(`generate_monograph.py` — ReportLab body + html2poster cover + python-docx,
+driven by `mono_<lang>_*.py` content modules) was removed with the legacy
+copies on 2026-12-07 and is preserved in the repository history (tag
+`legacy-copies-2026-12-07`, commit a947d49). Restoring it **from the data**
+(the `summary*.json` ledger + the constants registry) is item 13 of the
+December-2026 review; until then the pinned PDF/DOCX above are the
+authoritative copies. The numeric layer they quote is re-verifiable by:
 
-The generator lives in the parent project's `scripts/` archive; it renders
-the PDF body with ReportLab (TocDocTemplate + multiBuild), the cover with
-the validated html2poster pipeline, and the DOCX with python-docx — all from
-the two content modules `mono_<lang>_a.py` / `mono_<lang>_b.py`.
+```bash
+python3 research/b_volume_experiment.py --lang en --outdir /tmp/out_en   # base T-F
+python3 research/b_volume_extension.py  --lang en --outdir /tmp/out_ext  # H/I/J/K + S_sign
+python3 research/b_volume_check.jl                                      # Julia mirror
+```

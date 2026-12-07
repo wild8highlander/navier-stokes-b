@@ -99,6 +99,24 @@ jobs:
       - name: Lab unit tests
         run: python -m pytest research_lab/tests -q
 
+  research-golden:
+    name: Research golden (T–K re-run + Julia mirror)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
+      - name: Install numpy (the research suite is numpy + matplotlib)
+        run: pip install numpy matplotlib
+      - name: S14 — re-execute T–K and golden-compare against summary*.json
+        run: python verification/pipeline/steps/research_golden.py
+      - name: S15 — the Julia mirror (mandatory: Julia is installed above)
+        run: python verification/pipeline/steps/research_julia.py
+
   docs-hygiene:
     name: Docs hygiene (README gates)
     runs-on: ubuntu-24.04

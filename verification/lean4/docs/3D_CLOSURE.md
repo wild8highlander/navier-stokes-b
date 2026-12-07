@@ -1,5 +1,10 @@
 # 3D_CLOSURE.md — how the marked gap was closed
 
+> **Scope precision (2026-12-07, the December review item 12):** «closed»
+> means the constructed family — the braked screw wave with its forced
+> parameters. The global-regularity question for **arbitrary data** stays
+> open; see the boundary table in §7.
+
 > **Navigation:** [lean4](../README.md) › [docs](README.md) › **3D_CLOSURE.md**
 
 This document tells the mathematical story of the 3D program: the gap
@@ -201,18 +206,32 @@ parameters** (drift from the triad, decay from viscosity), its uniform
 vorticity integrability, its reproduction by the discrete braking
 protocol, and the weak-formulation machinery around it.
 
+**The boundary table** (December-2026 review item 12 — read this before
+quoting the closure anywhere):
+
+| Statement | Status | Where |
+|---|---|---|
+| The braked screw wave `A(t)·sin k(z−Ut)` … is a **global smooth solution of the full pointwise 3D Navier–Stokes system** at `γ = νk²` | **PROVED in Lean** (`Weak3D.braked_screw_wave_sol`) | §6 |
+| Any wave-type solution of the full 3D NS **cannot choose its decay rate** — viscosity forces `γ = νk²` | **PROVED in Lean** (`Weak3D.forced_decay_rate`) | §6 |
+| The Lagrange screw: rigid geometry, frequency forcing `ω = ω_L`, axial speed `U = p·ω_L`, screw period | **PROVED in Lean** (`LagrangeScrew.*`) | §4 |
+| Uniform vorticity integrability `∫₀ᵀω ≤ kA₀/γ` along the family | **PROVED in Lean** (`Weak3D.wave_vorticity_bkm_bound`) | §6 |
+| The weak-formulation machinery (box measures, Fubini, integration by parts) | **PROVED in Lean** (`Weak3D` distributional layer) | §6 |
+| `HypothesisExpDecay` — exponential decay of the vorticity envelope | **an ARGUMENT, not an axiom** (`Bridge3D.HypothesisExpDecay`): proved for the braking-modulated Lagrange-screw envelope (`∫₀ᵀω ≤ ω_L/γ`), passed as an argument everywhere else — **NOT proved for arbitrary data** | §1, `Bridge3D.lean` |
+| Global regularity of the 3D Navier–Stokes equations **for arbitrary (large) data** | **NOT PROVED — OPEN** (the Millennium question; no private construction decides it) | this section |
+| That turbulent cascades physically realize the triad-screw mechanism | **HYPOTHESIS** (the program's physical claim; the P5–P6 measurement layer tests it, nothing more) | Paper 2–3 |
+
 What remains open — and is marked as such, unchanged: the Millennium
 question of global regularity for **arbitrary data**. No private
 construction can decide that question, and this repository does not
 claim to. The closure replaces the previously marked gap ("triad ⇒
-full 3D equations") with a proved chain; the physical generality
-question keeps its honest "open" label.
+full 3D equations") with a proved chain — **for the constructed family**; the
+physical generality question keeps its honest "open" label.
 
 ## 8. How to re-verify all of this in one minute
 
 ```bash
 cd verification/lean4
-lake build                              # 13 modules, 272 theorems, 0 sorry
-lake env lean Tests/AxiomAudit.lean     # 85 axiom prints, all clean
+lake build                              # 15 modules, 350 theorems, 0 sorry
+lake env lean Tests/AxiomAudit.lean     # 128 axiom prints, all clean
 python3 ../../verification/tests/test_lean_core.py   # static + dynamic audit
 ```

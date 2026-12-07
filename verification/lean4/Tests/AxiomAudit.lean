@@ -3,6 +3,7 @@ import Soliton
 import BrakingForm
 import CaptureCycle
 import WaveCoupling
+import FluxIdentity
 import ProofChain
 import KleinQuartic
 import InfiniteTime
@@ -61,6 +62,32 @@ import Weak3D
 #print axioms WaveCoupling.parallel_independent_of_N
 #print axioms WaveCoupling.cGamma_roundtrip
 #print axioms WaveCoupling.bioSavart_halving
+
+-- WaveCoupling §5 (one b): probe-invariance, family uniqueness, stability
+#print axioms WaveCoupling.probe_invariance
+#print axioms WaveCoupling.bFamily_eq_iff_path_eq
+#print axioms WaveCoupling.bFamily_harmonic
+#print axioms WaveCoupling.bFamily_two_two_eq_bCorrection
+#print axioms WaveCoupling.bFamily_equal_legs_distinct
+#print axioms WaveCoupling.bFamily_perturb_r
+#print axioms WaveCoupling.bFamily_perturb_c
+#print axioms WaveCoupling.bFamily_stability_r
+#print axioms WaveCoupling.bFamily_stability_c
+#print axioms WaveCoupling.mix_in_bounds
+#print axioms WaveCoupling.mix1_eq_31_30
+#print axioms WaveCoupling.mix2_eq_16_15
+
+-- FluxIdentity (FluxIdentity.lean): the exact flux identity of the b-kick,
+-- the Jacobian-level algebra of experiment H and the monitor bound
+#print axioms FluxIdentity.trace_cross_mul
+#print axioms FluxIdentity.trace_crossSq_mul
+#print axioms FluxIdentity.flux_identity
+#print axioms FluxIdentity.flux_identity_research
+#print axioms FluxIdentity.flux_identity_Rb
+#print axioms FluxIdentity.one_minus_cos_eq_tan_half_mul_sin
+#print axioms FluxIdentity.monitor_bound
+#print axioms FluxIdentity.theta_b_coef
+#print axioms FluxIdentity.flux_monitor_bound_b
 
 #print axioms Braking2D.vort_brakingIter
 #print axioms Braking2D.vort_brakingIter_superpos

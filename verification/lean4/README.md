@@ -10,11 +10,11 @@
 [![Toolchain](https://img.shields.io/badge/Lean-v4.14.0-blue?style=flat-square&logo=leanlang)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.14.0-1C6E8C?style=flat-square)](https://github.com/leanprover-community/mathlib)
 [![Modules](https://img.shields.io/badge/NsbCore-12_modules-2B579A?style=flat-square)](#module-census)
-[![Theorems](https://img.shields.io/badge/325_theorems-2EA043?style=flat-square)](#module-census)
+[![Theorems](https://img.shields.io/badge/350_theorems-2EA043?style=flat-square)](#module-census)
 [![sorry](https://img.shields.io/badge/sorry-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![admit](https://img.shields.io/badge/admit-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![Project axioms](https://img.shields.io/badge/project_axioms-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
-[![AxiomAudit](https://img.shields.io/badge/axiom_prints-107-FF8C00?style=flat-square)](#the-trust-base-mechanically)
+[![AxiomAudit](https://img.shields.io/badge/axiom_prints-128-FF8C00?style=flat-square)](#the-trust-base-mechanically)
 [![Trust base](https://img.shields.io/badge/axioms-propext_·_Quot.sound_·_Classical.choice-9B59B6?style=flat-square)](#the-trust-base-mechanically)
 [![Demos](https://img.shields.io/badge/Python_demos-7_verified-00B4D8?style=flat-square)](demos/README.md)
 [![Assets](https://img.shields.io/badge/figures-22_generated-E63946?style=flat-square)](assets/README.md)
@@ -23,10 +23,10 @@
 Lean 4 is the formal tier of the verification framework: the structural
 facts behind the b-correction program are stated as named theorems and
 machine-checked against Mathlib. The package `NsbCore` (defined in
-[`lakefile.lean`](lakefile.lean)) is **fourteen modules** carrying
-**325 kernel-checked theorems** (6113 lines of Lean); the trust base is
+[`lakefile.lean`](lakefile.lean)) is **fifteen modules** carrying
+**350 kernel-checked theorems** (6622 lines of Lean); the trust base is
 honest and enumerable — there are **no `sorry`s, no `admit`s and no
-project axioms** anywhere in the core, and the axiom dependencies of 107
+project axioms** anywhere in the core, and the axiom dependencies of 128
 central theorems are printed in
 [`Tests/AxiomAudit.lean`](Tests/AxiomAudit.lean) so a reviewer can see
 the full dependency set (only `propext`, `Quot.sound`,
@@ -38,7 +38,7 @@ were removed on 2026-11-07, together with the theorems that depended on
 them. What remains is exactly what the kernel checked.
 
 <p align="center"><b>
-<span title="verified">■</span> 325 theorems · 14 modules · 0 gaps · 107 axiom prints · 7 numeric replays · 22 figures
+<span title="verified">■</span> 350 theorems · 15 modules · 0 gaps · 128 axiom prints · 7 numeric replays · 22 figures
 </b></p>
 
 ---
@@ -156,9 +156,9 @@ sequenceDiagram
   participant K as Lean kernel
   participant A as AxiomAudit.lean
   M->>L: lake env lean Tests/AxiomAudit.lean
-  L->>K: elaborate 107 #print axioms commands
+  L->>K: elaborate 128 #print axioms commands
   K->>L: "'thm' depends on axioms: [...]"
-  L->>M: stdout (107 dependency lines)
+  L->>M: stdout (128 dependency lines)
   M->>M: parse, compare with allowed set
   Note over M: {propext, Quot.sound,<br/>Classical.choice, Lean.ofReduceBool}
   alt any foreign axiom
@@ -173,8 +173,8 @@ sequenceDiagram
 | Command | Cost | Returns | Automates |
 |---|---|---|---|
 | `lake build` | minutes (first run: Mathlib cache) | `Build completed successfully.` — all 12 modules + `Main` | kernel |
-| `lake env lean Tests/AxiomAudit.lean` | ~1 min | 107 axiom-dependency lines | trust base |
-| `lake exe check` | seconds | module banner + `Total formal theorems: 325` | counter |
+| `lake env lean Tests/AxiomAudit.lean` | ~1 min | 128 axiom-dependency lines | trust base |
+| `lake exe check` | seconds | module banner + `Total formal theorems: 350` | counter |
 | `make audit` (no toolchain) | seconds | static recount: theorem counts, imports, no-sorry | structure |
 | `python -m pytest verification/tests/ -v` | seconds–minutes | 13 PASS | everything above |
 | `make verify-repo` | minutes | groups A–E `[PASS]`, JSON verdict | the whole tree |
@@ -191,7 +191,7 @@ cd navier-stokes-b/verification/lean4
 # 2. type-check every module (first run fetches the Mathlib cache)
 lake build
 
-# 3. print the trust base — the axiom dependencies of 107 central theorems
+# 3. print the trust base — the axiom dependencies of 128 central theorems
 lake env lean Tests/AxiomAudit.lean
 
 # 4. the runtime banner + the theorem counter the tests re-derive
@@ -485,7 +485,7 @@ A fragment of the actual audit output:
 'growth_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'braked_screw_wave_sol' depends on axioms: [propext, Classical.choice, Quot.sound]
 'triad_bkm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-...107 lines total, zero foreign axioms...
+...128 lines total, zero foreign axioms...
 ```
 
 The check runs automatically inside
@@ -510,7 +510,8 @@ number the audit tool re-derives and [`Main.lean`](Main.lean) prints:
 | [`Basic.lean` (S1)](Basic.lean) | 22 | 227 | 11 | `0.062 < b < 0.063`, `sin θ_b = b`, and the Rodrigues rotation algebra: `R_b` orthogonal, `det R_b = 1`, norm-preserving |
 | [`BrakingForm.lean`](BrakingForm.lean) | 47 | 659 | 59 | three namespaces: **`Braking2D`** — braking on Leray modes (div-free step, iterated superposition, energy bounds, the BKM factor); **`Protocol`** — the ODE form and the `γ_eff` limit theorems; **`VortexTube`** — tube identities, `sin θ_b` equals the Kirchhoff value |
 | [`CaptureCycle.lean`](CaptureCycle.lean) | 48 | 770 | 47 | ★ the capture-cycle derivation of b (Paper 2): path `2πR+√3R+2πR+√3R = (4π+2√3)R` and the braking share `b = R/P` for every radius (scale invariance); the topology table `b(r,c) = 1/(2πr+√3c)` with the uniqueness of the minimal cycle (2,2) via `Irrational (π²)`, Legendre 1794; `cos θ_b = √(1−b²)`, `γ_step = −½ln(1−b²)`, `T_cyc = (2+√3/π)T`, the decay law `Ω_n = Ω₀cosⁿθ_b`, the closed forms `ε_b/ε = cos³θ_b` and `k*_b/k* = (1−b²)^{3/8}`, `k*_b·η_b = k*·η`, the complex-plane section (§8) |
-| [`WaveCoupling.lean`](WaveCoupling.lean) | 28 | 481 | 39 | ★ the Paper-3 module (the December-2026 second review): the chord algebra of the triad on the orbit circle — `1+ω+ω²=0` and the three consecutive chords telescope to zero (a (3,3) cycle has no orbit-centre drift, hence no braking), the two-chord displacement `R(ω²−1)` with modulus exactly `√3·R` and the purely vertical middle chord `−√3·i·R`; the three competing drift readings T1 `b` / T2 `√3·b` / T3 `(√3/2)·b`, pairwise distinct; the DERIVED chain exponent `α = 1/(2+√3/π)` with exact bounds `1/3 < α < 2/5`, the chain factor `cos^{αN}θ_b` strictly decaying in N against the N-independent parallel mean; the coupling algebra `ε = w³/(C_K^{3/2}k²)`, the exact round-trip `c_Γ = (2π)^{5/3}√C_K`, and the Biot–Savart side coupling `Γ/(2πd)` |
+| [`WaveCoupling.lean`](WaveCoupling.lean) | 44 | 746 | 56 |
+| [`FluxIdentity.lean`](FluxIdentity.lean) | 9 | 244 | 11 | ★ the flux identity of the b-kick (the research layer, experiment H): the exact Jacobian-level identity `div(R(θ,n)u) = cosθ·div u + (1−cosθ)(n·∇)(n·u) − sinθ(n·ω)` for the linear field `u = A•x`, both sign conventions (the research matrix `−sin[n]×` carries `+sinθ(n·ω)`, the core's `R_b` carries `−`, the monitor is sign-insensitive), the exact half-angle identity `1−cosθ = tan(θ/2)·sinθ`, and the monitor bound `|m − sinθ/θ| ≤ tan(θ/2)·D(u)` | ★ the Paper-3 module (the December-2026 second review): the chord algebra of the triad on the orbit circle — `1+ω+ω²=0` and the three consecutive chords telescope to zero (a (3,3) cycle has no orbit-centre drift, hence no braking), the two-chord displacement `R(ω²−1)` with modulus exactly `√3·R` and the purely vertical middle chord `−√3·i·R`; the three competing drift readings T1 `b` / T2 `√3·b` / T3 `(√3/2)·b`, pairwise distinct; the DERIVED chain exponent `α = 1/(2+√3/π)` with exact bounds `1/3 < α < 2/5`, the chain factor `cos^{αN}θ_b` strictly decaying in N against the N-independent parallel mean; the coupling algebra `ε = w³/(C_K^{3/2}k²)`, the exact round-trip `c_Γ = (2π)^{5/3}√C_K`, and the Biot–Savart side coupling `Γ/(2πd)`; §5 one-b stability — `probe_invariance` (T2/T1 = √3, T3/T1 = √3/2, b recovered from every probe), the family `b(r,c)` unique per topology with the harmonic equal legs `b(n,n) = b(1,1)/n`, the (2,2) member equal to the repository constant, geometry noise damped by the path shares (0.784/0.216), the mixes bounded with exact deviations `+1/30` and `+1/15` |
 | [`ProofChain.lean` (S2)](ProofChain.lean) | 6 | 62 | 0 | `α = √168/(2π)`, `L_min = 2π/√168 = 1/α`, `γ = α·b·L_min = b`, analytic bounds `2 < α < 2.1`, `L_min < 1` |
 | [`Soliton.lean` (S4)](Soliton.lean) | 20 | 303 | 25 | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)`: full machine-checked proof that it solves `u_t + 6u·u_x + u_xxx = 0`; the Miura map remains open, stated openly |
 | [`KleinQuartic.lean` (S5)](KleinQuartic.lean) | 5 | 60 | 5 | the Klein polynomial `x³y + y³z + z³x`, box-counting dimension `ln 168/ln 7`, and `klein_bridge_implies_nse_regularity` |
@@ -521,11 +522,11 @@ number the audit tool re-derives and [`Main.lean`](Main.lean) prints:
 | [`Stability3D.lean`](Stability3D.lean) | 15 | 377 | 27 | the proved Thomson table (translations `±3i` ×2, phase `0`, size→`−6·phase`, shape `±3i`); ★ bifurcation detector at `(1,1,−1)`: `±√3`, exact identity `\|m(t)\|² = 12e^{2√3t}` |
 | [`Weak3D.lean` (S8)](Weak3D.lean) | 56 | 951 | 63 | ★ **the closure**: full pointwise 3D Navier–Stokes (`NSSol3D`); the braked screw wave is a smooth global solution; decay forced `γ = νk²`; drift forced `U = p·ω_L`; uniform vorticity integrability; weak-formulation machinery |
 
-| **Total** | **325** | **6113** | **375** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 325` |
+| **Total** | **350** | **6622** | **403** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 350` |
 
 Auxiliary files: [`Main.lean`](Main.lean) (the `check` executable — prints
 the module list and the theorem count, a count the pytest suite re-derives
-from the sources), [`Tests/AxiomAudit.lean`](Tests/AxiomAudit.lean) (107
+from the sources), [`Tests/AxiomAudit.lean`](Tests/AxiomAudit.lean) (128
 axiom prints), and
 [`braking_symbolic_check.py`](braking_symbolic_check.py), a stdlib-only
 symbolic spot-check of the braking-form algebra.
@@ -817,10 +818,52 @@ theorem bioSavart_halving {G d : ℝ} (hd : d ≠ 0) :
 ```
 
 
-**Proof engine.** `simp`/`ring` over the complex parts, `linear_combination` with `Real.mul_self_sqrt`/`sq_sqrt` for the √3 identities, `field_simp` + `linarith` for the ratio bounds — the same house style as `CaptureCycle`.
+**§5 — one b: probe-invariance, uniqueness, stability** — the December-2026
+question "is b one stable value, not several different ones?" at the exact layer:
+
+```lean
+theorem probe_invariance :
+    driftTangency = driftChordSum / Real.sqrt 3
+      ∧ driftTangency = driftVertical / (Real.sqrt 3 / 2)
+      ∧ driftChordSum / driftTangency = Real.sqrt 3
+      ∧ driftVertical / driftTangency = Real.sqrt 3 / 2
+```
+
+The three competing readings T1/T2/T3 are three PROBES of one constant —
+each is the same `b` times an exact known factor (the part of the
+displacement the measurement reads); a probe ratio violating `√3` or `√3/2`
+refutes the chord algebra, not the value of b. On the family side:
+
+```lean
+theorem bFamily_eq_iff_path_eq ...    -- equal value ↔ equal cycle path
+theorem bFamily_harmonic ... : bFamily n n = bFamily 1 1 / n
+theorem bFamily_two_two_eq_bCorrection : bFamily 2 2 = bCorrection
+theorem bFamily_stability_r ... :
+    |bFamily (r * (1 + ε)) c - bFamily r c| < bFamily r c * ε
+theorem mix1_eq_31_30 : (7:ℝ)/10 * bFamily 2 2 + (2:ℝ)/10 * bFamily 3 3
+    + (1:ℝ)/10 * bFamily 1 1 = (31:ℝ)/30 * bFamily 2 2
+theorem mix2_eq_16_15 : ... = (16:ℝ)/15 * bFamily 2 2
+```
+
+`bFamily_eq_iff_path_eq` — the value determines the cycle path and vice
+versa (each topology holds exactly one value); `bFamily_harmonic` — the
+equal-leg subfamily divides the path by n, pairwise distinct
+(`bFamily_equal_legs_distinct`) with the (2,2) member the repository
+constant; `bFamily_perturb_r/_c` — the exact perturbation identity through
+the share of the changed part in the cycle path, and
+`bFamily_stability_r/_c` — the relative change of b is strictly LESS than
+the relative change of the input (shares 0.784/0.216 at the base point):
+geometry noise is damped, never amplified. `mix_in_bounds` keeps any
+two-topology mix inside the family span; `mix1_eq_31_30` / `mix2_eq_16_15`
+— the published mixes are EXACT rational multiples, `+1/30` and `+1/15`;
+`mix_pure_two_two` — weight 1 on (2,2) returns the repository constant
+identically. One constant; every multiplicity a determined label.
 
 
-**Audit.** 14 central theorems are printed in `Tests/AxiomAudit.lean` (107 prints total); trust base `{propext, Classical.choice, Quot.sound}`. Numeric layer: `wave_coupling_check.py` — 29/29 checks at 80-digit precision (`results/wave_coupling_lean.json`); Paper-3 layer: `verify_wave_coupling.py` → `wave_coupling.json`.
+**Proof engine.** `simp`/`ring` over the complex parts, `linear_combination` with `Real.mul_self_sqrt`/`sq_sqrt` for the √3 identities, `field_simp` + `linarith` for the ratio bounds, `mul_div_assoc`/`simpa` for the share identities, `nlinarith` for the damping bounds — the same house style as `CaptureCycle`.
+
+
+**Audit.** 35 central theorems are printed in `Tests/AxiomAudit.lean` (128 prints total); trust base `{propext, Classical.choice, Quot.sound}`. Numeric layer: `wave_coupling_check.py` — 29/29 checks at 80-digit precision (`results/wave_coupling_lean.json`) and `b_stability_lean_check.py` — 17/17 checks (`results/b_stability_lean.json`); Paper-3 layer: `verify_wave_coupling.py` → `wave_coupling.json` and `verify_b_stability.py` → `b_stability.json`. The counts are re-derived mechanically by `tools/audit/lean_census.py` (from the lakefile roots — the single source of truth that fixed the `verify_repo.py` group-C failure) and enforced by `tests/test_census_anchors.py`.
 
 </details>
 <details>
@@ -1257,7 +1300,7 @@ hashed and enforced by code that refuses to stay silent.
 | `test_no_project_axioms` | zero `axiom`/`postulate` declarations | no |
 | `test_imports_resolve_and_no_deleted_directions` | imports resolve; no removed research directions | no |
 | `test_theorem_count_matches_main` | `totalVerifiedTheorems` equals the recount | no |
-| `test_axiom_audit_prints_core_theorems` | 107 prints cover the named anchors | no |
+| `test_axiom_audit_prints_core_theorems` | 128 prints cover the named anchors | no |
 | `test_lake_build_axioms_clean` | every print stays inside the allowed set | yes (runs if `lake` present) |
 | `verify_repo.py` groups A–E | structure, forbidden imports, Lean core, numeric layer, no return-code silencing | partial |
 | `MANIFEST.json` | sha256 of every tracked file | no |
@@ -1290,7 +1333,7 @@ verification/
 │   ├── Stability3D.lean         Thomson table + bifurcation
 │   ├── Weak3D.lean              ★ the closure (S8)
 │   ├── Main.lean                check executable + counter
-│   ├── Tests/AxiomAudit.lean    107 #print axioms
+│   ├── Tests/AxiomAudit.lean    128 #print axioms
 │   ├── braking_symbolic_check.py  stdlib-only spot-check
 │   ├── assets/                  22 generated figures (10 GIFs, 12 charts)
 │   ├── demos/                   7 verified Python replays
@@ -1415,7 +1458,7 @@ The build is deliberately strict — keep it that way:
   author = {wild8highlander and contributors},
   year   = {2026},
   url    = {https://github.com/wild8highlander/navier-stokes-b},
-  note   = {Lean 4 formal core: 325 theorems, 14 modules,
+  note   = {Lean 4 formal core: 350 theorems, 15 modules,
             trust base {propext, Quot.sound, Classical.choice}}
 }
 ```
@@ -1428,5 +1471,5 @@ Part of **navier-stokes-b**, license IPL-RP-1.0
 ([LICENSE.md](../../LICENSE.md)).
 
 <p align="center">
-  <em>Kernel-checked: 325 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
+  <em>Kernel-checked: 350 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
 </p>

@@ -1,6 +1,6 @@
 <!-- nsb-brand:v1 -->
 <p align="center">
-  <img src="../../assets/brand/header_runtime.svg" alt="output contract — terminal, PASS marks and JSON verdict" width="100%"/>
+  <img src="../assets/brand/header_runtime.svg" alt="output contract — terminal, PASS marks and JSON verdict" width="100%"/>
 </p>
 
 # 🔭 `lab-monitor/` — the `Q/(θ_b·B)` monitor inside the b-Lab (v2.2.0)
@@ -103,7 +103,7 @@ end
 | Julia `--selftest` (1.10.9) | Taylor–Green, n = 16 | 118.4254 | **1.000183** | PASS |
 | Python `--experiment baudit` | ABC, n = 32 | 203.0695 | **0.999487** | PASS |
 | research exp. H | Taylor–Green, n = 32 | 118.6386 | **0.999688** | PASS |
-| research exp. K (2-D, dynamic) | Hou–Luo dipole, t* = 1.0 | — | **1.230116** (theory 1.230112) | PASS |
+| research exp. K (2-D, dynamic) | Hou–Luo dipole, t* = 1.0 | — | **1.230116** (theory 1.2301157) | PASS |
 
 ## Porting notes (the two traps)
 

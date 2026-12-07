@@ -3,6 +3,7 @@ import Basic
 import BrakingForm
 import CaptureCycle
 import WaveCoupling
+import FluxIdentity
 import ProofChain
 import Soliton
 import KleinQuartic
@@ -21,9 +22,9 @@ Screw3D, LagrangeScrew, Stability3D, Weak3D — ровно список `roots` 
 тот же список CORE_MODULES в verification/tests/test_lean_core.py). Значение
 обновляется вручную вместе с модулями; динамический контроль —
 `python3 tools/audit/audit_lean.py` (считает то же самое из исходников). -/
-def totalVerifiedTheorems : Nat := 325
+def totalVerifiedTheorems : Nat := 350
 
 def main : IO Unit := do
   IO.println "Lean 4 type-check OK"
-  IO.println s!"Modules: Foundation, Basic, BrakingForm, CaptureCycle, WaveCoupling, ProofChain, Soliton, InfiniteTime, Bridge3D, KleinQuartic, Screw3D, LagrangeScrew, Stability3D, Weak3D"
+  IO.println s!"Modules: Foundation, Basic, BrakingForm, CaptureCycle, WaveCoupling, FluxIdentity, ProofChain, Soliton, InfiniteTime, Bridge3D, KleinQuartic, Screw3D, LagrangeScrew, Stability3D, Weak3D"
   IO.println s!"Total formal theorems: {totalVerifiedTheorems}"

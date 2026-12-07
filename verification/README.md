@@ -56,7 +56,7 @@ verification/
 │   ├── BrakingForm.lean        #   braking protocol on modes + γ_eff + VortexTube
 │   ├── ProofChain.lean         #   α = √168/2π, L_min, γ = b
 │   ├── Soliton.lean / KleinQuartic.lean
-│   ├── Tests/AxiomAudit.lean   #   #print axioms of 30 core theorems
+│   ├── Tests/AxiomAudit.lean   #   #print axioms of 128 core theorems
 │   └── lakefile.lean · lean-toolchain · README.md
 ├── scripts/                    # Tier 2 — the independent recomputations
 │   ├── python_levels/          #   the L1–L5 reference chain (mpmath, numpy)
@@ -77,7 +77,7 @@ verification/
 
 | Component | Language | Role | Entry point |
 |---|---|---|---|
-| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 325 `theorem`s in fourteen modules, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
+| [`lean4/`](lean4/README.md) | Lean 4 + Mathlib | machine-checked theorems: 350 `theorem`s in fifteen modules, 0 `sorry`, 0 project axioms — the marked gap to the full 3D Navier–Stokes system is closed in [`lean4/Weak3D.lean`](lean4/Weak3D.lean) | `lake build` · `lake env lean Tests/AxiomAudit.lean` |
 | [`scripts/python_levels/`](scripts/README.md) | Python | **L1–L5 reference chain** — the executable definition of the levels | `verify_all.py` |
 | [`scripts/julia_levels/`](scripts/README.md) | Julia | L1–L5 + L7 through an independent arithmetic path | `julia verify_all.jl` |
 | [`scripts/julia_lab/`](scripts/README.md) | Julia | interactive laboratory app (solvers, diagnostics, reports) | `./run.sh` |
@@ -102,7 +102,7 @@ layers chainable: the aggregate runner (`common/python/main.py`) executes
 each suite as a subprocess and forwards its verdict; CI asserts exit
 codes; nothing parses prose. The formal tier mirrors the contract with
 *lemma names* instead of `[PASS]` lines, and its trust base is
-enumerable — `Tests/AxiomAudit.lean` prints the axiom dependencies of 85
+enumerable — `Tests/AxiomAudit.lean` prints the axiom dependencies of 128
 core theorems and the auditors check they are only the standard
 `propext / Quot.sound / Classical.choice`.
 
@@ -117,7 +117,7 @@ is fourteen modules over Mathlib v4.14.0:
 | `Basic.lean` (S1) | `0.062 < b < 0.063`, `sin θ_b = b`, the Rodrigues rotation algebra: `RᵀR = I`, `det R = 1`, norm preservation |
 | `BrakingForm.lean` | the braking protocol on Leray modes (div-free steps, iterated superposition, BKM factor), the γ_eff limit theorems, the vortex-tube identities (`sin θ_b` equals the Kirchhoff value) |
 | `CaptureCycle.lean` | ★ the capture-cycle derivation of b (Paper 2): path `(4π+2√3)·R`, the radius share `b = R/P`, the topology table `b(r,c)` with the uniqueness of (2,2), the dual time convention, the spectral closed forms, the complex-plane section |
-| `WaveCoupling.lean` | ★ the Paper-3 module (December-2026 second review): the chord algebra of the triad (`1+ω+ω²=0`; three chords telescope to zero — (3,3) cannot brake), the three competing drift readings of b (pairwise distinct), the derived chain exponent `α = 1/(2+√3/π)` with the pre-registered chain test vs the N-independent parallel mean, the coupling algebra (bridge, `c_Γ` round-trip, Biot–Savart) |
+| `WaveCoupling.lean` | ★ the Paper-3 module (December-2026 second review): the chord algebra of the triad (`1+ω+ω²=0`; three chords telescope to zero — (3,3) cannot brake), the three competing drift readings of b (pairwise distinct probes of ONE constant — `probe_invariance`), the derived chain exponent `α = 1/(2+√3/π)` with the pre-registered chain test vs the N-independent parallel mean, the coupling algebra (bridge, `c_Γ` round-trip, Biot–Savart), the one-b stability (family uniqueness, harmonic equal legs, damped geometry noise, exact mixes `+1/30`/`+1/15`) |
 | `ProofChain.lean` (S2) | `α = √168/(2π)`, `L_min = 2π/√168`, `γ = α·b·L_min = b`, analytic bounds |
 | `Soliton.lean` (S4) | the KdV soliton `u = (c/2)·sech²(√c(x−ct)/2)` — ★ full machine-checked PDE proof (`soliton_solves_kdv`) |
 | `KleinQuartic.lean` (S5) | the Klein polynomial, box-counting dimension `ln 168/ln 7`, the bridge implication |
@@ -128,8 +128,8 @@ is fourteen modules over Mathlib v4.14.0:
 | `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `|m(t)|² = 12·e^{2√3·t}` |
 | `Weak3D.lean` (S8) | ★ **the marked gap is closed**: the full pointwise 3D Navier–Stokes system `NSSol3D`; the braked screw wave is a smooth global solution with forced `γ = νk²` and triad-driven drift; weak-formulation machinery |
 
-Static audit (run it yourself: `make audit`): **files 17, theorems 325,
-defs 137, project axioms 0, sorries 0, bad imports 0.** 
+Static audit (run it yourself: `make audit`): **files 18, theorems 350,
+defs 140, project axioms 0, sorries 0, bad imports 0.** 
 
 ## 4. The reference chains (Tier 2)
 
@@ -283,13 +283,22 @@ core additionally builds with `lake` when the toolchain is installed
 (`make -C verification verify-lean` exits with instructions if it is
 not).
 
-## 10. Provenance snapshots
+## 10. Provenance snapshots (archived 2026-12-07)
 
-Two historical snapshots are kept deliberately, byte-identical to their
-canonical copies (verified by sha256 at snapshot time, re-verify with
-`diff -rq`):
+Two historical snapshots used to be kept in-tree, byte-identical to their
+canonical copies (verified by sha256 at snapshot time): `code/verification/`
+and `code/code/` (with the third copies of `verify_ns_full.py`/`.jl`).
+**On 2026-12-07 both were removed from the working tree** (the December
+review, item 4: three copies of the monolith and two of `julia_lab` kept
+diverging); nothing executed by CI, pytest, the Makefile or the pipeline
+depended on them. They remain **byte-for-byte recoverable** from the
+repository history — tag them once after applying the patch:
 
-| Snapshot | Canonical copy |
+```bash
+git tag legacy-copies-2026-12-07 a947d49   # the last commit carrying them
+```
+
+| Archived snapshot | Canonical copy |
 |---|---|
 | `code/verification/python_levels/` | `scripts/python_levels/` |
 | `code/verification/julia_levels/` | `scripts/julia_levels/` |
@@ -298,20 +307,21 @@ canonical copies (verified by sha256 at snapshot time, re-verify with
 | `code/verification/code/` | `code/` (P1–P6) |
 | `code/code/verify_ns_full.py` · `.jl` | `verify_ns_full.py` · `.jl` |
 
-The snapshot preserves the pre-restructuring layout of the framework
-(the era of the eleven-language matrix). It is **not** executed by any
-Makefile, CI job or auditor; the auditors skip it explicitly. A future
-cleanup may delete it — nothing depends on it.
+The snapshots preserve the pre-restructuring layout of the framework
+(the era of the eleven-language matrix). They were **not** executed by any
+Makefile, CI job or auditor — nothing depended on them, which is exactly
+why the deletion is safe; the canonical copies are the ones verified by
+`verify_repo.py` group A (now derived from `lakefile.lean` roots).
 
 ## 11. Last verified run
 
 | Check | Result | When |
 |---|---|---|
-| `verify_ns_full.py --ci` (tasks 1–15, two-pass) | **PASS**, exit 0 | 2026-11-11 |
+| `verify_ns_full.py --ci` (tasks 1–15, two-pass) | **PASS**, exit 0 | 2026-12-07 |
 | `verify_ns_full.py --task 16..22` (exact NS benchmarks) | **PASS**, exit 0 | 2026-11-11 |
-| `python_levels/verify_all.py` (NSE3D_SKIP=1) | L1–L4 **PASS** in 8 s | 2026-11-11 |
-| `code/code/verify_all.py` | 13 + 13 checks **PASS** | 2026-11-11 |
-| `tools/audit/audit_lean.py` | 325 theorems, 0 sorry, 0 bad imports | 2026-12-07 |
+| `python_levels/verify_all.py` (NSE3D_SKIP=1) | L1–L4 **PASS** in 8 s | 2026-12-07 |
+| `code/code/verify_all.py` | 13 + 13 checks **PASS** | 2026-11-11 (archived 2026-12-07 — see `legacy-copies-2026-12-07`) |
+| `tools/audit/audit_lean.py` | 350 theorems, 0 sorry, 0 bad imports | 2026-12-07 |
 | `tools/audit/verify_repo.py` | 5/5 groups **PASS** | 2026-11-11 |
 | `pytest verification/tests/` | 12 passed, 1 skipped (no lake) | 2026-11-11 |
 | `make_animations.py` | 7/7 GIFs **PASS** | 2026-11-11 |

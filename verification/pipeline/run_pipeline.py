@@ -39,6 +39,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -264,9 +265,17 @@ def step_lean_static(_ctx):
                       outputs=[os.path.join(ART, "lean_static.json")])
 
 
-LEAN_MODULES = ["Foundation", "Basic", "BrakingForm", "CaptureCycle", "ProofChain",
-                "Soliton", "InfiniteTime", "Bridge3D", "KleinQuartic", "Screw3D",
-                "LagrangeScrew", "Stability3D", "Weak3D"]
+def _lakefile_roots():
+    """Lean module list parsed from lakefile.lean — never a hardcoded list
+    (December-2026 review item 1: the same failure class as verify_repo's
+    hardcoded CORE_MODULES that dropped CaptureCycle and WaveCoupling)."""
+    lake = open(os.path.join(REPO, "verification/lean4/lakefile.lean"),
+                encoding="utf-8").read()
+    m = re.search(r"roots\s*:=\s*#\[(.*?)\]", lake, re.S)
+    return re.findall(r"`(\w+)", m.group(1)) if m else []
+
+
+LEAN_MODULES = _lakefile_roots()
 
 LEAN_DIR = os.path.join(REPO, "verification", "lean4")
 
@@ -608,6 +617,27 @@ def step_ledger(_ctx):
     return {"report": REL(dst_art), "copied": copied, "zip": zip_status}
 
 
+def step_research_golden(_ctx):
+    """S14 (December-2026 review item 10): the nsb-lab-research experiments
+    T–K re-executed (deterministic, seed 20260103) and golden-compared
+    against the shipped summary.json / summary_extension.json with
+    tolerances; the S_sign regression (the +sin θ_b sign of the flux
+    identity) is part of the battery."""
+    return _run_child("S14_research_golden",
+                      [PY, os.path.join(HERE, "steps", "research_golden.py")],
+                      outputs=[os.path.join(ART, "research_golden.json")])
+
+
+def step_research_julia(_ctx):
+    """S15 (December-2026 review item 10): the Julia mirror of the research
+    key states — MANDATORY wherever Julia is available (CI installs it);
+    an honest skip (executed:false) when no Julia is on PATH, mirroring
+    the S07b pattern."""
+    return _run_child("S15_research_julia",
+                      [PY, os.path.join(HERE, "steps", "research_julia.py")],
+                      outputs=[os.path.join(ART, "research_julia.json")])
+
+
 # ------------------------------------------------------------------- registry
 
 STEPS = [
@@ -639,6 +669,10 @@ STEPS = [
     ("S10_map_closure", "formalization map linkage closure",
      step_map_closure, [os.path.join(REPO, "verification/lean4/docs/formalization_map.json"),
                         os.path.join(HERE, "steps", "map_closure.py")]),
+    ("S14_research_golden", "nsb-lab-research T–K re-run + golden comparison vs summary*.json",
+     step_research_golden, [os.path.join(HERE, "steps", "research_golden.py")]),
+    ("S15_research_julia", "Julia mirror of the research key states (mandatory with Julia)",
+     step_research_julia, [os.path.join(HERE, "steps", "research_julia.py")]),
     ("S11_patch", "audit-fixes git patch regenerated (download/)",
      step_patch, []),
     ("S12_patch_verify", "clean-room clone + patch apply + full inner pipeline run",
