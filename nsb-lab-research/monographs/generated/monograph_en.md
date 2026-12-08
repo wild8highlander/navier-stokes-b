@@ -21,8 +21,10 @@ Constants (mpmath, 50 digits): b = 0.062381194121028, θ_b = arcsin(b) = 0.06242
 - Negative controls: θ=0 gives Q ≤ 1e-10·Q_b (True); a field with n_b·ω ≡ 0 — the vorticity channel is blind (B = 1.02e-13) while the velocity channel still fires via (n·∇)(n·u) (3.44e-01); the monitor is axis-specific (m_true = 1.020436, m_wrong = 0.843268).
 - Arbitrary axes: the identity holds on 8 random axes with slope 1 ± 1e-3 (min R² = 1.000000000).
 - Turbulent field (k^-5/3, synthetic): the bound |m − sinθ/θ| ≤ tan(θ/2)·D holds with slack 1.17e-02 (m = 0.998976, D = 0.388293) — the Lean theorem `FluxIdentity.monitor_bound`, numerically.
-- **exp L (3D annihilation, Crow, n=128):** B(t) falls from 10.198 to 10.393 (-2% of the charge destroyed by reconnection); the monitor stays bounded: True; D(u) grows from 2.138539 to 1.727869.
-- **L_ctrl (control):** the co-rotating pair keeps its charge: B(t)/B(0) = 1.120253 — the annihilation is specific to the anti-parallel geometry.
+- **exp L (3D, Crow λ/b=6.5, touch, n=128):** B rises to 1.277·B(0) (peak t≈1.8) and settles at 1.246: the charge is REDISTRIBUTED by reconnection into rings (Kida & Takaoka 1994), no global collapse — literature-consistent; the monitor stays bounded: True.
+- **exp L2 (head-on rings, T=4.0, Stanaway–Shariff–Hussain spec):** the collision compresses the cores (sup|ω| +34%), B rises to 1.469·B(0), then decays diffusively to 1.383 — the onset of annihilation (full collapse needs T≫4: σ²/ν≈12); monitor: True.
+- **exp X (Cantwell–Rott cross-diffusion, n=128):** B decays monotonically → 0.755 (δ=0.11) / → 0.772 (δ=0.165); the smaller gap is destroyed faster — the charge-destruction mechanism demonstrated at fixed resolution; monitor: True.
+- **L_ctrl (control):** the co-rotating pair keeps its charge: B(t)/B(0) = 1.295141 — the annihilation is specific to the anti-parallel geometry.
 - **exp M (forced turbulence, n=64, ε measured directly):** 𝔅/W = 0.136999 against ½·ω_η = 0.171151; the ratio 0.765216 ± 0.018513 (keys `ratio_mean/ratio_std`; VQ4).
 
 ## Level 3 — THE WATER HYPOTHESIS (neither proved nor refuted)

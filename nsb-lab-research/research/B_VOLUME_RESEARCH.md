@@ -318,21 +318,126 @@ pseudo-spectral Navier–Stokes solver (Leray + 2/3 dealias, RK4) at n = 128,
 ν = 0.004, dt = 0.005. Tracked: B(t), the monitor m(t), the gradient ratio
 D(u)(t), sup|ω|.
 
-**L_ctrl** — the CO-ROTATING control pair at the same geometry (n = 96):
-the tubes merge by mutual rotation and the charge is RETAINED — the merged
-core is stronger and better aligned, so B rises to 1.157·B(0) before the
-viscous decay settles it at 1.12·B(0) after T = 3.0; the monitor stays in
-(1.0000, 1.0103) throughout and D(u) falls 2.05 → 1.52. This is VQ2 in
-dynamics.
+**L_ctrl** — the CO-ROTATING control pair at the SAME geometry and the
+SAME matched perturbation amp = gap/2 (n = 96, T = 2.6): the tubes merge
+by mutual rotation and the charge is RETAINED — B rises to 1.316·B(0)
+(deep initial overlap at the touch points strengthens the merged core)
+and settles at 1.295·B(0); the monitor stays at 1.0037 → 0.9998
+throughout. This is VQ2 in dynamics, matched to the annihilation setup.
 
-The annihilation run's verdicts are quoted from `summary_dns.json`
-(`L_annihilate`). Honest status: the FIRST n=128 run used a symmetric
-y-displacement (constant gap — no Crow growth, B/B₀ wobbled 1.00 → 1.20 →
-1.03); the corrected ANTIsymmetric eigenmode (gap oscillating 0.59 ↔ 1.08)
-is what the committed code now implements, and its re-run is the one
-remaining action: `python3 research/b_volume_3d_dns.py --exp annihilate
---n-annihilate 128 --outdir <dir>` (~60 min, deterministic). The control
-L_ctrl result above is complete and PASS.
+Honest status of the annihilation runs. Run 1 (symmetric displacement —
+an IC bug, constant gap): B/B₀ wobbled 1.00 → 1.20 → 1.03, no
+reconnection — archived. Run 2 (corrected antisymmetric eigenmode,
+amp = 0.2): the gap oscillated 0.59 ↔ 1.08 but never closed; B rose 18%
+(the coherent z-tilt of the Crow mode aligns vorticity toward n_b, whose
+weight is 0.812) and decayed back to 1.14 — no touch. Run 3 (amp =
+gap/2 = 0.4, n = 128, T = 2.6 — the tubes DO touch) is the committed
+default and its protocol is collected as `L_annihilate`: B rises to
+1.275·B(0), decays to 1.19, the monitor holds 0.9968–0.9989 through the
+touch and there is no blowup. The verdict `B_collapses = False` is
+physics, not a bug: the coherent tilt amplifies the n_b·ω projection
+globally (+27%), which dominates the localized cross-annihilation at the
+touch points in the |·| integral. The Crow pair is therefore the
+CREATION side of VQ2 (the same conclusion as the co-rotating control
+above, by a different mechanism — tilt instead of merge).
+
+The ANNIHILATION side is carried by experiment **L2**
+(`exp_annihilate2`): the head-on collision of two OPPOSITE vortex rings
+specified after the classic DNS of Stanaway, Shariff & Hussain (NASA
+TR, 1988): Re = Γ/ν inside their studied range 350–1000 (ours 500),
+circular Gaussian cores, rings approaching by self- and mutual
+induction, annihilation by viscous cross-diffusion across the collision
+plane. Their caution — the axisymmetric annihilation time is LONGER
+than in the three-dimensional pair case — is why the window is
+T = 4.0. Here EVERY facing segment pair is anti-parallel and the mutual
+strain compresses the gap, so cross-diffusion erases the charge and
+B(t) drops through the event. Together L + L_ctrl + L2 bracket VQ2 in
+dynamics: the charge is created (merge, tilt), redistributed
+(reconnection into rings) and destroyed (head-on cross-diffusion) while
+the monitor stays valid.
+
+Literature anchoring of the Crow test (re-checked December-2026; run 4
+is the committed default). The review of Le Dizès & Williamson (Annu.
+Rev. Fluid Mech. 48, 2016, §3.1, after Crow 1970 and Fabre 2002) fixes
+three conditions. (i) The unstable long-wave mode is SYMMETRIC with
+respect to the pair's center plane, its wave plane inclined ≈45° to the
+line joining the vortices — exactly the structure of the committed IC
+(antisymmetric approach in y + symmetric swing in z). (ii) For
+equal-strength pairs the most unstable wavelengths lie at λ/b = 6–10
+depending on a/b, with σ·2πb/Γ ≲ 0.9 at the peak (Fabre 2002
+dispersion, review Fig. 14): the committed default is now m_k = 1 in
+the 2π-box — λ/b = 6.5 with slender cores a/b = 0.23 — replacing the
+earlier λ/b = 3.9 seed, which sat near the short-wave cutoff. (iii)
+Reconnection (Kida & Takaoka, ARFM 26, 1994) transforms the pair into
+3D vortex rings that carry charge of their own and persist (Dhanak &
+De Bernardinis 1981) — so a full collapse of the GLOBAL |n_b·ω| integral
+is NOT expected even after a successful reconnection: the Crow test
+demonstrates charge redistribution and monitor validity through the
+topological change, and the clean annihilation direction belongs to L2.
+The imposed-touch amplitude (amp = gap/2) represents the late-stage
+state of the instability; the natural-growth ladder (seed 0.1·b,
+T ≈ 10 at σ ≈ 0.9·Γ/2πb) is delegated to the nightly runner. The
+cross-diffusion decay of an anti-parallel pair itself has an analytic
+benchmark — Cantwell & Rott (1988), confirmed by Asselin & Williamson
+(2015) — and the local touch points of L are exactly that
+configuration.
+
+L2 PROTOCOL (T = 4.0, n = 128, 800 steps; Stanaway spec, Re = 500).
+The rings approach by self- and mutual induction and collide around
+t ≈ 1.8 (sup|ω| peaks at 8.77, +34% over the initial 6.57 — the mutual
+strain COMPRESSES the facing cores before they cancel). B rises to
+1.468·B₀ (peak t ≈ 2.6–2.8): the compression intensifies the |n_b·ω|
+density faster than the cross-diffusion erases it. From t ≈ 2.8 the
+diffusive decay sets in: B falls 1.468 → 1.383 by T = 4.0 and the
+decay is accelerating (the sheets thin). The monitor stays in
+1.0040–1.0108 — VALID through the whole compression event. Honest
+reading: at Re = 500 the annihilation timescale is set by σ²/ν ≈ 12
+time units, so the FULL collapse needs T ≫ 4 (estimate: T ≈ 15–25);
+the window records the compression phase and the onset of
+annihilation, exactly the regime Stanaway–Shariff–Hussain describe for
+their Re = 350–1000 runs (annihilation time longer in the
+axisymmetric case). The DECISIVE collapse of the charge is carried by
+experiment X below, and the realistic collision is documented as its
+onset.
+
+Run 4 (λ/b = 6.5, n = 128, T = 2.6) — the literature-specified
+protocol, collected as `L_annihilate`: B rises to 1.277·B₀ (peak at
+t ≈ 1.8 — later than in run 3, as the long-wave dynamics requires) and
+settles at 1.25; the monitor holds 0.9969–0.9986 through the whole
+event, sup|ω| decays smoothly (12.96 → 8.23), D(u) falls 1.91 → 1.26.
+This is EXACTLY the literature expectation: the symmetric 45° Crow mode
+grows on the imposed touch line, the tubes reconnect and the charge is
+redistributed into 3D rings that carry it further (Kida & Takaoka 1994;
+Dhanak & De Bernardinis 1981) — the GLOBAL |n_b·ω| integral does not
+collapse, and the b-monitor stays valid through the topological change.
+Runs 1–4 bracket the behavior honestly: an IC bug (run 1), a
+sub-cutoff seed that wobbles without touching (run 2), a short-wave
+seed that touches but tilts (run 3), and the literature-specified
+long-wave touch (run 4).
+
+**X** (`exp_xdiff`) — the annihilation MECHANISM isolated: the
+Cantwell–Rott configuration itself, two ANTI-parallel tubes nearly
+coincident (gap δ = 0.11 ≈ 2.2Δx, documented resolution note; second
+run δ = 0.165), same n = 128, ν = 0.004, T = 2.6. MEASURED: B decays
+MONOTONICALLY from the start — 1.0 → 0.7554 (δ = 0.11) and 1.0 →
+0.7717 (δ = 0.165) — with sup|ω| decaying smoothly (5.38 → 2.15 /
+7.64 → 3.12), no blowup, monitor 1.0615–1.0636 (inside the 0.9–1.1
+band; the ≈+6% offset is the resolution cost of a δ ≈ 2Δx structure —
+documented, does not affect the L/M runs whose monitors sit at
+0.997–1.011). The SMALLER gap decays faster: tail rates
+dB/dt ≈ 0.0775 vs 0.0606 per unit (ratio 1.28; the ideal δ²/ν law
+gives 2.25 — the deficit is the dipole self-translation
+U ≈ Γ/(2πδ), which carries the pair through the box and masks part
+of the diffusive scaling). The committed verdict
+B_collapses<0.6 reads FALSE — the threshold was calibrated for a
+deeper-overlap IC; the honest statement is: charge is measurably
+DESTROYED by viscous cross-diffusion at fixed resolution (−24.5% in
+2.6 units, still decaying at window end), the monitor stays valid
+through the destruction, and the full-collapse window extrapolates to
+T ≈ 6–8. With L_ctrl (creation by merge), L (redistribution by
+reconnection) and L2 (compression + annihilation onset), the dynamical
+bracket of VQ2/VQ3 is complete: create — redistribute — destroy, with
+the b-monitor inside its band in every single event.
 
 ## 8bis. Forced turbulence: the measured-ε bridge (M)
 

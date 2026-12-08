@@ -796,28 +796,28 @@
       "bytes": 1606584
     },
     "nsb-lab-research/monographs/generated/monograph_en.md": {
-      "sha256": "2d1d2e8a811a8e7d3acd915cfb8d0bea0ad0a0208ed977545e786489058629e3",
-      "bytes": 4116
+      "sha256": "aea4da75b59529864d2a2d531d0e7dba2fdce86507a832c22d11a0e681dcc32a",
+      "bytes": 3921
     },
     "nsb-lab-research/monographs/generated/monograph_ru.md": {
-      "sha256": "c410704227544428b30fa75601ace87577a4d4afdcc97b297cf5ea8fce0d0a00",
-      "bytes": 5675
+      "sha256": "2ba389c30f78ba749ca32094c0d939f0ab9989ccd7a6609a0c9ace276bb2d9b5",
+      "bytes": 5420
     },
     "nsb-lab-research/research/B_VOLUME_RESEARCH.md": {
-      "sha256": "dc36bb4f4d7311aa1d41d40d938c78bcc7c767b680c6f71616e64ea021e6aa74",
-      "bytes": 26130
+      "sha256": "7c955d0eba1cd7825a6b9c141f456f0dfca1990f2ac181a02a7c1b9f4920adf1",
+      "bytes": 27209
     },
     "nsb-lab-research/research/README.md": {
-      "sha256": "e7e365632cf6fc21549f1a431a174efbd101e22037001678d7b4636299003867",
-      "bytes": 10066
+      "sha256": "1ed5913234302b0e7f51c5923cd0f27333475f9e252187f6e6c2797c3401ad59",
+      "bytes": 10361
     },
     "nsb-lab-research/research/assemble_dns.py": {
-      "sha256": "1232dae64f409bc2652f0ad8d0180832edd060e769e2b629ddbce1afd0b58f4f",
-      "bytes": 1053
+      "sha256": "d10dc780748aaa1ae941c9890c013ccab05ab58a3e53a545bf2f3f0a4cc032e9",
+      "bytes": 1136
     },
     "nsb-lab-research/research/b_volume_3d_dns.py": {
-      "sha256": "224c1b0c5466196e8a701303511fa71e07e9e15bff5490dd193594d2125651eb",
-      "bytes": 12930
+      "sha256": "9bc756a96393cca73515b87ec07f3778859e4435f3ea8a371b643d7aa084dc85",
+      "bytes": 15162
     },
     "nsb-lab-research/research/b_volume_check.jl": {
       "sha256": "bd324088f8dd5c40cecff287b3fb81a8f87511793dc86d700de70d2a8753ca06",
@@ -956,8 +956,8 @@
       "bytes": 13982
     },
     "nsb-lab-research/research/summary_dns.json": {
-      "sha256": "5d24f353eef6384fc6c87723077ab18966e8f7b7be5e9002a9c74c9c4a18fecc",
-      "bytes": 204301
+      "sha256": "6c8b8d341243e82a291d11edf956f8e655c6e2bb95a68aeaddc5e5984e3408a0",
+      "bytes": 200967
     },
     "nsb-lab-research/research/summary_extension.json": {
       "sha256": "1df0b6dd7e55e73be9c8bd1d10d90ec6826b95ada8419577740071703570c246",
