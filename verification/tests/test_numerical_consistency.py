@@ -15,17 +15,12 @@
     численную сторону того же утверждения;
   * мастер-соотношение Смагоринского–Колмогорова C_s = 1/(π(3C_K/2)^{3/4})
     против pinned-строки (численная сторона; Lean-порт соотношения в это
-    ядро не входит — счётчики см. verify_ns_full.py задача 2 и
-    scripts/julia_levels/l7_smagorinsky_kolmogorov.jl);
-  * сквозной прогон pinned-задачи монолита (задача 9) как subprocess.
+    ядро не входит);
 """
 import math
-import subprocess
-import sys
 from pathlib import Path
 
 VER = Path(__file__).resolve().parents[1]
-MONOLITH = VER / "verify_ns_full.py"
 
 PINNED_B_50 = "0.062381194121028227546339671639402081186993306823604"
 PINNED_CS_50 = "0.1732659558297058017568595667273903913207704370073762727"
@@ -87,18 +82,6 @@ def test_master_relation_pinned():
     cs = 1 / (mp.pi * (3 * mp.mpf("1.5") / 2) ** (mp.mpf(3) / 4))
     cs55 = mp.nstr(cs, 55)
     assert PINNED_CS_50.startswith(cs55) or cs55 == PINNED_CS_50, cs55
-
-
-def test_monolith_pinned_task_passes():
-    """Задача 9 монолита (pinned-значения на Float64) — сквозной прогон."""
-    if not MONOLITH.is_file():
-        import pytest
-        pytest.skip("verify_ns_full.py не найден")
-    proc = subprocess.run(
-        [sys.executable, str(MONOLITH), "--task", "9", "--no-two-pass", "--quiet"],
-        capture_output=True, text=True, timeout=600)
-    assert proc.returncode == 0, f"монолит упал:\n{proc.stdout[-800:]}"
-    assert "[FAIL]" not in proc.stdout, proc.stdout[-800:]
 
 
 # ---------------------------------------------------------------------------

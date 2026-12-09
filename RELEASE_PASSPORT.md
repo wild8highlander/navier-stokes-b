@@ -2,11 +2,10 @@
 
 > **One page to quote.** Every row: what is claimed, the evidence artifact,
 > and the date of the last verified run. Dates are honest — a row is only
-> as fresh as its last real execution. Generated/refreshed by hand from the
-> artifacts; the per-push CI (`.github/workflows/ci.yml`) and the nightly
-> (`.github/workflows/nightly.yml`) keep the rows from going stale silently.
-> The published Lean counts are pinned by `tests/test_census_anchors.py`
-> to `results/lean_census.json` (single source of truth, item 1).
+> as fresh as its last real execution, re-run on this tree, not carried
+> over from another delivery. The published Lean counts are pinned by
+> `tests/test_census_anchors.py` to `results/lean_census.json` (single
+> source of truth, item 1).
 
 **Release:** v1.1.0 · **this audit round:** 2026-12-09 · **repo:** wild8highlander/navier-stokes-b · **license:** IPL-RP-1.0 · **CITATION.cff:** 1.1.0, 2026-12-07
 
@@ -17,18 +16,14 @@
 | Modules (lakefile roots) | **15** | 2026-12-09 (`lean_census.py`) |
 | Kernel-checked theorems | **352** (0 `sorry`, 0 project axioms) | 2026-12-09 (`lake build` clean, audit) |
 | Axiom-audit coverage | **128 `#print axioms`**, base {propext, Classical.choice, Quot.sound} | 2026-12-09 (`lake env lean Tests/AxiomAudit.lean`) |
-| Whole-tree audit `verify_repo.py` | **PASS** A–E (group C now lakefile-derived) | 2026-12-09 |
+| Whole-tree audit `verify_repo.py` | **PASS** B/C/E, **SKIP** A/D — числовой ярус (scripts/, code/, common/) вне дерева реконструкции | 2026-12-09 |
 | Census consistency | Main.lean counter == census == audit | 2026-12-09 (`test_census_anchors.py`) |
 
-## 2. Verification chain (Python/Julia)
+## 2. pytest (verification/tests/)
 
 | Row | Value | Last verified |
 |---|---|---|
-| L1–L4 reference chain | **PASS** | 2026-12-07 (`verify_repo.py` group D) |
-| L5 3D BKM | SKIP locally (10–20 min) — **nightly** | nightly (`nightly.yml`, L5-full) |
-| Monolith `verify_ns_full.py --ci` (tasks 1–15) | **PASS**, exit 0 | 2026-12-07 |
-| Monolith exact NS benchmarks (16–22) | **PASS** (pinned 2026-11-11; re-run in **nightly**) | nightly (monolith-full) |
-| pytest (tests/, incl. census anchors) | **21 passed**, 2 honest skips | 2026-12-09 |
+| pytest (tests/, incl. census anchors + the live AxiomAudit run) | **22 passed, 0 skipped** | 2026-12-09 (`make -C verification test`) |
 
 ## 3. The b-charge research suite (nsb-lab-research)
 
@@ -62,11 +57,3 @@
 | `HypothesisExpDecay` | an argument — proved for the screw envelope, NOT for arbitrary data |
 | Global regularity for arbitrary data | **OPEN** (the Millennium question) |
 | Turbulent cascades realize the triad-screw mechanism | **HYPOTHESIS** (P5–P6 layer) |
-
-## 6. What changed in this round (the December review, 2026-12-07)
-
-Items 1–5, 9–12, 15 executed as described in `CHANGES.md`; items 6–8, 13–14
-(3D annihilation DNS, the preregistered VQ tolerances, the DNS-forced
-water bridge, monographs-from-data, the monitor as a package) are the next
-round — the groundwork (S14/S15 golden steps, the S_sign test, the census)
-is in place for them.

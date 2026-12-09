@@ -4,11 +4,11 @@
 # Every target maps 1:1 onto a component that actually exists in this
 # directory (see README.md). Recipe lines are indented with real TABs;
 # no target silences exit codes (`|| true` is banned — the auditors
-# check for it).
+# check for it). There are no dead targets and no skip-paths: every
+# target either runs its check or fails loudly.
 # ─────────────────────────────────────────────────────────────────────
 
-.PHONY: help verify-all verify-levels verify-monolith verify-code \
-        verify-common verify-lean test audit verify-repo clean
+.PHONY: help verify-lean test audit census verify-repo clean
 
 .DEFAULT_GOAL := help
 
@@ -17,46 +17,33 @@ LEAN   ?= lake
 
 help:
 	@echo "verification/ — commands:"
-	@echo "  make verify-levels    - the L1-L5 reference chain (python_levels; L5 ~10-20 min)"
-	@echo "  make verify-monolith  - the self-contained verifier, CI preset (tasks 1-15, ~2 min)"
-	@echo "  make verify-common    - the aggregate runner over every suite (contract-enforcing)"
-	@echo "  make verify-lean      - the Lean 4 core (needs lake + Mathlib; skips honestly if absent)"
-	@echo "  make verify-all       - levels (fast) + code + lean"
-	@echo "  make test             - pytest verification/tests (fast consistency tests)"
-	@echo "  make audit            - the static Lean audit (audit_lean.py)"
-	@echo "  make verify-repo      - the whole-tree auditor, 5 evidence groups"
-	@echo "  make clean            - remove generated runs and caches"
+	@echo "  make verify-lean    - the Lean 4 core: lake build + axiom audit (needs lake + Mathlib)"
+	@echo "  make test           - pytest verification/tests (consistency, incl. the live axiom audit)"
+	@echo "  make audit          - the static Lean audit (audit_lean.py)"
+	@echo "  make census         - the Lean census (lean_census.py — the single source of truth)"
+	@echo "  make verify-repo    - the whole-tree auditor, 5 evidence groups"
+	@echo "  make clean          - remove generated runs and caches"
 
-# The reference chain L1-L5. Set FAST=1 to skip the 3D benchmark (L5).
-verify-levels:
-	NSE3D_SKIP=$(FAST) $(PYTHON) scripts/python_levels/verify_all.py
-
-# The self-contained monolithic verifier, CI preset: tasks 1-15 + reports.
-verify-monolith:
-	$(PYTHON) verify_ns_full.py --ci
-
-# The contract-enforcing aggregate runner (banner -> PASS/FAIL -> JSON).
-verify-common:
-	$(PYTHON) common/python/main.py --all
-
-# Lean 4 formal core. lake is optional toolchain: if it is absent the
-# target says so and exits non-zero (it does not pretend to have run).
+# Lean 4 formal core: the REAL compilation + the live axiom audit.
+# Without a toolchain the target says so and exits non-zero — it never
+# pretends to have run.
 verify-lean:
 	@if command -v $(LEAN) >/dev/null 2>&1; then \
 		cd lean4 && $(LEAN) build && $(LEAN) env lean Tests/AxiomAudit.lean; \
 	else \
 		echo "verify-lean: lake не установлен — формальное ядро не собиралось."; \
-		echo "  Установите elan (https://leanprover.github.io/lean4) и повторите."; \
+		echo "  Установите elan (https://lean-lang.org/elan) и повторите."; \
 		exit 3; \
 	fi
-
-verify-all: verify-levels verify-monolith verify-lean
 
 test:
 	$(PYTHON) -m pytest tests/ -v --tb=short
 
 audit:
 	$(PYTHON) tools/audit/audit_lean.py
+
+census:
+	$(PYTHON) tools/audit/lean_census.py
 
 verify-repo:
 	$(PYTHON) tools/audit/verify_repo.py

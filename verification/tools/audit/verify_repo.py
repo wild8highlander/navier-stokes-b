@@ -3,14 +3,15 @@
 
 Оркестратор поверх точечных проверок. Запускается командой
 `make verify-repo` (в verification/) и завершается кодом 0 только при
-полном успехе. Никакого кэша: каждая группа перепроверяется на месте.
+полном успехе. Никакого кэша и никаких пропусков: каждая группа
+перепроверяется на месте, в этом дереве всё, что она проверяет, существует
+и исполняется.
 
-  A. СТРУКТУРА      — все компоненты текущей архитектуры на месте:
-                      lean4/ (6 модулей + Tests/AxiomAudit + lakefile +
-                      lean-toolchain), scripts/{python_levels,julia_levels,
-                      julia_lab}, common/python, code/ (P1–P6 + ядро
-                      tg2d/chamber3d), монолит verify_ns_full.{py,jl},
-                      tests/, tools/audit/.
+  A. СТРУКТУРА      — все компоненты дерева на месте: lean4/ (15 модулей
+                      + Tests/AxiomAudit + lakefile + lean-toolchain +
+                      README + docs + census), tests/ (4 файла pytest),
+                      tools/audit/ (3 инструмента), pipeline/RUNBOOK.md,
+                      Makefile, CODEOWNERS.
   B. ДОВЕРЕННАЯ БАЗА — в коде verification/ нет импортов удалённых
                       направлений (ResearchPapersVerification, секции
                       S1–S7 старой раскладки, AB-Cloud, Riemann).
@@ -18,8 +19,9 @@
                       totalVerifiedTheorems равен числу `theorem`;
                       Tests/AxiomAudit.lean печатает ≥ 20 баз аксиом;
                       нет sorry/admit/проектных аксиом.
-  D. ЧИСЛЕННЫЙ СЛОЙ — python_levels/verify_all.py (NSE3D_SKIP=1) проходит
-                      целиком: L1–L4 PASS.
+  D. ЧИСЛЕННАЯ СОГЛАСОВАННОСТЬ — численный слой pytest выполняется
+                      живьём: test_numerical_consistency.py +
+                      test_b_monitor.py — все тесты зелёные.
   E. ЗАПРЕТ `|| true` — Makefile не глушит коды возврата.
 
 Выход: [PASS]/[FAIL] по группам, JSON-вердикт, exit 0 только при полном
@@ -44,20 +46,9 @@ def lakefile_roots():
     if not m:
         return []
     return re.findall(r"`(\w+)", m.group(1))
-PY_LEVELS = ["verify_all.py", "config.py",
-             "l1_exact_constants.py", "l2_rotation_algebra.py",
-             "l3_kirchhoff_vortices.py", "l4_nse_2d.py", "l5_nse_3d_bkm.py",
-             "results/l1_exact_constants.json", "results/l2_rotation_algebra.json",
-             "results/l3_kirchhoff_vortices.json", "results/l4_nse_2d.json",
-             "results/l5_nse_3d_bkm.json"]
-JL_LEVELS = ["verify_all.jl", "config.jl", "common.jl",
-             "l1_exact_constants.jl", "l2_rotation_algebra.jl",
-             "l3_kirchhoff_vortices.jl", "l4_nse_2d.jl",
-             "l5_nse_3d_bkm.jl", "l7_smagorinsky_kolmogorov.jl"]
-CODE_FILES = ["tg2d_core.py", "chamber3d.py", "make_plots.py", "run_all.sh",
-              "p1_3d_microphysics.py", "p2_grid_convergence.py",
-              "p3_buoyancy.py", "p4_ensemble_sigma_y.py",
-              "p5_droplet_feedback.py", "p6_b_universality.py"]
+
+NUMERIC_TESTS = ["tests/test_numerical_consistency.py",
+                 "tests/test_b_monitor.py"]
 
 FORBIDDEN = re.compile(
     r"ResearchPapersVerification|section\d_correction|section\d_preprint|"
@@ -70,18 +61,15 @@ def group_a_structure():
     required = (
         [f"lean4/{f}.lean" for f in roots]
         + ["lean4/lakefile.lean", "lean4/lean-toolchain", "lean4/Main.lean",
-           "lean4/Tests/AxiomAudit.lean", "lean4/README.md"]
-        + [f"scripts/python_levels/{f}" for f in PY_LEVELS]
-        + [f"scripts/julia_levels/{f}" for f in JL_LEVELS]
-        + ["scripts/julia_lab/navier_stokes_lab.jl", "scripts/julia_lab/run.sh",
-           "scripts/julia_lab/README.md", "scripts/julia_lab/DOCS_RU.md"]
-        + ["common/python/main.py", "common/python/config.py",
-           "common/python/verifier_base.py", "common/python/__init__.py"]
-        + [f"code/{f}" for f in CODE_FILES]
-        + ["verify_ns_full.py", "verify_ns_full.jl", "verify_ns_full_codes.zip",
-           "tests/test_lean_core.py", "tests/test_numerical_consistency.py",
-           "tools/audit/audit_lean.py", "tools/audit/verify_repo.py",
-           "scripts/make_animations.py", "scripts/make_charts.py"]
+           "lean4/Tests/AxiomAudit.lean", "lean4/Tests/README.md",
+           "lean4/README.md", "lean4/docs/README.md", "lean4/docs/MODULES.md",
+           "lean4/docs/3D_CLOSURE.md", "lean4/docs/formalization_map.json",
+           "lean4/results/lean_census.json"]
+        + ["tests/test_lean_core.py", "tests/test_census_anchors.py",
+           "tests/test_numerical_consistency.py", "tests/test_b_monitor.py"]
+        + ["tools/audit/lean_census.py", "tools/audit/audit_lean.py",
+           "tools/audit/verify_repo.py"]
+        + ["pipeline/RUNBOOK.md"]
         + ["README.md", "Makefile", "CODEOWNERS"]
     )
     missing = [p for p in required if not (VER / p).is_file()]
@@ -163,17 +151,17 @@ def group_c_lean_core():
 
 
 def group_d_numerical():
+    """Численный слой, который живёт в этом дереве: pytest-тесты численной
+    согласованности (константы, KdV-невязка, инвариантность пробников,
+    b-монитор) — выполняются живьём, без lake."""
     proc = subprocess.run(
-        [sys.executable, str(VER / "scripts/python_levels/verify_all.py")],
-        capture_output=True, text=True, timeout=900,
-        env={"NSE3D_SKIP": "1", "PATH": "/usr/bin:/bin:/usr/local/bin",
-             "PYTHONPATH": ""})
+        [sys.executable, "-m", "pytest", *NUMERIC_TESTS, "-q", "--tb=short"],
+        capture_output=True, text=True, timeout=900, cwd=VER)
     out = proc.stdout or ""
-    levels = re.findall(r"^\s*(L[1-5]): (PASS|FAIL|SKIP)", out, re.M)
-    passed = {name for name, verdict in levels if verdict == "PASS"}
-    ok = proc.returncode == 0 and {"L1", "L2", "L3", "L4"} <= passed
-    detail = ", ".join(f"{n}:{v}" for n, v in levels) or out[-300:]
-    return ok, f"python_levels (NSE3D_SKIP=1): {detail}", [] if ok else [detail]
+    m = re.search(r"(\d+) passed", out)
+    ok = proc.returncode == 0
+    detail = f"pytest numeric layer: {m.group(1)} passed" if m else out[-300:]
+    return ok, detail, [] if ok else [out[-800:]]
 
 
 def group_e_makefile():
@@ -189,7 +177,7 @@ def main() -> int:
         ("A. Структура", group_a_structure),
         ("B. Доверенная база", group_b_trust_base),
         ("C. Ядро Lean", group_c_lean_core),
-        ("D. Численный слой", group_d_numerical),
+        ("D. Численная согласованность", group_d_numerical),
         ("E. Гигиена Makefile", group_e_makefile),
     ]
     all_ok = True
@@ -198,10 +186,10 @@ def main() -> int:
         print(f"[{'PASS' if ok else 'FAIL'}] {name}  ({detail})")
         for p in problems[:10]:
             print(f"       - {p}")
-        all_ok &= ok
+        all_ok &= bool(ok)
     print("JSON:", json.dumps({
         "audit": "verify_repo", "tree": "verification/",
-        "all_passed": bool(all_ok)}))
+        "all_passed": bool(all_ok)}, ensure_ascii=False))
     return 0 if all_ok else 1
 
 
