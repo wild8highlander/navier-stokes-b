@@ -1,55 +1,47 @@
 #!/usr/bin/env python3
-"""audit_lean.py — аудит Lean-ядра verification/lean4.
+"""audit_lean.py — static audit of the Lean 4 formal core.
 
-Проверяет фактическое состояние кода (не документацию):
+Same counting regulation as lean_census.py (indent-insensitive
+theorem|lemma|corollary, comments stripped, module list from lakefile.lean
+`roots := #[...]`), plus the hygiene checks the published claims rest on:
 
-  1. Никаких `sorry` / `admit` в объявлениях (после вырезания комментариев).
-  2. Никаких проектных аксиом: `axiom ...` / `postulate ...`.
-     Встроенные аксиомы Lean/Mathlib (propext, Quot.sound, Classical.choice,
-     sorryAx-запрет) учитываются отдельно — см. Tests/AxiomAudit.lean.
-  3. Все импорты модулей Verification.* разрешаются в существующие файлы;
-     импорты удалённых направлений (ResearchPapersVerification, Section*,
-     AB-Cloud, Riemann) отсутствуют.
+  * zero `sorry` / `admit` / `axiom` / `postulate` / `lemma` declarations
+    in comment-stripped code of every audited file;
+  * zero bad imports: every `import X` must be `Mathlib.*`, a lakefile root,
+    `Main`, or a standard `Init/Std` prefix;
+  * the `Main.lean` counter matches the recount.
 
-Выход: отчёт + JSON-строка + код возврата 0/1.
+Audited file set (18): the 15 lakefile roots, `Main.lean`,
+`Tests/AxiomAudit.lean`, `lakefile.lean`.
+
+Run: python3 verification/tools/audit/audit_lean.py
+Exit 0 iff every check is clean.
 """
-import json
+import os
 import re
 import sys
-from pathlib import Path
 
-LEAN_DIR = Path(__file__).resolve().parents[2] / "lean4"
+HERE = os.path.dirname(os.path.abspath(__file__))
+LEAN = os.path.normpath(os.path.join(HERE, "..", "..", "lean4"))
 
-# Допустимая доверенная база (встроенные аксиомы Lean и стандартные механизмы
-# Mathlib). Всё, что сверх этого списка в #print axioms центральных теорем,
-# считается проектным допущением.
-ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice", "Lean.ofReduceBool"}
-
-DECL_AXIOM = re.compile(r"^\s*(axiom|postulate)\s+\S", re.M)
-STUB = re.compile(r"\b(sorry|admit)\b")
-IMPORT = re.compile(r"^import\s+(\S+)", re.M)
-IMPORT_PREFIX = re.compile(r"^(Verification|Tests)\.")
-FORBIDDEN_IMPORT = re.compile(
-    r"ResearchPapersVerification|Section\d|ABCloud|AB_Cloud|Hofstadter|HilbertPolya|Riemann",
-    re.I,
-)
+THEOREM_RE = re.compile(r"^\s*(?:theorem|lemma|corollary)\s+", re.M)
+DEF_RE = re.compile(r"^\s*(?:noncomputable\s+def|def|abbrev)\s+", re.M)
+DECL_KIND_RE = re.compile(r"^\s*(?:lemma|corollary)\b", re.M)
+FORBIDDEN_RE = re.compile(r"\b(?:sorry|admit|postulate)\b|^\s*axiom\s+\w", re.M)
+IMPORT_RE = re.compile(r"^import\s+([\w.]+)", re.M)
 
 
-def strip_comments(text: str) -> str:
-    """Вырезает /- ... -/, /-- ... --/ и -- комментарии."""
-    out = []
-    i, n = 0, len(text)
+def strip_lean_comments(text: str) -> str:
+    """Strip `/- … -/` (nested) and `--` line comments, as the auditors do."""
+    out, i, n = [], 0, len(text)
     while i < n:
         if text.startswith("/-", i):
-            depth = 1
-            j = i + 2
+            depth, j = 1, i + 2
             while j < n and depth:
                 if text.startswith("/-", j):
-                    depth += 1
-                    j += 2
+                    depth, j = depth + 1, j + 2
                 elif text.startswith("-/", j):
-                    depth -= 1
-                    j += 2
+                    depth, j = depth - 1, j + 2
                 else:
                     j += 1
             i = j
@@ -62,62 +54,60 @@ def strip_comments(text: str) -> str:
     return "".join(out)
 
 
-def module_path(name: str) -> Path | None:
-    parts = name.split(".")
-    cand = LEAN_DIR.joinpath(*parts)
-    for suffix in (".lean",):
-        if cand.with_suffix(suffix).is_file():
-            return cand.with_suffix(suffix)
-    if (cand / "__init__.lean").exists():  # pragma: no cover
-        return cand / "__init__.lean"
-    dot = LEAN_DIR.joinpath(*parts[:-1], parts[-1] + ".lean")
-    if dot.is_file():
-        return dot
-    return None
+def lakefile_roots() -> list:
+    lake = open(os.path.join(LEAN, "lakefile.lean"), encoding="utf-8").read()
+    m = re.search(r"roots\s*:=\s*#\[(.*?)\]", lake, re.S)
+    if not m:
+        raise SystemExit("lakefile.lean: roots not found")
+    return re.findall(r"`(\w+)", m.group(1))
 
 
 def main() -> int:
-    findings: list[str] = []
-    stats = {"files": 0, "theorems": 0, "defs": 0, "axioms": 0, "sorry": 0, "bad_imports": 0}
-    files = sorted(
-        f for f in LEAN_DIR.rglob("*.lean")
-        if ".lake" not in f.parts
-    )
-    for f in files:
-        rel = f.relative_to(LEAN_DIR).as_posix()
-        raw = f.read_text(encoding="utf-8")
-        code = strip_comments(raw)
-        stats["files"] += 1
-        stats["theorems"] += len(
-            re.findall(r"^\s*(?:theorem|lemma|corollary)\s+", code, re.M))
-        stats["defs"] += len(
-            re.findall(r"^\s*(?:def|noncomputable def|abbrev|structure)\s+", code, re.M))
-        for m in DECL_AXIOM.finditer(code):
-            findings.append(f"{rel}: проектная аксиома: {code[m.start():m.end()].strip()[:60]}")
-            stats["axioms"] += 1
-        for m in STUB.finditer(code):
-            findings.append(f"{rel}: незакрытое доказательство: {m.group(0)!r}")
-            stats["sorry"] += 1
-        for m in IMPORT.finditer(code):
-            name = m.group(1)
-            if FORBIDDEN_IMPORT.search(name):
-                findings.append(f"{rel}: импорт удалённого направления: {name}")
-                stats["bad_imports"] += 1
-                continue
-            if IMPORT_PREFIX.match(name) and module_path(name) is None:
-                findings.append(f"{rel}: импорт не разрешается: {name}")
-                stats["bad_imports"] += 1
+    roots = lakefile_roots()
+    known = set(roots) | {"Main"}
+    files = [f"{mod}.lean" for mod in roots] + ["Main.lean", "Tests/AxiomAudit.lean", "lakefile.lean"]
 
-    print("=== Lean audit (verification/lean4) ===")
-    print(f"files={stats['files']} theorems={stats['theorems']} defs={stats['defs']}")
-    print(f"project_axioms={stats['axioms']} sorries={stats['sorry']} "
-          f"bad_imports={stats['bad_imports']}")
-    for line in findings:
-        print(f"[FAIL] {line}")
-    if not findings:
-        print("[PASS] no sorry/admit, no project axioms, all imports resolve")
-    print(f"JSON: {json.dumps({'audit': 'lean', **stats, 'ok': not findings})}")
-    return 0 if not findings else 1
+    tot_thm = tot_def = 0
+    problems = []
+    for rel in files:
+        path = os.path.join(LEAN, rel)
+        if not os.path.exists(path):
+            problems.append(f"{rel}: MISSING")
+            continue
+        text = open(path, encoding="utf-8").read()
+        code = strip_lean_comments(text)
+        thm = len(THEOREM_RE.findall(code))
+        df = len(DEF_RE.findall(code))
+        tot_thm += thm
+        tot_def += df
+        if rel != "lakefile.lean":
+            bad_decl = DECL_KIND_RE.findall(code)
+            bad_tok = FORBIDDEN_RE.findall(code)
+            if bad_decl:
+                problems.append(f"{rel}: {len(bad_decl)} lemma/corollary declarations")
+            if bad_tok:
+                problems.append(f"{rel}: {len(bad_tok)} sorry/admit/axiom/postulate tokens")
+        for imp in IMPORT_RE.findall(code):
+            if imp.startswith("Mathlib") or imp == "Lake" \
+                    or imp.split(".")[0] in ("Init", "Std"):
+                continue
+            top = imp.split(".")[0]
+            if top not in known:
+                problems.append(f"{rel}: bad import {imp}")
+
+    main = open(os.path.join(LEAN, "Main.lean"), encoding="utf-8").read()
+    m = re.search(r"totalVerifiedTheorems\s*:\s*Nat\s*:=\s*(\d+)", main)
+    counter = int(m.group(1)) if m else None
+    if counter != tot_thm:
+        problems.append(f"Main.lean counter {counter} != recount {tot_thm}")
+
+    print(f"audit: files={len(files)}, theorems={tot_thm}, defs={tot_def}, "
+          f"main_counter={counter}")
+    for p in problems:
+        print(f"PROBLEM: {p}")
+    if not problems:
+        print("audit: CLEAN — 0 sorry, 0 bad imports, counter agrees")
+    return 0 if not problems else 1
 
 
 if __name__ == "__main__":

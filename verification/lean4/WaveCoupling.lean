@@ -78,6 +78,49 @@ open Real Nsb Section1 Protocol Braking2D CaptureCycle
 
 namespace WaveCoupling
 
+/-! Local helper lemmas: the corresponding computations are kept private in
+`CaptureCycle`, so this module carries module-local copies (private, hence
+outside the audited theorem census). -/
+
+/-- The real part of the triad rotation `ω = −1/2 + i·√3/2`. -/
+private theorem triadRotation_re : triadRotation.re = -(1:ℝ) / 2 := by
+  simp [triadRotation, Complex.add_re, Complex.mul_re, Complex.I_re,
+    Complex.ofReal_re]
+
+/-- The imaginary part of the triad rotation. -/
+private theorem triadRotation_im : triadRotation.im = Real.sqrt 3 / 2 := by
+  simp [triadRotation, Complex.add_im, Complex.mul_im, Complex.I_im,
+    Complex.ofReal_im]
+
+/-- The orbit circumference unfolds to its defining product. -/
+private theorem cyclePath_eq (R : ℝ) :
+    cyclePath R = (4 * Real.pi + 2 * Real.sqrt 3) * R := rfl
+
+/-- The exact per-step decrement is strictly positive (local copy: `0 < cos θ_b < 1`
+makes `log cos θ_b < 0`). -/
+private theorem gammaStep_pos : 0 < gammaStep := by
+  have hpos : (0:ℝ) < 1 - Nsb.bCorrection ^ 2 := by
+    rw [show (1:ℝ) - Nsb.bCorrection ^ 2
+        = (1 - Nsb.bCorrection) * (1 + Nsb.bCorrection) from by ring]
+    exact mul_pos (sub_pos.mpr Section1.b_lt_one) (by linarith [Section1.b_pos])
+  have hlt : 1 - Nsb.bCorrection ^ 2 < 1 := by
+    linarith [pow_pos Section1.b_pos 2]
+  have hlog : Real.log (1 - Nsb.bCorrection ^ 2) < 0 := by
+    have h := Real.log_lt_log hpos hlt
+    rwa [Real.log_one] at h
+  rw [CaptureCycle.gammaStep_eq]
+  linarith
+
+/-- The per-revolution decay law in the chain-factor shape: `cos θ_b^(e/(2+√3/π))
+= exp(−e·γ_step/(2+√3/π))` (local restatement of `CaptureCycle.decay_eq_cos_rpow`
+with the cycle time ratio unfolded). -/
+private theorem decayFactor_eq_cos_rpow (e : ℝ) :
+    Real.exp (-(e * gammaStep) / (2 + Real.sqrt 3 / Real.pi))
+      = (Real.cos θ_b) ^ (e / (2 + Real.sqrt 3 / Real.pi)) := by
+  have h := CaptureCycle.decay_eq_cos_rpow e
+  rw [CaptureCycle.cycleGamma_eq] at h
+  exact h
+
 /-! ## 1. The chord algebra of the triad on the orbit circle (exact) -/
 
 /-- The square of the triad rotation `ω² = e^{4iπ/3} = −1/2 − i·√3/2`:
@@ -213,9 +256,10 @@ exactly T2: `√3·R/P = √3·b`. -/
 theorem two_chords_drift_ratio (R : ℝ) (hR : 0 < R) :
     Real.sqrt (Complex.normSq (chordPairSum R)) / cyclePath R = driftChordSum := by
   have hP : cyclePath R = (4 * Real.pi + 2 * Real.sqrt 3) * R := cyclePath_eq R
+  have hD0 : (4 * Real.pi + 2 * Real.sqrt 3) ≠ 0 := ne_of_gt (by positivity)
   rw [two_chords_modulus R hR, hP]
   unfold driftChordSum
-  rw [VortexTube.b_eq_kirchhoff_value]
+  rw [VortexTube.b_eq_kirchhoff_value, VortexTube.kirchhoffValue]
   field_simp
   ring
 
@@ -224,9 +268,10 @@ the cycle path is exactly T3: `(√3/2)·R/P = (√3/2)·b`. -/
 theorem vertical_drift_ratio (R : ℝ) (hR : 0 < R) :
     (-(chordPairSum R).im) / cyclePath R = driftVertical := by
   have hP : cyclePath R = (4 * Real.pi + 2 * Real.sqrt 3) * R := cyclePath_eq R
+  have hD0 : (4 * Real.pi + 2 * Real.sqrt 3) ≠ 0 := ne_of_gt (by positivity)
   rw [two_chords_im, hP]
   unfold driftVertical
-  rw [VortexTube.b_eq_kirchhoff_value]
+  rw [VortexTube.b_eq_kirchhoff_value, VortexTube.kirchhoffValue]
   field_simp
   ring
 
@@ -511,6 +556,7 @@ theorem bFamily_two_two_eq_bCorrection : bFamily 2 2 = bCorrection := by
   have hD : (0:ℝ) < 4 * Real.pi + 2 * Real.sqrt 3 := by positivity
   unfold bFamily
   rw [VortexTube.b_eq_kirchhoff_value]
+  unfold VortexTube.kirchhoffValue
   ring
 
 /-- ★ The equal-leg values are pairwise distinct — each topology has its own

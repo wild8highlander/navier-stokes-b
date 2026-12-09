@@ -62,6 +62,12 @@ open Matrix Real Nsb Section1
 
 namespace FluxIdentity
 
+/-- The Rodrigues rotation in the original repo's argument order `(θ, n)` —
+compatibility alias for `Section1.rodrigues` (whose v4.14 port uses the
+argument order `(n, θ)`); consumers keep the audited statement shapes. -/
+def rodriguesRotation (θ : ℝ) (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  Section1.rodrigues n θ
+
 /-- The curl of the LINEAR field `u(x) = A • x` (constant in `x`):
 `ω_k = ε_{kij} A_{ji}` — the doubled axial vector of the skew part of the
 Jacobian `A`. -/
@@ -89,9 +95,15 @@ directional derivative `(n·∇)(n·u)`. -/
 theorem trace_crossSq_mul (n : Fin 3 → ℝ) (A : Matrix (Fin 3) (Fin 3) ℝ) :
     ((crossMatrix n * crossMatrix n) * A).trace
       = dotProduct n (A.mulVec n) - dotProduct n n * A.trace := by
-  rw [crossMatrix_mul_self n]
+  have hK2 : crossMatrix n * crossMatrix n
+      = outer3 n - dotProduct n n • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply,
+        dotProduct, crossMatrix, outer3, Fin.sum_univ_three] <;> ring
+  rw [hK2]
   simp [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.vecMul,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three]
+    Matrix.mulVec, outer3, dotProduct, Fin.sum_univ_three]
   ring
 
 /-- ★ THE FLUX IDENTITY (Jacobian level): for the linear field
@@ -109,13 +121,13 @@ theorem flux_identity (θ : ℝ) {n : Fin 3 → ℝ} (A : Matrix (Fin 3) (Fin 3)
         - Real.sin θ * dotProduct n (curlLinear A) := by
   have h2 : (crossMatrix n * A).trace = -dotProduct n (curlLinear A) :=
     trace_cross_mul n A
-  have h3 : ((crossMatrix n * crossMatrix n) * A).trace
-      = dotProduct n (A.mulVec n) - dotProduct n n * A.trace :=
-    trace_crossSq_mul n A
-  unfold rodriguesRotation
-  rw [Matrix.add_mul, Matrix.add_mul, Matrix.smul_mul, Matrix.smul_mul,
-    Matrix.trace_add, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul,
-    smul_eq_mul, smul_eq_mul, Matrix.one_mul, h2, h3, hnn, one_mul]
+  have hnnA : (outer3 n * A).trace = dotProduct n (A.mulVec n) := by
+    simp [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.vecMul,
+      Matrix.mulVec, outer3, dotProduct, Fin.sum_univ_three]
+    ring
+  simp only [rodriguesRotation, Section1.rodrigues, Matrix.add_mul, Matrix.smul_mul,
+    Matrix.trace_add, Matrix.trace_smul, smul_eq_mul, Matrix.one_mul]
+  rw [h2, hnnA]
   ring
 
 /-- The research reading: with the research matrix `rodriguesRotation (−θ) n`
@@ -139,7 +151,7 @@ theorem flux_identity_Rb (A : Matrix (Fin 3) (Fin 3) ℝ) (hdiv : A.trace = 0) :
     (R_b * A).trace
       = (1 - Real.cos θ_b) * dotProduct eZ (A.mulVec eZ)
         - bCorrection * dotProduct eZ (curlLinear A) := by
-  have h := flux_identity θ_b A eZ_euclid
+  have h := flux_identity θ_b A eZ_sqNorm_one
   have hR : R_b = rodriguesRotation θ_b eZ := rfl
   rw [hR, h, hdiv, Section1.sin_θ_b_eq_b]
   ring

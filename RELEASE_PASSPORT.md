@@ -8,17 +8,17 @@
 > The published Lean counts are pinned by `tests/test_census_anchors.py`
 > to `results/lean_census.json` (single source of truth, item 1).
 
-**Release:** v1.1.0 · **this audit round:** 2026-12-07 · **repo:** wild8highlander/navier-stokes-b · **license:** IPL-RP-1.0 · **CITATION.cff:** 1.1.0, 2026-12-07
+**Release:** v1.1.0 · **this audit round:** 2026-12-09 · **repo:** wild8highlander/navier-stokes-b · **license:** IPL-RP-1.0 · **CITATION.cff:** 1.1.0, 2026-12-07
 
 ## 1. Lean formal core (Tier 1)
 
 | Row | Value | Last verified |
 |---|---|---|
-| Modules (lakefile roots) | **15** | 2026-12-07 (`lean_census.py`) |
-| Kernel-checked theorems | **350** (0 `sorry`, 0 project axioms) | 2026-12-07 (`lake build` clean, audit) |
-| Axiom-audit coverage | **128 `#print axioms`**, base {propext, Classical.choice, Quot.sound} | 2026-12-07 (`lake env lean Tests/AxiomAudit.lean`) |
-| Whole-tree audit `verify_repo.py` | **PASS** A–E (group C now lakefile-derived) | 2026-12-07 |
-| Census consistency | Main.lean counter == census == audit | 2026-12-07 (`test_census_anchors.py`) |
+| Modules (lakefile roots) | **15** | 2026-12-09 (`lean_census.py`) |
+| Kernel-checked theorems | **352** (0 `sorry`, 0 project axioms) | 2026-12-09 (`lake build` clean, audit) |
+| Axiom-audit coverage | **128 `#print axioms`**, base {propext, Classical.choice, Quot.sound} | 2026-12-09 (`lake env lean Tests/AxiomAudit.lean`) |
+| Whole-tree audit `verify_repo.py` | **PASS** A–E (group C now lakefile-derived) | 2026-12-09 |
+| Census consistency | Main.lean counter == census == audit | 2026-12-09 (`test_census_anchors.py`) |
 
 ## 2. Verification chain (Python/Julia)
 
@@ -28,7 +28,7 @@
 | L5 3D BKM | SKIP locally (10–20 min) — **nightly** | nightly (`nightly.yml`, L5-full) |
 | Monolith `verify_ns_full.py --ci` (tasks 1–15) | **PASS**, exit 0 | 2026-12-07 |
 | Monolith exact NS benchmarks (16–22) | **PASS** (pinned 2026-11-11; re-run in **nightly**) | nightly (monolith-full) |
-| pytest (tests/, incl. census anchors) | **19 passed**, 1 honest skip | 2026-12-07 |
+| pytest (tests/, incl. census anchors) | **21 passed**, 2 honest skips | 2026-12-09 |
 
 ## 3. The b-charge research suite (nsb-lab-research)
 

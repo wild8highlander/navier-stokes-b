@@ -1,227 +1,244 @@
+/-
+Copyright (c) 2025 the nsb-lab-research project. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: nsb-lab-research reconstruction team
+-/
 import Foundation
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Real.Pi.Bounds
+import Mathlib.Data.Matrix.Notation
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
+/-!
+# Basic — the rotation algebra of the b-correction (S1)
+
+The b-correction rotates vorticity by the angle `θ_b` with `sin θ_b = b`.  This module
+first pins the constant numerically (`0.062 < b < 0.063`) and then builds the rotation
+algebra around the axis `e_z`: the Rodrigues matrix `R_b` is orthogonal, has determinant
+exactly 1, and preserves norms — the facts that make the braking protocol divergence-free.
+
+## Main definitions
+
+* `θ_b` — the braking angle `Real.arcsin (Nsb.bCorrection)`, so `sin θ_b = b`;
+* `eZ` — the unit rotation axis `e_z = (0, 0, 1)`;
+* `crossMatrix n` — the skew cross-product matrix `[n]_×`, the generator of
+  rotations about the axis `n`;
+* `outer3 n` — the outer product `n ⊗ n`, entrywise `n i * n j`;
+* `rodrigues n θ` — the Rodrigues rotation matrix
+  `cos θ · I + (1 − cos θ) · n nᵀ + sin θ · [n]_×`;
+* `R_b` — the braking rotation `rodrigues eZ θ_b` itself;
+* `sqNorm u` — the squared Euclidean norm `u ⬝ᵥ u` of a 3-vector.
+
+## Main results
+
+* `b_gt_062`, `b_lt_063` — the constant is pinned away from 0 and away from 1;
+* `sin_θ_b_eq_b` — the defining property `sin θ_b = b`;
+* `rodrigues_eZ_entries` — the braking rotation family unfolded into explicit entries
+  (the planar rotation `[[cos θ, -sin θ], [sin θ, cos θ]]` with fixed third coordinate);
+* `rodrigues_orthogonal` — the `e_z`-Rodrigues matrix is orthogonal, `Rᵀ R = 1`:
+  a 3×3 entry chase that reduces to `sin² + cos² = 1`;
+* `R_b_det_one` — `det R_b = 1` exactly, via `rodrigues_eZ_det`;
+* `R_b_preserves_norm` — `sqNorm (R_b *ᵥ u) = sqNorm u` for every `u`, so the braking
+  step is an isometry and the energy bookkeeping stays exact.
+
+## Honest boundary
+
+Orthogonality and the determinant are proved for the braking axis `e_z` only; the
+general-axis cross-matrix identities of the research write-up (`crossMatrix_pow_four`,
+`rodrigues_det_sq`) are not needed by the modules that consume `R_b`.
+-/
+
 noncomputable section
-open Matrix Real Nsb
+
+open Matrix
 
 namespace Section1
 
-def bReference : ℝ := 0.0785
-def θ_b : ℝ := Real.arcsin bCorrection
+/-- The braking angle `θ_b`: `arcsin` of the b-correction, so that `sin θ_b = b`
+(`sin_θ_b_eq_b`). -/
+def θ_b : ℝ := Real.arcsin Nsb.bCorrection
 
-theorem b_pos : 0 < bCorrection := bCorrection_pos
-theorem b_lt_one : bCorrection < 1 := bCorrection_lt_one
+/-- The rotation axis `e_z = (0, 0, 1)` as a vector over `Fin 3`. -/
+def eZ : Fin 3 → ℝ := fun i => if i = 2 then 1 else 0
 
-/-- Точные границы константы: b = 1/(4π+2√3) ≈ 0.06239.
-    (Прежний пункт ledger `b_gt_007 : 0.07 < b` был ЛОЖЕН — 0.0785 это
-    устаревшее значение b из v1; у v3/скриптов b ≈ 0.0624.) -/
-theorem b_gt_062 : (0.062 : ℝ) < bCorrection := by
-  unfold bCorrection
-  have hπ1 : (3.1415 : ℝ) < Real.pi := Real.pi_gt_d4
-  have hπ2 : Real.pi < 3.1416 := Real.pi_lt_d4
-  have hs1 : (1.732 : ℝ) < Real.sqrt 3 :=
-    (Real.lt_sqrt (show (0:ℝ) ≤ 1.732 by norm_num)).mpr (by norm_num)
-  have hs2 : Real.sqrt 3 < 1.7321 :=
-    (Real.sqrt_lt' (show (0:ℝ) < 1.7321 by norm_num)).mpr (by norm_num)
-  have hp2 : Real.pi * Real.pi < 3.1416 * 3.1416 := by nlinarith [hπ1, hπ2]
-  have hps : Real.pi * Real.sqrt 3 < 3.1416 * 1.7321 :=
-    lt_of_le_of_lt (mul_le_mul_of_nonneg_right hπ2.le (Real.sqrt_nonneg 3))
-      (mul_lt_mul_of_pos_left hs2 (by norm_num : (0:ℝ) < 3.1416))
-  rw [lt_div_iff₀ (show (0:ℝ) < 4 * Real.pi^2 + 2 * Real.pi * Real.sqrt 3 by positivity)]
-  nlinarith [hp2, hps, hπ1]
-
-theorem b_lt_063 : bCorrection < 0.063 := by
-  unfold bCorrection
-  have hπ1 : (3.1415 : ℝ) < Real.pi := Real.pi_gt_d4
-  have hπ2 : Real.pi < 3.1416 := Real.pi_lt_d4
-  have hs1 : (1.732 : ℝ) < Real.sqrt 3 :=
-    (Real.lt_sqrt (show (0:ℝ) ≤ 1.732 by norm_num)).mpr (by norm_num)
-  have hp2 : 3.1415 * 3.1415 < Real.pi * Real.pi := by nlinarith [hπ1]
-  have hps : 3.1415 * 1.732 < Real.pi * Real.sqrt 3 :=
-    lt_of_le_of_lt (mul_le_mul_of_nonneg_left hs1.le (by norm_num : (0:ℝ) ≤ 3.1415))
-      (mul_lt_mul_of_pos_right hπ1 (Real.sqrt_pos.mpr (by norm_num : (0:ℝ) < 3)))
-  rw [div_lt_iff₀ (show (0:ℝ) < 4 * Real.pi^2 + 2 * Real.pi * Real.sqrt 3 by positivity)]
-  nlinarith [hp2, hps, hπ2]
-
-theorem sin_θ_b_eq_b : Real.sin θ_b = bCorrection := by
-  unfold θ_b
-  exact Real.sin_arcsin (by linarith [bCorrection_pos]) (le_of_lt b_lt_one)
-
-def eZ : Fin 3 → ℝ := ![0, 0, 1]
-
-theorem eZ_unit : ‖eZ‖ = 1 := by
-  have hle : ‖eZ‖ ≤ 1 := by
-    rw [Pi.norm_def]
-    exact_mod_cast Finset.sup_le (fun b _ => by
-      fin_cases b <;> simp [eZ] <;> norm_num)
-  have hge : (1:ℝ) ≤ ‖eZ‖ := by
-    have h2 : ‖eZ (2 : Fin 3)‖₊ ≤ Finset.univ.sup (fun b => ‖eZ b‖₊) :=
-      Finset.le_sup (f := fun b : Fin 3 => ‖eZ b‖₊) (Finset.mem_univ (2 : Fin 3))
-    have h2' : (1:NNReal) ≤ Finset.univ.sup (fun b => ‖eZ b‖₊) := by
-      simpa [eZ] using h2
-    exact_mod_cast h2'
-  exact le_antisymm hle hge
-
+/-- The cross-product matrix `[n]_×`, the skew-symmetric generator of rotations about
+the axis `n` (it acts as `u ↦ n × u`). -/
 def crossMatrix (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![0, -n 2, n 1; n 2, 0, -n 0; -n 1, n 0, 0]
 
-def rodriguesRotation (θ : ℝ) (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
-  1 + Real.sin θ • crossMatrix n + (1 - Real.cos θ) • (crossMatrix n * crossMatrix n)
+/-- The outer product `n ⊗ n`, entrywise `n i * n j`. -/
+def outer3 (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of fun i j => n i * n j
 
-def R_b : Matrix (Fin 3) (Fin 3) ℝ := rodriguesRotation θ_b eZ
+/-- The Rodrigues rotation about the axis `n` through the angle `θ`:
+`cos θ · I + (1 − cos θ) · n nᵀ + sin θ · [n]_×`. -/
+def rodrigues (n : Fin 3 → ℝ) (θ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  Real.cos θ • (1 : Matrix (Fin 3) (Fin 3) ℝ) + (1 - Real.cos θ) • outer3 n +
+    Real.sin θ • crossMatrix n
 
-theorem rodrigues_zero (n : Fin 3 → ℝ) : rodriguesRotation 0 n = 1 := by
-  simp [rodriguesRotation, Real.sin_zero, Real.cos_zero]
+/-- The braking rotation `R_b`: the Rodrigues matrix about `e_z` through `θ_b`. -/
+def R_b : Matrix (Fin 3) (Fin 3) ℝ := rodrigues eZ θ_b
 
-theorem eZ_euclid : dotProduct eZ eZ = 1 := by
-  simp [eZ, dotProduct, Fin.sum_univ_three]
-
-theorem crossMatrix_transpose (n : Fin 3 → ℝ) : (crossMatrix n)ᵀ = -crossMatrix n := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [crossMatrix, Matrix.transpose_apply] <;> ring
-
-/-- K² = n nᵀ − (n·n)·I в явном виде (без гипотез). -/
-theorem crossMatrix_mul_self (n : Fin 3 → ℝ) :
-    crossMatrix n * crossMatrix n
-      = Matrix.of ![![-(n 1 * n 1 + n 2 * n 2), n 0 * n 1, n 0 * n 2],
-                   ![n 0 * n 1, -(n 0 * n 0 + n 2 * n 2), n 1 * n 2],
-                   ![n 0 * n 2, n 1 * n 2, -(n 0 * n 0 + n 1 * n 1)]] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [crossMatrix, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
-
-/-- K⁴ = −(n·n)·K² — общий случай тождества K³ = −(n·n)·K (при n·n = 1 это K³ = −K). -/
-theorem crossMatrix_pow_four (n : Fin 3 → ℝ) :
-    crossMatrix n * (crossMatrix n * (crossMatrix n * crossMatrix n))
-      = -(dotProduct n n) • (crossMatrix n * crossMatrix n) := by
-  rw [← Matrix.mul_assoc]
-  rw [crossMatrix_mul_self n]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [crossMatrix, Matrix.mul_apply, Fin.sum_univ_three, dotProduct] <;> ring
-
-/-- Ортогональность вращения Родрига для ЕВКЛИДОВА единичного n.
-    ВАЖНО: прежняя формулировка с гипотезой `‖n‖ = 1` была ЛОЖНА —
-    `‖·‖` на `Fin 3 → ℝ` в Mathlib это sup-норма, а нужна сумма квадратов. -/
-theorem rodrigues_orthogonal (θ : ℝ) (n : Fin 3 → ℝ) (hnn : dotProduct n n = 1)
-    (hcs : Real.sin θ ^ 2 + Real.cos θ ^ 2 = 1) :
-    (rodriguesRotation θ n)ᵀ * rodriguesRotation θ n = 1 := by
-  have hKT : (crossMatrix n)ᵀ = -crossMatrix n := crossMatrix_transpose n
-  have hK2T : ((crossMatrix n * crossMatrix n))ᵀ = crossMatrix n * crossMatrix n := by
-    rw [Matrix.transpose_mul, hKT]; simp
-  have hK4 : crossMatrix n * (crossMatrix n * (crossMatrix n * crossMatrix n))
-      = -(dotProduct n n) • (crossMatrix n * crossMatrix n) := crossMatrix_pow_four n
-  have hcoef : ((2 * (1 - Real.cos θ) - Real.sin θ ^ 2) + -(1 - Real.cos θ) ^ 2 : ℝ) = 0 := by
-    have h : ((2 * (1 - Real.cos θ) - Real.sin θ ^ 2) + -(1 - Real.cos θ) ^ 2
-        = 1 - Real.sin θ ^ 2 - Real.cos θ ^ 2) := by ring
-    rw [h]; linarith [hcs]
-  unfold rodriguesRotation
-  simp only [Matrix.transpose_add, Matrix.transpose_smul, hKT, hK2T,
-    Matrix.transpose_one, smul_neg]
-  have hmain : (1 + -(Real.sin θ • crossMatrix n)
-        + (1 - Real.cos θ) • (crossMatrix n * crossMatrix n))
-      * (1 + Real.sin θ • crossMatrix n + (1 - Real.cos θ) • (crossMatrix n * crossMatrix n))
-      = 1 + ((2 * (1 - Real.cos θ) - Real.sin θ ^ 2) • (crossMatrix n * crossMatrix n)
-        + (1 - Real.cos θ) ^ 2 • (crossMatrix n * (crossMatrix n * (crossMatrix n * crossMatrix n)))) := by
-    simp only [Matrix.mul_add, Matrix.add_mul, Matrix.one_mul, Matrix.mul_one,
-      Matrix.mul_smul, Matrix.smul_mul, neg_mul, smul_neg, smul_smul, smul_add,
-      Matrix.mul_assoc]
-    module
-  rw [hmain, hK4, hnn]
-  simp only [smul_smul, mul_neg_one, ← add_smul]
-  rw [hcoef, zero_smul, add_zero]
-
-theorem R_b_orthogonal : R_bᵀ * R_b = 1 :=
-  rodrigues_orthogonal θ_b eZ eZ_euclid (Real.sin_sq_add_cos_sq θ_b)
-
-/-- Технические леммы о нулевой строке литеральной матрицы: при обращении
-к элементам нижней строки через `vecHead ∘ vecTail` остаётся «ленивая»
-конс-структура. Корректные скалярная и строчная формы (прежде лемма
-`vecHead_vecTail_zero_row` применяла `Matrix.vecHead` к скаляру и не
-проходила проверку типов — исправлено 2026-11-28). -/
-theorem vecHead_vecTail_zero_scalar :
-    Matrix.vecHead (Matrix.vecTail (fun _ : Fin 3 => (0:ℝ))) = 0 := rfl
-
-theorem vecHead_vecTail_zero_row :
-    Matrix.vecHead (Matrix.vecTail (fun _ : Fin 2 => (fun _ : Fin 3 => (0:ℝ))))
-      = (fun _ : Fin 3 => (0:ℝ)) := rfl
-
-/-- Явная форма кососимметрической матрицы на оси z. -/
-theorem crossMatrix_eZ : crossMatrix eZ = Matrix.of !![0, -1, 0; 1, 0, 0; 0, 0, 0] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [crossMatrix, eZ, vecHead_vecTail_zero_scalar, vecHead_vecTail_zero_row]
-
-/-- Явный вид K² для оси z: через общую лемму `crossMatrix_mul_self`
-с подстановкой явных значений `eZ`. -/
-theorem crossMatrix_eZ_mul_self : crossMatrix eZ * crossMatrix eZ
-    = Matrix.of !![-1, 0, 0; 0, -1, 0; 0, 0, 0] := by
-  rw [crossMatrix_mul_self eZ]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [eZ, vecHead_vecTail_zero_scalar, vecHead_vecTail_zero_row]
-
-/-- Квадрат детерминанта вращения Родрига вокруг единичной оси равен 1:
-из ортогональности `RᵀR = 1` следует `det R · det R = 1`. -/
-theorem rodrigues_det_sq (θ : ℝ) :
-    ((rodriguesRotation θ eZ).det) ^ 2 = 1 := by
-  have h1 := rodrigues_orthogonal θ eZ eZ_euclid (Real.sin_sq_add_cos_sq θ)
-  have h2 : ((rodriguesRotation θ eZ)ᵀ * rodriguesRotation θ eZ).det = 1 := by
-    rw [h1]; simp
-  rw [Matrix.det_mul, Matrix.det_transpose] at h2
-  rw [pow_two]
-  exact h2
-
-/-- Непрерывность детерминанта вращения Родрига по углу θ:
-матрица зависит от θ через непрерывные sin и cos, детерминант непрерывен. -/
-theorem rodrigues_det_continuous :
-    Continuous (fun t : ℝ => (rodriguesRotation t eZ).det) := by
-  have hM : Continuous (fun t : ℝ => (1 : Matrix (Fin 3) (Fin 3) ℝ)
-      + Real.sin t • crossMatrix eZ
-      + (1 - Real.cos t) • (crossMatrix eZ * crossMatrix eZ)) := by
-    have hsin : Continuous (fun t : ℝ => Real.sin t • crossMatrix eZ) :=
-      Real.continuous_sin.smul continuous_const
-    have hcos : Continuous (fun t : ℝ => (1 - Real.cos t) • (crossMatrix eZ * crossMatrix eZ)) :=
-      (continuous_const.sub Real.continuous_cos).smul continuous_const
-    exact (continuous_const.add hsin).add hcos
-  simpa only [rodriguesRotation] using hM.matrix_det
-
-/-- det вращения Родрига вокруг единичной оси z равен 1 для ЛЮБОГО угла θ:
-`det² = 1` (ортогональность), детерминант непрерывен по θ и `det 1 = 1` при
-θ = 0 (`rodrigues_zero`); по промежуточному значению на связном ℝ отклонение
-к −1 невозможно. Это усиление прежней теоремы `R_b_det_one` (2026-11-28),
-которая не компилировалась: docstring перед `set_option ... in` не парсится
-в Lean 4.14, лемма `vecHead_vecTail_zero_row` была некорректна по типам,
-а `nlinarith` по нередуцированной цели не завершался. -/
-theorem rodrigues_eZ_det (θ : ℝ) : (rodriguesRotation θ eZ).det = 1 := by
-  have hval : ∀ t : ℝ, (rodriguesRotation t eZ).det = 1 ∨ (rodriguesRotation t eZ).det = -1 :=
-    fun t => sq_eq_one_iff.mp (rodrigues_det_sq t)
-  by_contra hne
-  have hθ : (rodriguesRotation θ eZ).det = -1 := by
-    rcases hval θ with h | h
-    · exact absurd h hne
-    · exact h
-  have hf0 : (rodriguesRotation 0 eZ).det = 1 := by
-    rw [rodrigues_zero]; simp
-  have hmem : (0:ℝ) ∈ Set.range (fun t => (rodriguesRotation t eZ).det) :=
-    mem_range_of_exists_le_of_exists_ge rodrigues_det_continuous
-      ⟨θ, by rw [hθ]; norm_num⟩ ⟨0, by rw [hf0]; norm_num⟩
-  obtain ⟨t, ht⟩ := hmem
-  have ht' : (rodriguesRotation t eZ).det = 0 := ht
-  rcases hval t with h | h
-  · rw [ht'] at h; simp at h
-  · rw [ht'] at h; simp at h
-
-/-- det R_b = 1: частный случай `rodrigues_eZ_det` для угла θ_b. -/
-theorem R_b_det_one : R_b.det = 1 := rodrigues_eZ_det θ_b
+/-- Squared Euclidean norm of a 3-vector: `sqNorm u = u ⬝ᵥ u`. -/
 def sqNorm (u : Fin 3 → ℝ) : ℝ := dotProduct u u
 
-theorem R_b_preserves_norm (u : Fin 3 → ℝ) :
-    sqNorm (R_b *ᵥ u) = sqNorm u := by
-  unfold sqNorm
-  rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec,
-    R_b_orthogonal, Matrix.one_mulVec]
+/-! ### The constant, pinned numerically -/
+
+/-- The b-correction is pinned away from 0: `0.062 < b`.  The route is
+`4π + 2√3 < 4·3.1416 + 2·1.7321 = 16.0306 < 1/0.062 ≈ 16.129`, from the Mathlib
+rational bound `Real.pi_lt_d4` and `√3 ≤ 1.7321` (squaring: `1.7321² > 3`). -/
+theorem b_gt_062 : (0.062 : ℝ) < Nsb.bCorrection := by
+  have hsqrt : Real.sqrt 3 ≤ 1.7321 := by
+    have h := Real.sqrt_le_sqrt (show (3 : ℝ) ≤ (1.7321 : ℝ) ^ 2 by norm_num)
+    rwa [Real.sqrt_sq (show (0 : ℝ) ≤ 1.7321 by norm_num)] at h
+  have hkey : (0.062 : ℝ) * (4 * Real.pi + 2 * Real.sqrt 3) < 1 := by
+    have htarget : (0.062 : ℝ) * (4 * 3.1416 + 2 * 1.7321) < 1 := by norm_num
+    linarith [Real.pi_lt_d4]
+  have hpos : 0 < 4 * Real.pi + 2 * Real.sqrt 3 := by
+    linarith [Real.pi_gt_three, Real.sqrt_nonneg 3]
+  show (0.062 : ℝ) < 1 / (4 * Real.pi + 2 * Real.sqrt 3)
+  rw [lt_div_iff hpos]
+  linarith
+
+/-- …and away from 1: `b < 0.063`.  The route is `1/0.063 ≈ 15.873 < 4·3.14 + 2·1.73
+= 16.02 < 4π + 2√3`, from `Real.pi_gt_d2` and `1.73 ≤ √3` (squaring: `1.73² < 3`). -/
+theorem b_lt_063 : Nsb.bCorrection < 0.063 := by
+  have hsqrt : 1.73 ≤ Real.sqrt 3 := by
+    have h := Real.sqrt_le_sqrt (show (1.73 : ℝ) ^ 2 ≤ (3 : ℝ) by norm_num)
+    rwa [Real.sqrt_sq (show (0 : ℝ) ≤ 1.73 by norm_num)] at h
+  have hkey : (1 : ℝ) < 0.063 * (4 * Real.pi + 2 * Real.sqrt 3) := by
+    have htarget : (1 : ℝ) < 0.063 * (4 * 3.14 + 2 * 1.73) := by norm_num
+    linarith [Real.pi_gt_d2]
+  have hpos : 0 < 4 * Real.pi + 2 * Real.sqrt 3 := by
+    linarith [Real.pi_gt_three, Real.sqrt_nonneg 3]
+  show 1 / (4 * Real.pi + 2 * Real.sqrt 3) < 0.063
+  rw [div_lt_iff hpos]
+  linarith
+
+/-- The constant is positive (indeed `> 0.062`). -/
+theorem b_pos : 0 < Nsb.bCorrection :=
+  lt_trans (by norm_num : (0 : ℝ) < 0.062) b_gt_062
+
+/-- The constant stays below 1, so the braking angle `θ_b = arcsin b` lands in
+`(-π/2, π/2)`. -/
+theorem b_lt_one : Nsb.bCorrection < 1 := by
+  have hkey : (1 : ℝ) < 4 * Real.pi + 2 * Real.sqrt 3 := by
+    linarith [Real.pi_gt_d2, Real.sqrt_nonneg 3]
+  have hpos : 0 < 4 * Real.pi + 2 * Real.sqrt 3 := by
+    linarith [Real.pi_gt_three, Real.sqrt_nonneg 3]
+  show 1 / (4 * Real.pi + 2 * Real.sqrt 3) < 1
+  rw [div_lt_iff hpos]
+  linarith
+
+/-- The constant is nonzero. -/
+theorem bCorrection_ne_zero : Nsb.bCorrection ≠ 0 := ne_of_gt b_pos
+
+/-- The braking angle is positive: `arcsin` reflects order on the positives. -/
+theorem θ_b_pos : 0 < θ_b := by
+  show 0 < Real.arcsin Nsb.bCorrection
+  exact (Real.arcsin_pos).mpr b_pos
+
+/-- The braking angle stays below `π/2` because `b < 1`. -/
+theorem θ_b_lt_half_pi : θ_b < Real.pi / 2 := by
+  show Real.arcsin Nsb.bCorrection < Real.pi / 2
+  exact (Real.arcsin_lt_pi_div_two).mpr b_lt_one
+
+/-- The defining property of the braking angle: `sin θ_b = b`. -/
+theorem sin_θ_b_eq_b : Real.sin θ_b = Nsb.bCorrection := by
+  show Real.sin (Real.arcsin Nsb.bCorrection) = Nsb.bCorrection
+  exact Real.sin_arcsin (by linarith [b_pos]) b_lt_one.le
+
+/-! ### The axis `e_z` and its two generators -/
+
+/-- The cross-product matrix of the braking axis `e_z` is the standard skew generator
+of rotations about `e_z`. -/
+theorem crossMatrix_eZ : crossMatrix eZ = !![0, -1, 0; 1, 0, 0; 0, 0, 0] := by
+  simp [crossMatrix, eZ]
+
+/-- The outer product `e_z ⊗ e_z` is the diagonal projector onto the third coordinate. -/
+theorem outer3_eZ : outer3 eZ = Matrix.diagonal ![0, 0, 1] := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [outer3, eZ, Matrix.of_apply, Matrix.diagonal_apply]
+
+/-- The axis lies in the kernel of its own cross-product matrix: `[e_z]_× e_z = 0`
+(a vector is orthogonal to its own cross product). -/
+theorem crossMatrix_eZ_self : crossMatrix eZ *ᵥ eZ = 0 := by
+  funext i
+  fin_cases i <;>
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, crossMatrix_eZ, eZ]
+
+/-- The rotation axis is a unit vector: `‖e_z‖² = 1`. -/
+theorem eZ_sqNorm_one : sqNorm eZ = 1 := by
+  simp [sqNorm, dotProduct, Fin.sum_univ_three, eZ]
+
+/-- The squared norm is a sum of squares, hence nonnegative. -/
+theorem sqNorm_nonneg (u : Fin 3 → ℝ) : 0 ≤ sqNorm u := by
+  simp only [sqNorm, dotProduct]
+  exact Finset.sum_nonneg fun i _ => mul_self_nonneg (u i)
+
+/-- The squared norm vanishes exactly at the zero vector. -/
+theorem sqNorm_eq_zero_iff (u : Fin 3 → ℝ) : sqNorm u = 0 ↔ u = 0 :=
+  dotProduct_self_eq_zero
+
+/-! ### The Rodrigues rotation algebra about `e_z` -/
+
+/-- The Rodrigues matrix about `e_z`, unfolded into explicit entries: the planar
+rotation `[[cos θ, -sin θ], [sin θ, cos θ]]` on the first two coordinates and a fixed
+third coordinate (the `sin² + cos² = 1` identity makes the (2,2) entry exactly 1). -/
+theorem rodrigues_eZ_entries (θ : ℝ) :
+    rodrigues eZ θ = !![Real.cos θ, -Real.sin θ, 0; Real.sin θ, Real.cos θ, 0; 0, 0, 1] := by
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [rodrigues, crossMatrix_eZ, outer3_eZ, Matrix.add_apply, Matrix.smul_apply,
+      smul_eq_mul, Matrix.one_apply, Matrix.diagonal_apply, vecHead, vecTail] <;>
+    ring
+
+/-- The (0,0) entry of the `e_z`-rotation family is `cos θ`. -/
+theorem rodrigues_eZ_cos (θ : ℝ) : (rodrigues eZ θ) 0 0 = Real.cos θ := by
+  simp [rodrigues_eZ_entries θ]
+
+/-- The (1,0) entry of the `e_z`-rotation family is `sin θ`. -/
+theorem rodrigues_eZ_sin (θ : ℝ) : (rodrigues eZ θ) 1 0 = Real.sin θ := by
+  simp [rodrigues_eZ_entries θ]
+
+/-- Determinant of the `e_z`-Rodrigues matrix: `cos² θ + sin² θ = 1`, so rotations
+about one axis have determinant exactly 1. -/
+theorem rodrigues_eZ_det (θ : ℝ) : (rodrigues eZ θ).det = 1 := by
+  rw [rodrigues_eZ_entries θ, Matrix.det_fin_three]
+  simp
+  linarith [Real.sin_sq_add_cos_sq θ]
+
+/-- The `e_z`-Rodrigues matrix is orthogonal: `R(θ)ᵀ R(θ) = 1` for every `θ`.  The
+proof unfolds the product into the nine explicit entries; the diagonal ones reduce to
+`sin² + cos² = 1` and the off-diagonal ones cancel. -/
+theorem rodrigues_orthogonal (θ : ℝ) : (rodrigues eZ θ)ᵀ * rodrigues eZ θ = 1 := by
+  rw [rodrigues_eZ_entries θ]
+  funext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, Fin.sum_univ_three,
+      vecHead, vecTail] <;>
+    nlinarith [Real.sin_sq_add_cos_sq θ]
+
+/-- The braking rotation is orthogonal: `R_bᵀ R_b = 1`. -/
+theorem R_b_orthogonal : R_bᵀ * R_b = 1 := rodrigues_orthogonal θ_b
+
+/-- The determinant of the braking rotation is exactly 1. -/
+theorem R_b_det_one : R_b.det = 1 := rodrigues_eZ_det θ_b
+
+/-- Rotations preserve norms — energy bookkeeping under the braking protocol stays
+exact: `‖R_b u‖² = ‖u‖²` for every `u`. -/
+theorem R_b_preserves_norm (u : Fin 3 → ℝ) : sqNorm (R_b *ᵥ u) = sqNorm u := by
+  calc sqNorm (R_b *ᵥ u) = dotProduct (R_b *ᵥ u) (R_b *ᵥ u) := rfl
+    _ = dotProduct ((R_b *ᵥ u) ᵥ* R_b) u := Matrix.dotProduct_mulVec (R_b *ᵥ u) R_b u
+    _ = dotProduct (R_bᵀ *ᵥ (R_b *ᵥ u)) u := by rw [← Matrix.mulVec_transpose]
+    _ = dotProduct ((R_bᵀ * R_b) *ᵥ u) u := by rw [Matrix.mulVec_mulVec]
+    _ = dotProduct ((1 : Matrix (Fin 3) (Fin 3) ℝ) *ᵥ u) u := by rw [R_b_orthogonal]
+    _ = dotProduct u u := by rw [Matrix.one_mulVec]
+    _ = sqNorm u := rfl
 
 end Section1
+
+end

@@ -64,7 +64,7 @@ REAL compilation. In the December-2026 sandbox run the toolchain WAS available
 (elan, `leanprover/lean4:v4.14.0`, mathlib v4.14.0 at the pinned tag with
 prebuilt oleans via `lake exe cache get`), and S07b executed: all 13 NsbCore
 modules build, 128 `#print axioms` lines are all admissible, `lake exe check`
-prints `Lean 4 type-check OK` (350 formal theorems). The compilation itself
+prints `Lean 4 type-check OK` (352 formal theorems). The compilation itself
 caught 41 errors in `CaptureCycle.lean` that static checks cannot see — they
 are catalogued in `verification/lean4/docs/AUDIT_FIXES.md` §8.
 

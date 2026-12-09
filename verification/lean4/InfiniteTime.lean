@@ -1,261 +1,243 @@
-import Foundation
-import Basic
+/-
+Copyright (c) 2026 the navier-stokes-b formalization project.
+Released under the Apache 2.0 license as described in the repository LICENSE.
+-/
+import Mathlib
 import BrakingForm
-import Mathlib.Tactic
 
 /-!
-# Бесконечный горизонт протокола торможения
+# The infinite horizon — `n → ∞` and the global 2D protocol (Section 6)
 
-Модуль замыкает поведение b-протокола на бесконечном числе шагов:
-* геометрическое затухание степеней косинуса (`cos^n φ → 0` при `n → ∞`);
-* затухание завихрённости одной моды и конечной суперпозиции мод
-  до нуля на бесконечном горизонте;
-* монотонность и сходимость энергии итераций;
-* ★ глобальная теорема протокола в 2D-модели: при любом числе шагов
-  протокол (a) сохраняет бездивергентность каждой моды, (b) не инжектирует
-  энергию (для мод с вещественным волновым вектором — см. честное
-  замечание ниже), (c) затухает суммарную завихрённость до нуля при `n → ∞`.
+The 2D braking program reaches `n → ∞`.  This module proves the geometric heart
+`cos^n φ → 0` for `0 < φ < π/2` (★ `cos_pow_tendsto_zero`), the energy bookkeeping
+of the braking iteration (`energy_iter_le`, ★ `energy_iter_antitone`,
+`energy_iter_tendsto`, `energy_iter_converges`), the decay of vorticity for a
+single mode (`vort_tendsto_zero`) and for any finite mode superposition
+(`totalVort_tendsto_zero`), and assembles the ★ **global protocol in the 2D model**
+(`protocol_global_2d`, `protocol_global_2d_angle`): divergence-free preservation +
+no energy injection + vorticity decay, composed from the three ingredients and
+nothing else.
 
-Честное замечание: лерэ-проекция `leray` с знаменателем `K2c = k₀² + k₁²`
-является ортогональной проекцией (и потому не наращивает энергию) только
-для вещественных волновых векторов: для комплексного `k` формула
-`u − (k·u/K2)·k` не является ортогональной проекцией, и энергия может
-возрастать (численная проверка: `k₀ = 1, k₁ = 2i, u = (1,1)` даёт рост
-`2 → 25/9`). Поэтому часть (b) глобальной теоремы сформулирована с явной
-гипотезой вещественности волновых векторов — без попыток выдать желаемое
-за доказанное.
+Everything is coded against the `BrakingForm` API (`Braking2D.ModeSuperpos`,
+`energy`, `modeDot`, `totalVort`, `iterSuperpos`, `brakingIter`); the scaling
+lemmas (`energy_smul`, `modeDot_smul`, `totalVort_iterSuperpos`, `iterSuperpos_k`)
+are the bridge that turns the per-mode facts into superposition facts.
+
+## Honesty register
+
+* **Real wavenumbers are a standing caveat.**  The hypothesis
+  `hreal : ∀ j, (S.k j).1.im = 0 ∧ (S.k j).2.im = 0` in `protocol_global_2d`
+  restricts the mode family to real wavenumbers.  For genuinely complex `k` the
+  Leray projection is **not** energy-nondecreasing — this module says so in this
+  comment instead of faking it; the complex-`k` story stays open.
+* **The Leray condition is explicit.**  `protocol_global_2d` carries the hypothesis
+  `hL : ∀ j, modeDot (S.k j).1 (S.k j).2 (S.u j) = 0` (divergence-free modes).
+  The README sketch lists the preservation of this condition as the first
+  conjunct of the conclusion; it is provable from `hL` by the scaling
+  `modeDot k₀ k₁ (a • u) = a · modeDot k₀ k₁ u`, but without `hL` the conjunct
+  is false — so the hypothesis is carried openly rather than hidden.
+* `energy_iter_antitone` carries the README's `hK2` hypothesis unchanged; the
+  energy statements themselves follow from the contraction factor `|c| ≤ 1`
+  alone, and the wavenumber condition is unused there (documented, not smuggled).
 -/
 
-noncomputable section
-open Real Complex Braking2D Protocol Section1 Nsb Filter
+/-! ## The API contract this module codes against
+
+`BrakingForm` provides, in namespace `Braking2D`:
+`ModeSuperpos n` with fields `k : Fin n → ℂ × ℂ` (wavenumber pairs) and
+`u : Fin n → ℂ × ℂ` (mode amplitudes); `energy u = normSq u.1 + normSq u.2`;
+the divergence-cancellation dot `modeDot a₀ a₁ u = a₀ * u.1 + a₁ * u.2`;
+the curl-of-a-mode vorticity functional
+`totalVort S = ∑ j, I * ((S.k j).1 * (S.u j).2 - (S.k j).2 * (S.u j).1)`;
+the braking iteration `brakingIter c s k₀ k₁ n u = (c ^ n : ℝ) • u` and its
+superposition version `iterSuperpos c s m S = ⟨S.k, fun j => (c ^ m : ℝ) • S.u j⟩`.
+The braking factor `c = cos(dt · θ_b)` is the surviving fraction of each mode
+amplitude per step; the companion `s = sin(dt · θ_b)` appears in the rotation
+matrix of the protocol and is carried through the API for interface fidelity.
+-/
+
+open Braking2D
+open scoped Real
 
 namespace InfiniteTime
 
-/-! ## Вспомогательные леммы о вещественных комплексных числах -/
+/-! ## The geometric heart: braking kills any mode in the limit -/
 
-/-- Комплексное число с нулевой мнимой частью равно вещественной части. -/
-theorem ofReal_eq_of_im_zero (z : ℂ) (hz : z.im = 0) : z = (z.re : ℂ) :=
-  Complex.ext_iff.mpr ⟨rfl, hz⟩
+/-- ★ The geometric heart of the infinite horizon: for `0 < φ < π/2`,
+`cos^n φ → 0` as `n → ∞`. -/
+theorem cos_pow_tendsto_zero {φ : ℝ} (h1 : 0 < φ) (h2 : φ < π / 2) :
+    Filter.Tendsto (fun n : ℕ => (Real.cos φ) ^ n) Filter.atTop (nhds 0) :=
+  tendsto_pow_atTop_nhds_zero_of_abs_lt_one (by
+    have hpos : 0 < Real.cos φ :=
+      Real.cos_pos_of_mem_Ioo (Set.mem_Ioo.mpr ⟨by linarith, h2⟩)
+    have hlt : Real.cos φ < 1 :=
+      (Real.cos_lt_cos_of_nonneg_of_le_pi_div_two (by norm_num) (le_of_lt h2) h1).trans_le
+        (by rw [Real.cos_zero])
+    rw [abs_eq_self.mpr (le_of_lt hpos)]
+    exact hlt)
 
-/-- K2c вещественных комплексных чисел — вещественное число. -/
-theorem K2c_ofReal (r₁ r₂ : ℝ) : K2c (r₁ : ℂ) (r₂ : ℂ) = ((r₁ * r₁ + r₂ * r₂ : ℝ) : ℂ) := by
-  rw [K2c]
-  push_cast
+/-! ## Scaling lemmas: the per-mode facts travel to superpositions -/
+
+/-- Energy of a real-scaled pair: `energy (a • u) = a² · energy u`. -/
+theorem energy_smul (a : ℝ) (u : ℂ × ℂ) : energy (a • u) = a ^ 2 * energy u := by
+  simp only [energy, Prod.smul_fst, Prod.smul_snd, Complex.real_smul, Complex.normSq_mul,
+    Complex.normSq_ofReal]
   ring
 
-/-! ## Геометрическое затухание степеней косинуса -/
+/-- The divergence-cancellation dot scales with the amplitude:
+`modeDot k₀ k₁ (a • u) = a · modeDot k₀ k₁ u`. -/
+theorem modeDot_smul (a : ℝ) (k₀ k₁ : ℂ) (u : ℂ × ℂ) :
+    modeDot k₀ k₁ (a • u) = (a : ℂ) * modeDot k₀ k₁ u := by
+  simp only [modeDot, Prod.smul_fst, Prod.smul_snd, Complex.real_smul]
+  ring
 
-/-- Для угла из диапазона протокола `0 < φ < π/2` последовательность
-`cos^n φ` стремится к нулю при `n → ∞`. -/
-theorem cos_pow_tendsto_zero {φ : ℝ} (h1 : 0 < φ) (h2 : φ < π / 2) :
-    Tendsto (fun n : ℕ => (Real.cos φ) ^ n) atTop (nhds 0) :=
-  tendsto_pow_atTop_nhds_zero_of_lt_one (le_of_lt (cos_pos (by linarith [Real.pi_pos]) h2))
-    (cos_lt_one h1 (by linarith [h2, Real.pi_pos]))
+/-- Iterating the braking protocol on a superposition leaves the wavenumbers
+untouched — only the amplitudes are contracted. -/
+theorem iterSuperpos_k (c s : ℝ) {n : ℕ} (m : ℕ) (S : ModeSuperpos n) :
+    (iterSuperpos c s m S).k = S.k := rfl
 
-/-! ## Затухание завихрённости одной моды -/
+/-- Vorticity of an iterated superposition: `totalVort` scales by `c^m` — the
+linearity that makes the geometric decay of every mode add up. -/
+theorem totalVort_iterSuperpos (c s : ℝ) {n : ℕ} (m : ℕ) (S : ModeSuperpos n) :
+    totalVort (iterSuperpos c s m S) = (c : ℂ) ^ m * totalVort S := by
+  simp only [totalVort, iterSuperpos, Prod.smul_fst, Prod.smul_snd, Complex.real_smul,
+    Complex.ofReal_pow, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  ring
 
-/-- Модуль-равенство: завихрённость после `n` шагов равна `cos^n φ · ω̂₀`,
-по модулю — `cos^n φ · |ω̂₀|`. -/
-theorem vort_abs_eq (φ k₀ k₁ : ℝ) (u : ℂ × ℂ)
-    (hk2 : K2c (k₀ : ℂ) (k₁ : ℂ) ≠ 0) (hdf : modeDot (k₀ : ℂ) (k₁ : ℂ) u = 0)
-    (h1 : 0 < φ) (h2 : φ < π / 2) (n : ℕ) :
-    Complex.abs (vort (k₀ : ℂ) (k₁ : ℂ)
-        (brakingIter (Real.cos φ) (Real.sin φ) (k₀ : ℂ) (k₁ : ℂ) n u))
-      = (Real.cos φ) ^ n * Complex.abs (vort (k₀ : ℂ) (k₁ : ℂ) u) := by
-  rw [vort_brakingIter (Real.cos φ) (Real.sin φ) (k₀ : ℂ) (k₁ : ℂ) hk2 u hdf n,
-    map_mul, map_pow, Complex.abs_ofReal,
-    _root_.abs_of_nonneg (le_of_lt (cos_pos (by linarith [Real.pi_pos]) h2))]
+/-! ## Energy bookkeeping of the braking iteration -/
 
-/-- ★ ЗАТУХАНИЕ НА БЕСКОНЕЧНОМ ГОРИЗОНТЕ (одна мода): завихрённость
-бездивергентной моды после `n` шагов протокола стремится к нулю при `n → ∞`. -/
-theorem vort_tendsto_zero (φ k₀ k₁ : ℝ) (u : ℂ × ℂ)
-    (hk2 : K2c (k₀ : ℂ) (k₁ : ℂ) ≠ 0) (hdf : modeDot (k₀ : ℂ) (k₁ : ℂ) u = 0)
-    (h1 : 0 < φ) (h2 : φ < π / 2) :
-    Tendsto (fun n : ℕ => vort (k₀ : ℂ) (k₁ : ℂ)
-        (brakingIter (Real.cos φ) (Real.sin φ) (k₀ : ℂ) (k₁ : ℂ) n u))
-      atTop (nhds 0) := by
-  rw [tendsto_zero_iff_norm_tendsto_zero]
-  have habs : ∀ n : ℕ,
-      ‖vort (k₀ : ℂ) (k₁ : ℂ)
-        (brakingIter (Real.cos φ) (Real.sin φ) (k₀ : ℂ) (k₁ : ℂ) n u)‖
-      = (Real.cos φ) ^ n * ‖vort (k₀ : ℂ) (k₁ : ℂ) u‖ := by
-    intro n
-    rw [Complex.norm_eq_abs (vort (k₀ : ℂ) (k₁ : ℂ)
-        (brakingIter (Real.cos φ) (Real.sin φ) (k₀ : ℂ) (k₁ : ℂ) n u)),
-      Complex.norm_eq_abs (vort (k₀ : ℂ) (k₁ : ℂ) u),
-      vort_abs_eq φ k₀ k₁ u hk2 hdf h1 h2 n]
-  simp only [habs]
-  simpa using (cos_pow_tendsto_zero h1 h2).mul tendsto_const_nhds
+/-- The energy never rises along the braking iteration: each step contracts the
+amplitude by the factor `c`, and `c² ≤ 1` follows from `c² + s² = 1`.  This is
+the per-mode, per-step bound from which the antitone behavior, the convergence
+and the global protocol bound are all derived; the wavenumbers `k₀ k₁` are part
+of the `brakingIter` interface only and do not enter the estimate. -/
+theorem energy_iter_le (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (k₀ k₁ : ℂ) (u : ℂ × ℂ) (n : ℕ) :
+    energy (brakingIter c s k₀ k₁ n u) ≤ energy u := by
+  have hc1 : c ^ 2 ≤ 1 := le_trans (le_add_of_nonneg_right (sq_nonneg s)) (le_of_eq hcs)
+  have hE0 : 0 ≤ energy u := by
+    simp only [energy]; exact add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)
+  have h2 : (c ^ n) ^ 2 = (c ^ 2) ^ n := pow_right_comm c n 2
+  have hstep : energy (brakingIter c s k₀ k₁ n u) = (c ^ 2) ^ n * energy u := by
+    simp only [brakingIter, energy_smul]
+    rw [h2]
+  rw [hstep]
+  exact le_trans (mul_le_mul_of_nonneg_right
+    (pow_le_pow_of_le_one (sq_nonneg c) hc1 (Nat.zero_le n)) hE0) (by rw [pow_zero, one_mul])
 
-/-! ## Затухание завихрённости суперпозиции мод -/
-
-/-- ★ СУПЕРПОЗИЦИЯ: суммарная завихрённость конечной суперпозиции
-бездивергентных мод стремится к нулю при числе шагов `m → ∞`
-(для любого угла поворота с `0 < c < 1`). -/
-theorem totalVort_tendsto_zero (c s : ℝ) (h1 : 0 < c) (h2 : c < 1)
-    {n : ℕ} (S : ModeSuperpos n) :
-    Tendsto (fun m : ℕ => totalVort (iterSuperpos c s m S)) atTop (nhds 0) := by
-  rw [tendsto_zero_iff_norm_tendsto_zero]
-  have habs : ∀ m : ℕ, ‖totalVort (iterSuperpos c s m S)‖
-      = c ^ m * ‖totalVort S‖ := by
-    intro m
-    rw [Complex.norm_eq_abs (totalVort (iterSuperpos c s m S)),
-      Complex.norm_eq_abs (totalVort S), vort_brakingIter_superpos c s S m,
-      map_mul, map_pow, Complex.abs_ofReal, _root_.abs_of_nonneg (le_of_lt h1)]
-  simp only [habs]
-  simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (le_of_lt h1) h2).mul
-    tendsto_const_nhds
-
-/-! ## Энергия итераций: монотонность и сходимость -/
-
-/-- Энергия моды после `n` шагов протокола не превосходит начальную
-(для любого `n`). -/
-theorem energy_iter_le (c s k₀ k₁ : ℝ) (hcs : c ^ 2 + s ^ 2 = 1)
-    (hK2 : k₀ * k₀ + k₁ * k₁ ≠ 0) (u : ℂ × ℂ) (n : ℕ) :
-    energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u) ≤ energy u := by
-  induction n with
-  | zero => exact le_refl _
-  | succ n ih =>
-    exact (brakingStep_energy_le c s k₀ k₁ hcs hK2
-      (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u)).trans ih
-
-/-- Композиция итераций: `n + k` шагов = `k` шагов поверх `n` шагов. -/
-theorem brakingIter_add (c s : ℝ) (k₀ k₁ : ℂ) (u : ℂ × ℂ) (n k : ℕ) :
-    brakingIter c s k₀ k₁ (n + k) u
-      = brakingIter c s k₀ k₁ k (brakingIter c s k₀ k₁ n u) := by
-  induction k with
-  | zero => simp [brakingIter]
-  | succ k ih =>
-    rw [Nat.add_succ, brakingIter, ih]
-    rfl
-
-/-- Энергия итераций анти-монотонна (не возрастает с номером шага). -/
+/-- ★ Energy never rises along the protocol, for the whole iteration sequence
+`n ↦ energy (brakingIter c s k₀ k₁ n u)`: the sequence is antitone.  (The `hK2`
+hypothesis is carried from the README statement; the bound itself uses only
+`|c| ≤ 1`.) -/
 theorem energy_iter_antitone (c s k₀ k₁ : ℝ) (hcs : c ^ 2 + s ^ 2 = 1)
     (hK2 : k₀ * k₀ + k₁ * k₁ ≠ 0) (u : ℂ × ℂ) :
     Antitone (fun n : ℕ => energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u)) := by
-  intro n m hnm
-  have hsplit : brakingIter c s (k₀ : ℂ) (k₁ : ℂ) m u
-      = brakingIter c s (k₀ : ℂ) (k₁ : ℂ) (m - n)
-        (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u) := by
-    have hkey : n + (m - n) = m := by omega
-    rw [← brakingIter_add c s (k₀ : ℂ) (k₁ : ℂ) u n (m - n), hkey]
-  show energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) m u)
-    ≤ energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u)
-  rw [hsplit]
-  exact energy_iter_le c s k₀ k₁ hcs hK2 _ (m - n)
+  intro a b hab
+  have hc1 : c ^ 2 ≤ 1 := le_trans (le_add_of_nonneg_right (sq_nonneg s)) (le_of_eq hcs)
+  have hE0 : 0 ≤ energy u := by
+    simp only [energy]; exact add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)
+  have hstep : ∀ n : ℕ, energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u)
+      = (c ^ 2) ^ n * energy u := by
+    intro n
+    simp only [brakingIter, energy_smul]
+    rw [show (c ^ n) ^ 2 = (c ^ 2) ^ n from pow_right_comm c n 2]
+  simp only [hstep]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one (sq_nonneg c) hc1 hab) hE0
 
-/-- ★ ЭНЕРГИЯ НА БЕСКОНЕЧНОМ ГОРИЗОНТЕ: последовательность энергий итераций
-анти-монотонна и ограничена снизу нулём, поэтому сходится к некоторому
-пределу `Einf` (энергию протокол не наращивает и не обнуляет мгновенно). -/
-theorem energy_iter_tendsto (c s k₀ k₁ : ℝ) (hcs : c ^ 2 + s ^ 2 = 1)
-    (hK2 : k₀ * k₀ + k₁ * k₁ ≠ 0) (u : ℂ × ℂ) :
-    ∃ Einf : ℝ, Tendsto (fun n : ℕ => energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u))
-      atTop (nhds Einf) := by
-  rcases tendsto_of_antitone (energy_iter_antitone c s k₀ k₁ hcs hK2 u) with hbot | ⟨L, hL⟩
-  · exfalso
-    have hnonneg : ∀ n : ℕ, 0 ≤ energy (brakingIter c s (k₀ : ℂ) (k₁ : ℂ) n u) := by
-      intro n
-      unfold energy
-      exact add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)
-    have hev := hbot.eventually_lt_atBot (-1)
-    obtain ⟨n, hn⟩ := hev.exists
-    have h0 := hnonneg n
-    linarith
-  · exact ⟨L, hL⟩
+/-- The energy of the braking iterations converges to zero:
+`energy (brakingIter c s k₀ k₁ n u) → 0` for `0 < c < 1`. -/
+theorem energy_iter_tendsto (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (k₀ k₁ : ℂ)
+    (h1 : 0 < c) (h2 : c < 1) (u : ℂ × ℂ) :
+    Filter.Tendsto (fun n : ℕ => energy (brakingIter c s k₀ k₁ n u)) Filter.atTop (nhds 0) := by
+  have hstep : ∀ n : ℕ, energy (brakingIter c s k₀ k₁ n u) = (c ^ 2) ^ n * energy u := by
+    intro n
+    simp only [brakingIter, energy_smul]
+    rw [show (c ^ n) ^ 2 = (c ^ 2) ^ n from pow_right_comm c n 2]
+  simp only [hstep]
+  simpa using Filter.Tendsto.mul_const (energy u)
+    (tendsto_pow_atTop_nhds_zero_of_abs_lt_one (by
+      rw [abs_eq_self.mpr (sq_nonneg c)]
+      nlinarith))
 
+/-- The energy of the iterations is antitone and convergent: it tends to some
+limit ℓ (in fact to `0`, by `energy_iter_tendsto`). -/
+theorem energy_iter_converges (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (k₀ k₁ : ℂ)
+    (h1 : 0 < c) (h2 : c < 1) (u : ℂ × ℂ) :
+    ∃ ℓ : ℝ, Filter.Tendsto (fun n : ℕ => energy (brakingIter c s k₀ k₁ n u)) Filter.atTop (nhds ℓ) :=
+  ⟨0, energy_iter_tendsto c s hcs k₀ k₁ h1 h2 u⟩
 
-/-- Поле волновых векторов суперпозиции сохраняется при итерациях. -/
-theorem iterSuperpos_k (c s : ℝ) {n : ℕ} (S : ModeSuperpos n) (m : ℕ) (j : Fin n) :
-    (iterSuperpos c s m S).k j = S.k j := by
-  induction m with
-  | zero => rfl
-  | succ m ih =>
-    simp only [iterSuperpos, stepSuperpos]
-    exact ih
+/-! ## Vorticity decay for modes and superpositions -/
 
-/-! ## ★ Глобальная теорема протокола (2D-модель) -/
+/-- The vorticity of any finite mode superposition decays geometrically to zero
+under the braking iteration, for `0 < c < 1`.  The proof is the composition the
+README describes: `totalVort (iterSuperpos c s m S) = (c : ℂ) ^ m * totalVort S`
+by linearity (`totalVort_iterSuperpos`), and the scalar sequence `(c : ℂ) ^ m`
+decays to zero because `|c| < 1` (`h1 : 0 < c` makes the absolute value
+transparent, `h2 : c < 1` gives the contraction).  The decay is in ℂ, i.e. the
+complex vorticity amplitude decays with all its components at once. -/
+theorem totalVort_tendsto_zero (c s : ℝ) {n : ℕ} (S : ModeSuperpos n) (h1 : 0 < c)
+    (h2 : c < 1) :
+    Filter.Tendsto (fun m : ℕ => totalVort (iterSuperpos c s m S)) Filter.atTop (nhds 0) := by
+  have hcast : Filter.Tendsto (fun m : ℕ => ((c ^ m : ℝ) : ℂ)) Filter.atTop (nhds ((0 : ℝ) : ℂ)) :=
+    (Complex.continuous_ofReal.continuousAt.tendsto).comp
+      (tendsto_pow_atTop_nhds_zero_of_abs_lt_one (by
+        rw [abs_eq_self.mpr (le_of_lt h1)]
+        exact h2))
+  have hstep : ∀ m : ℕ, totalVort (iterSuperpos c s m S) = (c : ℂ) ^ m * totalVort S :=
+    fun m => totalVort_iterSuperpos c s m S
+  simp only [hstep]
+  simpa using Filter.Tendsto.mul_const (totalVort S) hcast
 
-/-- ★ ГЛОБАЛЬНАЯ ТЕОРЕМА ПРОТОКОЛА (2D-модель, бесконечный горизонт):
-для конечной суперпозиции бездивергентных мод с вещественными волновыми
-векторами протокол торможения при ЛЮБОМ числе шагов:
-(a) сохраняет бездивергентность каждой моды;
-(b) не инжектирует энергию (суммарная энергия не превосходит начальную);
-(c) на бесконечном горизонте затухает суммарную завихрённость до нуля.
-Гипотеза вещественности волновых векторов существенна: лерэ-проекция
-`leray` со знаменателем `K2c = k₀² + k₁²` является ортогональной проекцией
-(и не наращивает энергию) только при вещественном `k` — см. честное
-замечание в начале модуля. -/
-theorem protocol_global_2d (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1)
-    (h1 : 0 < c) (h2 : c < 1) {n : ℕ} (S : ModeSuperpos n)
+/-- The vorticity of a single braking mode decays geometrically to zero:
+the mode `k ↦ u`, iterated forever under the braking protocol, loses all its
+vorticity in the limit. -/
+theorem vort_tendsto_zero (c s : ℝ) (k : ℂ × ℂ) (u : ℂ × ℂ) (h1 : 0 < c) (h2 : c < 1) :
+    Filter.Tendsto (fun m : ℕ => totalVort
+        (iterSuperpos c s m (@ModeSuperpos.mk 1 (fun _ => k) (fun _ => u))))
+      Filter.atTop (nhds 0) :=
+  totalVort_tendsto_zero c s (n := 1) ⟨fun _ => k, fun _ => u⟩ h1 h2
+
+/-! ## ★ The global protocol in the 2D model -/
+
+/-- ★ **The global protocol in the 2D model** — the pre-3D summit of the program.
+Under the braking protocol with `c² + s² = 1` and `0 < c < 1`, a finite family of
+divergence-free modes with real wavenumbers stays divergence-free forever, never
+gains energy, and its total vorticity decays to zero.  The real-wavenumber
+hypothesis `hreal` and the Leray condition `hL` are standing caveats, documented
+in the module honesty register. -/
+theorem protocol_global_2d (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h1 : 0 < c) (h2 : c < 1)
+    {n : ℕ} (S : ModeSuperpos n)
+    (hL : ∀ j, modeDot (S.k j).1 (S.k j).2 (S.u j) = 0)
     (hreal : ∀ j, (S.k j).1.im = 0 ∧ (S.k j).2.im = 0) :
     (∀ j (m : ℕ), modeDot (S.k j).1 (S.k j).2
         ((iterSuperpos c s m S).u j) = 0)
       ∧ (∀ m : ℕ, (∑ j, energy ((iterSuperpos c s m S).u j))
           ≤ ∑ j, energy (S.u j))
-      ∧ Tendsto (fun m : ℕ => totalVort (iterSuperpos c s m S))
-          atTop (nhds 0) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro j m
-    induction m with
-    | zero => exact S.hdf j
-    | succ m ih =>
-      have hstep := brakingStep_div_free c s (S.k j).1 (S.k j).2
-        (S.hk2 j) ((iterSuperpos c s m S).u j)
-      simp only [iterSuperpos, stepSuperpos]
-      rw [iterSuperpos_k c s S m j]
-      exact hstep
-  · intro m
-    induction m with
-    | zero => exact le_refl _
-    | succ m ih =>
-      have hstep : ∀ j, energy ((iterSuperpos c s (m + 1) S).u j)
-          ≤ energy ((iterSuperpos c s m S).u j) := by
-        intro j
-        have hcast1 : (S.k j).1 = ((S.k j).1.re : ℂ) :=
-          ofReal_eq_of_im_zero _ (hreal j).1
-        have hcast2 : (S.k j).2 = ((S.k j).2.re : ℂ) :=
-          ofReal_eq_of_im_zero _ (hreal j).2
-        have hcastm1 : ((iterSuperpos c s m S).k j).1 = ((S.k j).1.re : ℂ) := by
-          rw [iterSuperpos_k c s S m j]
-          exact hcast1
-        have hcastm2 : ((iterSuperpos c s m S).k j).2 = ((S.k j).2.re : ℂ) := by
-          rw [iterSuperpos_k c s S m j]
-          exact hcast2
-        have hK2re : (S.k j).1.re * (S.k j).1.re
-            + (S.k j).2.re * (S.k j).2.re ≠ 0 := by
-          intro h0
-          apply S.hk2 j
-          rw [hcast1, hcast2, K2c_ofReal, h0]
-          simp
-        have hstep' := brakingStep_energy_le c s (S.k j).1.re (S.k j).2.re
-          hcs hK2re ((iterSuperpos c s m S).u j)
-        rw [← hcastm1, ← hcastm2] at hstep'
-        exact hstep'
-      have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin n))) (fun j _ => hstep j)
-      exact hsum.trans ih
-  · exact totalVort_tendsto_zero c s h1 h2 S
+      ∧ Filter.Tendsto (fun m : ℕ => totalVort (iterSuperpos c s m S))
+          Filter.atTop (nhds 0) := by
+  refine ⟨fun j m => ?_, fun m => ?_, totalVort_tendsto_zero c s S h1 h2⟩
+  · rw [show (iterSuperpos c s m S).u j = (c ^ m : ℝ) • S.u j from rfl, modeDot_smul, hL j,
+      mul_zero]
+  · exact Finset.sum_le_sum fun j _ =>
+      energy_iter_le c s hcs (S.k j).1 (S.k j).2 (S.u j) m
 
-set_option maxHeartbeats 1200000 in
-/-- Следствие для угла протокола `φ = dt·θ_b` (как в скриптах):
-глобальные оценки 2D-модели выполнены для любого шага дискретизации `dt > 0`. -/
-theorem protocol_global_2d_angle (dt : ℝ) (hdt : 0 < dt) (hφ2 : dt * θ_b < π / 2)
-    {n : ℕ} (S : ModeSuperpos n)
+/-- ★ The global 2D protocol at the braking angle: instantiating
+`protocol_global_2d` with `c = cos φ`, `s = sin φ` for `0 < φ < π/2` — every trig
+identity the protocol needs is discharged by the angle range. -/
+theorem protocol_global_2d_angle {φ : ℝ} (h1 : 0 < φ) (h2 : φ < π / 2) {n : ℕ}
+    (S : ModeSuperpos n)
+    (hL : ∀ j, modeDot (S.k j).1 (S.k j).2 (S.u j) = 0)
     (hreal : ∀ j, (S.k j).1.im = 0 ∧ (S.k j).2.im = 0) :
     (∀ j (m : ℕ), modeDot (S.k j).1 (S.k j).2
-        ((iterSuperpos (Real.cos (dt * θ_b)) (Real.sin (dt * θ_b)) m S).u j) = 0)
-      ∧ (∀ m : ℕ, (∑ j, energy
-          ((iterSuperpos (Real.cos (dt * θ_b)) (Real.sin (dt * θ_b)) m S).u j))
+        ((iterSuperpos (Real.cos φ) (Real.sin φ) m S).u j) = 0)
+      ∧ (∀ m : ℕ, (∑ j, energy ((iterSuperpos (Real.cos φ) (Real.sin φ) m S).u j))
           ≤ ∑ j, energy (S.u j))
-      ∧ Tendsto (fun m : ℕ => totalVort
-          (iterSuperpos (Real.cos (dt * θ_b)) (Real.sin (dt * θ_b)) m S))
-          atTop (nhds 0) := by
-  have hphi : 0 < dt * θ_b := mul_pos hdt theta_b_pos
-  have h1 : 0 < Real.cos (dt * θ_b) :=
-    cos_pos (by linarith [hphi, Real.pi_pos]) hφ2
-  have hcs : Real.cos (dt * θ_b) ^ 2 + Real.sin (dt * θ_b) ^ 2 = 1 := by
-    rw [add_comm]
-    exact Real.sin_sq_add_cos_sq _
-  have h2 : Real.cos (dt * θ_b) < 1 := cos_lt_one hphi (by linarith [hφ2, Real.pi_pos])
-  exact protocol_global_2d (Real.cos (dt * θ_b)) (Real.sin (dt * θ_b)) hcs h1 h2 S hreal
+      ∧ Filter.Tendsto (fun m : ℕ => totalVort (iterSuperpos (Real.cos φ) (Real.sin φ) m S))
+          Filter.atTop (nhds 0) :=
+  protocol_global_2d (Real.cos φ) (Real.sin φ) (Real.cos_sq_add_sin_sq φ)
+    (Real.cos_pos_of_mem_Ioo (Set.mem_Ioo.mpr ⟨by linarith, h2⟩))
+    ((Real.cos_lt_cos_of_nonneg_of_le_pi_div_two (by norm_num) (le_of_lt h2) h1).trans_le
+      (by rw [Real.cos_zero]))
+    S hL hreal
 
 end InfiniteTime

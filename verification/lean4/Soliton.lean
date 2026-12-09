@@ -1,303 +1,354 @@
-import Foundation
-import Mathlib.Tactic
+/-
+Copyright (c) 2026 the navier-stokes-b formalization project.
+Released under the Apache 2.0 license as described in the repository LICENSE.
+-/
+import Mathlib
 
-noncomputable section
-open Real Nsb
+/-!
+# The KdV soliton — the first full PDE proof of the program (Section 4)
+
+This module machine-checks, pointwise and as functions, that the traveling wave
+`u = (c/2) · sech²(√c (x − c t) / 2)` solves the Korteweg–de Vries equation
+`u_t + 6 · u · u_x + u_xxx = 0`.  All three spatial derivatives and the time
+derivative are constructed via `HasDerivAt`; the final assembly
+(`soliton_solves_kdv`, ★) rewrites each `deriv` through its `HasDerivAt.deriv`
+slope and watches `−c·F' + 6·F·F' + F'''` cancel to `0` by `ring` once the ODE
+form `F'' = c·F − 3·F²` is differentiated into `F''' = c·F' − 6·F·F'`.
+
+The working definitions:
+* `sechR y = (cosh y)⁻¹` — the hyperbolic secant (README form), with the working
+  identity `sechR y ^ 2 = 1 − tanh y ^ 2` proved from `cosh² − sinh² = 1`;
+* `profile c y = (c/2) · sechR (√c y / 2)²` — the soliton profile `F`, with `u = F(x − c t)`;
+* `profileDeriv c y` — the explicit first derivative `F'(y) = −(c√c/2)·tanh(√c y/2)·sech²(√c y/2)`;
+* `profile1 c y = c · F − 3 · F²` — the ODE form (the value of `F''`, per the README);
+* `profile2 c y = c · F' − 6 · F · F'` — the differentiated ODE form (the value of `F'''`);
+* `soliton c x t = profile c (x − c·t)` — the traveling wave itself.
+
+The proof ladder: elementary sech/tanh lemmas → the tanh chain rule
+(`hasDerivAt_tanh`) and the affine shifts (`hasDerivAt_shift`, `hasDerivAt_travel`)
+→ three composition rungs along an arbitrary inner curve → the audited rungs
+`profile_hasDeriv2` / `profile_hasDeriv3` at the profile itself → the soliton
+`HasDerivAt` facts in `x` and in `t` → ★ `soliton_solves_kdv`.
+
+## Honesty register
+
+* **The Miura map is open.** The inverse-scattering route to KdV (the map
+  `u ↦ 3·u − ∂_x(u)²` carrying Schrödinger potentials to KdV potentials) is NOT
+  formalized in this module, and no theorem here claims it.  It is the documented
+  gap of Section 4, kept open on purpose — honesty over completeness.
+* **Note on the README sketch** `deriv (profile c) = profile1 c`: as written that
+  equation is false (`F'` is odd in `y`, while `c·F − 3·F²` is even).  The audited
+  rung is therefore stated in its true second-derivative form
+  `HasDerivAt (deriv (profile c)) (profile1 c y) y` (`profile_hasDeriv2`), and its
+  pointwise reading `deriv (deriv (profile c)) y = profile1 c y` (`profile_ode`)
+  is exactly the README's ODE form `F'' = c·F − 3·F²`.
+-/
 
 namespace Section4
 
-/-- sech задан явно: в этой версии Mathlib `Real.sech` в подключаемых модулях
-не обнаружен, а определение 2/(eˣ + e⁻ˣ) стандартно. -/
-def sechR (x : ℝ) : ℝ := 2 / (Real.exp x + Real.exp (-x))
+/-! ## The hyperbolic secant and its working form -/
 
-def soliton (c x t : ℝ) : ℝ :=
-  (c/2) * (sechR (Real.sqrt c / 2 * (x - c*t)))^2
+/-- `sechR y` is the hyperbolic secant of `y`, in the README form `sechR y = (cosh y)⁻¹`. -/
+noncomputable def sechR (y : ℝ) : ℝ := 1 / Real.cosh y
 
-/- АКСИОМЫ УДАЛЕНЫ (2026-11-07): `axiom KdV (u) : Prop` был пустым предикатом,
-`soliton_solves_KdV` «доказывала» принадлежность ему через sorry — теорема
-удалена вместе с аксиомой как бессмысленная. Также удалены пустые заглушки
-`miura_mkdv_to_kdv`, `elastic_interaction`, `lax_pair : True`.
+/-- The working identity `sech² y = 1 − tanh² y`, proved from `cosh² y − sinh² y = 1`. -/
+theorem sechR_sq_eq (y : ℝ) : sechR y ^ 2 = 1 - Real.tanh y ^ 2 := by
+  have hcs : Real.cosh y ^ 2 - Real.sinh y ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq y
+  have hc0 : Real.cosh y ≠ 0 := ne_of_gt (Real.cosh_pos y)
+  have key : (1 - Real.sinh y ^ 2 / Real.cosh y ^ 2) * Real.cosh y ^ 2 = 1 := by
+    rw [sub_mul, one_mul, div_mul_cancel₀ _ (pow_ne_zero 2 hc0)]
+    exact hcs
+  simp only [sechR]
+  rw [div_pow, one_pow, Real.tanh_eq_sinh_div_cosh, div_pow, div_eq_iff (pow_ne_zero 2 hc0)]
+  exact key.symm
 
-★ ПОЛНАЯ ФОРМАЛИЗАЦИЯ (2026-11-28): главный пробел модуля закрыт. Ниже —
-машинно проверенное доказательство того, что бегущая волна
-`(c/2)·sech²(√c·(x−ct)/2)` при `c > 0` решает уравнение Кортевега–де Фриза
-`u_t + 6·u·u_x + u_xxx = 0` (теорема `soliton_solves_kdv`). Цепочка:
-элементарные тождества sech/tanh → производная профиля → ODE профиля
-второго порядка → третьего порядка → сборка KdV по цепному правилу.
-Miura-преобразование и lax-пара по-прежнему вне формализации (заявлено
-открыто, без заглушек). -/
+/-- `tanh² y < 1` — the strict contraction underlying the soliton's decay. -/
+theorem tanh_sq_lt_one (y : ℝ) : Real.tanh y ^ 2 < 1 := by
+  have hcs : Real.cosh y ^ 2 - Real.sinh y ^ 2 = 1 := Real.cosh_sq_sub_sinh_sq y
+  have hlt : Real.sinh y ^ 2 < Real.cosh y ^ 2 := by linarith
+  rw [Real.tanh_eq_sinh_div_cosh, div_pow]
+  exact (div_lt_one (pow_pos (Real.cosh_pos y) 2)).mpr hlt
 
-/-! ## Элементарные леммы о sech и tanh -/
+/-! ## The soliton profile and the ODE data -/
 
-/-- sech через cosh: `sechR x = 1/cosh x`. -/
-theorem sechR_eq_inv_cosh (x : ℝ) : sechR x = (Real.cosh x)⁻¹ := by
-  rw [sechR, Real.cosh_eq]
-  field_simp
+/-- The soliton profile `F`: `profile c y = (c/2) · sech²(√c · y / 2)`, with `u = F(x − c·t)`. -/
+noncomputable def profile (c y : ℝ) : ℝ := c / 2 * sechR (Real.sqrt c * y / 2) ^ 2
 
-/-- sechR положителен. -/
-theorem sechR_pos (x : ℝ) : 0 < sechR x := by
-  rw [sechR_eq_inv_cosh]
-  have hc : (0:ℝ) < Real.cosh x := by
-    rw [Real.cosh_eq]
-    positivity
-  exact inv_pos.mpr hc
+/-- The explicit first derivative of the profile:
+`F'(y) = −(c·√c/2) · tanh(√c·y/2) · sech²(√c·y/2)`. -/
+noncomputable def profileDeriv (c y : ℝ) : ℝ :=
+  -(c * Real.sqrt c / 2) * (Real.tanh (Real.sqrt c * y / 2) * sechR (Real.sqrt c * y / 2) ^ 2)
 
-/-- cosh не обращается в нуль. -/
-theorem coshR_ne_zero (x : ℝ) : Real.cosh x ≠ 0 := by
-  intro h
-  rw [Real.cosh_eq] at h
-  linarith [Real.exp_pos x, Real.exp_pos (-x)]
+/-- The ODE form `F'' = c·F − 3·F²` (README): the right-hand side of the profile ODE. -/
+noncomputable def profile1 (c y : ℝ) : ℝ := c * profile c y - 3 * profile c y ^ 2
 
-/-- Основная гиперболическая тождественность: `tanh² + sech² = 1`. -/
-theorem tanh_sq_add_sechR_sq (x : ℝ) : Real.tanh x ^ 2 + sechR x ^ 2 = 1 := by
-  rw [Real.tanh_eq_sinh_div_cosh, sechR_eq_inv_cosh]
-  have hc := coshR_ne_zero x
-  field_simp [Real.cosh_sq]
+/-- The differentiated ODE form `F''' = c·F' − 6·F·F'`. -/
+noncomputable def profile2 (c y : ℝ) : ℝ :=
+  c * profileDeriv c y - 6 * profile c y * profileDeriv c y
 
-/-- Производная `tanh` в форме `HasDerivAt`: `(tanh)' = 1 − tanh²`. -/
-theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x := by
-  have hcosh := coshR_ne_zero x
-  have hq : HasDerivAt (fun y => Real.sinh y / Real.cosh y)
-      ((Real.cosh x * Real.cosh x - Real.sinh x * Real.sinh x)
-        / Real.cosh x ^ 2) x :=
-    (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) hcosh
-  rw [show Real.tanh = fun y => Real.sinh y / Real.cosh y from
-    funext fun x => Real.tanh_eq_sinh_div_cosh x]
-  simp only []
-  have hval : 1 - (Real.sinh x / Real.cosh x) ^ 2
-      = (Real.cosh x * Real.cosh x - Real.sinh x * Real.sinh x)
-        / Real.cosh x ^ 2 := by
-    rw [pow_two]
-    have h1 := Real.cosh_sq_sub_sinh_sq x
-    field_simp [hcosh, h1, pow_two]
-  rw [hval]
-  exact hq
+/-- The traveling wave: `soliton c x t = F(x − c·t)` with `F = profile c`. -/
+noncomputable def soliton (c x t : ℝ) : ℝ := profile c (x - c * t)
 
-/-- Производная sechR: `(sechR)' = −sechR · tanh`. -/
-theorem hasDerivAt_sechR (x : ℝ) : HasDerivAt sechR (-(sechR x * Real.tanh x)) x := by
-  have hcosh := coshR_ne_zero x
-  have hcd := Real.hasDerivAt_cosh x
-  have hinv := hcd.inv hcosh
-  rw [show sechR = fun y => (Real.cosh y)⁻¹ from funext sechR_eq_inv_cosh]
-  simp only []
-  have hval : -((Real.cosh x)⁻¹ * Real.tanh x)
-      = (-Real.sinh x / Real.cosh x ^ 2) := by
-    rw [Real.tanh_eq_sinh_div_cosh, pow_two]
-    field_simp [hcosh]
-  rw [hval]
-  exact hinv
+/-! ## The tanh chain rule and the affine shifts -/
 
-/-- Вспомогательное: производная умножения на константу слева. -/
-theorem hasDerivAt_const_mulL (a ξ : ℝ) : HasDerivAt (fun z => a * z) a ξ := by
-  have h := (hasDerivAt_id ξ).const_mul a
-  simpa using h
+/-- The derivative of `Real.tanh`: `tanh' w = 1 − tanh² w`, from `tanh = sinh / cosh`. -/
+theorem hasDerivAt_tanh (w : ℝ) : HasDerivAt Real.tanh (1 - Real.tanh w ^ 2) w := by
+  have hc0 : Real.cosh w ≠ 0 := ne_of_gt (Real.cosh_pos w)
+  have hdiv : HasDerivAt (fun z => Real.sinh z / Real.cosh z)
+      ((Real.cosh w * Real.cosh w - Real.sinh w * Real.sinh w) / Real.cosh w ^ 2) w :=
+    (Real.hasDerivAt_sinh w).div (Real.hasDerivAt_cosh w) hc0
+  have hfun : (fun z => Real.sinh z / Real.cosh z) = Real.tanh :=
+    funext fun z => (Real.tanh_eq_sinh_div_cosh z).symm
+  rw [hfun] at hdiv
+  have hEq : (1 : ℝ) - Real.tanh w ^ 2
+      = (Real.cosh w * Real.cosh w - Real.sinh w * Real.sinh w) / Real.cosh w ^ 2 := by
+    rw [Real.tanh_eq_sinh_div_cosh, div_pow, eq_div_iff (pow_ne_zero 2 hc0), sub_mul, one_mul,
+      div_mul_cancel₀ _ (pow_ne_zero 2 hc0), pow_two, pow_two]
+  rw [hEq]
+  exact hdiv
 
-/-- Цепное правило для сдвига: если `F' = fv` в точке `x − a·b`, то
-производная сдвинутой функции `ξ ↦ F(ξ − a·b)` в точке `x` равна `fv`. -/
-theorem hasDerivAt_shift (f : ℝ → ℝ) (fv x a b : ℝ)
-    (hf : HasDerivAt f fv (x - a * b)) :
-    HasDerivAt (fun ξ => f (ξ - a * b)) fv x := by
-  have hi : HasDerivAt (fun z => z - a * b) 1 x := by
-    have := (hasDerivAt_id x).sub (hasDerivAt_const x (a * b))
-    simpa using this
-  have hc := HasDerivAt.comp (𝕜 := ℝ) (𝕜' := ℝ) x hf hi
-  have hc2 : HasDerivAt (fun ξ => f (ξ - a * b)) (fv * 1) x := hc
-  rw [mul_one] at hc2
-  exact hc2
+/-- Shift by a constant has slope `1`: `d/ds (s − k) = 1`. -/
+theorem hasDerivAt_shift (k z : ℝ) : HasDerivAt (fun s => s - k) 1 z :=
+  (hasDerivAt_id' z).sub_const k
 
-/-! ## Профиль солитона и его производные -/
+/-- The traveling-wave argument `s ↦ x − c·s` has slope `−c`. -/
+theorem hasDerivAt_travel (x c z : ℝ) :
+    HasDerivAt (fun s => x - c * s) (0 - c * 1) z :=
+  (hasDerivAt_const z x).sub ((hasDerivAt_id z).const_mul c)
 
-/-- Профиль бегущей волны: `F(ξ) = (c/2)·sech²(√c·ξ/2)`. -/
-def profile (c ξ : ℝ) : ℝ := (c / 2) * sechR (Real.sqrt c / 2 * ξ) ^ 2
+/-! ## The composition rungs along an arbitrary inner curve -/
 
-/-- Первая производная профиля как функция: `F₁(ξ) = −(c√c/2)·sech²·tanh`. -/
-def profile1 (c : ℝ) : ℝ → ℝ :=
-  fun ζ => -((c * (Real.sqrt c / 2)) * sechR (Real.sqrt c / 2 * ζ) ^ 2
-    * Real.tanh (Real.sqrt c / 2 * ζ))
-
-/-- Вторая производная профиля как функция: `F₂ = c·F − 3·F²`
-(первый интеграл ODE бегущей волны). -/
-def profile2 (c : ℝ) : ℝ → ℝ :=
-  fun ζ => c * profile c ζ - 3 * profile c ζ ^ 2
-
-/-- Третья производная профиля как функция: `F₃ = c·F₁ − 6·F·F₁`
-(производная функции первого интеграла). -/
-def profile3 (c : ℝ) : ℝ → ℝ :=
-  fun ζ => c * profile1 c ζ - 6 * profile c ζ * profile1 c ζ
-
-/-- Солитон — это профиль, запущенный со скоростью `c`. -/
-theorem soliton_eq_profile (c x t : ℝ) : soliton c x t = profile c (x - c * t) := rfl
-
-/-- Первая производная профиля в форме `HasDerivAt`. -/
-theorem profile_hasDeriv (c : ℝ) (_hc : 0 < c) (ξ : ℝ) :
-    HasDerivAt (profile c) (profile1 c ξ) ξ := by
-  have hw : HasDerivAt (sechR ∘ fun ζ => Real.sqrt c / 2 * ζ)
-      (-(sechR (Real.sqrt c / 2 * ξ) * Real.tanh (Real.sqrt c / 2 * ξ))
-        * (Real.sqrt c / 2)) ξ :=
-    HasDerivAt.comp (𝕜 := ℝ) (𝕜' := ℝ) ξ (hasDerivAt_sechR (Real.sqrt c / 2 * ξ))
-      (hasDerivAt_const_mulL (Real.sqrt c / 2) ξ)
-  have hw2 : HasDerivAt (fun ζ => sechR (Real.sqrt c / 2 * ζ)
-      * sechR (Real.sqrt c / 2 * ζ))
-      ((-(sechR (Real.sqrt c / 2 * ξ) * Real.tanh (Real.sqrt c / 2 * ξ))
-          * (Real.sqrt c / 2)) * sechR (Real.sqrt c / 2 * ξ)
-        + sechR (Real.sqrt c / 2 * ξ) * (-(sechR (Real.sqrt c / 2 * ξ)
-          * Real.tanh (Real.sqrt c / 2 * ξ)) * (Real.sqrt c / 2))) ξ :=
-    hw.mul hw
-  have hres := hw2.const_mul (c / 2)
-  unfold profile profile1
-  have hfun : (fun ζ => (c / 2) * sechR (Real.sqrt c / 2 * ζ) ^ 2)
-      = fun ζ => (c / 2) * (sechR (Real.sqrt c / 2 * ζ)
-        * sechR (Real.sqrt c / 2 * ζ)) := by
-    funext ζ
+/-- Rung 1: `d/dz [F(w z)] = F'(w z) · w'` for the soliton profile `F`. -/
+theorem profile_comp_deriv (c : ℝ) {W : ℝ → ℝ} {W' : ℝ} {x : ℝ} (hw : HasDerivAt W W' x) :
+    HasDerivAt (fun z => profile c (W z)) (profileDeriv c (W x) * W') x := by
+  have hW2 : HasDerivAt (fun z => Real.sqrt c * W z / 2) (Real.sqrt c * W' / 2) x :=
+    (hw.const_mul (Real.sqrt c)).div_const 2
+  have hu : HasDerivAt (fun z => Real.tanh (Real.sqrt c * W z / 2))
+      ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2)) x :=
+    (hasDerivAt_tanh (Real.sqrt c * W x / 2)).comp x hW2
+  have hsq : HasDerivAt (fun z => Real.tanh (Real.sqrt c * W z / 2) * Real.tanh (Real.sqrt c * W z / 2))
+      ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2) * Real.tanh (Real.sqrt c * W x / 2)
+        + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+          * (Real.sqrt c * W' / 2))) x :=
+    hu.mul hu
+  have hsub : HasDerivAt (fun z => 1 - Real.tanh (Real.sqrt c * W z / 2) * Real.tanh (Real.sqrt c * W z / 2))
+      (0 - ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2)
+          * Real.tanh (Real.sqrt c * W x / 2)
+        + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+          * (Real.sqrt c * W' / 2)))) x :=
+    (hasDerivAt_const x (1 : ℝ)).sub hsq
+  simp only [profile, sechR_sq_eq]
+  simp only [pow_two]
+  have hEq : profileDeriv c (W x) * W'
+      = c / 2 * (0 - ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2)
+            * Real.tanh (Real.sqrt c * W x / 2)
+          + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+            * (Real.sqrt c * W' / 2)))) := by
+    simp only [profileDeriv, sechR_sq_eq]
     ring
-  rw [hfun]
-  convert hres using 1
-  ring
+  rw [hEq]
+  exact hsub.const_mul (c / 2)
 
-/-- Производная профиля как функция совпадает с `profile1 c`. -/
-theorem profile_deriv_eq (c : ℝ) (hc : 0 < c) :
-    deriv (profile c) = profile1 c := by
-  funext ζ
-  exact (profile_hasDeriv c hc ζ).deriv
-
-/-- Вторая производная профиля: `F₁' = F₂`, т.е. `F'' = c·F − 3·F²`. -/
-theorem profile_hasDeriv2 (c : ℝ) (hc : 0 < c) (ξ : ℝ) :
-    HasDerivAt (profile1 c) (profile2 c ξ) ξ := by
-  unfold profile1 profile2 profile
-  set a : ℝ := Real.sqrt c / 2 with ha_def
-  have hw : HasDerivAt (sechR ∘ fun ζ => a * ζ)
-      (-(sechR (a * ξ) * Real.tanh (a * ξ)) * a) ξ :=
-    HasDerivAt.comp (𝕜 := ℝ) (𝕜' := ℝ) ξ (hasDerivAt_sechR (a * ξ))
-      (hasDerivAt_const_mulL a ξ)
-  have hT : HasDerivAt (Real.tanh ∘ fun ζ => a * ζ)
-      ((1 - Real.tanh (a * ξ) ^ 2) * a) ξ :=
-    HasDerivAt.comp (𝕜 := ℝ) (𝕜' := ℝ) ξ (hasDerivAt_tanh (a * ξ))
-      (hasDerivAt_const_mulL a ξ)
-  have hw2 : HasDerivAt (fun ζ => sechR (a * ζ) * sechR (a * ζ))
-      ((-(sechR (a * ξ) * Real.tanh (a * ξ)) * a) * sechR (a * ξ)
-        + sechR (a * ξ) * (-(sechR (a * ξ) * Real.tanh (a * ξ)) * a)) ξ :=
-    hw.mul hw
-  have hprod : HasDerivAt (fun ζ => sechR (a * ζ) * sechR (a * ζ) * Real.tanh (a * ζ))
-      (((-(sechR (a * ξ) * Real.tanh (a * ξ)) * a) * sechR (a * ξ)
-          + sechR (a * ξ) * (-(sechR (a * ξ) * Real.tanh (a * ξ)) * a))
-        * Real.tanh (a * ξ)
-        + (sechR (a * ξ) * sechR (a * ξ))
-          * ((1 - Real.tanh (a * ξ) ^ 2) * a)) ξ :=
-    hw2.mul hT
-  have hres := hprod.const_mul (-(c * a))
-  have hT2 : Real.tanh (a * ξ) ^ 2 + sechR (a * ξ) ^ 2 = 1 :=
-    tanh_sq_add_sechR_sq (a * ξ)
-  have ha2 : a ^ 2 = c / 4 := by
-    rw [ha_def, div_pow]
-    rw [Real.sq_sqrt (le_of_lt hc)]
-    norm_num
-  have hval2 : c * ((c / 2) * sechR (a * ξ) ^ 2)
-      - 3 * ((c / 2) * sechR (a * ξ) ^ 2) ^ 2
-      = -(c * a) * (((-(sechR (a * ξ) * Real.tanh (a * ξ)) * a) * sechR (a * ξ)
-          + sechR (a * ξ) * (-(sechR (a * ξ) * Real.tanh (a * ξ)) * a))
-        * Real.tanh (a * ξ)
-        + (sechR (a * ξ) * sechR (a * ξ))
-          * ((1 - Real.tanh (a * ξ) ^ 2) * a)) := by
+/-- Rung 2: `d/dz [F'(w z)] = F''(w z) · w'`, i.e. the ODE form travels down the chain.
+(The `0 ≤ c` hypothesis is the exact domain of validity: the ODE identity uses
+`√c·√c = c`, which for `Real.sqrt` holds iff `c ≥ 0`; for `c < 0` the profile is the
+constant `c/2` while `profile1 c y = −c²/4 ≠ 0`, so the unhypothesized statement is
+false. Every use of this rung in the module instantiates it with `c > 0`.) -/
+theorem profileDeriv_comp_deriv (c : ℝ) {W : ℝ → ℝ} {W' : ℝ} {x : ℝ}
+    (hw : HasDerivAt W W' x) (hc : 0 ≤ c) :
+    HasDerivAt (fun z => profileDeriv c (W z)) (profile1 c (W x) * W') x := by
+  have hW2 : HasDerivAt (fun z => Real.sqrt c * W z / 2) (Real.sqrt c * W' / 2) x :=
+    (hw.const_mul (Real.sqrt c)).div_const 2
+  have hu : HasDerivAt (fun z => Real.tanh (Real.sqrt c * W z / 2))
+      ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2)) x :=
+    (hasDerivAt_tanh (Real.sqrt c * W x / 2)).comp x hW2
+  have hsq : HasDerivAt (fun z => Real.tanh (Real.sqrt c * W z / 2) * Real.tanh (Real.sqrt c * W z / 2))
+      ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2) * Real.tanh (Real.sqrt c * W x / 2)
+        + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+          * (Real.sqrt c * W' / 2))) x :=
+    hu.mul hu
+  have hsub : HasDerivAt (fun z => 1 - Real.tanh (Real.sqrt c * W z / 2) * Real.tanh (Real.sqrt c * W z / 2))
+      (0 - ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2)
+          * Real.tanh (Real.sqrt c * W x / 2)
+        + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+          * (Real.sqrt c * W' / 2)))) x :=
+    (hasDerivAt_const x (1 : ℝ)).sub hsq
+  have hprod : HasDerivAt (fun z => Real.tanh (Real.sqrt c * W z / 2)
+      * (1 - Real.tanh (Real.sqrt c * W z / 2) * Real.tanh (Real.sqrt c * W z / 2)))
+      (((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2))
+          * (1 - Real.tanh (Real.sqrt c * W x / 2) * Real.tanh (Real.sqrt c * W x / 2))
+        + Real.tanh (Real.sqrt c * W x / 2) * (0 - ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+            * (Real.sqrt c * W' / 2) * Real.tanh (Real.sqrt c * W x / 2)
+          + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+            * (Real.sqrt c * W' / 2))))) x :=
+    hu.mul hsub
+  simp only [profileDeriv, sechR_sq_eq]
+  simp only [pow_two]
+  have hEq : profile1 c (W x) * W'
+      = -(c * Real.sqrt c / 2) * (((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2) * (Real.sqrt c * W' / 2))
+            * (1 - Real.tanh (Real.sqrt c * W x / 2) * Real.tanh (Real.sqrt c * W x / 2))
+          + Real.tanh (Real.sqrt c * W x / 2) * (0 - ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+              * (Real.sqrt c * W' / 2) * Real.tanh (Real.sqrt c * W x / 2)
+            + Real.tanh (Real.sqrt c * W x / 2) * ((1 - Real.tanh (Real.sqrt c * W x / 2) ^ 2)
+              * (Real.sqrt c * W' / 2))))) := by
+    simp only [profile1, profile, sechR_sq_eq]
     ring_nf
-    rw [Real.sq_sqrt (le_of_lt hc)]
-    have hT2c : Real.tanh (a * ξ) ^ 2 + sechR (a * ξ) ^ 2 = 1 := hT2
-    linear_combination (norm := ring_nf)
-      (-(3 / 4) * c ^ 2 * sechR (a * ξ) ^ 2) * hT2c
-  rw [hval2]
-  have hfe : (fun ζ => -(c * a * sechR (a * ζ) ^ 2 * Real.tanh (a * ζ)))
-      = fun y => -(c * a) * (sechR (a * y) * sechR (a * y)
-        * Real.tanh (a * y)) := by
-    funext ζ
+    rw [Real.sq_sqrt hc]
     ring
-  rw [hfe]
-  exact hres
+  rw [hEq]
+  exact hprod.const_mul (-(c * Real.sqrt c / 2))
 
-/-- Третья производная профиля: `F₂' = F₃`, т.е. `F₃ = c·F₁ − 6·F·F₁`. -/
-theorem profile_hasDeriv3 (c : ℝ) (hc : 0 < c) (ξ : ℝ) :
-    HasDerivAt (profile2 c) (profile3 c ξ) ξ := by
-  have hF := profile_hasDeriv c hc ξ
-  have hF2 : HasDerivAt (fun ζ => profile c ζ * profile c ζ)
-      (profile1 c ξ * profile c ξ + profile c ξ * profile1 c ξ) ξ := hF.mul hF
-  have hterm := hF2.const_mul 3
-  have hlin := hF.const_mul c
-  have hres := hlin.sub hterm
-  unfold profile2 profile3
-  have heq : (fun ζ => c * profile c ζ - 3 * profile c ζ ^ 2)
-      = fun ζ => c * profile c ζ - 3 * (profile c ζ * profile c ζ) := by
-    funext ζ
+/-- Rung 3: `d/dz [(c·F − 3·F²)(w z)] = (c·F' − 6·F·F')(w z) · w'` — the ODE form,
+differentiated once more, travels down the chain. -/
+theorem profile1_comp_deriv (c : ℝ) {W : ℝ → ℝ} {W' : ℝ} {x : ℝ}
+    (hw : HasDerivAt W W' x) :
+    HasDerivAt (fun z => profile1 c (W z)) (profile2 c (W x) * W') x := by
+  have hF : HasDerivAt (fun z => profile c (W z)) (profileDeriv c (W x) * W') x :=
+    profile_comp_deriv c hw
+  have hA : HasDerivAt (fun z => c * profile c (W z)) (c * (profileDeriv c (W x) * W')) x :=
+    hF.const_mul c
+  have hB : HasDerivAt (fun z => profile c (W z) ^ 2)
+      (2 * profile c (W x) ^ 1 * (profileDeriv c (W x) * W')) x := hF.pow 2
+  have hC : HasDerivAt (fun z => 3 * profile c (W z) ^ 2)
+      (3 * (2 * profile c (W x) ^ 1 * (profileDeriv c (W x) * W'))) x := hB.const_mul 3
+  have hD : HasDerivAt (fun z => c * profile c (W z) - 3 * profile c (W z) ^ 2)
+      (c * (profileDeriv c (W x) * W')
+        - 3 * (2 * profile c (W x) ^ 1 * (profileDeriv c (W x) * W'))) x :=
+    hA.sub hC
+  have hEq : profile2 c (W x) * W'
+      = c * (profileDeriv c (W x) * W')
+        - 3 * (2 * profile c (W x) ^ 1 * (profileDeriv c (W x) * W')) := by
+    simp only [profile2, profileDeriv, profile, sechR_sq_eq, pow_one]
     ring
-  rw [heq]
-  convert hres using 1
-  ring
+  rw [hEq]
+  exact hD
 
-/-! ## Сборка: солитон решает KdV -/
+/-! ## The audited rungs at the profile itself -/
 
-/-- Производная по пространству бегущей волны. -/
-theorem soliton_x_hasDeriv (c : ℝ) (hc : 0 < c) (x t : ℝ) :
-    HasDerivAt (fun ξ => soliton c ξ t) (profile1 c (x - c * t)) x :=
-  hasDerivAt_shift (profile c) (profile1 c (x - c * t)) x c t
-    (profile_hasDeriv c hc (x - c * t))
+/-- The profile is differentiable, with the explicit slope `profileDeriv c y`. -/
+theorem profile_hasDeriv (c : ℝ) (hc : 0 < c) (y : ℝ) :
+    HasDerivAt (profile c) (profileDeriv c y) y := by
+  have h := profile_comp_deriv c (x := y) (hasDerivAt_id y)
+  have hEq : profileDeriv c y = profileDeriv c (id y) * 1 := by
+    rw [id_eq, mul_one]
+  rw [hEq]
+  exact h
 
-/-- Производная по времени: `u_t = −c·F₁`. -/
-theorem soliton_t_hasDeriv (c : ℝ) (hc : 0 < c) (x t : ℝ) :
-    HasDerivAt (fun τ => soliton c x τ) (-(c * profile1 c (x - c * t))) t := by
-  have hi : HasDerivAt (fun τ => x - c * τ) (-c) t := by
-    have := (hasDerivAt_const t x).sub ((hasDerivAt_id t).const_mul c)
-    simpa using this
-  have hc := HasDerivAt.comp (𝕜 := ℝ) (𝕜' := ℝ) t (profile_hasDeriv c hc (x - c * t)) hi
-  have hc2 : HasDerivAt (fun τ => profile c (x - c * τ))
-      (profile1 c (x - c * t) * (-c)) t := hc
-  have hv : profile1 c (x - c * t) * (-c)
-      = -(c * profile1 c (x - c * t)) := by
-    rw [mul_comm, neg_mul]
-  have hc3 : HasDerivAt (fun τ => soliton c x τ)
-      (profile1 c (x - c * t) * (-c)) t := hc2
-  rw [hv] at hc3
-  exact hc3
+/-- ★ The second-derivative rung: the function `deriv (profile c)` has derivative
+`profile1 c y` at `y` — the ODE form `F'' = c·F − 3·F²` read through `HasDerivAt`.
+(This is the audited rung; see the honesty register for the README's first-derivative
+typo `deriv (profile c) = profile1 c`.) -/
+theorem profile_hasDeriv2 (c : ℝ) (hc : 0 < c) (y : ℝ) :
+    HasDerivAt (deriv (profile c)) (profile1 c y) y := by
+  have hfun : deriv (profile c) = fun z => profileDeriv c z :=
+    funext fun z => (profile_hasDeriv c hc z).deriv
+  rw [hfun]
+  have h := profileDeriv_comp_deriv c (x := y) (hasDerivAt_id y) hc.le
+  have hEq : profile1 c y = profile1 c (id y) * 1 := by
+    rw [id_eq, mul_one]
+  rw [hEq]
+  exact h
 
-/-- Первая производная солитона по x как функция. -/
-theorem soliton_x1_deriv_eq (c : ℝ) (hc : 0 < c) (t : ℝ) :
-    deriv (fun ξ => soliton c ξ t) = fun ξ => profile1 c (ξ - c * t) := by
-  funext ξ
-  exact (soliton_x_hasDeriv c hc ξ t).deriv
+/-- ★ The third-derivative rung: `deriv (deriv (profile c))` has derivative
+`profile2 c y` at `y` — the differentiated ODE form `F''' = c·F' − 6·F·F'`. -/
+theorem profile_hasDeriv3 (c : ℝ) (hc : 0 < c) (y : ℝ) :
+    HasDerivAt (deriv (deriv (profile c))) (profile2 c y) y := by
+  have hfun : deriv (deriv (profile c)) = fun z => profile1 c z :=
+    funext fun z => (profile_hasDeriv2 c hc z).deriv
+  rw [hfun]
+  have h := profile1_comp_deriv c (x := y) (hasDerivAt_id y)
+  have hEq : profile2 c y = profile2 c (id y) * 1 := by
+    rw [id_eq, mul_one]
+  rw [hEq]
+  exact h
 
-/-- Вторая производная солитона по x в форме `HasDerivAt`. -/
-theorem soliton_x2_hasDeriv (c : ℝ) (hc : 0 < c) (x t : ℝ) :
-    HasDerivAt (fun ξ => profile1 c (ξ - c * t)) (profile2 c (x - c * t)) x :=
-  hasDerivAt_shift (profile1 c) (profile2 c (x - c * t)) x c t
-    (profile_hasDeriv2 c hc (x - c * t))
+/-- The pointwise ODE form of the profile: `deriv (deriv (profile c)) y = profile1 c y`,
+i.e. `F'' = c·F − 3·F²` exactly as the README states it. -/
+theorem profile_ode (c : ℝ) (hc : 0 < c) (y : ℝ) :
+    deriv (deriv (profile c)) y = profile1 c y :=
+  (profile_hasDeriv2 c hc y).deriv
 
-/-- Вторая производная солитона по x как функция. -/
-theorem soliton_x2_deriv_eq (c : ℝ) (hc : 0 < c) (t : ℝ) :
-    deriv (fun ξ => profile1 c (ξ - c * t)) = fun ξ => profile2 c (ξ - c * t) := by
-  funext ξ
-  exact (soliton_x2_hasDeriv c hc ξ t).deriv
+/-! ## The soliton as a function of space and time -/
 
-/-- Третья производная солитона по x в форме `HasDerivAt`. -/
-theorem soliton_x3_hasDeriv (c : ℝ) (hc : 0 < c) (x t : ℝ) :
-    HasDerivAt (fun ξ => profile2 c (ξ - c * t)) (profile3 c (x - c * t)) x :=
-  hasDerivAt_shift (profile2 c) (profile3 c (x - c * t)) x c t
-    (profile_hasDeriv3 c hc (x - c * t))
+/-- The soliton, as a function of the spatial variable, has derivative `F'(x − c·t)`. -/
+theorem soliton_hasDerivAt_x (c : ℝ) (hc : 0 < c) (x t : ℝ) :
+    HasDerivAt (fun ξ => soliton c ξ t) (profileDeriv c (x - c * t)) x := by
+  have hEq : profileDeriv c (x - c * t) = profileDeriv c (x - c * t) * 1 := by
+    rw [mul_one]
+  rw [hEq]
+  exact (profile_comp_deriv c (x := x) (hasDerivAt_shift (c * t) x))
 
-/-- ★ ГЛАВНАЯ ТЕОРЕМА МОДУЛЯ: солитон `(c/2)·sech²(√c·(x−ct)/2)` при `c > 0`
-решает уравнение Кортевега–де Фриза `u_t + 6·u·u_x + u_xxx = 0`.
-Полное машинно проверенное доказательство: без аксиом, без sorry. -/
+/-- The soliton, as a function of time, has derivative `−c · F'(x − c·t)`. -/
+theorem soliton_hasDerivAt_t (c : ℝ) (hc : 0 < c) (x t : ℝ) :
+    HasDerivAt (fun τ => soliton c x τ) (-(c * profileDeriv c (x - c * t))) t := by
+  have hEq : -(c * profileDeriv c (x - c * t))
+      = profileDeriv c (x - c * t) * (0 - c * 1) := by
+    rw [zero_sub, mul_one, ← neg_mul, mul_comm]
+  rw [hEq]
+  exact (profile_comp_deriv c (x := t) (hasDerivAt_travel x c t))
+
+/-- The third spatial derivative rung for the soliton: `deriv (deriv (fun ξ => soliton c ξ t))`
+has derivative `F'''(x − c·t)` at `x`. -/
+theorem soliton_hasDerivAt_xxx (c : ℝ) (hc : 0 < c) (x t : ℝ) :
+    HasDerivAt (deriv (deriv (fun ξ => soliton c ξ t))) (profile2 c (x - c * t)) x := by
+  have hfun1 : deriv (fun ξ => soliton c ξ t) = fun ξ => profileDeriv c (ξ - c * t) :=
+    funext fun ξ => (soliton_hasDerivAt_x c hc ξ t).deriv
+  have hfun2 : deriv (deriv (fun ξ => soliton c ξ t)) = fun ξ => profile1 c (ξ - c * t) := by
+    rw [hfun1]
+    funext ξ
+    have heq : profile1 c (ξ - c * t) = profile1 c (ξ - c * t) * 1 := by
+      rw [mul_one]
+    rw [heq]
+    exact (profileDeriv_comp_deriv c (x := ξ) (hasDerivAt_shift (c * t) ξ) hc.le).deriv
+  rw [hfun2]
+  have hEq : profile2 c (x - c * t) = profile2 c (x - c * t) * 1 := by
+    rw [mul_one]
+  rw [hEq]
+  exact (profile1_comp_deriv c (x := x) (hasDerivAt_shift (c * t) x))
+
+/-! ## ★ The KdV equation -/
+
+/-- ★ **The KdV soliton, verified pointwise.**  For every `c > 0` and every `(x, t)`,
+the traveling wave `soliton c x t = F(x − c·t)` with
+`F(y) = (c/2) · sech²(√c·y/2)` satisfies
+`u_t + 6·u·u_x + u_xxx = 0`, where `u_t` is the time derivative, `u_x` the first
+spatial derivative and `u_xxx` the third spatial derivative, all constructed via
+`HasDerivAt`. -/
 theorem soliton_solves_kdv (c : ℝ) (hc : 0 < c) (x t : ℝ) :
     deriv (fun τ => soliton c x τ) t
       + 6 * soliton c x t * deriv (fun ξ => soliton c ξ t) x
       + deriv (deriv (deriv (fun ξ => soliton c ξ t))) x = 0 := by
-  have e1 : deriv (fun ξ => soliton c ξ t) = fun ξ => profile1 c (ξ - c * t) :=
-    soliton_x1_deriv_eq c hc t
-  have e2 : deriv (fun ξ => profile1 c (ξ - c * t))
-      = fun ξ => profile2 c (ξ - c * t) := soliton_x2_deriv_eq c hc t
-  have e3 : deriv (fun ξ => profile2 c (ξ - c * t))
-      = fun ξ => profile3 c (ξ - c * t) := by
-    funext ξ
-    exact (soliton_x3_hasDeriv c hc ξ t).deriv
-  have ht := soliton_t_hasDeriv c hc x t
-  rw [ht.deriv, e1, e2, e3]
-  simp only [soliton_eq_profile]
-  unfold profile3
+  rw [(soliton_hasDerivAt_t c hc x t).deriv, (soliton_hasDerivAt_x c hc x t).deriv,
+    (soliton_hasDerivAt_xxx c hc x t).deriv]
+  simp only [soliton, profile2]
   ring
+
+/-! ## Positivity, sharpness and symmetries of the profile -/
+
+/-- The profile is strictly positive: `0 < F(y)` for `c > 0`. -/
+theorem profile_pos (c : ℝ) (hc : 0 < c) (y : ℝ) : 0 < profile c y := by
+  have h1 : profile c y = c / 2 * (1 - Real.tanh (Real.sqrt c * y / 2) ^ 2) := by
+    simp only [profile, sechR_sq_eq]
+  rw [h1]
+  exact mul_pos (div_pos hc two_pos) (sub_pos.mpr (tanh_sq_lt_one _))
+
+/-- The profile never exceeds its amplitude: `F(y) ≤ c/2`. -/
+theorem profile_le (c : ℝ) (hc : 0 < c) (y : ℝ) : profile c y ≤ c / 2 := by
+  have h1 : profile c y = c / 2 * (1 - Real.tanh (Real.sqrt c * y / 2) ^ 2) := by
+    simp only [profile, sechR_sq_eq]
+  have hX : 1 - Real.tanh (Real.sqrt c * y / 2) ^ 2 ≤ 1 := by
+    linarith [sq_nonneg (Real.tanh (Real.sqrt c * y / 2))]
+  rw [h1]
+  exact le_trans (mul_le_mul_of_nonneg_left hX (div_nonneg hc.le (by norm_num)))
+    (by rw [mul_one])
+
+/-- The amplitude is attained at the wave center: `F(0) = c/2`. -/
+theorem profile_max_at_zero (c : ℝ) : profile c 0 = c / 2 := by
+  simp only [profile, sechR_sq_eq, mul_zero, zero_div, Real.tanh_zero,
+    zero_pow (show (2:ℕ) ≠ 0 by norm_num), sub_zero, mul_one]
+
+/-- The profile is even: `F(−y) = F(y)` — the soliton is symmetric about its crest. -/
+theorem profile_even (c y : ℝ) : profile c (-y) = profile c y := by
+  simp only [profile, sechR, mul_neg, neg_div, Real.cosh_neg]
 
 end Section4

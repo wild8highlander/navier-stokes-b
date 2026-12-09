@@ -10,7 +10,7 @@
 [![Toolchain](https://img.shields.io/badge/Lean-v4.14.0-blue?style=flat-square&logo=leanlang)](lean-toolchain)
 [![Mathlib](https://img.shields.io/badge/Mathlib-v4.14.0-1C6E8C?style=flat-square)](https://github.com/leanprover-community/mathlib)
 [![Modules](https://img.shields.io/badge/NsbCore-12_modules-2B579A?style=flat-square)](#module-census)
-[![Theorems](https://img.shields.io/badge/350_theorems-2EA043?style=flat-square)](#module-census)
+[![Theorems](https://img.shields.io/badge/352_theorems-2EA043?style=flat-square)](#module-census)
 [![sorry](https://img.shields.io/badge/sorry-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![admit](https://img.shields.io/badge/admit-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
 [![Project axioms](https://img.shields.io/badge/project_axioms-0-brightgreen?style=flat-square)](Tests/AxiomAudit.lean)
@@ -24,7 +24,7 @@ Lean 4 is the formal tier of the verification framework: the structural
 facts behind the b-correction program are stated as named theorems and
 machine-checked against Mathlib. The package `NsbCore` (defined in
 [`lakefile.lean`](lakefile.lean)) is **fifteen modules** carrying
-**350 kernel-checked theorems** (6622 lines of Lean); the trust base is
+**352 kernel-checked theorems** (6855 lines of Lean); the trust base is
 honest and enumerable — there are **no `sorry`s, no `admit`s and no
 project axioms** anywhere in the core, and the axiom dependencies of 128
 central theorems are printed in
@@ -38,7 +38,7 @@ were removed on 2026-11-07, together with the theorems that depended on
 them. What remains is exactly what the kernel checked.
 
 <p align="center"><b>
-<span title="verified">■</span> 350 theorems · 15 modules · 0 gaps · 128 axiom prints · 7 numeric replays · 22 figures
+<span title="verified">■</span> 352 theorems · 15 modules · 0 gaps · 128 axiom prints · 7 numeric replays · 22 figures
 </b></p>
 
 ---
@@ -174,7 +174,7 @@ sequenceDiagram
 |---|---|---|---|
 | `lake build` | minutes (first run: Mathlib cache) | `Build completed successfully.` — all 12 modules + `Main` | kernel |
 | `lake env lean Tests/AxiomAudit.lean` | ~1 min | 128 axiom-dependency lines | trust base |
-| `lake exe check` | seconds | module banner + `Total formal theorems: 350` | counter |
+| `lake exe check` | seconds | module banner + `Total formal theorems: 352` | counter |
 | `make audit` (no toolchain) | seconds | static recount: theorem counts, imports, no-sorry | structure |
 | `python -m pytest verification/tests/ -v` | seconds–minutes | 13 PASS | everything above |
 | `make verify-repo` | minutes | groups A–E `[PASS]`, JSON verdict | the whole tree |
@@ -522,7 +522,7 @@ number the audit tool re-derives and [`Main.lean`](Main.lean) prints:
 | [`Stability3D.lean`](Stability3D.lean) | 15 | 377 | 27 | the proved Thomson table (translations `±3i` ×2, phase `0`, size→`−6·phase`, shape `±3i`); ★ bifurcation detector at `(1,1,−1)`: `±√3`, exact identity `\|m(t)\|² = 12e^{2√3t}` |
 | [`Weak3D.lean` (S8)](Weak3D.lean) | 56 | 951 | 63 | ★ **the closure**: full pointwise 3D Navier–Stokes (`NSSol3D`); the braked screw wave is a smooth global solution; decay forced `γ = νk²`; drift forced `U = p·ω_L`; uniform vorticity integrability; weak-formulation machinery |
 
-| **Total** | **350** | **6622** | **403** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 350` |
+| **Total** | **352** | **6855** | **403** | printed by [`Main.lean`](Main.lean) as `totalVerifiedTheorems = 352` |
 
 Auxiliary files: [`Main.lean`](Main.lean) (the `check` executable — prints
 the module list and the theorem count, a count the pytest suite re-derives
@@ -1458,7 +1458,7 @@ The build is deliberately strict — keep it that way:
   author = {wild8highlander and contributors},
   year   = {2026},
   url    = {https://github.com/wild8highlander/navier-stokes-b},
-  note   = {Lean 4 formal core: 350 theorems, 15 modules,
+  note   = {Lean 4 formal core: 352 theorems, 15 modules,
             trust base {propext, Quot.sound, Classical.choice}}
 }
 ```
@@ -1471,5 +1471,5 @@ Part of **navier-stokes-b**, license IPL-RP-1.0
 ([LICENSE.md](../../LICENSE.md)).
 
 <p align="center">
-  <em>Kernel-checked: 350 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
+  <em>Kernel-checked: 352 theorems · 0 sorries · 0 project axioms · trust base: propext, Quot.sound, Classical.choice</em>
 </p>

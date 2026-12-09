@@ -4,7 +4,7 @@
 
 The package `NsbCore` is thirteen modules over Mathlib `v4.14.0`
 (`autoImplicit = false`, `relaxedAutoImplicit = false` — every binder is
-explicit). Together they carry **350 `theorem` declarations**, counted
+explicit). Together they carry **352 `theorem` declarations**, counted
 independently by three mechanisms that must agree:
 `Main.totalVerifiedTheorems` (static, in-source),
 `test_theorem_count_matches_main` (pytest, re-derived from the sources),
@@ -26,7 +26,7 @@ definitions and the role of every theorem group.
 | 11 | [`Stability3D.lean`](../Stability3D.lean) | 15 | Screw3D, LagrangeScrew | 6-mode table, bifurcation detector |
 | 12 | [`Bridge3D.lean`](../Bridge3D.lean) (S7) | 5 | Foundation…LagrangeScrew | decay hypothesis ⇒ BKM integral part |
 | 13 | [`Weak3D.lean`](../Weak3D.lean) (S8) | 56 | Screw3D, LagrangeScrew, Bridge3D | ★ closure: full 3D NS solution |
-| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 350 |
+| — | [`Main.lean`](../Main.lean) | 0 | all | the `check` executable, counter 352 |
 | — | [`Tests/AxiomAudit.lean`](../Tests/AxiomAudit.lean) | 0 | all | 91 `#print axioms` lines |
 
 ```mermaid

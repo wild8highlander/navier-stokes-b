@@ -6,37 +6,37 @@
    "name": "Foundation",
    "theorems": 2,
    "defs": 1,
-   "lines": 28
+   "lines": 29
   },
   {
    "name": "Basic",
    "theorems": 22,
    "defs": 7,
-   "lines": 227
+   "lines": 244
   },
   {
    "name": "BrakingForm",
    "theorems": 47,
    "defs": 17,
-   "lines": 659
+   "lines": 682
   },
   {
    "name": "CaptureCycle",
    "theorems": 48,
    "defs": 20,
-   "lines": 770
+   "lines": 747
   },
   {
    "name": "WaveCoupling",
    "theorems": 44,
    "defs": 13,
-   "lines": 746
+   "lines": 792
   },
   {
    "name": "FluxIdentity",
    "theorems": 9,
-   "defs": 2,
-   "lines": 244
+   "defs": 3,
+   "lines": 256
   },
   {
    "name": "ProofChain",
@@ -48,56 +48,56 @@
    "name": "Soliton",
    "theorems": 20,
    "defs": 6,
-   "lines": 303
+   "lines": 354
   },
   {
    "name": "InfiniteTime",
    "theorems": 13,
    "defs": 0,
-   "lines": 261
+   "lines": 243
   },
   {
    "name": "Bridge3D",
-   "theorems": 5,
+   "theorems": 7,
    "defs": 2,
-   "lines": 172
+   "lines": 196
   },
   {
    "name": "KleinQuartic",
    "theorems": 5,
    "defs": 2,
-   "lines": 60
+   "lines": 61
   },
   {
    "name": "Screw3D",
    "theorems": 32,
    "defs": 16,
-   "lines": 1050
+   "lines": 1206
   },
   {
    "name": "LagrangeScrew",
    "theorems": 26,
    "defs": 5,
-   "lines": 712
+   "lines": 612
   },
   {
    "name": "Stability3D",
    "theorems": 15,
    "defs": 12,
-   "lines": 377
+   "lines": 413
   },
   {
    "name": "Weak3D",
    "theorems": 56,
    "defs": 25,
-   "lines": 951
+   "lines": 958
   }
  ],
  "n_modules": 15,
- "theorems_total": 350,
- "defs_total": 132,
- "lines_total": 6622,
+ "theorems_total": 352,
+ "defs_total": 133,
+ "lines_total": 6855,
  "axiom_prints": 128,
- "main_counter": 350,
+ "main_counter": 352,
  "all_consistent": true
 }

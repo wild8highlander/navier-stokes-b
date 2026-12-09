@@ -22,7 +22,7 @@ Screw3D, LagrangeScrew, Stability3D, Weak3D — ровно список `roots` 
 тот же список CORE_MODULES в verification/tests/test_lean_core.py). Значение
 обновляется вручную вместе с модулями; динамический контроль —
 `python3 tools/audit/audit_lean.py` (считает то же самое из исходников). -/
-def totalVerifiedTheorems : Nat := 350
+def totalVerifiedTheorems : Nat := 352
 
 def main : IO Unit := do
   IO.println "Lean 4 type-check OK"

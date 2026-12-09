@@ -231,7 +231,7 @@ physical generality question keeps its honest "open" label.
 
 ```bash
 cd verification/lean4
-lake build                              # 15 modules, 350 theorems, 0 sorry
+lake build                              # 15 modules, 352 theorems, 0 sorry
 lake env lean Tests/AxiomAudit.lean     # 128 axiom prints, all clean
 python3 ../../verification/tests/test_lean_core.py   # static + dynamic audit
 ```
