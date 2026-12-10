@@ -1,0 +1,72 @@
+{
+  "audited_sites": {
+    "p3_synthetic_apriori.cs_implied": {
+      "file": "research_col_smar/code/python/p3_synthetic_apriori.py",
+      "issue": "cs_implied = eps^(1/2)/(Delta <|Sbar|^2>^(3/4)) uses the second moment where the exact flux-matching needs <|Sbar|^3>^(1/2); the P3 'verification' cancels kappa_S by construction"
+    },
+    "sk_core.lilly_cs": {
+      "file": "research_col_smar/code/python/sk_core.py",
+      "issue": "docstring says 'quasi-Gaussian mean' but the closed form implements kappa_S = 1 (a delta-distributed |Sbar|), which is neither the Gaussian value nor a justified closure"
+    }
+  },
+  "conventions": {
+    "kappa_S": "<|Sbar|^3> / <|Sbar|^2>^(3/2), >= 1",
+    "sgs_dissipation": "eps_sgs = (C_s Delta)^2 <|Sbar|^3> (exact)",
+    "sharp_cutoff": "k_c = pi / Delta",
+    "spectrum": "E(k) = C_K eps^(2/3) k^(-5/3) (kinetic convention)",
+    "strain_norm": "|Sbar| = (2 Sbar_ij Sbar_ij)^(1/2)"
+  },
+  "corrected_constants": {
+    "C_s_at_kappa_1": 0.1732659558297058,
+    "C_s_at_kappa_dns_measured": 0.13673060748863164,
+    "C_s_at_kappa_gaussian_exact": 0.1621476727985864,
+    "C_s_at_kappa_gaussian_measured": 0.16241032047315399
+  },
+  "corrected_master_relation": {
+    "formula": "C_s = 1 / (pi (3 C_K/2)^(3/4) sqrt(kappa_S))",
+    "reduces_to_repo": "kappa_S = 1 gives sk_core.lilly_cs exactly"
+  },
+  "date": "2026-12-10",
+  "gaussian_benchmark": {
+    "chi2_dof": 5,
+    "closed_form": "2^(3/2) Gamma(4) / (Gamma(5/2) 5^(3/2))",
+    "kappa_S_exact": 1.1418394343377734,
+    "kappa_S_monte_carlo": 1.1418177213309821,
+    "mc_rel_err": 1.9015814429115243e-05
+  },
+  "integrity": {
+    "sha256_of_code": "c4d90bc295f2073989ca3c5164c43179beefd5e9e316539dfd92215e4d182d6d"
+  },
+  "measured_on_pinned_tensors": {
+    "dns_caveat": "Taylor-Green at t=6 is still coherent and anisotropic (<Sxy^2>/<Sxx^2> = 0.20), so kappa_S^DNS mixes intermittency with anisotropy; it is a demonstration that the kappa_S machinery works on real fields, not a universal value",
+    "dns_taylor_green_t6": {
+      "G_L": 0.11331610820977953,
+      "isotropy_off_over_diag": 0.20037875438332353,
+      "kappa_S": 1.6058130786369118,
+      "strain2_mean": 1.2297850072197885,
+      "strain2_over_15GL": 0.7235129095345183
+    },
+    "gaussian_isotropy_note": "<Sxy^2>/<Sxx^2> = 0.75 and <|S|^2>/(15 G_L) = 1 expected for an isotropic Gaussian field; deviations reflect shell binning (same 3-20% band as the P3 strain identity)",
+    "gaussian_random_phase": {
+      "G_L": 0.08549285086622226,
+      "isotropy_off_over_diag": 0.8052921004302862,
+      "kappa_S": 1.1381492873929913,
+      "strain2_mean": 1.3451412394208575,
+      "strain2_over_15GL": 1.0489307786493254
+    },
+    "grid": 48
+  },
+  "p3_proxy_bias": {
+    "pinned_p3_implied_cs_d25_sharp": 0.16994,
+    "proxy_over_true": 1.0668407975855587,
+    "third_moment_corrected": 0.1592927458198102
+  },
+  "program": "P1A_kappa_audit",
+  "reference_point": {
+    "C_K": 1.5,
+    "C_s_kappa1": 0.1732659558297058,
+    "C_s_lilly_1966": 0.17326,
+    "abs_diff": 5.955829705805993e-06
+  },
+  "title": "Audit of the Smagorinsky moment closure: the hidden kappa_S"
+}
