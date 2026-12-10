@@ -18,5 +18,15 @@ Everything writes machine-readable artifacts to `../../results/`.
 | `figures.py` | figure generator (ru/en editions, matplotlib) |
 | `run_all.py` | orchestrator: `python3 run_all.py [p1 p2 p3 p4 p5 figures]` |
 
+## b-bridge research track (Research No. 1–2)
+
+| File | Role |
+|------|------|
+| `01_cs_moment_closure_audit.md` | Research No. 1: audit of the hidden κ_S closure; the corrected base equation |
+| `01_audit_kappa.py`, `p1a_kappa_audit.json` | Research No. 1: executable audit + pinned protocol |
+| `sk_core_kappa.py` | Research No. 1: additive κ_S-explicit master-relation patch |
+| `02_b_theta_response.md` | Research No. 2: response theory of B_θ — triads / κ_S / Germano numerator |
+| `02_b_response_experiment.py`, `p2b_b_response.json` | Research No. 2: numerical experiment + pinned protocol (`all_pass = true`) |
+
 Run the whole track: `python3 run_all.py` (P4/P5 take ~30 min).
 Full documentation: see [../README.md](../README.md).
