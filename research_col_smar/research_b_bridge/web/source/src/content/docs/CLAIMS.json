@@ -1,0 +1,708 @@
+{
+ "schema": "b-bridge claims registry v1",
+ "note": "Every claim is a number printed in README.md / README_RU.md together with the protocol it comes from, the JSON pointer inside that protocol and the tolerance. 'expected' is the value AS PRINTED in the documentation; the checker recomputes the protocol value and reports the relative deviation, so the text can never silently drift away from the data.",
+ "claims": [
+  {
+   "id": "n1_cs_kappa1",
+   "doc": "README.md",
+   "label": "No.1 C_s(kappa_S=1), sharp",
+   "protocol": "p1a_kappa_audit",
+   "pointer": "corrected_constants.C_s_at_kappa_1",
+   "expected": 0.17327,
+   "tol": 0.0001
+  },
+  {
+   "id": "n1_lilly",
+   "doc": "README.md",
+   "label": "No.1 Lilly 1966/67 reference",
+   "protocol": "p1a_kappa_audit",
+   "pointer": "reference_point.C_s_lilly_1966",
+   "expected": 0.17326,
+   "tol": 0.0001
+  },
+  {
+   "id": "n1_lilly_gap",
+   "doc": "README.md",
+   "label": "No.1 |C_s - Lilly|",
+   "protocol": "p1a_kappa_audit",
+   "pointer": "reference_point.abs_diff",
+   "expected": 6e-06,
+   "tol": 0.02
+  },
+  {
+   "id": "n1_kappa_gaussian",
+   "doc": "README.md",
+   "label": "No.1 kappa_S Gaussian (exact)",
+   "protocol": "p1a_kappa_audit",
+   "pointer": "gaussian_benchmark.kappa_S_exact",
+   "expected": 1.1418394,
+   "tol": 1e-07
+  },
+  {
+   "id": "n2_t1",
+   "doc": "README.md",
+   "label": "No.2 T1 master expansion identity",
+   "protocol": "p2b_b_response",
+   "pointer": "theorem_checks.coherent_r0.T1_master_expansion_maxrel",
+   "expected": 3.6e-16,
+   "tol": 0.02
+  },
+  {
+   "id": "n2_t2",
+   "doc": "README.md",
+   "label": "No.2 T2 div identity (L2)",
+   "protocol": "p2b_b_response",
+   "pointer": "theorem_checks.coherent_r0.T2_div_identity_lp_rel_l2",
+   "expected": 1.4e-15,
+   "tol": 0.05
+  },
+  {
+   "id": "n2_t4",
+   "doc": "README.md",
+   "label": "No.2 T4 mirror equivariance (O(3))",
+   "protocol": "p2b_b_response",
+   "pointer": "theorem_checks.coherent_r0.T4_mirror_equivariance_maxrel",
+   "expected": 8.2e-16,
+   "tol": 0.12
+  },
+  {
+   "id": "n2_ng_probe",
+   "doc": "README.md",
+   "label": "No.2 linear response of N_G",
+   "protocol": "p2b_b_response",
+   "pointer": "precision.coherent_r0.NG.max_abs_residual",
+   "expected": 4.3e-10,
+   "tol": 0.02
+  },
+  {
+   "id": "n3_j1",
+   "doc": "README.md",
+   "label": "No.3 J1 two-route determinism",
+   "protocol": "p3c_joint_universality",
+   "pointer": "J1_max_inversion_rel",
+   "expected": 6.7e-16,
+   "tol": 0.01
+  },
+  {
+   "id": "n3_beta1",
+   "doc": "README.md",
+   "label": "No.3 J2 beta_1 fit/pred",
+   "protocol": "p3c_joint_universality",
+   "pointer": "fields.coherent_r0.J2.beta1_ratio",
+   "expected": 1.00000002,
+   "tol": 1e-06
+  },
+  {
+   "id": "n3_sstar",
+   "doc": "README.md",
+   "label": "No.3 J3 balance angle s* (coherent r0)",
+   "protocol": "p3c_joint_universality",
+   "pointer": "fields.coherent_r0.J3.s_star_lin",
+   "expected": 1.38,
+   "tol": 0.005
+  },
+  {
+   "id": "n3_cs_inj",
+   "doc": "README.md",
+   "label": "No.3 J4 injected C_s (Route B)",
+   "protocol": "p3c_joint_universality",
+   "pointer": "fields.coherent_r0.J4.cs_inj",
+   "expected": 0.0338,
+   "tol": 0.001
+  },
+  {
+   "id": "n3_inj_fraction",
+   "doc": "README.md",
+   "label": "No.3 J4 injected fraction of Route A",
+   "protocol": "p3c_joint_universality",
+   "pointer": "fields.coherent_r0.J4.cs_inj_fraction_of_routeA",
+   "expected": 0.209,
+   "tol": 0.005
+  },
+  {
+   "id": "n4_NG0",
+   "doc": "README.md",
+   "label": "No.4 N_G(0) ensemble mean",
+   "protocol": "p4d_dns_functional",
+   "pointer": "ensemble.means.NG0",
+   "expected": 0.000258,
+   "tol": 0.005
+  },
+  {
+   "id": "n4_forward_fraction",
+   "doc": "README.md",
+   "label": "No.4 forward fraction",
+   "protocol": "p4d_dns_functional",
+   "pointer": "ensemble.means.NG0_positive_fraction",
+   "expected": 1.0,
+   "tol": 1e-12
+  },
+  {
+   "id": "n4_kappa_shield",
+   "doc": "README.md",
+   "label": "No.4 kappa_S shield",
+   "protocol": "p4d_dns_functional",
+   "pointer": "TD3_kappa_odd_max_rel",
+   "expected": 7e-05,
+   "tol": 0.05
+  },
+  {
+   "id": "n4_csB",
+   "doc": "README.md",
+   "label": "No.4 C_s Route B (snapshot 0)",
+   "protocol": "p4d_dns_functional",
+   "pointer": "TD4_curve.0.cs_routeB",
+   "expected": 0.0334,
+   "tol": 0.005
+  },
+  {
+   "id": "n4_ck_implied",
+   "doc": "README.md",
+   "label": "No.4 C_K-implied (snapshot 0)",
+   "protocol": "p4d_dns_functional",
+   "pointer": "TD4_curve.0.ck_implied",
+   "expected": 12.37,
+   "tol": 0.005
+  },
+  {
+   "id": "n4_slope",
+   "doc": "README.md",
+   "label": "No.4 free band slope",
+   "protocol": "p4d_dns_functional",
+   "pointer": "ensemble.means.slope_free",
+   "expected": -3.35,
+   "tol": 0.005
+  },
+  {
+   "id": "n4_bshift",
+   "doc": "README.md",
+   "label": "No.4 b-shift ratio (snapshot 0)",
+   "protocol": "p4d_dns_functional",
+   "pointer": "TD1_TD2_sweeps.0.b_shift_over_NG0",
+   "expected": 1.134,
+   "tol": 0.005
+  },
+  {
+   "id": "n5_kappa_lo",
+   "doc": "README.md",
+   "label": "No.5 kappa_S at Delta = 4dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.3.kappa_mean",
+   "expected": 1.1385,
+   "tol": 0.0001
+  },
+  {
+   "id": "n5_kappa_hi",
+   "doc": "README.md",
+   "label": "No.5 kappa_S at Delta = 6dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.4.kappa_mean",
+   "expected": 1.1467,
+   "tol": 0.0001
+  },
+  {
+   "id": "n5_share_lo",
+   "doc": "README.md",
+   "label": "No.5 Route-B share at 2dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.1.csB_over_csA_mean",
+   "expected": 0.125,
+   "tol": 0.005
+  },
+  {
+   "id": "n5_share_hi",
+   "doc": "README.md",
+   "label": "No.5 Route-B share at 6dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.4.csB_over_csA_mean",
+   "expected": 0.335,
+   "tol": 0.005
+  },
+  {
+   "id": "n5_ck_lo",
+   "doc": "README.md",
+   "label": "No.5 C_K-implied at 1dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.0.ck_implied_mean",
+   "expected": 4563.0,
+   "tol": 0.001
+  },
+  {
+   "id": "n5_ck_hi",
+   "doc": "README.md",
+   "label": "No.5 C_K-implied at 6dx sharp",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.4.ck_implied_mean",
+   "expected": 6.44,
+   "tol": 0.005
+  },
+  {
+   "id": "n5_leonard",
+   "doc": "README.md",
+   "label": "No.5 Leonard structural zero at 1dx",
+   "protocol": "p5e_filter_scaling",
+   "pointer": "summary.0.NG_mean",
+   "expected": 5.3e-09,
+   "tol": 0.01
+  },
+  {
+   "id": "n6_t6a",
+   "doc": "README.md",
+   "label": "No.6 T-6A numerator response at 2Delta",
+   "protocol": "p6f_dynamic_b_procedure",
+   "pointer": "t6a_max_dev",
+   "expected": 6.9e-09,
+   "tol": 0.01
+  },
+  {
+   "id": "n6_t6b",
+   "doc": "README.md",
+   "label": "No.6 T-6B dynamic insertion",
+   "protocol": "p6f_dynamic_b_procedure",
+   "pointer": "t6b_max_dev",
+   "expected": 1.1e-07,
+   "tol": 0.02
+  },
+  {
+   "id": "n6_t6c",
+   "doc": "README.md",
+   "label": "No.6 T-6C even channel subdominance",
+   "protocol": "p6f_dynamic_b_procedure",
+   "pointer": "t6c_max_ratio",
+   "expected": 0.003,
+   "tol": 0.15
+  },
+  {
+   "id": "n6_backscatter",
+   "doc": "README.md",
+   "label": "No.6 backscatter fraction",
+   "protocol": "p6f_dynamic_b_procedure",
+   "pointer": "ensemble.backscatter_fraction",
+   "expected": 0.875,
+   "tol": 1e-09
+  },
+  {
+   "id": "n7_csinj_pooled",
+   "doc": "README.md",
+   "label": "No.7 c_s^inj/C_s,A (16 realizations)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.cs_inj_fraction.pooled.mean",
+   "expected": 0.208,
+   "tol": 0.005
+  },
+  {
+   "id": "n7_csinj_pooled_std",
+   "doc": "README.md",
+   "label": "No.7 c_s^inj spread (16 realizations)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.cs_inj_fraction.pooled.std",
+   "expected": 0.011,
+   "tol": 0.05
+  },
+  {
+   "id": "n7_csinj_gauss",
+   "doc": "README.md",
+   "label": "No.7 c_s^inj/C_s,A (Gaussian class)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.cs_inj_fraction.gauss.mean",
+   "expected": 0.214,
+   "tol": 0.005
+  },
+  {
+   "id": "n7_csinj_coherent",
+   "doc": "README.md",
+   "label": "No.7 c_s^inj/C_s,A (coherent class)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.cs_inj_fraction.coherent.mean",
+   "expected": 0.202,
+   "tol": 0.005
+  },
+  {
+   "id": "n7_c3",
+   "doc": "README.md",
+   "label": "No.7 c_3 (w^3 turnover)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.c3_mid.pooled.mean",
+   "expected": -0.432,
+   "tol": 0.005
+  },
+  {
+   "id": "n7_c3_std",
+   "doc": "README.md",
+   "label": "No.7 c_3 spread",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.c3_mid.pooled.std",
+   "expected": 0.03,
+   "tol": 0.05
+  },
+  {
+   "id": "n7_even",
+   "doc": "README.md",
+   "label": "No.7 even-channel median (Gaussian class)",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.even_quad_ratio_gauss.gauss.median",
+   "expected": 0.66,
+   "tol": 0.01
+  },
+  {
+   "id": "n7_even_min",
+   "doc": "README.md",
+   "label": "No.7 even-channel spread, low end",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.even_quad_ratio_gauss.gauss.min",
+   "expected": 0.0986,
+   "tol": 0.01
+  },
+  {
+   "id": "n7_even_max",
+   "doc": "README.md",
+   "label": "No.7 even-channel spread, high end",
+   "protocol": "p7g_ensemble_robustness",
+   "pointer": "ensemble.even_quad_ratio_gauss.gauss.max",
+   "expected": 2.59,
+   "tol": 0.005
+  },
+  {
+   "id": "n8_NG0",
+   "doc": "README.md",
+   "label": "No.8 N_G(0) pooled",
+   "protocol": "p8h_multistream",
+   "pointer": "population.NG0_pooled_mean",
+   "expected": 0.000184,
+   "tol": 0.005
+  },
+  {
+   "id": "n8_NG0_std",
+   "doc": "README.md",
+   "label": "No.8 N_G(0) pooled spread",
+   "protocol": "p8h_multistream",
+   "pointer": "population.NG0_pooled_std",
+   "expected": 0.0001,
+   "tol": 0.01
+  },
+  {
+   "id": "n8_bshift",
+   "doc": "README.md",
+   "label": "No.8 b-shift ratio pooled",
+   "protocol": "p8h_multistream",
+   "pointer": "population.b_shift_over_NG0_pooled_mean",
+   "expected": 2.3,
+   "tol": 0.005
+  },
+  {
+   "id": "n8_bshift_std",
+   "doc": "README.md",
+   "label": "No.8 b-shift ratio spread",
+   "protocol": "p8h_multistream",
+   "pointer": "population.b_shift_over_NG0_pooled_std",
+   "expected": 1.7,
+   "tol": 0.005
+  },
+  {
+   "id": "n8_forward",
+   "doc": "README.md",
+   "label": "No.8 pooled forward fraction",
+   "protocol": "p8h_multistream",
+   "pointer": "population.NG0_pooled_positive_fraction",
+   "expected": 1.0,
+   "tol": 1e-12
+  },
+  {
+   "id": "n8_n_snapshots",
+   "doc": "README.md",
+   "label": "No.8 pooled snapshot count",
+   "protocol": "p8h_multistream",
+   "pointer": "population.n_snapshots_total",
+   "expected": 96,
+   "tol": 1e-12
+  },
+  {
+   "id": "n10_eta2",
+   "doc": "README.md",
+   "label": "No.10 between-stream share of N_G(0)",
+   "protocol": "p10j_error_budget",
+   "pointer": "variance_decomposition.NG0.eta2_between",
+   "expected": 0.984,
+   "tol": 0.005
+  },
+  {
+   "id": "n10_width_ratio",
+   "doc": "README.md",
+   "label": "No.10 cluster/naive width ratio",
+   "protocol": "p10j_error_budget",
+   "pointer": "intervals.NG0.cluster_over_naive_width",
+   "expected": 4.79,
+   "tol": 0.01
+  },
+  {
+   "id": "n10_tcrit",
+   "doc": "README.md",
+   "label": "No.10 t(0.975, 3)",
+   "protocol": "p10j_error_budget",
+   "pointer": "constants.t_crit_975_df3",
+   "expected": 3.182446305284263,
+   "tol": 1e-09
+  },
+  {
+   "id": "n10_bootstrap_ratio",
+   "doc": "README.md",
+   "label": "No.10 cluster anti-conservative factor",
+   "protocol": "p10j_error_budget",
+   "pointer": "diagnostics.e1b_max_cluster_over_two_stage",
+   "expected": 0.43,
+   "tol": 0.01
+  },
+  {
+   "id": "n11_r_sharp_d2",
+   "doc": "README.md",
+   "label": "No.11 b-shift ratio, sharp Delta=2dx",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "summary.1.b_shift_ratio_mean",
+   "expected": 1.93,
+   "tol": 0.01
+  },
+  {
+   "id": "n11_r_sharp_d4",
+   "doc": "README.md",
+   "label": "No.11 b-shift ratio, sharp Delta=4dx",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "summary.3.b_shift_ratio_mean",
+   "expected": 1.1,
+   "tol": 0.01
+  },
+  {
+   "id": "n11_r_sharp_d6",
+   "doc": "README.md",
+   "label": "No.11 b-shift ratio, sharp Delta=6dx (the decay)",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "summary.4.b_shift_ratio_mean",
+   "expected": 0.334,
+   "tol": 0.005
+  },
+  {
+   "id": "n11_r_gauss_d4",
+   "doc": "README.md",
+   "label": "No.11 b-shift ratio, Gaussian Delta=4dx",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "summary.6.b_shift_ratio_mean",
+   "expected": 0.94,
+   "tol": 0.01
+  },
+  {
+   "id": "n11_share_sharp_d6",
+   "doc": "README.md",
+   "label": "No.11 Route-B share, sharp Delta=6dx",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "summary.4.csB_over_csA_mean",
+   "expected": 0.335,
+   "tol": 0.005
+  },
+  {
+   "id": "n11_forward_min",
+   "doc": "README.md",
+   "label": "No.11 minimum forward fraction over the resolved widths",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "diagnostics.k2_min_forward_fraction",
+   "expected": 1.0,
+   "tol": 1e-12
+  },
+  {
+   "id": "n11_kappa_shield",
+   "doc": "README.md",
+   "label": "No.11 worst kappa_S shield (measured max over the resolved widths)",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "diagnostics.k5_max_kappa_shield_rel",
+   "expected": 0.000935,
+   "tol": 0.005
+  },
+  {
+   "id": "n11_k1_abs",
+   "doc": "README.md",
+   "label": "No.11 K1 max abs deviation from the pinned No.4 rows",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "diagnostics.k1_max_abs",
+   "expected": 8.5e-14,
+   "tol": 0.005
+  },
+  {
+   "id": "n11_k1_rel",
+   "doc": "README.md",
+   "label": "No.11 K1 max relative deviation from the pinned No.4 rows",
+   "protocol": "p11k_b_response_filter_axis",
+   "pointer": "diagnostics.k1_max_rel",
+   "expected": 3.5e-15,
+   "tol": 0.05
+  },
+  {
+   "id": "n9_re_lambda_top",
+   "doc": "README.md",
+   "label": "No.9 Re_lambda at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.re_lambda_mean",
+   "expected": 61.7,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_re_lambda_bottom",
+   "doc": "README.md",
+   "label": "No.9 Re_lambda at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.re_lambda_mean",
+   "expected": 166.9,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_kmax_top",
+   "doc": "README.md",
+   "label": "No.9 k_max/k_eta at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.k_max_over_k_eta_mean",
+   "expected": 3.32,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_kmax_bottom",
+   "doc": "README.md",
+   "label": "No.9 k_max/k_eta at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.k_max_over_k_eta_mean",
+   "expected": 1.24,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_slope_top",
+   "doc": "README.md",
+   "label": "No.9 free-band slope at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.slope_free",
+   "expected": -9.73,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_slope_bottom",
+   "doc": "README.md",
+   "label": "No.9 free-band slope at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.slope_free",
+   "expected": -3.34,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_ck_fit_bottom",
+   "doc": "README.md",
+   "label": "No.9 C_K fit of the band at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.ck_fit",
+   "expected": 3.19,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_ck_fit_top",
+   "doc": "README.md",
+   "label": "No.9 C_K fit of the band at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.ck_fit",
+   "expected": 0.11,
+   "tol": 0.05
+  },
+  {
+   "id": "n9_ng0_bottom",
+   "doc": "README.md",
+   "label": "No.9 coherent base N_G(0) at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.NG0_mean",
+   "expected": 0.0002666,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_ng0_top",
+   "doc": "README.md",
+   "label": "No.9 coherent base N_G(0) at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.NG0_mean",
+   "expected": 1.425e-05,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_share_bottom",
+   "doc": "README.md",
+   "label": "No.9 Route-B share at nu = 0.0035",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.csB_over_csA",
+   "expected": 0.208,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_share_top",
+   "doc": "README.md",
+   "label": "No.9 Route-B share at nu = 0.01",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.csB_over_csA",
+   "expected": 0.138,
+   "tol": 0.005
+  },
+  {
+   "id": "n9_k1_abs",
+   "doc": "README.md",
+   "label": "No.9 V1 max abs deviation from the pinned No.4 rows",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "provenance.canonical_rung_snapshot_devs.re_lambda",
+   "expected": 8.5e-14,
+   "tol": 0.005
+  },
+  {
+   "id": "n12_pooled_ng0",
+   "doc": "README.md",
+   "label": "No.12 pooled coherence base over k = 10 streams",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.point",
+   "expected": 0.00018643000956429132,
+   "tol": 1e-12
+  },
+  {
+   "id": "n12_hier_lo",
+   "doc": "README.md",
+   "label": "No.12 hierarchical interval lower bound",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.two_stage_hierarchical.lo",
+   "expected": 7.989243566924643e-05,
+   "tol": 1e-12
+  },
+  {
+   "id": "n12_hier_hi",
+   "doc": "README.md",
+   "label": "No.12 hierarchical interval upper bound",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.two_stage_hierarchical.hi",
+   "expected": 0.0002929675834593362,
+   "tol": 1e-12
+  },
+  {
+   "id": "n12_t_stat",
+   "doc": "README.md",
+   "label": "No.12 closure t-statistic (df = 9)",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
+   "expected": 3.9585468870529072,
+   "tol": 1e-09
+  },
+  {
+   "id": "n12_csB_share",
+   "doc": "README.md",
+   "label": "No.12 resolved two-route share",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.csB_over_csA.point",
+   "expected": 0.1682108742611861,
+   "tol": 1e-12
+  },
+  {
+   "id": "n12_csB_share_hi",
+   "doc": "README.md",
+   "label": "No.12 two-route share, upper bound",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.csB_over_csA.two_stage_hierarchical.hi",
+   "expected": 0.2337116967474366,
+   "tol": 1e-12
+  }
+ ]
+}

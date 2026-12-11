@@ -1,0 +1,20 @@
+import { lillyCs, masterCs, kappaSGaussian, kappaSGaussianMonteCarlo, fitKolmogorovConstant, paoSpectrum, heisenbergSpectrum, boxStrainIntegral, ckFromAlpha, alphaFromCk } from '../src/core/skCore.ts';
+import { Rng } from '../src/core/rng.ts';
+import { B_CONST, THETA_B, CS_LILLY, GAMMA_23 } from '../src/core/constants.ts';
+
+console.log('b            =', B_CONST, '(repo 0.06238119412102824)');
+console.log('theta_b      =', THETA_B, '(repo 0.062421723636155446)');
+console.log('Gamma(2/3)   =', GAMMA_23, 'gammaFn =', (await import('../src/core/skCore.ts')).gammaFn(2/3));
+console.log('kappa_S^G    =', kappaSGaussian(), '(repo 1.1418394...)');
+const rng = new Rng(7);
+console.log('kappa_S^G MC =', kappaSGaussianMonteCarlo(400000, () => rng.normal()), '(repo ~1.1418)');
+console.log('C_s sharp k1 =', lillyCs(1.5), 'vs Lilly', CS_LILLY);
+console.log('C_s gauss k1 =', lillyCs(1.5, 'gaussian'));
+console.log('C_s box   k1 =', lillyCs(1.5, 'box'));
+console.log('master cs kap=1.1418394:', masterCs(1.5, kappaSGaussian()), 'vs cs(kap=1):', masterCs(1.5, 1));
+console.log('alpha<->ck   :', alphaFromCk(1.5), ckFromAlpha(alphaFromCk(1.5)));
+const k = Array.from({length: 40}, (_, i) => i + 1);
+const e = k.map(kk => paoSpectrum(kk, 1, 0.0035, 1.5));
+const fit = fitKolmogorovConstant(k, e, 4, 9, 1);
+console.log('fit ck=', fit.ck.toFixed(6), 'slope=', fit.slopeFree.toFixed(4), 'rms=', fit.rms.toExponential(2));
+console.log('box integral  =', boxStrainIntegral(1.5).toFixed(6));

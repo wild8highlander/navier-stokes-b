@@ -1,0 +1,23 @@
+import { fftPlan, rfftn3, irfftn3 } from '../src/core/fft.ts';
+const N = 36;
+const nz = (N >> 1) + 1;
+const size = N * N * nz;
+const re = new Float64Array(size);
+const im = new Float64Array(size);
+for (let i = 0; i < size; i++) { re[i] = Math.sin(i * 0.01); im[i] = Math.cos(i * 0.013); }
+const t0 = Date.now();
+const it = 200;
+for (let i = 0; i < it; i++) irfftn3(re, im, N, N, N);
+const t1 = Date.now();
+console.log('padded inverse:', ((t1 - t0) / it).toFixed(3), 'ms');
+const plan = fftPlan(36);
+const lr = new Float64Array(36);
+const li = new Float64Array(36);
+const t2 = Date.now();
+for (let i = 0; i < it * 1000; i++) plan.transform(lr, li, -1);
+const t3 = Date.now();
+console.log('36-point FFT:', ((t3 - t2) / (it * 1000)).toFixed(3), 'ms  ->', ((t3 - t2) / (it * 1000) * 1e6).toFixed(0), 'ns');
+const t4 = Date.now();
+for (let i = 0; i < it; i++) rfftn3(re, N, N, N);
+const t5 = Date.now();
+console.log('padded forward:', ((t5 - t4) / it).toFixed(3), 'ms');
