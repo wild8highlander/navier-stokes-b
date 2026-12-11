@@ -138,8 +138,9 @@ def synth_uh_custom(n: int, rng: np.random.Generator,
                     amp: np.ndarray) -> np.ndarray:
     """Random solenoidal Gaussian field on the FULL complex spectrum --
     line-for-line the No.2 synth_uh construction (independent amplitudes
-    per component, Hermitian symmetrization, zeroed Nyquist planes, spectral
-    Leray projection with the k2=0 guard), applied to the custom amplitude table."""
+    per component, Hermitian symmetrization, zeroed k=0 and Nyquist
+    planes, spectral Leray projection with the k2=0 guard), applied to the
+    custom amplitude table."""
     U = (rng.normal(size=(3, n, n, n))
          + 1j * rng.normal(size=(3, n, n, n))) / np.sqrt(2.0)
     perm = np.empty(n, dtype=int)

@@ -24,7 +24,7 @@ measurement:
         |Sbar| = sqrt(2 S:S)),  <|Sbar|^2>(Delta),  <|Sbar|^3>(Delta),
         the cutoff k_c = pi/Delta in grid units and in Kolmogorov units
         k_c*eta (eta from the per-snapshot eps), and the Route-A constant
-        C_s(D) = 1/(pi (3 C_K/2)^(3/4) sqrt(kappa_S(D))) at C_K = 1.5;
+        C_s(Δ) = 1/(pi (3 C_K/2)^(3/4) sqrt(kappa_S(Delta))) at C_K = 1.5;
   M3  the ensemble means / ranges per (family, Delta) and the raw-field
       kappa_S (Delta -> 0 limit, the intermittency of the full field);
   M4  a power-law diagnostic  kappa_S ~ (k_c eta)^(-gamma)  over the
