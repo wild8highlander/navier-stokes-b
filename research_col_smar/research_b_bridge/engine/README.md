@@ -1,31 +1,53 @@
-# engine/ — the management and calculation layer of the b-bridge module
+<div align="center">
 
-The research code in `../code/` produces the pinned protocols in
-`../data/`. This package is the layer **above** them: one calculation
-core, one registry, one claims checker, one exporter, one CLI. Nothing
-here invents a number — every value it prints comes either from
-`bb_core.py` (a closed form) or from a pinned protocol.
+# ⚙️ `engine/` — the management and calculation layer
 
+### **One core · one registry · one claims checker · one exporter · one CLI — nothing here invents a number**
+
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [code/](../code/) · [data/](../data/) · [web/](../web/)
+
+[![Modules](https://img.shields.io/badge/modules-7_·_1,883_LOC-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-seven-modules)
+[![Selftest](https://img.shields.io/badge/selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](#-self-tests)
+[![Claims](https://img.shields.io/badge/claims-90%2F90_verified-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-claims-registry)
+[![Deps](https://img.shields.io/badge/deps-stdlib_·_numpy_only-013243?style=flat-square&labelColor=0B0F1A)](#-dependencies)
+
+</div>
+
+---
+
+The research code in [`../code/`](../code/) produces the pinned protocols in
+[`../data/`](../data/). This package is the layer **above** them. Nothing
+here invents a number — every value it prints comes either from `bb_core.py`
+(a closed form) or from a pinned protocol.
+
+```mermaid
+flowchart TD
+    DATA["../data/p*.json<br/>the pinned protocols"] --> REG["bb_registry.py<br/>discovery · schema · gates<br/>module-wide state"]
+    DATA --> CLAIMS["bb_claims.py<br/>90 registered numbers<br/>pointer + tolerance"]
+    DATA --> SELF["selftest.py<br/>18 recomputations"]
+    DATA --> EXP["bb_export.py<br/>bundle.json + bundle.js"]
+    CORE["bb_core.py<br/>b · master relation · two routes<br/>universality · dynamic insertion<br/>two-stage · bootstrap · ANOVA"] --> SELF
+    CORE --> CALC["bb_cli.py calc …"]
+    REG --> CLI["bb_cli.py<br/>list · show · verify<br/>claims · export · manifest"]
+    CLAIMS --> CLI
+    EXP --> WEB["../web/data/<br/>the web bundle"]
+    MAN["bb_manifest.py<br/>build + verify MANIFEST.sha256"] --> CLI
+    CLI --> OUT["stdout: the honest state<br/>15/18 studies · 86/95 gates<br/>90/90 claims · 18/18 selftests"]
 ```
-engine/
-├── bb_core.py        the calculation core: b, the master relation, the two
-│                     routes, the universality curve, the dynamic insertion,
-│                     the inferential apparatus (two-stage interval, cluster
-│                     bootstrap, ANOVA decomposition)
-├── bb_registry.py    the protocol registry: discovery, schema validation,
-│                     gate normalization (four protocol shapes), the
-│                     module-wide verification state, the study table
-├── bb_claims.py      the claims registry: every number printed in the
-│                     README, with its protocol, its JSON pointer and its
-│                     tolerance — the documentation drift check
-├── bb_export.py      the web exporter: builds web/data/bundle.json (and the
-│                     file://-safe bundle.js) and copies the figures
-├── bb_manifest.py    the SHA-256 manifest: build and verify
-├── bb_cli.py         the command-line face
-└── selftest.py       the engine's own verification (formulas vs protocols)
-```
 
-## The command line
+## 🧭 The seven modules
+
+| Module | LOC | Role |
+|---|---|---|
+| `bb_core.py` | the calculation core: `b`, the master relation, the two routes, the universality curve, the dynamic insertion, the inferential apparatus (two-stage interval, cluster bootstrap, ANOVA decomposition) |
+| `bb_registry.py` | the protocol registry: discovery, schema validation, gate normalization (four protocol shapes), the module-wide verification state, the study table |
+| `bb_claims.py` | the claims registry: every number printed in the README, with its protocol, its JSON pointer and its tolerance — the documentation drift check |
+| `bb_export.py` | the web exporter: builds `web/data/bundle.json` (and the `file://`-safe `bundle.js`) and copies the figures |
+| `bb_manifest.py` | the SHA-256 manifest: build and verify |
+| `bb_cli.py` | the command-line face |
+| `selftest.py` | the engine's own verification — formulas recomputed from the pinned JSON |
+
+## ⌨️ The command line
 
 ```bash
 cd research_b_bridge/engine
@@ -45,47 +67,53 @@ python3 bb_cli.py selftest       # the engine self-tests
 python3 bb_cli.py cache          # the DNS snapshot cache state
 ```
 
-## What the four layers buy
+## 🧱 What the four layers buy
 
-**The calculation core** is the single source of truth for every closed
-form. The research scripts keep their own (pinned) implementations — the
-core does not replace them, it *mirrors* them and the self-test checks
-the mirror against the protocols: the master relation, the Gaussian
-benchmark of `κ_S`, the two-stage interval, the ANOVA decomposition and
-the cluster bootstrap are all verified against the pinned JSON.
+* **The calculation core** is the single source of truth for every closed
+  form. The research scripts keep their own (pinned) implementations — the
+  core does not replace them, it *mirrors* them, and the self-test checks the
+  mirror against the protocols.
+* **The registry** normalizes the four different gate conventions the module
+  uses and computes the module-wide state: how many studies pass, how many
+  gates pass, which issues are open.
+* **The claims registry** is the anti-drift mechanism: a number can never rot
+  in the text while the data moves.
+* **The exporter** keeps the web front-end honest: the site contains no
+  hand-typed numbers at all, and `bb export` rebuilds the whole data bundle
+  from the protocols.
 
-**The registry** normalizes the four different gate conventions the
-module uses (thresholds + results; results inside the `gates` map;
-per-field gate maps; audit protocols without gates), validates the
-schema of every protocol and computes the module-wide state: how many
-studies pass, how many gates pass, which issues are open.
-
-**The claims registry** is the anti-drift mechanism. Every headline
-number of the README is registered in `docs/CLAIMS.json` with the
-protocol it comes from, the JSON pointer inside that protocol, the value
-*as printed in the documentation* and the tolerance. `bb claims`
-recomputes each of them and reports the deviation — so a number can
-never rot in the text while the data moves.
-
-**The exporter** is what keeps the web front-end honest: the site
-contains no hand-typed numbers at all, and `bb export` rebuilds the
-whole data bundle from the protocols.
-
-## The protocol shapes the registry understands
+## 🧩 The protocol shapes the registry understands
 
 | shape | example | handling |
 |---|---|---|
-| thresholds + `gate_results` | № 5–№ 11 | direct, with a fuzzy match between the threshold key and the result key (e.g. `G2_forward_fraction_min` ↔ `G2_forward_fraction`) |
-| `gates` map with boolean values | № 4 | the values *are* the results |
-| per-field gate maps | № 3 | aggregated over the four protocol fields (conjunction) |
-| no gates | № 1, № 2 | an audit protocol: reported as such, never as a false pass |
+| thresholds + `gate_results` | №5–№11 | direct, with a fuzzy match between the threshold key and the result key (`G2_forward_fraction_min` ↔ `G2_forward_fraction`) |
+| `gates` map with boolean values | №4 | the values *are* the results |
+| per-field gate maps | №3 | aggregated over the four protocol fields (conjunction) |
+| no gates | №1, №2 | an audit protocol: reported as such, never as a false pass |
 
-## Self-tests
+## 🧪 Self-tests
 
-`python3 bb_cli.py selftest` runs 16 checks: the geometric constant, the
-master relation against the pinned protocol and against Lilly 1966/67,
-the Gaussian benchmark, the Route-A/Route-B consistency, the
-`C_K`-implied inversion, the two-stage interval against № 10, the
-ANOVA decomposition against № 10, the determinism of the cluster
-bootstrap, and the registry state (every study passing, every gate
-passing, no schema issues).
+`python3 bb_cli.py selftest` runs **18 checks**: the geometric constant, the
+master relation against the pinned protocol and against Lilly 1966/67, the
+Gaussian benchmark, the Route-A/Route-B consistency, the `C_K`-implied
+inversion, the two-stage interval against №10, the ANOVA decomposition
+against №10, the determinism of the cluster bootstrap, the Clopper–Pearson
+dual implementation of №15, the control-identity of №15/№18, and the
+registry state (every study passing or filed, every gate passing or filed,
+no schema issues).
+
+Current state on the committed tree:
+
+```text
+[PASS] registry: every study passes or is filed   15/18 pass (3 filed)
+[PASS] registry: every gate passes or its failure is filed   86/95 (9 filed)
+[PASS] registry: no schema issues
+[PASS] Clopper-Pearson dual implementation agrees (No.15)    max dev 1.1e-16
+[PASS] control-b identity r(b) = b/c* (No.15/No.18)          r(b) = 1.2854
+18/18 engine self-tests passed
+```
+
+## 📦 Dependencies
+
+Python 3.9+ standard library + NumPy (read-only use). No network, no
+matplotlib here — the engine never draws, it only computes and checks.

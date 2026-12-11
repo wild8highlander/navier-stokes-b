@@ -1,0 +1,69 @@
+<div align="center">
+
+# 📜 `theory/` — the theory documents
+
+### **One document per study: 18 in English + 12 in Russian — the math behind every gate**
+
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the Russian set →](ru/) · [code →](../code/)
+
+[![Docs](https://img.shields.io/badge/documents-18_EN_·_12_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
+[![Lines](https://img.shields.io/badge/size-3,492_lines_(EN)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
+[![KaTeX](https://img.shields.io/badge/web-view_in_the_lab-B24BF3?style=flat-square&labelColor=0B0F1A)](../web/)
+
+</div>
+
+---
+
+## 📚 The shelf
+
+| № | Document (EN) | Study | What it proves |
+|---|---|---|---|
+| 01 | [`01_cs_moment_closure_audit.md`](01_cs_moment_closure_audit.md) | №1 | the audit: Route A vs Route B; the corrected base equation |
+| 02 | [`02_b_theta_response.md`](02_b_theta_response.md) | №2 | B_θ structure, symmetry theorems, the response calculus |
+| 03 | [`03_joint_universality.md`](03_joint_universality.md) | №3 | the two-route curve, the balance angle, the verdict |
+| 04 | [`04_dns_unified_functional.md`](04_dns_unified_functional.md) | №4 | the real-cascade measurement, the reproducibility finding |
+| 05 | [`05_filter_scaling.md`](05_filter_scaling.md) | №5 | the filter-width axis, measured |
+| 06 | [`06_dynamic_b_procedure.md`](06_dynamic_b_procedure.md) | №6 | the dynamic-procedure insertion theorem |
+| 07 | [`07_ensemble_robustness.md`](07_ensemble_robustness.md) | №7 | the ensemble form of the coherence response |
+| 08 | [`08_multistream_ensemble.md`](08_multistream_ensemble.md) | №8 | the forcing-stream axis, measured |
+| 09 | [`09_viscosity_ladder.md`](09_viscosity_ladder.md) | №9 | the resolution / Reynolds ladder |
+| 10 | [`10_error_budget.md`](10_error_budget.md) | №10 | the statistical error budget |
+| 11 | [`11_b_response_filter_axis.md`](11_b_response_filter_axis.md) | №11 | the b-response along the filter axis |
+| 12 | [`12_stream_extension.md`](12_stream_extension.md) | №12 | the interval closure + the filed finding |
+| 13 | [`13_resolution_96.md`](13_resolution_96.md) | №13 | the 96³ plan execution + the decay diagnosis |
+| 14 | [`14_stream_campaign.md`](14_stream_campaign.md) | №14 | the k = 16 campaign |
+| 15 | [`15_state_conditional_r.md`](15_state_conditional_r.md) | №15 | the conditional machinery + the census |
+| 16 | [`16_backtransfer_state.md`](16_backtransfer_state.md) | №16 | the X2 transient verdict |
+| 17 | [`17_cross_method_check.md`](17_cross_method_check.md) | №17 | the independent solver |
+| 18 | [`18_control_b_nulls.md`](18_control_b_nulls.md) | №18 | the control-constant study |
+
+The Russian set lives in [`ru/`](ru/) (studies 01–12; 13–18 are currently
+EN-only — the module README notes this asymmetry).
+
+## 🔗 How the shelf connects
+
+```mermaid
+flowchart LR
+    T01["01 audit"] --> T02["02 response theory"]
+    T02 --> T03["03 universality"]
+    T03 --> T04["04 DNS functional"]
+    T04 --> T05["05 filter axis"]
+    T04 --> T06["06 dynamic"]
+    T04 --> T07["07 ensemble"]
+    T07 --> T08["08 multistream"]
+    T08 --> T09["09 ladder"]
+    T08 --> T10["10 error budget"]
+    T10 --> T11["11 b-response axis"]
+    T08 --> T12["12 closure k=10"]
+    T12 --> T13["13 resolution 96"]
+    T12 --> T14["14 campaign k=16"]
+    T12 --> T15["15 conditional r"]
+    T12 --> T16["16 X2 anatomy"]
+    T04 --> T17["17 cross-method"]
+    T15 --> T18["18 control study"]
+```
+
+Each document ends where the study's protocol begins: the theory states the
+claim, the executable in [`code/`](../code/) pins it, the JSON in
+[`data/`](../data/) locks it. In the browser laboratory every document is
+rendered with KaTeX (EN and RU where available).

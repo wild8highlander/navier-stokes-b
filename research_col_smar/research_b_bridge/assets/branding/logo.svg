@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="neon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7B2FF7"/>
+      <stop offset="55%" stop-color="#B24BF3"/>
+      <stop offset="100%" stop-color="#F7B733"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#1A1033"/>
+      <stop offset="100%" stop-color="#0B0F1A"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="92" fill="none"
+        stroke="url(#neon)" stroke-width="3" opacity="0.55"/>
+  <g fill="none" stroke-linecap="round">
+    <path filter="url(#soft)" stroke="#7B2FF7" stroke-width="26" opacity="0.35"
+          d="M256 256 C 296 216, 356 236, 344 296 C 332 356, 256 372, 212 328"/>
+    <path stroke="#7B2FF7" stroke-width="7"
+          d="M256 256 C 296 216, 356 236, 344 296 C 332 356, 256 372, 212 328 C 168 284, 186 208, 244 196 C 300 186, 342 228, 336 278"/>
+    <path filter="url(#soft)" stroke="#F7B733" stroke-width="22" opacity="0.30"
+          d="M256 256 C 216 296, 156 276, 168 216 C 180 156, 256 140, 300 184"/>
+    <path stroke="#F7B733" stroke-width="6"
+          d="M256 256 C 216 296, 156 276, 168 216 C 180 156, 256 140, 300 184 C 344 228, 326 304, 268 316"/>
+  </g>
+  <g transform="rotate(-27 256 256)">
+    <line x1="256" y1="256" x2="256" y2="96" stroke="#38E8FF" stroke-width="9"
+          stroke-linecap="round" opacity="0.95"/>
+    <path d="M256 84 l-14 26 h28 z" fill="#38E8FF"/>
+  </g>
+  <circle cx="256" cy="256" r="12" fill="#F4F1FF"/>
+  <circle cx="256" cy="256" r="30" fill="none" stroke="#7B2FF7" stroke-width="4" opacity="0.8"/>
+  <g fill="none" stroke-linecap="round">
+    <path filter="url(#soft)" stroke="#7B2FF7" stroke-width="24" opacity="0.30"
+          d="M40 430 C 120 350, 200 510, 280 430 S 440 350, 476 430"/>
+    <path stroke="url(#neon)" stroke-width="9"
+          d="M40 430 C 120 350, 200 510, 280 430 S 440 350, 476 430"/>
+  </g>
+  <text x="256" y="118" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="56" font-weight="bold" fill="#F4F1FF">b·bridge</text>
+  <text x="256" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="26" fill="#8A87A6">phase coherence · b = 1/(4π + 2√3)</text>
+</svg>
