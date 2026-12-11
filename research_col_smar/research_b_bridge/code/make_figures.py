@@ -8,8 +8,8 @@ Inputs (read-only, the pinned JSON protocols of Research No.1–4):
     ../data/p4d_dns_functional.json
 
 Outputs:
-    ../assets/fig1..fig11  (.png @300 dpi + .svg)   English labels
-    ../assets/ru/fig1..fig11 (.png @300 dpi + .svg) Russian labels
+    ../assets/fig1..fig6  (.png @200 dpi + .svg)   English labels
+    ../assets/ru/fig1..fig6 (.png @200 dpi + .svg) Russian labels
 
 NumPy + Matplotlib only; no network, no tuning: every plotted number is read
 from the pinned protocols, exactly as they were committed.
@@ -17,6 +17,8 @@ from the pinned protocols, exactly as they were committed.
 
 from pathlib import Path
 import json
+
+import math
 
 import numpy as np
 import matplotlib
@@ -39,31 +41,24 @@ GRAY   = "#6E7781"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 11.5,
-    "axes.titlesize": 13,
+    "font.size": 11,
+    "axes.titlesize": 12,
     "axes.titleweight": "bold",
-    "axes.titlepad": 10,
-    "axes.labelsize": 11.5,
+    "axes.labelsize": 11,
     "axes.edgecolor": INK,
-    "axes.linewidth": 1.0,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
+    "axes.linewidth": 0.8,
     "axes.grid": True,
-    "grid.color": "#CBD5D8",
-    "grid.linewidth": 0.7,
-    "grid.alpha": 0.55,
-    "grid.linestyle": (0, (3, 3)),
+    "grid.color": "#D5DBDB",
+    "grid.linewidth": 0.6,
+    "grid.alpha": 0.6,
     "legend.frameon": True,
-    "legend.framealpha": 0.94,
-    "legend.edgecolor": "#AEBCC1",
-    "legend.fontsize": 10,
-    "legend.borderpad": 0.6,
+    "legend.framealpha": 0.92,
+    "legend.edgecolor": "#B9C2C6",
+    "legend.fontsize": 9.5,
     "xtick.color": INK,
     "ytick.color": INK,
-    "xtick.major.size": 4,
-    "ytick.major.size": 4,
     "axes.unicode_minus": False,
-    "savefig.dpi": 300,
+    "savefig.dpi": 200,
 })
 
 B = 0.06238119412102824  # 1/(4*pi + 2*sqrt(3)); cross-checked against the JSONs
@@ -72,6 +67,23 @@ B = 0.06238119412102824  # 1/(4*pi + 2*sqrt(3)); cross-checked against the JSONs
 def jload(name):
     with open(DATA / name, "r", encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def jload_opt(name):
+    """Load a protocol if it is present; return None otherwise.
+
+    Studies No. 9/10/11 are long DNS runs; the figure step must stay
+    usable while one of them is still in flight. A missing protocol only
+    silences its own figure (and its b cross-check).
+    """
+    path = DATA / name
+    if not path.exists():
+        return None
+    try:
+        return jload(name)
+    except Exception as exc:  # pragma: no cover - defensive
+        print(f"  ! {name} not loaded ({exc})")
+        return None
 
 
 def frows(rows, keys):
@@ -90,7 +102,7 @@ def bcol(rows, key):
 def save(fig, stem, lang_dir):
     out_dir = ASSETS if lang_dir is None else ASSETS / lang_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.png", dpi=300)
+    fig.savefig(out_dir / f"{stem}.png", dpi=200)
     fig.savefig(out_dir / f"{stem}.svg")
     plt.close(fig)
     print(f"  wrote {out_dir / stem}.png/.svg")
@@ -498,6 +510,50 @@ EN = {
     "fig11.k41": "Kolmogorov $-5/3$",
     "fig11.t1": "(a) the trade-off: resolution up, Reynolds down",
     "fig11.t2": "(b) the spectrum and the coherence base along the ladder",
+    "fig12.x": "quantity",
+    "fig12.y1": "95 % interval width (log scale)",
+    "fig12.y2": "t-statistic  (point / SE)",
+    "fig12.l1": "two-stage t(3) — recommended",
+    "fig12.l2": "cluster bootstrap (anti-conservative at $k=4$)",
+    "fig12.l3": "naive i.i.d.-snapshot",
+    "fig12.t1": "(a) the honest interval is ~5× wider than the naive one",
+    "fig12.t2": "(b) which quantities are statistically resolved?",
+    "fig12.t3": "$t(0.975,3)=\\pm3.18$",
+    "fig12.t4": "$t(0.975,\\infty)=\\pm1.96$",
+    "fig12.note": ("the forcing stream dominates the variance of the coherent base "
+                   "(\\eta^2 = 0.98–1.00): the SIGN is resolved (96/96), the MAGNITUDE is not"),
+    "fig13.x": "test filter width  $\\Delta/dx$",
+    "fig13.y1": "$r(\\Delta) = b\\,N^{(1)}/N_G(0)$",
+    "fig13.y2": "numerator   ($\\times 10^{{-4}}$)",
+    "fig13.l1": {"sharp": "sharp filter", "gaussian": "Gaussian filter"},
+    "fig13.l2": "$N_G(\\Delta)$ — the dynamical base",
+    "fig13.l3": "$b\\,N^{(1)}(\\Delta)$ — the coherence channel",
+    "fig13.one": "O(1) reference",
+    "fig13.t1": "(a) the coherence channel stays O(1) across the filter family",
+    "fig13.t2": "(b) base and channel per filter width",
+    "fig13.band": "the O(1) band (0.5 - 2)",
+    "fig13.degen": ("\u0394 = dx is the Leonard structural zero of No. 5: the base and the odd\n"
+                  "coefficient vanish together, so the ratio is a ratio of two zeros\n"
+                  "(r = 24.1). It is reported, never gated, and is off the axis here."),
+    "fig14.t1": "(a) ten forcing streams: N_G(0) with its two intervals",
+    "fig14.t2": "(b) the interval half-width closes onto the pooled mean",
+    "fig14.x1": "forcing stream (seeds 424242-424251)",
+    "fig14.y1": "N_G(0) per stream  ($\\times 10^{-4}$)",
+    "fig14.x2": "number of streams $k$",
+    "fig14.y2": "95 % half-width on N_G(0)  ($\\times 10^{-4}$)",
+    "fig14.l1": "pinned streams (No. 8)",
+    "fig14.l2": "new streams (No. 12)",
+    "fig14.l3": "hierarchical t(9) interval (No. 12)",
+    "fig14.l4": "No. 10 conservative interval",
+    "fig14.l5": "pooled mean",
+    "fig14.l6": "|pooled N_G(0)| - the closure line",
+    "fig14.l7": "half-width curve (measured variance components)",
+    "fig14.l8": "k = 4 (No. 10)",
+    "fig14.l9": "k = 10 (No. 12)",
+    "fig14.closed": "CLOSED",
+    "fig14.open": "NOT CLOSED - the sign is draw-dependent",
+    "fig14.note": ("half-width(k) = t(0.975, k-1) - sqrt(sigma_b^2/k + sigma_w^2/(k-24)); "
+                  "variance components measured, not assumed"),
 }
 
 RU = {
@@ -616,6 +672,51 @@ RU = {
     "fig11.k41": "Колмогоров $-5/3$",
     "fig11.t1": "(а) Развива: разрешение вверх, Рейнольдс вниз",
     "fig11.t2": "(б) Спектр и база когерентности вдоль лестницы",
+    "fig12.x": "величина",
+    "fig12.y1": "ширина 95 % интервала (лог. шкала)",
+    "fig12.y2": "t-статистика  (точка / SE)",
+    "fig12.l1": "двухуровневый t(3) — рекомендованный",
+    "fig12.l2": "кластерный бутстрэп (антиконсервативен при $k=4$)",
+    "fig12.l3": "наивный i.i.d.-по-снимкам",
+    "fig12.t1": "(а) честный интервал в ~5 раз шире наивного",
+    "fig12.t2": "(б) какие величины статистически разрешены?",
+    "fig12.t3": "$t(0.975,3)=\\pm3.18$",
+    "fig12.t4": "$t(0.975,\\infty)=\\pm1.96$",
+    "fig12.note": ("поток возбуждения доминирует в дисперсии когерентной базы "
+                   "($\\eta^2 = 0.98$–$1.00$): ЗНАК разрешён (96/96), ВЕЛИЧИНА — нет"),
+    "fig13.x": "ширина тест-фильтра  $\\Delta/dx$",
+    "fig13.y1": "$r(\\Delta) = b\\,N^{(1)}/N_G(0)$",
+    "fig13.y2": "числитель   ($\\times 10^{{-4}}$)",
+    "fig13.l1": {"sharp": "резкий фильтр", "gaussian": "гауссов фильтр"},
+    "fig13.l2": "$N_G(\\Delta)$ — динамическая база",
+    "fig13.l3": "$b\\,N^{(1)}(\\Delta)$ — канал когерентности",
+    "fig13.one": "отсчёт O(1)",
+    "fig13.t1": "(а) канал когерентности остаётся O(1) на всей оси фильтров",
+    "fig13.t2": "(б) база и канал по ширине фильтра",
+    "fig13.band": "полоса O(1) (0.5 - 2)",
+    "fig13.degen": ("\u0394 = dx — структурный ноль Леонарда из № 5: база и нечётный\n"
+                  "коэффициент исчезают одновременно, поэтому отношение есть\n"
+                  "отношение двух нулей (r = 24.1). Он приводится, но не\n"
+                  "гейтится, и на оси здесь его нет."),
+    "fig14.t1": "(а) десять потоков принуждения: N_G(0) с его двумя интервалами",
+    "fig14.t2": "(б) полуширина интервала замыкается на пул-среднее",
+    "fig14.x1": "поток принуждения (seeds 424242-424251)",
+    "fig14.y1": "N_G(0) по потокам  ($\\times 10^{-4}$)",
+    "fig14.x2": "число потоков $k$",
+    "fig14.y2": "95 % полуширина на N_G(0)  ($\\times 10^{-4}$)",
+    "fig14.l1": "закреплённые потоки (№ 8)",
+    "fig14.l2": "новые потоки (№ 12)",
+    "fig14.l3": "иерархический t(9) интервал (№ 12)",
+    "fig14.l4": "консервативный интервал № 10",
+    "fig14.l5": "пул-среднее",
+    "fig14.l6": "|пул N_G(0)| — линия закрытия",
+    "fig14.l7": "кривая полуширины (измеренные компоненты дисперсии)",
+    "fig14.l8": "k = 4 (№ 10)",
+    "fig14.l9": "k = 10 (№ 12)",
+    "fig14.closed": "ЗАКРЫТ",
+    "fig14.open": "НЕ ЗАКРЫТ - знак зависит от реализации",
+    "fig14.note": ("полуширина(k) = t(0.975, k-1) - sqrt(sigma_b^2/k + sigma_w^2/(k-24)); "
+                  "компоненты дисперсии измерены, не предположены"),
 }
 
 
@@ -849,8 +950,8 @@ def fig11(p9, L):
     ax2.semilogx(nu, res, "s-", color=ORANGE, ms=7, mfc="white", mew=1.4,
                  lw=1.4, label=L["fig11.l2"], zorder=3)
     ax2.axhline(1.0, color=GREEN, lw=1.2, ls="--", zorder=2)
-    ax2.annotate(L["fig11.resolved"], xy=(nu[-1], 1.0), color=GREEN,
-                 fontsize=9.5, fontweight="bold", ha="right", va="bottom")
+    ax2.annotate(L["fig11.resolved"], xy=(nu[0], 1.0), color=GREEN,
+                 fontsize=9.5, fontweight="bold", ha="left", va="top")
     ax2.set_ylabel(L["fig11.y2"], color=ORANGE)
     ax2.tick_params(axis="y", labelcolor=ORANGE)
     ax.set_title(L["fig11.t1"])
@@ -881,6 +982,261 @@ def fig11(p9, L):
     save(fig, "fig11_viscosity_ladder", L["dir"])
 
 
+
+# ================================================================ FIGURE 12
+def fig12(p10, L):
+    """The statistical error budget of the DNS-side numbers (No.10)."""
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.4))
+    fig.tight_layout(rect=[0, 0.07, 1, 1])
+    keys = ["NG0", "b_shift_ratio", "cs_routeB", "ck_implied",
+            "kappa_filt", "eps", "re_lambda"]
+    labels = ["$N_G(0)$", "$r$", "$C_s^B$", "$C_K$", "$\\kappa_S$",
+              "$\\varepsilon$", "$Re_\\lambda$"]
+
+    ax = axes[0]
+    xx = np.arange(len(keys))
+    w = 0.38
+    two = [p10["intervals"][k]["two_stage"]["width"] for k in keys]
+    clus = [p10["intervals"][k]["cluster"]["width"] for k in keys]
+    naive = [p10["intervals"][k]["naive_iid"]["width"] for k in keys]
+    ax.bar(xx - w / 2, two, width=w, color=BLUE, zorder=3, label=L["fig12.l1"])
+    ax.bar(xx + w / 2, clus, width=w, color=ORANGE, zorder=3, label=L["fig12.l2"])
+    ax.plot(xx, naive, "kv", ms=7, zorder=4, label=L["fig12.l3"])
+    ax.set_yscale("log")
+    ax.set_ylim(min(naive) * 0.4, max(two) * 6)
+    ax.set_xticks(xx)
+    ax.set_xticklabels(labels, fontsize=10)
+    ax.set_xlabel(L["fig12.x"])
+    ax.set_ylabel(L["fig12.y1"])
+    ax.set_title(L["fig12.t1"])
+    ax.legend(loc="upper center", fontsize=8.5, ncol=1)
+
+    ax = axes[1]
+    tstat = [abs(p10["intervals"][k]["two_stage"]["t_stat"]) for k in keys]
+    colors = [GREEN if t >= 3.182 else (AMBER if t >= 1.96 else ORANGE)
+              for t in tstat]
+    ax.bar(xx, tstat, width=0.6, color=colors, zorder=3)
+    ax.set_yscale("log")
+    ax.axhline(3.182, color=INK, lw=1.2, ls="--")
+    ax.axhline(1.96, color=INK, lw=1.0, ls=":")
+    ax.set_ylim(0.5, max(tstat) * 4)
+    ax.annotate(L["fig12.t3"], xy=(0.02, 3.182), xycoords=("axes fraction", "data"),
+                fontsize=9, ha="left", va="bottom", color=INK)
+    ax.annotate(L["fig12.t4"], xy=(0.02, 1.96), xycoords=("axes fraction", "data"),
+                fontsize=9, ha="left", va="bottom", color=INK)
+    for x, t in zip(xx, tstat):
+        ax.annotate(f"{t:.2f}", xy=(x, t), xytext=(0, 4),
+                    textcoords="offset points", ha="center", fontsize=8.5,
+                    color=INK)
+    ax.set_xticks(xx)
+    ax.set_xticklabels(labels, fontsize=10)
+    ax.set_xlabel(L["fig12.x"])
+    ax.set_ylabel(L["fig12.y2"])
+    ax.set_title(L["fig12.t2"])
+    fig.text(0.5, 0.015, L["fig12.note"], ha="center", fontsize=9.5, color=INK)
+    save(fig, "fig12_error_budget", L["dir"])
+
+
+# ================================================================ FIGURE 13
+def fig13(p11, L):
+    """The b-response of Route B along the filter-width axis (No.11)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+    summary = p11["summary"]
+
+    ax = axes[0]
+    # the O(1) band first, so the data sit on top of it
+    ax.axhspan(0.5, 2.0, color=SKY, alpha=0.13, zorder=1)
+    for fam, color in (("sharp", BLUE), ("gaussian", ORANGE)):
+        sel = [s for s in summary if s["filter"] == fam]
+        sel.sort(key=lambda s: s["delta_over_dx"])
+        # the Delta = dx configuration is a structural zero (ratio of two
+        # zeros): it is reported in the protocol but kept off this axis,
+        # where its value (24.1) would compress the whole measurement.
+        res = [s for s in sel if s["delta_over_dx"] >= 2.0]
+        ax.plot([s["delta_over_dx"] for s in res],
+                [s["b_shift_ratio_mean"] for s in res], "o-", color=color,
+                ms=7, mfc="white", mew=1.5, lw=1.6,
+                label=L["fig13.l1"][fam], zorder=3)
+    ax.axhline(1.0, color=INK, lw=1.1, ls="--", zorder=4)
+    ax.annotate(L["fig13.one"], xy=(0.98, 1.0), xycoords=("axes fraction", "data"),
+                fontsize=9, ha="right", va="bottom", color=INK)
+    ax.annotate(L["fig13.band"], xy=(0.02, 2.23), xycoords=("axes fraction", "data"),
+                fontsize=8.5, ha="left", va="top", color=GRAY)
+    ax.set_ylim(0.0, 2.25)
+    ax.set_xlim(1.75, 6.25)
+    ax.set_xlabel(L["fig13.x"])
+    ax.set_ylabel(L["fig13.y1"])
+    ax.set_title(L["fig13.t1"])
+    ax.legend(loc="upper right", fontsize=9)
+    ax.text(0.02, 0.02, L["fig13.degen"], transform=ax.transAxes,
+            fontsize=7.6, ha="left", va="bottom", color=GRAY, zorder=5)
+
+    ax = axes[1]
+    for fam, color in (("sharp", BLUE), ("gaussian", ORANGE)):
+        sel = [s for s in summary if s["filter"] == fam]
+        sel.sort(key=lambda s: s["delta_over_dx"])
+        rows = [r for r in p11["rows"] if r["filter"] == fam]
+        xs = [s["delta_over_dx"] for s in sel]
+        ng = [s["NG_mean"] * 1e4 for s in sel]
+        ch = [s["N1_mean"] * B * 1e4 for s in sel]
+        ax.plot(xs, ng, "o-", color=color, ms=6, mfc="white", mew=1.4, lw=1.5,
+                label=L["fig13.l1"][fam] + " — " + L["fig13.l2"], zorder=3)
+        ax.plot(xs, ch, "s--", color=color, ms=6, mfc="none", lw=1.2,
+                label=L["fig13.l1"][fam] + " — " + L["fig13.l3"], zorder=3)
+    ax.axhline(0.0, color=INK, lw=1.0)
+    ax.set_xlabel(L["fig13.x"])
+    ax.set_ylabel(L["fig13.y2"])
+    ax.set_title(L["fig13.t2"])
+    ax.legend(loc="best", fontsize=8)
+    save(fig, "fig13_b_response_axis", L["dir"])
+
+
+def _betacf(a, b, x, itmax=400, eps=3e-16):
+    """Continued fraction of the incomplete beta (Numerical Recipes)."""
+    tiny = 1e-300
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    if abs(d) < tiny:
+        d = tiny
+    d = 1.0 / d
+    h = d
+    for m in range(1, itmax + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        de = d * c
+        h *= de
+        if abs(de - 1.0) < eps:
+            break
+    return h
+
+
+def _betainc(a, b, x):
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    ln_front = (math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+                + a * math.log(x) + b * math.log1p(-x))
+    front = math.exp(ln_front)
+    if x < (a + 1.0) / (a + b + 2.0):
+        return front * _betacf(a, b, x) / a
+    return 1.0 - front * _betacf(b, a, 1.0 - x) / b
+
+
+def _t975(df):
+    """Two-sided 95 % Student-t quantile (bisection on the closed form)."""
+    lo, hi = 0.0, 60.0
+    for _ in range(220):
+        mid = 0.5 * (lo + hi)
+        x = df / (df + mid * mid)
+        tail = 0.5 * _betainc(df / 2.0, 0.5, x)
+        cdf = 1.0 - tail if mid > 0 else tail
+        if cdf < 0.975:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def fig14(p12, p10, L):
+    """The interval closure on N_G(0): k = 4 -> 10 forcing streams (No.12)."""
+    # the figure's own t-quantile implementation, verified against the
+    # pinned constants before it draws anything
+    dev = max(abs(_t975(d) - v) for d, v in
+              ((1, 12.706204736432095), (2, 4.302652729911275),
+               (3, 3.182446305284263)))
+    tq9_fig = _t975(9)
+    tq9_pin = float(p12["t_quantile_df9"])
+    assert dev <= 1e-9 and abs(tq9_fig - tq9_pin) <= 1e-9, (dev, tq9_fig)
+
+    n = 24
+    d10 = p10["variance_decomposition"]["NG0"]
+    d12 = p12["decomposition"]["NG0"]
+    point = float(p12["intervals"]["NG0"]["point"])
+    hi = p12["intervals"]["NG0"]["two_stage_hierarchical"]
+    co = p12["intervals"]["NG0"]["two_stage_conservative"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.2),
+                             constrained_layout=True)
+
+    ax = axes[0]
+    ss = p12["stream_summary"]
+    seeds = sorted(ss.keys(), key=int)
+    ng_by_seed = {s: ss[s]["NG0_mean"] * 1e4 for s in seeds}
+    ax.axhspan(hi["lo"] * 1e4, hi["hi"] * 1e4, color=SKY, alpha=0.28,
+               zorder=1, label=L["fig14.l3"])
+    ax.axhline(co["lo"] * 1e4, color=GRAY, lw=1.0, ls=":", zorder=2)
+    ax.axhline(co["hi"] * 1e4, color=GRAY, lw=1.0, ls=":", zorder=2,
+               label=L["fig14.l4"])
+    ax.axhline(point * 1e4, color=INK, lw=1.3, ls="--", zorder=3,
+               label=L["fig14.l5"])
+    for i, sd in enumerate(seeds):
+        pinned = bool(ss[sd]["pinned"])
+        ax.plot(i, ng_by_seed[sd], "o",
+                mfc=(BLUE if pinned else "white"),
+                mec=(BLUE if pinned else ORANGE), ms=8, mew=1.7, zorder=4,
+                label=(L["fig14.l1"] if pinned and i == 0 else
+                       (L["fig14.l2"] if i == 4 else None)))
+    ax.set_xticks(range(len(seeds)))
+    ax.set_xticklabels([f"S{i + 1}" for i in range(len(seeds))])
+    ax.set_xlabel(L["fig14.x1"])
+    ax.set_ylabel(L["fig14.y1"])
+    ax.set_title(L["fig14.t1"])
+    ax.legend(loc="lower left", fontsize=8.2)
+
+    ax = axes[1]
+    ks = np.arange(4, 13)
+    sb2 = (d12["s2_between"] - d12["s2_within"]) / n
+    sw2 = d12["s2_within"]
+    hw = np.array([_t975(k - 1) * math.sqrt(sb2 / k + sw2 / (n * k))
+                   for k in ks]) * 1e4
+    ax.plot(ks, hw, "-", color=SKY, lw=1.8, zorder=2, label=L["fig14.l7"])
+    hw4 = _t975(3) * math.sqrt(
+        (d10["s2_between"] - d10["s2_within"]) / (n * 4)
+        + d10["s2_within"] / (n * 4)) * 1e4
+    hw10 = (float(hi["half_width"]) if "half_width" in hi
+            else abs(hi["hi"] - hi["lo"]) / 2.0) * 1e4
+    closed = bool(hi["excludes_zero"])
+    mcol = GREEN if closed else AMBER
+    ax.plot(4, hw4, "o", color=GRAY, ms=9, mfc="white", mew=1.7, zorder=4,
+            label=L["fig14.l8"])
+    ax.plot(10, hw10, "o", color=mcol, ms=10, mfc="white", mew=2.0,
+            zorder=5, label=L["fig14.l9"])
+    ax.axhline(abs(point) * 1e4, color=INK, lw=1.3, ls="--", zorder=3,
+               label=L["fig14.l6"])
+    ax.fill_between(ks, 0, abs(point) * 1e4, color=GREEN, alpha=0.07,
+                    zorder=1)
+    ax.annotate(L["fig14.closed"] if closed else L["fig14.open"],
+                xy=(10, hw10), xytext=(7.4, abs(point) * 1e4 * 0.82),
+                fontsize=9.5, fontweight="bold", color=mcol,
+                arrowprops=dict(arrowstyle="->", color=mcol, lw=1.2))
+    ax.set_xlim(3.5, 12.5)
+    ax.set_ylim(0, max(hw.max(), abs(point) * 1e4) * 1.25)
+    ax.set_xlabel(L["fig14.x2"])
+    ax.set_ylabel(L["fig14.y2"])
+    ax.set_title(L["fig14.t2"])
+    ax.legend(loc="upper right", fontsize=8.2)
+    ax.text(0.02, 0.02, L["fig14.note"], transform=ax.transAxes, fontsize=7.6,
+            ha="left", va="bottom", color=GRAY, zorder=5)
+    save(fig, "fig14_ci_closure", L["dir"])
+
+
 def main():
     import sys as _sys
 
@@ -893,11 +1249,17 @@ def main():
     p6 = jload("p6f_dynamic_b_procedure.json")
     p7 = jload("p7g_ensemble_robustness.json")
     p8 = jload("p8h_multistream.json")
-    p9 = jload("p9i_viscosity_ladder.json")
+    p9 = jload_opt("p9i_viscosity_ladder.json")
+    p10 = jload_opt("p10j_error_budget.json")
+    p11 = jload_opt("p11k_b_response_filter_axis.json")
+    p12 = jload_opt("p12l_stream_extension.json")
 
     # cross-check the geometric constant against the pinned protocols
     for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4), ("p5e", p5),
-                     ("p6f", p6), ("p7g", p7), ("p8h", p8), ("p9i", p9)):
+                     ("p6f", p6), ("p7g", p7), ("p8h", p8), ("p9i", p9),
+                     ("p10j", p10), ("p11k", p11), ("p12l", p12)):
+        if obj is None:
+            continue
         b_pin = float(obj["constants"]["b"])
         assert abs(b_pin - B) < 1e-12, f"b mismatch in {tag}: {b_pin} vs {B}"
     print("b = 1/(4pi+2*sqrt(3)) verified against all pinned protocols")
@@ -909,7 +1271,14 @@ def main():
             fig8(p6, L)
             fig9(p7, p3, L)
             fig10(p8, L)
-            fig11(p9, L)
+            if p9 is not None:
+                fig11(p9, L)
+            if p10 is not None:
+                fig12(p10, L)
+            if p11 is not None:
+                fig13(p11, L)
+            if p12 is not None:
+                fig14(p12, p10, L)
         else:
             fig1(p2, L)
             fig2(p3, L)
@@ -921,8 +1290,15 @@ def main():
             fig8(p6, L)
             fig9(p7, p3, L)
             fig10(p8, L)
-            fig11(p9, L)
-    mode = "fig7-fig11 only (pinned fig1-6 assets untouched)" if only_new \
+            if p9 is not None:
+                fig11(p9, L)
+            if p10 is not None:
+                fig12(p10, L)
+            if p11 is not None:
+                fig13(p11, L)
+            if p12 is not None:
+                fig14(p12, p10, L)
+    mode = "fig7-fig14 only (pinned fig1-6 assets untouched)" if only_new \
         else "all figures"
     print(f"figures regenerated from the pinned protocols ({mode})")
 

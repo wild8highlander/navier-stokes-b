@@ -131,6 +131,64 @@ of the master track is *not* reproducible from the committed
 `p4_dns_les.py` (a build-tree variant); documented in the protocol, not
 hidden; the committed-code trajectory is canonical.
 
+## The inferential vocabulary (No. 10)
+
+**Nested (two-level) ANOVA** — the decomposition of a balanced design of
+`k` forcing streams × `n` snapshots: `SS_total = SS_between +
+SS_within` exactly, with the variance components
+`σ²_between = SS_between/(k−1)` and
+`σ²_within = SS_within/(k(n−1))`. The variance of the pooled mean is
+`σ²_between/n + σ²_within/(kn)` — the analytic standard error of §1 of
+No. 10.
+
+**`η²` (between-stream share)** — `SS_between/SS_total`: the fraction of
+the total sum of squares that lives *between* the forcing streams. It is
+the module's measure of "how much of this number is a property of the
+realization rather than of the protocol": η² = 0.98–1.00 for every
+coherence-side quantity, 0.056 for ε (No. 10).
+
+**Two-stage interval** — the recommended interval of the module: the
+pooled mean ± `t(0.975, k−1)·SE` with the two-stage standard error and
+`k−1` degrees of freedom (3 for the committed four-stream ensemble).
+Conservative by construction, unlike the cluster bootstrap at k = 4.
+
+**Cluster (hierarchical) bootstrap** — resample the `k` forcing streams
+with replacement, then the snapshots inside each drawn stream. Correct in
+the limit `k → ∞`; at k = 4 it underestimates the error by a factor
+≈ 1/√(k−1)/k — measured 0.43 relative to the two-stage estimator
+(No. 10, gate E1b).
+
+**Leave-one-stream-out (LOO) jackknife** — recompute the pooled estimate
+with each stream removed in turn: the cheapest honest test of whether a
+result is carried by a single realization (No. 10, gate E3).
+
+**`r(Δ) = b·N⁽¹⁾/N_G(0)`** — the b-shift ratio: the size of the
+coherence insertion (the odd channel, `b·N⁽¹⁾`) relative to the
+dynamical base it has to compete with at the same test filter. It is the
+axis of No. 11: the channel stays O(1) at every *resolved* width
+(sharp 2/3/4 dx: 1.93 / 1.87 / 1.10; Gaussian 2/4/6 dx: 0.88 / 0.94 /
+0.91) and **decays** as the filter is coarsened (0.334 at 6 dx sharp).
+At Δ = dx it is a ratio of two structural zeros (the Leonard zero of
+No. 5) and is reported, never gated.
+
+**Viscosity ladder** — the re-measurement of the whole protocol at a
+sequence of viscosities ν, trading the Reynolds number for the
+resolution: `k_η = (ε/ν³)^{1/4}` moves down, so `k_max/k_η` moves up.
+No. 9 walks ν = 0.0035 → 0.01 and finds the trade-off monotone and
+steep (Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32).
+
+**`k_max/k_η`** — the number of grid points per Kolmogorov length: the
+resolution indicator of the module. `k_max/k_η ≥ 1` means the
+dissipation range is inside the box. The committed protocol has 1.24
+(unresolved), the second rung of the ladder 1.73 (resolved) — and the
+price is the Reynolds number.
+
+**Free band** — the fit window k ∈ [4, 9] in grid units used for the
+Kolmogorov-constant fit. At 48³ it is dissipation-dominated at every
+rung of the ladder (slope −3.34 → −9.73, always steeper than −5/3), so
+the `C_K` of the fit is a diagnostic of the band, not a measurement of
+the constant (No. 9, §3).
+
 ## The studies (one line each)
 
 | № | file | question | headline |
@@ -142,3 +200,7 @@ hidden; the committed-code trajectory is canonical.
 | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) |
 | 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² |
 | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 |
+| 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) |
+| 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like |
+| 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** |
+| 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |

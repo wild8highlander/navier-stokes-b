@@ -265,6 +265,7 @@ def main() -> int:
                   if f == fam]
             vals[fam] = {"mean": float(np.mean(xs)),
                          "std": float(np.std(xs)),
+                         "median": float(np.median(xs)),
                          "min": float(np.min(xs)),
                          "max": float(np.max(xs)),
                          "n": len(xs),
@@ -272,6 +273,7 @@ def main() -> int:
         xs = [key_fn(results[t]) for t in realizations]
         vals["pooled"] = {"mean": float(np.mean(xs)),
                           "std": float(np.std(xs)),
+                          "median": float(np.median(xs)),
                           "min": float(np.min(xs)),
                           "max": float(np.max(xs)),
                           "n": len(xs)}

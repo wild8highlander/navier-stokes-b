@@ -201,3 +201,177 @@ structure is what collapses six correlated Gaussians into five
 independent ones — the Gaussian benchmark is a statement about the
 *incompressible* strain, which is why it is the right random-phase anchor
 for a solenoidal Route A.
+
+
+## D6. The two-stage (nested-ANOVA) interval **(Research No. 10)**
+
+**Claim.** For a balanced design of `k` forcing streams × `n`
+snapshots, the variance of the pooled mean is
+`σ²_between/n + σ²_within/(kn)`, and the interval
+`m̄ ± t(0.975, k−1)·SE` covers at least 95 % of the time. The
+hierarchical (cluster) bootstrap does **not** reproduce that variance at
+small `k`.
+
+**Step 1 — the exact identity.** With `m_i` the mean of stream `i`:
+
+```
+SS_total   = Σ_i Σ_j (x_ij − m̄)²
+SS_between = n · Σ_i (m_i − m̄)²
+SS_within  = Σ_i Σ_j (x_ij − m_i)²
+SS_total   = SS_between + SS_within          (exactly; gate E1: 1.7·10⁻¹⁴)
+```
+
+**Step 2 — the variance components.** The between-stream component is
+estimated on `k − 1` degrees of freedom and the within-stream component
+on `k(n − 1)`:
+
+```
+σ²_between = SS_between/(k − 1),   σ²_within = SS_within/(k(n − 1))
+```
+
+**Step 3 — the variance of the pooled mean.** Under the random-effects
+reading (the streams are draws from a superpopulation of forcing
+realizations), `Var(m_i) = σ²_between + σ²_within/n` and
+`Cov(m_i, m_j) = σ²_between` for `i ≠ j`. Hence
+
+```
+Var(m̄) = (1/k²)·[ Σ_i Var(m_i) + Σ_{i≠j} Cov(m_i,m_j) ]
+        = (1/k²)·[ k(σ²_b + σ²_w/n) + k(k−1)σ²_b ]
+        = σ²_b/n + σ²_w/(kn).
+```
+
+**Step 4 — the interval.** The between component is estimated on `k − 1`
+degrees of freedom, so the Student-`t` quantile with `k − 1` df
+(`t(0.975,3) = 3.182446305284263`, checked in closed form against a
+pinned constant, gate E1c) gives the conservative 95 % interval. For the
+committed four-stream ensemble:
+
+```
+N_G(0):  m̄ = +1.84066·10⁻⁴,  SE = 1.1436·10⁻⁴  →  CI [−1.799·10⁻⁴, +5.480·10⁻⁴]
+```
+
+**Step 5 — why the cluster bootstrap fails at k = 4.** The cluster
+bootstrap draws `k` clusters with replacement; the variance of that
+mean-of-means is
+
+```
+Var*(m̄) = (k−1)σ²_b/k² + σ²_w/(kn)      vs   Var(m̄) = σ²_b/n + σ²_w/(kn)
+```
+
+i.e. the between-cluster component enters with the factor
+`(k−1)/k² = 3/16` instead of `1/k = 1/4` — a factor 4/3 too small.
+Measured over the six audited quantities: the bootstrap standard error
+is **0.430×** the two-stage one (gate E1b), which is why the module
+recommends the two-stage interval and reports the bootstrap only as a
+diagnostic.
+
+---
+
+## D7. The b-response along the filter-width axis **(Research No. 11)**
+
+**Claim.** The coherence channel is a property of the *field*, not of the
+test filter: at every resolved filter width the odd insertion
+`b·N⁽¹⁾(Δ)` is of the order of the dynamical base `N_G(Δ)` — and it
+*decays* with the filter width rather than growing with it.
+
+**Step 1 — the two functionals at a given Δ.** For a test filter `Δ`
+(sharp or Gaussian), with `ū = G_Δ u` and `S̄ = strain(ū)`:
+
+```
+N_G(Δ)    = −⟨L_ij(Δ) S̄_ij⟩,          L_ij(Δ) = G_Δ*(u_i u_j) − ū_i ū_j
+N⁽¹⁾(Δ)  = d N_G(Δ)/ds |_{s=0},  the ODD insertion of the generator
+                                     w = ω̂ × u⊥ into the L and S̄ kernels
+r(Δ)      = b · N⁽¹⁾(Δ) / N_G(Δ)
+```
+
+**Step 2 — the odd part is measured symmetrically.** The even channel
+cancels in `[N_G(+s) − N_G(−s)]/2`, so
+
+```
+odd(s) = s·N⁽¹⁾(Δ) + O(s³),      even(s) = (s²/2)·N⁽²⁾(Δ) + O(s⁴)
+```
+
+which is the convention of No. 4 (the `NG_odd_b` / `ng_odd_ratio`
+diagnostics) and the reason the odd channel is measurable at all.
+
+**Step 3 — the measured curve.** On the pinned 48³ trajectory
+(24 snapshots, eight test-filter configurations):
+
+```
+Δ/dx :      1        2        3        4        6
+sharp  r : 24.09*    1.93     1.87     1.10     0.33
+gauss  r :    —      0.88       —      0.94     0.91
+```
+
+(*` the `Δ = dx` entry is the Leonard structural zero: the base
+`N_G = +5.3·10⁻⁹` and the odd coefficient vanish together, so the ratio
+is a ratio of two zeros and is reported, never gated.)
+
+**Step 4 — the reading.** The channel is O(1) over the resolved range
+(`r ≈ 1.9, 1.9, 1.1` for sharp 2/3/4 dx; `r ≈ 0.9` flat for the
+Gaussian family) and decays to `r = 0.33` at 6 dx sharp — it does not
+vanish, but it does not grow with the filter width either. The
+filter-width axis therefore *reduces* the relative size of the coherence
+channel instead of amplifying it, which is the opposite of what a naive
+"the coarse filter is where the phase coherence lives" picture would
+predict.
+
+
+## D8. The viscosity ladder: the resolution trade-off **(Research No. 9)**
+
+**Step 1 — the two identifiers.** The Kolmogorov length in grid units is
+
+```
+k_η = (ε/ν³)^{1/4},        k_max/k_η = (N/2)·(ν³/ε)^{1/4} = (N/2)/k_η
+```
+
+so the *resolution* of a run is a statement about `k_max/k_η`, and the
+viscosity appears in it only through `ε` and `ν³`.
+
+**Step 2 — the prediction.** Between two rungs,
+
+```
+(k_max/k_η)₂/(k_max/k_η)₁ = (ν₂/ν₁)^{3/4}·(ε₁/ε₂)^{1/4}
+```
+
+— a pure number, with no free parameter, computed from the two measured
+quantities of each rung.
+
+**Step 3 — the check.** On the ladder of №9, between ν = 0.0035 and
+ν = 0.01:
+
+| | value |
+|---|---|
+| ν₂/ν₁ | 2.857143 |
+| ε₂/ε₁ | 0.452986 |
+| **predicted** (k_max/k_η)₂/(k_max/k_η)₁ | **2.678723** |
+| **measured** | **2.678707** |
+| relative deviation | **5.9·10⁻⁶** |
+
+The ladder is therefore internally consistent to six digits: the
+resolution axis is not a free parameter, it is a *consequence* of the
+measured dissipation and viscosity. (The same identity reproduces each
+stored `k_η` from its `ε` and `ν` to ~10⁻⁴ relative.)
+
+**Step 4 — the reading.** The ladder trades two things against each
+other, and the trade-off is directed:
+
+* raising ν moves `k_max/k_η` up by `ν^{3/4}` (the dissipation range
+  enters the box — at ν = 0.005 it does, 1.24 → 1.73),
+* and the price is paid in the Reynolds number: Re_λ falls 166.9 →
+  61.7 over the ladder, because the viscosity that buys the resolution
+  also damps the fluctuating velocity.
+
+**Step 5 — the consequence that closes the axis.** Resolving the
+dissipation range does *not* produce an inertial range: the free band
+k ∈ [4, 9] steepens from −3.34 to −9.73 (always steeper than −5/3 =
+−1.67), and the C_K fit of that band collapses from 3.19 to 0.11 while
+its residual rms grows from 0.50 to 2.29. The band is dissipation at
+every rung. At 48³ the Route-A side of the universality curve is
+therefore not reachable by raising ν — only by enlarging the grid
+(ROADMAP R1).
+
+Conventions: those of №4 (kinetic E(k), `|S̄| = √(2 S:S)`), the fit
+window k ∈ [4, 9] of `p4_dns_les.fit_kolmogorov_constant`, and the
+same DNS engine (`p4_dns_les.py`, pinned byte-identical copy).
+

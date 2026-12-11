@@ -97,8 +97,9 @@ Reading of the table:
    48³ DNS-based number in this program should either use the pooled
    statistics of this protocol (96 snapshots) or quote the stream spread.
 4. **The remaining statistical gap is resolution** (the 96³ rerun,
-   ROADMAP R1): the ladder experiment (`09_viscosity_ladder.py`,
-   prepared — see `docs/CHANGELOG.md`) attacks the 48³-accessible subset.
+   ROADMAP R1, now planned in `docs/P5B_PLAN_96.md`): the ladder
+   experiment (`09_viscosity_ladder.py`, Research No. 9) attacks the
+   48³-accessible subset.
 
 ## 4. Reproduction
 

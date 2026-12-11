@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B·Bridge — the phase-coherence program</title>
+<meta name="description" content="Research module: b -&gt; phase coherence -&gt; transport statistics -&gt; (C_K, C_s). Eleven machine-verified studies, the calculation engine and the interactive explorer.">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127756;</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">B<span class="dot">·</span>BRIDGE</div>
+    <div class="brand-sub" id="brand-sub">phase-coherence program</div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div class="topbar-tools">
+    <div class="search-wrap">
+      <input id="search" type="search" autocomplete="off" placeholder="Search / Поиск…">
+      <div class="search-results" id="search-results" hidden></div>
+    </div>
+    <button class="tool-btn" id="lang-btn" title="EN / RU">EN</button>
+    <button class="tool-btn" id="theme-btn" title="Theme">◐</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- DASHBOARD -->
+  <section class="view" id="view-dashboard">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 id="hero-title">One geometric constant <code>b</code>. Two routes. Eleven machine-verified studies.</h1>
+        <p id="hero-sub">The b-bridge layer derives the Smagorinsky–Kolmogorov constants from the geometric
+        correction <code>b = 1/(4π + 2√3)</code> through the chain
+        <strong>b → phase coherence → transport statistics → (C_K, C_s)</strong>.</p>
+        <div class="hero-eq">
+          <code>C_s = 1 / (π · (3C_K/2)^{3/4} · √κ_S)</code>
+          <span class="eq-label">the corrected master relation (the hub)</span>
+        </div>
+      </div>
+      <div class="hero-const" id="hero-const"></div>
+    </div>
+
+    <div class="stat-row" id="stat-row"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="d-two-routes">The two routes</h2>
+        <p id="d-two-routes-text"></p>
+        <div class="route-table" id="route-table"></div>
+      </div>
+      <div class="card">
+        <h2 id="d-verification">Verification state</h2>
+        <div id="verification-widget"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="d-arc">The arc of the program</h2>
+      <div class="arc" id="arc"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="d-claims">Documentation drift check</h2>
+      <p class="muted" id="claims-intro"></p>
+      <div id="claims-widget"></div>
+    </div>
+  </section>
+
+  <!-- STUDIES -->
+  <section class="view" id="view-studies" hidden>
+    <div class="view-head">
+      <h1 id="studies-title">Studies</h1>
+      <p class="muted" id="studies-sub"></p>
+    </div>
+    <div class="study-grid" id="study-grid"></div>
+    <div class="study-detail" id="study-detail" hidden></div>
+  </section>
+
+  <!-- EXPLORERS -->
+  <section class="view" id="view-explorer" hidden>
+    <div class="view-head">
+      <h1 id="explorer-title">Explorers</h1>
+      <p class="muted" id="explorer-sub"></p>
+    </div>
+    <div class="explorer-tabs" id="explorer-tabs"></div>
+    <div class="explorer-body" id="explorer-body"></div>
+  </section>
+
+  <!-- VERIFICATION -->
+  <section class="view" id="view-verify" hidden>
+    <div class="view-head">
+      <h1 id="verify-title">Verification</h1>
+      <p class="muted" id="verify-sub"></p>
+    </div>
+    <div id="gates-table"></div>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section class="view" id="view-glossary" hidden>
+    <div class="view-head">
+      <h1 id="glossary-title">Glossary</h1>
+      <p class="muted" id="glossary-sub"></p>
+    </div>
+    <input id="glossary-search" class="glossary-search" type="search" placeholder="filter terms / фильтр…">
+    <div id="glossary-list" class="glossary-list"></div>
+  </section>
+
+  <!-- FIGURES -->
+  <section class="view" id="view-figures" hidden>
+    <div class="view-head">
+      <h1 id="figures-title">Gallery</h1>
+      <p class="muted" id="figures-sub"></p>
+    </div>
+    <div class="figure-grid" id="figure-grid"></div>
+  </section>
+
+  <!-- PROVENANCE -->
+  <section class="view" id="view-provenance" hidden>
+    <div class="view-head">
+      <h1 id="prov-title">Provenance</h1>
+      <p class="muted" id="prov-sub"></p>
+    </div>
+    <div id="prov-body"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>research_b_bridge — <span id="foot-verdict"></span></span>
+  <span class="mono" id="foot-hash"></span>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightbox-close">✕</button>
+  <figure><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+</div>
+
+<script src="data/bundle.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

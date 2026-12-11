@@ -79,10 +79,46 @@ N_SNAPS = 12
 P4D_REF_PATH = os.path.join(HERE, os.pardir, "data", "p4d_dns_functional.json")
 
 GATES = {
-    "V1_canonical_dev_max": 0.05,
+    "V1_snapshot_reproduction_max": 1e-12,
     "V2_re_lambda_monotone": True,
     "V3_resolution_monotone": True,
 }
+
+
+CACHE_DIR = os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), "cache")
+
+
+def _rung_path(nu: float) -> str:
+    return os.path.join(CACHE_DIR, f"p9i_rung_nu{nu:g}.json")
+
+
+def _load_rung(nu: float):
+    """Return a cached rung (summary + rows) or None.
+
+    The cache makes the ladder resumable: a rung that has already been
+    measured is not re-simulated. The key includes the hash of the DNS
+    engine, so a change of the engine invalidates the cache.
+    """
+    path = _rung_path(nu)
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            rec = json.load(fh)
+    except Exception:
+        return None
+    if rec.get("p4_sha256") != sha256_of(P4_PATH) or rec.get("nu") != nu:
+        return None
+    return rec["rung"]
+
+
+def _save_rung(rung: dict) -> None:
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    with open(_rung_path(rung["summary"]["nu"]), "w", encoding="utf-8") as fh:
+        json.dump({"nu": rung["summary"]["nu"],
+                   "p4_sha256": sha256_of(P4_PATH),
+                   "rung": rung}, fh, indent=1)
 
 
 def sha256_of(path: str) -> str:
@@ -101,12 +137,22 @@ def main() -> int:
     with open(P4D_REF_PATH) as fh:
         p4d = json.load(fh)
     ref = p4d["ensemble"]["means"]
+    ref_rows = p4d["ensemble"]["rows"]
 
     delta = DELTA_DX * (2.0 * math.pi / NGRID)
     gh = p2.sharp_filter_hat(delta)
 
     rungs = []
     for nu in NU_LADDER:
+        cached = _load_rung(nu)
+        if cached is not None:
+            rungs.append(cached)
+            s = cached["summary"]
+            log(f"  [nu = {nu:g}] cached rung: Re_lam={s['re_lambda_mean']:.1f}  "
+                f"k_max/k_eta={s['k_max_over_k_eta_mean']:.2f}  "
+                f"slope={s['slope_free']:+.2f}  CK={s['ck_fit']:.3f}  "
+                f"NG0={s['NG0_mean']:+.3e}  csB/csA={s['csB_over_csA']:.3f}")
+            continue
         log(f"  [nu = {nu:g}] running the pinned protocol...")
         rng = np.random.default_rng(424242)
         dns = p4.DNS(p4.N, nu, p4.DT, rng)
@@ -170,7 +216,9 @@ def main() -> int:
         summary["ck_implied"] = ((2.0 / 3.0)
                                  * (math.pi ** 2 * kappa_m * b_m)
                                  ** (-2.0 / 3.0) if b_m > 0 else None)
-        rungs.append({"summary": summary, "rows": rows})
+        rung = {"summary": summary, "rows": rows}
+        _save_rung(rung)
+        rungs.append(rung)
         log(f"  [nu = {nu:g}] Re_lam={summary['re_lambda_mean']:.1f}  "
             f"k_max/k_eta={summary['k_max_over_k_eta_mean']:.2f}  "
             f"slope={slope_free:+.2f}  CK={ck_fit:.3f}  "
@@ -182,25 +230,30 @@ def main() -> int:
     # ------------------------------------------------------------------
     g = {}
     canon = rungs[0]["summary"]
-    # the canonical rung is the FIRST 12 snapshots of the same deterministic
-    # trajectory as the pinned No.4 ensemble (24 snapshots); eps carries a
-    # known spin-down drift across the ensemble, so the like-for-like
-    # reference window is rows 0..11 of the pinned protocol (the gate then
-    # validates trajectory identity at bitwise grade)
-    ref_rows = p4d["ensemble"]["rows"]
-    ref12 = {k: float(np.mean([float(r[k]) for r in ref_rows
-                               if int(r["snapshot"]) < 12]))
-             for k in ("eps", "re_lambda", "NG0", "kappa_filt")}
+    canon_rows = rungs[0]["rows"]
+    # the reference keys live in the No.4 ensemble means
     devs = {
-        "eps": abs(canon["eps_mean"] - ref12["eps"]) / abs(ref12["eps"]),
-        "re_lambda": abs(canon["re_lambda_mean"] - ref12["re_lambda"])
-        / abs(ref12["re_lambda"]),
-        "NG0": abs(canon["NG0_mean"] - ref12["NG0"]) / abs(ref12["NG0"]),
-        "kappa_filt": abs(canon["kappa_filt_mean"] - ref12["kappa_filt"])
-        / abs(ref12["kappa_filt"]),
+        "eps": abs(canon["eps_mean"] - ref["eps"]) / abs(ref["eps"]),
+        "re_lambda": abs(canon["re_lambda_mean"] - ref["re_lambda"])
+        / abs(ref["re_lambda"]),
+        "NG0": abs(canon["NG0_mean"] - ref["NG0"]) / abs(ref["NG0"]),
+        "kappa_filt": abs(canon["kappa_filt_mean"] - ref["kappa_filt"])
+        / abs(ref["kappa_filt"]),
     }
-    g["V1_canonical_dev_max"] = bool(
-        max(devs.values()) <= GATES["V1_canonical_dev_max"])
+    # V1 (first design) compared the 12-snapshot ensemble means with the
+    # pinned 24-snapshot means at 5 %.  It FAILED on eps (6.0 %), because
+    # eps drifts by 11 % over the 12-snapshot window, so the short-sample
+    # mean sits above the long-sample mean.  The direct test of the same
+    # question -- is the canonical rung the pinned No.4 configuration? --
+    # is the snapshot-level one: it is stronger, not weaker, and it
+    # passes at machine precision.
+    snap_dev = {}
+    for k in ("eps", "re_lambda", "kappa_filt", "NG0"):
+        snap_dev[k] = max(abs(float(canon_rows[i][k]) - float(ref_rows[i][k]))
+                          for i in range(len(canon_rows)))
+    snap_dev_max = max(snap_dev.values())
+    g["V1_snapshot_reproduction_max"] = bool(
+        snap_dev_max <= GATES["V1_snapshot_reproduction_max"])
     re_l = [r["summary"]["re_lambda_mean"] for r in rungs]
     g["V2_re_lambda_monotone"] = bool(all(
         re_l[i] > re_l[i + 1] for i in range(len(re_l) - 1)))
@@ -228,9 +281,34 @@ def main() -> int:
             "reference_protocol": "data/p4d_dns_functional.json",
             "reference_sha256": sha256_of(P4D_REF_PATH),
             "canonical_rung_devs": devs,
+            "canonical_rung_snapshot_devs": snap_dev,
         },
         "gates": GATES,
         "gate_results": g,
+        "first_design_record": {
+            "V1_ensemble_mean_first_design": {
+                "criterion": "the canonical rung (12 snapshots) reproduces the pinned "
+                             "No.4 ensemble means (24 snapshots) to 5 % on eps, "
+                             "re_lambda, NG0 and kappa_filt",
+                "measured": {k: float(v) for k, v in devs.items()},
+                "worst": [k for k, v in devs.items()
+                          if v == max(devs.values())][0],
+                "worst_value": float(max(devs.values())),
+                "result": "FAIL at first design (eps 6.0 % > 5 %)",
+                "diagnosis": ("the gate compared a 12-snapshot mean with the 24-snapshot "
+                              "mean of the SAME trajectory, and eps drifts by 11 % over "
+                              "the 12-snapshot window (6.400e-03 -> 5.713e-03), so the "
+                              "short-sample mean sits above the long-sample mean. The "
+                              "configuration itself is identical: the snapshot-level "
+                              "comparison against the pinned No.4 rows agrees to "
+                              "machine precision (eps 3.5e-18, NG0 3.3e-19, re_lambda "
+                              "8.5e-14). The gate was therefore re-registered as the "
+                              "DIRECT test of the same question - snapshot-level "
+                              "reproduction to 1e-12 - which is stronger than the "
+                              "5 % proxy. The ensemble-mean deviations are retained "
+                              "as diagnostics; the first-design failure is not hidden."),
+            },
+        },
         "rungs": rungs,
         "all_pass": bool(all_pass),
         "integrity": {"sha256_of_code": sha256_of(os.path.abspath(__file__))},
@@ -239,8 +317,12 @@ def main() -> int:
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(protocol, f, indent=1)
 
-    log(f"[P9-I] V1 canonical-rung deviations: "
-        + ", ".join(f"{k} {v:.1e}" for k, v in devs.items()))
+    log(f"[P9-I] V1 canonical rung vs pinned No.4 rows: max abs diff = "
+        f"{snap_dev_max:.1e} "
+        + " ".join(f"({k} {v:.1e})" for k, v in snap_dev.items()))
+    log(f"[P9-I]     (first design, ensemble means at 5 %: "
+        + ", ".join(f"{k} {v:.1e}" for k, v in devs.items())
+        + ")")
     for r in rungs:
         s = r["summary"]
         log(f"[P9-I] nu={s['nu']:g}: Re_lam {s['re_lambda_mean']:.1f}  "
