@@ -210,6 +210,31 @@ EN = {
     "gif6.meas": "measured sweep",
     "gif6.pred": "insertion theorem dC·s (T-6B)",
     "gif6.back": "C_dyn²(0) < 0: backscatter detected (raw, unclamped)",
+    "g7_a": "window A (1600 steps)",
+    "g7_b": "window B (+1600 steps)",
+    "g7_band": "fit band k in [4, 9]",
+    "g7_keta": "k_eta",
+    "g7_t": "No.13 - the resolved 96^3 cascade builds up (window spectra)",
+    "g7_p": "   [{p}%]",
+    "g8_t": "No.14 - the forcing-stream campaign builds up: S1..S16",
+    "g8_k": "k = {k} streams",
+    "g9_y16": "forward class, k = 16",
+    "g9_y10": "forward class, k = 10",
+    "g9_x": "r = b N^(1) / N_G(0)",
+    "g9_t": "No.15 - the state-conditional forest: grouping closes r",
+    "g9_k10": "k = 10:  r = {v:.2f}",
+    "g9_k16": "k = 16:  r = {v:.2f}",
+    "g10_fwd": "S1 (424242) - forward",
+    "g10_back": "S5 (424246) - the X2 state",
+    "g10_cb": "|vorticity|",
+    "g10_t": "No.16 - the X2 duel: same protocol, different trajectories",
+    "g10_s": "frame {i}",
+    "g11_a": "window A (the backscatter state)",
+    "g11_b": "window B (returned forward)",
+    "g11_t": "No.16 - the X2 spectra: window A vs window B (seed 424246)",
+    "g11_p": "   [{p}%]",
+    "g12_t": "No.18 - the control-constant sweep: is b selected by the data?",
+    "g12_p": "   controls: {n}",
 }
 
 RU = {
@@ -248,6 +273,31 @@ RU = {
     "gif6.meas": "измеренная развёртка",
     "gif6.pred": "теорема вставки dC·s (T-6B)",
     "gif6.back": "C_dyn²(0) < 0: обнаружен backscatter (сырое, без отсечения)",
+    "g7_a": "окно A (1600 шагов)",
+    "g7_b": "окно B (+1600 шагов)",
+    "g7_band": "полоса k в [4, 9]",
+    "g7_keta": "k_eta",
+    "g7_t": "№13 - разрешённый каскад 96^3 строится (спектры окон)",
+    "g7_p": "   [{p}%]",
+    "g8_t": "№14 - кампания потоков возбуждения: S1..S16",
+    "g8_k": "k = {k} потоков",
+    "g9_y16": "форвард-класс, k = 16",
+    "g9_y10": "форвард-класс, k = 10",
+    "g9_x": "r = b N^(1) / N_G(0)",
+    "g9_t": "№15 - условный форест: группировка закрывает r",
+    "g9_k10": "k = 10:  r = {v:.2f}",
+    "g9_k16": "k = 16:  r = {v:.2f}",
+    "g10_fwd": "S1 (424242) - форвард",
+    "g10_back": "S5 (424246) - состояние X2",
+    "g10_cb": "|завихренность|",
+    "g10_t": "№16 - дуэт X2: тот же протокол, разные траектории",
+    "g10_s": "кадр {i}",
+    "g11_a": "окно A (состояние backscatter)",
+    "g11_b": "окно B (возврат в форвард)",
+    "g11_t": "№16 - спектры X2: окно A против окна B (seed 424246)",
+    "g11_p": "   [{p}%]",
+    "g12_t": "№18 - развёртка контрольных констант: выделена ли b данными?",
+    "g12_p": "   контроли: {n}",
 }
 
 
@@ -520,6 +570,231 @@ def gif6(p6, L):
 p5_summary_gaussian = []  # filled by main() before gif3 runs
 
 
+
+# ------------------------------------------------------- v4 GIF functions
+def _fig_ax(figsize=(11.2, 6.2)):
+    fig, ax = plt.subplots(figsize=figsize, constrained_layout=True)
+    return fig, ax
+
+
+def gif7(p13, L):
+    """The 96^3 resolved cascade: the window spectra evolve onto the band."""
+    rows_a = p13["snapshot_rows"]["window_A_relaxation_record"]
+    rows_b = p13["snapshot_rows"]["window_B_extended"]
+    e_a = np.mean([r["spectrum"] for r in rows_a], axis=0)
+    e_b = np.mean([r["spectrum"] for r in rows_b], axis=0)
+    eps = p13["stationary_diagnostics"]["eps_mean"]
+    nu = p13["constants"]["nu"]
+    k_eta = (eps / nu ** 3) ** 0.25
+    kk = np.arange(len(e_b), dtype=float)
+    kkx = kk[1:]
+    fig, ax = _fig_ax()
+    line_a, = ax.loglog([], [], color=SKY, lw=1.8, label=L["g7_a"])
+    line_b, = ax.loglog([], [], color=BLUE, lw=2.3, label=L["g7_b"])
+    band = (kk >= 4) & (kk <= 9)
+    ax.fill_between(kk[band], e_b[band] * 0.55, e_b[band] * 1.8,
+                    color=AMBER, alpha=0.30, label=L["g7_band"])
+    slope = -5.0 / 3.0
+    ax.loglog(kkx, e_b[5] * (kkx / 5.0) ** slope, ls="--", color=INK,
+              lw=1.2, label="k^-5/3")
+    ax.axvline(k_eta, color=ORANGE, lw=1.5, ls=":",
+               label=L["g7_keta"] + f" = {k_eta:.1f}")
+    ax.set_xlim(1, 48); ax.set_ylim(1e-13, 3e-2)
+    ax.set_xlabel("k"); ax.set_ylabel("E(k)")
+    title = ax.set_title(L["g7_t"])
+    ax.legend(loc="lower left")
+    n_frames = 34
+    def draw(i):
+        f = i / (n_frames - 1)
+        k_show = int(3 + f * (len(kkx) - 3))
+        line_a.set_data(kkx[:k_show], e_a[1:k_show + 1])
+        line_b.set_data(kkx[:k_show], e_b[1:k_show + 1])
+        title.set_text(L["g7_t"] + L["g7_p"].format(p=int(100 * f)))
+        return line_a, line_b
+    anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
+    save_gif(fig, anim, "gif7_resolution96", L["dir"], fps=7)
+
+
+def gif8(p14, L):
+    """The campaign build-up: streams S1..S16 accumulate, the interval
+    shrinks onto the pooled mean."""
+    summ = p14["stream_summary"]
+    seeds = sorted(summ.keys(), key=int)
+    vals = [summ[s]["NG0_mean"] for s in seeds]
+    iv = p14["intervals"]["NG0"]["two_stage_hierarchical"]
+    pooled = p14["intervals"]["NG0"]["point"]
+    fig, ax = _fig_ax()
+    ax.axhline(0, color=GRAY, lw=0.9)
+    bars = ax.bar(range(len(seeds)), [0] * len(seeds), color=BLUE,
+                  alpha=0.85, width=0.62)
+    band = ax.axhspan(pooled, pooled, color=AMBER, alpha=0.25)
+    hline = ax.axhline(pooled, color=INK, lw=1.6, ls="--")
+    txt = ax.text(0.02, 0.93, "", transform=ax.transAxes, fontsize=12)
+    ax.set_xticks(range(len(seeds)))
+    ax.set_xticklabels(["S%d" % (i + 1) for i in range(len(seeds))],
+                       fontsize=8)
+    ax.set_ylabel("N_G(0), stream mean")
+    ax.set_ylim(-0.6e-4, 5.6e-4)
+    title = ax.set_title(L["g8_t"])
+    n_frames = 40
+    def draw(i):
+        nonlocal band
+        k_show = 4 + int((i / (n_frames - 1)) * (len(seeds) - 4))
+        for j in range(len(seeds)):
+            bars[j].set_height(vals[j] if j < k_show else 0.0)
+            bars[j].set_color(ORANGE if vals[j] < 0 else BLUE)
+        width = 2.2622 * 4.71e-5 * math.sqrt(10.0 / max(k_show, 1))
+        band.remove()
+        nonlocal_scale = iv["lo"] if k_show == len(seeds) else pooled - width
+        hi = iv["hi"] if k_show == len(seeds) else pooled + width
+        band = ax.axhspan(nonlocal_scale, hi, color=AMBER, alpha=0.25)
+        txt.set_text(L["g8_k"].format(k=k_show) +
+                     ("  t = 5.66" if k_show == len(seeds) else ""))
+        title.set_text(L["g8_t"])
+        return bars
+    anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
+    save_gif(fig, anim, "gif8_campaign_buildup", L["dir"], fps=7)
+
+
+def gif9(p15, L):
+    """The conditional forest: the forward-class interval tightening."""
+    r10 = p15["conditional"]["b_shift_ratio"]
+    k16 = p15["k16_pair"]["conditional"]["b_shift_ratio"]
+    fig, ax = _fig_ax(figsize=(11.2, 5.6))
+    ax.axvline(0, color=ORANGE, lw=1.3, ls=":")
+    pooled = ax.axvspan(-2.02, 3.67, color=GRAY, alpha=0.18)
+    lbl = ax.text(0.03, 0.9, "", transform=ax.transAxes, fontsize=11.5)
+    ax.set_yticks([1, 0])
+    ax.set_yticklabels([L["g9_y16"], L["g9_y10"]])
+    ax.set_xlim(-2.6, 4.3)
+    ax.set_xlabel(L["g9_x"])
+    title = ax.set_title(L["g9_t"])
+    l1, = ax.plot([], [], color=BLUE, lw=3.4, solid_capstyle="round")
+    p1, = ax.plot([], [], "o", color=INK, ms=10)
+    l2, = ax.plot([], [], color=GREEN, lw=3.4, solid_capstyle="round")
+    p2, = ax.plot([], [], "o", color=INK, ms=10)
+    n_frames = 36
+    def draw(i):
+        f = i / (n_frames - 1)
+        if f < 0.5:
+            g = f / 0.5
+            lo = r10["hier_interval_forward"]["lo"] * g
+            hi = r10["hier_interval_forward"]["hi"] * g
+            l1.set_data([lo, hi], [1, 1])
+            p1.set_data([r10["point_forward"] * g], [1])
+            lbl.set_text(L["g9_k10"].format(v=r10["point_forward"] * g))
+        else:
+            g = (f - 0.5) / 0.5
+            lo10 = r10["hier_interval_forward"]["lo"]
+            hi10 = r10["hier_interval_forward"]["hi"]
+            l1.set_data([lo10, hi10], [1, 1])
+            p1.set_data([r10["point_forward"]], [1])
+            lo = lo10 + (k16["hier_interval_forward"]["lo"] - lo10) * g
+            hi = hi10 + (k16["hier_interval_forward"]["hi"] - hi10) * g
+            l2.set_data([lo, hi], [0, 0])
+            p2.set_data([r10["point_forward"] +
+                         (k16["point_forward"] - r10["point_forward"]) * g], [0])
+            lbl.set_text(L["g9_k16"].format(v=k16["point_forward"]))
+        title.set_text(L["g9_t"])
+        return l1, p1, l2, p2
+    anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
+    save_gif(fig, anim, "gif9_conditional_forest", L["dir"], fps=7)
+
+
+def gif10(frames_path, rows16, L):
+    """The X2 duel: vorticity evolution, forward stream vs the X2 stream,
+    with the NG0 trace flipping sign."""
+    z = np.load(frames_path)
+    fa = z["seed_424242"]; fb = z["seed_424246"]
+    na = min(len(fa), len(fb))
+    fa, fb = fa[:na // 2 * 2][::2][:na // 2], fb[:na // 2 * 2][::2][:na // 2]
+    n = min(len(fa), len(fb), 24)
+    fa, fb = fa[:n], fb[:n]
+    vmax = max(float(fa.max()), float(fb.max())) * 0.55
+    fig, axs = plt.subplots(1, 2, figsize=(11.6, 6.4), constrained_layout=True)
+    im1 = axs[0].imshow(fa[0][0], cmap="magma", vmin=0, vmax=vmax,
+                        origin="lower")
+    im2 = axs[1].imshow(fb[0][0], cmap="magma", vmin=0, vmax=vmax,
+                        origin="lower")
+    axs[0].set_title(L["g10_fwd"], color=BLUE, fontweight="bold")
+    axs[1].set_title(L["g10_back"], color=ORANGE, fontweight="bold")
+    for ax in axs:
+        ax.set_xticks([]); ax.set_yticks([])
+        cb = fig.colorbar(im1, ax=ax, fraction=0.046)
+        cb.set_label(L["g10_cb"])
+    sup = fig.suptitle(L["g10_t"] + "   " + L["g10_s"].format(i=1), fontsize=13)
+    def draw(i):
+        im1.set_data(fa[i][0]); im2.set_data(fb[i][0])
+        sup.set_text(L["g10_t"] + "   " + L["g10_s"].format(i=i + 1))
+        return (im1, im2)
+    anim = animation.FuncAnimation(fig, draw, frames=n, blit=False)
+    save_gif(fig, anim, "gif10_backtransfer_duel", L["dir"], fps=6)
+
+
+def gif11(p16, L):
+    """The X2 spectra: window A (back) vs window B (returned forward)."""
+    per = p16["persistence"]
+    ra = p16["snapshot_rows"]["424246"]["rows_a"]
+    rb = p16["snapshot_rows"]["424246"]["rows_b"]
+    e_a = np.mean([r["spectrum"] for r in ra], axis=0)
+    e_b = np.mean([r["spectrum"] for r in rb], axis=0)
+    kk = np.arange(len(e_a), dtype=float)
+    kkx = kk[1:]
+    fig, ax = _fig_ax()
+    l1, = ax.loglog([], [], color=ORANGE, lw=2.2, label=L["g11_a"])
+    l2, = ax.loglog([], [], color=GREEN, lw=2.2, label=L["g11_b"])
+    ax.set_xlim(1, 24); ax.set_ylim(1e-14, 2e-1)
+    ax.set_xlabel("k"); ax.set_ylabel("E(k)")
+    title = ax.set_title(L["g11_t"])
+    ax.legend(loc="lower left")
+    n_frames = 32
+    def draw(i):
+        f = i / (n_frames - 1)
+        k_show = int(3 + f * (len(kkx) - 3))
+        l1.set_data(kkx[:k_show], e_a[1:k_show + 1])
+        l2.set_data(kkx[:k_show], e_b[1:k_show + 1])
+        title.set_text(L["g11_t"] + L["g11_p"].format(p=int(100 * f)))
+        return l1, l2
+    anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
+    save_gif(fig, anim, "gif11_backtransfer_spectra", L["dir"], fps=7)
+
+
+def gif12(p18, L):
+    """The control-constant sweep: r(c) with the null cloud and the
+    conditional interval."""
+    c_star = 0.04853182843549414
+    cmax = 3 * B
+    rng = np.random.default_rng(20261218)
+    draws = rng.uniform(0, cmax, 600)
+    fig, ax = _fig_ax()
+    c = np.linspace(0, cmax, 300)
+    r = c / c_star
+    ax.plot(c / B, r, color=BLUE, lw=2.3, label="r(c) = c/c*")
+    ax.axhline(1, color=INK, lw=1.1, ls="--")
+    band = ax.axhspan(0.7191, 2.8132, color=GREEN, alpha=0.13)
+    ax.axhspan(-2.02, 3.67, color=GRAY, alpha=0.10)
+    dots = ax.plot([], [], "o", color=PURPLE, ms=3.5, alpha=0.55)[0]
+    bp = ax.plot([], [], "o", color=ORANGE, ms=11, zorder=6)[0]
+    ax.set_xlim(0, 3.05); ax.set_ylim(-0.4, 4.8)
+    ax.set_xlabel("c / b"); ax.set_ylabel("r(c)")
+    title = ax.set_title(L["g12_t"])
+    ax.legend(loc="upper left")
+    n_frames = 36
+    def draw(i):
+        k_show = int(4 + (i / (n_frames - 1)) * len(draws))
+        dd = draws[:k_show]
+        dots.set_data(dd / B, dd / c_star)
+        if k_show >= len(draws):
+            bp.set_data([1.0], [B / c_star])
+            ax.annotate("b", (1.0, B / c_star), xytext=(6, 8),
+                        textcoords="offset points", color=ORANGE,
+                        fontweight="bold", fontsize=13)
+        title.set_text(L["g12_t"] + L["g12_p"].format(n=k_show))
+        return dots, bp
+    anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
+    save_gif(fig, anim, "gif12_control_b_sweep", L["dir"], fps=7)
+
+
 def main():
     global p5_summary_gaussian
     protos = load_all()
@@ -546,6 +821,21 @@ def main():
         gif4(p3, L)
         gif5(p7, L)
         gif6(p6, L)
+        # the v4 layer: the new studies' animations (data-only; the DNS
+        # frames come from the No.16 checkpoint, not a new run)
+        p13 = jload("p13m_resolution_96.json")
+        p14 = jload("p14n_stream_campaign.json")
+        p15 = jload("p15o_state_conditional_r.json")
+        p16 = jload("p16p_backtransfer_state.json")
+        p18 = jload("p18r_control_b.json")
+        frames_path = HERE.parent / "cache" / "x2_frames.npz"
+        gif7(p13, L)
+        gif8(p14, L)
+        gif9(p15, L)
+        if frames_path.exists():
+            gif10(frames_path, p16, L)
+        gif11(p16, L)
+        gif12(p18, L)
     print("all gifs rendered from the pinned protocols and trajectory")
 
 

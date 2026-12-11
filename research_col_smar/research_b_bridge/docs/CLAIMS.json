@@ -703,6 +703,114 @@
    "pointer": "intervals.csB_over_csA.two_stage_hierarchical.hi",
    "expected": 0.2337116967474366,
    "tol": 1e-12
+  },
+  {
+   "id": "n13_w2_nyq",
+   "doc": "README.md",
+   "label": "No.13 k_max/k_eta Nyquist",
+   "protocol": "p13m_resolution_96",
+   "pointer": "stationary_diagnostics.kmax_over_keta_nyquist",
+   "expected": 4.34,
+   "tol": 0.001
+  },
+  {
+   "id": "n13_fwd",
+   "doc": "README.md",
+   "label": "No.13 forward fraction 24/24",
+   "protocol": "p13m_resolution_96",
+   "pointer": "coherence_channel.NG0_positive_fraction",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n13_eps",
+   "doc": "README.md",
+   "label": "No.13 window-B eps",
+   "protocol": "p13m_resolution_96",
+   "pointer": "stationary_diagnostics.eps_mean",
+   "expected": 0.000639,
+   "tol": 0.005
+  },
+  {
+   "id": "n14_point",
+   "doc": "README.md",
+   "label": "No.14 N_G(0) pooled k=16",
+   "protocol": "p14n_stream_campaign",
+   "pointer": "intervals.NG0.point",
+   "expected": 0.000223,
+   "tol": 0.005
+  },
+  {
+   "id": "n14_lo",
+   "doc": "README.md",
+   "label": "No.14 interval lo",
+   "protocol": "p14n_stream_campaign",
+   "pointer": "intervals.NG0.two_stage_hierarchical.lo",
+   "expected": 0.000139,
+   "tol": 0.005
+  },
+  {
+   "id": "n14_hi",
+   "doc": "README.md",
+   "label": "No.14 interval hi",
+   "protocol": "p14n_stream_campaign",
+   "pointer": "intervals.NG0.two_stage_hierarchical.hi",
+   "expected": 0.000307,
+   "tol": 0.005
+  },
+  {
+   "id": "n15_r16",
+   "doc": "README.md",
+   "label": "No.15 forward-class r at k=16",
+   "protocol": "p15o_state_conditional_r",
+   "pointer": "k16_pair.conditional.b_shift_ratio.point_forward",
+   "expected": 1.5,
+   "tol": 0.005
+  },
+  {
+   "id": "n15_z2",
+   "doc": "README.md",
+   "label": "No.15 conditional interval excludes zero",
+   "protocol": "p15o_state_conditional_r",
+   "pointer": "k16_pair.conditional.b_shift_ratio.excludes_zero",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n16_fwdB",
+   "doc": "README.md",
+   "label": "No.16 S5 forward fraction window B",
+   "protocol": "p16p_backtransfer_state",
+   "pointer": "persistence.424246.fwd_fraction_B",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n16_ng0B",
+   "doc": "README.md",
+   "label": "No.16 S5 NG0 mean window B",
+   "protocol": "p16p_backtransfer_state",
+   "pointer": "persistence.424246.NG0_mean_B",
+   "expected": 2.28e-05,
+   "tol": 0.005
+  },
+  {
+   "id": "n17_fwd",
+   "doc": "README.md",
+   "label": "No.17 cross-method forward fraction",
+   "protocol": "p17q_cross_method",
+   "pointer": "cross_method.forward_fraction",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n18_pct",
+   "doc": "README.md",
+   "label": "No.18 selection percentile",
+   "protocol": "p18r_control_b",
+   "pointer": "selection_percentile.value",
+   "expected": 0.1456,
+   "tol": 0.001
   }
  ]
 }

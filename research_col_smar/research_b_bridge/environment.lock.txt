@@ -1,0 +1,8 @@
+# The observed producing environment of the v4 DNS studies (No.13, No.14,
+# No.16, No.17) and of every post-processing study. See
+# docs/ENVIRONMENT_PINNING.md for the bitwise-claim qualifiers.
+python==3.12.16
+numpy==2.1.3
+blas==OpenBLAS-0.3.27-scipy-openblas64-HASWELL
+pytest==8.x (any >=7)
+# platform: x86_64 linux, AVX2-class CPU kernels

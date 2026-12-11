@@ -115,6 +115,42 @@ def run() -> int:
           f"({_failed_in_filed} filed)")
     check("registry: no schema issues", not st["issues"], str(st["issues"][:3]))
 
+    # the No.15 Clopper-Pearson dual implementation: the protocol's
+    # stored interval vs an independent exact-binomial enumeration here
+    p15 = bb_core.load_protocol("p15o_state_conditional_r")
+    cen = p15["census"]
+    kb, k = int(cen["k_back"]), int(cen["k"])
+
+    def _cdf(kk, p):
+        return sum(math.comb(k, i) * p ** i * (1.0 - p) ** (k - i)
+                   for i in range(0, kk + 1))
+
+    def _bisect(target, kk, lower_tail):
+        lo, hi = 0.0, 1.0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            v = _cdf(kk, mid) if lower_tail else 1.0 - _cdf(kk - 1, mid)
+            if lower_tail:
+                lo, hi = (mid, hi) if v > target else (lo, mid)
+            else:
+                lo, hi = (mid, hi) if v < target else (lo, mid)
+        return 0.5 * (lo + hi)
+
+    lo_e = 0.0 if kb == 0 else _bisect(0.025, kb, False)
+    hi_e = 1.0 if kb == k else _bisect(0.025, kb, True)
+    dev_cp = max(abs(cen["cp_interval"][0] - lo_e),
+                 abs(cen["cp_interval"][1] - hi_e))
+    check("Clopper-Pearson dual implementation agrees (No.15)",
+          dev_cp <= 1e-9, f"max dev {dev_cp:.1e}")
+
+    # the No.18 control-constant identity: r(b) = b / c*
+    p18 = bb_core.load_protocol("p18r_control_b")
+    c_star = p15["data_selected_constant"]["c_star"]
+    rb = bb_core.B_CONST / c_star
+    check("control-b identity r(b) = b/c* (No.15/No.18)",
+          abs(rb - p18["response_grid"]["r_at_b"]) <= 1e-12,
+          f"r(b) = {rb:.4f}")
+
     n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
     print(f"\n{len(RESULTS) - n_fail}/{len(RESULTS)} engine self-tests passed")
     return 0 if n_fail == 0 else 1

@@ -12,7 +12,7 @@
 
 # 🌉 B·BRIDGE — the Phase-Coherence Program
 
-### **One geometric constant `b`. Two routes. Twelve measured studies — eleven verified, one finding filed.**
+### **One geometric constant `b`. Two routes. Eighteen measured studies — fifteen verified, three findings filed.**
 
 A self-contained, self-verifying theory module for the
 [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) research
@@ -65,6 +65,19 @@ research_b_bridge/
 │   │                                   ANOVA, hierarchical bootstrap, two-stage intervals
 │   ├── 11_b_response_filter_axis.py ← No.11: the b-response of Route B along the
 │   │                                   filter-width axis (8 test-filter configurations)
+│   ├── 13_resolution_96.py          ← No.13: the resolved 96³ cascade (the P5b plan executed —
+│   │                                   resumable `--budget` runner; W2/W3 pass, W1/W4 filed with
+│   │                                   the decay-dominated energy-budget diagnosis)
+│   ├── 14_stream_campaign.py        ← No.14: the forcing-stream campaign S11–S16 — the N_G(0)
+│   │                                   interval closes tighter at k = 16 (t = 5.66)
+│   ├── 15_state_conditional_r.py    ← No.15: the state-conditional response ratio — the forward
+│   │                                   class excludes zero; the exact backscatter census
+│   ├── 16_backtransfer_state.py     ← No.16: the X2 anatomy — the backscatter state is a
+│   │                                   transient (returns forward after +1600 steps)
+│   ├── 17_cross_method_check.py     ← No.17: the cross-method check — an independent RK4/
+│   │                                   rotation-form solver; the sign claim survives it
+│   ├── 18_control_b_nulls.py        ← No.18: the control-constant study — is the pinned b
+│   │                                   selected by the data? (percentile 14.6 %, b compatible)
 │   ├── 12_stream_extension.py       ← No.12: the forcing-stream extension — the
 │   │                                   N_G(0) interval closes at k = 10 (X1–X5; first filed finding)
 │   ├── p4_dns_les.py                ← master-track DNS engine, pinned copy
@@ -83,7 +96,13 @@ research_b_bridge/
 │   ├── 09_viscosity_ladder.md         ← No.9: the resolution / Reynolds ladder
 │   ├── 10_error_budget.md             ← No.10: the statistical error budget
 │   ├── 11_b_response_filter_axis.md   ← No.11: the b-response along the filter axis
-│   └── 12_stream_extension.md         ← No.12: the interval closure + the filed finding
+│   ├── 12_stream_extension.md         ← No.12: the interval closure + the filed finding
+│   ├── 13_resolution_96.md            ← No.13: the 96³ plan execution + the decay diagnosis
+│   ├── 14_stream_campaign.md          ← No.14: the k = 16 campaign
+│   ├── 15_state_conditional_r.md      ← No.15: the conditional machinery + the census
+│   ├── 16_backtransfer_state.md       ← No.16: the X2 transient verdict
+│   ├── 17_cross_method_check.md       ← No.17: the independent solver
+│   └── 18_control_b_nulls.md          ← No.18: the control-constant study
 ├── data/
 │   ├── p1a_kappa_audit.json        ← pinned protocol No.1 (Gaussian benchmark, corrected constants)
 │   ├── p2b_b_response.json         ← pinned protocol No.2 (all_pass = true, code SHA-256 locked)
@@ -99,7 +118,14 @@ research_b_bridge/
 │   ├── p9i_viscosity_ladder.json   ← pinned protocol No.9 (all_pass = true, V1–V3)
 │   ├── p10j_error_budget.json      ← pinned protocol No.10 (all_pass = true, E1–E6)
 │   ├── p11k_b_response_filter_axis.json ← pinned protocol No.11 (all_pass = true, K1–K6)
-│   └── p12l_stream_extension.json   ← pinned protocol No.12 (5/6 gates pass;
+│   ├── p12l_stream_extension.json   ← pinned protocol No.12 (5/6 gates pass;
+│   │                                   X2 filed)
+│   ├── p13m_resolution_96.json      ← pinned protocol No.13 (W2/W3 pass; W1/W4 filed)
+│   ├── p14n_stream_campaign.json    ← pinned protocol No.14 (7/7 gates pass)
+│   ├── p15o_state_conditional_r.json ← pinned protocol No.15 (5/5 gates pass)
+│   ├── p16p_backtransfer_state.json ← pinned protocol No.16 (5/5 gates pass)
+│   ├── p17q_cross_method.json       ← pinned protocol No.17 (R1/R5 pass; 4 filed)
+│   └── p18r_control_b.json          ← pinned protocol No.18 (4/4 gates pass)
 │                                       X2 filed — the draw-dependence finding)
 ├── assets/                          ← figures PNG+SVG (English labels)
 │   └── ru/                          ← the same set with Russian labels
@@ -133,7 +159,7 @@ research_b_bridge/
     └── README.md                     ← the payload mapping and the branch-chain state
 ```
 
-## The twelve studies
+## The eighteen studies
 
 | # | Study | Question | Headline result | Protocol |
 |---|---|---|---|---|
@@ -149,6 +175,12 @@ research_b_bridge/
 | **No.10** | **The statistical error budget** | What are the honest intervals of the DNS-side numbers? | The nested-ANOVA decomposition of the committed 96-snapshot population: the between-stream share is **η² = 0.98–1.00** for every coherence-side quantity (against **0.056** for ε); the **cluster bootstrap is anti-conservative at k = 4** (measured ratio **0.430**), so the recommended interval is the two-stage Student-t with 3 degrees of freedom; the **sign** of the coherent base is resolved (96/96, 100 % of 4000 replicates, all four LOO subsets positive) while its **magnitude is not** — the two-stage 95 % interval of `N_G(0)` is **[−1.80·10⁻⁴, +5.48·10⁻⁴]**; the filtered κ_S interval **contains the exact Gaussian benchmark** | `p10j_error_budget.json` |
 | **No.12** | **Closing the interval on N_G(0)** | Can the coherence channel's magnitude be resolved by more independent draws? | Streams S5–S10 pooled with the pinned S1–S4 → **k = 10, 240 snapshots**; the hierarchical t(9) interval on the coherence base **CLOSES: N_G(0) = +1.864·10⁻⁴ [+0.799, +2.930]·10⁻⁴** (t = 3.96 vs 2.262; at k = 4 it was open [−1.80, +5.48]·10⁻⁴) — and the closure cascades: **C_s^B = +2.73·10⁻² [+1.67, +3.79]·10⁻² and C_s^B/C_s,A = 0.168 [0.103, 0.234] are now resolved**. The program's first **filed finding**: one draw in ten is a full backscatter state (S5: N_G(0) < 0 on 24/24 snapshots at healthy κ_S = 1.1403 / Re_λ = 166.8) — the forward base is **draw-dependent**; the response ratio r stays open (+0.825 [−2.02, +3.67], LOO ratios 0.35–1.77 all positive) | `p12l_stream_extension.json` |
 | **No.11** | **The b-response along the filter axis** | Does the coherence channel survive the whole filter family? | The b-shift ratio `r(Δ) = b·N⁽¹⁾(Δ)/N_G(Δ)` measured on the real cascade over **eight test-filter configurations** (sharp Δ/dx = 1…6, Gaussian 2/4/6), gates **K1–K6**: machine-precision reproduction of the pinned №4 rows (**8.5·10⁻¹⁴**, relative 3.5·10⁻¹⁵), 100 % forward base at every width, the small-s odd-channel linearity (**≤ 4.5·10⁻⁵**), the physical-angle residual (**≤ 4.4·10⁻²**), the κ_S shield (**≤ 9.4·10⁻⁴**) and the channel size on the resolved widths (**r = 1.93 / 1.87 / 1.10** sharp at Δ = 2/3/4 dx, **0.88 / 0.94 / 0.91** Gaussian at 2/4/6 dx) — and the finding the first design got wrong: the channel **decays** with Δ, `r = 0.334` at Δ = 6 dx sharp, which **refutes** the blanket hypothesis (recorded in the protocol, not hidden) | `p11k_b_response_filter_axis.json` |
+| **No.13** | **The resolved 96³ cascade (P5b executed)** | Does Route A become well-posed on the resolved cascade? | The pre-registered 96³ run of the pinned protocol (resumable budget runner; W0 gates pin the grid-generic diagnostics port **bitwise** to the original machinery and the pinned №8 row 0). **W2+W3 PASS**: `k_max/k_η = 4.34` (2.90 dealias-limited) — the resolution corner is reached — and the forward base survives at the lower energy: **N_G(0) > 0 on 24/24 snapshots**. **W1/W4/W5 FILED** with a structural diagnosis: the protocol's energy budget is **decay-dominated** (`dE/dt = −2.0·ε_visc` on the fresh probe, `−3.7·ε_visc` on the pinned-window regression; the injection ceiling `dt²P/2` is two orders below the loss) — the plan's ε-carryover assumption is refuted by the run, the band `k∈[4,9]` sits at `k·η = 0.36–0.81` (dissipation-straddled, slope −6.44), and the escape moves to a **forced-stationary protocol variant** (a new pre-registered design, not a tuning) | `p13m_resolution_96.json` |
+| **No.14** | **The forcing-stream campaign (k = 16)** | Does the N_G(0) interval close tighter with more independent draws? | Six fresh streams S11–S16 (seeds 424252–424257), pooled with the pinned S1–S10 → **k = 16, 384 snapshots**: all six new streams **forward 24/24** (no new backscatter draws); the hierarchical t(15) interval on the coherence base **CLOSES TIGHTER: N_G(0) = +2.23·10⁻⁴ [+1.39, +3.07]·10⁻⁴, t = 5.66** (at k = 10 it was [+0.80, +2.93]·10⁻⁴, t = 3.96); the census: **15/16 forward** (1/16 backscatter across the whole pool); LOO and bootstrap-seed robustness hold | `p14n_stream_campaign.json` |
+| **No.15** | **The state-conditional response ratio** | Does grouping r = b·N⁽¹⁾/N_G(0) by state close its interval? | The pooled statistic mixes two populations — grouping by the state classifier fixes it: the **forward class r = 1.77 [+0.72, +2.81] at k = 10 and 1.50 [+0.87, +2.13] at k = 16 — EXCLUDES ZERO at both k**; the backscatter census `p̂ = 0.10` (k = 10) with the **exact Clopper-Pearson interval [0.0025, 0.4450]** (two independent implementations agreeing to 1.1·10⁻¹⁶); the data-selected constant **c\* = N_G(0)/N⁽¹⁾ = 0.0485** vs the pinned b = 0.0624; the quantified sampling plan: the projected half-width falls 6.5·10⁻⁵ (k=16) → 4.5·10⁻⁵ (k=30) → 3.5·10⁻⁵ (k=50) | `p15o_state_conditional_r.json` |
+| **No.16** | **The X2 backscatter-state anatomy** | Large-scale shear, initial conditions, or a persistent attractor? | The same trajectories re-run bitwise (window A reproduces the pinned №12 rows, max dev **0.0**) and extended by **+1600 steps**: the backscatter state of seed 424246 **returns FORWARD on 24/24 snapshots** (mean N_G(0): −3.67·10⁻⁵ → +2.28·10⁻⁵) — **a transient, not an attractor**; and no large-scale diagnostic separates the states (`E_large`, `U_large`, `S_large`, longitudinal skewness, vortex stretching all inside the forward spread) — the sign of N_G(0) at stream level is a **window-phase property**, not a flow regime | `p16p_backtransfer_state.json` |
+| **No.17** | **The cross-method check** | Do the structural claims survive a completely independent solver? | RK4 + rotation form + full-complex FFT + Hermitian IC — numerics sharing NOTHING with the pinned engine: **R1 determinism bitwise** and **the forward base N_G(0) > 0 on 24/24 cross-method rows (+4.19·10⁻⁴)** — the sign claim is solver-independent; the magnitude agreement is entangled with the decay stage (κ_S 1.165 vs 1.142, slope −2.15 vs −3.31, ε-ratio 0.39 — filed with the №13 decay diagnosis); the shared escape: the forced-stationary protocol | `p17q_cross_method.json` |
+| **No.18** | **The control-constant study** | Is the pinned b selected by the data? | The b-free measurement: the forward class implies **c\* = N_G(0)/N⁽¹⁾ = 0.0485** against the pinned b = 0.0624; the response identity `r(c) = c/c\*` verified to 4.4·10⁻¹⁶ on a 2001-point grid; the verdict: **r(b) = 1.29 lies INSIDE the conditional interval [+0.72, +2.81]** — b is data-compatible; the selection percentile: **14.6 %** of uniform controls on [0, 3b] fit the data at least as well (the honest "how special is b" number, to be narrowed by the campaign) | `p18r_control_b.json` |
 
 **The arc of the program.** No.1 finds that the constants live on two
 independent routes and only one of them carries phase information.
@@ -207,6 +239,12 @@ python3 09_viscosity_ladder.py         # No.9: viscosity ladder (~30 min) → p9
 python3 10_error_budget.py             # No.10: error budget (seconds) → p10j_error_budget.json
 python3 11_b_response_filter_axis.py   # No.11: b-response filter axis (~35 min) → p11k_b_response_filter_axis.json
 python3 12_stream_extension.py         # No.12: stream extension (~30 min) → p12l_stream_extension.json
+python3 13_resolution_96.py            # No.13: the 96^3 P5b stream (~45 min; resumable --budget SECONDS)
+python3 14_stream_campaign.py          # No.14: the S11-S16 campaign (~30 min; resumable)
+python3 15_state_conditional_r.py      # No.15: the state-conditional machinery (seconds)
+python3 16_backtransfer_state.py       # No.16: the X2 anatomy (~27 min; resumable)
+python3 17_cross_method_check.py       # No.17: the cross-method solver (~25 min; resumable)
+python3 18_control_b_nulls.py          # No.18: the control constants (seconds)
 python3 make_figures.py                # regenerates fig7–14 in ../assets/ (en + ru); --all for fig1–6 too
 ```
 
@@ -232,7 +270,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 # → http://127.0.0.1:8765/index.html
 ```
 
-The site has six views: the dashboard, the twelve studies (gates, headline
+The site has six views: the dashboard, the eighteen studies (gates, headline
 numbers, charts, figures, provenance), five interactive explorers (the
 master relation, the two-route curve, the filter-width axis, the error
 budget and the dynamic procedure), the full gate table, the glossary and
@@ -288,7 +326,7 @@ formula, a threshold, a source; a gate that cannot be computed fails honestly.
 [PASS] S1–S4 between-run ensemble (№8)  bitwise, 96/96  [PASS] V1–V3 viscosity ladder (№9)  monotone, machine-precision rung
 [PASS] E1–E6 error budget (№10)         t(3) intervals [PASS] K1–K6 b-response axis (№11)  100 % forward, O(1) on the resolved widths
 [PASS] X1/X3 interval closure at k = 10 (№12)  0.0e+00; t = 3.96  [FILED] X2 draw-dependent sign (№12)  S5: forward 0/24 — the finding, on record
-[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number      78 re-derived  [PASS] engine self-tests            16/16
+[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number      90 re-derived  [PASS] engine self-tests            18/18
 ```
 
 \* **G1 is environment-bound.** The pinned protocol reproduces the №4

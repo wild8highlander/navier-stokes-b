@@ -263,3 +263,24 @@ data from drifting; the monograph audit confirms the φ-core at machine
 precision, contributes three theorems and two honest LOSSES that are
 configuration-class mismatches — with the corrected lifetime (τ_φ ≈ 4908
 turnovers) *strengthening* the monograph's own conclusion.
+
+
+## The v4 numbers (No.13–No.18)
+
+| number | protocol pointer | value | reading |
+|---|---|---|---|
+| `k_max/k_eta` (96³, Nyquist) | `p13m…stationary_diagnostics.kmax_over_keta_nyquist` | 4.344 | the resolution corner is reached (W2) |
+| forward fraction (96³, window B) | `p13m…coherence_channel.NG0_positive_fraction` | 1.00 | the sign claim is energy-scale invariant (W3) |
+| energy-budget ratio (probe / windows) | `p13m…energy_budget_diagnosis` | −1.99 / −3.69 / −3.14 | the protocol is decay-dominated — the W1/W4 cause |
+| `N_G(0)` pooled (k = 16) | `p14n…intervals.NG0.point` | +2.2335·10⁻⁴ | the magnitude, resolved |
+| hierarchical CI (k = 16) | `p14n…intervals.NG0.two_stage_hierarchical.{lo,hi}` | [+1.392, +3.075]·10⁻⁴ | closed, t = 5.66 at df = 15 |
+| forward census | `p14n…backscatter_census` | 15/16 | one backscatter draw in the whole pool |
+| conditional r (k = 10 / 16) | `p15o…conditional.b_shift_ratio.point_forward` (+ `k16_pair`) | 1.766 / 1.503 | EXCLUDES ZERO — the mixture was the problem |
+| CP census interval (k = 10) | `p15o…census.cp_interval` | [0.0025, 0.4450] | the exact two-implementation interval |
+| c\* = N_G(0)/N⁽¹⁾ | `p15o…data_selected_constant.c_star` | 0.0485 | the b-free data-selected constant |
+| S5 window-B forward fraction | `p16p…persistence.424246.fwd_fraction_B` | 1.00 | the X2 state is a transient |
+| cross-method forward fraction | `p17q…cross_method.forward_fraction` | 1.00 | the sign claim is solver-independent |
+| selection percentile of b | `p18r…selection_percentile.value` | 0.1456 | b fits better than 85 % of controls on [0, 3b] |
+
+The interpretation rules of the earlier sections (interval vs point, the
+state qualifier, the "filed ≠ hidden" convention) apply unchanged.

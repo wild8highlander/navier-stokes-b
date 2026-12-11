@@ -1,4 +1,4 @@
-# code/ — the b-bridge research track (Research No. 1–11)
+# code/ — the b-bridge research track (Research No. 1–18)
 
 The executable layer of the phase-coherence program: deriving the
 Smagorinsky–Kolmogorov constants from the geometric correction
@@ -32,6 +32,13 @@ it reads the committed protocols and re-derives their numbers.
 | `09_viscosity_ladder.py` | **No.9** — the viscosity ladder (the 48³-accessible subset of ROADMAP R1): the P4 protocol re-run at ν ∈ {0.0035, 0.005, 0.0075, 0.01}, trading Re_λ for resolution; the canonical rung is cross-checked against the pinned №4 ensemble (gate V1, 5 %); Re_λ and k_max/k_η must move monotonically (V2, V3). **Resumable**: every finished rung is cached under `../cache/` keyed by the SHA-256 of the DNS engine | ~12–14 min per rung | `p9i_viscosity_ladder.json` |
 | `10_error_budget.py` | **No.10** — the statistical error budget: a two-level ANOVA (ensemble → stream) of every headline quantity, a hierarchical bootstrap (B = 4000, seed 20261212), leave-one-stream-out, and a two-stage t(3) interval. It answers the question v2 never asked: **which numbers are statistically resolved, and which are not** (the first design of the budget failed its own E1 gate and is recorded, not hidden) | ~2–3 min | `p10j_error_budget.json` |
 | `11_b_response_filter_axis.py` | **No.11** — the b-response of Route B along the filter-width axis: the coherence channel r(Δ) = b·N⁽¹⁾/N_G(0) on the **real cascade**, over eight test-filter configurations (sharp/gaussian × Δ/dx ∈ {1,2,3,4,6}); gates K1–K6, of which two (K1, K6) failed at the first design and were re-registered against the resolved configurations — the failures are recorded in the protocol | ~15 min | `p11k_b_response_filter_axis.json` |
+| `12_stream_extension.py` | **No.12** — the k = 10 pool (S5–S10) and the closed N_G(0) interval; the first filed finding (X2) | ~30 min | `p12l_stream_extension.json` |
+| `13_resolution_96.py` | **No.13** — the 96³ P5b execution: the grid-generic diagnostics port (pinned bitwise by W0a/W0b), the resumable `--budget` checkpoint runner, the two-window spin-up study, the decay-dominated energy-budget diagnosis | ~45 min | `p13m_resolution_96.json` |
+| `14_stream_campaign.py` | **No.14** — the S11–S16 campaign: the k = 16 pool, the closed-and-tighter interval (t = 5.66), the 1/16 census | ~30 min | `p14n_stream_campaign.json` |
+| `15_state_conditional_r.py` | **No.15** — the state-conditional machinery: the forward-class r excludes zero at k = 10 and k = 16; the exact Clopper-Pearson census (two independent implementations); the 30–50-flow sampling plan | ~ s | `p15o_state_conditional_r.json` |
+| `16_backtransfer_state.py` | **No.16** — the X2 anatomy: bitwise window-A reproduction of the pinned rows, the +1600-step extension, the transient verdict, the state diagnostics | ~27 min | `p16p_backtransfer_state.json` |
+| `17_cross_method_check.py` | **No.17** — the independent RK4/rotation-form solver on the pinned protocol: the sign claim survives (24/24), the magnitudes entangled with the decay stage (filed) | ~25 min | `p17q_cross_method.json` |
+| `18_control_b_nulls.py` | **No.18** — the control-constant study: c* = N_G(0)/N⁽¹⁾ = 0.0485, the selection percentile 14.6 %, b data-compatible | ~ s | `p18r_control_b.json` |
 | `p4_dns_les.py` | master-track DNS engine (forced Leray 48³, IFK-RK2), **pinned copy** — SHA-256 `e87482e7…` matches the provenance record of protocol No.4 | — | — |
 | `08_multistream_ensemble.py` | **No.8** — the between-run ensemble: four forcing streams of the committed P4 protocol (gate S1 = bitwise stream-0 vs the pinned №4; 96/96 forward; the b-shift with a population error) | ~18–20 min | `p8h_multistream.json` |
 | `make_figures.py` | regenerates the figures in `../assets/` **from the pinned protocols only**; re-asserts `b = 1/(4π+2√3)` against all six protocols at startup. Default: fig7–9 only (the pinned fig1–6 assets stay byte-stable); `--all` regenerates everything | ~10 s | `../assets/` |
@@ -50,7 +57,14 @@ python3 08_multistream_ensemble.py   # → p8h_multistream.json (all_pass = true
 python3 09_viscosity_ladder.py       # → p9i_viscosity_ladder.json (resumable; ~50 min for the four rungs)
 python3 10_error_budget.py           # → p10j_error_budget.json (all_pass = true)
 python3 11_b_response_filter_axis.py # → p11k_b_response_filter_axis.json
-python3 make_figures.py              # → ../assets/{,ru/}fig7..fig13 .png/.svg  (--all: fig1..fig13)
+python3 12_stream_extension.py       # → p12l_stream_extension.json
+python3 13_resolution_96.py          # → p13m_resolution_96.json (resumable --budget SECONDS)
+python3 14_stream_campaign.py        # → p14n_stream_campaign.json (resumable)
+python3 15_state_conditional_r.py    # → p15o_state_conditional_r.json (seconds)
+python3 16_backtransfer_state.py     # → p16p_backtransfer_state.json (resumable)
+python3 17_cross_method_check.py     # → p17q_cross_method.json (resumable)
+python3 18_control_b_nulls.py        # → p18r_control_b.json (seconds)
+python3 make_figures.py              # → ../assets/{,ru/}fig7..fig18 .png/.svg  (--all: fig1..fig18)
 ```
 
 Protocols are written next to the scripts; the committed copies in
@@ -69,10 +83,10 @@ committed protocols and never rewrites them.
 
 ```bash
 cd ../engine
-python3 bb_cli.py list          # the registry: 11 studies, EN/RU titles, verification state
+python3 bb_cli.py list          # the registry: 18 studies, EN/RU titles, verification state
 python3 bb_cli.py show 10       # one study: gates, numbers, figure, theory links
 python3 bb_cli.py verify        # re-check every gate of every protocol against its thresholds
-python3 bb_cli.py claims        # the claims ledger: 50 printed numbers vs their protocol pointers
+python3 bb_cli.py claims        # the claims ledger: 90 printed numbers vs their protocol pointers
 python3 bb_cli.py calc master   # the calculators (master-relation, routes, filter axis, budget, dynamic)
 python3 bb_cli.py export        # regenerate ../web/data/bundle.{json,js} + copy the figures
 python3 bb_cli.py manifest --build   # rebuild ../MANIFEST.sha256

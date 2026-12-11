@@ -107,6 +107,138 @@ STUDIES = [
      "question_ru": "Канал когерентности сохраняется на всей оси Delta?",
      "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: r(Delta) = "
                     "b N^(1)/N_G(0) остается O(1) при каждой ширине фильтра"},
+    {"no": 13, "key": "p13m_resolution_96",
+     "script": "code/13_resolution_96.py",
+     "figure": "fig15_resolution_96",
+     "question_en": "Does Route A become well-posed on the resolved "
+                    "96^3 cascade (the P5b plan)?",
+     "title_ru": "Разрешённый каскад: исполнение плана 96^3 (P5b)",
+     "question_ru": "Становится ли Route A корректной на разрешённом "
+                    "каскаде 96^3 (план P5b)?",
+     "headline_en": "W2+W3 PASS: k_max/k_eta = 4.34 (dealias 2.90), the "
+                    "forward base N_G(0) > 0 on 24/24 snapshots at ~5x lower "
+                    "energy (u_rms 0.20 vs 0.44); W1/W4/W5 FILED: the protocol's "
+                    "energy budget is decay-dominated (dE/dt = -2.0x "
+                    "eps_viscous on the fresh probe, -3.7x on the pinned "
+                    "window regression) - the plan's eps-carryover "
+                    "assumption is refuted by the run; escape = a "
+                    "forced-stationary protocol variant",
+     "headline_ru": "W2+W3 ПРОЙДЕНЫ: k_max/k_eta = 4.34, форвард-база "
+                    "N_G(0) > 0 на 24/24 снимках при энергии в 20 раз "
+                    "ниже; W1/W4/W5 ПОДШИТЫ: энергетический бюджет "
+                    "протокола доминируется распадом (dE/dt = -2.0x "
+                    "eps_visc на свежем зонде, -3.7x на регрессии "
+                    "закреплённого окна) - допущение плана о переносе "
+                    "eps опровергнуто прогоном; выход = вариант протокола "
+                    "с вынужденной стационарностью",
+    },
+    {"no": 14, "key": "p14n_stream_campaign",
+     "script": "code/14_stream_campaign.py",
+     "figure": "fig16_stream_campaign",
+     "question_en": "Does the N_G(0) interval close tighter at k = 16 "
+                    "forcing streams?",
+     "title_ru": "Кампания потоков возбуждения S11-S16 (k = 16)",
+     "question_ru": "Сужается ли интервал N_G(0) при k = 16 потоках?",
+     "headline_en": "k = 16: six fresh FORWARD streams (S11-S16, no new "
+                    "backscatter draws), N_G(0) = +2.23e-4 with the "
+                    "hierarchical t(15) interval [+1.39e-4, +3.07e-4], "
+                    "t = 5.66 - closed and tighter than the k = 10 one; "
+                    "census: 15/16 forward (1/16 backscatter)",
+     "headline_ru": "k = 16: шесть новых FORWARD-потоков (S11-S16, "
+                    "новых backscatter-розыгрышей нет), N_G(0) = "
+                    "+2.23е-4 с иерархическим t(15)-интервалом "
+                    "[+1.39е-4, +3.07е-4], t = 5.66 - закрыт и уже, "
+                    "чем при k = 10; перепись: 1/16 backscatter",
+    },
+    {"no": 15, "key": "p15o_state_conditional_r",
+     "script": "code/15_state_conditional_r.py",
+     "figure": "fig17_state_conditional_r",
+     "question_en": "Does grouping the response ratio by state close "
+                    "its interval?",
+     "title_ru": "Условное по состоянию отношение отклика r",
+     "question_ru": "Закрывает ли группировка по состоянию интервал "
+                    "отношения отклика?",
+     "headline_en": "YES: the pooled mixture was the problem. Forward-"
+                    "class r = 1.77 at k = 10 (CI [+0.72, +2.81]) and "
+                    "1.50 at k = 16 (CI [+0.87, +2.13]) - EXCLUDES ZERO "
+                    "at both k; the backscatter census p_hat = 0.10 "
+                    "(k = 10), exact CP interval [0.0025, 0.4450]",
+     "headline_ru": "ДА: проблема была в смеси состояний. Условный r "
+                    "форвард-класса = 1.77 при k = 10 (ДИ [+0.72, "
+                    "+2.81]) и 1.50 при k = 16 (ДИ [+0.87, +2.13]) - "
+                    "ИСКЛЮЧАЕТ НОЛЬ при обоих k; перепись backscatter "
+                    "p = 0.10 (k = 10), точный интервал Клоппера-"
+                    "Пирсона [0.0025, 0.4450]",
+    },
+    {"no": 16, "key": "p16p_backtransfer_state",
+     "script": "code/16_backtransfer_state.py",
+     "figure": "fig18_backtransfer_state",
+     "question_en": "What is the X2 backscatter state: large-scale "
+                    "shear, initial conditions, or a persistent "
+                    "attractor?",
+     "title_ru": "Анатомия X2-состояния обратного переноса",
+     "question_ru": "Что такое состояние обратного переноса X2: "
+                    "крупномасштабный сдвиг, начальные условия или "
+                    "устойчивый аттрактор?",
+     "headline_en": "A TRANSIENT, not an attractor: seed 424246 returns "
+                    "FORWARD on 24/24 snapshots after the +1600-step "
+                    "extension (N_G(0) mean -3.67e-5 -> +2.28e-5), and "
+                    "no large-scale diagnostic separates the states "
+                    "(E_large, U_large, S_large, skewness, vortex "
+                    "stretching all inside the forward spread); the "
+                    "window-A rows reproduce the pinned No.12 rows "
+                    "BITWISE",
+     "headline_ru": "Переходный процесс, а не аттрактор: поток 424246 "
+                    "возвращается в FORWARD на 24/24 снимках после "
+                    "расширения +1600 шагов (среднее N_G(0) меняется "
+                    "с -3.67е-5 на +2.28е-5), и ни одна "
+                    "крупномасштабная диагностика не разделяет "
+                    "состояния (E_large, U_large, S_large, skewness, "
+                    "растяжение вихря - внутри форвард-разброса); "
+                    "строки окна A воспроизводят закреплённые строки "
+                    "No.12 ПОРАЗРЯДНО",
+    },
+    {"no": 17, "key": "p17q_cross_method",
+     "script": "code/17_cross_method_check.py",
+     "figure": "fig19_cross_method",
+     "question_en": "Do the structural claims survive a completely "
+                    "independent solver?",
+     "title_ru": "Кросс-методная проверка независимым решателем",
+     "question_ru": "Переживают ли структурные выводы полностью "
+                    "независимый решатель?",
+     "headline_en": "RK4 + rotation form + full-complex FFT (nothing "
+                    "shared with the engine numerically): the forward "
+                    "base N_G(0) > 0 on 24/24 rows (+4.19e-4) and "
+                    "bitwise determinism - the SIGN claim is solver-"
+                    "independent; the magnitude agreement is entangled "
+                    "with the decay stage (filed, the No.13 diagnosis)",
+     "headline_ru": "RK4 + ротационная форма + полные комплексные FFT "
+                    "(численно не совпадает с движком ни в чём): "
+                    "форвард-база N_G(0) > 0 на 24/24 строках "
+                    "(+4.19е-4) и побитовая детерминированность - "
+                    "вывод о ЗНАКЕ не зависит от решателя; согласие "
+                    "величин запутано со стадией распада (подшито, "
+                    "диагноз No.13)",
+    },
+    {"no": 18, "key": "p18r_control_b",
+     "script": "code/18_control_b_nulls.py",
+     "figure": "fig20_control_b",
+     "question_en": "Is the pinned b selected by the data?",
+     "title_ru": "Контрольные константы: выделена ли b данными?",
+     "question_ru": "Выделена ли закреплённая b данными?",
+     "headline_en": "The forward-class data measure c* = N_G(0)/N^(1) "
+                    "= 0.0485 against the pinned b = 0.0624; r(b) = "
+                    "1.29 lies INSIDE the conditional interval "
+                    "[+0.72, +2.81] - b is data-compatible; the "
+                    "selection percentile: 14.6 % of uniform controls "
+                    "on [0, 3b] fit at least as well",
+     "headline_ru": "Данные форвард-класса дают c* = N_G(0)/N^(1) = "
+                    "0.0485 против закреплённой b = 0.0624; r(b) = "
+                    "1.29 лежит ВНУТРИ условного интервала [+0.72, "
+                    "+2.81] - b совместима с данными; перцентиль "
+                    "отбора: 14.6 % равномерных контролей на [0, 3b] "
+                    "подходят не хуже",
+    },
     {"no": 12, "key": "p12l_stream_extension",
      "script": "code/12_stream_extension.py",
      "figure": "fig14_ci_closure",

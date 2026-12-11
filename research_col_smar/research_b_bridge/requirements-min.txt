@@ -1,0 +1,2 @@
+# the minimal runtime for the studies and the engine (no figures):
+numpy>=1.22

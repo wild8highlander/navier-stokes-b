@@ -13,7 +13,7 @@ DATA    := data
 WEB     := web
 ROOT    := .
 
-.PHONY: all verify studies studies-fast export figures manifest selftest serve package clean help
+.PHONY: all verify studies studies-fast studies-v4-dns test export figures manifest selftest serve package check-duplicates clean help
 
 help:
 	@sed -n '2,9p' Makefile
@@ -32,6 +32,28 @@ selftest:
 # the cheap studies (seconds); the DNS ones are run by "make studies"
 studies-fast:
 	@cd $(CODE) && $(PY) 10_error_budget.py && cp p10j_error_budget.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 15_state_conditional_r.py && cp p15o_state_conditional_r.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 18_control_b_nulls.py && cp p18r_control_b.json ../$(DATA)/
+
+# the v4 DNS studies (hours); every runner is resumable (--budget SECONDS)
+studies-v4-dns:
+	@cd $(CODE) && $(PY) 13_resolution_96.py
+	@cd $(CODE) && $(PY) 14_stream_campaign.py
+	@cd $(CODE) && $(PY) 16_backtransfer_state.py
+	@cd $(CODE) && $(PY) 17_cross_method_check.py
+
+# the pytest suite (fast, no DNS)
+test:
+	@cd . && $(PY) -m pytest tests -q
+
+# the frozen copies cannot drift (docs/DUPLICATES_AUDIT.md)
+check-duplicates:
+	@cd $(CODE) && for f in 02_b_response_experiment.py sk_core_kappa.py 03_joint_universality.py 04_dns_unified_functional.py; do \
+		[ -f no2/$$f ] || [ -f no3/$$f ] || [ -f no4/$$f ] || continue; \
+		dir=$$(ls -d no2 no3 no4 | while read d; do [ -f $$d/$$f ] && echo $$d && break; done); \
+		cmp -s $$f $$dir/$$f && echo "OK identical: $$f ($$dir)" || { echo "DRIFT: $$f ($$dir)"; exit 1; }; \
+	done
+	@echo "OK: 01_audit_kappa.py differs from no2/ BY DESIGN (placement-flexible locate_results_dir, docs/DUPLICATES_AUDIT.md)"
 
 # the full ladder (hours on a slow machine, ~65 min on a fast one)
 studies:
@@ -61,8 +83,8 @@ serve:
 	@cd $(WEB) && $(PY) -m http.server 8765
 
 package: all
-	@cd .. && zip -qr research_b_bridge_v3.zip research_b_bridge -x "*/cache/*" -x "*/__pycache__/*" -x "*.pyc"
-	@ls -lh ../research_b_bridge_v3.zip
+	@cd .. && zip -qr research_b_bridge_v4.zip research_b_bridge -x "*/cache/*" -x "*/__pycache__/*" -x "*.pyc" -x "*PUSH_INSTRUCTIONS*" -x "*change.md" -x "*CHANGELOG*"
+	@ls -lh ../research_b_bridge_v4.zip
 
 clean:
 	@rm -rf $(CODE)/__pycache__ $(ENGINE)/__pycache__ $(WEB)/data/bundle.js

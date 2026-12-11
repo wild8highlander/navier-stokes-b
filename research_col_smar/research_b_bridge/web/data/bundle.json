@@ -4,10 +4,10 @@
   "title": "B-Bridge - the phase-coherence program",
   "subtitle": "b -> phase coherence -> transport statistics -> (C_K, C_s)",
   "generated_by": "engine/bb_export.py",
-  "n_studies": 12,
-  "n_gates": 58,
-  "n_gates_pass": 57,
-  "n_studies_pass": 11
+  "n_studies": 18,
+  "n_gates": 95,
+  "n_gates_pass": 86,
+  "n_studies_pass": 15
  },
  "constants": {
   "b": 0.06238119412102824,
@@ -7743,6 +7743,663 @@
    }
   },
   {
+   "no": 13,
+   "key": "p13m_resolution_96",
+   "program": "b-bridge",
+   "title_en": "Research No. 13 - the resolved cascade: the 96^3 execution of the P5b plan (W1-W5)",
+   "title_ru": "Разрешённый каскад: исполнение плана 96^3 (P5b)",
+   "question_en": "Does Route A become well-posed on the resolved 96^3 cascade (the P5b plan)?",
+   "question_ru": "Становится ли Route A корректной на разрешённом каскаде 96^3 (план P5b)?",
+   "headline_ru": "W2+W3 ПРОЙДЕНЫ: k_max/k_eta = 4.34, форвард-база N_G(0) > 0 на 24/24 снимках при энергии в 20 раз ниже; W1/W4/W5 ПОДШИТЫ: энергетический бюджет протокола доминируется распадом (dE/dt = -2.0x eps_visc на свежем зонде, -3.7x на регрессии закреплённого окна) - допущение плана о переносе eps опровергнуто прогоном; выход = вариант протокола с вынужденной стационарностью",
+   "date": "2026-12-11",
+   "script": "code/13_resolution_96.py",
+   "figure": "fig15_resolution_96",
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "W0a_generic_port_bitwise",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "W0a_generic_port_bitwise",
+     "measured": null
+    },
+    {
+     "name": "W0b_environment_band",
+     "threshold": 0.01,
+     "pass": true,
+     "result_key": "W0b_environment_band",
+     "measured": null
+    },
+    {
+     "name": "W0b_re_lambda_rel",
+     "threshold": 0.02,
+     "pass": true,
+     "result_key": "W0b_re_lambda_rel",
+     "measured": null
+    },
+    {
+     "name": "W0c_checkpoint_roundtrip",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "W0c_checkpoint_roundtrip",
+     "measured": null
+    },
+    {
+     "name": "W1_re_lambda_band",
+     "threshold": [
+      150.0,
+      180.0
+     ],
+     "pass": false,
+     "result_key": "W1_re_lambda_band",
+     "measured": null
+    },
+    {
+     "name": "W2_resolution_min",
+     "threshold": 2.3,
+     "pass": true,
+     "result_key": "W2_resolution_min",
+     "measured": null
+    },
+    {
+     "name": "W3_forward_fraction_min",
+     "threshold": 0.95,
+     "pass": true,
+     "result_key": "W3_forward_fraction_min",
+     "measured": null
+    },
+    {
+     "name": "W4_slope_band",
+     "threshold": [
+      -1.9,
+      -1.4
+     ],
+     "pass": false,
+     "result_key": "W4_slope_band",
+     "measured": null
+    },
+    {
+     "name": "W4b_ck_band",
+     "threshold": [
+      1.2,
+      1.9
+     ],
+     "pass": false,
+     "result_key": "W4b_ck_band",
+     "measured": null
+    },
+    {
+     "name": "W5_routeB_share_band",
+     "threshold": [
+      0.1,
+      0.3
+     ],
+     "pass": false,
+     "result_key": "W5_routeB_share_band",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "k_max/k_eta (Nyquist)",
+     "value": 4.344138781289808,
+     "note": "the resolution corner is reached (W2)"
+    },
+    {
+     "label": "k_max/k_eta (dealias)",
+     "value": 2.896092520859872,
+     "note": "the 2/3-limited resolution"
+    },
+    {
+     "label": "N_G(0) forward fraction",
+     "value": 1.0,
+     "note": "the forward base survives 24/24 at lower energy (W3)"
+    },
+    {
+     "label": "dE/dt over eps_viscous (probe)",
+     "value": -1.9942987901149818,
+     "note": "the decay-dominated budget (the filed W1 diagnosis)"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824,
+    "C_K_prior": 1.5,
+    "grid": 96,
+    "nu": 0.0035,
+    "dt": 0.004,
+    "spinup_steps": 1600,
+    "n_snapshots": 24,
+    "step_gap": 10,
+    "delta_dx": 4.0,
+    "seed": 424242,
+    "filter_family_sharp": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     6.0
+    ],
+    "filter_family_gauss": [
+     2.0,
+     4.0,
+     6.0
+    ]
+   },
+   "provenance": {
+    "engine": "code/p4_dns_les.py (pinned copy, DNS class at n = 96)",
+    "diagnostics": "code/13_resolution_96.py Grids (the grid-generic port of 02's machinery, pinned by W0a/W0b)",
+    "p2_source": "02_b_response_experiment.py",
+    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+    "p4_source": "p4_dns_les.py",
+    "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+    "plan": "docs/P5B_PLAN_96.md",
+    "environment": {
+     "python": "3.12.16",
+     "numpy": "2.1.3",
+     "note": "the DNS is chaotic across numerical environments (the W0b first-design record): every number of this protocol is environment-qualified, see docs/ENVIRONMENT_PINNING.md"
+    }
+   }
+  },
+  {
+   "no": 14,
+   "key": "p14n_stream_campaign",
+   "program": "b-bridge",
+   "title_en": "Research No. 14 - the forcing-stream campaign S11-S16: the N_G(0) interval at k = 16",
+   "title_ru": "Кампания потоков возбуждения S11-S16 (k = 16)",
+   "question_en": "Does the N_G(0) interval close tighter at k = 16 forcing streams?",
+   "question_ru": "Сужается ли интервал N_G(0) при k = 16 потоках?",
+   "headline_ru": "k = 16: шесть новых FORWARD-потоков (S11-S16, новых backscatter-розыгрышей нет), N_G(0) = +2.23е-4 с иерархическим t(15)-интервалом [+1.39е-4, +3.07е-4], t = 5.66 - закрыт и уже, чем при k = 10; перепись: 1/16 backscatter",
+   "date": "2026-12-11",
+   "script": "code/14_stream_campaign.py",
+   "figure": "fig16_stream_campaign",
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "Y0_checkpoint_roundtrip",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "Y0_checkpoint_roundtrip",
+     "measured": null
+    },
+    {
+     "name": "Y0t_t_quantile_implementation",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Y0t_t_quantile_implementation",
+     "measured": null
+    },
+    {
+     "name": "Y1_pool_reproduction",
+     "threshold": 1e-12,
+     "pass": true,
+     "result_key": "Y1_pool_reproduction",
+     "measured": null
+    },
+    {
+     "name": "Y2_new_stream_forward",
+     "threshold": 0.95,
+     "pass": true,
+     "result_key": "Y2_new_stream_forward",
+     "measured": null
+    },
+    {
+     "name": "Y3_interval_closure",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Y3_interval_closure",
+     "measured": null
+    },
+    {
+     "name": "Y4_bootstrap_seed_robust",
+     "threshold": 0.05,
+     "pass": true,
+     "result_key": "Y4_bootstrap_seed_robust",
+     "measured": null
+    },
+    {
+     "name": "Y5_loo_stability",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Y5_loo_stability",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "N_G(0) pooled (k = 16)",
+     "value": 0.0002233469085821386,
+     "note": "six fresh forward streams S11-S16"
+    },
+    {
+     "label": "hierarchical lo",
+     "value": 0.0001392087132624433,
+     "note": "the closed interval"
+    },
+    {
+     "label": "hierarchical hi",
+     "value": 0.0003074851039018339,
+     "note": "t = 5.66 at df = 15"
+    },
+    {
+     "label": "forward fraction of streams",
+     "value": 0.9375,
+     "note": "15/16 (one backscatter draw in the whole pool)"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824,
+    "C_K_prior": 1.5,
+    "grid": 48,
+    "nu": 0.0035,
+    "dt": 0.004,
+    "stream_seeds": [
+     424242,
+     424243,
+     424244,
+     424245
+    ],
+    "delta_dx": 4.0,
+    "n_snapshots_per_stream": 24,
+    "stream_seeds_new": [
+     424252,
+     424253,
+     424254,
+     424255,
+     424256,
+     424257
+    ],
+    "k_total": 16
+   },
+   "provenance": {
+    "engine": "code/08_multistream_ensemble.py (run_stream formulas reproduced bitwise; No.16's F1 anchor)",
+    "statistics": "code/10_error_budget.py (stack/decompose/bootstrap/ci/two_stage unchanged)",
+    "t_quantile": "code/12_stream_extension.py (t_quantile_two_sided_95)",
+    "pinned_rows": "data/p12l_stream_extension.json (S1-S10, read-only)",
+    "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+    "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+    "environment": {
+     "python": "3.12.16",
+     "numpy": "2.1.3"
+    }
+   }
+  },
+  {
+   "no": 15,
+   "key": "p15o_state_conditional_r",
+   "program": "b-bridge",
+   "title_en": "Research No. 15 - the state-conditional response ratio and the backscatter census",
+   "title_ru": "Условное по состоянию отношение отклика r",
+   "question_en": "Does grouping the response ratio by state close its interval?",
+   "question_ru": "Закрывает ли группировка по состоянию интервал отношения отклика?",
+   "headline_ru": "ДА: проблема была в смеси состояний. Условный r форвард-класса = 1.77 при k = 10 (ДИ [+0.72, +2.81]) и 1.50 при k = 16 (ДИ [+0.87, +2.13]) - ИСКЛЮЧАЕТ НОЛЬ при обоих k; перепись backscatter p = 0.10 (k = 10), точный интервал Клоппера-Пирсона [0.0025, 0.4450]",
+   "date": "2026-12-11",
+   "script": "code/15_state_conditional_r.py",
+   "figure": "fig17_state_conditional_r",
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "Z1_pool_reproduction",
+     "threshold": 1e-12,
+     "pass": true,
+     "result_key": "Z1_pool_reproduction",
+     "measured": null
+    },
+    {
+     "name": "Z2_conditional_interval_excludes_zero",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Z2_conditional_interval_excludes_zero",
+     "measured": null
+    },
+    {
+     "name": "Z3_cp_interval_verified",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Z3_cp_interval_verified",
+     "measured": null
+    },
+    {
+     "name": "Z4_loo_conditional_sign",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Z4_loo_conditional_sign",
+     "measured": null
+    },
+    {
+     "name": "Z5_determinism",
+     "threshold": true,
+     "pass": true,
+     "result_key": "Z5_determinism",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "forward-class r (k = 10)",
+     "value": 1.7661643942105942,
+     "note": "the state-conditional grouping"
+    },
+    {
+     "label": "forward-class r (k = 16)",
+     "value": 1.5025834915218783,
+     "note": "the campaign pair"
+    },
+    {
+     "label": "c* = N_G(0)/N^(1)",
+     "value": 0.04853182843549414,
+     "note": "the b-free data-selected constant"
+    },
+    {
+     "label": "backscatter fraction p-hat",
+     "value": 0.1,
+     "note": "the exact CP interval in the protocol"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824
+   },
+   "provenance": {
+    "statistics": "code/10_error_budget.py (machinery unchanged)",
+    "t_quantile": "code/12_stream_extension.py",
+    "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+    "p14n_sha256": "767a1b14be25cadb7b99c8fe7a6d4ec73fe3ea91ff6e69b94217bd7a8b9de1e4"
+   }
+  },
+  {
+   "no": 16,
+   "key": "p16p_backtransfer_state",
+   "program": "b-bridge",
+   "title_en": "Research No. 16 - the anatomy of the X2 backscatter state: windows, extension, state diagnostics",
+   "title_ru": "Анатомия X2-состояния обратного переноса",
+   "question_en": "What is the X2 backscatter state: large-scale shear, initial conditions, or a persistent attractor?",
+   "question_ru": "Что такое состояние обратного переноса X2: крупномасштабный сдвиг, начальные условия или устойчивый аттрактор?",
+   "headline_ru": "Переходный процесс, а не аттрактор: поток 424246 возвращается в FORWARD на 24/24 снимках после расширения +1600 шагов (среднее N_G(0) меняется с -3.67е-5 на +2.28е-5), и ни одна крупномасштабная диагностика не разделяет состояния (E_large, U_large, S_large, skewness, растяжение вихря - внутри форвард-разброса); строки окна A воспроизводят закреплённые строки No.12 ПОРАЗРЯДНО",
+   "date": "2026-12-11",
+   "script": "code/16_backtransfer_state.py",
+   "figure": "fig18_backtransfer_state",
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "G0_checkpoint_roundtrip",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "G0_checkpoint_roundtrip",
+     "measured": null
+    },
+    {
+     "name": "F1_trajectory_reproduction",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "F1_trajectory_reproduction",
+     "measured": null
+    },
+    {
+     "name": "F2_extension_sampled",
+     "threshold": true,
+     "pass": true,
+     "result_key": "F2_extension_sampled",
+     "measured": null
+    },
+    {
+     "name": "F3_classifier_consistency",
+     "threshold": true,
+     "pass": true,
+     "result_key": "F3_classifier_consistency",
+     "measured": null
+    },
+    {
+     "name": "F4_persistence_reported",
+     "threshold": true,
+     "pass": true,
+     "result_key": "F4_persistence_reported",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "S5 forward fraction, window A",
+     "value": 0.0,
+     "note": "the filed X2 state"
+    },
+    {
+     "label": "S5 forward fraction, window B",
+     "value": 1.0,
+     "note": "after +1600 steps: the state returns forward"
+    },
+    {
+     "label": "S5 NG0 mean, window A",
+     "value": -3.666610208838129e-05,
+     "note": "the backscatter sign"
+    },
+    {
+     "label": "S5 NG0 mean, window B",
+     "value": 2.284812667713266e-05,
+     "note": "the transient verdict"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824,
+    "grid": 48,
+    "nu": 0.0035,
+    "dt": 0.004,
+    "spinup_steps": 1600,
+    "extension_steps": 1600,
+    "n_snapshots": 24,
+    "step_gap": 10,
+    "delta_dx": 4.0,
+    "seeds": [
+     424242,
+     424246,
+     424243
+    ]
+   },
+   "provenance": {
+    "engine": "code/p4_dns_les.py (pinned copy)",
+    "row_block": "code/08_multistream_ensemble.py run_stream (formulas unchanged)",
+    "pinned_rows": "data/p12l_stream_extension.json (F1 reference)",
+    "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+    "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+    "environment": {
+     "python": "3.12.16",
+     "numpy": "2.1.3"
+    }
+   }
+  },
+  {
+   "no": 17,
+   "key": "p17q_cross_method",
+   "program": "b-bridge",
+   "title_en": "Research No. 17 - the cross-method check: an independent RK4/rotation-form spectral solver on the pinned protocol",
+   "title_ru": "Кросс-методная проверка независимым решателем",
+   "question_en": "Do the structural claims survive a completely independent solver?",
+   "question_ru": "Переживают ли структурные выводы полностью независимый решатель?",
+   "headline_ru": "RK4 + ротационная форма + полные комплексные FFT (численно не совпадает с движком ни в чём): форвард-база N_G(0) > 0 на 24/24 строках (+4.19е-4) и побитовая детерминированность - вывод о ЗНАКЕ не зависит от решателя; согласие величин запутано со стадией распада (подшито, диагноз No.13)",
+   "date": "2026-12-11",
+   "script": "code/17_cross_method_check.py",
+   "figure": "fig19_cross_method",
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "R1_determinism",
+     "threshold": 0.0,
+     "pass": true,
+     "result_key": "R1_determinism",
+     "measured": null
+    },
+    {
+     "name": "R2_energy_balance",
+     "threshold": 0.005,
+     "pass": false,
+     "result_key": "R2_energy_balance",
+     "measured": null
+    },
+    {
+     "name": "R3_kappa_filt_rel",
+     "threshold": 0.02,
+     "pass": false,
+     "result_key": "R3_kappa_filt_rel",
+     "measured": null
+    },
+    {
+     "name": "R4_slope_agreement",
+     "threshold": 0.6,
+     "pass": false,
+     "result_key": "R4_slope_agreement",
+     "measured": null
+    },
+    {
+     "name": "R5_forward_fraction_min",
+     "threshold": 0.75,
+     "pass": true,
+     "result_key": "R5_forward_fraction_min",
+     "measured": null
+    },
+    {
+     "name": "R6_re_lambda_corrected_rel",
+     "threshold": 0.3,
+     "pass": false,
+     "result_key": "R6_re_lambda_corrected_rel",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "cross-method forward fraction",
+     "value": 1.0,
+     "note": "the sign claim survives an independent solver"
+    },
+    {
+     "label": "cross-method N_G(0)",
+     "value": 0.0004193164352854213,
+     "note": "RK4 + rotation form + full-complex FFT"
+    },
+    {
+     "label": "cross-method kappa_S",
+     "value": 1.1651708425583662,
+     "note": "vs the engine 1.1418 (the filed magnitude note)"
+    },
+    {
+     "label": "cross-method Re_lambda",
+     "value": 36.939061472624346,
+     "note": "entangled with the decay stage"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824,
+    "grid": 48,
+    "nu": 0.0035,
+    "dt": 0.004,
+    "P_INJECT": 0.1,
+    "FCUT": 2.5,
+    "spinup": 1600,
+    "n_snapshots": 24,
+    "seeds": [
+     777001,
+     777002
+    ]
+   },
+   "provenance": {
+    "engine_under_test": "code/p4_dns_les.py (pinned, NOT modified)",
+    "independent_solver": "code/17_cross_method_check.py CrossSolver (RK4, rotation form, full-complex FFT, Hermitian IC)",
+    "diagnostics": "code/02_b_response_experiment.py (the pinned machinery, applied to the cross-method fields)",
+    "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+    "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+    "environment": {
+     "python": "3.12.16",
+     "numpy": "2.1.3"
+    }
+   }
+  },
+  {
+   "no": 18,
+   "key": "p18r_control_b",
+   "program": "b-bridge",
+   "title_en": "Research No. 18 - the control-constant study: is the pinned b selected by the data?",
+   "title_ru": "Контрольные константы: выделена ли b данными?",
+   "question_en": "Is the pinned b selected by the data?",
+   "question_ru": "Выделена ли закреплённая b данными?",
+   "headline_ru": "Данные форвард-класса дают c* = N_G(0)/N^(1) = 0.0485 против закреплённой b = 0.0624; r(b) = 1.29 лежит ВНУТРИ условного интервала [+0.72, +2.81] - b совместима с данными; перцентиль отбора: 14.6 % равномерных контролей на [0, 3b] подходят не хуже",
+   "date": "2026-12-11",
+   "script": "code/18_control_b_nulls.py",
+   "figure": "fig20_control_b",
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "C1_response_identity",
+     "threshold": 1e-12,
+     "pass": true,
+     "result_key": "C1_response_identity",
+     "measured": null
+    },
+    {
+     "name": "C2_percentile_deterministic",
+     "threshold": true,
+     "pass": true,
+     "result_key": "C2_percentile_deterministic",
+     "measured": null
+    },
+    {
+     "name": "C3_neighbor_table_ordered",
+     "threshold": true,
+     "pass": true,
+     "result_key": "C3_neighbor_table_ordered",
+     "measured": null
+    },
+    {
+     "name": "C4_pool_reproduction",
+     "threshold": 1e-12,
+     "pass": true,
+     "result_key": "C4_pool_reproduction",
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [
+    {
+     "label": "r(b) = b/c*",
+     "value": 1.2853666579643073,
+     "note": "inside the conditional interval"
+    },
+    {
+     "label": "selection percentile",
+     "value": 0.1456,
+     "note": "uniform controls on [0, 3b] fitting at least as well"
+    },
+    {
+     "label": "c* / b",
+     "value": 0.04853182843549414,
+     "note": "the data-implied constant"
+    }
+   ],
+   "series": {},
+   "constants": {
+    "b": 0.06238119412102824,
+    "n_draws": 20000,
+    "seed": 20261218,
+    "grid_points": 2001
+   },
+   "provenance": {
+    "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
+    "inputs": {
+     "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+     "p15o_state_conditional_r.json": "2ca7e8fbbe3f6d7de7529983894bae0926fa5ca342124285f8794abe55c56124"
+    }
+   }
+  },
+  {
    "no": 12,
    "key": "p12l_stream_extension",
    "program": "b-bridge",
@@ -7844,8 +8501,8 @@
   }
  ],
  "claims": {
-  "n_claims": 78,
-  "n_ok": 78,
+  "n_claims": 90,
+  "n_ok": 90,
   "n_drift": 0,
   "n_missing": 0,
   "results": [
@@ -8706,6 +9363,138 @@
     "actual": 0.2337116967474366,
     "rel_dev": 0.0,
     "status": "OK"
+   },
+   {
+    "id": "n13_w2_nyq",
+    "doc": "README.md",
+    "label": "No.13 k_max/k_eta Nyquist",
+    "pointer": "stationary_diagnostics.kmax_over_keta_nyquist",
+    "expected": 4.34,
+    "tol": 0.001,
+    "actual": 4.344138781289808,
+    "rel_dev": 0.0009536362418912807,
+    "status": "OK"
+   },
+   {
+    "id": "n13_fwd",
+    "doc": "README.md",
+    "label": "No.13 forward fraction 24/24",
+    "pointer": "coherence_channel.NG0_positive_fraction",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n13_eps",
+    "doc": "README.md",
+    "label": "No.13 window-B eps",
+    "pointer": "stationary_diagnostics.eps_mean",
+    "expected": 0.000639,
+    "tol": 0.005,
+    "actual": 0.0006390786632045222,
+    "rel_dev": 0.00012310360645094125,
+    "status": "OK"
+   },
+   {
+    "id": "n14_point",
+    "doc": "README.md",
+    "label": "No.14 N_G(0) pooled k=16",
+    "pointer": "intervals.NG0.point",
+    "expected": 0.000223,
+    "tol": 0.005,
+    "actual": 0.0002233469085821386,
+    "rel_dev": 0.0015556438660923274,
+    "status": "OK"
+   },
+   {
+    "id": "n14_lo",
+    "doc": "README.md",
+    "label": "No.14 interval lo",
+    "pointer": "intervals.NG0.two_stage_hierarchical.lo",
+    "expected": 0.000139,
+    "tol": 0.005,
+    "actual": 0.0001392087132624433,
+    "rel_dev": 0.0015015342621820026,
+    "status": "OK"
+   },
+   {
+    "id": "n14_hi",
+    "doc": "README.md",
+    "label": "No.14 interval hi",
+    "pointer": "intervals.NG0.two_stage_hierarchical.hi",
+    "expected": 0.000307,
+    "tol": 0.005,
+    "actual": 0.0003074851039018339,
+    "rel_dev": 0.0015801430027163087,
+    "status": "OK"
+   },
+   {
+    "id": "n15_r16",
+    "doc": "README.md",
+    "label": "No.15 forward-class r at k=16",
+    "pointer": "k16_pair.conditional.b_shift_ratio.point_forward",
+    "expected": 1.5,
+    "tol": 0.005,
+    "actual": 1.5025834915218783,
+    "rel_dev": 0.0017223276812522077,
+    "status": "OK"
+   },
+   {
+    "id": "n15_z2",
+    "doc": "README.md",
+    "label": "No.15 conditional interval excludes zero",
+    "pointer": "k16_pair.conditional.b_shift_ratio.excludes_zero",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n16_fwdB",
+    "doc": "README.md",
+    "label": "No.16 S5 forward fraction window B",
+    "pointer": "persistence.424246.fwd_fraction_B",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n16_ng0B",
+    "doc": "README.md",
+    "label": "No.16 S5 NG0 mean window B",
+    "pointer": "persistence.424246.NG0_mean_B",
+    "expected": 2.28e-05,
+    "tol": 0.005,
+    "actual": 2.284812667713266e-05,
+    "rel_dev": 0.002110819172485138,
+    "status": "OK"
+   },
+   {
+    "id": "n17_fwd",
+    "doc": "README.md",
+    "label": "No.17 cross-method forward fraction",
+    "pointer": "cross_method.forward_fraction",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n18_pct",
+    "doc": "README.md",
+    "label": "No.18 selection percentile",
+    "pointer": "selection_percentile.value",
+    "expected": 0.1456,
+    "tol": 0.001,
+    "actual": 0.1456,
+    "rel_dev": 0.0,
+    "status": "OK"
    }
   ]
  },
@@ -8883,10 +9672,58 @@
    "gif": false
   },
   {
+   "file": "fig15_resolution_96.svg",
+   "stem": "fig15_resolution_96",
+   "caption_en": "The resolved 96^3 cascade: the P5b plan executed (W2/W3 pass, W1/W4 filed with the decay diagnosis)",
+   "caption_ru": "Разрешённый каскад 96^3: план P5b исполнен (W2/W3 пройдены, W1/W4 подшиты с диагнозом распада)",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig16_stream_campaign.svg",
+   "stem": "fig16_stream_campaign",
+   "caption_en": "The forcing-stream campaign at k = 16: the N_G(0) interval closes tighter",
+   "caption_ru": "Кампания потоков возбуждения при k = 16: интервал N_G(0) закрывается уже",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig17_state_conditional_r.svg",
+   "stem": "fig17_state_conditional_r",
+   "caption_en": "The state-conditional response ratio: the forward class excludes zero",
+   "caption_ru": "Условное по состоянию отношение отклика: форвард-класс исключает ноль",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig18_backtransfer_state.svg",
+   "stem": "fig18_backtransfer_state",
+   "caption_en": "The X2 anatomy: the backscatter state is a transient",
+   "caption_ru": "Анатомия X2: состояние обратного переноса - переходный процесс",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig19_cross_method.svg",
+   "stem": "fig19_cross_method",
+   "caption_en": "The cross-method check: the sign claim survives an independent solver",
+   "caption_ru": "Кросс-методная проверка: вывод о знаке переживает независимый решатель",
+   "svg": true,
+   "gif": false
+  },
+  {
    "file": "fig1_selection_rules.svg",
    "stem": "fig1_selection_rules",
    "caption_en": "Selection rules: which statistics of B_theta u respond at O(s)",
    "caption_ru": "Правила отбора: какие статистики B_theta u отвечают на O(s)",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig20_control_b.svg",
+   "stem": "fig20_control_b",
+   "caption_en": "The control-constant study: is the pinned b selected by the data?",
+   "caption_ru": "Контрольные константы: выделена ли закреплённая b данными?",
    "svg": true,
    "gif": false
   },
@@ -8955,6 +9792,30 @@
    "gif": false
   },
   {
+   "file": "gif10_backtransfer_duel.gif",
+   "stem": "gif10_backtransfer_duel",
+   "caption_en": "gif10_backtransfer_duel",
+   "caption_ru": "gif10_backtransfer_duel",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif11_backtransfer_spectra.gif",
+   "stem": "gif11_backtransfer_spectra",
+   "caption_en": "gif11_backtransfer_spectra",
+   "caption_ru": "gif11_backtransfer_spectra",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif12_control_b_sweep.gif",
+   "stem": "gif12_control_b_sweep",
+   "caption_en": "gif12_control_b_sweep",
+   "caption_ru": "gif12_control_b_sweep",
+   "svg": false,
+   "gif": true
+  },
+  {
    "file": "gif1_dns_vorticity.gif",
    "stem": "gif1_dns_vorticity",
    "caption_en": "Animated: the DNS vorticity evolution along the pinned trajectory",
@@ -9001,6 +9862,30 @@
    "caption_ru": "Анимация: отклик динамической процедуры против теоремы вставки",
    "svg": false,
    "gif": true
+  },
+  {
+   "file": "gif7_resolution96.gif",
+   "stem": "gif7_resolution96",
+   "caption_en": "gif7_resolution96",
+   "caption_ru": "gif7_resolution96",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif8_campaign_buildup.gif",
+   "stem": "gif8_campaign_buildup",
+   "caption_en": "gif8_campaign_buildup",
+   "caption_ru": "gif8_campaign_buildup",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif9_conditional_forest.gif",
+   "stem": "gif9_conditional_forest",
+   "caption_en": "gif9_conditional_forest",
+   "caption_ru": "gif9_conditional_forest",
+   "svg": false,
+   "gif": true
   }
  ],
  "figures_ru": [
@@ -9014,8 +9899,20 @@
   "fig13_b_response_axis.svg",
   "fig14_ci_closure.png",
   "fig14_ci_closure.svg",
+  "fig15_resolution_96.png",
+  "fig15_resolution_96.svg",
+  "fig16_stream_campaign.png",
+  "fig16_stream_campaign.svg",
+  "fig17_state_conditional_r.png",
+  "fig17_state_conditional_r.svg",
+  "fig18_backtransfer_state.png",
+  "fig18_backtransfer_state.svg",
+  "fig19_cross_method.png",
+  "fig19_cross_method.svg",
   "fig1_selection_rules.png",
   "fig1_selection_rules.svg",
+  "fig20_control_b.png",
+  "fig20_control_b.svg",
   "fig2_universality_curve.png",
   "fig2_universality_curve.svg",
   "fig3_separation_theorem.png",
@@ -9032,11 +9929,17 @@
   "fig8_dynamic_b_procedure.svg",
   "fig9_ensemble_robustness.png",
   "fig9_ensemble_robustness.svg",
+  "gif10_backtransfer_duel.gif",
+  "gif11_backtransfer_spectra.gif",
+  "gif12_control_b_sweep.gif",
   "gif1_dns_vorticity.gif",
   "gif2_b_rotation.gif",
   "gif3_filter_blur.gif",
   "gif4_universality_curve.gif",
   "gif5_ensemble_buildup.gif",
-  "gif6_dynamic_procedure.gif"
+  "gif6_dynamic_procedure.gif",
+  "gif7_resolution96.gif",
+  "gif8_campaign_buildup.gif",
+  "gif9_conditional_forest.gif"
  ]
 }

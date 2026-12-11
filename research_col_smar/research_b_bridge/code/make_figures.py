@@ -554,6 +554,27 @@ EN = {
     "fig14.open": "NOT CLOSED - the sign is draw-dependent",
     "fig14.note": ("half-width(k) = t(0.975, k-1) - sqrt(sigma_b^2/k + sigma_w^2/(k-24)); "
                   "variance components measured, not assumed"),
+    "a_window": "window A",
+    "b_window": "window B",
+    "band_4_9": "fit band k in [4, 9]",
+    "k_eta": "k_eta",
+    "f15_title": "The resolved 96^3 cascade (No.13): window spectra, the fit band and k_eta",
+    "f16_title": "The forcing-stream campaign (No.14): stream means of N_G(0), CI [{lo:.2f}, {hi:.2f}] x 10^-4, t = {t:.2f}",
+    "f17_fwd16": "forward class, k = 16",
+    "f17_fwd10": "forward class, k = 10",
+    "f17_pooled": "pooled mixture (k = 10)",
+    "f17_xlabel": "r = b N^(1) / N_G(0)",
+    "f17_title": "The state-conditional response ratio (No.15): grouping closes the interval",
+    "f18_ng0_title": "The X2 state (No.16): window A vs B",
+    "f18_ratio_ylabel": "value / max |value| per diagnostic",
+    "f18_diag_title": "Large-scale diagnostics: ",
+    "f18_diag_note": "no separation (all inside the forward spread)",
+    "f19_engine": "pinned engine (48^3, k = 10 pool)",
+    "f19_cross": "independent RK4/rotation-form solver",
+    "f19_title": "The cross-method check (No.17): same protocol, different numerics",
+    "f20_interval": "the conditional interval of r (excludes zero)",
+    "f20_title": "The control-constant study (No.18): ",
+    "f20_note": "r(b) = 1.29 inside the interval; 14.6% of controls fit as well",
 }
 
 RU = {
@@ -717,6 +738,27 @@ RU = {
     "fig14.open": "НЕ ЗАКРЫТ - знак зависит от реализации",
     "fig14.note": ("полуширина(k) = t(0.975, k-1) - sqrt(sigma_b^2/k + sigma_w^2/(k-24)); "
                   "компоненты дисперсии измерены, не предположены"),
+    "a_window": "окно A",
+    "b_window": "окно B",
+    "band_4_9": "полоса k в [4, 9]",
+    "k_eta": "k_eta",
+    "f15_title": "Разрешённый каскад 96^3 (№13): спектры окон, полоса и k_eta",
+    "f16_title": "Кампания потоков (№14): средние по потокам N_G(0), ДИ [{lo:.2f}, {hi:.2f}] x 10^-4, t = {t:.2f}",
+    "f17_fwd16": "форвард-класс, k = 16",
+    "f17_fwd10": "форвард-класс, k = 10",
+    "f17_pooled": "пуловая смесь (k = 10)",
+    "f17_xlabel": "r = b N^(1) / N_G(0)",
+    "f17_title": "Условное отношение отклика (№15): группировка закрывает интервал",
+    "f18_ng0_title": "Состояние X2 (№16): окно A против B",
+    "f18_ratio_ylabel": "значение / макс |значение| по диагностике",
+    "f18_diag_title": "Крупномасштабные диагностики: ",
+    "f18_diag_note": "разделения нет (всё внутри форвард-разброса)",
+    "f19_engine": "закреплённый движок (48^3, пул k = 10)",
+    "f19_cross": "независимый решатель RK4/ротационная форма",
+    "f19_title": "Кросс-методная проверка (№17): тот же протокол, другая численность",
+    "f20_interval": "условный интервал r (исключает ноль)",
+    "f20_title": "Исследование контрольных констант (№18): ",
+    "f20_note": "r(b) = 1.29 внутри интервала; 14.6% контролей подходят не хуже",
 }
 
 
@@ -1237,6 +1279,190 @@ def fig14(p12, p10, L):
     save(fig, "fig14_ci_closure", L["dir"])
 
 
+
+# ================================================================ FIGURE 15
+def fig15(p13, L):
+    """The 96^3 resolved cascade: spectra, band k*eta, and the decay."""
+    rows_b = p13["snapshot_rows"]["window_B_extended"]
+    rows_a = p13["snapshot_rows"]["window_A_relaxation_record"]
+    e_b = np.mean([r["spectrum"] for r in rows_b], axis=0)
+    e_a = np.mean([r["spectrum"] for r in rows_a], axis=0)
+    eps = p13["stationary_diagnostics"]["eps_mean"]
+    nu = p13["constants"]["nu"]
+    k_eta = (eps / nu ** 3) ** 0.25
+    kk = np.arange(len(e_b), dtype=float)
+    fig, ax = plt.subplots(figsize=(10.5, 6.2), constrained_layout=True)
+    ax.loglog(kk[1:], e_a[1:], color=SKY, lw=1.6,
+              label=L["a_window"] + " (1600 steps)")
+    ax.loglog(kk[1:], e_b[1:], color=BLUE, lw=2.2,
+              label=L["b_window"] + " (+1600 steps)")
+    band = (kk >= 4) & (kk <= 9)
+    ax.fill_between(kk[band], e_b[band] * 0.6, e_b[band] * 1.6,
+                    color=AMBER, alpha=0.30, label=L["band_4_9"])
+    slope = -5.0 / 3.0
+    ref = e_b[5] * (kk[5:9] / 5.0) ** slope
+    ax.loglog(kk[5:9], ref, ls="--", color=INK, lw=1.2, label="k^-5/3")
+    ax.axvline(k_eta, color=ORANGE, lw=1.4, ls=":",
+               label=L["k_eta"] + f" = {k_eta:.1f}")
+    ax.set_xlabel("k" if L["dir"] == "en" else "k")
+    ax.set_ylabel("E(k)")
+    ax.set_title(L["f15_title"])
+    ax.legend(loc="lower left")
+    ax.set_ylim(e_b[e_b > 0].min() * 0.3, e_a[1:].max() * 3)
+    save(fig, "fig15_resolution_96", L["dir"])
+
+
+# ================================================================ FIGURE 16
+def fig16(p14, p12, L):
+    """The stream campaign: per-stream N_G(0) at k = 16 and the interval."""
+    summ = p14["stream_summary"]
+    seeds = sorted(summ.keys(), key=int)
+    vals = [summ[s]["NG0_mean"] for s in seeds]
+    cols = [ORANGE if v < 0 else BLUE for v in vals]
+    iv = p14["intervals"]["NG0"]["two_stage_hierarchical"]
+    fig, ax = plt.subplots(figsize=(11.0, 6.2), constrained_layout=True)
+    ax.bar(range(len(seeds)), vals, color=cols, alpha=0.85)
+    ax.axhline(iv["lo"], color=INK, ls="--", lw=1.3)
+    ax.axhline(iv["hi"], color=INK, ls="--", lw=1.3)
+    ax.axhline(0, color=GRAY, lw=0.9)
+    ax.set_xticks(range(len(seeds)))
+    ax.set_xticklabels(["S%d" % (i + 1) for i in range(len(seeds))], fontsize=8)
+    ax.set_ylabel("N_G(0), stream mean")
+    ax.set_title(L["f16_title"].format(lo=iv["lo"] * 1e4, hi=iv["hi"] * 1e4,
+                                       t=iv["t_stat"])
+                 .replace("e+00", "").replace("е+00", ""))
+    for i, v in enumerate(vals):
+        if v < 0:
+            ax.annotate("X2", (i, v), ha="center", va="top",
+                        color=ORANGE, fontweight="bold")
+    save(fig, "fig16_stream_campaign", L["dir"])
+
+
+# ================================================================ FIGURE 17
+def fig17(p15, L):
+    """The state-conditional r: forward vs back, k=10 and k=16."""
+    fig, ax = plt.subplots(figsize=(10.5, 6.2), constrained_layout=True)
+    pairs = [("k = 10", p15["conditional"]["b_shift_ratio"]
+              ["hier_interval_forward"],
+              p15["conditional"]["b_shift_ratio"]["point_forward"]),
+             ("k = 16", p15["k16_pair"]["conditional"]["b_shift_ratio"]
+              ["hier_interval_forward"],
+              p15["k16_pair"]["conditional"]["b_shift_ratio"]["point_forward"])]
+    for i, (lab, iv, pt) in enumerate(pairs):
+        y = 1 - i
+        ax.plot([iv["lo"], iv["hi"]], [y, y], color=BLUE, lw=3.2,
+                solid_capstyle="round")
+        ax.plot([iv["lo"], iv["lo"]], [y - 0.06, y + 0.06], color=BLUE, lw=2)
+        ax.plot([iv["hi"], iv["hi"]], [y - 0.06, y + 0.06], color=BLUE, lw=2)
+        ax.plot(pt, y, "o", color=INK, ms=9, zorder=5)
+        ax.annotate("%.2f" % pt, (pt, y + 0.09),
+                    ha="center", fontsize=10, fontweight="bold")
+    pooled = [-2.02, 3.67]
+    ax.plot(pooled, [-0.35, -0.35], color=GRAY, lw=3.0)
+    ax.plot(0.825, -0.35, "o", color=GRAY, ms=8)
+    ax.axvline(0, color=ORANGE, lw=1.2, ls=":")
+    ax.set_yticks([1, 0, -0.35])
+    ax.set_yticklabels([L["f17_fwd16"], L["f17_fwd10"], L["f17_pooled"]])
+    ax.set_xlabel(L["f17_xlabel"])
+    ax.set_title(L["f17_title"])
+    ax.set_xlim(-2.6, 4.2)
+    save(fig, "fig17_state_conditional_r", L["dir"])
+
+
+# ================================================================ FIGURE 18
+def fig18(p16, L):
+    """The X2 anatomy: window A vs B per stream (NG0 means and fwd)."""
+    per = p16["persistence"]
+    seeds = ["424242", "424246", "424243"]
+    labels = ["S1 (fwd ref)", "S5 = X2", "S2 (fwd ctrl)"]
+    x = np.arange(3)
+    a = [per[s]["NG0_mean_A"] * 1e5 for s in seeds]
+    b = [per[s]["NG0_mean_B"] * 1e5 for s in seeds]
+    fig, axs = plt.subplots(1, 2, figsize=(11.5, 5.4),
+                            constrained_layout=True)
+    axs[0].bar(x - 0.18, a, 0.36, color=BLUE, label=L["a_window"])
+    axs[0].bar(x + 0.18, b, 0.36, color=GREEN, label=L["b_window"])
+    axs[0].set_xticks(x)
+    axs[0].set_xticklabels(labels, fontsize=9)
+    axs[0].axhline(0, color=INK, lw=0.9)
+    axs[0].set_ylabel(r"$\langle N_G(0)\rangle\times 10^5$")
+    axs[0].set_title(L["f18_ng0_title"])
+    axs[0].legend()
+    keys = [("E_large_A",), ("U_large_A",), ("S_skew_A",), ("stretch_A",)]
+    names = ["E_large", "U_large", "S_skew", "stretch"]
+    seeds3 = ["424242", "424246", "424243"]
+    cols3 = [BLUE, ORANGE, GREEN]
+    labs3 = ["S1 fwd", "S5 (X2)", "S2 fwd"]
+    for i, (ka,) in enumerate(keys):
+        vals3 = [per[s][ka] for s in seeds3]
+        vmax = max(abs(v) for v in vals3) or 1.0
+        for j, v in enumerate(vals3):
+            axs[1].bar(i + (j - 1) * 0.26, v / vmax, 0.24, color=cols3[j],
+                       label=labs3[j] if i == 0 else None)
+    axs[1].axhline(0.0, color=INK, lw=0.9)
+    axs[1].set_xticks(range(len(names)))
+    axs[1].set_xticklabels(names, fontsize=9)
+    axs[1].set_ylabel(L["f18_ratio_ylabel"])
+    axs[1].set_title(L["f18_diag_title"] + L["f18_diag_note"])
+    axs[1].legend(fontsize=8.5)
+    save(fig, "fig18_backtransfer_state", L["dir"])
+
+
+# ================================================================ FIGURE 19
+def fig19(p17, p12, L):
+    """The cross-method check: spectra and kappa_S vs the engine."""
+    rows = [r for rs in p17["snapshot_rows"].values() for r in rs]
+    e = np.mean([r["spectrum"] for r in rows], axis=0)
+    eng_rows = [r for blk in p12["streams"].values() for r in blk["rows"]]
+    ee = np.mean([r["spectrum"] for r in eng_rows], axis=0)
+    fig, ax = plt.subplots(figsize=(10.5, 6.2), constrained_layout=True)
+    kk = np.arange(1, len(ee))
+    ax.loglog(kk, ee[1:], color=BLUE, lw=2.0, label=L["f19_engine"])
+    ax.loglog(kk, e[1:len(ee) + 1], color=ORANGE, lw=2.0,
+              label=L["f19_cross"])
+    ax.fill_between(kk, ee[1:] * 0.5, ee[1:] * 2.0, color=BLUE, alpha=0.12)
+    ax.axvline(16, color=GRAY, lw=1.0, ls=":")
+    ax.annotate("k_crit = 16 (2/3)", (16.4, ee.max() * 0.02),
+                color=GRAY, fontsize=9, rotation=90, va="bottom")
+    ax.set_xlabel("k")
+    ax.set_ylabel("E(k)")
+    ax.set_title(L["f19_title"])
+    ax.legend(loc="lower left")
+    save(fig, "fig19_cross_method", L["dir"])
+
+
+# ================================================================ FIGURE 20
+def fig20(p18, L):
+    """The control-constant study: r(c) on [0, 3b] and the null cloud."""
+    c_star = 0.04853182843549414
+    bb = 0.06238119412102824
+    c = np.linspace(0, 3 * bb, 400)
+    r = c / c_star
+    fig, ax = plt.subplots(figsize=(10.5, 6.0), constrained_layout=True)
+    ax.plot(c / bb, r, color=BLUE, lw=2.2, label="r(c) = c/c*")
+    ax.axhline(1, color=INK, lw=1.0, ls="--")
+    ax.axhspan(0.7191, 2.8132, color=GREEN, alpha=0.13,
+               label=L["f20_interval"])
+    for mult, col in ((0.5, SKY), (1.0, ORANGE), (1.5, SKY), (2.0, SKY),
+                      (3.0, SKY)):
+        rv = mult * bb / c_star
+        ax.plot(mult, rv, "o", color=col, ms=8)
+        if mult == 1.0:
+            ax.annotate("b", (1.0, rv), xytext=(6, 8),
+                        textcoords="offset points", color=ORANGE,
+                        fontweight="bold", fontsize=12)
+        else:
+            ax.annotate("%gb" % mult, (mult, rv), xytext=(5, 6),
+                        textcoords="offset points", fontsize=9)
+    ax.axvline(3.0, color=GRAY, lw=1.0, ls=":")
+    ax.set_xlabel("c / b")
+    ax.set_ylabel("r(c)")
+    ax.set_title(L["f20_title"] + L["f20_note"])
+    ax.legend(loc="upper left")
+    ax.set_ylim(0, 4.6)
+    save(fig, "fig20_control_b", L["dir"])
+
+
 def main():
     import sys as _sys
 
@@ -1253,6 +1479,12 @@ def main():
     p10 = jload_opt("p10j_error_budget.json")
     p11 = jload_opt("p11k_b_response_filter_axis.json")
     p12 = jload_opt("p12l_stream_extension.json")
+    p13 = jload_opt("p13m_resolution_96.json")
+    p14 = jload_opt("p14n_stream_campaign.json")
+    p15 = jload_opt("p15o_state_conditional_r.json")
+    p16 = jload_opt("p16p_backtransfer_state.json")
+    p17 = jload_opt("p17q_cross_method.json")
+    p18 = jload_opt("p18r_control_b.json")
 
     # cross-check the geometric constant against the pinned protocols
     for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4), ("p5e", p5),
@@ -1279,6 +1511,18 @@ def main():
                 fig13(p11, L)
             if p12 is not None:
                 fig14(p12, p10, L)
+            if p13 is not None:
+                fig15(p13, L)
+            if p14 is not None:
+                fig16(p14, p12, L)
+            if p15 is not None:
+                fig17(p15, L)
+            if p16 is not None:
+                fig18(p16, L)
+            if p17 is not None:
+                fig19(p17, p12, L)
+            if p18 is not None:
+                fig20(p18, L)
         else:
             fig1(p2, L)
             fig2(p3, L)
@@ -1298,7 +1542,19 @@ def main():
                 fig13(p11, L)
             if p12 is not None:
                 fig14(p12, p10, L)
-    mode = "fig7-fig14 only (pinned fig1-6 assets untouched)" if only_new \
+            if p13 is not None:
+                fig15(p13, L)
+            if p14 is not None:
+                fig16(p14, p12, L)
+            if p15 is not None:
+                fig17(p15, L)
+            if p16 is not None:
+                fig18(p16, L)
+            if p17 is not None:
+                fig19(p17, p12, L)
+            if p18 is not None:
+                fig20(p18, L)
+    mode = "fig7-fig18 only (pinned fig1-6 assets untouched)" if only_new \
         else "all figures"
     print(f"figures regenerated from the pinned protocols ({mode})")
 

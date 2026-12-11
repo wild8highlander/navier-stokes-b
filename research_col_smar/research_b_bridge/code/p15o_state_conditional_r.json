@@ -1,0 +1,315 @@
+{
+ "program": "b-bridge",
+ "title": "Research No. 15 - the state-conditional response ratio and the backscatter census",
+ "date": "2026-12-11",
+ "constants": {
+  "b": 0.06238119412102824
+ },
+ "provenance": {
+  "statistics": "code/10_error_budget.py (machinery unchanged)",
+  "t_quantile": "code/12_stream_extension.py",
+  "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+  "p14n_sha256": "767a1b14be25cadb7b99c8fe7a6d4ec73fe3ea91ff6e69b94217bd7a8b9de1e4"
+ },
+ "gates": {
+  "Z1_pool_reproduction": 1e-12,
+  "Z2_conditional_interval_excludes_zero": true,
+  "Z3_cp_interval_verified": true,
+  "Z4_loo_conditional_sign": true,
+  "Z5_determinism": true
+ },
+ "gate_results": {
+  "Z1_pool_reproduction": true,
+  "Z2_conditional_interval_excludes_zero": true,
+  "Z3_cp_interval_verified": true,
+  "Z4_loo_conditional_sign": true,
+  "Z5_determinism": true
+ },
+ "filed_finding": null,
+ "classification": {
+  "424242": {
+   "NG0_stream_mean": 0.00025823481002956,
+   "state": "forward"
+  },
+  "424243": {
+   "NG0_stream_mean": 0.00029761638541025824,
+   "state": "forward"
+  },
+  "424244": {
+   "NG0_stream_mean": 0.00013030678476031514,
+   "state": "forward"
+  },
+  "424245": {
+   "NG0_stream_mean": 5.010469869783013e-05,
+   "state": "forward"
+  },
+  "424246": {
+   "NG0_stream_mean": -3.666610208838129e-05,
+   "state": "back"
+  },
+  "424247": {
+   "NG0_stream_mean": 0.00023993185578106554,
+   "state": "forward"
+  },
+  "424248": {
+   "NG0_stream_mean": 0.00018744053047429314,
+   "state": "forward"
+  },
+  "424249": {
+   "NG0_stream_mean": 0.00026514832928174265,
+   "state": "forward"
+  },
+  "424250": {
+   "NG0_stream_mean": 0.00011363225152333092,
+   "state": "forward"
+  },
+  "424251": {
+   "NG0_stream_mean": 0.00035855055177289903,
+   "state": "forward"
+  }
+ },
+ "conditional": {
+  "NG0": {
+   "point_forward": 0.00021121846641458832,
+   "hier_interval_forward": {
+    "lo": 0.00013542871629803168,
+    "hi": 0.00028700821653114496,
+    "width": 0.00015157950023311328,
+    "se": 3.2866268086655665e-05,
+    "t_crit": 2.306004135204165,
+    "df": 8,
+    "t_stat": 6.4266032838802,
+    "excludes_zero": true
+   },
+   "excludes_zero": true,
+   "hier_interval_back": null
+  },
+  "N1": {
+   "point_forward": 0.004352163790724027,
+   "hier_interval_forward": {
+    "lo": 0.004134700636381367,
+    "hi": 0.0045696269450666875,
+    "width": 0.0004349263086853202,
+    "se": 9.430302011293086e-05,
+    "t_crit": 2.306004135204165,
+    "df": 8,
+    "t_stat": 46.150842099353476,
+    "excludes_zero": true
+   },
+   "excludes_zero": true,
+   "hier_interval_back": null
+  },
+  "b_shift_ratio": {
+   "point_forward": 1.7661643942105942,
+   "hier_interval_forward": {
+    "lo": 0.7191067266352775,
+    "hi": 2.813222061785911,
+    "width": 2.0941153351506334,
+    "se": 0.4540571508917152,
+    "t_crit": 2.306004135204165,
+    "df": 8,
+    "t_stat": 3.8897402909348604,
+    "excludes_zero": true
+   },
+   "excludes_zero": true,
+   "hier_interval_back": null
+  },
+  "kappa_filt": {
+   "point_forward": 1.1419426774124928,
+   "hier_interval_forward": {
+    "lo": 1.1377557034492571,
+    "hi": 1.1461296513757284,
+    "width": 0.008373947926471488,
+    "se": 0.0018156836318357448,
+    "t_crit": 2.306004135204165,
+    "df": 8,
+    "t_stat": 628.9326275734132,
+    "excludes_zero": true
+   },
+   "excludes_zero": true,
+   "hier_interval_back": null
+  },
+  "eps": {
+   "point_forward": 0.005564955136694478,
+   "hier_interval_forward": {
+    "lo": 0.005455115734182264,
+    "hi": 0.005674794539206691,
+    "width": 0.00021967880502442603,
+    "se": 4.763191914332289e-05,
+    "t_crit": 2.306004135204165,
+    "df": 8,
+    "t_stat": 116.83247781702242,
+    "excludes_zero": true
+   },
+   "excludes_zero": true,
+   "hier_interval_back": null
+  }
+ },
+ "census": {
+  "k": 10,
+  "k_back": 1,
+  "p_hat": 0.1,
+  "cp_interval": [
+   0.0025285785444617804,
+   0.4450161170281952
+  ],
+  "cp_rel_dev_vs_pinned": 1.1102230246251565e-16
+ },
+ "data_selected_constant": {
+  "c_star": 0.04853182843549414,
+  "b_pinned": 0.06238119412102824,
+  "ratio_c_star_over_b": 0.777988127981898,
+  "note": "the forward-class data imply the Germano-insertion constant c* = N_G(0)/N^(1); the pinned b is data-compatible iff r = b*N^(1)/N_G(0) contains 1 - see the conditional block and No.18"
+ },
+ "sampling_plan": {
+  "k16": {
+   "projected_halfwidth_NG0": 6.4796189136309e-05,
+   "closure_threshold": 6.4796189136309e-05,
+   "expected_backscatter_draws": 1.6
+  },
+  "k30": {
+   "projected_halfwidth_NG0": 4.540627238855328e-05,
+   "closure_threshold": 4.540627238855328e-05,
+   "expected_backscatter_draws": 3.0
+  },
+  "k50": {
+   "projected_halfwidth_NG0": 3.45584032031297e-05,
+   "closure_threshold": 3.45584032031297e-05,
+   "expected_backscatter_draws": 5.0
+  }
+ },
+ "k16_pair": {
+  "conditional": {
+   "NG0": {
+    "point_forward": 0.00024068110929350656,
+    "hier_interval_forward": {
+     "lo": 0.0001783781720670836,
+     "hi": 0.0003029840465199295,
+     "width": 0.00012460587445284593,
+     "se": 2.904854714801862e-05,
+     "t_crit": 2.1447866879178017,
+     "df": 14,
+     "t_stat": 8.285478377527848,
+     "excludes_zero": true
+    },
+    "excludes_zero": true,
+    "hier_interval_back": null
+   },
+   "N1": {
+    "point_forward": 0.004296568607026264,
+    "hier_interval_forward": {
+     "lo": 0.004127860936285169,
+     "hi": 0.004465276277767359,
+     "width": 0.0003374153414821909,
+     "se": 7.865941713060517e-05,
+     "t_crit": 2.1447866879178017,
+     "df": 14,
+     "t_stat": 54.622431283622305,
+     "excludes_zero": true
+    },
+    "excludes_zero": true,
+    "hier_interval_back": null
+   },
+   "b_shift_ratio": {
+    "point_forward": 1.5025834915218783,
+    "hier_interval_forward": {
+     "lo": 0.8709956925010467,
+     "hi": 2.13417129054271,
+     "width": 1.2631755980416632,
+     "se": 0.2944758108481122,
+     "t_crit": 2.1447866879178017,
+     "df": 14,
+     "t_stat": 5.102570181212258,
+     "excludes_zero": true
+    },
+    "excludes_zero": true,
+    "hier_interval_back": null
+   },
+   "kappa_filt": {
+    "point_forward": 1.1418854006034356,
+    "hier_interval_forward": {
+     "lo": 1.1395191684322978,
+     "hi": 1.1442516327745733,
+     "width": 0.004732464342275405,
+     "se": 0.0011032482551609289,
+     "t_crit": 2.1447866879178017,
+     "df": 14,
+     "t_stat": 1035.0212613178987,
+     "excludes_zero": true
+    },
+    "excludes_zero": true,
+    "hier_interval_back": null
+   },
+   "eps": {
+    "point_forward": 0.005543389935594761,
+    "hier_interval_forward": {
+     "lo": 0.005470726461358532,
+     "hi": 0.00561605340983099,
+     "width": 0.00014532694847245854,
+     "se": 3.387911471362791e-05,
+     "t_crit": 2.1447866879178017,
+     "df": 14,
+     "t_stat": 163.62263248174327,
+     "excludes_zero": true
+    },
+    "excludes_zero": true,
+    "hier_interval_back": null
+   }
+  },
+  "census": {
+   "k": 16,
+   "k_back": 1,
+   "p_hat": 0.0625,
+   "cp_interval": [
+    0.0015811117227658863,
+    0.30232073843453156
+   ],
+   "cp_rel_dev_vs_pinned": 4.440892098500626e-16
+  }
+ },
+ "loo_forward": {
+  "424242": {
+   "point": 1.8491244354472245,
+   "excludes_zero": true
+  },
+  "424243": {
+   "point": 1.8720570955953348,
+   "excludes_zero": true
+  },
+  "424244": {
+   "point": 1.7308524957576426,
+   "excludes_zero": true
+  },
+  "424245": {
+   "point": 1.345935676799467,
+   "excludes_zero": true
+  },
+  "424247": {
+   "point": 1.828918385240696,
+   "excludes_zero": true
+  },
+  "424248": {
+   "point": 1.8255327603327762,
+   "excludes_zero": true
+  },
+  "424249": {
+   "point": 1.8548426940313583,
+   "excludes_zero": true
+  },
+  "424250": {
+   "point": 1.696550647271329,
+   "excludes_zero": true
+  },
+  "424251": {
+   "point": 1.8916653574195206,
+   "excludes_zero": true
+  }
+ },
+ "all_pass": true,
+ "integrity": {
+  "sha256_of_code": "52dd9f5d8afee340845f52ae49fc4401cabbcc4b47ecb3476911e4dfdc8f46f2",
+  "inputs": {
+   "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4"
+  }
+ }
+}

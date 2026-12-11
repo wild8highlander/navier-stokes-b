@@ -1,5 +1,24 @@
 # P5B-PLAN_96.md — the 96³ resolution plan for the b-bridge program
 
+> **Status: EXECUTED (2026-12-11) as Research No. 13 —
+> `p13m_resolution_96.json`, figure `fig15_resolution_96` (a naming
+> deviation from the planned `fig14_resolution_96`, recorded in the
+> protocol: fig14 is taken by No.12's ci_closure). Outcome: **W2+W3
+> PASS** (k_max/k_eta = 4.34 from the run's own eps; the forward base
+> N_G(0) > 0 on 24/24 snapshots at ~4.8x lower energy) and **W1/W4/W5
+> FILED** with a structural diagnosis the plan did not anticipate: the
+> protocol's energy budget is **decay-dominated** (dE/dt = -2.0x
+> eps_viscous on the fresh probe, -3.7x on the pinned-window
+> regression; the injection ceiling dt^2*P/2 ~ 2e-4 per time unit is
+> two orders below the loss), so the eps-carryover assumption of §1 is
+> refuted by the run and the band k in [4, 9] sits at k*eta = 0.36-0.81
+> (dissipation-straddled) at ANY grid size. The escape of section 5
+> moved to ROADMAP **R7: a forced-stationary protocol variant** (new
+> pre-registered design; P_INJECT raised to balance the measured loss).
+> The original plan text below is preserved unchanged for the record.**
+>
+> --- (original plan, pre-registered 2026-12-11) ---
+>
 > **Status:** plan (pre-registered design, not yet executed). Designated
 > escape of `docs/ROADMAP.md` R1, built on the measured ladder of
 > Research No. 9 and the interval machinery of No. 10/No. 12.

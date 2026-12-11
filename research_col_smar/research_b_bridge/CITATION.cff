@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research module, please cite the parent repository and this module."
+title: "research_b_bridge — the phase-coherence b-bridge research track (v4)"
+authors:
+  - family-names: "wild8highlander"
+    orcid: "https://orcid.org/0009-0008-3081-0263"
+version: "4.0.0"
+date-released: "2026-12-11"
+license: "IPL-RP-1.0"
+repository-code: "https://github.com/wild8highlander/navier-stokes-b"
+keywords:
+  - turbulence
+  - Smagorinsky
+  - Kolmogorov
+  - phase coherence
+  - Germano identity
+  - DNS
+abstract: "The executable b-bridge research track: eighteen pinned studies (No.1-18) from the moment-closure audit to the resolved-cascade verdict, with the claims ledger re-deriving every printed number from the pinned protocols."

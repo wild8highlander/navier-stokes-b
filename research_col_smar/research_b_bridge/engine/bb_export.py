@@ -63,6 +63,34 @@ FIGURE_CAPTIONS = {
     "fig13_b_response_axis": (
         "The b-response of Route B along the filter-width axis",
         "b-отклик Route B по оси ширины фильтра"),
+    "fig15_resolution_96": (
+        "The resolved 96^3 cascade: the P5b plan executed (W2/W3 pass, "
+        "W1/W4 filed with the decay diagnosis)",
+        "Разрешённый каскад 96^3: план P5b исполнен (W2/W3 пройдены, "
+        "W1/W4 подшиты с диагнозом распада)"),
+    "fig16_stream_campaign": (
+        "The forcing-stream campaign at k = 16: the N_G(0) interval "
+        "closes tighter",
+        "Кампания потоков возбуждения при k = 16: интервал N_G(0) "
+        "закрывается уже"),
+    "fig17_state_conditional_r": (
+        "The state-conditional response ratio: the forward class "
+        "excludes zero",
+        "Условное по состоянию отношение отклика: форвард-класс "
+        "исключает ноль"),
+    "fig18_backtransfer_state": (
+        "The X2 anatomy: the backscatter state is a transient",
+        "Анатомия X2: состояние обратного переноса - переходный "
+        "процесс"),
+    "fig19_cross_method": (
+        "The cross-method check: the sign claim survives an independent "
+        "solver",
+        "Кросс-методная проверка: вывод о знаке переживает независимый "
+        "решатель"),
+    "fig20_control_b": (
+        "The control-constant study: is the pinned b selected by the "
+        "data?",
+        "Контрольные константы: выделена ли закреплённая b данными?"),
     "gif1_dns_vorticity": (
         "Animated: the DNS vorticity evolution along the pinned trajectory",
         "Анимация: эволюция завихренности DNS вдоль закреплённой траектории"),
@@ -271,6 +299,82 @@ def highlights_for(key: str, proto: dict) -> list[dict]:
             {"label": "cluster/naive width ratio",
              "value": iv["NG0"]["cluster_over_naive_width"],
              "note": "the honest interval is ~5x wider"},
+        ]
+    elif key == "p13m_resolution_96":
+        sd = proto.get("stationary_diagnostics", {})
+        cc = proto.get("coherence_channel", {})
+        eb = proto.get("energy_budget_diagnosis", {})
+        out = [
+            {"label": "k_max/k_eta (Nyquist)", "value": sd.get("kmax_over_keta_nyquist"),
+             "note": "the resolution corner is reached (W2)"},
+            {"label": "k_max/k_eta (dealias)", "value": sd.get("kmax_over_keta_dealias"),
+             "note": "the 2/3-limited resolution"},
+            {"label": "N_G(0) forward fraction", "value": cc.get("NG0_positive_fraction"),
+             "note": "the forward base survives 24/24 at lower energy (W3)"},
+            {"label": "dE/dt over eps_viscous (probe)",
+             "value": (eb.get("probe_48") or {}).get("ratio_dE_dt_over_eps"),
+             "note": "the decay-dominated budget (the filed W1 diagnosis)"},
+        ]
+    elif key == "p14n_stream_campaign":
+        iv = proto.get("intervals", {}).get("NG0", {})
+        out = [
+            {"label": "N_G(0) pooled (k = 16)", "value": iv.get("point"),
+             "note": "six fresh forward streams S11-S16"},
+            {"label": "hierarchical lo", "value": (iv.get("two_stage_hierarchical") or {}).get("lo"),
+             "note": "the closed interval"},
+            {"label": "hierarchical hi", "value": (iv.get("two_stage_hierarchical") or {}).get("hi"),
+             "note": "t = 5.66 at df = 15"},
+            {"label": "forward fraction of streams",
+             "value": (proto.get("backscatter_census") or {}).get("forward_fraction_of_streams"),
+             "note": "15/16 (one backscatter draw in the whole pool)"},
+        ]
+    elif key == "p15o_state_conditional_r":
+        cond = proto.get("conditional", {}).get("b_shift_ratio", {})
+        k16 = (proto.get("k16_pair") or {}).get("conditional", {}).get("b_shift_ratio", {})
+        out = [
+            {"label": "forward-class r (k = 10)", "value": cond.get("point_forward"),
+             "note": "the state-conditional grouping"},
+            {"label": "forward-class r (k = 16)", "value": k16.get("point_forward"),
+             "note": "the campaign pair"},
+            {"label": "c* = N_G(0)/N^(1)", "value": (proto.get("data_selected_constant") or {}).get("c_star"),
+             "note": "the b-free data-selected constant"},
+            {"label": "backscatter fraction p-hat", "value": (proto.get("census") or {}).get("p_hat"),
+             "note": "the exact CP interval in the protocol"},
+        ]
+    elif key == "p16p_backtransfer_state":
+        per = proto.get("persistence", {})
+        s5 = per.get("424246", {})
+        out = [
+            {"label": "S5 forward fraction, window A", "value": s5.get("fwd_fraction_A"),
+             "note": "the filed X2 state"},
+            {"label": "S5 forward fraction, window B", "value": s5.get("fwd_fraction_B"),
+             "note": "after +1600 steps: the state returns forward"},
+            {"label": "S5 NG0 mean, window A", "value": s5.get("NG0_mean_A"),
+             "note": "the backscatter sign"},
+            {"label": "S5 NG0 mean, window B", "value": s5.get("NG0_mean_B"),
+             "note": "the transient verdict"},
+        ]
+    elif key == "p17q_cross_method":
+        cm = proto.get("cross_method", {})
+        out = [
+            {"label": "cross-method forward fraction", "value": cm.get("forward_fraction"),
+             "note": "the sign claim survives an independent solver"},
+            {"label": "cross-method N_G(0)", "value": cm.get("NG0_mean"),
+             "note": "RK4 + rotation form + full-complex FFT"},
+            {"label": "cross-method kappa_S", "value": cm.get("kappa_filt_mean"),
+             "note": "vs the engine 1.1418 (the filed magnitude note)"},
+            {"label": "cross-method Re_lambda", "value": cm.get("re_lambda_mean"),
+             "note": "entangled with the decay stage"},
+        ]
+    elif key == "p18r_control_b":
+        sp = proto.get("selection_percentile", {})
+        out = [
+            {"label": "r(b) = b/c*", "value": (proto.get("response_grid") or {}).get("r_at_b"),
+             "note": "inside the conditional interval"},
+            {"label": "selection percentile", "value": sp.get("value"),
+             "note": "uniform controls on [0, 3b] fitting at least as well"},
+            {"label": "c* / b", "value": (proto.get("b_free_ratio") or {}).get("c_star_forward"),
+             "note": "the data-implied constant"},
         ]
     elif key == "p11k_b_response_filter_axis":
         for s in proto.get("summary", []):

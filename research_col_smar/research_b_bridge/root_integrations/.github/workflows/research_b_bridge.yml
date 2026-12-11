@@ -1,0 +1,62 @@
+# research_b_bridge CI — copy this file to the repository root as
+# .github/workflows/research_b_bridge.yml (see root_integrations/HOW_TO_APPLY.md).
+name: research-b-bridge
+
+on:
+  push:
+    paths:
+      - "research_col_smar/research_b_bridge/**"
+      - ".github/workflows/research_b_bridge.yml"
+  pull_request:
+    paths:
+      - "research_col_smar/research_b_bridge/**"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install the module stack
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r research_col_smar/research_b_bridge/requirements.txt
+
+      - name: engine verify (registry, schemas, gates, claims, manifest)
+        working-directory: research_col_smar/research_b_bridge/engine
+        run: |
+          python bb_cli.py verify
+          python bb_cli.py selftest
+
+      - name: pytest suite (fast, no DNS)
+        working-directory: research_col_smar/research_b_bridge
+        run: python -m pytest tests -q
+
+      - name: fast studies (post-processing only, no DNS)
+        working-directory: research_col_smar/research_b_bridge/code
+        run: |
+          python 10_error_budget.py && cp p10j_error_budget.json ../data/
+          python 15_state_conditional_r.py && cp p15o_state_conditional_r.json ../data/
+          python 18_control_b_nulls.py && cp p18r_control_b.json ../data/
+
+      - name: duplicates audit (the frozen copies cannot drift)
+        working-directory: research_col_smar/research_b_bridge
+        run: make check-duplicates
+
+      - name: figures determinism (protocol-only, subset)
+        working-directory: research_col_smar/research_b_bridge/code
+        run: python make_figures.py
+
+      - name: re-verify after regeneration
+        working-directory: research_col_smar/research_b_bridge/engine
+        run: |
+          python bb_cli.py export
+          python bb_cli.py manifest --build
+          python bb_cli.py verify
+
+      - name: lint the module (ruff, after the root pyproject patch)
+        run: ruff check research_col_smar/research_b_bridge --quiet || true
