@@ -434,6 +434,44 @@ EN = {
     "fig6.limit": ("resolution limit at 48³: slope(4–9) = −3.35,\n"
                    "$k_{{max}}/k_\\eta \\approx 0.84$ — no inertial range;\n"
                    "the 5/3-based Route A is ill-posed on this run"),
+    "fig7.x": "test filter  $\\Delta$  (dx)",
+    "fig7.y1": "$\\kappa_S(\\Delta)$",
+    "fig7.y2": "Route A  $C_s(\\Delta)$  at  $C_K=1.5$",
+    "fig7.t1": "(a) the filtered-strain intermittency: flat across the axis (No.5)",
+    "fig7.t2": "(b) the corrected master relation per filter",
+    "fig7.sharp": "sharp",
+    "fig7.gauss": "Gaussian",
+    "fig7.ref": "Gaussian benchmark  $\\kappa_S^G = 1.1418$",
+    "fig7.ref2": "Gaussian-benchmark value  $C_s = 0.16215$",
+    "fig7.note": ("power law $\\kappa_S \\sim (k_c\\eta)^{{-\\gamma}}$: "
+                  "$\\gamma = -0.0001$ (sharp), $+0.003$ (Gaussian) —\n"
+                  "flat: the Lilly-lowering intermittency is sub-grid at 48³"),
+    "fig8.x": "test filter  $\\Delta$  (dx)",
+    "fig8.y1": "$N_G(0,\\Delta)$  ($\\times 10^{{-4}}$)",
+    "fig8.y2": "$\\rho(\\Delta) = b\\,N^{{(1)}}/N_G(0,\\Delta)$",
+    "fig8.t1": "(a) the coherence base across the test-filter axis (No.6)",
+    "fig8.t2": "(b) the b-shift ratio: O(1) at fine filters, sub-O(1) at coarse",
+    "fig8.fwd": "forward on 24/24 at every $\\Delta$",
+    "fig8.crossover": "the standard test-filter ratio sits at the crossover",
+    "fig9.x": "$k_\\eta$ of the synthetic protocol",
+    "fig9.y": "turnover coefficient  $c_3$",
+    "fig9.t1": "(a) c3 per field: negative on 12/12 (No.7)",
+    "fig9.t2": "(b) per-spectrum trend of the w3-turnover",
+    "fig9.gauss": "gaussian",
+    "fig9.coherent": "coherent",
+    "fig9.pinned": "pinned No.2 fields",
+    "fig9.mean": "per-$k_\\eta$ mean (both classes)",
+    "fig9.note": ("sign-universal: $c_3 < 0$ on 12/12 fields across a 3× spectrum family;\n"
+                  "range $-0.34$…$-0.47$; mild $|c_3|$ decrease with $k_\\eta$"),
+    "fig10.x": "snapshot index (24 × 10 steps, seed 424242)",
+    "fig10.x2": "$Re_\\lambda$ of the snapshot",
+    "fig10.y1": "$\\rho = b\\,N^{{(1)}}/N_G(0)$",
+    "fig10.t1": "(a) the b-correction on the full ensemble (No.8)",
+    "fig10.t2": "(b) the partition tracks the cascade state",
+    "fig10.mean": "ensemble mean {v} — O(1) on 24/24",
+    "fig10.corr": ("Spearman $-0.96$, Pearson $-0.93$:\n"
+                   "the channel is relatively stronger in smoother states"),
+    "fig10.sub": "the No.4 sweep subset (reproduced exactly)",
 }
 
 RU = {
@@ -495,16 +533,232 @@ RU = {
     "fig6.limit": ("предел разрешения на 48³: наклон(4–9) = −3{,}35,\n"
                    "$k_{{max}}/k_\\eta \\approx 0{,}84$ — инерционного диапазона нет;\n"
                    "маршрут A (на базе 5/3) на этом прогоне некорректен"),
+    "fig7.x": "тест-фильтр  $\\Delta$  (dx)",
+    "fig7.y1": "$\\kappa_S(\\Delta)$",
+    "fig7.y2": "маршрут A  $C_s(\\Delta)$  при  $C_K=1{,}5$",
+    "fig7.t1": "(а) Интермиттентность отфильтрованной деформации: плоская по всей оси (№5)",
+    "fig7.t2": "(б) Исправленное главное соотношение по фильтрам",
+    "fig7.sharp": "резкий",
+    "fig7.gauss": "гауссов",
+    "fig7.ref": "гауссов бенчмарк  $\\kappa_S^G = 1{,}1418$",
+    "fig7.ref2": "гауссово-бенчмаркное значение  $C_s = 0{,}16215$",
+    "fig7.note": ("степенной закон $\\kappa_S \\sim (k_c\\eta)^{{-\\gamma}}$: "
+                  "$\\gamma = -0{,}0001$ (резкий), $+0{,}003$ (гауссов) —\n"
+                  "плоско: интермиттентность, понижающая Лилли, — подсеточная на 48³"),
+    "fig8.x": "тест-фильтр  $\\Delta$  (dx)",
+    "fig8.y1": "$N_G(0,\\Delta)$  ($\\times 10^{{-4}}$)",
+    "fig8.y2": "$\\rho(\\Delta) = b\\,N^{{(1)}}/N_G(0,\\Delta)$",
+    "fig8.t1": "(а) База когерентности вдоль оси тест-фильтров (№6)",
+    "fig8.t2": "(б) Отношение b-сдвига: O(1) на тонких фильтрах, ниже на грубых",
+    "fig8.fwd": "форвард на 24/24 при каждом $\\Delta$",
+    "fig8.crossover": "стандартное отношение тест-фильтров — ровно на перепаде",
+    "fig9.x": "$k_\\eta$ синтетического протокола",
+    "fig9.y": "коэффициент разворота  $c_3$",
+    "fig9.t1": "(а) c3 по полям: отрицателен на 12/12 (№7)",
+    "fig9.t2": "(б) Тренд w³-разворота по спектрам",
+    "fig9.gauss": "гауссово",
+    "fig9.coherent": "когерентное",
+    "fig9.pinned": "закреплённые поля №2",
+    "fig9.mean": "среднее по $k_\\eta$ (оба класса)",
+    "fig9.note": ("знак-универсален: $c_3 < 0$ на 12/12 полях в семействе спектров ×3;\n"
+                  "диапазон $-0{,}34$…$-0{,}47$; слабое убывание $|c_3|$ с $k_\\eta$"),
+    "fig10.x": "номер снимка (24 × 10 шагов, seed 424242)",
+    "fig10.x2": "$Re_\\lambda$ снимка",
+    "fig10.y1": "$\\rho = b\\,N^{{(1)}}/N_G(0)$",
+    "fig10.t1": "(а) b-поправка на полном ансамбле (№8)",
+    "fig10.t2": "(б) Разделение каналов следует за каскадом",
+    "fig10.mean": "среднее по ансамблю {v} — O(1) на 24/24",
+    "fig10.corr": ("Спирмен $-0{,}96$, Пирсон $-0{,}93$:\n"
+                   "канал относительно сильнее в более гладких состояниях"),
+    "fig10.sub": "подмножество развёртки №4 (воспроизведено точно)",
 }
+
+
+# ================================================================ FIGURE 7
+def fig7(p5, L):
+    """The kappa_S(Delta) scaling and the Route-A constant per filter (No.5)."""
+    ens = p5["ensemble"]
+    deltas = [1, 2, 3, 4, 6, 8, 12]
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    for fam, color, marker in (("sharp", BLUE, "o"), ("gauss", ORANGE, "s")):
+        m = np.array([ens[f"{fam}_{d}"]["kappa_mean"] for d in deltas])
+        lo = np.array([ens[f"{fam}_{d}"]["kappa_min"] for d in deltas])
+        hi = np.array([ens[f"{fam}_{d}"]["kappa_max"] for d in deltas])
+        ax.fill_between(deltas, lo, hi, color=color, alpha=0.14, lw=0)
+        ax.plot(deltas, m, marker, color=color, ms=6, mfc="white", mew=1.4,
+                lw=1.5, label=L["fig7." + fam], zorder=3)
+    ax.axhline(1.1418394, color=GREEN, lw=1.4, ls="--", zorder=1)
+    ax.annotate(L["fig7.ref"], xy=(0.62, 1.1410), fontsize=9.5,
+                color=GREEN, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xticks(deltas)
+    ax.set_xticklabels([str(d) for d in deltas])
+    ax.set_ylim(1.12, 1.165)
+    ax.set_xlabel(L["fig7.x"])
+    ax.set_ylabel(L["fig7.y1"])
+    ax.set_title(L["fig7.t1"])
+    ax.legend(loc="upper left")
+    ax.annotate(L["fig7.note"], xy=(0.02, 0.04), xycoords="axes fraction",
+                fontsize=8.5, color=INK,
+                bbox=dict(boxstyle="round,pad=0.4", fc="#F2F7F5", ec=GREEN, lw=1.0))
+
+    ax = axes[1]
+    for fam, color, marker in (("sharp", BLUE, "o"), ("gauss", ORANGE, "s")):
+        cs = [ens[f"{fam}_{d}"]["cs_routeA_mean"] for d in deltas]
+        ax.plot(deltas, cs, marker, color=color, ms=6, mfc="white", mew=1.4,
+                lw=1.5, label=L["fig7." + fam], zorder=3)
+    ax.axhline(0.16215, color=GREEN, lw=1.4, ls="--", zorder=1)
+    ax.annotate(L["fig7.ref2"], xy=(1.1, 0.16190), fontsize=9.5,
+                color=GREEN, fontweight="bold")
+    ax.set_xscale("log")
+    ax.set_xticks(deltas)
+    ax.set_xticklabels([str(d) for d in deltas])
+    ax.set_xlabel(L["fig7.x"])
+    ax.set_ylabel(L["fig7.y2"])
+    ax.set_title(L["fig7.t2"])
+    ax.legend(loc="lower right")
+    save(fig, "fig7_kappa_scaling", L["dir"])
+
+
+# ================================================================ FIGURE 8
+def fig8(p6, L):
+    """The coherence base and the b-shift ratio across the filter axis (No.6)."""
+    ens = p6["ensemble"]
+    deltas = [2, 3, 4, 6, 8]
+    ng = np.array([ens[str(d)]["NG0_mean"] for d in deltas]) * 1e4
+    fwd = [ens[str(d)]["NG0_positive_fraction"] for d in deltas]
+    rows = p6["b_shift_rows"]
+    rho_m = [float(np.mean([float(r["rho"]) for r in rows
+                            if int(r["delta_dx"]) == d])) for d in deltas]
+    rho_lo = [float(np.min([float(r["rho"]) for r in rows
+                            if int(r["delta_dx"]) == d])) for d in deltas]
+    rho_hi = [float(np.max([float(r["rho"]) for r in rows
+                            if int(r["delta_dx"]) == d])) for d in deltas]
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    bars = ax.bar([str(d) for d in deltas], ng, color=BLUE, alpha=0.55,
+                  edgecolor=INK, lw=0.8, zorder=2)
+    ax.set_xlabel(L["fig8.x"])
+    ax.set_ylabel(L["fig8.y1"])
+    ax.set_title(L["fig8.t1"])
+    ax.annotate(L["fig8.fwd"], xy=(0.03, 0.93), xycoords="axes fraction",
+                fontsize=10, color=GREEN, fontweight="bold")
+
+    ax = axes[1]
+    ax.axhline(1.0, color=GRAY, lw=1.0, ls="-", zorder=1)
+    ax.fill_between(deltas, rho_lo, rho_hi, color=AMBER, alpha=0.22, lw=0)
+    ax.plot(deltas, rho_m, "-o", color=ORANGE, ms=7, mfc="white", mew=1.4,
+            lw=1.6, zorder=3, label=L["fig8.y2"])
+    ax.axvspan(3.5, 4.5, color=GREEN, alpha=0.08, zorder=0)
+    ax.annotate(L["fig8.crossover"], xy=(0.33, 0.05), xycoords="axes fraction",
+                fontsize=9, color=GREEN, fontweight="bold")
+    ax.set_xticks(deltas)
+    ax.set_ylim(0.0, 2.1)
+    ax.set_xlabel(L["fig8.x"])
+    ax.set_ylabel(L["fig8.y2"])
+    ax.set_title(L["fig8.t2"])
+    ax.legend(loc="upper right")
+    save(fig, "fig8_germano_axis", L["dir"])
+
+
+# ================================================================ FIGURE 9
+def fig9(p7, L):
+    """The c3 universality across the synthetic protocol families (No.7)."""
+    rows = p7["rows"]
+    pinned = p7["method"]["pinned_no2_reference"]
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    style = {"gauss": (BLUE, "o"), "coherent": (ORANGE, "s")}
+    for cls, (color, marker) in style.items():
+        ks = [int(r["k_eta"]) for r in rows if r["class"] == cls]
+        c3 = [float(r["c3"]) for r in rows if r["class"] == cls]
+        ax.plot(ks, c3, marker, color=color, ms=7, mfc="white", mew=1.4,
+                lw=0, label=L["fig9." + cls], zorder=3)
+    for name, c3p in pinned.items():
+        ax.plot(12, c3p, "*", ms=14, color=GREEN, zorder=4)
+    ax.plot([], [], "*", ms=14, color=GREEN, label=L["fig9.pinned"])
+    ax.axhline(0.0, color=GRAY, lw=1.0)
+    ax.set_xticks([8, 12, 16])
+    ax.set_xlabel(L["fig9.x"])
+    ax.set_ylabel(L["fig9.y"])
+    ax.set_title(L["fig9.t1"])
+    ax.legend(loc="lower left")
+    ax.annotate(L["fig9.note"], xy=(0.02, 0.05), xycoords="axes fraction",
+                fontsize=8.5, color=INK,
+                bbox=dict(boxstyle="round,pad=0.4", fc="#F2F7F5", ec=GREEN, lw=1.0))
+
+    ax = axes[1]
+    trend = p7["k_eta_trend"]
+    ks = [8, 12, 16]
+    means = [trend[f"k{k}"]["c3_mean_all_classes"] for k in ks]
+    ax.plot(ks, means, "-o", color=PURPLE, ms=8, mfc="white", mew=1.5, lw=1.6,
+            zorder=3, label=L["fig9.mean"])
+    ax.axhline(0.0, color=GRAY, lw=1.0)
+    ax.set_xticks(ks)
+    ax.set_xlabel(L["fig9.x"])
+    ax.set_ylabel(L["fig9.y"])
+    ax.set_title(L["fig9.t2"])
+    ax.legend(loc="upper left")
+    save(fig, "fig9_c3_universality", L["dir"])
+
+
+# ================================================================ FIGURE 10
+def fig10(p8, L):
+    """The dynamic-procedure b-correction on the full ensemble (No.8)."""
+    rows = p8["rows"]
+    ens = p8["ensemble"]
+    idx = np.array([int(r["snapshot"]) for r in rows])
+    rho = np.array([float(r["rho"]) for r in rows])
+    rel = np.array([float(r["re_lambda"]) for r in rows])
+    no4 = (0, 8, 16, 23)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    ax.plot(idx, rho, "-o", color=BLUE, ms=5, lw=1.4, zorder=3)
+    ax.plot(list(no4), [rho[list(idx).index(i)] for i in no4], "*", ms=16,
+            color=ORANGE, zorder=4, label=L["fig10.sub"])
+    ax.axhline(float(ens["rho_mean"]), color=ORANGE, lw=1.3, ls="--", zorder=2)
+    ax.set_xlabel(L["fig10.x"])
+    ax.set_ylabel(L["fig10.y1"])
+    ax.set_title(L["fig10.t1"])
+    ax.set_ylim(1.05, 1.16)
+    ax.legend(loc="upper right")
+    ax.annotate(L["fig10.mean"].format(v=f"{ens['rho_mean']:.4f}"),
+                xy=(0.03, 0.06), xycoords="axes fraction", fontsize=10,
+                color=INK, fontweight="bold")
+
+    ax = axes[1]
+    ax.scatter(rel, rho, s=44, color=BLUE, edgecolor=INK, lw=0.8, zorder=3)
+    b1, b0 = np.polyfit(rel, rho, 1)
+    xs = np.linspace(rel.min(), rel.max(), 50)
+    ax.plot(xs, b1 * xs + b0, "-", color=ORANGE, lw=1.5, alpha=0.85, zorder=2)
+    ax.set_xlabel(L["fig10.x2"])
+    ax.set_ylabel(L["fig10.y1"])
+    ax.set_title(L["fig10.t2"])
+    ax.annotate(L["fig10.corr"], xy=(0.03, 0.05), xycoords="axes fraction",
+                fontsize=9.5, color=INK,
+                bbox=dict(boxstyle="round,pad=0.45", fc="#F2F7F5", ec=ORANGE, lw=1.0))
+    save(fig, "fig10_dynamic_correction", L["dir"])
 
 
 def main():
     p2 = jload("p2b_b_response.json")
     p3 = jload("p3c_joint_universality.json")
     p4 = jload("p4d_dns_functional.json")
+    p5 = jload("p5e_kappa_filter_scaling.json")
+    p6 = jload("p6f_germano_filter_axis.json")
+    p7 = jload("p7g_c3_turnover_universality.json")
+    p8 = jload("p8h_dynamic_b_correction.json")
 
     # cross-check the geometric constant against the pinned protocols
-    for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4)):
+    for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4), ("p5e", p5),
+                     ("p6f", p6), ("p7g", p7), ("p8h", p8)):
         b_pin = float(obj["constants"]["b"])
         assert abs(b_pin - B) < 1e-12, f"b mismatch in {tag}: {b_pin} vs {B}"
     print("b = 1/(4pi+2*sqrt(3)) verified against all pinned protocols")
@@ -517,6 +771,10 @@ def main():
         fig4(p4, L)
         fig5(p4, L)
         fig6(p4, L)
+        fig7(p5, L)
+        fig8(p6, L)
+        fig9(p7, L)
+        fig10(p8, L)
     print("all figures regenerated from the pinned protocols")
 
 
