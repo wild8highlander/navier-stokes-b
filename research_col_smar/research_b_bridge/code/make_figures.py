@@ -8,8 +8,8 @@ Inputs (read-only, the pinned JSON protocols of Research No.1–4):
     ../data/p4d_dns_functional.json
 
 Outputs:
-    ../assets/fig1..fig6  (.png @200 dpi + .svg)   English labels
-    ../assets/ru/fig1..fig6 (.png @200 dpi + .svg) Russian labels
+    ../assets/fig1..fig11  (.png @300 dpi + .svg)   English labels
+    ../assets/ru/fig1..fig11 (.png @300 dpi + .svg) Russian labels
 
 NumPy + Matplotlib only; no network, no tuning: every plotted number is read
 from the pinned protocols, exactly as they were committed.
@@ -39,24 +39,31 @@ GRAY   = "#6E7781"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 11,
-    "axes.titlesize": 12,
+    "font.size": 11.5,
+    "axes.titlesize": 13,
     "axes.titleweight": "bold",
-    "axes.labelsize": 11,
+    "axes.titlepad": 10,
+    "axes.labelsize": 11.5,
     "axes.edgecolor": INK,
-    "axes.linewidth": 0.8,
+    "axes.linewidth": 1.0,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
     "axes.grid": True,
-    "grid.color": "#D5DBDB",
-    "grid.linewidth": 0.6,
-    "grid.alpha": 0.6,
+    "grid.color": "#CBD5D8",
+    "grid.linewidth": 0.7,
+    "grid.alpha": 0.55,
+    "grid.linestyle": (0, (3, 3)),
     "legend.frameon": True,
-    "legend.framealpha": 0.92,
-    "legend.edgecolor": "#B9C2C6",
-    "legend.fontsize": 9.5,
+    "legend.framealpha": 0.94,
+    "legend.edgecolor": "#AEBCC1",
+    "legend.fontsize": 10,
+    "legend.borderpad": 0.6,
     "xtick.color": INK,
     "ytick.color": INK,
+    "xtick.major.size": 4,
+    "ytick.major.size": 4,
     "axes.unicode_minus": False,
-    "savefig.dpi": 200,
+    "savefig.dpi": 300,
 })
 
 B = 0.06238119412102824  # 1/(4*pi + 2*sqrt(3)); cross-checked against the JSONs
@@ -83,7 +90,7 @@ def bcol(rows, key):
 def save(fig, stem, lang_dir):
     out_dir = ASSETS if lang_dir is None else ASSETS / lang_dir
     out_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_dir / f"{stem}.png", dpi=200)
+    fig.savefig(out_dir / f"{stem}.png", dpi=300)
     fig.savefig(out_dir / f"{stem}.svg")
     plt.close(fig)
     print(f"  wrote {out_dir / stem}.png/.svg")
@@ -434,6 +441,63 @@ EN = {
     "fig6.limit": ("resolution limit at 48³: slope(4–9) = −3.35,\n"
                    "$k_{{max}}/k_\\eta \\approx 0.84$ — no inertial range;\n"
                    "the 5/3-based Route A is ill-posed on this run"),
+    "fig7.x": "test filter width  $\\Delta/dx$",
+    "fig7.y1": "$C_s$",
+    "fig7.y2": "$C_K$ implied by the pair",
+    "fig7.l1": {"sharp": "Route B, sharp filter (range: 24 snaps)",
+                "gaussian": "Route B, Gaussian filter (range: 24 snaps)"},
+    "fig7.l2": "Route A prior (mean {v:.4f})",
+    "fig7.l3": "$C_K$ prior = 1.5",
+    "fig7.t1": "(a) Route B grows with the filter width; Route A stays put",
+    "fig7.t2": "(b) the consistency gap closes monotonically with $\\Delta$",
+    "fig8.x": "snapshot index (24 × 10 steps, seed 424242)",
+    "fig8.x2": "polarization amplitude  $s=\\sin\\theta$",
+    "fig8.y1": "$C_{{dyn}}^2(0)$   ($\\times 10^{{-6}}$)",
+    "fig8.y2": "$C_{{dyn}}^2(s)-C_{{dyn}}^2(0)$   ($\\times 10^{{-6}}$)",
+    "fig8.t1": "(a) the dynamic constant: backscatter detection on 21/24",
+    "fig8.t2": "(b) the b-response is linear and O(10) the base (T-6B)",
+    "fig8.l1": "measured $C_{{dyn}}^2(s)-C_{{dyn}}^2(0)$ (4 snapshots)",
+    "fig8.l2": "insertion theorem $dC\\cdot s$, $dC = {v}$",
+    "fig8.mean": "ensemble mean {v} (×10$^{{-6}}$)",
+    "fig8.back": "raw unclamped convention: $C_{{dyn}}^2(0)<0$ on {n}/24 ({p}%) —\nthe fixed closure over-dissipates at this resolution",
+    "fig8.note": ("insertion-exact to $1.1\\times10^{{-7}}$ (probe window);\n"
+                  "even channel $\\leq 0.3\\%$ of the odd channel at $s=b$"),
+    "fig9.l1": {"gauss": "gaussian realizations (8)",
+                "coherent": "coherent realizations (8)"},
+    "fig9.l2": "pinned No.3 fields (4)",
+    "fig9.band": "pre-registered band [0.15, 0.30]",
+    "fig9.mean": "ensemble mean {v}%",
+    "fig9.c3": "pooled $c_3$ = {v}",
+    "fig9.y1": "$C_s^{{inj}}/C_{{s,A}}$   (%)",
+    "fig9.y2": "$c_3$ — w³-turnover coefficient",
+    "fig9.t1": "(a) the manufactured constant across 16 realizations",
+    "fig9.t2": "(b) the w³-turnover coefficient across 16 realizations",
+    "fig10.x": "snapshot index (24 x 10 steps per stream)",
+    "fig10.x2": "forcing stream (seed)",
+    "fig10.y1": "$N_G(0)$   ($\\times 10^{{-4}}$)",
+    "fig10.y2": "$b\\,N^{{(1)}}/N_G(0)$   |   $Re_\\lambda/200$",
+    "fig10.t1": "(a) the forward base across four forcing streams",
+    "fig10.t2": "(b) the b-shift and Reynolds number per stream",
+    "fig10.l1": "stream {v}",
+    "fig10.l2": "$b\\,N^{{(1)}}/N_G(0)$ per stream",
+    "fig10.l3": "$Re_\\lambda/200$ per stream",
+    "fig10.mean": "pooled mean {v}",
+    "fig10.pool": "pooled {v}",
+    "fig10.note": ("stream 0 = the canonical seed 424242, bitwise-reproduced;\n"
+                   "forward on every snapshot of every stream"),
+    "fig11.x": "viscosity $\\nu$",
+    "fig11.y1": "$Re_\\lambda$",
+    "fig11.y2": "$k_{{max}}/k_\\eta$",
+    "fig11.y3": "free band slope (k = 4-9)",
+    "fig11.y4": "$N_G(0)$   ($\\times 10^{{-4}}$)",
+    "fig11.l1": "$Re_\\lambda$",
+    "fig11.l2": "$k_{{max}}/k_\\eta$",
+    "fig11.l3": "band slope",
+    "fig11.l4": "$N_G(0)$",
+    "fig11.resolved": "resolved: $k_{{max}}/k_\\eta = 1$",
+    "fig11.k41": "Kolmogorov $-5/3$",
+    "fig11.t1": "(a) the trade-off: resolution up, Reynolds down",
+    "fig11.t2": "(b) the spectrum and the coherence base along the ladder",
 }
 
 RU = {
@@ -495,29 +559,372 @@ RU = {
     "fig6.limit": ("предел разрешения на 48³: наклон(4–9) = −3{,}35,\n"
                    "$k_{{max}}/k_\\eta \\approx 0{,}84$ — инерционного диапазона нет;\n"
                    "маршрут A (на базе 5/3) на этом прогоне некорректен"),
+    "fig7.x": "ширина тест-фильтра  $\\Delta/dx$",
+    "fig7.y1": "$C_s$",
+    "fig7.y2": "$C_K$, вытекающий из пары",
+    "fig7.l1": {"sharp": "маршрут B, резкий фильтр (разброс: 24 снимка)",
+                "gaussian": "маршрут B, гауссов фильтр (разброс: 24 снимка)"},
+    "fig7.l2": "при́ор маршрута A (среднее {v:.4f})",
+    "fig7.l3": "$C_K$ при́ор = 1.5",
+    "fig7.t1": "(а) Маршрут B растёт с шириной фильтра; маршрут A стоит на месте",
+    "fig7.t2": "(б) Зазор согласованности закрывается монотонно с $\\Delta$",
+    "fig8.x": "номер снимка (24 × 10 шагов, seed 424242)",
+    "fig8.x2": "амплитуда поляризации  $s=\\sin\\theta$",
+    "fig8.y1": "$C_{{dyn}}^2(0)$   ($\\times 10^{{-6}}$)",
+    "fig8.y2": "$C_{{dyn}}^2(s)-C_{{dyn}}^2(0)$   ($\\times 10^{{-6}}$)",
+    "fig8.t1": "(а) Динамическая константа: обнаружение backscatter на 21/24",
+    "fig8.t2": "(б) b-отклик линеен и на O(10) больше базы (T-6B)",
+    "fig8.l1": "измерено $C_{{dyn}}^2(s)-C_{{dyn}}^2(0)$ (4 снимка)",
+    "fig8.l2": "теорема вставки $dC\\cdot s$, $dC = {v}$",
+    "fig8.mean": "среднее по ансамблю {v} (×10$^{{-6}}$)",
+    "fig8.back": "сырая конвенция без отсечения: $C_{{dyn}}^2(0)<0$ на {n}/24 ({p}%) —\nфиксированное замыкание пере-диссипирует на этом разрешении",
+    "fig8.note": ("вставка точна до $1{,}1\\times10^{{-7}}$ (пробное окно);\n"
+                  "чётный канал $\\leq 0{,}3\\%$ нечётного при $s=b$"),
+    "fig9.l1": {"gauss": "гауссовы реализации (8)",
+                "coherent": "когерентные реализации (8)"},
+    "fig9.l2": "закреплённые поля №3 (4)",
+    "fig9.band": "пре-зарегистрированная полоса [0.15, 0.30]",
+    "fig9.mean": "среднее по ансамблю {v}%",
+    "fig9.c3": "пул $c_3$ = {v}",
+    "fig9.y1": "$C_s^{{inj}}/C_{{s,A}}$   (%)",
+    "fig9.y2": "$c_3$ — коэффициент w³-разворота",
+    "fig9.t1": "(а) Изготовленная константа на 16 реализациях",
+    "fig9.t2": "(б) Коэффициент w³-разворота на 16 реализациях",
+    "fig10.x": "номер снимка (24 × 10 шагов на поток)",
+    "fig10.x2": "поток принуждения (seed)",
+    "fig10.y1": "$N_G(0)$   ($\\times 10^{{-4}}$)",
+    "fig10.y2": "$b\\,N^{{(1)}}/N_G(0)$   |   $Re_\\lambda/200$",
+    "fig10.t1": "(а) Форвардная база на четырех потоках принуждения",
+    "fig10.t2": "(б) b-сдвиг и число Рейнольдса по потокам",
+    "fig10.l1": "поток {v}",
+    "fig10.l2": "$b\\,N^{{(1)}}/N_G(0)$ по потокам",
+    "fig10.l3": "$Re_\\lambda/200$ по потокам",
+    "fig10.mean": "пул {v}",
+    "fig10.pool": "пул {v}",
+    "fig10.note": ("поток 0 = канонический seed 424242, бит-в-бит воспроизведён;\n"
+                   "форвард на каждом снимке каждого потока"),
+    "fig11.x": "вязкость $\\nu$",
+    "fig11.y1": "$Re_\\lambda$",
+    "fig11.y2": "$k_{{max}}/k_\\eta$",
+    "fig11.y3": "свободный наклон полосы (k = 4-9)",
+    "fig11.y4": "$N_G(0)$   ($\\times 10^{{-4}}$)",
+    "fig11.l1": "$Re_\\lambda$",
+    "fig11.l2": "$k_{{max}}/k_\\eta$",
+    "fig11.l3": "наклон полосы",
+    "fig11.l4": "$N_G(0)$",
+    "fig11.resolved": "разрешено: $k_{{max}}/k_\\eta = 1$",
+    "fig11.k41": "Колмогоров $-5/3$",
+    "fig11.t1": "(а) Развива: разрешение вверх, Рейнольдс вниз",
+    "fig11.t2": "(б) Спектр и база когерентности вдоль лестницы",
 }
 
 
+# ================================================================ FIGURE 7
+def fig7(p5, L):
+    """Filter-width scaling of the two routes on the DNS (Research No.5)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    style = {"sharp": (BLUE, "o"), "gaussian": (ORANGE, "s")}
+    for fam, (color, marker) in style.items():
+        sel = sorted([s for s in p5["summary"] if s["filter"] == fam],
+                     key=lambda s: s["delta_over_dx"])
+        d = np.array([s["delta_over_dx"] for s in sel])
+        csb = np.array([s["csB_mean"] for s in sel])
+        lo = np.array([s["csB_min"] for s in sel])
+        hi = np.array([s["csB_max"] for s in sel])
+        ax.plot(d, csb, marker, color=color, ms=7, mfc="white", mew=1.4,
+                label=L["fig7.l1"][fam], zorder=3)
+        ax.fill_between(d, lo, hi, color=color, alpha=0.15, lw=0)
+    csa = np.mean([s["csA_mean"] for s in p5["summary"]
+                   if s["filter"] == "sharp"])
+    ax.axhline(csa, color=GRAY, lw=1.2, ls="--", zorder=1)
+    ax.annotate(L["fig7.l2"].format(v=csa), xy=(4.0, csa), color=GRAY,
+                fontsize=9, va="bottom", ha="center")
+    ax.set_xlabel(L["fig7.x"])
+    ax.set_ylabel(L["fig7.y1"])
+    ax.set_title(L["fig7.t1"])
+    ax.set_xticks([1, 2, 3, 4, 6])
+    ax.legend(loc="upper left")
+
+    ax = axes[1]
+    for fam, (color, marker) in style.items():
+        sel = sorted([s for s in p5["summary"] if s["filter"] == fam],
+                     key=lambda s: s["delta_over_dx"])
+        d = np.array([s["delta_over_dx"] for s in sel])
+        cki = np.array([s["ck_implied_mean"] for s in sel])
+        ax.semilogy(d, cki, marker, color=color, ms=7, mfc="white", mew=1.4,
+                    label=L["fig7.l1"][fam], zorder=3)
+    ax.axhline(1.5, color=GREEN, lw=1.4, ls="--", zorder=1)
+    ax.annotate(L["fig7.l3"], xy=(4.0, 1.5), color=GREEN, fontsize=9.5,
+                fontweight="bold", va="bottom", ha="center")
+    ax.set_xlabel(L["fig7.x"])
+    ax.set_ylabel(L["fig7.y2"])
+    ax.set_title(L["fig7.t2"])
+    ax.set_xticks([1, 2, 3, 4, 6])
+    ax.legend(loc="upper right")
+    save(fig, "fig7_filter_scaling", L["dir"])
+
+
+# ================================================================ FIGURE 8
+def fig8(p6, L):
+    """The b-response of the dynamic Germano-Lilly procedure (No.6)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    rows = sorted(p6["ensemble"]["rows"], key=lambda r: r["snapshot"])
+    snaps = np.array([r["snapshot"] for r in rows])
+    cs2 = np.array([r["cs2_dyn"] for r in rows]) * 1e6
+    colors = [ORANGE if v < 0 else BLUE for v in cs2]
+    ax.bar(snaps, cs2, color=colors, width=0.7, zorder=3)
+    m = p6["ensemble"]["cs2_dyn_mean"] * 1e6
+    ax.axhline(m, color=INK, lw=1.2, ls="--", zorder=4)
+    ax.annotate(L["fig8.mean"].format(v=f"{m:+.2f}"),
+                xy=(0.975, 0.40), xycoords="axes fraction",
+                color=INK, fontsize=9, ha="right", va="top", zorder=5,
+                bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none",
+                          alpha=0.85))
+    ax.axhline(0.0, color=GRAY, lw=0.8)
+    ax.set_xlabel(L["fig8.x"])
+    ax.set_ylabel(L["fig8.y1"])
+    ax.set_title(L["fig8.t1"])
+    ax.annotate(L["fig8.back"].format(n=21, p=87.5),
+                xy=(0.03, 0.06), xycoords="axes fraction", fontsize=9.5,
+                color=INK,
+                bbox=dict(boxstyle="round,pad=0.45", fc="#F2F7F5", ec=GREEN,
+                          lw=1.0))
+
+    ax = axes[1]
+    for i, sw in enumerate(p6["sweeps"]):
+        rows = sorted(sw["rows"], key=lambda r: r["s"])
+        ss = np.array([r["s"] for r in rows])
+        c2 = np.array([r["cs2_dyn"] for r in rows]) * 1e6
+        c0 = sw["cs2_dyn0"] * 1e6
+        ax.plot(ss, c2 - c0, "o", color=BLUE, ms=5, mfc="white", mew=1.2,
+                zorder=3, label=L["fig8.l1"] if i == 0 else None)
+    dC = float(np.mean([sw["dC_pred"] * 1e6 for sw in p6["sweeps"]]))
+    xs = np.linspace(-0.19, 0.19, 50)
+    ax.plot(xs, dC * xs, "-", color=ORANGE, lw=1.6, zorder=2,
+            label=L["fig8.l2"].format(v=f"{dC:.1f}"))
+    ax.axhline(0.0, color=GRAY, lw=0.8)
+    ax.axvline(0.0, color=GRAY, lw=0.8)
+    ax.set_xlabel(L["fig8.x2"])
+    ax.set_ylabel(L["fig8.y2"])
+    ax.set_title(L["fig8.t2"])
+    ax.legend(loc="upper left")
+    ax.annotate(L["fig8.note"],
+                xy=(0.03, 0.06), xycoords="axes fraction", fontsize=9.5,
+                color=INK,
+                bbox=dict(boxstyle="round,pad=0.45", fc="#F2F7F5", ec=GREEN,
+                          lw=1.0))
+    save(fig, "fig8_dynamic_b_procedure", L["dir"])
+
+
+# ================================================================ FIGURE 9
+def fig9(p7, p3, L):
+    """Ensemble robustness: the manufactured constant and the w3-turnover
+    coefficient across 16 realizations (No.7)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    xs, ys = [], []
+    for tag, r in sorted(p7["realizations"].items()):
+        fam = "gauss" if tag.startswith("gauss") else "coherent"
+        xs.append(fam)
+        ys.append(r["verdict"]["cs_inj_fraction"] * 100.0)
+    for fam, color, marker in (("gauss", BLUE, "o"), ("coherent", ORANGE, "s")):
+        vals = [y for x, y in zip(xs, ys) if x == fam]
+        ax.scatter([fam] * len(vals), vals, marker=marker, s=52,
+                   facecolor="white", edgecolor=color, linewidths=1.4,
+                   zorder=3, label=L["fig9.l1"][fam])
+    lo, hi = 15.0, 30.0
+    ax.axhspan(lo, hi, color=GREEN, alpha=0.12, zorder=1)
+    ax.axhline(float(np.mean(ys)), color=INK, lw=1.2, ls="--", zorder=2)
+    ax.annotate(L["fig9.mean"].format(v=f"{np.mean(ys):.1f}"),
+                xy=(1.28, np.mean(ys) + 0.35), color=INK, fontsize=9,
+                ha="right")
+    ax.annotate(L["fig9.band"], xy=(0.5, hi - 0.7), color=GREEN,
+                fontsize=9.5, fontweight="bold", ha="center")
+    pinned = [p3["fields"][t]["J4"]["cs_inj_fraction_of_routeA"] * 100.0
+              for t in ("gauss_r0", "gauss_r1", "coherent_r0", "coherent_r1")]
+    ax.scatter(["gauss"] * 2 + ["coherent"] * 2, pinned, marker="D", s=46,
+               color=PURPLE, zorder=4, label=L["fig9.l2"])
+    ax.set_ylabel(L["fig9.y1"])
+    ax.set_title(L["fig9.t1"])
+    ax.set_ylim(12, 32)
+    ax.legend(loc="upper right")
+
+    ax = axes[1]
+    for fam, color, marker in (("gauss", BLUE, "o"), ("coherent", ORANGE, "s")):
+        vals = [r["fits"]["c3_mid"]
+                for t, r in sorted(p7["realizations"].items())
+                if t.startswith(fam)]
+        ax.scatter([fam] * len(vals), vals, marker=marker, s=52,
+                   facecolor="white", edgecolor=color, linewidths=1.4,
+                   zorder=3, label=L["fig9.l1"][fam])
+    allc3 = [r["fits"]["c3_mid"] for r in p7["realizations"].values()]
+    m3, s3 = float(np.mean(allc3)), float(np.std(allc3))
+    ax.axhline(m3, color=INK, lw=1.2, ls="--", zorder=2)
+    ax.axhspan(m3 - s3, m3 + s3, color=AMBER, alpha=0.25, zorder=1)
+    ax.annotate(L["fig9.c3"].format(v=f"{m3:.3f} ± {s3:.3f}"),
+                xy=(1.28, m3 + 0.012), color=INK, fontsize=9, ha="right")
+    ax.axhline(0.0, color=GRAY, lw=0.8)
+    ax.set_ylabel(L["fig9.y2"])
+    ax.set_title(L["fig9.t2"])
+    ax.set_ylim(-0.62, -0.18)
+    ax.legend(loc="lower left")
+    save(fig, "fig9_ensemble_robustness", L["dir"])
+
+
+# ================================================================ FIGURE 10
+def fig10(p8, L):
+    """The between-run ensemble: four forcing streams (Research No.8)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+
+    ax = axes[0]
+    palette = [BLUE, ORANGE, PURPLE, AMBER]
+    for i, (seed, stream) in enumerate(sorted(p8["streams"].items(),
+                                              key=lambda kv: int(kv[0]))):
+        rows = sorted(stream["rows"], key=lambda r: r["snapshot"])
+        snaps = [r["snapshot"] for r in rows]
+        ng = [r["NG0"] * 1e4 for r in rows]
+        ax.plot(snaps, ng, "o-", color=palette[i % 4], ms=4, lw=1.1,
+                mfc="white", mew=1.1, label=L["fig10.l1"].format(v=seed),
+                zorder=3)
+    m = p8["population"]["NG0_pooled_mean"] * 1e4
+    ax.axhline(m, color=INK, lw=1.2, ls="--", zorder=4)
+    ax.annotate(L["fig10.mean"].format(v=f"{m:.2f}"), xy=(23, m),
+                xytext=(-8, 6), textcoords="offset points", color=INK,
+                fontsize=9, ha="right")
+    ax.set_xlabel(L["fig10.x"])
+    ax.set_ylabel(L["fig10.y1"])
+    ax.set_title(L["fig10.t1"])
+    ax.legend(loc="upper right", fontsize=8.5)
+    ax.annotate(L["fig10.note"],
+                xy=(0.03, 0.06), xycoords="axes fraction", fontsize=9.5,
+                color=INK,
+                bbox=dict(boxstyle="round,pad=0.45", fc="#F2F7F5", ec=GREEN,
+                          lw=1.0))
+
+    ax = axes[1]
+    seeds = sorted(p8["stream_summary"].keys(), key=int)
+    bs = [p8["stream_summary"][s]["b_shift_over_NG0_mean"] for s in seeds]
+    re = [p8["stream_summary"][s]["re_lambda_mean"] for s in seeds]
+    xx = np.arange(len(seeds))
+    ax.bar(xx - 0.18, bs, width=0.36, color=BLUE, zorder=3,
+           label=L["fig10.l2"])
+    ax.bar(xx + 0.18, [r / 200.0 for r in re], width=0.36, color=ORANGE,
+           zorder=3, label=L["fig10.l3"])
+    pm = p8["population"]["b_shift_over_NG0_pooled_mean"]
+    ps = p8["population"]["b_shift_over_NG0_pooled_std"]
+    ax.axhline(pm, color=INK, lw=1.2, ls="--", zorder=4)
+    ax.annotate(L["fig10.pool"].format(v=f"{pm:.3f} ± {ps:.3f}"),
+                xy=(0.97, pm + 0.015), xycoords=("axes fraction", "data"),
+                color=INK, fontsize=9, ha="right")
+    ax.set_xticks(xx)
+    ax.set_xticklabels(seeds, fontsize=8.5)
+    ax.set_xlabel(L["fig10.x2"])
+    ax.set_ylabel(L["fig10.y2"])
+    ax.set_title(L["fig10.t2"])
+    ax.legend(loc="upper left")
+    save(fig, "fig10_multistream", L["dir"])
+
+
+# ================================================================ FIGURE 11
+def fig11(p9, L):
+    """The viscosity ladder: resolution vs Reynolds trade-off (No.9)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.0), constrained_layout=True)
+    rungs = p9["rungs"]
+    nu = [r["summary"]["nu"] for r in rungs]
+
+    ax = axes[0]
+    re = [r["summary"]["re_lambda_mean"] for r in rungs]
+    res = [r["summary"]["k_max_over_k_eta_mean"] for r in rungs]
+    ax.semilogx(nu, re, "o-", color=BLUE, ms=7, mfc="white", mew=1.4,
+                lw=1.4, label=L["fig11.l1"], zorder=3)
+    ax.set_xlabel(L["fig11.x"])
+    ax.set_ylabel(L["fig11.y1"], color=BLUE)
+    ax.tick_params(axis="y", labelcolor=BLUE)
+    ax2 = ax.twinx()
+    ax2.semilogx(nu, res, "s-", color=ORANGE, ms=7, mfc="white", mew=1.4,
+                 lw=1.4, label=L["fig11.l2"], zorder=3)
+    ax2.axhline(1.0, color=GREEN, lw=1.2, ls="--", zorder=2)
+    ax2.annotate(L["fig11.resolved"], xy=(nu[-1], 1.0), color=GREEN,
+                 fontsize=9.5, fontweight="bold", ha="right", va="bottom")
+    ax2.set_ylabel(L["fig11.y2"], color=ORANGE)
+    ax2.tick_params(axis="y", labelcolor=ORANGE)
+    ax.set_title(L["fig11.t1"])
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="center left", fontsize=9)
+
+    ax = axes[1]
+    slope = [r["summary"]["slope_free"] for r in rungs]
+    ng = [r["summary"]["NG0_mean"] * 1e4 for r in rungs]
+    ax.semilogx(nu, slope, "o-", color=BLUE, ms=7, mfc="white", mew=1.4,
+                lw=1.4, label=L["fig11.l3"], zorder=3)
+    ax.axhline(-5.0 / 3.0, color=GREEN, lw=1.2, ls="--", zorder=2)
+    ax.annotate(L["fig11.k41"], xy=(nu[0], -5.0 / 3.0), color=GREEN,
+                fontsize=9.5, fontweight="bold", va="bottom")
+    ax.set_xlabel(L["fig11.x"])
+    ax.set_ylabel(L["fig11.y3"], color=BLUE)
+    ax.tick_params(axis="y", labelcolor=BLUE)
+    ax2 = ax.twinx()
+    ax2.semilogx(nu, ng, "s-", color=ORANGE, ms=7, mfc="white", mew=1.4,
+                 lw=1.4, label=L["fig11.l4"], zorder=3)
+    ax2.set_ylabel(L["fig11.y4"], color=ORANGE)
+    ax2.tick_params(axis="y", labelcolor=ORANGE)
+    ax.set_title(L["fig11.t2"])
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="center right", fontsize=9)
+    save(fig, "fig11_viscosity_ladder", L["dir"])
+
+
 def main():
+    import sys as _sys
+
+    only_new = "--all" not in _sys.argv[1:]
+
     p2 = jload("p2b_b_response.json")
     p3 = jload("p3c_joint_universality.json")
     p4 = jload("p4d_dns_functional.json")
+    p5 = jload("p5e_filter_scaling.json")
+    p6 = jload("p6f_dynamic_b_procedure.json")
+    p7 = jload("p7g_ensemble_robustness.json")
+    p8 = jload("p8h_multistream.json")
+    p9 = jload("p9i_viscosity_ladder.json")
 
     # cross-check the geometric constant against the pinned protocols
-    for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4)):
+    for tag, obj in (("p2b", p2), ("p3c", p3), ("p4d", p4), ("p5e", p5),
+                     ("p6f", p6), ("p7g", p7), ("p8h", p8), ("p9i", p9)):
         b_pin = float(obj["constants"]["b"])
         assert abs(b_pin - B) < 1e-12, f"b mismatch in {tag}: {b_pin} vs {B}"
     print("b = 1/(4pi+2*sqrt(3)) verified against all pinned protocols")
 
     for L in (EN, RU):
         print(f"figures ({L['dir'] or 'en'}):")
-        fig1(p2, L)
-        fig2(p3, L)
-        fig3(p3, p4, L)
-        fig4(p4, L)
-        fig5(p4, L)
-        fig6(p4, L)
-    print("all figures regenerated from the pinned protocols")
+        if only_new:
+            fig7(p5, L)
+            fig8(p6, L)
+            fig9(p7, p3, L)
+            fig10(p8, L)
+            fig11(p9, L)
+        else:
+            fig1(p2, L)
+            fig2(p3, L)
+            fig3(p3, p4, L)
+            fig4(p4, L)
+            fig5(p4, L)
+            fig6(p4, L)
+            fig7(p5, L)
+            fig8(p6, L)
+            fig9(p7, p3, L)
+            fig10(p8, L)
+            fig11(p9, L)
+    mode = "fig7-fig11 only (pinned fig1-6 assets untouched)" if only_new \
+        else "all figures"
+    print(f"figures regenerated from the pinned protocols ({mode})")
 
 
 if __name__ == "__main__":

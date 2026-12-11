@@ -35,7 +35,7 @@
     "mc_rel_err": 1.9015814429115243e-05
   },
   "integrity": {
-    "sha256_of_code": "c4d90bc295f2073989ca3c5164c43179beefd5e9e316539dfd92215e4d182d6d"
+    "sha256_of_code": "e4c03884683117a815e83d038558b408660c472edf8a3d77b1fbb40e0cad04ec"
   },
   "measured_on_pinned_tensors": {
     "dns_caveat": "Taylor-Green at t=6 is still coherent and anisotropic (<Sxy^2>/<Sxx^2> = 0.20), so kappa_S^DNS mixes intermittency with anisotropy; it is a demonstration that the kappa_S machinery works on real fields, not a universal value",

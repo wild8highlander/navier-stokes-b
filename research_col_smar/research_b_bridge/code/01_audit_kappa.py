@@ -15,8 +15,11 @@ Conventions are those of research_col_smar (README section 12):
   * eps_sgs = (C_s Delta)^2 <|Sbar|^3>  (exact algebra, single factor 2
     absorbed by |Sbar|^2 = 2 S_ij S_ij).
 
-Placement: research_col_smar/analytical_derivation/01_audit_kappa.py
-Run from the repository root.
+Placement: any of research_b_bridge/code/, research_col_smar/code/python/,
+research_col_smar/analytical_derivation/ — the master-track results
+directory holding the pinned P5C tensor dumps is located by an upward
+search (see locate_results_dir), or point B_BRIDGE_RESULTS at it.
+Run from anywhere.
 """
 from __future__ import annotations
 
@@ -86,10 +89,36 @@ def kappa_s_from_tensors(t: np.ndarray) -> dict:
     }
 
 
+def locate_results_dir() -> str:
+    """Locate the master-track results directory holding the pinned P5C
+    tensor dumps, independently of the script's placement.
+
+    Supported placements (search walks upward from this file):
+      * research_b_bridge/code/           (this module's code folder)
+      * research_col_smar/code/python/    (the master-track copy)
+      * research_col_smar/analytical_derivation/  (docstring placement)
+    The first ancestor directory containing
+    results/p5c_tensors_{dns,gauss}.f64 wins.
+    """
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(10):
+        cand = os.path.join(d, "results")
+        if (os.path.isfile(os.path.join(cand, "p5c_tensors_dns.f64"))
+                and os.path.isfile(os.path.join(cand, "p5c_tensors_gauss.f64"))):
+            return cand
+        parent = os.path.dirname(d)
+        if parent == d:
+            break
+        d = parent
+    raise FileNotFoundError(
+        "p5c_tensors_{dns,gauss}.f64 not found in any ancestor results/ "
+        "directory; produce them by the P5c ensemble run of "
+        "research_col_smar/code/python/ or point B_BRIDGE_RESULTS at them")
+
+
 def main() -> int:
-    here = os.path.dirname(os.path.abspath(__file__))
-    root = os.path.dirname(os.path.dirname(here))
-    results = os.path.join(root, "research_col_smar", "results")
+    env = os.environ.get("B_BRIDGE_RESULTS")
+    results = env if env and os.path.isdir(env) else locate_results_dir()
     tensors_dns = os.path.join(results, "p5c_tensors_dns.f64")
     tensors_gau = os.path.join(results, "p5c_tensors_gauss.f64")
 

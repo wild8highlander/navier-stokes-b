@@ -460,3 +460,49 @@ same integrity pattern as `p1a_kappa_audit.json`). Reference output of the
 Conventions (inherited, pinned in the protocol JSON): kinetic `E(k)`,
 `|S̄| = √(2 S:S)`, sharp test filter Δ = 4dx, `N_G = −⟨L_ij S̄_ij⟩` (Leonard
 form of P3), zero-Nyquist derivative convention, ε-regularized ω̂.
+
+---
+
+## 7. v2 extension (2026-12-11): the insertion calculus beyond the original four objects
+
+The response calculus of §3 was derived for four objects: the Germano
+numerator, κ_S moments, the triad density and the shell spectrum. Three
+v2 developments extend its reach — all verified, none altering the pinned
+numbers above.
+
+### 7.1 The second filter level (Research No. 6)
+
+The dynamic Germano-Lilly procedure consumes two more kernels — the
+wide-narrow Leonard tensor L at the test filter 2Δ and the Smagorinsky
+kernel M = 2(2Δ)²(widehat(|S̄|S̄) − 4|S_test|S_test). Both are bilinear/
+trilinear filtered statistics, i.e. exactly the kernel class §3 handles.
+The insertion rule produces their O(s) coefficients term by term
+(`L⁽¹⁾, M⁽¹⁾` — exact kernel formulas in `06_dynamic_b_procedure.md`
+§2), and the ratio structure of the dynamic constant gives the closed
+linear response `dC = (A₁D − AD₁)/D²`. Verified on DNS fields to
+**1.1·10⁻⁷** (probe window) and 3.6·10⁻⁴ over the ±b family (the s⁵
+truncation floor). The unified functional therefore drives **every
+kernel of the Smagorinsky stack** — static numerator, triad carrier,
+κ_S moments, spectrum, dynamic L and M — through the single insertion
+`u → u + s·(ω̂×u⊥)`.
+
+### 7.2 The even s²-channel as an ensemble distribution (Research No. 7)
+
+The even-channel caveat of §3.1/§4.3 (reproduced at 25–65 % on the four
+protocol fields) is now a measured distribution: over 8 fresh gaussian
+realizations the measured/predicted ratio spreads over [0.10, 2.59] with
+median 0.66 (`07_ensemble_robustness.md` §3.3) — a realization-level
+scatter of the kind the caveat anticipated, while the channel's
+*subdominance* is ensemble-solid (median |c₂/c₁| = 0.033, max 0.141).
+No gate anywhere in the program rests on the even channel; the
+distribution is the honest bookkeeping.
+
+### 7.3 Ensemble universals of the odd channel (Research No. 7)
+
+The odd channel — the one §3 derived exactly — gains population form
+over 16 fresh realizations (seed 20261211): the probe linearity holds to
+≤ 3·10⁻⁸ on every realization; the manufactured constant concentrates at
+`c_s^{inj}/C_s,A = 0.208 ± 0.011` (16/16 inside the pre-registered band);
+the w³-turnover coefficient is `c₃ = −0.432 ± 0.030` with the same sign
+on all 16 — the selection-rule structure of §2 is thus a property of the
+protocol *class*, not of four draws.

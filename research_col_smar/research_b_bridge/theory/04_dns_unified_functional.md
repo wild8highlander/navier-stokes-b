@@ -270,3 +270,55 @@ filter Δ = 4dx, Leonard-form `N_G`, zero-Nyquist derivatives,
 ε-regularized ω̂) applied to the committed P4 protocol (rfft half-grid DNS,
 2/3-dealiased, white-in-time solenoidal forcing, `P_INJECT = 0.1`,
 `FCUT = 2.5`).
+
+---
+
+## 9. v2 extension (2026-12-11): the measurement program around the DNS ensemble
+
+The four designated follow-ups of §7 are now executed — all on the same
+pinned trajectory, which Research No. 5 reproduces **bitwise** against
+the §1.1 ensemble (gate G1: max abs diff = 0.0 against the committed
+protocol).
+
+### 9.1 The filter-width axis, measured (Research No. 5)
+
+§7.3 named the Δ-dependence of N_G(0) and κ_S(Δ) the next measurement
+axis. No. 5 sweeps ten filter configurations (Δ/dx ∈ {1,2,3,4,6} ×
+{sharp, gaussian}): κ_S(Δ) sits on the near-Gaussian plateau
+[1.1385, 1.1467] everywhere resolved (the §1.2 near-Gaussian value
+1.1385 is the plateau's center of mass, not a lone point); N_G(Δ) grows
+monotonically on the sharp family (5.18·10⁻⁵ → 2.99·10⁻⁴ over Δ = 2→6,
+with the structural Leonard zero +5.3·10⁻⁹ at Δ = dx) and stays
+width-robust on the Gaussian family; the Route-B share C_s^B/C_s,A
+climbs 0.125 → 0.335, and the C_K-implied inversion falls
+4562 → 6.4 — the §5 resolution statement as a directed curve.
+
+### 9.2 The dynamic-procedure b-correction, delivered (Research No. 6)
+
+§7.1 named `ΔC_s² = b·N⁽¹⁾/(Δ²⟨|S̄|³⟩)` "the deliverable". No. 6 derives
+the exact O(s) response of the full dynamic Germano-Lilly constant —
+`dC = (A₁D − AD₁)/D²` with explicit insertion functionals for the L and
+M kernels at both filter levels — and verifies it to **1.1·10⁻⁷** on
+these DNS snapshots. The measured b-shift of the dynamic constant,
+`dC·b ≈ −(0.96–1.11)·10⁻⁴`, exceeds the dynamic base magnitude by
+factors 8.4–136: at coarse test filters the coherence channel is the
+leading response of the procedure, and the even channel stays ≤ 0.3 %.
+The §3 statement ("the triad carrier barely moves while the Germano
+carrier moves O(1)") extends to the dynamic level unchanged.
+
+### 9.3 The statistical frame (Research No. 7)
+
+The synthetic anchor of the transfer (the 4-field protocol) gains
+population form on 16 fresh realizations: the manufactured-constant
+fraction `0.208 ± 0.011` (16/16 in band — the pinned 0.209–0.224
+inside), the w³-turnover `c₃ = −0.432 ± 0.030` (so the §2 contrast
+"DNS cubic channel 46× weaker" becomes a ~14σ population statement),
+forward sign 16/16, κ_S shield ≤ 0.13 % worst case.
+
+### 9.4 What remains open
+
+The one axis this trajectory cannot supply is **between-run scatter**:
+all v2 measurements inherit the single forcing realization of the
+committed P4 protocol. An ensemble over independent forcing streams
+(same engine, different seeds) is the designated No. 8 — the machinery
+of No. 4–7 runs on it unchanged.

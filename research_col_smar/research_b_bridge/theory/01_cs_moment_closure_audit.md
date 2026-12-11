@@ -313,3 +313,40 @@ same integrity pattern as P1–P5). Reference outputs from the audit run of
 [P1-A] measured: DNS(TG t6) = 1.6058, Gaussian = 1.1381
 [P1-A] C_s: kappa=1 -> 0.17327, kappa^G -> 0.16215, kappa^DNS -> 0.13673
 ```
+
+---
+
+## 11. v2 extension (2026-12-11): the audit's designated follow-ups, executed
+
+The audit designated two follow-up measurements (§5, §9): κ_S as a
+*scaling function* of the filter width, and the third-moment-exact
+reporting beside the legacy proxy. Both are now executed inside this
+module:
+
+* **κ_S(Δ) measured** (Research No. 5, `05_filter_scaling.md`): on the
+  pinned DNS ensemble the filtered strain intermittency sits on a
+  near-Gaussian plateau — κ_S(Δ) ∈ [1.1385, 1.1467] across
+  Δ/dx ∈ [2, 6], both filter families, snapshot spread at the fourth
+  decimal. The master-relation input is therefore an ensemble-stable
+  number on this grid, and the intermittency that would lower C_s below
+  the Gaussian benchmark demonstrably lives below the resolved cutoff —
+  the No. 1 §5 caveat, now a measurement.
+* **The corrected-constants table gains its DNS-ensemble row.** With
+  κ_S^DNS-ensemble(4 dx sharp) = 1.1385: C_s = 0.16242 — bracketing the
+  Gaussian-exact row (0.16215) from above, exactly the ordering the
+  Lyapunov inequality demands (κ_S ≥ κ_S^G on near-Gaussian filtered
+  fields is *not* guaranteed; the measurement says the two coincide to
+  0.3 % at this filter).
+* **The third-moment discipline propagated.** Every Route-B object in
+  Research No. 2–7 uses the exact ⟨|S̄|³⟩ in its denominator; the
+  proxy-bias systematic (√κ_S = 1.0668 at the Gaussian point) that the
+  P3 protocol carried silently is now documented at every consumer.
+* **The rerun path fixed (v2).** `code/01_audit_kappa.py` (this module's
+  copy) locates the pinned tensor dumps `p5c_tensors_{dns,gauss}.f64` by
+  an upward search from its own placement (see `locate_results_dir`),
+  so the audit rerun works from `research_b_bridge/code/` — previously
+  the hardcoded two-level-up resolution assumed the (nonexistent)
+  `research_col_smar/analytical_derivation/` placement. The pinned
+  protocol `data/p1a_kappa_audit.json` was regenerated from the fixed
+  source; all reported numbers are unchanged (verified content-identical
+  modulo the code hash).

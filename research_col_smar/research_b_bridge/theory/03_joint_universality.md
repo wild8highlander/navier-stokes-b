@@ -344,3 +344,45 @@ Conventions inherited from No. 2 (pinned in both protocols): kinetic
 (Leonard form), zero-Nyquist derivative convention, ε-regularized ω̂,
 grid 48³, seed 20261210, K41-Pao synthetic protocol (two Gaussian and two
 coherent realizations), C_K prior 1.5.
+
+---
+
+## 7. v2 extension (2026-12-11): the curve across filter widths, procedures and ensembles
+
+The universality curve of §1 was measured at one test filter (Δ = 4 dx,
+sharp) on four fields. Three v2 researches extend the curve along the
+axes the theorem leaves open — none revising J1–J4.
+
+### 7.1 Across filter widths (Research No. 5)
+
+The Route-B side of the curve is a growing function of the test-filter
+width on the pinned DNS ensemble: `C_s^B/C_s,A` climbs from 0.125
+(sharp, Δ = 2 dx) through 0.210 (Δ = 4 dx, the §4 value reproduced
+bitwise) to 0.335 (Δ = 6 dx), while Route A stays flat through the
+κ_S plateau. The C_K-implied inversion falls monotonically
+4562 → 24.2 → 15.9 → 12.0 → 6.4 across Δ = 1…6: the §5 resolution
+statement is now a directed curve, with the 96³ fix as the designated
+continuation.
+
+### 7.2 The dynamic procedure on the curve (Research No. 6)
+
+The Germano-Lilly dynamic constant — the operative Route-B estimator of
+LES practice — carries the same coherence insertion: its exact O(s)
+response `dC = (A₁D − AD₁)/D²` is verified to 1.1·10⁻⁷ on DNS fields,
+and at θ_b the shift `dC·b ≈ −10⁻⁴` exceeds the dynamic base magnitude
+by factors 8.4–136 (snapshot-dependent; the base itself is
+87.5 % negative — backscatter detection). The curve position of the real
+cascade is therefore procedure-dependent at the O(1) level at coarse
+test filters — a structural input any dynamic-Smagorinsky evaluation of
+the b-channel must carry.
+
+### 7.3 The ensemble form of J2/J4 (Research No. 7)
+
+The J2 linearity and the J4 verdict gain population form on 16 fresh
+realizations: `c_s^{inj}/C_s,A = 0.208 ± 0.011` (16/16 in the
+pre-registered band, the §4 values inside), the w³-turnover coefficient
+`c₃ = −0.432 ± 0.030` (same sign on every realization — the §3.2
+candidate confirmed as an ensemble universal), forward sign 16/16, κ_S
+shield ≤ 0.13 % worst-case. The §5 falsifiability set is thereby
+equipped with error bars: a replacement theory fails against a
+population, not a draw.
