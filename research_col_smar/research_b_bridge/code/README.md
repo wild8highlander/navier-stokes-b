@@ -19,7 +19,13 @@ SHA-256-stamped protocol.
 | `03_joint_universality.py` | **No.3** — theorems J1–J4: two-route determinism, the b-response of the curve, the balance angle, the physical-angle verdict (imports `02` by path, same fields) | ~2–3 min | `p3c_joint_universality.json` |
 | `04_dns_unified_functional.py` | **No.4** — the unified coherent functional on P4 DNS: `germano/kappa/m3_coefficients` over the stationary ensemble, the b-shift of the Germano numerator, the κ_S shield, the curve position (imports `02` + `p4_dns_les.py` by path) | ~5–7 min | `p4d_dns_functional.json` |
 | `p4_dns_les.py` | master-track DNS engine (forced Leray 48³, IFK-RK2), **pinned copy** — SHA-256 `e87482e7…` matches the provenance record of protocol No.4 | — | — |
-| `make_figures.py` | regenerates every figure in `../assets/` (English) and `../assets/ru/` (Russian) **from the pinned protocols only**; re-asserts `b = 1/(4π+2√3)` against all JSONs at startup | ~10 s | `../assets/` |
+| `05_kappa_filter_scaling.py` | **No.5** — κ_S(Δ) on the filter axis: sharp + Gaussian families, Δ = 1…12 dx, on the pinned P4 ensemble; cross-gated against the pinned No.4 trajectory (bitwise) and κ_S(4dx) (exact) | ~5–6 min | `p5e_kappa_filter_scaling.json` |
+| `06_germano_filter_axis.py` | **No.6** — N_G(0, Δ) and the b-shift ratio ρ(Δ) across the test-filter axis (Δ = 2…8 dx sharp; Gaussian cross-check) | ~6 min | `p6f_germano_filter_axis.json` |
+| `07_c3_turnover_universality.py` | **No.7** — the w³-turnover coefficient c₃ across a 3× spectrum family (k_η = 8/12/16 × gauss/coherent × 2 realizations, 12 fields, seed tree `SeedSequence(20261210)`) | ~40 s | `p7g_c3_turnover_universality.json` |
+| `08_dynamic_b_correction.py` | **No.8** — the dynamic-procedure b-correction ΔC_s² on the full 24-snapshot ensemble; the ρ↔Re_λ partition structure | ~5 min | `p8h_dynamic_b_correction.json` |
+| `run_track.py` | the self-verification harness: `--verify` (seconds — manifest + the code↔protocol SHA-256 lattice, the landing gate) and `--full` (~25 min — re-runs all 8 studies, byte-compares every protocol) | seconds / ~25 min | — |
+| `sk_core.py` | master-track core module, **pinned copy** — needed by `p4_dns_les.py` (audit fix F2) | import-time | — |
+| `make_figures.py` | regenerates every figure in `../assets/` (English) and `../assets/ru/` (Russian) **from the pinned protocols only**; re-asserts `b = 1/(4π+2√3)` against all JSONs at startup (PNG renders of fig7–10 are matplotlib-version dependent and are not pinned in the manifest) | ~10 s | `../assets/` |
 
 ## Run the whole track
 
