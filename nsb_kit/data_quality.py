@@ -72,7 +72,13 @@ def validate_svg(path: pathlib.Path) -> list[str]:
 
 
 def validate_cff(path: pathlib.Path) -> list[str]:
-    """CITATION.cff sanity: YAML-parsable (CFF is YAML) with required keys."""
+    """CITATION.cff sanity: YAML-parsable (CFF is YAML) with required keys.
+
+    pyyaml has been a HARD runtime dependency of nsb_kit since the
+    2026-12-13 CI incident (listed in pyproject.toml and requirements-ci.txt);
+    the ImportError fallback below stays only as a belt-and-braces guard for
+    exotic environments — it must never fire in CI again.
+    """
     try:
         import yaml
     except ImportError:  # pragma: no cover - pyyaml is a hard CI dependency

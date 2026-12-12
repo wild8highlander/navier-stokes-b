@@ -38,6 +38,10 @@ SKIP_PREFIXES = (
     "verification/lean4/lake-manifest.json",
     "verification/pipeline/runstate/artifacts/",
 )
+# setuptools build artifacts (git-ignored, absent from any fresh checkout —
+# same failure class as .coverage above): a local `pip install -e .` before
+# regen must not poison the integrity manifest with egg-info entries.
+SKIP_PART_SUFFIXES = (".egg-info",)
 
 
 def main() -> int:
@@ -45,7 +49,8 @@ def main() -> int:
     m = json.loads(mpath.read_text(encoding="utf-8"))
     files = {}
     for p in sorted(ROOT.rglob("*")):
-        if not p.is_file() or any(part in SKIP_PARTS for part in p.parts):
+        if not p.is_file() or any(part in SKIP_PARTS for part in p.parts) \
+                or any(part.endswith(sfx) for part in p.parts for sfx in SKIP_PART_SUFFIXES):
             continue
         rel = p.relative_to(ROOT).as_posix()
         if rel == "MANIFEST.json" or rel.startswith(SKIP_PREFIXES):

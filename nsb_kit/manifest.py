@@ -29,6 +29,10 @@ SKIP_PARTS: frozenset[str] = frozenset({
     ".coverage", "coverage.xml", ".tsbuildinfo",
 })
 
+# Path-component suffixes of setuptools build artifacts (git-ignored, absent
+# from any fresh checkout — same failure class as .coverage above).
+SKIP_PART_SUFFIXES: tuple[str, ...] = (".egg-info",)
+
 # Dependency-managed / git-ignored subtrees excluded from the integrity
 # manifest (see regen_manifest.py for the full history of each entry).
 SKIP_PREFIXES: tuple[str, ...] = (
@@ -76,7 +80,8 @@ def compute_files(root: pathlib.Path) -> dict[str, dict[str, object]]:
     root = pathlib.Path(root)
     files: dict[str, dict[str, object]] = {}
     for p in sorted(root.rglob("*")):
-        if not p.is_file() or any(part in SKIP_PARTS for part in p.parts):
+        if not p.is_file() or any(part in SKIP_PARTS for part in p.parts) \
+                or any(part.endswith(sfx) for part in p.parts for sfx in SKIP_PART_SUFFIXES):
             continue
         rel = p.relative_to(root).as_posix()
         if rel == "MANIFEST.json" or rel.startswith(SKIP_PREFIXES):

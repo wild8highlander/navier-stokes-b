@@ -402,7 +402,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install the latest scientific stack (no pins, resilience track)
-        run: pip install numpy scipy matplotlib mpmath pytest defusedxml
+        run: pip install numpy scipy matplotlib mpmath pytest defusedxml pyyaml
       - name: Run the toolkit and lab suites (the golden-sensitive suite stays on the pinned tracks)
         run: python -m pytest nsb_kit/tests research_lab/tests -v --tb=short
 

@@ -5,6 +5,7 @@
 | [`ci.yml`](ci.yml) | push / PR to `main` | **31 jobs** in three tiers — see the tier breakdown below |
 | [`lean-verify.yml`](lean-verify.yml) | push to `main` touching `verification/lean4/**` or the workflow itself | real Lean toolchain run via `lean-action` (elan + mathlib cache): `lake build`, the `#print axioms` audit (admissible base only, ≥ 20 prints required), `lake exe check`; the audit log ships as an artifact |
 | [`security.yml`](security.yml) | push to `main`, weekly Monday cron, manual | CodeQL static analysis (`security-extended` queries) of the Python verification code; findings publish to the Security tab and never gate the physics jobs |
+| [`dependency-review.yml`](dependency-review.yml) | PR to `main` (manifest changes), manual | the Dependabot feedback loop closed: `actions/dependency-review-action` (v5.0.1, SHA-pinned) scans the dependency diff of the pull request against the GitHub Advisory Database and fails the PR on high+ severity; the verdict is commented on the PR itself |
 | [`nightly.yml`](nightly.yml) | cron 03:00 UTC daily / manual | the heavy deterministic suites too slow for per-push CI: L5 3D BKM full, the monolith tasks 1–22 two-pass, the full research series with the Julia mirror and the n=64 forced-DNS experiment M, plus the `nsb_kit` toolkit full-preset invariants and a full data-quality scan; JSON protocols kept as artifacts |
 | [`pages.yml`](pages.yml) | push touching `site/` or `assets/` | deploys the tabbed project site to GitHub Pages |
 | [`release.yml`](release.yml) | tag `v*` | regenerates `MANIFEST.json`, packs `navier-stokes-b-full.zip` and `-light.zip` (SC2035-hardened: `./*`-prefixed root globs and an explicit existence guard — the December 2026 fix), computes `SHA256SUMS.txt`, opens a draft GitHub release |
@@ -50,7 +51,7 @@ push after enabling Actions (**Settings → Actions → General → Allow all ac
 ## Reproducibility and caching
 
 The scientific stack is pinned EXACTLY in [`requirements-ci.txt`](../../requirements-ci.txt)
-(numpy 2.1.3 / scipy 1.14.1 / matplotlib 3.9.2 / mpmath 1.3.0 / pytest 9.0.3) — the
+(numpy 2.1.3 / scipy 1.14.1 / matplotlib 3.9.2 / mpmath 1.3.0 / pytest 9.0.3 / pyyaml 6.0.2) — the
 versions the shipped verification protocols and research goldens were generated with.
 Unpinned "latest" numpy drifts in the last ULP across builds, which is not physics:
 the S14 golden comparison is element-wise numeric with a relative tolerance of 1e-9
@@ -68,7 +69,11 @@ Tool versions of the new gates are pinned and were validated locally before bein
 wired in: mypy 2.4.1 (+ types-PyYAML), pytest-cov 7.0.0, bandit 1.9.4 (medium+
 severity gate), codespell 2.4.3 (config in `pyproject.toml`), yamllint 1.38.0
 (config in `.yamllint`), build 1.6.1 + twine 7.0.0, mkdocs 1.6.1 + mkdocs-material
-9.8.2, defusedxml 0.7.1. The two npm apps build with node 24 (B-Bridge Studio keeps
+9.8.2, defusedxml 0.7.1. **pyyaml 6.0.2 is a hard runtime dependency of `nsb_kit`**
+(CITATION.cff validation): its absence in a CI environment once silently skipped the
+data-quality test module and dropped the coverage gate to 89.09 % while the
+data-integrity job failed on the two `CITATION.cff` files (2026-12-13 — fixed by
+promoting pyyaml to `requirements-ci.txt` and `pyproject.toml` dependencies). The two npm apps build with node 24 (B-Bridge Studio keeps
 node 22), the Rust job uses the runner's stable toolchain, the Julia job pins 1.10.
 
 CI cancels superseded runs per ref (`concurrency.group = ci-${{ github.ref }}`); the

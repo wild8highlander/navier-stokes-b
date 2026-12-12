@@ -12,8 +12,8 @@
   },
   "files": {
     ".github/AUTOMATION.md": {
-      "sha256": "e9ad3382923776dba0a32cfab313f1db42ae4fd08588254932b34282255d3c56",
-      "bytes": 2835
+      "sha256": "95add262456f34a779a97a4910d6329ac9c17e36dfe545ecaf2b02d9500d764b",
+      "bytes": 3291
     },
     ".github/CODEOWNERS": {
       "sha256": "456cf9e49919e319c91892a87f973689852ab762dfd30d3eda0ca7da467eb525",
@@ -52,8 +52,8 @@
       "bytes": 1296
     },
     ".github/dependabot.yml": {
-      "sha256": "a390d9339e99d21fabec8f17d2b6d637063bfb5a0bb21a1361b72788c3d4630c",
-      "bytes": 4561
+      "sha256": "89233b21f498f9e6fa429a567e4ed3384bfdb655614112558e76c25f4a80a7ef",
+      "bytes": 7296
     },
     ".github/scripts/README.md": {
       "sha256": "29e21153c442566bff5558e336125e2ed57e554a321d296f7a697ff2db440a39",
@@ -76,20 +76,24 @@
       "bytes": 2921
     },
     ".github/scripts/regen_manifest.py": {
-      "sha256": "d071bf139d328f055e47c11bf8e120baf0e02211e3a576bb51a329a35f194f03",
-      "bytes": 2783
+      "sha256": "66fbeb4b8852b83595f21a31849249f7df71dbe5f00143741d194606e5d5bc4b",
+      "bytes": 3138
     },
     ".github/scripts/verify_manifest.py": {
       "sha256": "6bf1796db06e773059881c17880ec5e5ee0fe15513f99671a61f3718f46cf893",
       "bytes": 1752
     },
     ".github/workflows/README.md": {
-      "sha256": "3217685f7554c98bbad54b00f9645a6064b6716315b464694606feaddbb1f41b",
-      "bytes": 6118
+      "sha256": "2b9a94708933de51eeafdc45dd51258fab972c2b146bfbde8d11d0c02ddba7fa",
+      "bytes": 6865
     },
     ".github/workflows/ci.yml": {
-      "sha256": "88f9519532d58c38e55cb357d88746cadde52a57a3f73caad7177b34d28d4767",
-      "bytes": 26638
+      "sha256": "39e7a36a40a61b22e8e3ffbcd88f3d7d74d7f70ae2f9d7508f174ecd5cb7e477",
+      "bytes": 26645
+    },
+    ".github/workflows/dependency-review.yml": {
+      "sha256": "01e166bbc55e95eb43056f8ccdbc66b8c7720aec792e5c1dbbfb30010ce21230",
+      "bytes": 1885
     },
     ".github/workflows/lean-verify.yml": {
       "sha256": "1cdaf5fc2112d96962e329b90ac7d747ee4bf3b40a366dacdf44af1fad24af97",
@@ -1016,8 +1020,8 @@
       "bytes": 1075
     },
     "nsb_kit/audit.py": {
-      "sha256": "4f364c265e5839aa31e1663d9fe3708fd670fa5534aaca7c904f73430cf54b0b",
-      "bytes": 3656
+      "sha256": "de2f75a8bd0d9cd244a3c5f2f71fd9d1709be3e95388ba611a93f2c9192eee7b",
+      "bytes": 4308
     },
     "nsb_kit/cli.py": {
       "sha256": "a4828dc4f9b413eebbede8f89dd19949a00d74e44fe4b1607fb9033bedb8e53e",
@@ -1028,8 +1032,8 @@
       "bytes": 3409
     },
     "nsb_kit/data_quality.py": {
-      "sha256": "de52ae08f335206a724e97f748877d2788eea0ad7ec6b80db17068a48500344a",
-      "bytes": 4209
+      "sha256": "65f1174468db894b6804a85391e17396e1dc0ce0a4db62cd68ecbf53830b7c57",
+      "bytes": 4498
     },
     "nsb_kit/diagnostics.py": {
       "sha256": "feee38403b8102d527095ebcfb239918a725c33e75e66c33090c7d41c4cbc084",
@@ -1040,8 +1044,8 @@
       "bytes": 3885
     },
     "nsb_kit/manifest.py": {
-      "sha256": "949d9f5a4cba5c16d097e4cc0335c4e1966ba59a3538fb3af25f6268ab4111c4",
-      "bytes": 4822
+      "sha256": "acd3cb08f15ebf6daced8aefe2987a6869acc95fbf9e8bde0d555da4c3c61b65",
+      "bytes": 5118
     },
     "nsb_kit/plotting.py": {
       "sha256": "2176250cff5488964074ad51b7d2f3f5528749cba7ae052bd5fec62f7c62f3b3",
@@ -1080,8 +1084,8 @@
       "bytes": 2390
     },
     "nsb_kit/tests/test_data_quality.py": {
-      "sha256": "604518615ca7955c511b7d1ab14678a0f28716bb97857de1e4024f30de2313a0",
-      "bytes": 2818
+      "sha256": "fe4a2819ded7bb9c2bb20df78a235d642d19a53cce3362449ba2d63a72d5a1ae",
+      "bytes": 6270
     },
     "nsb_kit/tests/test_diagnostics.py": {
       "sha256": "83dcdcf2a75c7e55237cc10d1a97444f0d575ae4c0e835d7acf134def8d3418c",
@@ -1092,8 +1096,8 @@
       "bytes": 3035
     },
     "nsb_kit/tests/test_manifest.py": {
-      "sha256": "50e0e5ea6572deff3e86199175db73b51592b2b76bfaa28b87a77c42ceefbfc3",
-      "bytes": 3941
+      "sha256": "392981f49b6a2465e5accfe35a2564df9ddffcb42ee724f97c7272c3a500cfbd",
+      "bytes": 5461
     },
     "nsb_kit/tests/test_rotation.py": {
       "sha256": "e8cd76711631bed11113c66d886a9ee421d9ac3ba97e56190d218c2ea44e227f",
@@ -1108,8 +1112,8 @@
       "bytes": 3523
     },
     "nsb_kit/tests/test_workflows_audit.py": {
-      "sha256": "47aad1b36d7dd349cf8d064140d71aa34b5a6093486d6e405b3999f56babc7c7",
-      "bytes": 3781
+      "sha256": "ed1c5c1728f16f8f84ac32cebe41a090a291f7d83a0e6a8f13745c7fafb4933a",
+      "bytes": 4255
     },
     "nsb_kit/workflows.py": {
       "sha256": "a2304daf16d4d1bb04aad31aa350b000e18ac70ebcc97e522824151f8ab6ff57",
@@ -1464,12 +1468,12 @@
       "bytes": 420541
     },
     "pyproject.toml": {
-      "sha256": "cf76bebd0de924a4ab92ce24d5031c3d213600984ce79d2ca922cb82656f84e5",
-      "bytes": 5769
+      "sha256": "fa3b28725efc6cd896576032aa0ecafe74134735e83aa844aa45150ac2091942",
+      "bytes": 5788
     },
     "requirements-ci.txt": {
-      "sha256": "a36b5866770d6700e64e21fe25cc8f9471ec72c81c4ece2fe335057b1bc0e6b7",
-      "bytes": 492
+      "sha256": "aa7ff46e300c99bd8be9998c1b4785044831b60b10c028fa8cbe757ebfe6d940",
+      "bytes": 881
     },
     "requirements.txt": {
       "sha256": "d313f3e5062f057c8ff95e2641b16c6c32373d86f643788ea993ec2b37a3b451",

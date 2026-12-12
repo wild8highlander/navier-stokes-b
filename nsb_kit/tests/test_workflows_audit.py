@@ -77,6 +77,16 @@ def test_dirs_without_readme_skips_node_modules(tmp_path: pathlib.Path) -> None:
     assert "node_modules/lib" not in dirs_without_readme(tmp_path)
 
 
+def test_audit_skips_local_cache_and_build_dirs(tmp_path: pathlib.Path) -> None:
+    """Running pytest/ruff/mypy/build before `nsb-kit audit` must not produce
+    false README findings — the library skip list matches the CI script's
+    (2026-12-13 parity fix)."""
+    for d in (".pytest_cache", ".mypy_cache", ".ruff_cache", "build",
+              "dist", "results", "artifacts", ".cache"):
+        (tmp_path / d).mkdir()
+    assert dirs_without_readme(tmp_path) == []
+
+
 def test_cyrillic_prose_detected(tmp_path: pathlib.Path) -> None:
     (tmp_path / "README.md").write_text("English prose with да word\n", encoding="utf-8")
     assert cyrillic_readme_prose(tmp_path) == ["README.md"]

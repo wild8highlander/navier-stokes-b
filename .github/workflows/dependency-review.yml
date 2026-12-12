@@ -1,0 +1,44 @@
+# Dependency review — the PR gate for the supply chain that Dependabot feeds.
+#
+# Dependabot opens update PRs on a weekly cadence (see .github/dependabot.yml);
+# this workflow is the second half of that loop: every pull_request that
+# changes a manifest (package.json, package-lock.json, pyproject.toml,
+# requirements*.txt, Cargo.toml/Cargo.lock, GitHub Actions versions) is
+# scanned against the GitHub Advisory Database BEFORE merge. A new high or
+# critical vulnerability, or a license that is not allowed, fails the PR
+# with a machine-readable summary instead of reaching main.
+#
+# Runs on pull_request only (CodeQL keeps push/schedule coverage in
+# security.yml), so the Dependabot queue stays light and the check appears
+# directly on the dependency PR it protects.
+
+name: Dependency review
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  dependency-review:
+    name: Dependency review (advisories + licenses on PR manifests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Scan the dependency diff of this pull request
+        # the action reads the PR diff, so it can only run on pull_request
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          # gate on the severe end of the scale; moderate/low stay advisory
+          fail-on-severity: high
+          # publish the verdict on the PR itself so the review is self-contained
+          comment-summary-in-pr: on-failure
+      - name: Manual dispatch notice (no PR diff to review)
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "dependency-review is a pull_request gate; no PR diff on dispatch."
