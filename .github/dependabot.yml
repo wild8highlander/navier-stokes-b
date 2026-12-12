@@ -8,21 +8,21 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "pip"
-    directory: "/verification/api"
+    directory: "/research_col_smar/research_b_bridge"
     schedule:
       interval: "monthly"
-    labels: ["dependencies", "python", "api"]
-    open-pull-requests-limit: 3
-
-  - package-ecosystem: "cargo"
-    directory: "/verification/rust"
-    schedule:
-      interval: "monthly"
-    labels: ["dependencies", "rust"]
+    labels: ["dependencies", "python", "research_b_bridge"]
     open-pull-requests-limit: 3
 
   - package-ecosystem: "npm"
     directory: "/research_webapp_fluid/nextjs-source"
+    schedule:
+      interval: "monthly"
+    labels: ["dependencies", "javascript", "webapp"]
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "npm"
+    directory: "/research_col_smar/research_b_bridge/web/source"
     schedule:
       interval: "monthly"
     labels: ["dependencies", "javascript", "webapp"]

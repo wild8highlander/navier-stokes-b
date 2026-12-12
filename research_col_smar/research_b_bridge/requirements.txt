@@ -1,8 +1,8 @@
-# research_b_bridge — the module's own stack (v4).
+# research_b_bridge — the module's own stack.
 # The studies are numpy-only; matplotlib/pillow render the figure and GIF
 # layers; pytest runs the test suite. The exact producing stack is recorded
 # in environment.lock.txt and docs/ENVIRONMENT_PINNING.md.
 numpy>=1.24,<3.0
 matplotlib>=3.7
-pillow>=9.0
+pillow>=10.2
 pytest>=7.0
