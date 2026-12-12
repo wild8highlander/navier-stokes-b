@@ -1,0 +1,42 @@
+site_name: navier-stokes-b
+site_description: >
+  The universal b-correction program for the 3D Navier-Stokes equations:
+  multi-language computational verification, proof chain, and the nsb_kit
+  engineering toolkit.
+site_url: https://wild8highlander.github.io/navier-stokes-b
+repo_url: https://github.com/wild8highlander/navier-stokes-b
+repo_name: wild8highlander/navier-stokes-b
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: teal
+  features:
+    - content.code.copy
+    - navigation.footer
+  language: en
+
+nav:
+  - toolkit.md
+
+# The docs/README.md renders as the site index (mkdocs convention); the
+# research narrative lives in the root README and is linked from it.
+
+# Links that escape the docs/ directory point at the repository root and
+# are validated by the repo's own docs-links CI gate, not by mkdocs.
+validation:
+  links:
+    not_found: info
+    unrecognized_links: info
+    anchors: info
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - tables
+  - toc:
+      permalink: true

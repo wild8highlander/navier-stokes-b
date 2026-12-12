@@ -25,7 +25,7 @@ body:
     id: claim
     attributes:
       label: Which claim / number?
-      description: Reference the exact value, e.g. "P3: Nu = 19.64" or "L5: I_BKM = 9.3560".
+      description: 'Reference the exact value, e.g. "P3: Nu = 19.64" or "L5: I_BKM = 9.3560".'
     validations:
       required: true
   - type: textarea

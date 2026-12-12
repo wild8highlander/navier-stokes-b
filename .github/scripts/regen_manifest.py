@@ -13,7 +13,10 @@ SKIP_PARTS = {
     ".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache",
     ".mypy_cache", ".pytype", ".hypothesis", ".venv", "venv", ".idea",
     ".vscode", ".cache", "dist", "build", "target", "dist-newstyle",
-    ".lake", "output", "site/node_modules",
+    ".lake", "output", "site/node_modules", ".next",
+    # coverage tool artifacts: git-ignored and absent from any fresh
+    # checkout, so listing them would fail verify_manifest on every clone
+    ".coverage", "coverage.xml", ".tsbuildinfo",
 }
 # Subtrees excluded from the integrity manifest:
 #  * verification/web-dashboard is a Node app whose package.json is updated by

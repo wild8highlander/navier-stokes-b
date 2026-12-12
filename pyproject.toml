@@ -4,6 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "navier-stokes-b"
+# single source of truth: the version lives in nsb_kit/__init__.py and is
+# stamped into the wheel/sdist at build time
+dynamic = ["version"]
 description = "The universal b-correction program for the 3D Navier–Stokes equations: multi-language computational verification, proof chain, and open-problems program"
 readme = "README.md"
 license = {file = "LICENSE.md"}
@@ -29,12 +32,26 @@ dependencies = [
     "scipy>=1.10",
     "matplotlib>=3.7",
     "mpmath>=1.3",
+    "defusedxml>=0.7",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0", "ruff>=0.1", "black>=23.0", "pre-commit>=3.0"]
+dev = ["pytest>=7.0", "pytest-cov>=5.0", "ruff>=0.1", "mypy>=1.10", "black>=23.0", "pre-commit>=3.0"]
 docs = ["mkdocs>=1.5", "mkdocs-material>=9.0"]
 gpu = ["cupy-cuda12x>=13.0", "jax>=0.4"]
+
+[project.scripts]
+nsb-kit = "nsb_kit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nsb_kit*", "research_lab*"]
+exclude = ["nsb_kit.tests*", "research_lab.tests*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "nsb_kit.__version__"}
+
+[tool.setuptools.package-data]
+nsb_kit = ["py.typed"]
 
 [project.urls]
 Homepage = "https://github.com/wild8highlander/navier-stokes-b"
@@ -85,6 +102,62 @@ line-length = 100
 target-version = ["py310", "py311", "py312"]
 
 [tool.pytest.ini_options]
-testpaths = ["verification/tests"]
+testpaths = ["verification/tests", "nsb_kit/tests", "research_lab/tests"]
 python_files = ["test_*.py"]
 addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.11"
+files = ["nsb_kit", ".github/scripts"]
+check_untyped_defs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_optional = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = "nsb_kit.plotting"
+# matplotlib ships no stubs; the Agg-safe figure helpers are covered by tests
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "mpmath.*"
+# mpmath is pure python without a py.typed marker
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "defusedxml.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "nsb_kit.tests.*"
+disallow_untyped_defs = false
+
+[tool.coverage.run]
+source = ["nsb_kit", "research_lab", ".github/scripts"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+precision = 1
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.codespell]
+# Scope: the maintained trees only. The legacy research corpus
+# (verification/code, verify_ns_full.*, lean4, pipeline, papers,
+# monograph, multilang labs) is frozen by the golden-number contract and
+# keeps its original spelling, so it is skipped wholesale.
+skip = """./.git,./node_modules,./assets,./site,./papers,./monograph,
+./nsb-lab-multilang,./nsb-lab-research,./research_col_smar,
+./research_webapp_fluid,./data,./verification/code,./verification/scripts,
+./verification/lean4,./verification/pipeline,
+./verification/verify_ns_full.py,./verification/verify_ns_full.jl"""
+# "arithmetics" is the established term of the published README prose;
+# "numer" is the numerator variable name of research_lab.extrapolate
+ignore-words-list = "arithmetics,numer"
+quiet-level = 3

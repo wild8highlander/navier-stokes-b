@@ -52,7 +52,7 @@ updates:
       bridge-python-minor-and-patch:
         update-types: ["minor", "patch"]
 
-  # --- npm: the fluid Next.js webapp --------------------------------------
+  # --- npm: the fluid Next.js webapp (lockfile committed since 2026-12) ----
   - package-ecosystem: "npm"
     directory: "/research_webapp_fluid/nextjs-source"
     schedule:
@@ -84,6 +84,26 @@ updates:
       include: "scope"
     groups:
       bridge-npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # --- npm: triad-lab-app (Vite + React, was missing entirely) -------------
+  # The app ships a committed package-lock.json and a full CI build
+  # (tokens check, typecheck, node --test, vite build) since the
+  # December 2026 CI upgrade, so dependency PRs are verified.
+  - package-ecosystem: "npm"
+    directory: "/research_col_smar/research_predictability/triad-lab-app"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:35"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 6
+    labels: ["dependencies", "javascript", "webapp", "research_predictability"]
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      triad-npm-minor-and-patch:
         update-types: ["minor", "patch"]
 
   # --- Rust: nsb-lab-multilang/rust (was missing entirely) -----------------

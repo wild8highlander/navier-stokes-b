@@ -89,3 +89,21 @@ jobs:
             verification/pipeline/runstate/artifacts/research_golden.json
             verification/pipeline/runstate/artifacts/research_julia.json
           if-no-files-found: warn
+
+  nsb-kit-full:
+    name: nsb_kit toolkit (full preset)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install the pinned scientific stack
+        run: pip install -r requirements-ci.txt defusedxml==0.7.1
+      - name: Toolkit invariants at the full preset (N=24, 12 Heun steps)
+        run: python -m nsb_kit.cli selftest --preset full
+      - name: Data-quality scan (json/csv/svg/cff)
+        run: python -m nsb_kit.cli data-quality --root .

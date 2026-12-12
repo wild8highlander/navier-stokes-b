@@ -66,4 +66,3 @@ body:
       label: Environment
       description: Python version, OS, relevant toolchain versions.
       render: shell
-

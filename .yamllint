@@ -1,0 +1,25 @@
+# yamllint profile for the repository: structural correctness over style.
+# The workflows use long human-readable job names and unindented flow
+# sequences on purpose; line-length and a few cosmetic rules are disabled
+# so the gate catches what actually breaks GitHub Actions (indentation,
+# duplicate keys, bad scalars).
+extends: default
+
+# Dependency trees and VCS internals are third-party YAML and are never
+# linted (a fresh CI checkout does not even have node_modules).
+ignore: |
+  .git/
+  **/node_modules/
+
+rules:
+  line-length: disable
+  truthy: disable          # GitHub's on: key parses as boolean True
+  document-start: disable
+  comments-indentation: disable
+  comments: disable
+  indentation:
+    spaces: consistent
+    indent-sequences: consistent
+  key-duplicates: enable
+  new-line-at-end-of-file: enable
+  trailing-spaces: enable
