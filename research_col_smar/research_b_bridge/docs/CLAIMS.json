@@ -811,6 +811,78 @@
    "pointer": "selection_percentile.value",
    "expected": 0.1456,
    "tol": 0.001
+  },
+  {
+   "id": "n19_rate_pinned",
+   "doc": "README.md",
+   "label": "No.19 RK2 deposit at pinned P",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "calibration.rate_at_pinned_0_1",
+   "expected": 6.642732916761703e-05,
+   "tol": 0.01
+  },
+  {
+   "id": "n19_p_star",
+   "doc": "README.md",
+   "label": "No.19 frozen P_INJECT (calibrated)",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "calibration.P_STAR",
+   "expected": 31.64,
+   "tol": 1e-09
+  },
+  {
+   "id": "n19_ng0_mean",
+   "doc": "README.md",
+   "label": "No.19 N_G(0) window mean",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.NG0_mean",
+   "expected": 0.0005815683082851618,
+   "tol": 0.05
+  },
+  {
+   "id": "n19_forward_fraction",
+   "doc": "README.md",
+   "label": "No.19 forward fraction 24/24",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.forward_fraction",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n19_routeB_share",
+   "doc": "README.md",
+   "label": "No.19 Route-B share (W5 in band)",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.routeB_share_mean",
+   "expected": 0.17347987939101714,
+   "tol": 0.02
+  },
+  {
+   "id": "n19_re_lambda_mean",
+   "doc": "README.md",
+   "label": "No.19 Re_lambda window mean (filed: drifts 313->379)",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.re_lambda_mean",
+   "expected": 350.39752608796704,
+   "tol": 0.05
+  },
+  {
+   "id": "n19_slope_mean",
+   "doc": "README.md",
+   "label": "No.19 band slope mean (filed)",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.slope_free_mean",
+   "expected": -1.992480889865334,
+   "tol": 0.05
+  },
+  {
+   "id": "n19_ck_mean",
+   "doc": "README.md",
+   "label": "No.19 C_K fit mean (filed)",
+   "protocol": "p19s_forced_stationary",
+   "pointer": "run.aggregates.ck_fit_mean",
+   "expected": 3.7846155943675903,
+   "tol": 0.05
   }
  ]
 }

@@ -5,9 +5,9 @@ window.__BB_BUNDLE__ = {
   "title": "B-Bridge - the phase-coherence program",
   "subtitle": "b -> phase coherence -> transport statistics -> (C_K, C_s)",
   "generated_by": "engine/bb_export.py",
-  "n_studies": 18,
-  "n_gates": 95,
-  "n_gates_pass": 86,
+  "n_studies": 19,
+  "n_gates": 103,
+  "n_gates_pass": 89,
   "n_studies_pass": 15
  },
  "constants": {
@@ -8499,11 +8499,80 @@ window.__BB_BUNDLE__ = {
     },
     "notes": "non-finite floats (the per-row ck_implied of the backscatter stream S5) are written as null: a structural zero, reported never gated; rows of the first run reused via the stream cache"
    }
+  },
+  {
+   "no": 19,
+   "key": "p19s_forced_stationary",
+   "program": "P19-S_forced_stationary",
+   "title_en": "The forced-stationary protocol variant (ROADMAP R7, stage 1: 48^3) - the injection raised to balance the measured loss; a NEW pre-registered protocol, the pinned P4 machinery untouched",
+   "title_ru": "Форсируемо-стационарный протокол (R7, этап 48^3)",
+   "question_en": "Does a forced-stationary variant (R7) hold the pinned diagnostics at 48^3?",
+   "question_ru": "Держит ли форсируемо-стационарный вариант (R7) закреплённые диагностики на 48^3?",
+   "headline_ru": "Калибровка первого порядка по потерям (rate 6.64е-5 на ед. времени при P_INJECT = 0.1, 300 пар розыгрышей; цель |dE/dt| = 2.102е-2 из закреплённого окна) замораживает P_INJECT = 31.64; прогон детерминирован (D1 побитово), доля маршрута B держит запредрегистрированную полосу на 24/24 (0.168-0.182 в [0.10, 0.30]), форвард-база N_G(0) > 0 на 24/24; ПОДШИТО: баланс первого порядка перелетает - Re_lambda дрейфует 313->379 на окне против [150, 180], наклон полосы покидает [-1.9, -1.4], C_K-фит 4.0->3.55 превышает [1.2, 1.9] - равновесие форсированного состояния сидит при большем числе Рейнольдса, чем затухающее окно, из которого взята цель; этап 2: двухточечная калибровка по Re_lambda",
+   "date": "2026-12-12",
+   "script": "code/19_forced_stationary.py",
+   "figure": null,
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "B0_calibration_frozen",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "B1_budget_balance",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "B2_re_lambda_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "B4_accounting_closes",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W4_slope_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W4b_ck_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W5_routeB_share_band",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "D1_determinism_bitwise",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {}
   }
  ],
  "claims": {
-  "n_claims": 90,
-  "n_ok": 90,
+  "n_claims": 98,
+  "n_ok": 98,
   "n_drift": 0,
   "n_missing": 0,
   "results": [
@@ -9494,6 +9563,94 @@ window.__BB_BUNDLE__ = {
     "expected": 0.1456,
     "tol": 0.001,
     "actual": 0.1456,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_rate_pinned",
+    "doc": "README.md",
+    "label": "No.19 RK2 deposit at pinned P",
+    "pointer": "calibration.rate_at_pinned_0_1",
+    "expected": 6.642732916761703e-05,
+    "tol": 0.01,
+    "actual": 6.642732916761703e-05,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_p_star",
+    "doc": "README.md",
+    "label": "No.19 frozen P_INJECT (calibrated)",
+    "pointer": "calibration.P_STAR",
+    "expected": 31.64,
+    "tol": 1e-09,
+    "actual": 31.64,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_ng0_mean",
+    "doc": "README.md",
+    "label": "No.19 N_G(0) window mean",
+    "pointer": "run.aggregates.NG0_mean",
+    "expected": 0.0005815683082851618,
+    "tol": 0.05,
+    "actual": 0.0005815683082851618,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_forward_fraction",
+    "doc": "README.md",
+    "label": "No.19 forward fraction 24/24",
+    "pointer": "run.aggregates.forward_fraction",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_routeB_share",
+    "doc": "README.md",
+    "label": "No.19 Route-B share (W5 in band)",
+    "pointer": "run.aggregates.routeB_share_mean",
+    "expected": 0.17347987939101714,
+    "tol": 0.02,
+    "actual": 0.17347987939101714,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_re_lambda_mean",
+    "doc": "README.md",
+    "label": "No.19 Re_lambda window mean (filed: drifts 313->379)",
+    "pointer": "run.aggregates.re_lambda_mean",
+    "expected": 350.39752608796704,
+    "tol": 0.05,
+    "actual": 350.39752608796704,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_slope_mean",
+    "doc": "README.md",
+    "label": "No.19 band slope mean (filed)",
+    "pointer": "run.aggregates.slope_free_mean",
+    "expected": -1.992480889865334,
+    "tol": 0.05,
+    "actual": -1.992480889865334,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n19_ck_mean",
+    "doc": "README.md",
+    "label": "No.19 C_K fit mean (filed)",
+    "pointer": "run.aggregates.ck_fit_mean",
+    "expected": 3.7846155943675903,
+    "tol": 0.05,
+    "actual": 3.7846155943675903,
     "rel_dev": 0.0,
     "status": "OK"
    }

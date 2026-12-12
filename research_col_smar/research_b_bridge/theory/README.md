@@ -36,6 +36,7 @@
 | 16 | [`16_backtransfer_state.md`](16_backtransfer_state.md) | №16 | the X2 transient verdict |
 | 17 | [`17_cross_method_check.md`](17_cross_method_check.md) | №17 | the independent solver |
 | 18 | [`18_control_b_nulls.md`](18_control_b_nulls.md) | №18 | the control-constant study |
+| 19 | [`19_forced_stationary.md`](19_forced_stationary.md) | №19 | the forced-stationary protocol (R7 stage 1) |
 
 The Russian set lives in [`ru/`](ru/) (studies 01–12; 13–18 are currently
 EN-only — the module README notes this asymmetry).

@@ -37,6 +37,7 @@
 | `p16p_backtransfer_state.json` | №16 X2 anatomy | 2026-12-11 | 5 gates | ✅ `all_pass = true` | code SHA pinned |
 | `p17q_cross_method.json` | №17 cross-method check | 2026-12-11 | R1–R6 | 📋 R1/R5 pass; R2/R3/R4/R6 filed | code SHA pinned |
 | `p18r_control_b.json` | №18 control constants | 2026-12-11 | C1–C4 | ✅ `all_pass = true` | code SHA pinned |
+| `p19s_forced_stationary.json` | №19 forced-stationary (R7 stage 1) | 2026-12-12 | B0–B2, B4, W4, W4b, W5, D1 | 📋 B0/D1/W5 pass; B1/B2/B4/W4/W4b filed (first-order balance overshoots) | code SHA pinned |
 
 > ✅ Resolved (2026-12-12): the №18 input-hash staleness noted by the
 > 2026-12-12 audit (A3) is closed. №18 was re-run against the current

@@ -256,6 +256,43 @@ STUDIES = [
                     "десяти - полное состояние backscatter (S5: форвард "
                     "0/24) - форвард-база зависит от реализации "
                     "(подшитая находка)"},
+    {"no": 19, "key": "p19s_forced_stationary",
+     "script": "code/19_forced_stationary.py",
+     "figure": None,
+     "question_en": "Does a forced-stationary variant (R7) hold the "
+                    "pinned diagnostics at 48^3?",
+     "title_ru": "Форсируемо-стационарный протокол (R7, этап 48^3)",
+     "question_ru": "Держит ли форсируемо-стационарный вариант (R7) "
+                    "закреплённые диагностики на 48^3?",
+     "headline_en": "The first-order loss-targeted calibration (rate "
+                    "6.64e-5 per unit time at P_INJECT = 0.1 over 300 "
+                    "draw pairs; target |dE/dt| = 2.102e-2 from the "
+                    "pinned-window reference) freezes P_INJECT = 31.64; "
+                    "the run is deterministic (D1 bitwise) and the "
+                    "Route-B share holds the pre-registered band on "
+                    "24/24 (0.168-0.182 in [0.10, 0.30]) with the "
+                    "forward base N_G(0) > 0 on 24/24; FILED: the "
+                    "first-order balance overshoots - Re_lambda drifts "
+                    "313->379 across the window against [150, 180], "
+                    "the band slope leaves [-1.9, -1.4] and the C_K "
+                    "fit 4.0->3.55 exceeds [1.2, 1.9] - the equilibrium "
+                    "of a forced state sits at a higher Reynolds number "
+                    "than the decaying window the target was taken "
+                    "from; stage 2: a Re-targeted two-point calibration",
+     "headline_ru": "Калибровка первого порядка по потерям (rate 6.64е-5 "
+                    "на ед. времени при P_INJECT = 0.1, 300 пар розыгрышей; "
+                    "цель |dE/dt| = 2.102е-2 из закреплённого окна) "
+                    "замораживает P_INJECT = 31.64; прогон детерминирован "
+                    "(D1 побитово), доля маршрута B держит "
+                    "запредрегистрированную полосу на 24/24 (0.168-0.182 "
+                    "в [0.10, 0.30]), форвард-база N_G(0) > 0 на 24/24; "
+                    "ПОДШИТО: баланс первого порядка перелетает - Re_lambda "
+                    "дрейфует 313->379 на окне против [150, 180], наклон "
+                    "полосы покидает [-1.9, -1.4], C_K-фит 4.0->3.55 "
+                    "превышает [1.2, 1.9] - равновесие форсированного "
+                    "состояния сидит при большем числе Рейнольдса, чем "
+                    "затухающее окно, из которого взята цель; этап 2: "
+                    "двухточечная калибровка по Re_lambda"},
 ]
 
 REQUIRED_KEYS = ["program", "title", "date"]

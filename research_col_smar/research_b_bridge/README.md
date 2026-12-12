@@ -58,7 +58,7 @@ constants from the geometric correction
 | Does it survive real turbulence? | Yes — the b-shift rivals the dynamic base on a 48³ DNS (`r = 1.08–1.13`), and the forward base survives the cross-method solver | №4, №11, №17 |
 | Is `N_G(0)` resolved? | The **sign** is (96/96 → 384/384 snapshots); the **magnitude** closes at k = 10 and tightens at k = 16 (`t = 5.66`) | №10, №12, №14 |
 | Is `b` special? | `r(b) = 1.29` sits inside the conditional interval `[+0.72, +2.81]` — **data-compatible** (percentile 14.6 %) | №18 |
-| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (90/90) | engine + tests |
+| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (98/98) | engine + tests |
 | Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/](web/) |
 
 <details>
@@ -116,7 +116,7 @@ research_b_bridge/
 │
 ├── theory/                          ← the theory documents, one per study (18 EN + 12 RU)
 │   └── ru/                          ← the Russian set
-├── data/                            ← 19 pinned JSON protocols (18 studies + 1 rerun audit)
+├── data/                            ← 20 pinned JSON protocols (19 studies + 1 rerun audit)
 ├── assets/                          ← 80 figures (20 studies × PNG+SVG × EN/RU) + 40 GIFs
 │   ├── branding/                    ← logo, banner, avatar, social card, hero animations
 │   └── ru/                          ← the Russian-labelled set
@@ -277,6 +277,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№16** | **The X2 backscatter anatomy** | Shear, initial conditions, or attractor? | ✅ the backscatter state **returns forward on 24/24** after +1600 steps — **a transient, not an attractor**; no large-scale diagnostic separates the states — a **window-phase property**, not a flow regime | 🔒 `p16p` |
 | **№17** | **The cross-method check** | Do the structural claims survive an independent solver? | ✅📋 RK4 + rotation form + full-complex FFT — numerics sharing **nothing**: determinism bitwise, forward base on **24/24** (+4.19·10⁻⁴) — the **sign claim is solver-independent**; magnitude comparison filed (decay stage) | 🔒 `p17q` |
 | **№18** | **The control-constant study** | Is the pinned b selected by the data? | ✅ the response identity `r(c) = c/c*` to 4.4·10⁻¹⁶; **r(b) = 1.29 INSIDE [+0.72, +2.81]** — b is data-compatible; selection percentile **14.6 %** — the honest "how special is b" number | 🔒 `p18r` |
+| **№19** | **The forced-stationary protocol (R7, stage 1)** | Can a balanced injection hold the pinned diagnostics? | 📋 D1 bitwise; **W5 PASS** — the Route-B share **0.168–0.182 in [0.10, 0.30] on 24/24**; the forward base **N_G(0) > 0 on 24/24** (mean +5.82·10⁻⁴); **filed**: the first-order loss-targeted calibration (P_INJECT = 31.64) overshoots — Re_λ drifts **313→379** against [150, 180], the band slope leaves [−1.9, −1.4], C_K 3.78 exceeds [1.2, 1.9]; the escape is a Re-targeted two-point calibration (stage 2) | 🔒 `p19s` |
 
 <details>
 <summary><b>📖 Era III — full headline results (click to unfold)</b></summary>
@@ -290,6 +291,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№16** | **The X2 backscatter-state anatomy** | The same trajectories re-run bitwise (window A reproduces the pinned №12 rows, max dev **0.0**) and extended by **+1600 steps**: the backscatter state of seed 424246 **returns FORWARD on 24/24 snapshots** (mean N_G(0): −3.67·10⁻⁵ → +2.28·10⁻⁵) — **a transient, not an attractor**; and no large-scale diagnostic separates the states (`E_large`, `U_large`, `S_large`, longitudinal skewness, vortex stretching all inside the forward spread) — the sign of N_G(0) at stream level is a **window-phase property**, not a flow regime |
 | **№17** | **The cross-method check** | RK4 + rotation form + full-complex FFT + Hermitian IC — numerics sharing NOTHING with the pinned engine: **R1 determinism bitwise** and **the forward base N_G(0) > 0 on 24/24 cross-method rows (+4.19·10⁻⁴)** — the sign claim is solver-independent; the magnitude agreement is entangled with the decay stage (κ_S 1.165 vs 1.142, slope −2.15 vs −3.31, ε-ratio 0.39 — filed with the №13 decay diagnosis); the shared escape: the forced-stationary protocol |
 | **№18** | **The control-constant study** | The b-free measurement: the forward class implies **c\* = N_G(0)/N⁽¹⁾ = 0.0485** against the pinned b = 0.0624; the response identity `r(c) = c/c\*` verified to 4.4·10⁻¹⁶ on a 2001-point grid; the verdict: **r(b) = 1.29 lies INSIDE the conditional interval [+0.72, +2.81]** — b is data-compatible; the selection percentile: **14.6 %** of uniform controls on [0, 3b] fit the data at least as well (the honest "how special is b" number, to be narrowed by the campaign) |
+| **№19** | **The forced-stationary protocol (R7, stage 1)** | The pre-registered calibration freezes P_INJECT = **31.64** (rate 6.64·10⁻⁵ per unit time at the pinned 0.1 over 300 draw pairs; target = the pinned-window loss |dE/dt| = 2.102·10⁻²); the run is deterministic (**D1 bitwise**), **W5 holds** (share 0.1735 in band) and the forward base survives on **24/24**; the filed block: the balance overshoots — the forced equilibrium sits at Re_λ ≈ 350–380 with k_η = 24.6 (k_max/k_η = 0.98, dissipation-straddled again), the band slope and C_K leave their bands, and the draw-pair floor does not close the accounting (the u-dependent part of the RK2 deposit dominates at strong forcing) — stage 2 calibrates on the achieved state (a Re-targeted two-point bisection) |
 
 </details>
 
@@ -431,9 +433,9 @@ python3 bb_cli.py calc cs --ck 1.5 --kappa 1.1418394
 Current state (as verified on the committed tree):
 
 ```text
-studies: 15/18 pass (3 filed)     gates: 86/95 pass (9 filed)
-claims : 90/90 verified           selftest: 18/18 passed
-manifest: every file pinned       pytest: 16/16 passed
+studies: 15/19 pass (4 filed)     gates: 89/103 pass (14 filed)
+claims : 98/98 verified           selftest: 18/18 passed
+manifest: every file pinned       pytest: 17/17 passed
 ```
 
 ---
@@ -454,7 +456,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Overview** | the master relation, KPI cards, the 18-step dramaturgy, the two-route table, the claims registry with live re-derivation |
 | **3D laboratory** | a real DNS in a web worker (12/16/24/32³ grids), volumetric raycast field, particle advection, three orthogonal slices, live spectrum, a-priori `C_s / N_G / κ_S` table |
 | **Studies** | interactive panels for the master relation, spectra, κ_S Monte-Carlo, the Δ-axis, B_θ response, universality, the dynamic procedure, the viscosity ladder, the error budget, streams & interval closure |
-| **Protocols** | all 18 studies with their gates and numbers straight from the pinned JSONs |
+| **Protocols** | all 19 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
 | **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 90 claims |
@@ -619,11 +621,11 @@ Real numbers, counted on the committed tree (not aspirational):
 
 | Layer | Count | Detail |
 |---|---|---|
-| 🐍 Study code (`code/*.py`) | **24 files · 12,243 LOC** | 18 studies + pinned engine copies + 3 figure/GIF layers |
+| 🐍 Study code (`code/*.py`) | **25 files · 12,679 LOC** | 19 studies + pinned engine copies + 3 figure/GIF layers |
 | ⚙️ Engine (`engine/*.py`) | **7 modules · 1,883 LOC** | core, registry, claims, export, manifest, CLI, selftest |
 | 🧪 Tests (`tests/`) | **8 files · 16 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
 | 📜 Theory (`theory/`) | **30 documents** | 18 EN + 12 RU, 3,492 lines (EN) |
-| 📋 Pinned protocols (`data/`) | **19 JSON** | 18 studies + 1 environment-rerun audit |
+| 📋 Pinned protocols (`data/`) | **20 JSON** | 19 studies + 1 environment-rerun audit |
 | 🖼️ Figures (`assets/`) | **80 files** | 20 studies × PNG+SVG × EN+RU |
 | 🎞️ Animations | **42 GIFs** | 20 EN + 20 RU study GIFs + 2 hero loops |
 | 🌐 Web laboratory (`web/`) | **425 files · 65.8 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
@@ -636,7 +638,7 @@ Real numbers, counted on the committed tree (not aspirational):
 
 ```mermaid
 flowchart TD
-    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>18 studies + figures/GIF layers<br/>24 py · 12k LOC"]
+    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>19 studies + figures/GIF layers<br/>25 py · 12.7k LOC"]
     ROOT --> THEORY["📁 theory/<br/>18 EN + 12 RU documents"]
     ROOT --> DATA["📁 data/<br/>19 pinned protocols"]
     ROOT --> ASSETS["📁 assets/<br/>80 figures · 42 GIFs<br/>📁 branding/"]
@@ -658,7 +660,7 @@ flowchart TD
 ## 🥧 The gate ledger as a picture
 
 ```mermaid
-pie title 95 verification gates across the 18 studies
+pie title 103 verification gates across the 19 studies
     "PASS (86)" : 86
     "FILED — documented findings (9)" : 9
 ```
@@ -745,7 +747,7 @@ You are reading a document that cannot quietly rot:
 1. **The claims ledger** — every headline number above is registered in
    `docs/CLAIMS.json` with its protocol, JSON pointer, printed value and
    tolerance. `python3 engine/bb_cli.py claims` recomputes all 90 from the
-   pinned JSONs: **90/90 verified, 0 drifted**.
+   pinned JSONs: **98/98 verified, 0 drifted**.
 2. **The manifest** — `MANIFEST.sha256` pins every file in the folder,
    including this README. `sha256sum -c MANIFEST.sha256` fails the moment
    anything changes unnoticed.
@@ -774,6 +776,7 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 | **v3** | 2026-12-11 | №10–№12: the error budget, the filter-axis b-response, the k = 10 closure; the environment qualifier; the full audit |
 | **v4** | 2026-12-11 | №13–№18: the 96³ run, the k = 16 campaign, the conditional machinery, the X2 anatomy, the cross-method check, the control study; the React/Vite laboratory; the claims ledger at 90/90 |
 | **v4.1** | 2026-12-12 | maintenance revision: manifest rebuilt to cover all files, re-run verification of №10/№15/№18, the audit addendum, the bilingual branding layer, gif13–gif20, READMEs for every subfolder — see [`FIXES.md`](FIXES.md) |
+| **v5** | 2026-12-12 | №19: the forced-stationary protocol (R7 stage 1, 48³) — the pre-registered calibration freezes P_INJECT = 31.64, D1 bitwise, W5 and the forward base hold on 24/24; the first-order balance overshoots and is filed with the diagnosis; the ledger at 98/98 |
 ---
 
 ## 🧪 Provenance & honesty
@@ -829,7 +832,7 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   printed in this README is registered in `docs/CLAIMS.json` with the
   protocol it comes from, the JSON pointer inside that protocol, the value
   *as printed* and the tolerance; `bb claims` recomputes all of them and
-  reports the deviation (**90/90 verified**). The gate was designed for
+  reports the deviation (**98/98 verified**). The gate was designed for
   exactly the failure mode this module is exposed to.
 * **The engine is tested against the protocols, not against itself.** The
   self-tests recompute the master relation, the Gaussian benchmark, the

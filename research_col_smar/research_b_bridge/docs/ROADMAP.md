@@ -85,6 +85,8 @@ the maintainer alone.
 
 ## R7 — **[new, highest value]** the forced-stationary protocol variant
 
+**Status update (2026-12-12): stage 1 EXECUTED as Research No. 19** (`p19s_forced_stationary`, 48³). The pre-registered loss-targeted calibration froze P_INJECT = 31.64 (rate 6.6427·10⁻⁵ per unit time at the pinned 0.1, 300 draw pairs; target = the pinned-window |dE/dt| = 2.102·10⁻²). D1 bitwise, W5 in band on 24/24 (0.168–0.182), the forward base 24/24; FILED: the first-order balance overshoots — the forced equilibrium sits at Re_λ ≈ 350–380 (k_η = 24.6, k_max/k_η = 0.98), and the draw-pair floor does not close the accounting at strong forcing. Stage 2 is re-registered accordingly: a Re-targeted two-point calibration on the achieved state (P = 10 and P = 31.64 bracket the band), then the W-block re-run.
+
 **Why.** No.13 measured the reason the Kolmogorov test cannot pass on
 this protocol at ANY grid: the injection ceiling `dt²·P/2` is two orders
 below the measured loss. The fix is a NEW protocol (no tuning of the
