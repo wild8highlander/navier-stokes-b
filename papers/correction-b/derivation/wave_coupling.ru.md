@@ -5,8 +5,7 @@
 [`verify_wave_coupling.py`](verify_wave_coupling.py) →
 [`wave_coupling.json`](wave_coupling.json); Lean:
 [`verification/lean4/WaveCoupling.lean`](../../../verification/lean4/WaveCoupling.lean)
-+ [`wave_coupling_check.py`](../../../verification/lean4/wave_coupling_check.py),
-записки: [`verification/lean4/WaveCoupling.NOTES.ru.md`](../../../verification/lean4/WaveCoupling.NOTES.ru.md).)
++ [`wave_coupling_check.py`](../../../verification/lean4/wave_coupling_check.py).)
 
 Ответ на вторую рецензию от декабря 2026. Рецензия приняла иерархию
 «b живёт внутри каждого вихря (локально, универсально); C_K сцепляет вихри

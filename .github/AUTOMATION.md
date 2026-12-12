@@ -5,8 +5,9 @@ and the small verification scripts CI relies on.
 
 | Path | Purpose |
 |---|---|
-| [`workflows/ci.yml`](workflows/README.md) | 10 jobs: workflow YAML guard, ruff, docs hygiene, manifest integrity, pytest matrix, verification smoke / monolith / tree audit, lab smoke, research golden (S14+S15) |
+| [`workflows/ci.yml`](workflows/README.md) | 14 jobs: workflow YAML guard, actionlint, ruff, docs hygiene, docs links, manifest integrity, pip-audit, pytest matrix, verification smoke / monolith / tree audit, lab smoke, research golden (S14+S15), web-app build |
 | [`workflows/lean-verify.yml`](workflows/README.md) | real Lean toolchain run on `verification/lean4/**` changes: lake build + axiom audit + runner |
+| [`workflows/security.yml`](workflows/README.md) | CodeQL (python, security-extended) on pushes to `main` and weekly; alerts go to the Security tab |
 | [`workflows/nightly.yml`](workflows/README.md) | nightly heavy suites: L5 3D full, monolith tasks 1-22, full research series with the Julia mirror |
 | [`workflows/pages.yml`](workflows/README.md) | deploys [`site/`](../site/README.md) to GitHub Pages |
 | [`workflows/release.yml`](workflows/README.md) | on tags `v*`: regenerates the manifest, packs full/light archives, publishes a draft release with `SHA256SUMS.txt` |
@@ -16,7 +17,7 @@ and the small verification scripts CI relies on.
 | [`dependabot.yml`](dependabot.yml) | monthly dependency updates (pip, cargo, GitHub Actions) |
 | [`FUNDING.yml`](FUNDING.yml) | sponsor links and author profiles |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Minimal Meritocracy code of conduct |
-| [`scripts/`](scripts/README.md) | `verify_manifest.py`, `regen_manifest.py`, `check_readmes.py` |
+| [`scripts/`](scripts/README.md) | `verify_manifest.py`, `regen_manifest.py`, `check_readmes.py`, `check_md_links.py` |
 
 Enable once after the first push: **Settings → Actions → General** (allow Actions),
 **Settings → Pages → Source: GitHub Actions**, and **Settings → General → Discussions**

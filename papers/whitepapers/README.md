@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/assets/brand/header_generic.svg" alt="navier-stokes-b flowing streamlines" width="100%"/>
+  <img src="../../assets/brand/header_generic.svg" alt="navier-stokes-b flowing streamlines" width="100%"/>
 </p>
 
 # `papers/whitepapers/` — the two-language whitepapers

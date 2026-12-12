@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
+  <img src="../../../../../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
 </p>
 
 # `Section2_PreprintNSE` — Preprint NSE — the analytical regularity chain (Lean 4)

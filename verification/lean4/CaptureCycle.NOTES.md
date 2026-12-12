@@ -5,12 +5,10 @@ derivation (Paper 2, `papers/correction-b/derivation/capture_cycle.tex`).**
 The follow-up module [`WaveCoupling.lean`](WaveCoupling.lean) (Paper 3,
 December-2026 second review) adds the chord algebra of the triad (why (3,3)
 cannot brake), the three competing drift readings of b, the derived chain
-exponent α with the pre-registered chain test, and the coupling algebra —
-see [`WaveCoupling.NOTES.md`](WaveCoupling.NOTES.md).
+exponent α with the pre-registered chain test, and the coupling algebra.
 Everything that can be proven is proven; everything that cannot is stated
 openly, in the same honesty register as the papers.** This revision answers
-the December-2026 external review point by point — see
-[`docs/AUDIT_FIXES.md`](docs/AUDIT_FIXES.md).
+the December-2026 external review point by point.
 
 ## What is proved (exact)
 

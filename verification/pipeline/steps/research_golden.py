@@ -25,6 +25,11 @@ RES = os.path.join(REPO, "nsb-lab-research", "research")
 ART = os.path.normpath(os.path.join(HERE, "..", "runstate", "artifacts"))
 PY = sys.executable or "python3"
 TOL = 1e-9
+# the absolute floor for near-zero residuals: values below 1e-9 are numerically
+# zero at this repository's measurement scales (every pinned quantity is O(1e-4)
+# or larger; the honest error metrics sit at 1e-11..1e-16 and drift in their
+# last digits between numpy builds — machine epsilon, not physics)
+ABS_TOL = 1e-9
 
 
 def compare(a, b, path, diffs):
@@ -38,12 +43,20 @@ def compare(a, b, path, diffs):
                 diffs.append(f"{path}.{k}: missing in the re-run")
             else:
                 compare(a[k], b[k], f"{path}.{k}", diffs)
+    elif isinstance(a, list) and isinstance(b, list):
+        # element-wise numeric compare: an exact list comparison dies on the
+        # last-ULP float drift between numpy builds, which is not physics
+        if len(a) != len(b):
+            diffs.append(f"{path}: length {len(a)} != {len(b)}")
+            return
+        for i, (x, y) in enumerate(zip(a, b)):
+            compare(x, y, f"{path}[{i}]", diffs)
     elif isinstance(a, bool) or isinstance(b, bool):
         if a != b:
             diffs.append(f"{path}: {a!r} != {b!r}")
     elif (isinstance(a, (int, float)) and isinstance(b, (int, float))):
         denom = max(abs(a), abs(b), 1e-300)
-        if abs(a - b) / denom > TOL:
+        if abs(a - b) / denom > TOL and max(abs(a), abs(b)) > ABS_TOL:
             diffs.append(f"{path}: {a!r} != {b!r} (rel {abs(a - b) / denom:.2e})")
     elif a != b:
         diffs.append(f"{path}: {a!r} != {b!r}")

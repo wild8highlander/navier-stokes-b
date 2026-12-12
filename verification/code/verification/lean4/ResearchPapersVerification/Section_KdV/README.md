@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
+  <img src="../../../../../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
 </p>
 
 # `Section4_KdV` — KdV — soliton interactions under the b-correction (Lean 4)

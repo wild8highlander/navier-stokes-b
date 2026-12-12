@@ -65,13 +65,31 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
-      - name: Install ruff
+          cache-dependency-path: requirements-ci.txt
+      - name: Install ruff (pinned to the version the tree is lint-clean with)
         run: |
-          pip install ruff
+          pip install ruff==0.17.7
           ruff --version
       - name: Ruff check (legacy research code excluded via pyproject)
         run: ruff check . --output-format=concise
+
+  actions-lint:
+    name: Actions lint (actionlint)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install actionlint v1.7.12 (checksum-verified)
+        run: |
+          curl -sL -o actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          curl -sL -o checksums.txt \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt
+          grep "actionlint_1.7.12_linux_amd64.tar.gz" checksums.txt | sha256sum -c -
+          tar xzf actionlint.tar.gz actionlint
+          ./actionlint --version
+      - name: Lint every workflow (expressions, shell semantics, matrix logic)
+        run: ./actionlint .github/workflows/*.yml
 
   docs-hygiene:
     name: Docs hygiene (README gates)
@@ -85,6 +103,18 @@ jobs:
       - name: Every directory has a README; primary READMEs are English-only
         run: python .github/scripts/check_readmes.py
 
+  docs-links:
+    name: Docs links (every relative link resolves)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: No dangling reference may survive an author deletion
+        run: python .github/scripts/check_md_links.py
+
   manifest-integrity:
     name: Manifest integrity (sha256)
     runs-on: ubuntu-24.04
@@ -96,6 +126,20 @@ jobs:
           python-version: "3.12"
       - name: Verify every file against MANIFEST.json
         run: python .github/scripts/verify_manifest.py
+
+  pip-audit:
+    name: Dependency audit (pip-audit on the pinned stack)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install pip-audit
+        run: pip install pip-audit
+      - name: Audit requirements-ci.txt against the PyPI advisory database
+        run: pip-audit -r requirements-ci.txt --progress-spinner off
 
   tests:
     name: Tests (py${{ matrix.python-version }})
@@ -111,9 +155,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       - name: Install the scientific stack
-        run: pip install numpy scipy matplotlib mpmath pytest
+        run: pip install -r requirements-ci.txt
       - name: Run pytest (heavy toolchains auto-skip when absent)
         run: python -m pytest verification/tests/ -v --tb=short
       - name: Publish the test verdict to the job summary
@@ -130,9 +174,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       - name: Install numpy and mpmath (the L-chain and the constants suite need them)
-        run: pip install numpy mpmath
+        run: pip install -r requirements-ci.txt
       - name: Run the aggregate runner (levels L1-L4 + monolith pinned task + exact constants + Lean audit)
         run: |
           set -o pipefail
@@ -157,7 +201,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       # The monolith is stdlib-only by contract: no pip install at all.
       - name: Run the full CI preset (tasks 1-15, two-pass, ~2 min)
         run: |
@@ -183,9 +227,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       - name: Install numpy and mpmath (group D re-runs the L-chain live)
-        run: pip install numpy mpmath
+        run: pip install -r requirements-ci.txt
       - name: Run the whole-tree auditor (structure, trust base, Lean core, L1-L4, Makefile hygiene)
         run: python verification/tools/audit/verify_repo.py
 
@@ -199,9 +243,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       - name: Install numpy and pytest
-        run: pip install numpy pytest
+        run: pip install -r requirements-ci.txt
       - name: Run all four lab experiments (smoke preset, EN + RU output)
         run: |
           python -m research_lab.run_lab --experiment taylor_green --preset smoke
@@ -221,12 +265,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-ci.txt
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.10"
       - name: Install numpy (the research suite is numpy + matplotlib)
-        run: pip install numpy matplotlib
+        run: pip install -r requirements-ci.txt
       - name: S14 — re-execute T–K and golden-compare against summary*.json
         run: python verification/pipeline/steps/research_golden.py
       - name: "S15 — the Julia mirror (mandatory: Julia is installed above)"
@@ -239,5 +283,35 @@ jobs:
             echo '```json'
             cat verification/pipeline/runstate/artifacts/research_golden.json 2>/dev/null || true
             cat verification/pipeline/runstate/artifacts/research_julia.json 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  web-app-build:
+    name: Web app build (B-Bridge Studio, Vite + React + three.js)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research_col_smar/research_b_bridge/web/source
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: research_col_smar/research_b_bridge/web/source/package-lock.json
+      - name: Install the exact lockfile tree
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck (tsc --noEmit)
+        run: npm run typecheck
+      - name: Production build (tsc + vite build)
+        run: npm run build 2>&1 | tee npm_build.log
+      - name: Publish the bundle stats to the job summary
+        if: always()
+        run: |
+          {
+            echo "### Web app build (B-Bridge Studio)"
+            echo '```'
+            tail -n 10 npm_build.log 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
