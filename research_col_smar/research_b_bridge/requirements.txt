@@ -3,6 +3,6 @@
 # layers; pytest runs the test suite. The exact producing stack is recorded
 # in environment.lock.txt and docs/ENVIRONMENT_PINNING.md.
 numpy>=1.24,<3.0
-matplotlib>=3.7
+matplotlib>=3.11.2
 pillow>=10.2
 pytest>=7.0
