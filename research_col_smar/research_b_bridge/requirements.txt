@@ -4,5 +4,5 @@
 # in environment.lock.txt and docs/ENVIRONMENT_PINNING.md.
 numpy>=1.24,<3.0
 matplotlib>=3.7
-pillow>=10.2
+pillow>=13.0.0
 pytest>=7.0
