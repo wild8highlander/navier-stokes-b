@@ -1,36 +1,121 @@
+# Dependabot — the automated dependency supply line. Weekly cadence with
+# grouped roll-ups (fewer, complete PRs instead of a monthly trickle), one
+# section per ecosystem/location actually present in the tree, and a frozen
+# core for the deterministic numerical stack: numpy / scipy / matplotlib /
+# mpmath are pinned EXACTLY in requirements-ci.txt because the shipped
+# research goldens (summary*.json) are bit-reproduced under those versions.
+# Bumping them is a golden-regeneration procedure
+# (verification/pipeline/RUNBOOK.md, S14), never a routine dependency PR.
+# Everything else updates on schedule.
+
 version: 2
+
 updates:
+  # --- Python: root project (pyproject + requirements-ci.txt) -------------
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 10
     labels: ["dependencies", "python"]
-    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      python-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # the golden contract: these pins move only together with a golden
+      # regeneration (bit-identical S14 / S15 numbers), not via a routine PR
+      - dependency-name: "numpy"
+      - dependency-name: "scipy"
+      - dependency-name: "matplotlib"
+      - dependency-name: "mpmath"
 
+  # --- Python: research_b_bridge layer ------------------------------------
   - package-ecosystem: "pip"
     directory: "/research_col_smar/research_b_bridge"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "04:10"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 6
     labels: ["dependencies", "python", "research_b_bridge"]
-    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      bridge-python-minor-and-patch:
+        update-types: ["minor", "patch"]
 
+  # --- npm: the fluid Next.js webapp --------------------------------------
   - package-ecosystem: "npm"
     directory: "/research_webapp_fluid/nextjs-source"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "04:20"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 10
     labels: ["dependencies", "javascript", "webapp"]
-    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      webapp-npm-minor-and-patch:
+        update-types: ["minor", "patch"]
 
+  # --- npm: B-Bridge Studio (Vite + React + three.js) ----------------------
   - package-ecosystem: "npm"
     directory: "/research_col_smar/research_b_bridge/web/source"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "04:30"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 10
     labels: ["dependencies", "javascript", "webapp"]
-    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      bridge-npm-minor-and-patch:
+        update-types: ["minor", "patch"]
 
+  # --- Rust: nsb-lab-multilang/rust (was missing entirely) -----------------
+  - package-ecosystem: "cargo"
+    directory: "/nsb-lab-multilang/rust"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:40"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 6
+    labels: ["dependencies", "rust"]
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      rust-minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  # --- GitHub Actions: every workflow, one weekly roll-up PR ----------------
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "04:50"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 10
     labels: ["dependencies", "ci"]
-    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      actions-rollup:
+        patterns: ["*"]

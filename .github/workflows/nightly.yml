@@ -25,7 +25,7 @@ jobs:
         run: |
           set -o pipefail
           python verification/scripts/python_levels/verify_all.py 2>&1 | tee L5_chain.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: l5-full-logs
           path: |
@@ -46,7 +46,7 @@ jobs:
         run: |
           set -o pipefail
           python verification/verify_ns_full.py --task all 2>&1 | tee monolith_full.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: monolith-full-logs
           path: |
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
         with:
           version: "1.10"
       - name: Install numpy + matplotlib
@@ -82,7 +82,7 @@ jobs:
           assert d['pass'], d['verdicts']
           print('exp M PASS: ratio =', round(d['ratio_mean'], 4), '±', round(d['ratio_std'], 4))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: research-full-protocols
           path: |

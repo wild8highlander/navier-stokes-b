@@ -12,8 +12,8 @@
   },
   "files": {
     ".github/AUTOMATION.md": {
-      "sha256": "3ed7987199fd48544e329522a9a1d944732192c2303dfd836138a7debe0cba33",
-      "bytes": 2208
+      "sha256": "21d253ae7036ae5e724c89053d0369d04bbbe2d6c9c3188f06e08857b0deeb07",
+      "bytes": 2461
     },
     ".github/CODEOWNERS": {
       "sha256": "456cf9e49919e319c91892a87f973689852ab762dfd30d3eda0ca7da467eb525",
@@ -52,12 +52,16 @@
       "bytes": 1296
     },
     ".github/dependabot.yml": {
-      "sha256": "bc09944a3e290a2be031e5629ffd1816e2b2a5f27c7dc42764a6a976cc00fae2",
-      "bytes": 991
+      "sha256": "571227043efd7db5b57ae4ea60834197ebbf2016011f5af8c1d321ac4627e286",
+      "bytes": 3816
     },
     ".github/scripts/README.md": {
-      "sha256": "d59ed6dc7a46046593c2af3ce89f3bc6917951c88ea1c908aba7905326245c74",
-      "bytes": 1363
+      "sha256": "bcd469fb2ff4294104522ecb5df83a67a414a627cbd3296643ac4c3ec8294e06",
+      "bytes": 1644
+    },
+    ".github/scripts/check_action_pins.py": {
+      "sha256": "a65ee69b4104450902231bb5c5d5efd431df0ed2ade8454624adde2806e42b7f",
+      "bytes": 1544
     },
     ".github/scripts/check_md_links.py": {
       "sha256": "6419708a82d46a5ef9139ac4da8e2c6fa70caa551d004a2d28544c934c20fd74",
@@ -76,20 +80,20 @@
       "bytes": 1752
     },
     ".github/workflows/README.md": {
-      "sha256": "f27c718982ce1115134d964a5cbc47eae8f658566c1d17ada179b148d735e80d",
-      "bytes": 4445
+      "sha256": "c67be07f35348870c7d12eeddf806348917bd735b19156751594729213ddc9f8",
+      "bytes": 4625
     },
     ".github/workflows/ci.yml": {
-      "sha256": "302e8fdaa1bc9cde735d96d70678afd45de00c6d5d1e9ac00d1685cbd335e86a",
-      "bytes": 12703
+      "sha256": "e3e998737caacc1d902818309c6010721ed1715d91aea6f662037bee371cbc45",
+      "bytes": 13354
     },
     ".github/workflows/lean-verify.yml": {
-      "sha256": "a7639e36b466f858a4f94a0e52b2d251e0c21fc5807f6e3b795f62fc4bf14a56",
-      "bytes": 2511
+      "sha256": "1cdaf5fc2112d96962e329b90ac7d747ee4bf3b40a366dacdf44af1fad24af97",
+      "bytes": 2597
     },
     ".github/workflows/nightly.yml": {
-      "sha256": "858e75e8d763dda401fab6c3b5a8126eb30b28c1756ad39de500ce7be7d1ed7f",
-      "bytes": 3456
+      "sha256": "974c22aad3a701afc936733f696684e54cbb2a1826ec820f2c2300b0616c05af",
+      "bytes": 3628
     },
     ".github/workflows/pages.yml": {
       "sha256": "32dbeeeaa134c7bd66ca515f2f8543cb9caf2818829df885428e7009c1885fd7",
@@ -100,8 +104,8 @@
       "bytes": 1964
     },
     ".github/workflows/security.yml": {
-      "sha256": "17c9b205b028287b8d7adc2ae38f6478dcb11aa9042e2c76610566742257b3a3",
-      "bytes": 978
+      "sha256": "0765cf4cb7037a0aa2d77fdeaffb35086a771563fff3b62001d503849b025bbe",
+      "bytes": 1064
     },
     ".gitignore": {
       "sha256": "272a356670b67b7bcc7f2b0c850c2c18caf406994736fe4b72a62827a96c3fa5",

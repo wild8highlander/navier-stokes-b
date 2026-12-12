@@ -81,15 +81,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install actionlint v1.7.12 (checksum-verified)
         run: |
-          curl -sL -o actionlint.tar.gz \
+          curl -fsSL -o actionlint_1.7.12_linux_amd64.tar.gz \
             https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
-          curl -sL -o checksums.txt \
+          curl -fsSL -o actionlint_checksums.txt \
             https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_checksums.txt
-          grep "actionlint_1.7.12_linux_amd64.tar.gz" checksums.txt | sha256sum -c -
-          tar xzf actionlint.tar.gz actionlint
+          grep "actionlint_1.7.12_linux_amd64.tar.gz$" actionlint_checksums.txt | sha256sum -c -
+          tar xzf actionlint_1.7.12_linux_amd64.tar.gz actionlint
           ./actionlint --version
       - name: Lint every workflow (expressions, shell semantics, matrix logic)
         run: ./actionlint .github/workflows/*.yml
+
+  actions-pinning:
+    name: Actions pinning audit (full-length commit SHAs)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Every action reference must be a full-length commit SHA (repo Actions policy)
+        run: python .github/scripts/check_action_pins.py
 
   docs-hygiene:
     name: Docs hygiene (README gates)
@@ -266,7 +278,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-ci.txt
-      - uses: julia-actions/setup-julia@v2
+      - uses: julia-actions/setup-julia@4c0cb0fce8556fdb04a90347310e5db8b1f98fb9 # v2
         with:
           version: "1.10"
       - name: Install numpy (the research suite is numpy + matplotlib)
@@ -295,7 +307,7 @@ jobs:
         working-directory: research_col_smar/research_b_bridge/web/source
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
