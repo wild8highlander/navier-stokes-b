@@ -293,6 +293,92 @@ STUDIES = [
                     "состояния сидит при большем числе Рейнольдса, чем "
                     "затухающее окно, из которого взята цель; этап 2: "
                     "двухточечная калибровка по Re_lambda"},
+    {"no": 20, "key": "p20t_forced_stationary_stage2",
+     "script": "code/20_forced_stationary_stage2.py",
+     "figure": None,
+     "question_en": "Does the Re-targeted two-point calibration (R7 "
+                    "stage 2) bring the held state into the [150, 180] "
+                    "band?",
+     "title_ru": "Форсируемо-стационарный протокол, этап 2 (R7): "
+                 "двухточечная калибровка по Re_lambda",
+     "question_ru": "Приводит ли Re-таргетированная двухточечная "
+                    "калибровка (R7, этап 2) удерживаемое состояние в "
+                    "полосу [150, 180]?",
+     "headline_en": "The measured map Re_lambda(P) over the registered "
+                    "ladder {10, 31.64, 3.33, 1.11, 0.37} (all five "
+                    "points mid-relaxation at the 6400-step cap: none "
+                    "equilibrated) is not log-linear to 0.10 (residual "
+                    "0.188), so the freeze fell to the nearest-point "
+                    "rule: P_STAR = 0.37; the W-block holds the Route-B "
+                    "share (0.121 in [0.10, 0.30]) and the forward base "
+                    "on 24/24 (mean +6e-6) at Re_lambda 209.3 - but C1 "
+                    "(dE/dt = -1.17*eps at the cap), C2 (209.3 against "
+                    "[150, 180]), C3 (P_in/eps = -0.17), W4 (slope "
+                    "-9.62) and W4b (C_K 0.11) FILED: the band is not "
+                    "reachable by P-scaling alone at 48^3 - the held "
+                    "state's Reynolds number floor sits above it within "
+                    "the compute cap; escape registered: stage 3, the "
+                    "nu-matched variant (the No.9 ladder direction at "
+                    "held stationarity)",
+     "headline_ru": "Измеренная карта Re_lambda(P) по зарегистрированной "
+                    "лестнице {10, 31.64, 3.33, 1.11, 0.37} (все пять "
+                    "точек в середине релаксации на капе 6400 шагов: ни "
+                    "одна не уравновешена) не лог-линейна с запасом 0.10 "
+                    "(невязка 0.188), заморозка ушла в правило ближайшей "
+                    "точки: P_STAR = 0.37; W-блок держит долю маршрута B "
+                    "(0.121 в [0.10, 0.30]) и форвард-базу на 24/24 "
+                    "(среднее +6е-6) при Re_lambda 209.3 - но C1 "
+                    "(dE/dt = -1.17*eps на капе), C2 (209.3 против "
+                    "[150, 180]), C3 (P_in/eps = -0.17), W4 (наклон "
+                    "-9.62) и W4b (C_K 0.11) ПОДШИТЫ: полоса недостижима "
+                    "одним P-скейлингом на 48^3 - этаж числа Рейнольдса "
+                    "удерживаемого состояния сидит выше полосы в пределах "
+                    "вычислительного капа; выход зарегистрирован: этап 3, "
+                    "вариант с подгонкой nu (направление лестницы No.9 "
+                    "при удержанной стационарности)"},
+    {"no": 21, "key": "p21u_natural_forcing",
+     "script": "code/21_natural_forcing.py",
+     "figure": None,
+     "question_en": "Do the headline claims survive literature-anchored "
+                    "modulation of the stationary protocol by the sun, "
+                    "the moon, the wind and the water cycle?",
+     "title_ru": "Отклик на природный форсинг (солнце, луна, ветер, "
+                 "круговорот воды)",
+     "question_ru": "Переживают ли главные выводы "
+                    "литературно-обоснованную модуляцию стационарного "
+                    "протокола солнцем, луной, ветром и круговоротом "
+                    "воды?",
+     "headline_en": "The base state is the №20 W-block trajectory "
+                    "BITWISE (N0) and every profile keeps determinism "
+                    "(N1), the mean-fair modulation (N2), the forward "
+                    "base N_G(0) > 0 on 24/24 (N3), the channel O(1) "
+                    "(r = 0.88-1.75, N5) and the mean state within "
+                    "+7 % of №20 (N6, |Re-209.3| <= 15); the "
+                    "literature-anchored modulation is genuinely "
+                    "applied (N7a: std(m) 0.013-0.397; the water train "
+                    "delivers its burst, N7c); FILED on all four "
+                    "profiles: N4 - the Route-B share mean sits below "
+                    "0.10 (0.028-0.035) at the №20 P-floor state, the "
+                    "band's lower edge reflecting the stronger-forcing "
+                    "№19/№13-era states; and on wind only: N7b - the "
+                    "snapshot-level dissipation does not track the "
+                    "gusts; the full-period solar/tidal response is "
+                    "the registered continuation",
+     "headline_ru": "Базовое состояние - траектория W-блока №20 "
+                    "ПОБИТОВО (N0), и каждый профиль держит "
+                    "детерминизм (N1), средне-честную модуляцию (N2), "
+                    "форвард-базу N_G(0) > 0 на 24/24 (N3), канал O(1) "
+                    "(r = 0.88-1.75, N5) и среднее состояние в +7 % от "
+                    "№20 (N6); литературно-обоснованная модуляция "
+                    "реально применена (N7a: std(m) 0.013-0.397; поезд "
+                    "воды приносит свой всплеск, N7c); ПОДШИТО на всех "
+                    "четырёх профилях: N4 - средняя доля маршрута B "
+                    "ниже 0.10 (0.028-0.035) у состояния P-этажа №20 - "
+                    "нижняя кромка полосы отражает состояния с сильным "
+                    "форсированием эпохи №19/№13; и только на ветре: "
+                    "N7b - диссипация на уровне снимков не отслеживает "
+                    "порывы; полный по периоду отклик солнца/луны - "
+                    "зарегистрированное продолжение"},
 ]
 
 REQUIRED_KEYS = ["program", "title", "date"]

@@ -31,7 +31,7 @@ flowchart TD
     CLAIMS --> CLI
     EXP --> WEB["../web/data/<br/>веб-бандл"]
     MAN["bb_manifest.py<br/>сборка + проверка MANIFEST.sha256"] --> CLI
-    CLI --> OUT["stdout: честное состояние<br/>15/18 исследований · 86/95 ворот<br/>90/90 утверждений · 18/18 самотестов"]
+    CLI --> OUT["stdout: честное состояние<br/>15/21 исследований · 125/149 ворот<br/>125/125 утверждений · 18/18 самотестов"]
 ```
 
 ## 🧭 Семь модулей
@@ -100,8 +100,8 @@ python3 bb_cli.py cache          # состояние кэша DNS-снимко�
 Клоппера–Пирсона №15, контрольное тождество №15/№18 и состояние реестра.
 
 ```text
-[PASS] registry: every study passes or is filed   15/18 pass (3 filed)
-[PASS] registry: every gate passes or its failure is filed   86/95 (9 filed)
+[PASS] registry: every study passes or is filed   15/21 pass (6 filed)
+[PASS] registry: every gate passes or its failure is filed   125/149 (24 filed)
 [PASS] registry: no schema issues
 [PASS] Clopper-Pearson dual implementation agrees (No.15)    max dev 1.1e-16
 [PASS] control-b identity r(b) = b/c* (No.15/No.18)          r(b) = 1.2854

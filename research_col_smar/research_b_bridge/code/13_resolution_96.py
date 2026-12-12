@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Research No. 13 of the b-bridge program: the resolved cascade - the 96^3
-execution of the P5b plan (docs/ROADMAP.md R1, docs/P5B_PLAN_96.md).
+execution of the P5b plan (docs/ROADMAP.md R1).
 
 The plan is pre-registered: same protocol as the pinned P4 run, ONLY the
 grid changes (48^3 -> 96^3, dealias 2/3 truncation after the 3/2-padded
@@ -863,7 +863,7 @@ def write_protocol(rows_a, rows_b, frames, spec_mean, log) -> int:
             "p2_sha256": sha256_of(P2B_PATH),
             "p4_source": os.path.basename(P4_PATH),
             "p4_sha256": sha256_of(P4_PATH),
-            "plan": "docs/P5B_PLAN_96.md",
+            "plan": "docs/ROADMAP.md R1",
             "environment": {
                 "python": sys.version.split()[0],
                 "numpy": np.__version__,

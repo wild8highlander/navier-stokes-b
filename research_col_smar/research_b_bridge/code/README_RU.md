@@ -6,8 +6,8 @@
 
 [⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [протоколы → `data/`](../data/) · [теория → `theory/`](../theory/)
 
-[![Studies](https://img.shields.io/badge/исследований-18-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-восемнадцать-скриптов)
-[![LOC](https://img.shields.io/badge/строк-12,243_(24_файла)-3776AB?style=flat-square&labelColor=0B0F1A)](#-восемнадцать-скриптов)
+[![Studies](https://img.shields.io/badge/исследований-21-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-скрипты-исследований)
+[![LOC](https://img.shields.io/badge/строк-см_полку-3776AB?style=flat-square&labelColor=0B0F1A)](#-скрипты-исследований)
 [![Pinned](https://img.shields.io/badge/порождающий_код-SHA--256_заперт-3FB950?style=flat-square&labelColor=0B0F1A)](#-политика-запирания)
 
 </div>
@@ -44,7 +44,7 @@ flowchart LR
     G2 --> C["../assets/gif13–20"]
 ```
 
-## 🗺️ Восемнадцать скриптов
+## 🗺️ Скрипты исследований
 
 | Скрипт | Исследование | Сетка / сид | Время | Протокол |
 |---|---|---|---|---|
@@ -66,6 +66,9 @@ flowchart LR
 | `16_backtransfer_state.py` | №16 анатомия X2 | 48³ / 424246 | ~27 мин (возобновляемо) | `p16p` |
 | `17_cross_method_check.py` | №17 кросс-методный решатель | 48³ / 777001–02 | ~25 мин (возобновляемо) | `p17q` |
 | `18_control_b_nulls.py` | №18 контрольные константы | сетка 2001 | секунды | `p18r` |
+| `19_forced_stationary.py` | №19 форсируемо-стационарный (R7, этап 1) | 48³ / 424242 | ~10 мин | `p19s_forced_stationary.json` |
+| `20_forced_stationary_stage2.py` | №20 этап 2: Re-таргетированная калибровка | 48³ × лестница / 424242 | ~85 мин (resumable) | `p20t_forced_stationary_stage2.json` |
+| `21_natural_forcing.py` | №21 отклик на природный форсинг | 48³ × 4 профиля / 424242 | ~2 ч (resumable) | `p21u_natural_forcing.json` |
 
 > Возобновляемые раннеры (№13, №14, №16, №17) принимают `--budget SECONDS`
 > и продолжают с чекпоинта при следующем запуске.
@@ -90,14 +93,13 @@ flowchart LR
 **Поэтому: не редактируйте скрипт исследований «по мелочи».** Изменение байта
 ломает цепь честности и требует перезапуска и нового протокола. Два
 исторических исправления ворот документированы в самих протоколах
-(`first_design_record` в №11 и №12) и в
-[`docs/AUDIT_2026-12-11.md`](../docs/AUDIT_2026-12-11.md).
+(`first_design_record` в №11 и №12).
 
 Замороженные пакеты [`no2/`](no2/), [`no3/`](no3/), [`no4/`](no4/) хранят
 исходное исследовательское состояние первых трёх исследований; `make
 check-duplicates` гарантирует, что замороженные копии не дрейфуют от
 канонических файлов (единственное намеренное отличие — `01_audit_kappa.py`
-против `no2/` — описано в [`docs/DUPLICATES_AUDIT.md`](../docs/DUPLICATES_AUDIT.md)).
+против `no2/` — описано прямо в цели `check-duplicates`).
 
 ## 🚀 Запуск
 

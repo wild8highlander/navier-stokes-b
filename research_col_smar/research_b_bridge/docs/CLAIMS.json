@@ -883,6 +883,249 @@
    "pointer": "run.aggregates.ck_fit_mean",
    "expected": 3.7846155943675903,
    "tol": 0.05
+  },
+  {
+   "id": "n20_p_star",
+   "doc": "README.md",
+   "label": "No.20 frozen P_STAR (nearest-point rule)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "parameters.P_inject_frozen",
+   "expected": 0.37,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_curve_p10",
+   "doc": "README.md",
+   "label": "No.20 calibration curve Re(10)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.points.0.window.re_lambda_mean",
+   "expected": 402.34028411950686,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_curve_p3164",
+   "doc": "README.md",
+   "label": "No.20 calibration curve Re(31.64)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.points.1.window.re_lambda_mean",
+   "expected": 787.6045870689136,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_curve_p333",
+   "doc": "README.md",
+   "label": "No.20 calibration curve Re(3.33)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.points.2.window.re_lambda_mean",
+   "expected": 289.4156507384881,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_curve_p111",
+   "doc": "README.md",
+   "label": "No.20 calibration curve Re(1.11)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.points.3.window.re_lambda_mean",
+   "expected": 253.85625604059214,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_curve_p037",
+   "doc": "README.md",
+   "label": "No.20 calibration curve Re(0.37)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.points.4.window.re_lambda_mean",
+   "expected": 209.3447471019,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_fit_residual",
+   "doc": "README.md",
+   "label": "No.20 map log-log residual (filed: > 0.10)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "calibration.fit.max_rel_residual",
+   "expected": 0.18769204230740183,
+   "tol": 0.01
+  },
+  {
+   "id": "n20_re_mean",
+   "doc": "README.md",
+   "label": "No.20 W-block Re_lambda mean (filed: above the band)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.re_lambda_mean",
+   "expected": 209.3447471019,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_share",
+   "doc": "README.md",
+   "label": "No.20 Route-B share (W5 in band)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.routeB_share_mean",
+   "expected": 0.1207429152423717,
+   "tol": 0.02
+  },
+  {
+   "id": "n20_forward",
+   "doc": "README.md",
+   "label": "No.20 forward fraction 24/24",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.forward_fraction",
+   "expected": 1.0,
+   "tol": 1e-09
+  },
+  {
+   "id": "n20_slope",
+   "doc": "README.md",
+   "label": "No.20 band slope mean (filed)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.slope_free_mean",
+   "expected": -9.621024994384884,
+   "tol": 0.02
+  },
+  {
+   "id": "n20_ck",
+   "doc": "README.md",
+   "label": "No.20 C_K fit mean (filed)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.ck_fit_mean",
+   "expected": 0.11046927059265725,
+   "tol": 0.02
+  },
+  {
+   "id": "n20_pin_over_eps",
+   "doc": "README.md",
+   "label": "No.20 P_in/eps at the state (C3 filed)",
+   "protocol": "p20t_forced_stationary_stage2",
+   "pointer": "run.aggregates.P_in_over_eps",
+   "expected": -0.1740492648568396,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_t_lo",
+   "doc": "README.md",
+   "label": "No.21 measured T_LO of the base state",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "parameters.T_LO_dns",
+   "expected": 21.82789051897512,
+   "tol": 1e-09
+  },
+  {
+   "id": "n21_solar_re",
+   "doc": "README.md",
+   "label": "No.21 solar (the one-sided diurnal cycle): Re_lambda mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.0.aggregates.re_lambda_mean",
+   "expected": 224.4799765008696,
+   "tol": 1e-09
+  },
+  {
+   "id": "n21_solar_share",
+   "doc": "README.md",
+   "label": "No.21 solar (the one-sided diurnal cycle): Route-B share mean (N4 filed)",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.0.aggregates.routeB_share_mean",
+   "expected": 0.028403261153782135,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_solar_r",
+   "doc": "README.md",
+   "label": "No.21 solar (the one-sided diurnal cycle): b-shift ratio mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.0.aggregates.b_shift_ratio_mean",
+   "expected": 1.7446816554471176,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_tidal_re",
+   "doc": "README.md",
+   "label": "No.21 tidal (the M2 moon): Re_lambda mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.1.aggregates.re_lambda_mean",
+   "expected": 224.26126243457176,
+   "tol": 1e-09
+  },
+  {
+   "id": "n21_tidal_share",
+   "doc": "README.md",
+   "label": "No.21 tidal (the M2 moon): Route-B share mean (N4 filed)",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.1.aggregates.routeB_share_mean",
+   "expected": 0.028689441193486976,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_tidal_r",
+   "doc": "README.md",
+   "label": "No.21 tidal (the M2 moon): b-shift ratio mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.1.aggregates.b_shift_ratio_mean",
+   "expected": 1.7509229872361634,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_wind_re",
+   "doc": "README.md",
+   "label": "No.21 wind (the OU gusts): Re_lambda mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.2.aggregates.re_lambda_mean",
+   "expected": 202.28066354182178,
+   "tol": 1e-09
+  },
+  {
+   "id": "n21_wind_share",
+   "doc": "README.md",
+   "label": "No.21 wind (the OU gusts): Route-B share mean (N4 filed)",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.2.aggregates.routeB_share_mean",
+   "expected": 0.03472169200619633,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_wind_r",
+   "doc": "README.md",
+   "label": "No.21 wind (the OU gusts): b-shift ratio mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.2.aggregates.b_shift_ratio_mean",
+   "expected": 0.8780878842708999,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_water_re",
+   "doc": "README.md",
+   "label": "No.21 water (the burst train): Re_lambda mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.3.aggregates.re_lambda_mean",
+   "expected": 224.1110324934866,
+   "tol": 1e-09
+  },
+  {
+   "id": "n21_water_share",
+   "doc": "README.md",
+   "label": "No.21 water (the burst train): Route-B share mean (N4 filed)",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.3.aggregates.routeB_share_mean",
+   "expected": 0.028651804169918044,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_water_r",
+   "doc": "README.md",
+   "label": "No.21 water (the burst train): b-shift ratio mean",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.3.aggregates.b_shift_ratio_mean",
+   "expected": 1.7530355939611357,
+   "tol": 0.02
+  },
+  {
+   "id": "n21_wind_m_std",
+   "doc": "README.md",
+   "label": "No.21 wind: realized modulation std",
+   "protocol": "p21u_natural_forcing",
+   "pointer": "profiles.2.aggregates.m_realized_std",
+   "expected": 0.39697012596557124,
+   "tol": 0.02
   }
  ]
 }

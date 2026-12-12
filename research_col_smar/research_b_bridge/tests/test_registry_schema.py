@@ -4,7 +4,7 @@ import bb_registry
 
 def test_all_studies_present():
     st = bb_registry.state()
-    assert st["n_studies"] == 19
+    assert st["n_studies"] == 21
     assert all(s["exists"] for s in st["studies"])
 
 

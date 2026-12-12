@@ -1,6 +1,6 @@
 # 🇷🇺 `assets/ru/` — набор с русскими подписями
 
-[⬆ родительский README](../README_RU.md) · [English set →](../) · [English twin of this folder →](../README.md)
+[⬆ родительский README](../../README_RU.md) · [English set →](../) · [English twin of this folder →](../README.md)
 
 Русскоязычные двойники всех 20 фигур (PNG + SVG) и всех 20 исследовательских
 анимаций. Генерируются теми же скриптами, что и английский набор

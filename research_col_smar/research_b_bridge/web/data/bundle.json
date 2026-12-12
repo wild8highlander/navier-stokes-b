@@ -4,9 +4,9 @@
   "title": "B-Bridge - the phase-coherence program",
   "subtitle": "b -> phase coherence -> transport statistics -> (C_K, C_s)",
   "generated_by": "engine/bb_export.py",
-  "n_studies": 19,
-  "n_gates": 103,
-  "n_gates_pass": 89,
+  "n_studies": 21,
+  "n_gates": 149,
+  "n_gates_pass": 125,
   "n_studies_pass": 15
  },
  "constants": {
@@ -7894,7 +7894,7 @@
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
     "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
-    "plan": "docs/P5B_PLAN_96.md",
+    "plan": "docs/ROADMAP.md R1",
     "environment": {
      "python": "3.12.16",
      "numpy": "2.1.3",
@@ -8567,11 +8567,329 @@
    "series": {},
    "constants": {},
    "provenance": {}
+  },
+  {
+   "no": 20,
+   "key": "p20t_forced_stationary_stage2",
+   "program": "P20-T_forced_stationary_stage2",
+   "title_en": "The forced-stationary protocol variant, stage 2 (ROADMAP R7) - the Re-targeted two-point calibration on the achieved state and the W-block re-run at the frozen P_STAR; a NEW pre-registered protocol",
+   "title_ru": "Форсируемо-стационарный протокол, этап 2 (R7): двухточечная калибровка по Re_lambda",
+   "question_en": "Does the Re-targeted two-point calibration (R7 stage 2) bring the held state into the [150, 180] band?",
+   "question_ru": "Приводит ли Re-таргетированная двухточечная калибровка (R7, этап 2) удерживаемое состояние в полосу [150, 180]?",
+   "headline_ru": "Измеренная карта Re_lambda(P) по зарегистрированной лестнице {10, 31.64, 3.33, 1.11, 0.37} (все пять точек в середине релаксации на капе 6400 шагов: ни одна не уравновешена) не лог-линейна с запасом 0.10 (невязка 0.188), заморозка ушла в правило ближайшей точки: P_STAR = 0.37; W-блок держит долю маршрута B (0.121 в [0.10, 0.30]) и форвард-базу на 24/24 (среднее +6е-6) при Re_lambda 209.3 - но C1 (dE/dt = -1.17*eps на капе), C2 (209.3 против [150, 180]), C3 (P_in/eps = -0.17), W4 (наклон -9.62) и W4b (C_K 0.11) ПОДШИТЫ: полоса недостижима одним P-скейлингом на 48^3 - этаж числа Рейнольдса удерживаемого состояния сидит выше полосы в пределах вычислительного капа; выход зарегистрирован: этап 3, вариант с подгонкой nu (направление лестницы No.9 при удержанной стационарности)",
+   "date": "2026-12-12",
+   "script": "code/20_forced_stationary_stage2.py",
+   "figure": null,
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "C0_calibration_frozen",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "C1_budget_balance",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "C2_re_lambda_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "C3_accounting_at_state",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W4_slope_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W4b_ck_band",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "W5_routeB_share_band",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "D1_determinism_bitwise",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {}
+  },
+  {
+   "no": 21,
+   "key": "p21u_natural_forcing",
+   "program": "P21-U_natural_forcing",
+   "title_en": "The natural-forcing response study: literature-anchored modulation of the forced-stationary protocol by the sun, the moon, the wind and the water cycle; the headline claims measured under realistic non-stationarity",
+   "title_ru": "Отклик на природный форсинг (солнце, луна, ветер, круговорот воды)",
+   "question_en": "Do the headline claims survive literature-anchored modulation of the stationary protocol by the sun, the moon, the wind and the water cycle?",
+   "question_ru": "Переживают ли главные выводы литературно-обоснованную модуляцию стационарного протокола солнцем, луной, ветром и круговоротом воды?",
+   "headline_ru": "Базовое состояние - траектория W-блока №20 ПОБИТОВО (N0), и каждый профиль держит детерминизм (N1), средне-честную модуляцию (N2), форвард-базу N_G(0) > 0 на 24/24 (N3), канал O(1) (r = 0.88-1.75, N5) и среднее состояние в +7 % от №20 (N6); литературно-обоснованная модуляция реально применена (N7a: std(m) 0.013-0.397; поезд воды приносит свой всплеск, N7c); ПОДШИТО на всех четырёх профилях: N4 - средняя доля маршрута B ниже 0.10 (0.028-0.035) у состояния P-этажа №20 - нижняя кромка полосы отражает состояния с сильным форсированием эпохи №19/№13; и только на ветре: N7b - диссипация на уровне снимков не отслеживает порывы; полный по периоду отклик солнца/луны - зарегистрированное продолжение",
+   "date": "2026-12-12",
+   "script": "code/21_natural_forcing.py",
+   "figure": null,
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "N0_base_state_bitwise@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N1_determinism_bitwise@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N2_mean_fair@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N3_forward_base@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N4_routeB_share_band@solar",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "N5_channel_O1@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N6_state_robust@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7a_modulation_applied@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N8_pinned_machinery@solar",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N0_base_state_bitwise@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N1_determinism_bitwise@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N2_mean_fair@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N3_forward_base@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N4_routeB_share_band@tidal",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "N5_channel_O1@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N6_state_robust@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7a_modulation_applied@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N8_pinned_machinery@tidal",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N0_base_state_bitwise@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N1_determinism_bitwise@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N2_mean_fair@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N3_forward_base@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N4_routeB_share_band@wind",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "N5_channel_O1@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N6_state_robust@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7a_modulation_applied@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N8_pinned_machinery@wind",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7b_dissipation_tracks_forcing@wind",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "N0_base_state_bitwise@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N1_determinism_bitwise@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N2_mean_fair@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N3_forward_base@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N4_routeB_share_band@water",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "N5_channel_O1@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N6_state_robust@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7a_modulation_applied@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N8_pinned_machinery@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "N7c_burst_in_record@water",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {}
   }
  ],
  "claims": {
-  "n_claims": 98,
-  "n_ok": 98,
+  "n_claims": 125,
+  "n_ok": 125,
   "n_drift": 0,
   "n_missing": 0,
   "results": [
@@ -9650,6 +9968,303 @@
     "expected": 3.7846155943675903,
     "tol": 0.05,
     "actual": 3.7846155943675903,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_p_star",
+    "doc": "README.md",
+    "label": "No.20 frozen P_STAR (nearest-point rule)",
+    "pointer": "parameters.P_inject_frozen",
+    "expected": 0.37,
+    "tol": 1e-09,
+    "actual": 0.37,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_curve_p10",
+    "doc": "README.md",
+    "label": "No.20 calibration curve Re(10)",
+    "pointer": "calibration.points.0.window.re_lambda_mean",
+    "expected": 402.34028411950686,
+    "tol": 1e-09,
+    "actual": 402.34028411950686,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_curve_p3164",
+    "doc": "README.md",
+    "label": "No.20 calibration curve Re(31.64)",
+    "pointer": "calibration.points.1.window.re_lambda_mean",
+    "expected": 787.6045870689136,
+    "tol": 1e-09,
+    "actual": 787.6045870689136,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_curve_p333",
+    "doc": "README.md",
+    "label": "No.20 calibration curve Re(3.33)",
+    "pointer": "calibration.points.2.window.re_lambda_mean",
+    "expected": 289.4156507384881,
+    "tol": 1e-09,
+    "actual": 289.4156507384881,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_curve_p111",
+    "doc": "README.md",
+    "label": "No.20 calibration curve Re(1.11)",
+    "pointer": "calibration.points.3.window.re_lambda_mean",
+    "expected": 253.85625604059214,
+    "tol": 1e-09,
+    "actual": 253.85625604059214,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_curve_p037",
+    "doc": "README.md",
+    "label": "No.20 calibration curve Re(0.37)",
+    "pointer": "calibration.points.4.window.re_lambda_mean",
+    "expected": 209.3447471019,
+    "tol": 1e-09,
+    "actual": 209.3447471019,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_fit_residual",
+    "doc": "README.md",
+    "label": "No.20 map log-log residual (filed: > 0.10)",
+    "pointer": "calibration.fit.max_rel_residual",
+    "expected": 0.18769204230740183,
+    "tol": 0.01,
+    "actual": 0.18769204230740183,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_re_mean",
+    "doc": "README.md",
+    "label": "No.20 W-block Re_lambda mean (filed: above the band)",
+    "pointer": "run.aggregates.re_lambda_mean",
+    "expected": 209.3447471019,
+    "tol": 1e-09,
+    "actual": 209.3447471019,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_share",
+    "doc": "README.md",
+    "label": "No.20 Route-B share (W5 in band)",
+    "pointer": "run.aggregates.routeB_share_mean",
+    "expected": 0.1207429152423717,
+    "tol": 0.02,
+    "actual": 0.1207429152423717,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_forward",
+    "doc": "README.md",
+    "label": "No.20 forward fraction 24/24",
+    "pointer": "run.aggregates.forward_fraction",
+    "expected": 1.0,
+    "tol": 1e-09,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_slope",
+    "doc": "README.md",
+    "label": "No.20 band slope mean (filed)",
+    "pointer": "run.aggregates.slope_free_mean",
+    "expected": -9.621024994384884,
+    "tol": 0.02,
+    "actual": -9.621024994384884,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_ck",
+    "doc": "README.md",
+    "label": "No.20 C_K fit mean (filed)",
+    "pointer": "run.aggregates.ck_fit_mean",
+    "expected": 0.11046927059265725,
+    "tol": 0.02,
+    "actual": 0.11046927059265725,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n20_pin_over_eps",
+    "doc": "README.md",
+    "label": "No.20 P_in/eps at the state (C3 filed)",
+    "pointer": "run.aggregates.P_in_over_eps",
+    "expected": -0.1740492648568396,
+    "tol": 0.02,
+    "actual": -0.1740492648568396,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_t_lo",
+    "doc": "README.md",
+    "label": "No.21 measured T_LO of the base state",
+    "pointer": "parameters.T_LO_dns",
+    "expected": 21.82789051897512,
+    "tol": 1e-09,
+    "actual": 21.82789051897512,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_solar_re",
+    "doc": "README.md",
+    "label": "No.21 solar (the one-sided diurnal cycle): Re_lambda mean",
+    "pointer": "profiles.0.aggregates.re_lambda_mean",
+    "expected": 224.4799765008696,
+    "tol": 1e-09,
+    "actual": 224.4799765008696,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_solar_share",
+    "doc": "README.md",
+    "label": "No.21 solar (the one-sided diurnal cycle): Route-B share mean (N4 filed)",
+    "pointer": "profiles.0.aggregates.routeB_share_mean",
+    "expected": 0.028403261153782135,
+    "tol": 0.02,
+    "actual": 0.028403261153782135,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_solar_r",
+    "doc": "README.md",
+    "label": "No.21 solar (the one-sided diurnal cycle): b-shift ratio mean",
+    "pointer": "profiles.0.aggregates.b_shift_ratio_mean",
+    "expected": 1.7446816554471176,
+    "tol": 0.02,
+    "actual": 1.7446816554471176,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_tidal_re",
+    "doc": "README.md",
+    "label": "No.21 tidal (the M2 moon): Re_lambda mean",
+    "pointer": "profiles.1.aggregates.re_lambda_mean",
+    "expected": 224.26126243457176,
+    "tol": 1e-09,
+    "actual": 224.26126243457176,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_tidal_share",
+    "doc": "README.md",
+    "label": "No.21 tidal (the M2 moon): Route-B share mean (N4 filed)",
+    "pointer": "profiles.1.aggregates.routeB_share_mean",
+    "expected": 0.028689441193486976,
+    "tol": 0.02,
+    "actual": 0.028689441193486976,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_tidal_r",
+    "doc": "README.md",
+    "label": "No.21 tidal (the M2 moon): b-shift ratio mean",
+    "pointer": "profiles.1.aggregates.b_shift_ratio_mean",
+    "expected": 1.7509229872361634,
+    "tol": 0.02,
+    "actual": 1.7509229872361634,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_wind_re",
+    "doc": "README.md",
+    "label": "No.21 wind (the OU gusts): Re_lambda mean",
+    "pointer": "profiles.2.aggregates.re_lambda_mean",
+    "expected": 202.28066354182178,
+    "tol": 1e-09,
+    "actual": 202.28066354182178,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_wind_share",
+    "doc": "README.md",
+    "label": "No.21 wind (the OU gusts): Route-B share mean (N4 filed)",
+    "pointer": "profiles.2.aggregates.routeB_share_mean",
+    "expected": 0.03472169200619633,
+    "tol": 0.02,
+    "actual": 0.03472169200619633,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_wind_r",
+    "doc": "README.md",
+    "label": "No.21 wind (the OU gusts): b-shift ratio mean",
+    "pointer": "profiles.2.aggregates.b_shift_ratio_mean",
+    "expected": 0.8780878842708999,
+    "tol": 0.02,
+    "actual": 0.8780878842708999,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_water_re",
+    "doc": "README.md",
+    "label": "No.21 water (the burst train): Re_lambda mean",
+    "pointer": "profiles.3.aggregates.re_lambda_mean",
+    "expected": 224.1110324934866,
+    "tol": 1e-09,
+    "actual": 224.1110324934866,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_water_share",
+    "doc": "README.md",
+    "label": "No.21 water (the burst train): Route-B share mean (N4 filed)",
+    "pointer": "profiles.3.aggregates.routeB_share_mean",
+    "expected": 0.028651804169918044,
+    "tol": 0.02,
+    "actual": 0.028651804169918044,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_water_r",
+    "doc": "README.md",
+    "label": "No.21 water (the burst train): b-shift ratio mean",
+    "pointer": "profiles.3.aggregates.b_shift_ratio_mean",
+    "expected": 1.7530355939611357,
+    "tol": 0.02,
+    "actual": 1.7530355939611357,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n21_wind_m_std",
+    "doc": "README.md",
+    "label": "No.21 wind: realized modulation std",
+    "pointer": "profiles.2.aggregates.m_realized_std",
+    "expected": 0.39697012596557124,
+    "tol": 0.02,
+    "actual": 0.39697012596557124,
     "rel_dev": 0.0,
     "status": "OK"
    }

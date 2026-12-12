@@ -2,11 +2,11 @@
 
 # 🐍 `code/` — the executable studies
 
-### **18 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
+### **21 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
 
 [⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [protocols → `data/`](../data/) · [theory → `theory/`](../theory/)
 
-[![Studies](https://img.shields.io/badge/studies-18-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-eighteen-study-scripts)
+[![Studies](https://img.shields.io/badge/studies-21-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-study-scripts)
 [![LOC](https://img.shields.io/badge/LOC-12,243_(24_files)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-eighteen-study-scripts)
 [![Pinned](https://img.shields.io/badge/producing_code-SHA--256_locked-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning-policy)
 [![Deps](https://img.shields.io/badge/deps-numpy_·_matplotlib_only-013243?style=flat-square&labelColor=0B0F1A)](#-dependencies)
@@ -19,11 +19,11 @@
 
 ```mermaid
 flowchart LR
-    subgraph ST["the 18 study scripts"]
+    subgraph ST["the 21 study scripts"]
         S1["01_audit_kappa.py"] --> S2["02_b_response_experiment.py"]
         S2 --> S3["03_joint_universality.py"]
         S3 --> S4["04_dns_unified_functional.py"]
-        S4 --> S18["…05–18"]
+        S4 --> S18["…05–21"]
     end
     subgraph PIN["pinned master-track copies"]
         P4["p4_dns_les.py"]
@@ -45,7 +45,7 @@ flowchart LR
     G2 --> C["../assets/gif13–20"]
 ```
 
-## 🗺️ The eighteen study scripts
+## 🗺️ The study scripts
 
 | Script | Study | Grid / seed | Runtime | Output protocol |
 |---|---|---|---|---|
@@ -67,9 +67,13 @@ flowchart LR
 | `16_backtransfer_state.py` | №16 X2 anatomy | 48³ / 424246 | ~27 min (resumable) | `p16p_backtransfer_state.json` |
 | `17_cross_method_check.py` | №17 cross-method solver | 48³ / 777001–02 | ~25 min (resumable) | `p17q_cross_method.json` |
 | `18_control_b_nulls.py` | №18 control constants | 2001-grid | seconds | `p18r_control_b.json` |
+| `19_forced_stationary.py` | №19 forced-stationary (R7 stage 1) | 48³ / 424242 | ~10 min | `p19s_forced_stationary.json` |
+| `20_forced_stationary_stage2.py` | №20 stage 2: Re-targeted calibration | 48³ × ladder / 424242 | ~85 min (resumable) | `p20t_forced_stationary_stage2.json` |
+| `21_natural_forcing.py` | №21 natural-forcing response | 48³ × 4 profiles / 424242 | ~2 h (resumable) | `p21u_natural_forcing.json` |
 
-> The resumable runners (№13, №14, №16, №17) accept `--budget SECONDS` and
-> continue from their checkpoint files on the next invocation.
+> The resumable runners (№13, №14, №16, №17, №20, №21) accept
+> `--budget SECONDS` and continue from their checkpoint files (or the
+> per-profile completion state) on the next invocation.
 
 ## 🖌️ The three generation layers
 
@@ -97,14 +101,13 @@ p3c → 03_joint_universality.py   p4d → 04_dns_unified_functional.py
 **Therefore: never edit a study script casually.** A byte change breaks the
 honesty chain and requires a re-run + a new protocol. The two historical
 gate corrections are documented in the protocols themselves
-(`first_design_record` in №11 and №12) and in
-[`docs/AUDIT_2026-12-11.md`](../docs/AUDIT_2026-12-11.md).
+(`first_design_record` in №11 and №12).
 
 The frozen per-study packages [`no2/`](no2/), [`no3/`](no3/), [`no4/`](no4/)
 keep the original research state of the first three studies; `make
 check-duplicates` asserts the frozen copies cannot drift from the canonical
 files (the one intended difference — `01_audit_kappa.py` vs `no2/` — is
-documented in [`docs/DUPLICATES_AUDIT.md`](../docs/DUPLICATES_AUDIT.md)).
+documented right in the `check-duplicates` target).
 
 ## 🚀 Running
 

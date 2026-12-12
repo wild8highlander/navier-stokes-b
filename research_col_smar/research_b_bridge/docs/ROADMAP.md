@@ -12,9 +12,9 @@ target stream count).
 
 ## R1 — the resolved cascade: 96³ (or lower-ν) P5b rerun — **EXECUTED as Research No. 13 (2026-12-11), with a filed structural finding**
 
-*(The 48³-accessible subset was No. 9; the plan was
-`docs/P5B_PLAN_96.md`; the designated executor `code/13_resolution_96.py`
-ran to completion with the two-window spin-up study.)*
+*(The 48³-accessible subset was No. 9; the plan was pre-registered and later
+removed from the tree by the author's decision; the designated executor
+`code/13_resolution_96.py` ran to completion with the two-window spin-up study.)*
 
 **Executed.** `p13m_resolution_96.json`: **W2 PASS** — `k_max/k_η = 4.34`
 Nyquist (2.90 dealias-limited) from the run's own ε: the resolution
@@ -85,7 +85,9 @@ the maintainer alone.
 
 ## R7 — **[new, highest value]** the forced-stationary protocol variant
 
-**Status update (2026-12-12): stage 1 EXECUTED as Research No. 19** (`p19s_forced_stationary`, 48³). The pre-registered loss-targeted calibration froze P_INJECT = 31.64 (rate 6.6427·10⁻⁵ per unit time at the pinned 0.1, 300 draw pairs; target = the pinned-window |dE/dt| = 2.102·10⁻²). D1 bitwise, W5 in band on 24/24 (0.168–0.182), the forward base 24/24; FILED: the first-order balance overshoots — the forced equilibrium sits at Re_λ ≈ 350–380 (k_η = 24.6, k_max/k_η = 0.98), and the draw-pair floor does not close the accounting at strong forcing. Stage 2 is re-registered accordingly: a Re-targeted two-point calibration on the achieved state (P = 10 and P = 31.64 bracket the band), then the W-block re-run.
+**Status update (2026-12-12): stage 1 EXECUTED as Research No. 19** (`p19s_forced_stationary`, 48³). The pre-registered loss-targeted calibration froze P_INJECT = 31.64 (rate 6.6427·10⁻⁵ per unit time at the pinned 0.1, 300 draw pairs; target = the pinned-window |dE/dt| = 2.102·10⁻²). D1 bitwise, W5 in band on 24/24 (0.168–0.182), the forward base 24/24; FILED: the first-order balance overshoots — the forced equilibrium sits at Re_λ ≈ 350–380 (k_η = 24.6, k_max/k_η = 0.98), and the draw-pair floor does not close the accounting at strong forcing.
+
+**Stage 2 EXECUTED as Research No. 20 (2026-12-12, v5.1)** (`p20t_forced_stationary_stage2`): the Re-targeted two-point calibration measured the map Re_λ(P) over the registered ladder {10, 31.64, 3.33, 1.11, 0.37} — monotone, strongly curved (log-log residual 0.188 > 0.10), and **no point equilibrated within the 6400-step cap**. The nearest-point freeze (P_STAR = 0.37) held a state at Re_λ 209.3 where W5 (share 0.121) and the forward base (24/24) still pass, while C1/C2/C3/W4/W4b FILED: **the [150, 180] band is not reachable by P-scaling alone at 48³** — the held state's Reynolds-number floor sits above it within the compute cap, and below P ≈ 0.4 the injection no longer covers the loss. The escape is registered as **stage 3: the ν-matched variant** (move Re_λ by ν at held stationarity — the №9 ladder direction), which decouples the target band from the 48³ resolution ceiling; №19's B3 (96³) and B5 (cross-method) stages stay registered pending the stage-3 protocol. What the stage settles positively: the Route-B share and the forward base now extend to a second stationary-side state (0.17 at Re ≈ 350, 0.12 at Re ≈ 209) — the coherence claims are not artifacts of the forcing strength.
 
 **Why.** No.13 measured the reason the Kolmogorov test cannot pass on
 this protocol at ANY grid: the injection ceiling `dt²·P/2` is two orders
@@ -122,6 +124,26 @@ comparison tool (`tools/jhtdb_compare.py`, offline-report mode now) plus
 the R7 protocol as the internal independent-method anchor (No.17
 established the sign-level cross-method agreement). With R7 landed, the
 C_K/Re_λ curve joins the literature compilation honestly.
+
+## R10 — **[new, v5.1]** the natural-forcing response — **EXECUTED as Research No. 21 (2026-12-12)**
+
+The question behind R7's own physics motivation: real geophysical
+turbulence is forced by the sun, the moon, the wind and the water cycle —
+do the headline claims survive that modulation? №21 anchors every
+modulation parameter in the literature (Kopp & Lean 2011; NOAA M2 =
+12.42 h; Munk & Wunsch 1998; Garratt 1977; Wieringa 1977; Yu 2007; the
+Wang 2002 turnover anchor) and bridges the timescales through the №20
+state's own measured T_LO = 21.83 protocol time units. The base state is
+№20's trajectory bitwise. Verdict: the structural block holds on all
+four profiles (N0 bitwise, N1, N2, N3 24/24, N5, N6, N7a, N7c); FILED on
+all four: N4 — the Route-B share mean sits at 0.028–0.035, below the
+№13-era band's lower edge, diagnosed as state-dependence (the four
+modulations agree to 0.006 while the state's own drift is larger), not
+modulation failure; and on wind only: N7b (the snapshot-level gust
+tracking under-samples the response). Registered continuations: the
+full-period solar/tidal response (T_day/T_LO = 45, T_M2/T_LO = 23.29 —
+a compute axis) and the R7 stage-3 ν-matched protocol, which gives the
+share band its stationary reference.
 
 ## Non-goals (deliberate)
 

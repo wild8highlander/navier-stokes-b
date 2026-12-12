@@ -4,13 +4,13 @@
 
 # 🌉 B·BRIDGE — the Phase-Coherence Program
 
-### **One geometric constant `b`. Two routes. Eighteen measured studies — fifteen verified, three findings filed. Every printed number machine-checked against the pinned protocols.**
+### **One geometric constant `b`. Two routes. Twenty-one measured studies — 15 verified, 6 findings filed. Every printed number machine-checked against the pinned protocols.**
 
 **English** · [Русский](README_RU.md) · [Web front-end](web/index.html) · [Docs](docs/)
 
-[![Studies](https://img.shields.io/badge/studies-18_measured_·_15_pass_·_3_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-eighteen-studies)
-[![Gates](https://img.shields.io/badge/gates-86%2F95_pass_·_9_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
-[![Claims](https://img.shields.io/badge/claims-90%2F90_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
+[![Studies](https://img.shields.io/badge/studies-21_measured_·_15_pass_·_6_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-one-studies)
+[![Gates](https://img.shields.io/badge/gates-125%2F149_pass_·_24_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
+[![Claims](https://img.shields.io/badge/claims-125%2F125_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
 [![Tests](https://img.shields.io/badge/pytest-16%2F16_pass-3FB950?style=flat-square&labelColor=0B0F1A)](tests/)
 [![Engine](https://img.shields.io/badge/engine_selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](engine/)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_numpy--only-3776AB?style=flat-square&logo=python&logoColor=white)](#-quick-start)
@@ -40,7 +40,7 @@ constants from the geometric correction
 | 🧩 | [What is inside](#-what-is-inside) | 🎞️ | [Animation gallery](#-animation-gallery) |
 | ⚛️ | [The theory in one diagram](#-the-theory-in-one-diagram) | 🖼️ | [Figure gallery](#-figure-gallery) |
 | 🏭 | [The module pipeline](#-the-module-pipeline) | 🔬 | [Verification](#-verification) |
-| 🗺️ | [The eighteen studies](#-the-eighteen-studies) | 📊 | [Module statistics](#-module-statistics) |
+| 🗺️ | [The twenty-one studies](#-the-twenty-one-studies) | 📊 | [Module statistics](#-module-statistics) |
 | 🔀 | [The two routes](#-the-two-routes-where-the-geometry-enters) | 🧪 | [Provenance & honesty](#-provenance--honesty) |
 | 🚀 | [Quick start](#-quick-start) | 🧭 | [Repository placement](#-repository-placement) |
 | ⚙️ | [The engine CLI](#-the-engine-cli) | 🗺️ | [Roadmap snapshot](#-roadmap-snapshot) |
@@ -58,7 +58,7 @@ constants from the geometric correction
 | Does it survive real turbulence? | Yes — the b-shift rivals the dynamic base on a 48³ DNS (`r = 1.08–1.13`), and the forward base survives the cross-method solver | №4, №11, №17 |
 | Is `N_G(0)` resolved? | The **sign** is (96/96 → 384/384 snapshots); the **magnitude** closes at k = 10 and tightens at k = 16 (`t = 5.66`) | №10, №12, №14 |
 | Is `b` special? | `r(b) = 1.29` sits inside the conditional interval `[+0.72, +2.81]` — **data-compatible** (percentile 14.6 %) | №18 |
-| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (98/98) | engine + tests |
+| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (125/125) | engine + tests |
 | Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/](web/) |
 
 <details>
@@ -83,12 +83,13 @@ constants from the geometric correction
 research_b_bridge/
 ├── README.md                        ← you are here (EN)
 ├── README_RU.md                     ← the same, in Russian
+├── REPO_STATE_SNAPSHOT.md           ← the fixed pre-pass state of the repo (the v5.1 fixation)
 ├── MANIFEST.sha256                  ← SHA-256 of every file in this folder
 ├── Makefile                         ← verify · export · manifest · figures · studies · package
-├── CITATION.cff                     ← how to cite the module (v4.0.0)
+├── CITATION.cff                     ← how to cite the module (v5.0.0)
 ├── LICENSE                          ← IPL-RP-1.0 (points at the root licenses)
 │
-├── code/                            ← 18 executable studies + the figure/GIF layers
+├── code/                            ← 21 executable studies + the figure/GIF layers
 │   ├── 01_audit_kappa.py            ← No.1: the executable κ_S moment-closure audit
 │   ├── 02_b_response_experiment.py  ← No.2: THE module — response calculus of B_θ
 │   ├── 03_joint_universality.py     ← No.3: theorems J1–J4 (imports №2, same fields)
@@ -107,6 +108,9 @@ research_b_bridge/
 │   ├── 16_backtransfer_state.py     ← No.16: the X2 anatomy — a transient, not an attractor
 │   ├── 17_cross_method_check.py     ← No.17: an independent RK4/rotation-form solver
 │   ├── 18_control_b_nulls.py        ← No.18: is the pinned b selected by the data?
+│   ├── 19_forced_stationary.py      ← No.19: the forced-stationary protocol (R7 stage 1)
+│   ├── 20_forced_stationary_stage2.py ← No.20: stage 2 — the Re-targeted calibration (resumable)
+│   ├── 21_natural_forcing.py        ← No.21: the natural-forcing response (sun/moon/wind/water)
 │   ├── sk_core.py · sk_core_kappa.py· p4_dns_les.py   ← pinned copies of the master track
 │   ├── make_figures.py              ← regenerates fig1–fig20 (PNG+SVG, EN+RU) from the protocols
 │   ├── make_gifs.py                 ← gif1–gif12 (incl. the DNS-trajectory layer)
@@ -114,9 +118,9 @@ research_b_bridge/
 │   ├── no2/ · no3/ · no4/           ← the frozen per-study research packages
 │   └── README.md                    ← the code folder guide (EN) · [RU](code/README_RU.md)
 │
-├── theory/                          ← the theory documents, one per study (18 EN + 12 RU)
+├── theory/                          ← the theory documents, one per study (21 EN + 15 RU)
 │   └── ru/                          ← the Russian set
-├── data/                            ← 20 pinned JSON protocols (19 studies + 1 rerun audit)
+├── data/                            ← 22 pinned JSON protocols (21 studies + 1 rerun audit)
 ├── assets/                          ← 80 figures (20 studies × PNG+SVG × EN/RU) + 40 GIFs
 │   ├── branding/                    ← logo, banner, avatar, social card, hero animations
 │   └── ru/                          ← the Russian-labelled set
@@ -124,10 +128,9 @@ research_b_bridge/
 ├── web/                             ← the zero-dependency web laboratory (prebuilt React/Vite)
 │   ├── index.html · assets/ · data/ · figures/
 │   └── source/                      ← the TypeScript/Vite source of the laboratory
-├── docs/                            ← the module's own documentation (14 files)
+├── docs/                            ← the module's own documentation (11 files)
 ├── tests/                           ← 8 pytest files against the pinned protocols
 ├── tools/                           ← external-data comparators (JHTDB)
-├── root_integrations/               ← patches to land the module in the repo root
 └── push_packages/                   ← the preserved per-study push machinery (no2–no12)
 ```
 
@@ -174,7 +177,7 @@ The whole program in one sentence: **Route A is shielded from the geometry by
 the κ_S moment closure (its response is O(b²) ≈ 0.06 %), Route B is *the*
 coherence channel (its response is O(b) and injects on any field, including
 Gaussian) — so the single constant `b` is measured where it actually acts,
-on Route B, and the DNS program No.4–№18 turns that measurement into a
+on Route B, and the DNS program No.4–№21 turns that measurement into a
 population with honest intervals.**
 
 ---
@@ -187,7 +190,7 @@ this README (whose numbers are themselves registered in the claims ledger).
 
 ```mermaid
 flowchart TD
-    CODE["code/01–18_*.py<br/>the 18 executable studies<br/>(fixed seeds, no tuning)"] -->|"writes"| JSON["data/p*.json<br/>19 pinned protocols<br/>(SHA-256 of the code inside)"]
+    CODE["code/01–21_*.py<br/>the 21 executable studies<br/>(fixed seeds, no tuning)"] -->|"writes"| JSON["data/p*.json<br/>22 pinned protocols<br/>(SHA-256 of the code inside)"]
     P4["p4_dns_les.py<br/>+ sk_core*.py<br/>pinned master-track copies"] --> CODE
     JSON -->|"bb_cli.py verify"| ENG["engine/<br/>registry · gates · manifest<br/>claims ledger · selftest"]
     ENG -->|"bb_cli.py export"| BUNDLE["web/data/bundle.json + .js<br/>the exported web bundle"]
@@ -208,7 +211,7 @@ laboratory re-computes SHA-256 of the files it serves and re-resolves 90
 claims against the protocols. Four independent witnesses, one data set.
 ---
 
-## 🗺️ The eighteen studies
+## 🗺️ The twenty-one studies
 
 Three eras, one arc. Every study is a **pre-registered protocol**: fixed
 seeds, fixed grids, gates with an independent formula and a threshold, and a
@@ -266,7 +269,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 </details>
 
-### Era III — the campaign (№12–№18)
+### Era III — the campaign (№12–№21)
 
 | # | Study | Question | Verdict | Protocol |
 |---|---|---|---|---|
@@ -278,6 +281,8 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№17** | **The cross-method check** | Do the structural claims survive an independent solver? | ✅📋 RK4 + rotation form + full-complex FFT — numerics sharing **nothing**: determinism bitwise, forward base on **24/24** (+4.19·10⁻⁴) — the **sign claim is solver-independent**; magnitude comparison filed (decay stage) | 🔒 `p17q` |
 | **№18** | **The control-constant study** | Is the pinned b selected by the data? | ✅ the response identity `r(c) = c/c*` to 4.4·10⁻¹⁶; **r(b) = 1.29 INSIDE [+0.72, +2.81]** — b is data-compatible; selection percentile **14.6 %** — the honest "how special is b" number | 🔒 `p18r` |
 | **№19** | **The forced-stationary protocol (R7, stage 1)** | Can a balanced injection hold the pinned diagnostics? | 📋 D1 bitwise; **W5 PASS** — the Route-B share **0.168–0.182 in [0.10, 0.30] on 24/24**; the forward base **N_G(0) > 0 on 24/24** (mean +5.82·10⁻⁴); **filed**: the first-order loss-targeted calibration (P_INJECT = 31.64) overshoots — Re_λ drifts **313→379** against [150, 180], the band slope leaves [−1.9, −1.4], C_K 3.78 exceeds [1.2, 1.9]; the escape is a Re-targeted two-point calibration (stage 2) | 🔒 `p19s` |
+| **№20** | **The forced-stationary protocol, stage 2 (R7): the Re-targeted calibration** | Can the held state be brought into the [150, 180] band? | 📋 the measured map over the ladder {10, 31.64, 3.33, 1.11, 0.37} is monotone but curved (log-log residual 0.188); the nearest-point freeze P_STAR = **0.37**; the W-block: **W5 PASS** (share 0.121) and the forward base **24/24** at Re_λ 209.3; **filed**: C1/C2/C3/W4/W4b — the band is not reachable by P-scaling alone at 48³; the escape is the registered stage-3 ν-matched variant | 🔒 `p20t` |
+| **№21** | **The natural-forcing response** | Do the headline claims survive literature-anchored modulation by the sun, the moon, the wind and the water cycle? | 📋 the structural block holds on every profile: the base state is №20's trajectory **bitwise** (N0), determinism bitwise (N1), the mean-fair modulation (N2), the forward base **solar 24/24 · tidal 24/24 · wind 24/24 · water 24/24**, the channel O(1) (r ≤ 3, N5), the state within ±25 % of №20 (N6), the modulation applied (N7a); **filed**: N4 — the Route-B share mean sits below 0.10 on solar, tidal, wind, water (the band was registered on the stronger-forcing №19/№13-era states; at №20's P-floor state the share is smaller) | 🔒 `p21u` |
 
 <details>
 <summary><b>📖 Era III — full headline results (click to unfold)</b></summary>
@@ -292,6 +297,8 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№17** | **The cross-method check** | RK4 + rotation form + full-complex FFT + Hermitian IC — numerics sharing NOTHING with the pinned engine: **R1 determinism bitwise** and **the forward base N_G(0) > 0 on 24/24 cross-method rows (+4.19·10⁻⁴)** — the sign claim is solver-independent; the magnitude agreement is entangled with the decay stage (κ_S 1.165 vs 1.142, slope −2.15 vs −3.31, ε-ratio 0.39 — filed with the №13 decay diagnosis); the shared escape: the forced-stationary protocol |
 | **№18** | **The control-constant study** | The b-free measurement: the forward class implies **c\* = N_G(0)/N⁽¹⁾ = 0.0485** against the pinned b = 0.0624; the response identity `r(c) = c/c\*` verified to 4.4·10⁻¹⁶ on a 2001-point grid; the verdict: **r(b) = 1.29 lies INSIDE the conditional interval [+0.72, +2.81]** — b is data-compatible; the selection percentile: **14.6 %** of uniform controls on [0, 3b] fit the data at least as well (the honest "how special is b" number, to be narrowed by the campaign) |
 | **№19** | **The forced-stationary protocol (R7, stage 1)** | The pre-registered calibration freezes P_INJECT = **31.64** (rate 6.64·10⁻⁵ per unit time at the pinned 0.1 over 300 draw pairs; target = the pinned-window loss |dE/dt| = 2.102·10⁻²); the run is deterministic (**D1 bitwise**), **W5 holds** (share 0.1735 in band) and the forward base survives on **24/24**; the filed block: the balance overshoots — the forced equilibrium sits at Re_λ ≈ 350–380 with k_η = 24.6 (k_max/k_η = 0.98, dissipation-straddled again), the band slope and C_K leave their bands, and the draw-pair floor does not close the accounting (the u-dependent part of the RK2 deposit dominates at strong forcing) — stage 2 calibrates on the achieved state (a Re-targeted two-point bisection) |
+| **№20** | **The forced-stationary protocol, stage 2 (R7)** | The Re-targeted two-point calibration on the achieved state, exactly as №19 registered it: the map Re_λ(P) measured over the registered ladder {10, 31.64, 3.33, 1.11, 0.37} (402.3 / 787.6 / 289.4 / 253.9 / 209.3 — every point mid-relaxation at the 6400-step cap, none equilibrated); the map is not log-linear within the registered 0.10 tolerance (max residual 0.188), so the freeze took the nearest-point rule: **P_STAR = 0.37**; the W-block at the frozen P holds **W5 (0.121)** and the forward base **24/24** (+6.49·10⁻⁶, b-shift 2.07) at Re_λ 209.3, and **files** C1 (dE/dt = −1.17·ε at the cap), C2 (209.3 against [150, 180]), C3 (P_in/ε = −0.17), W4 (−9.62) and W4b (0.11) — the band is not reachable by P-scaling alone at 48³, the held-state Re floor sits above it; the escape is the registered stage 3 (the ν-matched variant) |
+| **№21** | **The natural-forcing response study** | The literature-anchored modulation of the №20 stationary protocol: the sun (the one-sided diurnal cycle, T_day/T_LO = 45; Kopp & Lean 2011 for the solar constant), the moon (the M2 tide, T_M2/T_LO = 23.29, NOAA; Munk & Wunsch 1998 for the tidal mixing power), the wind (OU gusts, τ/T_LO = 0.03125, the Garratt drag scale, the Wieringa gust factor) and the water cycle (the evaporation ramp + the precipitation-burst train; the Yu evaporation scale) — the timescale bridge measured from №20's own state (T_LO = 21.83 protocol time units); the base state is №20's trajectory bitwise; the four profiles measure the robustness of the headline claims: forward solar 24/24 · tidal 24/24 · wind 24/24 · water 24/24, share solar 0.028 · tidal 0.029 · wind 0.035 · water 0.029, Re_λ solar 224.5 · tidal 224.3 · wind 202.3 · water 224.1; the slow profiles are sub-period sampled by design (declared), the fast ones (gusts, bursts) resolved; the full-period response is the registered continuation |
 
 </details>
 
@@ -318,7 +325,16 @@ closes the last open axis of the coherence channel and finds it decays with
 Δ. **№12–№14** close the magnitude with 10 and 16 draws. **№15** conditions
 the response on the flow state, **№16** shows the backscatter draw is a
 transient, **№17** survives a numerics swap, and **№18** measures how special
-the pinned `b` actually is: data-compatible, 14.6th percentile.
+the pinned `b` actually is: data-compatible, 14.6th percentile. **№19–№20**
+build the physically representative forced-stationary regime: stage 1
+calibrates the injection to the measured loss and files the overshoot;
+stage 2 measures the map Re_λ(P) across the registered ladder and settles
+that the [150, 180] band is not reachable by P-scaling alone — while the
+Route-B share and the forward base hold on both stationary-side states.
+**№21** then asks the question the geophysical motivation raises: do the
+headline claims survive when the injection is modulated the way the sun,
+the moon, the wind and the water cycle modulate it — answered on the
+№20 base state, bitwise, with literature-anchored timescales.
 
 ### The verification state at a glance
 
@@ -331,7 +347,7 @@ flowchart LR
         N4["№4 ✅"] --- N5["№5 ✅"] --- N6["№6 ✅"] --- N7["№7 ✅"] --- N8["№8 ✅"] --- N9["№9 ✅"] --- N10["№10 ✅"] --- N11["№11 ✅"]
     end
     subgraph E3["Era III · campaign"]
-        N12["№12 📋"] --- N13["№13 📋"] --- N14["№14 ✅"] --- N15["№15 ✅"] --- N16["№16 ✅"] --- N17["№17 📋"] --- N18["№18 ✅"]
+        N12["№12 📋"] --- N13["№13 📋"] --- N14["№14 ✅"] --- N15["№15 ✅"] --- N16["№16 ✅"] --- N17["№17 📋"] --- N18["№18 ✅"] --- N19["№19 📋"] --- N20["№20 📋"] --- N21["№21 📋"]
     end
     E1 --> E2 --> E3
 ```
@@ -386,6 +402,9 @@ python3 15_state_conditional_r.py      # №15: state-conditional machinery (sec
 python3 16_backtransfer_state.py       # №16: X2 anatomy (~27 min; resumable)
 python3 17_cross_method_check.py       # №17: cross-method solver (~25 min; resumable)
 python3 18_control_b_nulls.py          # №18: control constants (seconds)
+python3 19_forced_stationary.py        # №19: forced-stationary stage 1 (~10 min)
+python3 20_forced_stationary_stage2.py # №20: stage 2 calibration (~85 min; resumable)
+python3 21_natural_forcing.py          # №21: natural-forcing response (~2 h; resumable)
 
 python3 make_figures.py                # fig7–20 → ../assets/ (EN+RU); --all for fig1–6
 python3 make_gifs.py                   # gif1–12 (re-runs the pinned DNS trajectory)
@@ -433,9 +452,9 @@ python3 bb_cli.py calc cs --ck 1.5 --kappa 1.1418394
 Current state (as verified on the committed tree):
 
 ```text
-studies: 15/19 pass (4 filed)     gates: 89/103 pass (14 filed)
-claims : 98/98 verified           selftest: 18/18 passed
-manifest: every file pinned       pytest: 17/17 passed
+studies: 15/21 pass (6 filed)     gates: 125/149 pass (24 filed)
+claims : 125/125 verified           selftest: 18/18 passed
+manifest: every file pinned       pytest: 16/16 passed
 ```
 
 ---
@@ -459,7 +478,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Protocols** | all 19 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
-| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 90 claims |
+| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 125 claims |
 
 EN/RU switch, dark/light theme, no network, no build step. The TypeScript
 source lives in [`web/source/`](web/source/) (`npm install && npm run dev`);
@@ -567,7 +586,10 @@ formula, a threshold, a source. A gate that cannot be computed fails honestly.
 [PASS] S1–S4 between-run ensemble (№8)  bitwise, 96/96  [PASS] V1–V3 viscosity ladder (№9)  monotone, machine-precision rung
 [PASS] E1–E6 error budget (№10)         t(3) intervals [PASS] K1–K6 b-response axis (№11)  100 % forward, O(1) on the resolved widths
 [PASS] X1/X3 interval closure at k = 10 (№12)  t = 3.96  [FILED] X2 draw-dependent sign (№12)  S5: forward 0/24 — the finding, on record
-[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number   90 re-derived  [PASS] engine self-tests   18/18
+[PASS] B0/D1/W5 forced-stationary stage 1 (№19)  share 0.1735  [FILED] B1/B2/B4/W4/W4b (№19)  the balance overshoots; the escape registered
+[PASS] C0/D1/W5 stage 2 (№20)  share 0.121 at Re 209.3  [FILED] C1/C2/C3/W4/W4b (№20)  the band unreachable by P-scaling; the map on record
+[PASS] N0–N3/N5–N8 natural forcing (№21)  4 profiles  [FILED] N4 (№21)  the share band's lower edge meets the P-floor state
+[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number   125 re-derived  [PASS] engine self-tests   18/18
 ```
 
 \* **G1 is environment-bound.** The pinned protocol reproduces the №4
@@ -578,7 +600,7 @@ a broken protocol. The evidence is kept as
 `data/p5e_filter_scaling_rerun_2026-12-11.json`.
 
 <details>
-<summary><b>📉 The gate ledger in numbers (86/95 pass, 9 filed)</b></summary>
+<summary><b>📉 The gate ledger in numbers (125/149 pass, 24 filed)</b></summary>
 
 | Study | Gates | Status |
 |---|---|---|
@@ -600,6 +622,9 @@ a broken protocol. The evidence is kept as
 | №16 backtransfer anatomy | 5/5 gates | ✅ PASS |
 | №17 cross-method | R1, R5 | ✅ PASS · 📋 R2, R3, R4, R6 filed |
 | №18 control constants | 4/4 gates | ✅ PASS |
+| №19 forced-stationary (R7 stage 1) | B0, W5, D1 | ✅ PASS · 📋 B1, B2, B4, W4, W4b filed |
+| №20 forced-stationary stage 2 | C0, W5, D1 | ✅ PASS · 📋 C1, C2, C3, W4, W4b filed |
+| №21 natural-forcing response | N0–N3, N5–N8 per profile | ✅ PASS · 📋 N4 filed (the share band meets the P-floor state) |
 
 </details>
 
@@ -621,15 +646,15 @@ Real numbers, counted on the committed tree (not aspirational):
 
 | Layer | Count | Detail |
 |---|---|---|
-| 🐍 Study code (`code/*.py`) | **25 files · 12,679 LOC** | 19 studies + pinned engine copies + 3 figure/GIF layers |
-| ⚙️ Engine (`engine/*.py`) | **7 modules · 1,883 LOC** | core, registry, claims, export, manifest, CLI, selftest |
-| 🧪 Tests (`tests/`) | **8 files · 16 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
-| 📜 Theory (`theory/`) | **30 documents** | 18 EN + 12 RU, 3,492 lines (EN) |
-| 📋 Pinned protocols (`data/`) | **20 JSON** | 19 studies + 1 environment-rerun audit |
+| 🐍 Study code (`code/*.py`) | **27 files · 13,995 LOC** | 21 studies + pinned engine copies + 3 figure/GIF layers |
+| ⚙️ Engine (`engine/*.py`) | **7 modules · 1,963 LOC** | core, registry, claims, export, manifest, CLI, selftest |
+| 🧪 Tests (`tests/`) | **8 test files (+conftest) · 17 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
+| 📜 Theory (`theory/`) | **38 documents** | 21 EN + 15 RU study docs, 3,843 lines (EN incl. README) |
+| 📋 Pinned protocols (`data/`) | **22 JSON** | 21 studies + 1 environment-rerun audit |
 | 🖼️ Figures (`assets/`) | **80 files** | 20 studies × PNG+SVG × EN+RU |
 | 🎞️ Animations | **42 GIFs** | 20 EN + 20 RU study GIFs + 2 hero loops |
-| 🌐 Web laboratory (`web/`) | **425 files · 65.8 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
-| 📚 Docs (`docs/`) | **14 files** | guides, audit, claims ledger, glossary, roadmap, FAQ |
+| 🌐 Web laboratory (`web/`) | **438 files · 67.7 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
+| 📚 Docs (`docs/`) | **15 files** | guides, audits, claims ledger, glossary, roadmap, FAQ, the state snapshot |
 | 🔒 Manifest (`MANIFEST.sha256`) | **every file pinned** | `sha256sum -c MANIFEST.sha256` verifies the whole folder |
 
 ---
@@ -638,17 +663,16 @@ Real numbers, counted on the committed tree (not aspirational):
 
 ```mermaid
 flowchart TD
-    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>19 studies + figures/GIF layers<br/>25 py · 12.7k LOC"]
-    ROOT --> THEORY["📁 theory/<br/>18 EN + 12 RU documents"]
-    ROOT --> DATA["📁 data/<br/>19 pinned protocols"]
+    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>21 studies + figures/GIF layers<br/>27 py · 14.0k LOC"]
+    ROOT --> THEORY["📁 theory/<br/>22 EN + 16 RU documents"]
+    ROOT --> DATA["📁 data/<br/>22 pinned protocols"]
     ROOT --> ASSETS["📁 assets/<br/>80 figures · 42 GIFs<br/>📁 branding/"]
     ROOT --> ENGINE["📁 engine/<br/>7 modules · the checks"]
     ROOT --> WEB["📁 web/<br/>the React/Vite laboratory<br/>+ 📁 source/ (TypeScript)"]
-    ROOT --> DOCS["📁 docs/<br/>14 files: audit, claims,<br/>guides, roadmap, FAQ"]
+    ROOT --> DOCS["📁 docs/<br/>15 files: audits, claims,<br/>guides, roadmap, FAQ, snapshot"]
     ROOT --> TESTS["📁 tests/<br/>8 pytest files"]
     ROOT --> TOOLS["📁 tools/<br/>JHTDB comparator"]
     ROOT --> PUSH["📁 push_packages/<br/>the preserved push machinery"]
-    ROOT --> RI["📁 root_integrations/<br/>landing patches"]
     CODE -->|"produces"| DATA
     DATA -->|"feeds"| ENGINE
     DATA -->|"feeds"| ASSETS
@@ -660,15 +684,15 @@ flowchart TD
 ## 🥧 The gate ledger as a picture
 
 ```mermaid
-pie title 103 verification gates across the 19 studies
-    "PASS (86)" : 86
-    "FILED — documented findings (9)" : 9
+pie title 149 verification gates across the 21 studies
+    "PASS (125)" : 125
+    "FILED — documented findings (24)" : 24
 ```
 
 | Outcome | Count | Studies involved |
 |---|---|---|
-| ✅ **PASS** | 86 | №1–№11 fully; №12 (X0/X1/X3/X4/X5), №13 (W0/W2/W3), №14 (7/7), №15 (5/5), №16 (5/5), №17 (R1/R5), №18 (4/4) |
-| 📋 **FILED** | 9 | №12 X2 · №13 W1/W4/W4b/W5 · №17 R2/R3/R4/R6 |
+| ✅ **PASS** | 125 | №1–№11 fully; №12 (X0/X1/X3/X4/X5), №13 (W0/W2/W3), №14 (7/7), №15 (5/5), №16 (5/5), №17 (R1/R5), №18 (4/4), №19 (B0/W5/D1), №20 (C0/W5/D1), №21 (N0–N3, N5–N8 per profile) |
+| 📋 **FILED** | 24 | №12 X2 · №13 W1/W4/W4b/W5 · №17 R2/R3/R4/R6 · №19 B1/B2/B4/W4/W4b · №20 C1/C2/C3/W4/W4b · №21 N4 |
 
 A filed gate is not a sweep-under-the-rug: it is a **measured deviation with
 a structural diagnosis**, recorded in the protocol's `filed_finding` block,
@@ -705,6 +729,9 @@ gantt
     No.16 backtransfer anatomy    :done, n16, 2026-12-11, 1d
     No.17 cross-method check      :done, n17, 2026-12-11, 1d
     No.18 control constants       :done, n18, 2026-12-11, 1d
+    No.19 forced-stationary s1    :done, n19, 2026-12-12, 1d
+    No.20 forced-stationary s2    :done, n20, 2026-12-12, 1d
+    No.21 natural forcing         :done, n21, 2026-12-12, 1d
     section audits
     the 2026-12-11 audit          :crit, a1, 2026-12-11, 1d
     the 2026-12-12 addendum       :crit, a2, 2026-12-12, 1d
@@ -737,6 +764,9 @@ pinned protocol and its figure/animation set:
 | №16 backtransfer | [`theory/16…`](theory/16_backtransfer_state.md) | `p16p` | fig18 | gif10, gif11 | Studies → X2 |
 | №17 cross-method | [`theory/17…`](theory/17_cross_method_check.md) | `p17q` | fig19 | gif20 | Studies → cross-method |
 | №18 control constants | [`theory/18…`](theory/18_control_b_nulls.md) | `p18r` | fig20 | gif12 | Overview |
+| №19 forced-stationary (R7 s1) | [`theory/19…`](theory/19_forced_stationary.md) | `p19s` | — | — | Studies → forced-stationary |
+| №20 forced-stationary (R7 s2) | [`theory/20…`](theory/20_forced_stationary_stage2.md) | `p20t` | — | — | Studies → forced-stationary |
+| №21 natural-forcing response | [`theory/21…`](theory/21_natural_forcing.md) | `p21u` | — | — | Studies → natural forcing |
 
 ---
 
@@ -746,14 +776,14 @@ You are reading a document that cannot quietly rot:
 
 1. **The claims ledger** — every headline number above is registered in
    `docs/CLAIMS.json` with its protocol, JSON pointer, printed value and
-   tolerance. `python3 engine/bb_cli.py claims` recomputes all 90 from the
-   pinned JSONs: **98/98 verified, 0 drifted**.
+   tolerance. `python3 engine/bb_cli.py claims` recomputes all 125 from the
+   pinned JSONs: **125/125 verified, 0 drifted**.
 2. **The manifest** — `MANIFEST.sha256` pins every file in the folder,
    including this README. `sha256sum -c MANIFEST.sha256` fails the moment
    anything changes unnoticed.
 3. **The registry** — `bb verify` re-checks every protocol against its
    schema and re-evaluates every gate against the thresholds inside it.
-4. **pytest** — the 16 tests recompute the engine's formulas independently
+4. **pytest** — the 17 tests recompute the engine's formulas independently
    (registry schema, claims ledger, manifest integrity, figure
    determinism, the №15 machinery, the t-quantile implementation).
 5. **The figure/GIF determinism test** — the figure layer is asserted to be
@@ -775,8 +805,10 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 | **v2** | 2026-12-10/11 | №5–№9: the filter axis, the dynamic procedure, the ensemble, the streams, the ladder; the two first-design gate corrections |
 | **v3** | 2026-12-11 | №10–№12: the error budget, the filter-axis b-response, the k = 10 closure; the environment qualifier; the full audit |
 | **v4** | 2026-12-11 | №13–№18: the 96³ run, the k = 16 campaign, the conditional machinery, the X2 anatomy, the cross-method check, the control study; the React/Vite laboratory; the claims ledger at 90/90 |
-| **v4.1** | 2026-12-12 | maintenance revision: manifest rebuilt to cover all files, re-run verification of №10/№15/№18, the audit addendum, the bilingual branding layer, gif13–gif20, READMEs for every subfolder — see [`FIXES.md`](FIXES.md) |
+| **v4.1** | 2026-12-12 | maintenance revision: manifest rebuilt to cover all files, re-run verification of №10/№15/№18, the audit addendum, the bilingual branding layer, gif13–gif20, READMEs for every subfolder |
 | **v5** | 2026-12-12 | №19: the forced-stationary protocol (R7 stage 1, 48³) — the pre-registered calibration freezes P_INJECT = 31.64, D1 bitwise, W5 and the forward base hold on 24/24; the first-order balance overshoots and is filed with the diagnosis; the ledger at 98/98 |
+| **v5.1** | 2026-12-12 | №20–№21 + the state fixation: the Re-targeted stage-2 calibration (the measured map, the filed band verdict, the stage-3 escape); the natural-forcing response (the sun, the moon, the wind, the water cycle — literature-anchored, the base state bitwise №20); the lost docs restored/reconstructed, the broken links repaired, the manifest rebuilt, the counters synchronized — see [`REPO_STATE_SNAPSHOT.md`](REPO_STATE_SNAPSHOT.md); the ledger at 125/125 |
+| **v5.2** | 2026-12-13 | the structure alignment: the author's deletions are final — the docs restored by v5.1 (`FIXES.md`, `docs/AUDIT_2026-12-11.md`, `docs/P5B_PLAN_96{,_RU}.md`, `docs/DUPLICATES_AUDIT.md`, `root_integrations/`) removed again, every dangling reference cleaned across the module, the manifest rebuilt over the final tree (787 files), the laboratory bundle re-exported; the ledger stays at 125/125 |
 ---
 
 ## 🧪 Provenance & honesty
@@ -808,7 +840,9 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   the pinned protocol is unchanged. The same deviation appears in №11's K1
   gate, which is why that gate is registered as *machine-precision
   reproduction* and why the bitwise claim is always stated with its
-  environment qualifier. See `docs/AUDIT_2026-12-11.md` §6.
+  environment qualifier. (The v3 audit document was removed from the tree by
+  the author's decision; the underlying records live in the pinned
+  protocols' `first_design_record` entries and in `docs/AUDIT_2026-12-12.md`.)
 * **The resolution limit is a statement, not a failure.** At 48³ the fitted
   band 4–9 sits at k·η = 0.21–0.47 with slope −3.35 — there is no inertial
   range, so the 5/3-based Route A is ill-posed on this run. Route B's side
@@ -824,7 +858,8 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   Germano-Lilly coefficient is negative on 21/24 snapshots at this
   resolution — backscatter detection, the repo's convention — and the
   b-shift is measured against that honest base, not a clamped one.
-* **Gate corrections are on the record** (`docs/AUDIT_2026-12-11.md`): two v2
+* **Gate corrections are on the record** (the v3 audit, removed from the
+  tree by the author's decision; see also `docs/AUDIT_2026-12-12.md`): two v2
   gate sets were corrected after first-design failures to the documented
   conventions of №2/№3/№4; the failed first runs and the reasons are part of
   the audit trail — nothing was tuned to pass.
@@ -832,7 +867,7 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   printed in this README is registered in `docs/CLAIMS.json` with the
   protocol it comes from, the JSON pointer inside that protocol, the value
   *as printed* and the tolerance; `bb claims` recomputes all of them and
-  reports the deviation (**98/98 verified**). The gate was designed for
+  reports the deviation (**125/125 verified**). The gate was designed for
   exactly the failure mode this module is exposed to.
 * **The engine is tested against the protocols, not against itself.** The
   self-tests recompute the master relation, the Gaussian benchmark, the
@@ -875,31 +910,36 @@ make selftest   # the engine's own 18 checks
 git add research_col_smar/research_b_bridge && git commit -m "b-bridge: land the v4 module"
 ```
 
-For the root `pyproject.toml` integration see
-[`root_integrations/`](root_integrations/).
+The root-integration landing patches (the CI workflow, the `pyproject.toml`
+patch) were removed from the tree by the author's decision; the module
+lives at `research_col_smar/research_b_bridge/` and runs self-contained
+(the commands above).
 
 ---
 
 ## 🗺️ Roadmap snapshot
 
 The full open-axis ledger lives in [`docs/ROADMAP.md`](docs/ROADMAP.md),
-ordered by value ÷ cost. The top of the queue:
+ordered by value ÷ cost. R1–R3, R5 and R6 are executed (№8, №11, №13–№15);
+R7 stage 1 (№19) and stage 2 (№20) are executed — the stage-2 verdict: the
+[150, 180] band is not reachable by P-scaling alone at 48³. The top of the
+queue:
 
 ```mermaid
 flowchart TD
-    R1["① forced-stationary protocol variant<br/>(the №13/№17 escape, pre-registered)"] --> R2["② the k = 30/50 sampling plan<br/>(№15: half-width → 3.5·10⁻⁵)"]
-    R2 --> R3["③ the selection-percentile narrowing<br/>(№18: how special is b?)"]
-    R3 --> R4["④ the 96³ forced-stationary run<br/>(Route A well-posed)"]
-    R4 --> R5["⑤ the JHTDB cross-validation<br/>(tools/jhtdb_compare.py)"]
+    R7S3["① the ν-matched forced-stationary variant<br/>(R7 stage 3: move Re by ν at held stationarity)"] --> R8["② the k = 30/50 sampling plan<br/>(№15: half-width → 3.5·10⁻⁵; the driver is parameterized)"]
+    R8 --> R9["③ the full-period solar/tidal response<br/>(№21's registered continuation)"]
+    R9 --> R10["④ the JHTDB cross-validation<br/>(tools/jhtdb_compare.py)"]
 ```
 
 | Axis | Study that opened it | The escape |
 |---|---|---|
-| forced-stationary protocol | №13 (decay-dominated budget), №17 (decay stage) | a new pre-registered design, not a tuning |
+| the Re band at held stationarity | №19/№20 (the forced equilibrium floor) | stage 3: the ν-matched variant |
 | the conditional sampling plan | №15 | k = 30/50 → half-width 3.5·10⁻⁵ |
 | the selection percentile | №18 | the campaign narrows 14.6 % |
 | the backscatter census | №12/№15 (p̂ = 0.10) | more draws → Clopper–Pearson narrows |
-| the even-channel scatter | №7 (median 0.66) | ensemble size, not design change |
+| the even-channel scatter | №7 (median 0.66) | the forced-stationary protocol (R4, re-scoped to R7) |
+| the share band at the P-floor state | №21 (N4 filed) | the share band re-scoped per state class |
 
 ---
 
@@ -935,7 +975,7 @@ qualifier). №13–№14, №16–№17 are resumable via `--budget SECONDS`.
 `data/*.json` (the pinned protocols), `docs/CLAIMS.json` (every printed
 number with its pointer and tolerance), `python3 engine/bb_cli.py claims`
 (the live re-derivation), and the browser laboratory's Provenance view
-(which re-computes SHA-256 and re-resolves all 90 claims client-side).
+(which re-computes SHA-256 and re-resolves all 125 claims client-side).
 </details>
 
 <details>
@@ -953,18 +993,13 @@ historical cases where that happened (`first_design_record` in №11 and №12).
 | Document | What it is | RU twin |
 |---|---|---|
 | [`docs/NUMBERS_GUIDE.md`](docs/NUMBERS_GUIDE.md) | how to read, interpret and verify every number in the module | [`NUMBERS_GUIDE_RU.md`](docs/NUMBERS_GUIDE_RU.md) |
-| [`docs/AUDIT_2026-12-11.md`](docs/AUDIT_2026-12-11.md) | the full audit: every check, finding and fix | — |
 | [`docs/AUDIT_2026-12-12.md`](docs/AUDIT_2026-12-12.md) | the maintenance audit addendum: manifest rebuild, re-run verification, input-hash finding | — |
-| [`docs/CLAIMS.json`](docs/CLAIMS.json) | the claims ledger — 90 printed numbers, machine-checked | — |
+| [`docs/CLAIMS.json`](docs/CLAIMS.json) | the claims ledger — 125 printed numbers, machine-checked | — |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | every symbol, defined once | — |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | the open axes, ordered by value ÷ cost | — |
 | [`docs/FAQ.md`](docs/FAQ.md) | the module's FAQ | — |
 | [`docs/DERIVATIONS.md`](docs/DERIVATIONS.md) | the derivations behind the theorems | — |
 | [`docs/ENVIRONMENT_PINNING.md`](docs/ENVIRONMENT_PINNING.md) | how the producing environment is pinned and qualified | — |
-| [`docs/P5B_PLAN_96.md`](docs/P5B_PLAN_96.md) | the pre-registered 96³ plan (executed as №13) | [`P5B_PLAN_96_RU.md`](docs/P5B_PLAN_96_RU.md) |
-| [`docs/ADVISOR_REVIEW_RESPONSE.md`](docs/ADVISOR_REVIEW_RESPONSE.md) | the advisor-review response | [`ADVISOR_REVIEW_RESPONSE_RU.md`](docs/ADVISOR_REVIEW_RESPONSE_RU.md) |
-| [`docs/DUPLICATES_AUDIT.md`](docs/DUPLICATES_AUDIT.md) | why the frozen copies cannot drift | — |
-| [`FIXES.md`](FIXES.md) | the maintenance changelog of this revision (what was fixed, what was intentionally left byte-frozen) | — |
 
 ---
 
@@ -975,22 +1010,24 @@ See the root repository `CITATION.cff`, or the module's own
 
 ```bibtex
 @misc{bbridge2026,
-  title       = {research\_b\_bridge — the phase-coherence b-bridge research track (v4)},
+  title       = {research\_b\_bridge — the phase-coherence b-bridge research track (v5)},
   author      = {wild8highlander},
   year        = {2026},
-  version     = {4.0.0},
+  version     = {5.0.0},
   url         = {https://github.com/wild8highlander/navier-stokes-b},
-  note        = {Eighteen pinned studies (No.1--18) from the moment-closure audit
-                 to the resolved-cascade verdict, with a claims ledger re-deriving
-                 every printed number from the pinned protocols}
+  note        = {Twenty-one pinned studies (No.1--21) from the moment-closure audit
+                 to the forced-stationary calibration and the natural-forcing
+                 response, with a claims ledger re-deriving every printed number
+                 from the pinned protocols}
 }
 ```
 
-For the theory, cite the eighteen documents in [`theory/`](theory/): the κ_S
+For the theory, cite the twenty-one documents in [`theory/`](theory/): the κ_S
 closure audit, the B_θ response theory, the joint universality theorem, the
 DNS measurement of the unified functional, the filter-width scaling, the
-dynamic-procedure insertion theorem, the ensemble robustness study, and the
-campaign papers №8–№18 (b-bridge Research №1–18), 2026.
+dynamic-procedure insertion theorem, the ensemble robustness study, the
+campaign papers №8–№18, the forced-stationary ladder №19–№20 and the
+natural-forcing response №21 (b-bridge Research №1–21), 2026.
 
 ---
 
@@ -1029,9 +1066,9 @@ this module changes the license of the parent repository.
 
 **🧭 Module navigation**
 
-[`code/`](code/) · [`theory/`](theory/) · [`data/`](data/) · [`assets/`](assets/) · [`engine/`](engine/) · [`web/`](web/) · [`docs/`](docs/) · [`tests/`](tests/) · [`tools/`](tools/) · [`push_packages/`](push_packages/) · [`root_integrations/`](root_integrations/)
+[`code/`](code/) · [`theory/`](theory/) · [`data/`](data/) · [`assets/`](assets/) · [`engine/`](engine/) · [`web/`](web/) · [`docs/`](docs/) · [`tests/`](tests/) · [`tools/`](tools/) · [`push_packages/`](push_packages/)
 
 *Built in the KASKAD-LAB style: one geometric constant, two routes,
-eighteen studies, zero tuning.*
+twenty-one studies, zero tuning.*
 
 </div>

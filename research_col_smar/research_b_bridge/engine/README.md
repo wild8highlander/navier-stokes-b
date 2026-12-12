@@ -32,7 +32,7 @@ flowchart TD
     CLAIMS --> CLI
     EXP --> WEB["../web/data/<br/>the web bundle"]
     MAN["bb_manifest.py<br/>build + verify MANIFEST.sha256"] --> CLI
-    CLI --> OUT["stdout: the honest state<br/>15/18 studies · 86/95 gates<br/>90/90 claims · 18/18 selftests"]
+    CLI --> OUT["stdout: the honest state<br/>15/21 studies · 125/149 gates<br/>125/125 claims · 18/18 selftests"]
 ```
 
 ## 🧭 The seven modules
@@ -105,8 +105,8 @@ no schema issues).
 Current state on the committed tree:
 
 ```text
-[PASS] registry: every study passes or is filed   15/18 pass (3 filed)
-[PASS] registry: every gate passes or its failure is filed   86/95 (9 filed)
+[PASS] registry: every study passes or is filed   15/21 pass (6 filed)
+[PASS] registry: every gate passes or its failure is filed   125/149 (24 filed)
 [PASS] registry: no schema issues
 [PASS] Clopper-Pearson dual implementation agrees (No.15)    max dev 1.1e-16
 [PASS] control-b identity r(b) = b/c* (No.15/No.18)          r(b) = 1.2854

@@ -31,4 +31,4 @@ Everything writes machine-readable artifacts to `../../results/`.
 | `03_joint_universality.py`, `p3c_joint_universality.json` | Research No. 3: theorems J1–J4 verified (`all_pass = true`; imports `02_b_response_experiment.py`) |
 
 Run the whole track: `python3 run_all.py` (P4/P5 take ~30 min).
-Full documentation: see [../README.md](../README.md).
+Full documentation: see [../../README.md](../../README.md).

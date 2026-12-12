@@ -33,4 +33,4 @@ Everything writes machine-readable artifacts to `../../results/`.
 | `04_dns_unified_functional.py`, `p4d_dns_functional.json` | Research No. 4: DNS measurement (`all_pass = true`; imports `p4_dns_les.py` + `02_b_response_experiment.py`) |
 
 Run the whole track: `python3 run_all.py` (P4/P5 take ~30 min).
-Full documentation: see [../README.md](../README.md).
+Full documentation: see [../../../README.md](../../../README.md).

@@ -2,13 +2,13 @@
 
 # 📋 `data/` — the pinned protocols
 
-### **19 JSON files: the ground truth of the module — every number in every README comes from here**
+### **21 JSON files of 22: the ground truth of the module — every number in every README comes from here**
 
 [⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the studies that wrote them →](../code/) · [the claims ledger →](../docs/CLAIMS.json)
 
-[![Protocols](https://img.shields.io/badge/protocols-19-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
+[![Protocols](https://img.shields.io/badge/protocols-21_studies-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Pinned](https://img.shields.io/badge/SHA--256-locked_by_engine-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning)
-[![Schema](https://img.shields.io/badge/schema-validated_16%2F16-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning)
+[![Schema](https://img.shields.io/badge/schema-validated_21%2F21-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning)
 
 </div>
 
@@ -38,6 +38,8 @@
 | `p17q_cross_method.json` | №17 cross-method check | 2026-12-11 | R1–R6 | 📋 R1/R5 pass; R2/R3/R4/R6 filed | code SHA pinned |
 | `p18r_control_b.json` | №18 control constants | 2026-12-11 | C1–C4 | ✅ `all_pass = true` | code SHA pinned |
 | `p19s_forced_stationary.json` | №19 forced-stationary (R7 stage 1) | 2026-12-12 | B0–B2, B4, W4, W4b, W5, D1 | 📋 B0/D1/W5 pass; B1/B2/B4/W4/W4b filed (first-order balance overshoots) | code SHA pinned |
+| `p20t_forced_stationary_stage2.json` | №20 forced-stationary stage 2 (R7, the Re-targeted calibration) | 2026-12-12 | C0–C3, W4, W4b, W5, D1 | 📋 C0/D1/W5 pass; C1/C2/C3/W4/W4b filed (the [150, 180] band is not reachable by P-scaling alone; the map and the escape on record) | code SHA pinned |
+| `p21u_natural_forcing.json` | №21 natural-forcing response (the sun, the moon, the wind, the water cycle) | 2026-12-12 | N0–N8 per profile | per-profile verdicts — see the protocol and `theory/21_natural_forcing.md` | code SHA pinned |
 
 > ✅ Resolved (2026-12-12): the №18 input-hash staleness noted by the
 > 2026-12-12 audit (A3) is closed. №18 was re-run against the current
@@ -49,7 +51,7 @@
 ## 🔒 The pinning
 
 * Every protocol carries `integrity.sha256_of_code` — the SHA-256 of the
-  exact `code/` file that produced it (verified for all 18 studies).
+  exact `code/` file that produced it (verified for all 21 studies).
 * Every protocol that takes other protocols as inputs records their hashes
   in `provenance` / `integrity.inputs`.
 * `constants.b` is re-asserted against `1/(4π+2√3)` by the figure/GIF layers

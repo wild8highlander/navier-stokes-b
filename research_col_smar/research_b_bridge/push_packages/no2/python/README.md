@@ -29,4 +29,4 @@ Everything writes machine-readable artifacts to `../../results/`.
 | `02_b_response_experiment.py`, `p2b_b_response.json` | Research No. 2: numerical experiment + pinned protocol (`all_pass = true`) |
 
 Run the whole track: `python3 run_all.py` (P4/P5 take ~30 min).
-Full documentation: see [../README.md](../README.md).
+Full documentation: see [../../README.md](../../README.md).

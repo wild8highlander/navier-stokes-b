@@ -13,7 +13,7 @@ DATA    := data
 WEB     := web
 ROOT    := .
 
-.PHONY: all verify studies studies-fast studies-v4-dns test export figures manifest selftest serve package check-duplicates clean help
+.PHONY: all verify studies studies-fast studies-v4-dns studies-r7 test export figures manifest selftest serve package check-duplicates clean help
 
 help:
 	@sed -n '2,9p' Makefile
@@ -42,18 +42,26 @@ studies-v4-dns:
 	@cd $(CODE) && $(PY) 16_backtransfer_state.py
 	@cd $(CODE) && $(PY) 17_cross_method_check.py
 
+# the forced-stationary axis + the natural-forcing study (the R7 ladder,
+# resumable via --budget SECONDS); 19 runs in minutes, 20-21 in tens of
+# minutes on a fast machine (calibration trajectories at 48^3)
+studies-r7:
+	@cd $(CODE) && $(PY) 19_forced_stationary.py && cp p19s_forced_stationary.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 20_forced_stationary_stage2.py && cp p20t_forced_stationary_stage2.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 21_natural_forcing.py && cp p21u_natural_forcing.json ../$(DATA)/
+
 # the pytest suite (fast, no DNS)
 test:
 	@cd . && $(PY) -m pytest tests -q
 
-# the frozen copies cannot drift (docs/DUPLICATES_AUDIT.md)
+# the frozen copies cannot drift (frozen-by-construction; check-duplicates spot-checks)
 check-duplicates:
 	@cd $(CODE) && for f in 02_b_response_experiment.py sk_core_kappa.py 03_joint_universality.py 04_dns_unified_functional.py; do \
 		[ -f no2/$$f ] || [ -f no3/$$f ] || [ -f no4/$$f ] || continue; \
 		dir=$$(ls -d no2 no3 no4 | while read d; do [ -f $$d/$$f ] && echo $$d && break; done); \
 		cmp -s $$f $$dir/$$f && echo "OK identical: $$f ($$dir)" || { echo "DRIFT: $$f ($$dir)"; exit 1; }; \
 	done
-	@echo "OK: 01_audit_kappa.py differs from no2/ BY DESIGN (placement-flexible locate_results_dir, docs/DUPLICATES_AUDIT.md)"
+	@echo "OK: 01_audit_kappa.py differs from no2/ BY DESIGN (placement-flexible locate_results_dir)"
 
 # the full ladder (hours on a slow machine, ~65 min on a fast one)
 studies:

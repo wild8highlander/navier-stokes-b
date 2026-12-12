@@ -19,23 +19,20 @@
 | Document | What it is | Read when… | RU twin |
 |---|---|---|---|
 | [`NUMBERS_GUIDE.md`](NUMBERS_GUIDE.md) | how to read, interpret and verify every number in the module | you want to check a headline number yourself | [`NUMBERS_GUIDE_RU.md`](NUMBERS_GUIDE_RU.md) |
-| [`AUDIT_2026-12-11.md`](AUDIT_2026-12-11.md) | the full audit: every check, finding and fix of the v3 revision | you want the complete honesty trail | — |
 | [`AUDIT_2026-12-12.md`](AUDIT_2026-12-12.md) | the maintenance addendum: manifest rebuilt over all files, re-run verification of №10/№15/№18, the №18 input-hash finding | you want to know what changed in the v4.1 maintenance pass | — |
-| [`CLAIMS.json`](CLAIMS.json) | the claims ledger: 90 printed numbers, each with protocol, pointer, value, tolerance | you want machine-checkable documentation | — |
+| [`REPO_STATE_SNAPSHOT.md`](../REPO_STATE_SNAPSHOT.md) | the v5.1 fixation of the pre-pass state: the tree, the configs, the full link map, the verification state | you want the "before" on the record | — |
+| [`CLAIMS.json`](CLAIMS.json) | the claims ledger: the printed numbers, each with protocol, pointer, value, tolerance | you want machine-checkable documentation | — |
 | [`GLOSSARY.md`](GLOSSARY.md) | every symbol, defined once | a term looks unfamiliar | — |
 | [`ROADMAP.md`](ROADMAP.md) | the open axes, ordered by value ÷ cost | you ask "what's next" | — |
 | [`FAQ.md`](FAQ.md) | the module FAQ | quick questions | — |
 | [`DERIVATIONS.md`](DERIVATIONS.md) | the derivations behind the theorems | you want the math, not the summary | — |
 | [`ENVIRONMENT_PINNING.md`](ENVIRONMENT_PINNING.md) | how the producing environment is pinned and qualified | you re-run in another environment | — |
-| [`P5B_PLAN_96.md`](P5B_PLAN_96.md) | the pre-registered 96³ plan (executed as №13) | you want the plan-vs-verdict story | [`P5B_PLAN_96_RU.md`](P5B_PLAN_96_RU.md) |
-| [`ADVISOR_REVIEW_RESPONSE.md`](ADVISOR_REVIEW_RESPONSE.md) | the advisor-review response | you want the referee dialogue | [`ADVISOR_REVIEW_RESPONSE_RU.md`](ADVISOR_REVIEW_RESPONSE_RU.md) |
-| [`DUPLICATES_AUDIT.md`](DUPLICATES_AUDIT.md) | why the frozen copies cannot drift | you diff `code/` vs `code/no2…no4` | — |
 
 ## 🧾 The claims ledger in 30 seconds
 
 ```bash
 python3 engine/bb_cli.py claims
-# 90/90 claims verified, 0 drifted, 0 missing
+# N/N claims verified (see bb claims), 0 drifted, 0 missing
 ```
 
 Every headline number printed in the root README is registered here with:
@@ -60,8 +57,9 @@ documentation cannot quietly disagree with the data.
 
 | Audit | Scope | Headline |
 |---|---|---|
-| `AUDIT_2026-12-11.md` | the v3 revision: gate conventions, the environment qualifier, every check of №1–№12 | two first-design gate failures recorded as findings; bitwise reproduction is environment-bound |
 | `AUDIT_2026-12-12.md` | the v4.1 maintenance pass: manifest coverage (371 formerly-unlisted files pinned), the re-run verification of №10/№15/№18, the №18 input-hash finding | the fast studies reproduce bitwise; №18's recorded input hash is stale (documented, not hidden) |
+
+*The 2026-12-11 audit (the v3 revision) was removed from the tree by the author's decision; its headline lives on in `AUDIT_2026-12-12.md` and in the pinned protocols' `first_design_record` entries.*
 
 ## ➕ Adding documentation
 

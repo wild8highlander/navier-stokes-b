@@ -2,8 +2,8 @@
 
 > Protocol: `data/p13m_resolution_96.json`; script:
 > `code/13_resolution_96.py`; figure: `fig15_resolution_96` (+ `ru/`).
-> Companion: `docs/P5B_PLAN_96.md` (the pre-registered design), the
-> status block at its top records the execution outcome.
+> Companion: the pre-registered 96³ plan (removed from the tree by the
+> author's decision); the execution outcome is recorded in the protocol below.
 
 ## 1. What the plan said, and what was executed
 

@@ -2,11 +2,11 @@
 
 # 📜 `theory/` — the theory documents
 
-### **One document per study: 18 in English + 12 in Russian — the math behind every gate**
+### **One document per study: 21 in English + 15 in Russian — the math behind every gate**
 
 [⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the Russian set →](ru/) · [code →](../code/)
 
-[![Docs](https://img.shields.io/badge/documents-18_EN_·_12_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
+[![Docs](https://img.shields.io/badge/documents-21_EN_·_15_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Lines](https://img.shields.io/badge/size-3,492_lines_(EN)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![KaTeX](https://img.shields.io/badge/web-view_in_the_lab-B24BF3?style=flat-square&labelColor=0B0F1A)](../web/)
 
@@ -37,9 +37,11 @@
 | 17 | [`17_cross_method_check.md`](17_cross_method_check.md) | №17 | the independent solver |
 | 18 | [`18_control_b_nulls.md`](18_control_b_nulls.md) | №18 | the control-constant study |
 | 19 | [`19_forced_stationary.md`](19_forced_stationary.md) | №19 | the forced-stationary protocol (R7 stage 1) |
+| 20 | [`20_forced_stationary_stage2.md`](20_forced_stationary_stage2.md) | №20 | the Re-targeted calibration (R7 stage 2): the measured map, the filed band verdict |
+| 21 | [`21_natural_forcing.md`](21_natural_forcing.md) | №21 | the natural-forcing response: the sun, the moon, the wind and the water cycle against the headline claims |
 
-The Russian set lives in [`ru/`](ru/) (studies 01–12; 13–18 are currently
-EN-only — the module README notes this asymmetry).
+The Russian set lives in [`ru/`](ru/) (studies 01–12 and 19–21; 13–18 are
+currently EN-only — the module README notes this asymmetry).
 
 ## 🔗 How the shelf connects
 
