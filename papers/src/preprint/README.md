@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_papers.svg" alt="typeset papers of the b-correction program" width="100%"/>
 </p>
@@ -12,7 +11,7 @@
 The compilable LaTeX source of the compact NSE regularity preprint whose
 title page reads *"Correction b as Polarization Twisting: Analytical Proof
 of 3D Navier–Stokes Regularity without Dissipation"* — behind
-[`papers/preprint/preprint_v2.pdf`](../../papers/preprint/README.md).
+[`papers/preprint/preprint_v2.pdf`](../../preprint/README.md).
 
 ## Files
 
@@ -35,7 +34,6 @@ running headers), standard article class, two-pass compilation.
 
 ---
 
-Navigation: [repository root](../../README.md) · [src](../README.md) · [papers/preprint](../../papers/preprint/README.md) · [IPL-RP-1.0](../../LICENSE.md)
+Navigation: [repository root](../../README.md) · [src](../README.md) · [papers/preprint](../../preprint/README.md) · [IPL-RP-1.0](../../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*
-

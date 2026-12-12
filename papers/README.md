@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_papers.svg" alt="typeset papers of the b-correction program" width="100%"/>
 </p>
@@ -14,9 +13,8 @@
 The **final typeset PDF articles** of the b-correction program, kept exactly
 in the form in which they circulate. Each subfolder is one article (or one
 article in two language editions). The LaTeX sources behind every PDF live
-in [`src/`](../src/README.md); the full book-length monographs live in
-[`monograph/`](../monograph/README.md) and, as circulating Word editions,
-in [`docs/`](../docs/README.md); the numerical protocols behind every
+in [`src/`](src/README.md); the full book-length monographs live in
+[`monograph/`](../monograph/README.md); the numerical protocols behind every
 quantitative claim live in [`data/results/`](../data/results/README.md).
 
 ## Collections
@@ -111,14 +109,13 @@ independent typesettings — cite the language you read.
 All PDFs are text-based (selectable, searchable) and the figures inside
 them are the same 300-dpi renders shipped in
 [`data/plots/`](../data/plots/README.md). If you need the content in
-another form — the Word editions in [`docs/`](../docs/README.md) open in
-screen readers and editors; the LaTeX sources in [`src/`](../src/README.md)
-rebuild the text in any TeX environment; and reasonable alternative-format
+another form — the LaTeX sources in [`src/`](src/README.md) rebuild the
+text in any TeX environment, screen-reader-friendly plain text included; and reasonable alternative-format
 requests are welcome via
 [issues](https://github.com/wild8highlander/navier-stokes-b/issues/new?template=feature_request.yml).
 
 ---
 
-Navigation: [repository root](../README.md) · [src (LaTeX)](../src/README.md) · [monograph](../monograph/README.md) · [docs (Word)](../docs/README.md) · [IPL-RP-1.0](../LICENSE.md)
+Navigation: [repository root](../README.md) · [src (LaTeX)](src/README.md) · [monograph](../monograph/README.md) · [IPL-RP-1.0](../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) — © 2026 Isaev Iskhak Khamzatovich, all rights reserved.*

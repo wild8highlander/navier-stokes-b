@@ -4,7 +4,7 @@
 
 ### **Вся программа в браузере: живой DNS в веб-воркере, объёмное 3D-поле, каждая замкнутая форма пересчитывается при движении бегунков — и ни одного числа, вписанного руками**
 
-[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [открыть лабораторию](index.html) · [исходники](source/)
+[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [открыть лабораторию](index.html) · [исходники]
 
 [![Build](https://img.shields.io/badge/сборка-prebuilt_Vite+React_18-B24BF3?style=flat-square&labelColor=0B0F1A)](source/)
 [![Deps](https://img.shields.io/badge/рантайм-без_зависимостей-3FB950?style=flat-square&labelColor=0B0F1A)](#-быстрый-старт)
@@ -61,7 +61,7 @@ npm run preview    # просмотр собранной версии
 ```
 
 Поставляемая сборка в этой папке (`assets/index-*.js` и друзья) — то, что
-модуль раздаёт; TypeScript-исходники в [`source/`](source/). Бандл грузится
+модуль раздаёт; TypeScript-исходники в [`source/`]. Бандл грузится
 как **ES-модули** — поднимайте папку сервером или используйте поставляемый
 `bundle.js` для `file://`.
 
@@ -100,8 +100,7 @@ npm run preview    # просмотр собранной версии
 
 ## 🗄️ Легаси-файлы
 
-`assets/app.js`, `assets/charts.js`, `assets/styles.css` — **v1
-рукодельного фронтенда** (classic-скрипты, `window.BBCharts`). Текущая
+`assets/app.js`, `assets/charts.js`, `assets/styles.css` — исходный самодельный фронтенд** (classic-скрипты, `window.BBCharts`). Текущая
 оболочка грузит собранный React-бандл; легаси-слой сохранён для истории и
 не упоминается в `index.html`. Не переименовывайте вендорные чанки — их имена
 содержат хэш контента от Vite.

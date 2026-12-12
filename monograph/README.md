@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_monograph.svg" alt="open monograph with floating mathematical glyphs" width="100%"/>
 </p>
@@ -51,7 +50,7 @@ monograph.
 ## Related material
 
 - Papers (preprint → full paper → KdV chapter): [`papers/`](../papers/README.md)
-- LaTeX sources of the articles: [`src/`](../src/README.md)
+- LaTeX sources of the articles: [`src/`](../papers/src/README.md)
 - Data and plots of the runs: [`data/`](../data/README.md)
 - The verification framework backing every number: [`verification/`](../verification/README.md)
 
@@ -65,7 +64,7 @@ and each chapter has a corresponding evidence pointer in the repository:
 |---|---|---|
 | The constant | derivation from the Kirchhoff system; the Rodrigues form; the Leray absorption | [`data/results/baseline/l1–l3`](../data/results/baseline/README.md); [verification section 1](../verification/README.md) |
 | The chain | L1–L5 with full parameter tables | [`data/results/baseline/`](../data/results/baseline/README.md) |
-| The runs | P1–P6, each with its registered criteria and outcomes | [`data/results/p*.json`](../data/results/README.md); [`code/`](../code/README.md) |
+| The runs | P1–P6, each with its registered criteria and outcomes | [`data/results/p*.json`](../data/results/README.md); [`code/`](../verification/code/README.md) |
 | Applications | the hadron-collider chapter and the communication protocol | the chapters themselves in [`MONOGRAPH_EN.pdf`](MONOGRAPH_EN.pdf) / [`MONOGRAPH_RU.pdf`](MONOGRAPH_RU.pdf) |
 | Open problems | the program itself: statements, criteria, outcomes | [`data/results/`](../data/results/README.md); the §3 table of the root [README](../README.md) |
 

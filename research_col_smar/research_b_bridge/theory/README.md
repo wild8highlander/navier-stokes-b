@@ -4,7 +4,7 @@
 
 ### **One document per study: 21 in English + 15 in Russian — the math behind every gate**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the Russian set →](ru/) · [code →](../code/)
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the Russian set →] · [code →]
 
 [![Docs](https://img.shields.io/badge/documents-21_EN_·_15_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Lines](https://img.shields.io/badge/size-3,492_lines_(EN)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
@@ -40,7 +40,7 @@
 | 20 | [`20_forced_stationary_stage2.md`](20_forced_stationary_stage2.md) | №20 | the Re-targeted calibration (R7 stage 2): the measured map, the filed band verdict |
 | 21 | [`21_natural_forcing.md`](21_natural_forcing.md) | №21 | the natural-forcing response: the sun, the moon, the wind and the water cycle against the headline claims |
 
-The Russian set lives in [`ru/`](ru/) (studies 01–12 and 19–21; 13–18 are
+The Russian set lives in [`ru/`] (studies 01–12 and 19–21; 13–18 are
 currently EN-only — the module README notes this asymmetry).
 
 ## 🔗 How the shelf connects
@@ -67,6 +67,6 @@ flowchart LR
 ```
 
 Each document ends where the study's protocol begins: the theory states the
-claim, the executable in [`code/`](../code/) pins it, the JSON in
-[`data/`](../data/) locks it. In the browser laboratory every document is
+claim, the executable in [`code/`] pins it, the JSON in
+[`data/`] locks it. In the browser laboratory every document is
 rendered with KaTeX (EN and RU where available).

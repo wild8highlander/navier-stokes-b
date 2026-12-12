@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>

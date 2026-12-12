@@ -17,11 +17,10 @@
 
 ### **One vorticity snapshot → turnover → horizon → economic value. Everything is verified by 35+16 gates.**
 
-**`v1.0.0-unified`** · vortex triad + breathing + vertical stack + Jensen layer + phase ensemble + "triad → barrier" bridge + empirics on real data + P7 METHODFORGE inside
+**``** · vortex triad + breathing + vertical stack + Jensen layer + phase ensemble + "triad → barrier" bridge + empirics on real data + P7 METHODFORGE inside
 
 [![Self-test](https://img.shields.io/badge/self--test_PASS_32_·_FAIL_0-3FB950?style=for-the-badge)](#quickstart)
 [![Gates](https://img.shields.io/badge/gates_L01–L29_·_E01–E06_·_V43–V58-8957E5?style=for-the-badge)](#gates-core)
-[![Version](https://img.shields.io/badge/version_1.0.0--unified-0969DA?style=for-the-badge)](#passport)
 [![Python](https://img.shields.io/badge/Python_3.9+-3776AB?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![NumPy](https://img.shields.io/badge/NumPy-required-013243?style=flat-square&logo=numpy&logoColor=white)](#quickstart)
 [![Data](https://img.shields.io/badge/empirical_REAL-NCEP·ICON·IBTrACS-CF222E?style=flat-square)](#empirics)
@@ -68,7 +67,6 @@ Plus: [Repository integration](#integration) · [References and citation](#links
 
 | field | value |
 |---|---|
-| **version** | `1.0.0-unified` (merger of `triad_lab/` + `methodforge/` into one folder, session 2026-12-05) |
 | **last recorded session** | `s20261205T193236Z` · 2026-12-05T19:32:36Z · python 3.12.16 · numpy 2.1.3 · Linux x86_64 |
 | **digest of the last session** | `a92fd53d742d…` (sha256 of the canonical gate record) |
 | **run summary** | **PASS 32 · FAIL 0 · SKIP 1 · INFO 2** (out of 35 local gates) |
@@ -198,7 +196,7 @@ flowchart TB
 ### The folder tree (every README is clickable)
 
 ```text
-triad_lab/                          ← YOU ARE HERE: the unified laboratory v1.0.0-unified
+triad_lab/ ← YOU ARE HERE: the unified laboratory 
 ├── README.md                       ← this document: the master formula, 35 gates, empirics, gallery
 ├── run_lab.py                      ← CLI: --self-test | --session show|diff|resume | --demo
 ├── fetch_empirical.py              ← fill the real-data cache (NCEP + IBTrACS + ICON/ERA5)
@@ -219,7 +217,7 @@ triad_lab/                          ← YOU ARE HERE: the unified laboratory v1.
 │   ├── methodforge_protocol.json   ← the committed run protocol
 │   └── assets/                     ← 6 forge-layer figures (PNG+SVG)
 ├── sessions/                       ← 🗂 append-only journal → [README](sessions/README.md)
-│   ├── sessions.jsonl              ← 5 records: v0.2 → v1.0.0-unified
+│ ├── sessions.jsonl ← 5 records: → 
 │   └── LATEST.json                 ← the latest session in full
 ├── theory/                         ← 📐 unified theory RU/EN → [README](theory/README.md)
 │   ├── unified_theory_RU.md        ← the full theory: U1–U10, all formulas and results
@@ -656,7 +654,7 @@ REAL data.
 - **Checks:** for a regular N-gon of equal vortices ω_N = Γ(N−1)/(4πR²) ~ R^(−2) — **the same structure** as the triad (ω₀ ~ a₀^(−2)). Hence the D lemma and the unified correction K hold **unchanged** for all N: K_N = K.
 - **Method:** quadrature over the phase (2¹⁴ nodes) for N = 2..12 × three points (ea, eg, ψ) = 33 configurations; the off-test ea=0 → K=1.
 - **Band:** ≤ 1e-12; the off-test exact. **Value:** max dev **2.2e-16**; the off-test **0.0e+00**.
-- **Meaning:** a direct generalization of the D lemma that existed neither in polyvortex nor in v0.2: the whole kinematics of breathing transfers from the triad to a stack/ring of vortices **without a single new formula**.
+- **Meaning:** a direct generalization of the D lemma that existed neither in polyvortex nor in : the whole kinematics of breathing transfers from the triad to a stack/ring of vortices **without a single new formula**.
 
 ### L21 · The cycle moments of W(φ) in closed form (U1) 🟢
 
@@ -734,7 +732,7 @@ file is in [PROVENANCE.md](data_empirical/PROVENANCE.md) and the [empirical-laye
 
 ### E03 · REAL measured breathing: the life track → fit_breathing → w_eff 🌍
 
-- **Checks:** closes the "L18/L19 await data" item of version 0.2: the life track of a synoptic triplet (the sequential rule, a tolerance of 2500 km/day, stable signs — declared before the run); the series a(t), Γ(t); an R²-scan over the declared grid of periods; fit_breathing → source=**measured** → the w_eff chain.
+- **Checks:** closes the "L18/L19 await data" item: the life track of a synoptic triplet (the sequential rule, a tolerance of 2500 km/day, stable signs — declared before the run); the series a(t), Γ(t); an R²-scan over the declared grid of periods; fit_breathing → source=**measured** → the w_eff chain.
 - **Value:** the track **9 days** from 2025-01-25; **P\* = 7.0 days (R² = 0.39** — an observation); **ea = 0.155; eg = 0.418; ψ = 2.04 → K = 1.0670; w_eff = 1.01e-06 s⁻¹** (ω₀ = 9.50e-07).
 - **The track and scan figures:** [assets/fig_empirical_breathing.png](assets/fig_empirical_breathing.png).
 - **Honesty:** a harmonic breathing model on a REAL life series is an **OBSERVATION** (R² and the parameters are recorded, not claimed); the synthetic verification of the model is L18/L28.
@@ -753,7 +751,7 @@ file is in [PROVENANCE.md](data_empirical/PROVENANCE.md) and the [empirical-laye
 
 ### E06 · The REAL IBTrACS labels (TD/TS/HU) → ClassifierSlot 🌍
 
-- **Checks:** closes "there are no real labels in the archives" from v0.2: features from real tracks (LAT, LON, DIST2LAND, seasonal harmonics, wind, pressure, the wind trend) → **real labels** USA_STATUS {TD, TS, HU}; the split **by storms** (SID, seed 20261205, 70/30), `EmpiricalCentroid` via `ml.ClassifierSlot`.
+- **Checks:** closes "there are no real labels in the archives" from : features from real tracks (LAT, LON, DIST2LAND, seasonal harmonics, wind, pressure, the wind trend) → **real labels** USA_STATUS {TD, TS, HU}; the split **by storms** (SID, seed 20261205, 70/30), `EmpiricalCentroid` via `ml.ClassifierSlot`.
 - **Value:** **1419 points / 36 storms** (train 955 / test 464); the classes ['HU', 'TD', 'TS'] = [435, 216, 768]; **the test accuracy = 0.627** against the majority baseline **0.541**; provenance: real.
 - **Honesty:** the 0.5 threshold is a **wiring threshold**, not a skill claim; a skill claim is NOT registered (the synthetic gate L11 checks the wiring separately).
 
@@ -873,7 +871,7 @@ generator script is part of the package; the figures are regenerated by a single
 ## 🗂 The session journal
 
 Every `--self-test` run appends **one JSON line** to `sessions/sessions.jsonl`
-and refreshes `sessions/LATEST.json`. The journal discipline is the same as that of HISTORY.md:
+and refreshes `sessions/LATEST.json`. The journal discipline is the same as that of the sessions journal:
 **the records of past sessions are never edited or deleted**; a new session = a new line;
 changes are visible via `--session diff`; the bands (BANDS) are copied into the record as they are —
 their editing between sessions becomes visible on comparison.
@@ -888,7 +886,7 @@ their editing between sessions becomes visible on comparison.
   "platform": "Linux-…-x86_64-with-glibc2.41",
   "cwd": "/path/to/triad_lab",            // where the run was executed
   "argv": ["--self-test", "--note", "…"], // the full argv
-  "note": "v1.0.0-unified final record: …",
+ "note": " final record: …",
   "lab_version": "1.0.0-unified",
   "summary": {"pass": 32, "fail": 0, "skip": 1, "info": 2},
   "gates": [ {"id": "L01", "title": "…", "tier": "registered",
@@ -917,20 +915,20 @@ stateDiagram-v2
     Resume --> [*]
 ```
 
-### The history of the five recorded sessions
+### The five recorded sessions
 
 | id | time (UTC) | summary | note |
 |---|---|---|---|
-| `s20261205T072746Z` | 07:27:46 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | v0.2: the L13 SKIP lifted (P6 found in code/), registered L18 (measured breathing) and L19 (the stack smoothness criterion) |
-| `s20261205T073258Z` | 07:32:58 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | a repeat v0.2 run (stability) |
-| `s20261205T192329Z` | 19:23:29 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | **v1.0.0-unified**: methodforge + triad_lab merged into one laboratory; +10 unified-theory gates (L20–L29) |
-| `s20261205T192549Z` | 19:25:49 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | v1.0.0-unified (record 2): E02 moved to the unified date-selection rule |
-| `s20261205T193236Z` | 19:32:36 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | **the v1.0.0-unified final record**: the EN/RU theory documentation, README, HISTORY 9–12 |
+| `s20261205T072746Z` | 07:27:46 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | : the L13 SKIP lifted (P6 found in code/), registered L18 (measured breathing) and L19 (the stack smoothness criterion) |
+| `s20261205T073258Z` | 07:32:58 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | a repeat run (stability) |
+| `s20261205T192329Z` | 19:23:29 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | ****: methodforge + triad_lab merged into one laboratory; +10 unified-theory gates (L20–L29) |
+| `s20261205T192549Z` | 19:25:49 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | (record 2): E02 moved to the unified date-selection rule |
+| `s20261205T193236Z` | 19:32:36 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | **the final record**: the EN/RU theory documentation, README, HISTORY 9–12 |
 
 The digest of the latest session: `a92fd53d742dec2f0e270967b7c4e2c917e199fb5a843ed9213408f63038c99b`.
 The full breakdown of the format, the CLI and the SKIP-lifting hints is in [sessions/README.md](sessions/README.md).
 
-A sample output of `--session diff` (two different runs of the same version):
+A sample output of `--session diff` (two different runs):
 
 ```text
 SESSION DIFF · s20261205T192549Z -> s20261205T193236Z
@@ -961,7 +959,7 @@ SESSION DIFF · s20261205T192549Z -> s20261205T193236Z
 1. **Bands are declared BEFORE the run.** `gates.BANDS` is fixed in the same commit as the
    gate code, before the recorded session. Editing a band retroactively is visible via
    `--session diff` ("BAND CHANGED" — a red flag).
-2. **Misses are quoted, not deleted.** A gate that fails is carried into HISTORY.md
+2. **Misses are quoted, not deleted.** A gate that fails is carried into the sessions journal
    with a quote. The journal is append-only: session records are never edited.
 3. **A gate that cannot be computed does not pretend.** No polyvortex archive → SKIP with
    a reason; no empirics cache → SKIP with a `fetch_empirical.py` hint.
@@ -1035,7 +1033,7 @@ in this repository. How to lift it: clone polyvortex and set `export POLYVORTEX_
 `results/protocols/W7_bridge_default.json`). Everything else works without it.
 
 **Q: Why does L13 find P6 automatically?**
-A: Since version 1.0.0-unified the bridge looks for `p6_predictability.py` in the standard location of
+A: The bridge looks for `p6_predictability.py` in the standard location of
 this repository (`research_predictability/code/`), next to P7 (`forge/`) and in `P6_DIR`.
 If you run triad_lab outside the repository structure — set `P6_DIR` and `P7_DIR`.
 
@@ -1120,7 +1118,7 @@ The key scientific sources of the theory (the full list — [theory/unified_theo
 5. **Talagrand O., Vautard R.** Evaluation of probabilistic prediction systems // Proc. ECMWF Workshop on Predictability. 1997.
 6. **Hersbach H.** Decomposition of the continuous ranked probability score for ensemble prediction systems // Wea. Forecasting. 2000. Vol. 15. Pp. 559–570.
 7. **Popoviciu T.** Sur les équations aux différences finies… // Mathematica (Cluj). 1965. Vol. 7(30). Pp. 169–172 (the inequality σ ≤ (max−min)/2).
-8. **Isaev I. Kh.** TRX-13 — the antigrad predictability of a convective vortex cell, v2.0.0 Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
+8. **Isaev I. Kh.** TRX-13 — the antigrad predictability of a convective vortex cell, Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
 9. **Isaev I. Kh.** The predictability theory of the b-cascade laboratory (P6), 1.0.0-pred // navier-stokes-b / research_predictability, 2026.
 10. **Isaev I. Kh.** METHODFORGE — the method forge (P7), 2.0.0-forge // navier-stokes-b / research_predictability, 2026.
 11. **NCEP/NCAR Global Reanalysis 1** // NOAA PSL. Fetched 2026-12-05 (see PROVENANCE.md).
@@ -1156,7 +1154,7 @@ The key scientific sources of the theory (the full list — [theory/unified_theo
 
 ## 🧪
 
-**triad_lab v1.0.0-unified** · PASS 32 · FAIL 0 · SKIP 1 · INFO 2 · digest `a92fd53d742d`
+**triad_lab ** · PASS 32 · FAIL 0 · SKIP 1 · INFO 2 · digest `a92fd53d742d`
 
 *Built in the KASKAD-LAB style: one theory, one folder, 35 local gates + 16 in the hook,
 10 new laws with closed forms, 6 empirical gates on real data,

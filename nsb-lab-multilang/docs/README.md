@@ -1,11 +1,10 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/assets/brand/header_generic.svg" alt="navier-stokes-b flowing streamlines" width="100%"/>
 </p>
 
 # `multilang/docs/` — the porting documentation
 
-> **Navigation:** [repository root](../../../README.md) › **`docs`**
+> **Navigation:** [repository root](../../README.md) › **`docs`**
 
 ![Docs](https://img.shields.io/badge/Role-documentation-2B579A?style=flat-square)
 ![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)
@@ -22,4 +21,4 @@ The design documents of the polyglot b-Lab port:
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0. ([LICENSE.md](../../../LICENSE.md))
+Part of **navier-stokes-b**, license IPL-RP-1.0. ([LICENSE.md](../../LICENSE.md))

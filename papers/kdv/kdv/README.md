@@ -1,11 +1,10 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_kdv.svg" alt="two KdV solitons colliding" width="100%"/>
 </p>
 
 # `papers/kdv/kdv/` — `kdv_improved.py`, the §16.29 numerical implementation
 
-> **Navigation:** [repository root](../../README.md) › [papers](../../papers/README.md) › [kdv](../README.md) › **`kdv/`**
+> **Navigation:** [repository root](../../README.md) › [papers](../../README.md) › [kdv](../README.md) › **`kdv/`**
 
 ![Solver](https://img.shields.io/badge/Solver-IFRK4_·_Fornberg--Whitham-2B579A?style=flat-square)
 ![Dealias](https://img.shields.io/badge/Dealiasing-2%2F3--rule-2EA043?style=flat-square)
@@ -81,4 +80,4 @@ closed form this solver benchmarks against.
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../LICENSE.md)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../../LICENSE.md)).

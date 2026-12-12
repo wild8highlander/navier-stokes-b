@@ -4,7 +4,7 @@
 
 ### **Unifying triad_lab (breathing) · P7 METHODFORGE (method generator) · P6 (predictability) into a single chain with closed forms**
 
-`v1.0.0-unified` · session s20261205T192549Z · digest `a92fd53d742d` (PASS 32 · FAIL 0 · SKIP 1 · INFO 2)
+`` · session s20261205T192549Z · digest `a92fd53d742d` (PASS 32 · FAIL 0 · SKIP 1 · INFO 2)
 
 [![RU](https://img.shields.io/badge/unified_theory_RU-32_KB-0969DA?style=flat-square)](#unified_theory_RUmd)
 [![EN](https://img.shields.io/badge/unified_theory_EN-22_KB-0969DA?style=flat-square)](#unified_theory_ENmd)
@@ -25,7 +25,7 @@ snapshot → triad → w0 (TRX-13 E3) → K (lemma D + breathing Γ, U10)
 
 **Every arrow is a law with a number, a gate, and a band.** Nothing is "improved" retroactively:
 the bands of all new gates are declared in `gates.BANDS` in the same commit before the
-recorded run; misses and rewritten checks are cited in HISTORY.md, not deleted.
+recorded run; misses and rewritten checks are cited in the sessions journal, not deleted.
 
 ---
 
@@ -119,7 +119,7 @@ print(unified.cycle_range(0.37, 0.52, 0.80))        # {'status': 'OK', 'min': 0.
 9. Wilson E. B. // J. Am. Stat. Assoc. 1927. Vol. 22. Pp. 209–212.
 10. Popoviciu T. // Mathematica (Cluj). 1965. Vol. 7(30). Pp. 169–172.
 11. Sulakvelidze G. K. Convective Precipitation and Hail. Leningrad: Gidrometeoizdat, 1966.
-12. TRX-13 v2.0.0 Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
+12. TRX-13 Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
 13. P6: Predictability theory of the b-cascade laboratory // navier-stokes-b, 2026.
 14. P7: METHODFORGE — the method forge // navier-stokes-b, 2026.
 15–17. NCEP/NCAR R1 (NOAA PSL) · IBTrACS v04r00 (NOAA NCEI) · Open-Meteo (ICON-EPS; ERA5) — data dumps dated 2026-12-05.

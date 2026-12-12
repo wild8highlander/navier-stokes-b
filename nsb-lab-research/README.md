@@ -1,9 +1,12 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
 
 <div align="center">
+
+Navigation: [repository root](../README.md) · [multilang b-Lab](../nsb-lab-multilang/README.md) · [IPL-RP-1.0 license](../LICENSE.md)
+
+</div>
 
 <img src="assets/logo.png" width="150" alt="b-volume research logo"/>
 
@@ -24,12 +27,11 @@ deterministic, two-language numerical theory.
 ![deps](https://img.shields.io/badge/dependencies-numpy%20%2B%20matplotlib-blue?style=flat-square)
 ![determinism](https://img.shields.io/badge/deterministic-seed%2020260103-8b8881?style=flat-square)
 [![license](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)](../LICENSE.md)
-![lab](https://img.shields.io/badge/lab%20monitor-v2.2.0-d5c080?style=flat-square)
 
 **PDF + DOCX monographs in Russian and English** · 13 publication-grade
 figures · an extended cross-check battery H/I/J/K · the dynamic Hou–Luo
 annihilation experiment · the `Q/(θ_b·B)` monitor built into the
-Navier–Stokes b-Lab audit (v2.2.0).
+the Navier–Stokes b-Lab audit.
 
 </div>
 
@@ -39,11 +41,11 @@ Navier–Stokes b-Lab audit (v2.2.0).
 
 | Folder | Contents |
 |---|---|
-| [`research/`](research/) | The experiment suite: base series `T A B C D E G F` + extended battery `H I J K`, Python + Julia mirror, full summaries |
-| [`research/figures/`](research/figures/) | All 13 figures (English, titled) + [`figures/ru/`](research/figures/ru/) (Russian, caption-ready for print) |
-| [`monographs/`](monographs/) | **RU monograph (PDF + DOCX)** and **EN monograph (PDF + DOCX)** — the complete theory |
-| [`lab-monitor/`](lab-monitor/) | The `Q/(θ_b·B)` monitor as merged into the b-Lab audit **v2.2.0** (Python + Julia snippets) |
-| [`assets/`](assets/) | Logo, hero banner, and the script that draws them |
+| [`research/`] | The experiment suite: base series `T A B C D E G F` + extended battery `H I J K`, Python + Julia mirror, full summaries |
+| [`research/figures/`] | All 13 figures (English, titled) + [`figures/ru/`] (Russian, caption-ready for print) |
+| [`monographs/`] | **RU monograph (PDF + DOCX)** and **EN monograph (PDF + DOCX)** — the complete theory |
+| [`lab-monitor/`] | The `Q/(θ_b·B)` monitor as merged into the b-Lab audit (Python + Julia snippets) |
+| [`assets/`] | Logo, hero banner, and the script that draws them |
 
 ---
 
@@ -77,7 +79,7 @@ This repository **proves the mechanism and measures the constant**:
 |---|---|---|
 | Where does the correction «live»? | On **vorticity**, not on volume as such: the kick injects `div(R_b u) = +sin θ_b·(n_b·ω) + (1−cos θ_b)·(n_b·∇)(n_b·u)` — an **exact** identity | Exp H: pointwise regression **R² = 1.00000000** on 5 states |
 | What is «one correction»? | The flux of one kick, **Q_b = θ_b·B**, where **B = ∫\|n_b·ω\|dV** is the *b-charge* — the vorticity-weighted («rotating») volume | Exp T, A, H |
-| **Which volume is one correction?** | At unit vorticity: **V₁ = 4π + 2√3 ≈ 16.03** code units = **6.46% of the periodic box**. In real water the volume carries a CHARGE: **W = 2𝔅/ω_ref** (per unit b-charge that is 2/ω_ref — a time), or dimension-free **V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}** — from millilitres (tea) to thousands of m³ (a hurricane eyewall); see §6.5 of the research note (dimensional audit, 2026-12-07) | Exp C, F, J |
+| **Which volume is one correction?** | At unit vorticity: **V₁ = 4π + 2√3 ≈ 16.03** code units = **6.46% of the periodic box**. In real water the volume carries a CHARGE: **W = 2𝔅/ω_ref** (per unit b-charge that is 2/ω_ref — a time), or dimension-free **V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}** — from millilitres (tea) to thousands of m³ (a hurricane eyewall); see §6.5 of the research note (dimensional audit) | Exp C, F, J |
 | Do merged vortices add corrections? | **Yes** — the b-charge is additive in N (R² = 0.99999) | Exp A |
 | When do corrections cancel? | **Anti-parallel** merging annihilates the charge 2 → 0; co-rotating merging keeps it | Exp D, K |
 | Does it hold in dynamics? | Yes: Hou–Luo dipole keeps **28.8%** of B while the identical co-rotating pair keeps **63.0%** over the same horizon; the 2-D monitor equals the exact theory **1.230116** (m_abs = b/(θ_b·√0.66) = 1.2301157) to six digits at every sample time | Exp K |
@@ -123,7 +125,7 @@ implementations.
 | ![fields](research/figures/fig13_houluo_fields.png) | ![anchors](research/figures/fig11_anchors.png) |
 | **Fig. 13** — the vorticity fields of exp. K | **Fig. 11** — volume anchors in four real flows |
 
-*(13 figures total — see [`research/figures/`](research/figures/).)*
+*(13 figures total — see [`research/figures/`].)*
 
 ---
 
@@ -165,7 +167,7 @@ Julia ≥ 1.10 for the mirror (stdlib only).
 
 ---
 
-## 🔭 The monitor in the b-Lab (v2.2.0)
+## 🔭 The monitor in the b-Lab 
 
 The monitor `Q/(θ_b·B)` is now **part of the lab audit** of the
 [polyglot b-Lab port](https://github.com/wild8highlander/navier-stokes-b):
@@ -190,7 +192,7 @@ Snippets and the porting recipe: [`lab-monitor/README.md`](lab-monitor/README.md
   year         = {2026},
   howpublished = {\url{https://github.com/wild8highlander/navier-stokes-b}},
   note         = {Research add-on: 12 deterministic experiments,
-                  RU/EN monographs, lab monitor v2.2.0}
+ RU/EN monographs, the lab monitor}
 }
 ```
 
@@ -198,3 +200,6 @@ Snippets and the porting recipe: [`lab-monitor/README.md`](lab-monitor/README.md
 
 <div align="center">
 
+Navigation: [repository root](../README.md) · [multilang b-Lab](../nsb-lab-multilang/README.md) · [IPL-RP-1.0 license](../LICENSE.md)
+
+</div>

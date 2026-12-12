@@ -4,7 +4,7 @@
 
 ### **One core · one registry · one claims checker · one exporter · one CLI — nothing here invents a number**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [code/](../code/) · [data/](../data/) · [web/](../web/)
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [code/] · [data/] · [web/]
 
 [![Modules](https://img.shields.io/badge/modules-7_·_1,883_LOC-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-seven-modules)
 [![Selftest](https://img.shields.io/badge/selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](#-self-tests)
@@ -15,8 +15,8 @@
 
 ---
 
-The research code in [`../code/`](../code/) produces the pinned protocols in
-[`../data/`](../data/). This package is the layer **above** them. Nothing
+The research code in [`../code/`] produces the pinned protocols in
+[`../data/`]. This package is the layer **above** them. Nothing
 here invents a number — every value it prints comes either from `bb_core.py`
 (a closed form) or from a pinned protocol.
 

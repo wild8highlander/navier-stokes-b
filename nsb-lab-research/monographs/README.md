@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
@@ -29,7 +28,7 @@ and the master table of numbers.
 | 6 | The numerical laboratory | pseudo-spectral RK4 + Leray + 2/3; determinism; the Julia mirror |
 | 7 | The base series | experiments T–F with verdicts |
 | 8 | The extended battery H/I/J/K | cross channels, convergence ladder, anchors, **Hou–Luo dynamics** |
-| 9 | The monitor in the lab audit | v2.2.0 patches, self-test values, the i-factor trap |
+| 9 | The monitor in the lab audit | patches, self-test values, the i-factor trap |
 | 10 | The bridge to real water | tea, pipe, Draupner, Katrina; three vorticity anchors |
 | 11 | Limitations → checks | every limitation of v1 turned into a verification |
 | 12 | Discussion | superfluid circulation-quantization analogy; four testable predictions |

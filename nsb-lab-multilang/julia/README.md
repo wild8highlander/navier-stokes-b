@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
 </p>
@@ -39,10 +38,9 @@ cross-language verification numbers quoted everywhere come from this file.
 9. [The output stack: PNG, PDF, GIF without packages](#the-output-stack)
 10. [Diagnostics and the blow-up scanner](#diagnostics-and-the-blow-up-scanner)
 11. [Checkpoints, CFL, hyperviscosity](#checkpoints-cfl-hyperviscosity)
-12. [What v2.1 changed](#what-v21-changed)
-13. [Performance notes and the roadmap table](#performance-notes)
-14. [Running on Termux](#running-on-termux)
-15. [Troubleshooting](#troubleshooting)
+12. [Performance notes and the roadmap table](#performance-notes)
+13. [Running on Termux](#running-on-termux)
+14. [Troubleshooting](#troubleshooting)
 
 ## Why a single file
 
@@ -65,7 +63,7 @@ restructure it into a package, those markers are the cut lines.
 ```bash
 julia -t auto nsb_lab_standalone.jl             # interactive menu
 julia -t auto nsb_lab_standalone.jl --quick     # mini-suite + PDF, ≈1–3 min
-julia -t auto nsb_lab_standalone.jl --selftest  # fast verification (v2.1)
+julia -t auto nsb_lab_standalone.jl --selftest # fast verification 
 julia -t auto nsb_lab_standalone.jl --list-flows
 julia -t auto nsb_lab_standalone.jl --flow katrina --gif 1
 julia -t auto nsb_lab_standalone.jl --suite hard --ckpt 100 --resume
@@ -139,7 +137,7 @@ The bundle's units, in file order:
   `~/.nsb_lab.json` settings persistence.
 * **01_i18n** — the RU/EN dictionary (≈120 keys) with compiled-printf
   caching.
-* **02_ui** — ANSI helpers, the **one-line progress bar** (§ v2.1 notes),
+* **02_ui** — ANSI helpers, the **one-line progress bar** (§ notes),
   sparklines, terminal half-block images, boxes, verdict lines, pager.
 * **03_deflate_png + 04_font + 05_plots** — a from-scratch PNG stack:
   own zlib-compatible stored+fixed-Huffman deflate, CRC32, a bitmap
@@ -241,8 +239,8 @@ the energy-balance check accounts for both ε terms.
 
 ## Research 
 
-Relative to the upstream reference (all changes documented in the
-file header and in [`../CHANGELOG.md`](../CHANGELOG.md)):
+Relative to the upstream reference (all changes are documented in the
+file header):
 
 1. **ASCII progress fallback** (`NSB_ASCII=1`): `#-` blocks instead of
    gradient `█░`, for narrow terminals and log scrapers.
@@ -279,4 +277,3 @@ N=32 to take minutes and the quick run ≈ 2–5 minutes — perfectly usable.
 The TUI degrades gracefully: if `stdout` is not a TTY (e.g. `termux-wake-
 lock` + piped logging) the progress bar switches to the throttled percent
 markers automatically.
-

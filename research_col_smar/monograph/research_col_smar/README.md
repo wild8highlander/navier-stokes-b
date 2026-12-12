@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_monograph.svg" alt="open monograph with floating mathematical glyphs" width="100%"/>
 </p>
@@ -42,7 +41,7 @@ monograph level.
 The KdV chapter's §16.29 and the φ-audit corrections (I1–I4) are
 documented separately — see
 [`papers/kdv/`](../../../papers/kdv/README.md) and
-[`reports/PHI_FORMULA_FIXES.md`](../../reports/PHI_FORMULA_FIXES.md).
+[`reports/PHI_FORMULA_FIXES.md`].
 
 ## Related layers
 

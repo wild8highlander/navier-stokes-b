@@ -4,7 +4,7 @@
 
 ### **The whole program in a browser: live DNS in a web worker, a volumetric 3D field, every closed form recomputed as you drag the sliders — and not a single hand-typed number**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [open the lab](index.html) · [source](source/)
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [open the lab](index.html) · [source]
 
 [![Build](https://img.shields.io/badge/build-prebuilt_Vite+React_18-B24BF3?style=flat-square&labelColor=0B0F1A)](source/)
 [![Deps](https://img.shields.io/badge/runtime-zero_dependencies-3FB950?style=flat-square&labelColor=0B0F1A)](#-quick-start)
@@ -62,7 +62,7 @@ npm run preview    # preview the built bundle
 ```
 
 The shipped build in this folder (`assets/index-*.js` and friends) is what
-the module serves; the TypeScript source lives in [`source/`](source/).
+the module serves; the TypeScript source lives in [`source/`].
 The bundle is loaded as **ES modules** — serve the folder or use the
 shipped `bundle.js` fallback for `file://`.
 
@@ -99,8 +99,8 @@ shipped `bundle.js` fallback for `file://`.
 
 ## 🗄️ Legacy files
 
-`assets/app.js`, `assets/charts.js`, `assets/styles.css` are the **v1
-hand-made front-end** (classic scripts, `window.BBCharts`). The current shell
+`assets/app.js`, `assets/charts.js`, `assets/styles.css` are the original
+hand-made front-end (classic scripts, `window.BBCharts`). The current shell
 loads the prebuilt React bundle instead; the legacy layer is kept for
 reference and is not referenced by `index.html`. Do not edit the vendor
 chunk names — they are content-hashed by Vite.

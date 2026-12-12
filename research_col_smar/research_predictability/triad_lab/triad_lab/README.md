@@ -339,7 +339,7 @@ honestly reports SKIP with a reason.
 ## 🧪 gates.py — the gate registry L01–L29 + E01–E06
 
 Tolerance bands are declared in `BANDS` **before the run** and are never edited afterwards. If a gate fails,
-its record is moved to HISTORY.md with a quotation (not deleted).
+its record is moved to the sessions journal with a quotation (not deleted).
 
 ```python
 BANDS = dict(

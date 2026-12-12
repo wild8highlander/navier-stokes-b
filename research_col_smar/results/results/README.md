@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_data.svg" alt="pinned JSON evidence layer" width="100%"/>
 </p>
@@ -58,7 +57,7 @@ and the Julia cross-check (`extra17_julia_crosscheck.json`).
 ## How the layer is verified
 
 - the repository auditor
-  ([`verification/repo_integrity/`](../../../verification/repo_integrity/README.md),
+  (`verification/repo_integrity/`,
   group E) checks the presence of the key `*_latest.json` pointers and the
   extra-lab records on every run;
 - the aggregate scoreboards in

@@ -4,7 +4,7 @@
 
 ### **80 figures + 42 animations + the branding kit — every pixel computed from the pinned protocols**
 
-[⬆ parent README](../README.md) · **English** · [🇷🇺 русский набор →](ru/) · [the generators →](../code/)
+[⬆ parent README](../README.md) · **English** · [🇷🇺 русский набор →] · [the generators →]
 
 [![Figures](https://img.shields.io/badge/figures-20_studies_×_PNG+SVG_×_EN/RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-layout)
 [![GIFs](https://img.shields.io/badge/animations-40_study_GIFs_·_2_hero-E4572E?style=flat-square&labelColor=0B0F1A)](#-the-layout)
@@ -41,7 +41,7 @@ assets/
 | figures fig1–fig20 | `code/make_figures.py` | `data/*.json` | never | pure function of the protocols (tested) |
 | gifs gif1–gif12 | `code/make_gifs.py` | `data/*.json` + the pinned trajectory | yes (seed 424242 replay) | bitwise in the producing environment |
 | gifs gif13–gif20 | `code/make_gifs_v2.py` | `data/*.json` | never | pure function of the protocols |
-| branding kit | `scripts`-generated during the v4.1 maintenance pass | pinned constants only | — | fixed seed 20261210 |
+| branding kit | `scripts`-generated during the maintenance pass | pinned constants only | — | fixed seed 20261210 |
 
 All layers re-assert `b = 1/(4π+2√3)` against every protocol at startup and
 add **no numbers of their own**.

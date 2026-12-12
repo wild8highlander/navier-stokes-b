@@ -1,22 +1,19 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
 </p>
 
-# ⚠️ `code/verification/` — historical provenance snapshot (read-only)
+# ⚠️ `code/verification/` — a read-only provenance copy
 
-> **Navigation:** [repository root](../../../README.md) › [verification](../../README.md) › [code](../README.md) › **`verification` (snapshot)**
+> **Navigation:** [repository root](../../../README.md) › [verification](../../README.md) › [code](../README.md) › **`verification` (copy)**
 
-![Status](https://img.shields.io/badge/Status-frozen_snapshot-FF8C00?style=flat-square)
 ![Executed](https://img.shields.io/badge/CI-never_executed-red?style=flat-square)
 ![Canonical](https://img.shields.io/badge/Canonical-see_table-2B579A?style=flat-square)
 ![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)
 
 ---
 
-**This directory is a frozen byte-level snapshot of the verification
-framework as it looked *before* the restructuring**, preserved inside
-`code/` for provenance. It is not the framework. Do not run it, do not
+**This directory is a read-only byte-level copy of the verification
+framework**, preserved inside `code/` for provenance. It is not the framework. Do not run it, do not
 link to it from new documentation, do not expect its READMEs (kept
 verbatim, describing the historical eleven-language layout) to match
 the current tree.

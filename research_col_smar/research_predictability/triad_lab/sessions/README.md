@@ -41,7 +41,7 @@ through `python3 run_lab.py --session show | diff | resume`.
   "platform": "Linux-…-x86_64-with-glibc2.41",
   "cwd": "/…/research_predictability/triad_lab",
   "argv": ["--self-test", "--note", "…"], // full argv — "how the run was invoked"
-  "note": "v1.0.0-unified final record: …",
+ "note": " final record: …",
   "lab_version": "1.0.0-unified",
   "summary": {"pass": 32, "fail": 0, "skip": 1, "info": 2},
   "gates": [                              // EVERY gate with status/value/band
@@ -70,20 +70,20 @@ record of all 35 gates (id, title, tier, status, value, band). Properties:
 
 <a id="history"></a>
 
-## 📖 History: 5 recorded sessions
+## 📖 The five recorded sessions
 
 | id | time (UTC) | summary | note (the note field) |
 |---|---|---|---|
-| `s20261205T072746Z` | 07:27:46 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | v0.2: L13 SKIP lifted (P6 found in code/), registered L18 (breathing measured) and L19 (vertical-stack smoothness criterion) |
-| `s20261205T073258Z` | 07:32:58 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | v0.2 rerun — stability check |
-| `s20261205T192329Z` | 19:23:29 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | **v1.0.0-unified**: methodforge + triad_lab merged into a single lab; +10 unified-theory gates L20–L29 |
-| `s20261205T192549Z` | 19:25:49 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | v1.0.0-unified (record 2): E02 moved to the unified date-selection rule |
-| `s20261205T193236Z` | 19:32:36 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | **v1.0.0-unified final record**: theory documentation EN/RU, README, HISTORY 9–12 |
+| `s20261205T072746Z` | 07:27:46 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | : L13 SKIP lifted (P6 found in code/), registered L18 (breathing measured) and L19 (vertical-stack smoothness criterion) |
+| `s20261205T073258Z` | 07:32:58 | PASS 16 · FAIL 0 · SKIP 1 · INFO 2 | rerun — stability check |
+| `s20261205T192329Z` | 19:23:29 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | ****: methodforge + triad_lab merged into a single lab; +10 unified-theory gates L20–L29 |
+| `s20261205T192549Z` | 19:25:49 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | (record 2): E02 moved to the unified date-selection rule |
+| `s20261205T193236Z` | 19:32:36 | PASS 32 · FAIL 0 · SKIP 1 · INFO 2 | ** final record**: theory documentation EN/RU, README, HISTORY 9–12 |
 
 ```mermaid
 flowchart LR
-    A["s20261205T072746Z<br/>v0.2 · 19 gates<br/>PASS 16"] --> B["s20261205T073258Z<br/>stability · PASS 16"]
-    B --> C["s20261205T192329Z<br/>v1.0.0-unified · 35 gates<br/>PASS 32"]
+ A["s20261205T072746Z<br/> · 19 gates<br/>PASS 16"] --> B["s20261205T073258Z<br/>stability · PASS 16"]
+ B --> C["s20261205T192329Z<br/> · 35 gates<br/>PASS 32"]
     C --> D["s20261205T192549Z<br/>unified E02 rule · PASS 32"]
     D --> E["s20261205T193236Z<br/>final · digest a92fd53d<br/>PASS 32 · FAIL 0"]
 ```
@@ -105,7 +105,7 @@ SKIP (L12) across all sessions is the absence of an attached polyvortex archive.
 | `python3 run_lab.py --session diff` | compares the two latest: status changes, "**BAND CHANGED**" (a red flag), value drifts without a status change |
 | `python3 run_lab.py --session resume` | "where to resume": every FAIL/SKIP with a hint on how to lift it (RESUME_HINTS); INFO — marked "no verdict required" |
 
-A real diff between two adjacent v1.0.0 sessions:
+A real diff between two adjacent sessions:
 
 ```text
 SESSION DIFF · s20261205T192549Z -> s20261205T193236Z
@@ -131,7 +131,7 @@ The full RESUME_HINTS table: L12 → `POLYVORTEX_DIR`; L13 → `P7_DIR` + `P6_DI
 
 <a id="rules"></a>
 
-## ⚖️ Journal rules (the same discipline as HISTORY.md)
+## ⚖️ Journal rules (the sessions-journal discipline)
 
 1. **Append-only:** records of past sessions are never edited or deleted.
 2. **A new session = a new line** — no exceptions.

@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_data.svg" alt="pinned JSON evidence layer" width="100%"/>
 </p>
@@ -85,15 +84,15 @@ python3 -c "import json; print(json.load(open('p3_buoyancy.json'))['values'])"
 
 | Protocol | Verifying framework layer |
 |---|---|
-| `p1_3d_microphysics.json` | [`code/p1_3d_microphysics.py`](../../code/README.md); framework section 1 (the constant) and the L4 identity |
-| `p2_grid_convergence.json` | [`code/p2_grid_convergence.py`](../../code/README.md); L3's RK4-order measurement is the same diagnostic family |
-| `p3_buoyancy.json` | [`code/p3_buoyancy.py`](../../code/README.md); the b-mode applies the L4 identity per step |
-| `p4_ensemble_sigma_y.json` | [`code/p4_ensemble_sigma_y.py`](../../code/README.md); section 5's contraction statements |
-| `p5_droplet_feedback.json` | [`code/p5_droplet_feedback.py`](../../code/README.md) |
-| `p6_b_universality.json` | [`code/p6_b_universality.py`](../../code/README.md); mirrors the monograph's universality claim |
+| `p1_3d_microphysics.json` | [`code/p1_3d_microphysics.py`](../../verification/code/README.md); framework section 1 (the constant) and the L4 identity |
+| `p2_grid_convergence.json` | [`code/p2_grid_convergence.py`](../../verification/code/README.md); L3's RK4-order measurement is the same diagnostic family |
+| `p3_buoyancy.json` | [`code/p3_buoyancy.py`](../../verification/code/README.md); the b-mode applies the L4 identity per step |
+| `p4_ensemble_sigma_y.json` | [`code/p4_ensemble_sigma_y.py`](../../verification/code/README.md); section 5's contraction statements |
+| `p5_droplet_feedback.json` | [`code/p5_droplet_feedback.py`](../../verification/code/README.md) |
+| `p6_b_universality.json` | [`code/p6_b_universality.py`](../../verification/code/README.md); mirrors the monograph's universality claim |
 
 ---
 
-Navigation: [data](../README.md) · [plots](../plots/README.md) · [baseline](baseline/README.md) · [code](../../code/README.md) · [IPL-RP-1.0](../../LICENSE.md)
+Navigation: [data](../README.md) · [plots](../plots/README.md) · [baseline](baseline/README.md) · [code](../../verification/code/README.md) · [IPL-RP-1.0](../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) — © 2026 Isaev Iskhak Khamzatovich, all rights reserved.*

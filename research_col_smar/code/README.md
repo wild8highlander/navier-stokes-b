@@ -31,7 +31,6 @@ and machine-replicated in **Python, Julia and C++**.
 [![Tests](https://img.shields.io/badge/self--test-25%2F25%20PASS-3FB950?style=for-the-badge&logo=githubactions&logoColor=white)](#-verification-certificate-v1--v26)
 [![Zero deps](https://img.shields.io/badge/core_dependencies-zero-8A2BE2?style=for-the-badge)](#-zero-dependency-philosophy)
 
-[![Version](https://img.shields.io/badge/version-5.0.0--acll-FF6B35?style=flat-square)](#-versioning)
 [![License](https://img.shields.io/badge/license-IPL--RP--1.0-blue?style=flat-square)](../../LICENSE.md)
 [![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20WSL-lightgrey?style=flat-square)](#-installation)
 [![Gates](https://img.shields.io/badge/verification_gates-26-2EA043?style=flat-square)](#-verification-certificate-v1--v26)
@@ -256,7 +255,7 @@ python3 master_col_smar.py --task fast     # the 22 fast tasks (~30 s)
  ╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝ ╚═════╝ ╚═╝
 ╚══════════════════════════════════════════════════════════════════════════╝
  A C L L · Atmospheric Cascade Laboratory
- v5.0.0-acll · wild8highlander / navier-stokes-b · research_col_smar
+wild8highlander / navier-stokes-b · research_col_smar
  engines: TSIFRA·PALITRA·PROTOKOL·KURS·VERIFICA·KVANT·VOLNA·VIKHR·GRAD·
           KRASKA·ZOND·KARTA·PROGNOZ·ATLAS·LUCH·HODO·ETALON·PHI·AUDIT·
           BALANS·MONITOR·PROGRESS·KONTROL
@@ -743,7 +742,7 @@ python3 master_col_smar.py --list-tasks      # this table, live
 The self-test (`--self-test`) runs **26 numeric gates**. Each gate compares
 the laboratory's output against an *independently derived* formula with a
 threshold from VERIFICA. Here is a **real certificate** captured from
-`master_col_smar.py --self-test` (v5.0.0-acll):
+`master_col_smar.py --self-test` :
 
 ```text
   ✓ V1  b-identity: b·(4π+2√3)−1 = 0.00e-25
@@ -1513,7 +1512,7 @@ ENVIRONMENT DIAGNOSTICS
   theme/language groza/ru · prec 50 · seed 20260929 · mode NORM
   cache-dir      ./.cache (writing)
   task registry  25 tasks · gates KONTROL: 25 (+1 full)
-  version        KASKAD-LAB v5.0.0-acll (2026-12-04) · IPL-RP-1.0 · 2026
+ version KASKAD-LAB (2026-12-04) · IPL-RP-1.0 · 2026
 ==========================================================================
 ✓ environment is healthy: laboratory is ready (ACLL)
 ```
@@ -2100,7 +2099,7 @@ Cite via [CITATION.cff](../../CITATION.cff) or:
 @misc{accl2026,
   author       = {Isaev, A.},
   title        = {{ACLL} -- {KASKAD-LAB}: a self-verifying laboratory for the
-                  {Navier--Stokes} b-cascade, v5.0.0-acll},
+ {Navier--Stokes} b-cascade, },
   year         = {2026},
   howpublished = {\url{https://github.com/wild8highlander/navier-stokes-b}},
   note         = {research\_col\_smar/code}

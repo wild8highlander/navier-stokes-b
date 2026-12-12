@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_generic.svg" alt="navier-stokes-b flowing streamlines" width="100%"/>
 </p>
@@ -14,9 +13,8 @@
 
 The Russian-labelled edition of the satellite's publication figures
 (`fig10_convergence`, `fig11_anchors`, `fig12_houluo`,
-`fig13_houluo_fields`, …), generated from the pinned JSON protocols in
-[`../results/`](../results/README.md). The English set lives one level up
-([`../`](../)).
+`fig13_houluo_fields`, …), generated from the pinned JSON protocols of the satellite. The English set lives one level up
+([`../`]).
 
 ## License
 

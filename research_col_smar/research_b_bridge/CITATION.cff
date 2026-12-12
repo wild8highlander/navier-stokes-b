@@ -1,11 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this research module, please cite the parent repository and this module."
-title: "research_b_bridge — the phase-coherence b-bridge research track (v5)"
+title: "research_b_bridge — the phase-coherence b-bridge research track"
 authors:
   - family-names: "wild8highlander"
     orcid: "https://orcid.org/0009-0008-3081-0263"
-version: "5.0.0"
-date-released: "2026-12-12"
 license: "IPL-RP-1.0"
 repository-code: "https://github.com/wild8highlander/navier-stokes-b"
 keywords:

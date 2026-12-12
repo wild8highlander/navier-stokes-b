@@ -4,7 +4,7 @@
 
 ### **GENA: 5 generative operations → 14 registered methods F01–F14 → 16 gates V43–V58**
 
-`v2.0.0-forge` · tasks T30–T33 · layers **ROST-FORGE · MERA-FORGE · ANTIGRAD-FORGE** · full protocol in `methodforge_protocol.json`
+`` · tasks T30–T33 · layers **ROST-FORGE · MERA-FORGE · ANTIGRAD-FORGE** · full protocol in `methodforge_protocol.json`
 
 [![gates](https://img.shields.io/badge/full_mode_16%2F16_PASS-3FB950?style=flat-square)](#gates)
 [![fast](https://img.shields.io/badge/fast_13_PASS_·_3_SKIP_(DNS)-8957E5?style=flat-square)](#-cli)
@@ -20,7 +20,7 @@
 
 P7 — **the machine that generates new registered methods** from the P6 theory
 (b-cascade predictability: ROST / MERA / ANTIGRAD). The discipline is ported from
-the TRX-13 v2.0.0 Extended Edition study (the TRIVORTEX program):
+the TRX-13 Extended Edition study (the TRIVORTEX program):
 
 | TRX-13 principle | how it works here |
 |---|---|
@@ -30,7 +30,7 @@ the TRX-13 v2.0.0 Extended Edition study (the TRIVORTEX program):
 | "Two-register honesty" | the practical register (what couples the operations) is separated from the fundamental one (what allows chaos) |
 | "The registration audit" | refuted drafts are cited (see F11 — the recheck history), not deleted |
 
-Since 2026-12-05 (v1.0.0-unified) P7 lives **inside** the `triad_lab/` laboratory;
+Since 2026-12-05 P7 lives **inside** the `triad_lab/` laboratory;
 the folder is wired into the lab's gates automatically (gates L13 and L26 locate it
 via `triad_lab.bridges.find_p7()`).
 

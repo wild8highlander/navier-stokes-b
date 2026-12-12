@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
 </p>
@@ -43,8 +42,7 @@ julia l7_smagorinsky_kolmogorov.jl   # section 7 standalone
 ```
 
 Pinned verdicts of the chain are mirrored in
-[`data/results/baseline/`](../../data/results/baseline/README.md) and in
-[`results/`](results/README.md).
+[`data/results/baseline/`](../../../../data/results/baseline/README.md).
 
 ## Output contract
 
@@ -53,4 +51,4 @@ Banner → compute from the closed forms → per-assertion `[PASS]`/`[FAIL]`
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../LICENSE.md)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../../../LICENSE.md)).

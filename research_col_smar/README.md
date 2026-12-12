@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_smagorinsky.svg" alt="turbulent cascade and the Smagorinsky–Kolmogorov master relation" width="100%"/>
 </p>
@@ -453,7 +452,7 @@ runs on a bare Julia installation — including Termux.
 ### The Section-7 bridge into the parent framework
 
 The verification bridge into the parent eleven-language framework is
-[`verification/section7_smagorinsky_kolmogorov/`](../../verification/section7_smagorinsky_kolmogorov/README.md)
+`verification/section7_smagorinsky_kolmogorov/`
 (reference port `python/verify.py`, ports in C++, Rust, Haskell, Julia
 and four proof assistants). It re-derives, under the standard output
 contract:

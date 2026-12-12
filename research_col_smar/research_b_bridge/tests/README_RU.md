@@ -4,7 +4,7 @@
 
 ### **8 файлов · 16 тестов · движок тестируется против протоколов, а не против себя**
 
-[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [движок →](../engine/) · [данные →](../data/)
+[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [движок →] · [данные →]
 
 [![Tests](https://img.shields.io/badge/тестов-16-3FB950?style=flat-square&labelColor=0B0F1A)](#-что-тестируется)
 [![Runtime](https://img.shields.io/badge/время-~4с_без_DNS-3776AB?style=flat-square&labelColor=0B0F1A)](#-запуск)

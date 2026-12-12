@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../../assets/brand/header_kdv.svg" alt="two KdV solitons colliding" width="100%"/>
 </p>
@@ -46,7 +45,7 @@ snapshot.
 
 ## Related material
 
-- The typeset counterpart: [`papers/kdv/`](../../../papers/kdv/README.md);
+- The typeset counterpart: [`papers/kdv/`](../../README.md);
 - the other language edition: [`ru/`](README.md) —
   the two editions were typeset independently, not machine-translated;
 - the collection README: [`kdv/`](../README.md);
@@ -54,9 +53,9 @@ snapshot.
 
 ## Integrity and license
 
-Both files are pinned by [`MANIFEST.json`](../../../MANIFEST.json) and checked
+Both files are pinned by [`MANIFEST.json`](../../../../MANIFEST.json) and checked
 by CI. They are the exclusive property of the author under
-[IPL-RP-1.0](../../../LICENSE.md): reading, one personal unmodified backup and
+[IPL-RP-1.0](../../../../LICENSE.md): reading, one personal unmodified backup and
 quoting with full attribution are permitted; modification, redistribution
 and derivative works require separate written consent.
 
@@ -64,7 +63,6 @@ and derivative works require separate written consent.
 
 ---
 
-Navigation: [kdv](../README.md) · [docs](../../README.md) · [papers](../../../papers/README.md) · [IPL-RP-1.0](../../../LICENSE.md)
+Navigation: [kdv](../README.md) · [docs](../../README.md) · [papers](../../../README.md) · [IPL-RP-1.0](../../../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*
-

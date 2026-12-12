@@ -1,4 +1,4 @@
-# `triad-lab-app/` — the interactive console of the triad laboratory, generation 3
+# `triad-lab-app/` — the interactive console of the triad laboratory
 > **Navigation:** [`triad_lab`](../README.md) › **`triad-lab-app`**
 ![Node](https://img.shields.io/badge/Node-%E2%89%A522.18-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
@@ -10,16 +10,9 @@
 A self-contained web console for the triad_lab predictability chain: the snapshot detector, the unified
 breathing correction, the closed cycle statistics, the Kirchhoff point-vortex dynamics, the triad → barrier
 bridge and the horizon — carried through the **universal b-correction protocol** of the parent program
-([`papers/correction-b/`](../../../../papers/correction-b/README.md)), and verified live in the browser by the
+([`papers/correction-b/`](../../../papers/correction-b/README.md)), and verified live in the browser by the
 same **41-gate battery** the parent repository runs.
-Version 3.0.0 is the **generation-3 face**: the fifteen points of the external design review are implemented
-in full — one design-token source for the whole project, real depth instead of flat cards, publisher-grade
-self-hosted typography, the master law as an interactive MathML object, a quiet WebGL hero with the pinned
-`b`, a real 3D tower of glass triads tinted by K, second-generation plots with a crosshair and a log-axis
-toggle, the difference lens that makes the 0.146 % protocol shift visible, an HD vorticity field with
-streamlines, the chain as a live tape, sliders that know their forbidden domains, honest refusals drawn as
-ghosts, the gate battery as a 41-cell mosaic stamped with the result, the battery on a Web Worker, and the
-paper theme with print CSS, exports, a poster mode and a ⌘K palette.
+The console ships a single design-token source for the whole project, real depth instead of flat cards, publisher-grade self-hosted typography, the master law as an interactive MathML object, a quiet WebGL hero with the pinned `b`, a real 3D tower of glass triads tinted by K, plots with a crosshair and a log-axis toggle, the difference lens that makes the 0.146 % protocol shift visible, an HD vorticity field with streamlines, the chain as a live tape, sliders that know their forbidden domains, honest refusals drawn as ghosts, the gate battery as a 41-cell mosaic stamped with the result, the battery on a Web Worker, and the paper theme with print CSS, exports, a poster mode and a ⌘K palette.
 > Этот каталог документирован на двух языках: [README.md](README.md) (основной) и
 > [README.ru.md](README.ru.md) (русский перевод). Все тексты интерфейса, комментарии и докстринги кода —
 > на английском.
@@ -84,8 +77,8 @@ form `(√C_K·ε_b^{1/3}/ν)^{3/4}` to machine zero — gate B5 asserts it, in 
 | 3 | publisher typography | Fraunces + Source Sans 3 + IBM Plex Mono **self-hosted** in `public/fonts/` (no external service), the Fraunces optical-size axis on (`opsz` 40 → 96), `tabular-nums` on every number, a fluid `clamp()` scale, explicit 4K/ultrawide root steps |
 | 4 | the formula as the main object | `components/formula.tsx` — the master law in native **MathML** (no KaTeX CDN), each term hoverable: `ea` highlights the slider and the tape node, `cos θ_b` shows the protocol contribution |
 | 5 | a memorable first screen | `components/hero-scene.tsx` — a quiet WebGL stack of glass triads with a slow drift (static under reduced motion, gradient fallback without WebGL) and the hero digit `b = 0.0623811941…` |
-| 6 | the tower in real 3D | `components/triad-tower.tsx` — a perspective-projected stack of **glass layers on the ln p axis, tinted by the level's K**, vortex traces, a soft bloom; the generation-1 SVG kept as the fallback and for `prefers-reduced-motion` |
-| 7 | second-generation plots | `components/plot2.tsx` — ResizeObserver sizing (captions never below **12 px**), `vector-effect: non-scaling-stroke`, a crosshair with values, 180 ms curve morphing on slider moves, a **log-axis toggle**, export SVG/PNG×4/PDF |
+| 6 | the tower in real 3D | `components/triad-tower.tsx` — a perspective-projected stack of **glass layers on the ln p axis, tinted by the level's K**, vortex traces, a soft bloom; the SVG fallback kept and for `prefers-reduced-motion` |
+| 7 | the plot panel | `components/plot2.tsx` — ResizeObserver sizing (captions never below **12 px**), `vector-effect: non-scaling-stroke`, a crosshair with values, 180 ms curve morphing on slider moves, a **log-axis toggle**, export SVG/PNG×4/PDF |
 | 8 | the difference lens | the spectrum's residual panel `Π_b/Π_raw − 1` (auto-scaled: a flat −0.146 % band ending in the plunge), the b-panel rotation diagram with the honest **angle ×N** zoom, and a `b/raw − 1` column in the propagation table |
 | 9 | the field and dynamics in HD | `components/fieldhd.tsx` — devicePixelRatio canvases, the **OKLab diverging ramp** (cmocean-balance spirit) from tokens, a colorbar, **streamlines of the analytic harness velocity**; the dynamics panel draws vortex trails and radii ∝ \|Γ\| |
 | 10 | the chain as a live tape | `components/chain-tape.tsx` — sticky, every node with value + status (glyph, not color alone), click → panel |
@@ -103,7 +96,7 @@ form `(√C_K·ε_b^{1/3}/ν)^{3/4}` to machine zero — gate B5 asserts it, in 
 | `chain.ts` | the snapshot → rotation chain with `ω_b`, and the honest **interval** `ω_eff(φ)` for an unknown snapshot phase |
 | `cycle.ts` | U1: closed moments via the J-family; U2: exact range by stationary points + the closed slice; U9: Popoviciu |
 | `jensen.ts` | U3: the (2k−1)!! series, the exact expectation (Gauss–Legendre), seeded MC, the 4.162457564794418 scale law |
-| `bridge.ts` | U4: the triad → barrier bridge (+ the protocol version); U5: Π, t_h closed and numeric |
+| `bridge.ts` | U4: the triad → barrier bridge; U5: Π, t_h closed and numeric |
 | `bprotocol.ts` | the Rodrigues rotation (vector + matrix + invariants), the identities, the energy ledger, the downstream propagation |
 | `kirchhoff.ts` | the E1 equations with time-dependent Γᵢ(t), RK4, the unwrapped orientation angle, side deviation, the Hamiltonian harness, the L06 construction |
 | `ensemble.ts` | U6: the V*(α) axis and CRPS; U7: the phase-ensemble Talagrand; U8: the R² period scan |
@@ -216,7 +209,7 @@ triad-lab-app/
         ├── chain-tape.tsx      # the live chain tape (the theory as navigation)
         ├── hero-scene.tsx      # the quiet WebGL hero
         ├── formula.tsx         # the master law as interactive MathML
-        ├── plot2.tsx           # plots of the second generation
+        ├── plot2.tsx           # the plot panel
         ├── fieldhd.tsx         # the HD field + streamlines + colorbar
         ├── triad-tower.tsx     # the 3D tower (+ SVG fallback)
         ├── lab-slider.tsx      # sliders with forbidden zones and marks
@@ -236,11 +229,11 @@ next to the Python core it consoles. All asset paths above assume that placement
 resolves to the laboratory banner; the local `public/logo.svg` carries the same mark).
 ## Source and traceability
 * the physics program: [`triad_lab/`](../README.md) — laws, chain, unified theory U1–U10, gates L01–L29;
-* the correction protocol: [`papers/correction-b/`](../../../../papers/correction-b/README.md) — the
+* the correction protocol: [`papers/correction-b/`](../../../papers/correction-b/README.md) — the
   derivation of `b` from the Kirchhoff system, the Rodrigues form, the regularity argument and the numerical
   stress tests;
 * any number in this console can be diffed against the closed forms in `src/lib/` and the pinned digits of
   the parent program — the UI is a projection, not an authority.
 ---
-Navigation: [repository root](../../../../README.md) · [triad_lab](../README.md) · [papers/correction-b](../../../../papers/correction-b/README.md) · [IPL-RP-1.0](../../../../LICENSE.md)
+Navigation: [repository root](../../../README.md) · [triad_lab](../README.md) · [papers/correction-b](../../../papers/correction-b/README.md) · [IPL-RP-1.0](../../../LICENSE.md)
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*

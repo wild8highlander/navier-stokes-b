@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_labs.svg" alt="NSB-96 laboratory scoreboard — 67 WIN, 7 DRAW, 2 LOSS" width="100%"/>
 </p>
@@ -69,7 +68,7 @@ extension labs ~10 min combined.
 
 | Destination | Content |
 |---|---|
-| [`results/results/`](results/results/README.md) | per-run JSON records + verdict CSVs (`*_latest.json` / `*_latest.txt` pointers) |
+| [`results/results/`](../results/results/README.md) | per-run JSON records + verdict CSVs (`*_latest.json` / `*_latest.txt` pointers) |
 | [`reports/`](../reports/README.md) | the human-readable aggregate reports |
 | [`../reference/`](../reference/README.md) | the heavy pinned states and curves |
 

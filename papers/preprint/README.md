@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_papers.svg" alt="typeset papers of the b-correction program" width="100%"/>
 </p>
@@ -25,7 +24,7 @@ current with the whole program.
 
 The two files are **byte-identical twins** under different names, kept for
 citation convenience; the revision-stamped name is the one the LaTeX source
-([`src/preprint/preprint.tex`](../../src/preprint/README.md)) tracks.
+([`src/preprint/preprint.tex`](../src/preprint/README.md)) tracks.
 
 ## Reading path
 
@@ -50,7 +49,6 @@ both is pinned in
 
 ---
 
-Navigation: [repository root](../../README.md) · [papers](../README.md) · [src/preprint](../../src/preprint/README.md) · [IPL-RP-1.0](../../LICENSE.md)
+Navigation: [repository root](../../README.md) · [papers](../README.md) · [src/preprint](../src/preprint/README.md) · [IPL-RP-1.0](../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*
-

@@ -8,7 +8,6 @@
 
 **An analytical route to global regularity of the 3D Navier–Stokes equations, carried end-to-end: closed-form constant → Kirchhoff derivation → proof chain → executed numerical program → machine-checked, cross-language verification → two research satellites (Smagorinsky–Kolmogorov constants · fluid-lab web app) → monographs in two languages.**
 
-[![Release](https://img.shields.io/github/v/release/wild8highlander/navier-stokes-b?style=for-the-badge&logo=github&label=Release)](https://github.com/wild8highlander/navier-stokes-b/releases)
 [![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=for-the-badge)](LICENSE.md)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21825394-1284BA?style=for-the-badge&logo=doi&logoColor=white)](https://doi.org/10.5281/zenodo.21825394)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7299--0701-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7299-0701)
@@ -308,7 +307,7 @@ heart of the package: the L17 audit found that two frequency formulas
 (D.5b)–(D.8) of the φ-monograph describe a different configuration class
 (rigid rotators) than claimed; the corrections, ready for insertion, are
 published verbatim in
-[`research_col_smar/reports/PHI_FORMULA_FIXES.md`](research_col_smar/reports/PHI_FORMULA_FIXES.md)
+[`research_col_smar/reports/PHI_FORMULA_FIXES.md`]
 (I1-I4), and the corrected life-time estimate **strengthens** the
 monograph's conclusion (`τ_φ ≈ 4908` turns, ~15× longer than previously
 stated). Numbers over narratives — including when the numbers correct us.
@@ -538,7 +537,7 @@ doubled resolution.
 [fluid web app](research_webapp_fluid/README.md), watch the cascade, then
 read the lab reports [`research_col_smar/reports/`](research_col_smar/reports/README.md)
 — the thirteen NSB-96 laboratories with their full verdict tables — and
-the φ-audit fixes [`PHI_FORMULA_FIXES.md`](research_col_smar/reports/PHI_FORMULA_FIXES.md).
+the φ-audit fixes [`PHI_FORMULA_FIXES.md`].
 
 Auditors should replace all of the above with
 [`VERIFICATION.md`](VERIFICATION.md), which is written for exactly that
@@ -829,8 +828,8 @@ If this repository contributed to your work, cite it as:
 
 APA, BibTeX and CFF variants — [`CITATION.cff`](CITATION.cff). The Zenodo
 record [10.5281/zenodo.21825394](https://doi.org/10.5281/zenodo.21825394)
-archives the exact tree; GitHub releases (tags `v*`) additionally publish
-`SHA256SUMS.txt` per release.
+archives the exact tree; GitHub releases additionally publish
+`SHA256SUMS.txt`.
 
 ---
 

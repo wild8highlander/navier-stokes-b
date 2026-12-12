@@ -24,8 +24,8 @@ derived?* Three papers, in order:
 
 | File | Role |
 |---|---|
-| [`main.tex`](main.tex) / [`main.pdf`](main.pdf) | **Paper 1 — the audit** (8 pages): no-go theorem, scans, exact identities, version-A predictions |
-| [`capture_cycle.tex`](capture_cycle.tex) / [`capture_cycle.pdf`](capture_cycle.pdf) | **Paper 2 — the capture-cycle mechanism** (8 pages): the whirl-trunk particle cycle, cycle path `(4π+2√3)R`, topology selection, falsifiable predictions |
+| [`main.tex`](main.tex) / [`main.pdf`](../main.pdf) | **Paper 1 — the audit** (8 pages): no-go theorem, scans, exact identities, version-A predictions |
+| [`capture_cycle.tex`](capture_cycle.tex) / [`capture_cycle.pdf`] | **Paper 2 — the capture-cycle mechanism** (8 pages): the whirl-trunk particle cycle, cycle path `(4π+2√3)R`, topology selection, falsifiable predictions |
 | [`wave_coupling.tex`](wave_coupling.tex) / [`wave_coupling.pdf`](wave_coupling.pdf) | **Paper 3 — the wave coupling** (12 pages, the second review): scope (wave ≠ vortex), the three meanings of coupling, the pre-registered chain test `cos^{αN}θ_b` with derived α, the ω-algebra and the three drift readings (one b, three probes — §5.3), the b-family with the one-b stability (uniqueness, damped geometry noise, exact mixes — §7.3) and the C_S spread |
 | [`wave_coupling.ru.md`](wave_coupling.ru.md) | Russian summary of Paper 3 |
 | [`derive_b_scan.py`](derive_b_scan.py) | Paper 1: Block A exact identities (50 digits, mpmath) · Block B monomial no-go scan · Block C additive + spectral classes → `derivation_scan.json` |

@@ -112,7 +112,7 @@ defs 135, project axioms 0, sorries 0, bad imports 0.**
 
 ## 4. The auditors and the test layer
 
-- [`tools/audit/lean_census.py`](../lean4/results/lean_census.json) — the
+- [`tools/audit/lean_census.py`](lean4/results/lean_census.json) — the
   census, THE single source of truth: module list parsed from the
   lakefile roots, theorems/defs/lines counted after comment-stripping,
   the `Main.lean` counter cross-checked. Every published count is pinned

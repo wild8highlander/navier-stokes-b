@@ -1,12 +1,11 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_runtime.svg" alt="output contract — terminal, PASS marks and JSON verdict" width="100%"/>
 </p>
 
-# 🔭 `lab-monitor/` — the `Q/(θ_b·B)` monitor inside the b-Lab (v2.2.0)
+# 🔭 `lab-monitor/` — the `Q/(θ_b·B)` monitor inside the b-Lab 
 
 The research needed a *live* measurement of the flux-identity monitor inside
-the Navier–Stokes b-Lab itself. Since **v2.2.0** the polyglot port
+the Navier–Stokes b-Lab itself. Since **** the polyglot port
 ([nsb-lab-multilang](https://github.com/wild8highlander/navier-stokes-b))
 ships it in the two reference editions:
 
@@ -114,7 +113,7 @@ function nsb_kick_flux(s::NsbNSE3D, uhat, W::NsbWork3D)
 end
 ```
 
-## Measured values (v2.2.0, verified runs)
+## Measured values (verified runs)
 
 | Run | State | B | Q/(θ_b·B) | Verdict |
 |---|---|---|---|---|

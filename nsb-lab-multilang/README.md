@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
 </p>
@@ -6,7 +5,6 @@
 # NSB Lab — the Navier–Stokes b-Correction Laboratory, in 8 Languages
 
 [![CI](https://img.shields.io/badge/CI-8%20editions-37d67a.svg)](.github/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-2.1.0-ffd83a.svg)](CHANGELOG.md)
 ![Languages](https://img.shields.io/badge/ports-Julia%20·%20Python%20·%20C%20·%20C%2B%2B%20·%20Rust%20·%20Go%20·%20PHP%20·%20Web-50a0ff.svg)
 
 **NSB Lab** is a self-contained numerical laboratory that studies, honestly and
@@ -18,14 +16,14 @@ the *same* physics, in **eight editions**:
 
 | Edition | Path | Highlights | Verified with |
 |---|---|---|---|
-| **Julia** (reference) | [`julia/`](julia/) | 6 200-line standalone bundle: own FFT, PNG, PDF, GIF encoders, TUI, 20 real flows | Julia 1.10.9, `--selftest` PASS |
-| **Python** | [`python/`](python/) | NumPy-vectorised in-house FFT, full suite, PDF articles, GIF flows | selftest 12/12 PASS |
-| **C99** | [`c/`](c/) | Zero dependencies, own stored-deflate PNG, pthread-free, menu | selftest 10/10 PASS |
-| **C++17** | [`cpp/`](cpp/) | `std::thread`-parallel FFT, RAII, own PNG/GIF | selftest 10/10 PASS |
-| **Rust** | [`rust/`](rust/) | Pure `std`, scope-parallel FFT, **no `unsafe` in the physics** | selftest 10/10 PASS |
-| **Go** | [`go/`](go/) | Goroutine-parallel FFT, stdlib `image/png` (real DEFLATE) | selftest 10/10 PASS |
-| **PHP** | [`php/`](php/) | No extensions required, GID-encoded PNG via `gzcompress` or stored blocks | selftest 8/8 PASS |
-| **Web** | [`webapp/`](webapp/) | Single-file `index.html`: Web-Worker pseudospectral solver, viridis canvas, **6 UI languages** | headless Chromium: 2-D + 3-D runs PASS |
+| **Julia** (reference) | [`julia/`] | 6 200-line standalone bundle: own FFT, PNG, PDF, GIF encoders, TUI, 20 real flows | Julia 1.10.9, `--selftest` PASS |
+| **Python** | [`python/`] | NumPy-vectorised in-house FFT, full suite, PDF articles, GIF flows | selftest 12/12 PASS |
+| **C99** | [`c/`] | Zero dependencies, own stored-deflate PNG, pthread-free, menu | selftest 10/10 PASS |
+| **C++17** | [`cpp/`] | `std::thread`-parallel FFT, RAII, own PNG/GIF | selftest 10/10 PASS |
+| **Rust** | [`rust/`] | Pure `std`, scope-parallel FFT, **no `unsafe` in the physics** | selftest 10/10 PASS |
+| **Go** | [`go/`] | Goroutine-parallel FFT, stdlib `image/png` (real DEFLATE) | selftest 10/10 PASS |
+| **PHP** | [`php/`] | No extensions required, GID-encoded PNG via `gzcompress` or stored blocks | selftest 8/8 PASS |
+| **Web** | [`webapp/`] | Single-file `index.html`: Web-Worker pseudospectral solver, viridis canvas, **6 UI languages** | headless Chromium: 2-D + 3-D runs PASS |
 
 Every edition reads the same CLI grammar, prints the same PASS/FAIL verdicts,
 and writes the same directory layout of results. The cross-language physics
@@ -211,8 +209,8 @@ Modes
   --experiment tg|abc|houluo|baudit|scan
   --flow <id|all|list>     real-flows laboratory (20 documented flows)
   --roadmap                FFT benchmark + "which N fits this machine" table
-  --selftest               verification suite (all editions, v2.1)
-  --list-flows             print the 20-flow summary table (v2.1)
+ --selftest verification suite (all editions, )
+ --list-flows print the 20-flow summary table 
   --report                 re-export the session report
 
 Experiment parameters
@@ -387,7 +385,6 @@ verification and automatic fallback to the in-house FFT.
 nsb-lab-multilang/
 ├── README.md                     ← you are here
 ├── LICENSE                       MIT
-├── CHANGELOG.md
 ├── Makefile                      build + smoke-test all CLI editions
 ├── .gitignore
 ├── .github/workflows/ci.yml      build & selftest all 7 CLI editions on push
@@ -464,5 +461,4 @@ regularization effect — and now you can verify that yourself on your phone.
 Yes — and the repo is structured for it. Read [`docs/PORTING.md`](docs/PORTING.md),
 port the self-test first, then the TG experiment; the cross-language
 agreement numbers above are your acceptance criteria. PRs welcome.
-
 

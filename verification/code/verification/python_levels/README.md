@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
 </p>
@@ -46,8 +45,8 @@ twenty minutes. Deterministic (fixed seeds), idempotent, safe to interrupt.
 ## Pinned verdicts
 
 [`results/`](results/README.md) mirrors the verdict JSONs; the baseline
-copies live in [`data/results/baseline/`](../../data/results/baseline/README.md).
+copies live in [`data/results/baseline/`](../../../../data/results/baseline/README.md).
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../LICENSE.md)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../../../LICENSE.md)).

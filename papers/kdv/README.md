@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_kdv.svg" alt="two KdV solitons colliding" width="100%"/>
 </p>
@@ -35,8 +34,8 @@ independent hint that it is a real geometric object.
 | [`KdV_b_correction_Chapter16_EN.docx`](KdV_b_correction_Chapter16_EN.docx) | English | DOCX | identical content, editable |
 
 Backup copies of the previous editions are kept alongside in
-[`docs/kdv/ru/`](../../docs/kdv/ru/README.md) and
-[`docs/kdv/en/`](../../docs/kdv/en/README.md)
+[`docs/kdv/ru/`](kdv/ru/README.md) and
+[`docs/kdv/en/`](kdv/en/README.md)
 (`*_backup_before_exact_edition.docx`).
 
 ## What §16.29 adds — the exact-solver protocol
@@ -87,14 +86,14 @@ WIN 7 · DRAW 1 · LOSS 0) — see
 | [`kdv/`](kdv/README.md) | `kdv_improved.py` — the §16.29 numerical implementation (IFRK4 + dealiasing + Hirota benchmarks) |
 | `README.md` | this document |
 
-The DOCX masters with figures live in [`docs/kdv/ru/`](../../docs/kdv/ru/README.md)
-and [`docs/kdv/en/`](../../docs/kdv/en/README.md); the LaTeX-level sources
-of the main paper and preprint are under [`src/`](../../src/README.md).
+The DOCX masters with figures live in [`docs/kdv/ru/`](kdv/ru/README.md)
+and [`docs/kdv/en/`](kdv/en/README.md); the LaTeX-level sources
+of the main paper and preprint are under [`src/`](../src/README.md).
 
 ## Reading path
 
 1. The one-soliton facts (section 4 of the
-   [verification framework](../../verification/section4_kdv/README.md)):
+   `verification framework`):
    `u''' − c u' + 6 u u' = 0`, `u_max = c/2`, width `∝ 1/√c`.
 2. The b-correction in KdV: chapter 16, §§16.1–16.10.
 3. The exact-solver protocol: §16.29 + [`kdv/`](kdv/README.md).
@@ -103,4 +102,4 @@ of the main paper and preprint are under [`src/`](../../src/README.md).
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../LICENSE.md)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../LICENSE.md)).

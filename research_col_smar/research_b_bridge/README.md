@@ -6,7 +6,7 @@
 
 ### **One geometric constant `b`. Two routes. Twenty-one measured studies — 15 verified, 6 findings filed. Every printed number machine-checked against the pinned protocols.**
 
-**English** · [Русский](README_RU.md) · [Web front-end](web/index.html) · [Docs](docs/)
+**English** · [Русский](README_RU.md) · [Web front-end](web/index.html) · [Docs]
 
 [![Studies](https://img.shields.io/badge/studies-21_measured_·_15_pass_·_6_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-one-studies)
 [![Gates](https://img.shields.io/badge/gates-125%2F149_pass_·_24_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
@@ -59,7 +59,7 @@ constants from the geometric correction
 | Is `N_G(0)` resolved? | The **sign** is (96/96 → 384/384 snapshots); the **magnitude** closes at k = 10 and tightens at k = 16 (`t = 5.66`) | №10, №12, №14 |
 | Is `b` special? | `r(b) = 1.29` sits inside the conditional interval `[+0.72, +2.81]` — **data-compatible** (percentile 14.6 %) | №18 |
 | Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (125/125) | engine + tests |
-| Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/](web/) |
+| Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/] |
 
 <details>
 <summary><b>📜 The legacy ASCII banner (click to unfold)</b></summary>
@@ -83,10 +83,9 @@ constants from the geometric correction
 research_b_bridge/
 ├── README.md                        ← you are here (EN)
 ├── README_RU.md                     ← the same, in Russian
-├── REPO_STATE_SNAPSHOT.md           ← the fixed pre-pass state of the repo (the v5.1 fixation)
 ├── MANIFEST.sha256                  ← SHA-256 of every file in this folder
 ├── Makefile                         ← verify · export · manifest · figures · studies · package
-├── CITATION.cff                     ← how to cite the module (v5.0.0)
+├── CITATION.cff ← how to cite the module 
 ├── LICENSE                          ← IPL-RP-1.0 (points at the root licenses)
 │
 ├── code/                            ← 21 executable studies + the figure/GIF layers
@@ -481,8 +480,8 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 125 claims |
 
 EN/RU switch, dark/light theme, no network, no build step. The TypeScript
-source lives in [`web/source/`](web/source/) (`npm install && npm run dev`);
-the shipped build in [`web/assets/`](web/) is what the module serves.
+source lives in [`web/source/`] (`npm install && npm run dev`);
+the shipped build in [`web/assets/`] is what the module serves.
 
 ---
 
@@ -531,7 +530,7 @@ hand-drawn.
 
 </details>
 
-> Russian-labelled twins of every animation live in [`assets/ru/`](assets/ru/).
+> Russian-labelled twins of every animation live in [`assets/ru/`].
 
 ---
 
@@ -797,20 +796,6 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 
 ---
 
-## 🕰️ Revision history
-
-| Version | Date | What changed |
-|---|---|---|
-| **v1** | 2026-12-10 | №1–№4: the audit, the response theory, the universality theorems, the DNS functional — the first push packages (`push_packages/no2…no4`) |
-| **v2** | 2026-12-10/11 | №5–№9: the filter axis, the dynamic procedure, the ensemble, the streams, the ladder; the two first-design gate corrections |
-| **v3** | 2026-12-11 | №10–№12: the error budget, the filter-axis b-response, the k = 10 closure; the environment qualifier; the full audit |
-| **v4** | 2026-12-11 | №13–№18: the 96³ run, the k = 16 campaign, the conditional machinery, the X2 anatomy, the cross-method check, the control study; the React/Vite laboratory; the claims ledger at 90/90 |
-| **v4.1** | 2026-12-12 | maintenance revision: manifest rebuilt to cover all files, re-run verification of №10/№15/№18, the audit addendum, the bilingual branding layer, gif13–gif20, READMEs for every subfolder |
-| **v5** | 2026-12-12 | №19: the forced-stationary protocol (R7 stage 1, 48³) — the pre-registered calibration freezes P_INJECT = 31.64, D1 bitwise, W5 and the forward base hold on 24/24; the first-order balance overshoots and is filed with the diagnosis; the ledger at 98/98 |
-| **v5.1** | 2026-12-12 | №20–№21 + the state fixation: the Re-targeted stage-2 calibration (the measured map, the filed band verdict, the stage-3 escape); the natural-forcing response (the sun, the moon, the wind, the water cycle — literature-anchored, the base state bitwise №20); the lost docs restored/reconstructed, the broken links repaired, the manifest rebuilt, the counters synchronized — see [`REPO_STATE_SNAPSHOT.md`](REPO_STATE_SNAPSHOT.md); the ledger at 125/125 |
-| **v5.2** | 2026-12-13 | the structure alignment: the author's deletions are final — the docs restored by v5.1 (`FIXES.md`, `docs/AUDIT_2026-12-11.md`, `docs/P5B_PLAN_96{,_RU}.md`, `docs/DUPLICATES_AUDIT.md`, `root_integrations/`) removed again, every dangling reference cleaned across the module, the manifest rebuilt over the final tree (787 files), the laboratory bundle re-exported; the ledger stays at 125/125 |
----
-
 ## 🧪 Provenance & honesty
 
 * **Pinned, not tuned.** Every study runs on fixed seeds (20261210 for the
@@ -1006,7 +991,7 @@ historical cases where that happened (`first_design_record` in №11 and №12).
 ## 📖 Citation
 
 See the root repository `CITATION.cff`, or the module's own
-[`CITATION.cff`](CITATION.cff) (v4.0.0):
+[`CITATION.cff`](CITATION.cff) :
 
 ```bibtex
 @misc{bbridge2026,
@@ -1022,7 +1007,7 @@ See the root repository `CITATION.cff`, or the module's own
 }
 ```
 
-For the theory, cite the twenty-one documents in [`theory/`](theory/): the κ_S
+For the theory, cite the twenty-one documents in [`theory/`]: the κ_S
 closure audit, the B_θ response theory, the joint universality theorem, the
 DNS measurement of the unified functional, the filter-width scaling, the
 dynamic-procedure insertion theorem, the ensemble robustness study, the
@@ -1039,13 +1024,13 @@ program:
 
 | Folder | What it holds | Relation to b-bridge |
 |---|---|---|
-| [`research_col_smar/code/python/`](../../research_col_smar/code/python/) | the canonical research track of the b-bridge studies | the byte-identical origin of `code/` (the branch chain) |
-| [`research_col_smar/research_predictability/`](../research_predictability/) | the sibling theory module | the placement pattern this folder follows |
-| [`monograph/`](../../monograph/) | the program monograph | cites the b-bridge results |
-| [`papers/`](../../papers/) | the paper drafts | the κ_S-corrected master relation |
-| [`verification/`](../../verification/) | the root verification layer | the master-laboratory gate style this module inherits |
-| [`site/`](../../site/) | the program site | links the b-bridge laboratory |
-| [`assets/`](../../assets/) | the program-level branding | the parent visual language |
+| [`research_col_smar/code/python/`] | the canonical research track of the b-bridge studies | the byte-identical origin of `code/` (the branch chain) |
+| [`research_col_smar/research_predictability/`] | the sibling theory module | the placement pattern this folder follows |
+| [`monograph/`] | the program monograph | cites the b-bridge results |
+| [`papers/`] | the paper drafts | the κ_S-corrected master relation |
+| [`verification/`] | the root verification layer | the master-laboratory gate style this module inherits |
+| [`site/`] | the program site | links the b-bridge laboratory |
+| [`assets/`] | the program-level branding | the parent visual language |
 | [`CITATION.cff`](../../CITATION.cff) | the root citation file | the module has its own twin |
 
 ---
@@ -1066,7 +1051,7 @@ this module changes the license of the parent repository.
 
 **🧭 Module navigation**
 
-[`code/`](code/) · [`theory/`](theory/) · [`data/`](data/) · [`assets/`](assets/) · [`engine/`](engine/) · [`web/`](web/) · [`docs/`](docs/) · [`tests/`](tests/) · [`tools/`](tools/) · [`push_packages/`](push_packages/)
+[`code/`] · [`theory/`] · [`data/`] · [`assets/`] · [`engine/`] · [`web/`] · [`docs/`] · [`tests/`] · [`tools/`] · [`push_packages/`]
 
 *Built in the KASKAD-LAB style: one geometric constant, two routes,
 twenty-one studies, zero tuning.*

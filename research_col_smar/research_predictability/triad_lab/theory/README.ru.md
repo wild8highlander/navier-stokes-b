@@ -4,7 +4,7 @@
 
 ### **Объединение triad_lab (качка) · P7 METHODFORGE (генератор методов) · P6 (предсказуемость) в одну цепочку с замкнутыми формами**
 
-`v1.0.0-unified` · сессия s20261205T192549Z · digest `a92fd53d742d` (PASS 32 · FAIL 0 · SKIP 1 · INFO 2)
+`` · сессия s20261205T192549Z · digest `a92fd53d742d` (PASS 32 · FAIL 0 · SKIP 1 · INFO 2)
 
 [![RU](https://img.shields.io/badge/unified_theory_RU-32_КБ-0969DA?style=flat-square)](#unified_theory_RUmd)
 [![EN](https://img.shields.io/badge/unified_theory_EN-22_КБ-0969DA?style=flat-square)](#unified_theory_ENmd)
@@ -25,7 +25,7 @@
 
 **Каждая стрелка — закон с номером, гейтом и полосой.** Ничего не «улучшено» задним
 числом: полосы всех новых гейтов объявлены в `gates.BANDS` того же коммита до
-записанного прогона; промахи и переписанные проверки цитируются в HISTORY.md, а не удаляются.
+записанного прогона; промахи и переписанные проверки цитируются в журнал сессий, а не удаляются.
 
 ---
 
@@ -120,7 +120,7 @@ print(unified.cycle_range(0.37, 0.52, 0.80))        # {'status': 'OK', 'min': 0.
 9. Wilson E. B. // J. Am. Stat. Assoc. 1927. Т. 22. С. 209–212.
 10. Popoviciu T. // Mathematica (Cluj). 1965. Т. 7(30). С. 169–172.
 11. Сулаквелидзе Г. К. Конвективные осадки и град. Л.: Гидрометеоиздат, 1966.
-12. TRX-13 v2.0.0 Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
+12. TRX-13 Extended Edition // TRIVORTEX, wild8highlander/Trivortex, 2025–2026.
 13. P6: Теория предсказуемости b-каскадной лаборатории // navier-stokes-b, 2026.
 14. P7: METHODFORGE — кузница методов // navier-stokes-b, 2026.
 15–17. NCEP/NCAR R1 (NOAA PSL) · IBTrACS v04r00 (NOAA NCEI) · Open-Meteo (ICON-EPS; ERA5) — выгрузки 2026-12-05.

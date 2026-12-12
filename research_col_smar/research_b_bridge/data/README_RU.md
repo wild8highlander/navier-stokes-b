@@ -4,7 +4,7 @@
 
 ### **21 JSON-файлов из 22: ground truth модуля — каждое число в каждом README приходит отсюда**
 
-[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [исследования, их породившие →](../code/) · [реестр утверждений →](../docs/CLAIMS.json)
+[⬆ родительский README](../README_RU.md) · [English](README.md) · **Русский** · [исследования, их породившие →] · [реестр утверждений →](../docs/CLAIMS.json)
 
 [![Protocols](https://img.shields.io/badge/протоколов-21_исследований-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-полка)
 

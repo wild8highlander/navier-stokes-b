@@ -1,20 +1,23 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
-  <img src="assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
+  <img src="assets/brand/header_research.svg" alt="исследовательская лаборатория" width="100%"/>
 </p>
 
 <div align="center">
 
-<img src="assets/logo.png" width="150" alt="b-volume research logo"/>
+Навигация: [корень репозитория](../README.md) · [мультиязычная b-лаборатория](../nsb-lab-multilang/README.md) · [лицензия IPL-RP-1.0](../LICENSE.md)
 
-# The b-Correction & the Vortex Volume
-### The b-correction and vortex volume — quantitative research for [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b)
+</div>
 
-**What volume of water corresponds to ONE b-correction?**
-One vortex — one correction. Merging vortices add their corrections.
-Anti-parallel vortices annihilate them. And it all scales with the volume
-of the liquid — this repository turns that hypothesis into a verified,
-deterministic, two-language numerical theory.
+<img src="assets/logo.png" width="150" alt="логотип исследования b-объёма"/>
+
+# Поправка b и объём вихря
+### b-коррекция и объём вихря — количественное исследование для [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b)
+
+**Какой объём воды соответствует ОДНОЙ b-коррекции?**
+Один вихрь — одна коррекция. Сливающиеся вихри складывают свои коррекции.
+Антипараллельные вихри их взаимно уничтожают. И всё это масштабируется с
+объёмом жидкости — этот проект превращает гипотезу в проверенную,
+детерминированную, двухъязычную численную теорию.
 
 ![banner](assets/banner.png)
 
@@ -24,151 +27,148 @@ deterministic, two-language numerical theory.
 ![deps](https://img.shields.io/badge/dependencies-numpy%20%2B%20matplotlib-blue?style=flat-square)
 ![determinism](https://img.shields.io/badge/deterministic-seed%2020260103-8b8881?style=flat-square)
 [![license](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)](../LICENSE.md)
-![lab](https://img.shields.io/badge/lab%20monitor-v2.2.0-d5c080?style=flat-square)
 
-**PDF + DOCX monographs in Russian and English** · 13 publication-grade
-figures · an extended cross-check battery H/I/J/K · the dynamic Hou–Luo
-annihilation experiment · the `Q/(θ_b·B)` monitor built into the
-Navier–Stokes b-Lab audit (v2.2.0).
+**Монографии PDF + DOCX на русском и английском** · 13 публикационных
+рисунков · расширенная батарея перекрёстных проверок H/I/J/K · динамический
+эксперимент по аннигиляции Хоу–Ло · монитор `Q/(θ_b·B)`, встроенный в аудит
+b-лаборатории Навье–Стокса.
 
 </div>
 
 ---
 
-## 📁 Repository map
+## 📁 Карта проекта
 
-| Folder | Contents |
+| Папка | Содержимое |
 |---|---|
-| [`research/`](research/) | The experiment suite: base series `T A B C D E G F` + extended battery `H I J K`, Python + Julia mirror, full summaries |
-| [`research/figures/`](research/figures/) | All 13 figures (English, titled) + [`figures/ru/`](research/figures/ru/) (Russian, caption-ready for print) |
-| [`monographs/`](monographs/) | **RU monograph (PDF + DOCX)** and **EN monograph (PDF + DOCX)** — the complete theory |
-| [`lab-monitor/`](lab-monitor/) | The `Q/(θ_b·B)` monitor as merged into the b-Lab audit **v2.2.0** (Python + Julia snippets) |
-| [`assets/`](assets/) | Logo, hero banner, and the script that draws them |
+| [`research/`] | Набор экспериментов: базовая серия `T A B C D E G F` + расширенная батарея `H I J K`, зеркало на Python + Julia, полные сводки |
+| [`research/figures/`] | Все 13 рисунков (английские, с подписями) + [`figures/ru/`] (русские, готовые к печати) |
+| [`monographs/`] | **Русская монография (PDF + DOCX)** и **английская монография (PDF + DOCX)** — полная теория |
+| [`lab-monitor/`] | Монитор `Q/(θ_b·B)` в составе аудита b-лаборатории (фрагменты на Python + Julia) |
+| [`assets/`] | Логотип, хиро-баннер и скрипт, который их рисует |
 
 ---
 
-## 🧭 The idea in one minute
+## 🧭 Идея за одну минуту
 
 <p align="center">
-  <img src="assets/brand/chaos_order_animated.svg" alt="chaotic streamlines stabilizing into ordered vortex rings" width="100%"/>
+  <img src="assets/brand/chaos_order_animated.svg" alt="хаотические линии тока, стабилизирующиеся в упорядоченные вихревые кольца" width="100%"/>
 </p>
 
-The [b-Lab](https://github.com/wild8highlander/navier-stokes-b) defines the
-**b-correction** as a pure mathematical angle:
+[b-Лаборатория](https://github.com/wild8highlander/navier-stokes-b) определяет
+**b-коррекцию** как чисто математический угол:
 
 ```text
 b      = 1 / (4π + 2√3)          = 0.062381194…
-θ_b    = arcsin(b)               = 0.062421724 rad = 3.5765°
-axis   n_b = (0.3, −0.5, 0.8124)
+θ_b    = arcsin(b)               = 0.062421724 рад = 3.5765°
+ось    n_b = (0.3, −0.5, 0.8124)
 ```
 
-applied as a **pointwise rotation** of the velocity field, followed by the
-Leray re-projection. Everything the standard audit measures is
-dimensionless — while water obviously occupies a **volume**. The author's
-hypothesis:
+применяемую как **поточечный поворот** поля скорости с последующей
+Leray-перепроекцией. Всё, что измеряет стандартный аудит, безразмерно —
+тогда как вода, очевидно, занимает **объём**. Гипотеза автора:
 
-> **One water vortex carries one b-correction of its own. When vortices
-> merge, their corrections add up — toward infinity. The correction is
-> therefore directly tied to the volume of the liquid.**
+> **Один водяной вихрь несёт одну собственную b-коррекцию. При слиянии
+> вихрей их коррекции складываются — вплоть до бесконечности. Следовательно,
+> коррекция напрямую связана с объёмом жидкости.**
 
-This repository **proves the mechanism and measures the constant**:
+Этот проект **доказывает механизм и измеряет константу**:
 
-| Question | Answer | Verified by |
+| Вопрос | Ответ | Чем проверено |
 |---|---|---|
-| Where does the correction «live»? | On **vorticity**, not on volume as such: the kick injects `div(R_b u) = +sin θ_b·(n_b·ω) + (1−cos θ_b)·(n_b·∇)(n_b·u)` — an **exact** identity | Exp H: pointwise regression **R² = 1.00000000** on 5 states |
-| What is «one correction»? | The flux of one kick, **Q_b = θ_b·B**, where **B = ∫\|n_b·ω\|dV** is the *b-charge* — the vorticity-weighted («rotating») volume | Exp T, A, H |
-| **Which volume is one correction?** | At unit vorticity: **V₁ = 4π + 2√3 ≈ 16.03** code units = **6.46% of the periodic box**. In real water the volume carries a CHARGE: **W = 2𝔅/ω_ref** (per unit b-charge that is 2/ω_ref — a time), or dimension-free **V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}** — from millilitres (tea) to thousands of m³ (a hurricane eyewall); see §6.5 of the research note (dimensional audit, 2026-12-07) | Exp C, F, J |
-| Do merged vortices add corrections? | **Yes** — the b-charge is additive in N (R² = 0.99999) | Exp A |
-| When do corrections cancel? | **Anti-parallel** merging annihilates the charge 2 → 0; co-rotating merging keeps it | Exp D, K |
-| Does it hold in dynamics? | Yes: Hou–Luo dipole keeps **28.8%** of B while the identical co-rotating pair keeps **63.0%** over the same horizon; the 2-D monitor equals the exact theory **1.230116** (m_abs = b/(θ_b·√0.66) = 1.2301157) to six digits at every sample time | Exp K |
+| Где «живёт» коррекция? | На **вихревости**, а не на объёме как таковом: импульс вносит `div(R_b u) = +sin θ_b·(n_b·ω) + (1−cos θ_b)·(n_b·∇)(n_b·u)` — **точное** тождество | Эксп. H: поточечная регрессия **R² = 1.00000000** на 5 состояниях |
+| Что такое «одна коррекция»? | Поток одного импульса, **Q_b = θ_b·B**, где **B = ∫\|n_b·ω\|dV** — *b-заряд*, взвешенный по вихревости («вращающийся») объём | Эксп. T, A, H |
+| **Какой объём равен одной коррекции?** | При единичной вихревости: **V₁ = 4π + 2√3 ≈ 16.03** кодовых единиц = **6.46 % периодического бокса**. В реальной воде объём несёт ЗАРЯД: **W = 2𝔅/ω_ref** (на единицу b-заряда это 2/ω_ref — время), или безразмерно **V_b^phys = (4π+2√3)·(ν/ω_ref)^{3/2}** — от миллилитров (чашка чая) до тысяч м³ (стена глаза урагана); см. §6.5 исследовательской записки (размерностный аудит) | Эксп. C, F, J |
+| Складывают ли слияния коррекции? | **Да** — b-заряд аддитивен по N (R² = 0.99999) | Эксп. A |
+| Когда коррекции гасятся? | **Антипараллельное** слияние уничтожает заряд 2 → 0; со-вращающееся слияние сохраняет его | Эксп. D, K |
+| Работает ли это в динамике? | Да: диполь Хоу–Ло сохраняет **28.8 %** B, тогда как идентичная со-вращающаяся пара — **63.0 %** на том же горизонте; 2-D монитор совпадает с точной теорией **1.230116** (m_abs = b/(θ_b·√0.66) = 1.2301157) до шести знаков в каждый момент выборки | Эксп. K |
 
 ---
 
-## 🧪 Twelve experiments — all PASS
+## 🧪 Двенадцать экспериментов — все PASS
 
 <p align="center">
-  <img src="assets/charts/chart_scoreboard.png" alt="scoreboard" width="100%"/>
+  <img src="assets/charts/chart_scoreboard.png" alt="табло" width="100%"/>
 </p>
 
-| # | Exp | Verifies | Key result | Status |
+| # | Эксп. | Проверяет | Ключевой результат | Статус |
 |---|-----|----------|------------|--------|
-| 1 | **T** | div-injection, O(θ) form | slope −1.0002…−1.0006, R² ≥ 0.9995 | ✅ |
-| 2 | **A** | additivity in N merged rings | Q/N = 0.08896 (theory 0.08735), R² = 0.99999 | ✅ |
-| 3 | **B** | L¹ orientation algebra | f_plane errors 1.4–3.2% → halved for a half-kick | ✅ |
-| 4 | **C** | volume scans | slope θ_b·ω₀: 0.04751 / 0.04634, R² = 0.99985 | ✅ |
-| 5 | **D** | merging vs annihilation | co-pair additive; anti-pair 2 → 0 | ✅ |
-| 6 | **E** | free decay of 8 rings | B(T)/B(0) = 0.983 over T = 2.0 | ✅ |
-| 7 | **G** | composition on SO(3) | Θ = N·θ_b aligned; Θ_rms = √N·θ_b random (MC) | ✅ |
-| 8 | **F** | Kolmogorov bridge to water | η = 10 µm … 84 µm; V₁ = 4.2·10⁻¹⁵ … 2.5·10⁻¹² m³ (min at the tap pipe) | ✅ |
-| 9 | **H** | **cross channels** (velocity vs vorticity) | exact identity R² = 1.00000000; \|m − sin θ/θ\| ≤ tan(θ/2)·D(u) — inside everywhere | ✅ |
-| 10 | **I** | resolution convergence n = 32→96 | err(B): 13.1% → 0.20% monotone; err(Q_pred) ≤ 0.014% | ✅ |
-| 11 | **J** | volume anchors & grid invariance | b-charge = **projected** tube volume (≤ 0.002%); n48/n64 invariance 0.13% | ✅ |
-| 12 | **K** | **Hou–Luo dynamic annihilation** (2-D) | identities dE/dt = −νΩ′, dΩ′/dt = −2νP at R² = 1.000000; monitor = theory to 6 digits | ✅ |
+| 1 | **T** | div-инжекция, форма O(θ) | наклон −1.0002…−1.0006, R² ≥ 0.9995 | ✅ |
+| 2 | **A** | аддитивность по N сливающихся колец | Q/N = 0.08896 (теория 0.08735), R² = 0.99999 | ✅ |
+| 3 | **B** | L¹-алгебра ориентаций | ошибки f_plane 1.4–3.2 % → вдвое меньше для полуимпульса | ✅ |
+| 4 | **C** | сканы по объёму | наклон θ_b·ω₀: 0.04751 / 0.04634, R² = 0.99985 | ✅ |
+| 5 | **D** | слияние против аннигиляции | со-пара аддитивна; анти-пара 2 → 0 | ✅ |
+| 6 | **E** | свободное затухание 8 колец | B(T)/B(0) = 0.983 за T = 2.0 | ✅ |
+| 7 | **G** | композиция на SO(3) | Θ = N·θ_b выровнено; Θ_rms = √N·θ_b случайно (MC) | ✅ |
+| 8 | **F** | Колмогоровский мост к воде | η = 10 мкм … 84 мкм; V₁ = 4.2·10⁻¹⁵ … 2.5·10⁻¹² м³ (минимум на водопроводной трубе) | ✅ |
+| 9 | **H** | **перекрёстные каналы** (скорость против вихревости) | точное тождество R² = 1.00000000; \|m − sin θ/θ\| ≤ tan(θ/2)·D(u) — всюду внутри | ✅ |
+| 10 | **I** | сходимость по разрешению n = 32→96 | err(B): 13.1 % → 0.20 % монотонно; err(Q_pred) ≤ 0.014 % | ✅ |
+| 11 | **J** | объёмные якоря и инвариантность сетки | b-заряд = **проецируемый** объём трубки (≤ 0.002 %); инвариантность n48/n64 0.13 % | ✅ |
+| 12 | **K** | **динамическая аннигиляция Хоу–Ло** (2-D) | тождества dE/dt = −νΩ′, dΩ′/dt = −2νP при R² = 1.000000; монитор = теория до 6 знаков | ✅ |
 
-Every experiment is **deterministic** (seed `20260103`), needs only
-`numpy + matplotlib`, and the key states are duplicated by a **Julia
-mirror** — the Taylor–Green b-charge `B = 118.638640` agrees across both
-implementations.
+Каждый эксперимент **детерминирован** (seed `20260103`), требует только
+`numpy + matplotlib`, и ключевые состояния дублируются **зеркалом на Julia** —
+b-заряд Тейлора–Грина `B = 118.638640` совпадает в обеих реализациях.
 
 ---
 
-## 🖼 Figure gallery
+## 🖼 Галерея рисунков
 
 | | |
 |---|---|
 | ![theorem](research/figures/fig1_theorem.png) | ![additivity](research/figures/fig2_nscan.png) |
-| **Fig. 1** — the div-injection theorem | **Fig. 2** — additivity in the number of merged rings |
+| **Рис. 1** — теорема о div-инжекции | **Рис. 2** — аддитивность по числу сливающихся колец |
 | ![annihilation](research/figures/fig5_annihilation.png) | ![houluo](research/figures/fig12_houluo.png) |
-| **Fig. 5** — co-rotating vs anti-parallel merging | **Fig. 12** — Hou–Luo dynamic annihilation |
+| **Рис. 5** — со-вращающееся против антипараллельного слияния | **Рис. 12** — динамическая аннигиляция Хоу–Ло |
 | ![fields](research/figures/fig13_houluo_fields.png) | ![anchors](research/figures/fig11_anchors.png) |
-| **Fig. 13** — the vorticity fields of exp. K | **Fig. 11** — volume anchors in four real flows |
+| **Рис. 13** — поля вихревости эксперимента K | **Рис. 11** — объёмные якоря в четырёх реальных потоках |
 
-*(13 figures total — see [`research/figures/`](research/figures/).)*
+*(всего 13 рисунков — см. [`research/figures/`].)*
 
 ---
 
-## 📚 The monographs
+## 📚 Монографии
 
-The complete theory — derivations, all twelve experiments, the
-limitations-turned-into-checks chapter, the Kolmogorov bridge and the
-master table of numbers — is available as two full monographs:
+Полная теория — выводы, все двенадцать экспериментов, глава об ограничениях,
+превращённых в проверки, колмогоровский мост и мастер-таблица чисел —
+доступна в двух полных монографиях:
 
-| Language | PDF | DOCX |
+| Язык | PDF | DOCX |
 |---|---|---|
-| 🇷🇺 Russian | [`monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.pdf`](monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.pdf) | [`Монография_..._RU.docx`](monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.docx) |
-| 🇬🇧 English | [`monographs/EN/Monograph_b_correction_and_vortex_volume_EN.pdf`](monographs/EN/Monograph_b_correction_and_vortex_volume_EN.pdf) | [`Monograph_..._EN.docx`](monographs/EN/Monograph_b_correction_and_vortex_volume_EN.docx) |
+| 🇷🇺 Русский | [`monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.pdf`](monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.pdf) | [`Монография_..._RU.docx`](monographs/RU/Монография_Поправка_б_и_объём_вихря_RU.docx) |
+| 🇬🇧 Английский | [`monographs/EN/Monograph_b_correction_and_vortex_volume_EN.pdf`](monographs/EN/Monograph_b_correction_and_vortex_volume_EN.pdf) | [`Monograph_..._EN.docx`](monographs/EN/Monograph_b_correction_and_vortex_volume_EN.docx) |
 
-Each monograph: dark scholarly cover, clickable TOC, 13 chapters +
-2 appendices, 13 figures, 11 tables, and the *same* verified numbers as
-this README.
+Каждая монография: тёмная научная обложка, кликабельное оглавление,
+13 глав + 2 приложения, 13 рисунков, 11 таблиц и *те же* проверенные числа,
+что и в этом ридми.
 
 ---
 
-## ⚡ Quick start
+## ⚡ Быстрый старт
 
 ```bash
-# base series T/A/B/C/D/E/G/F  (~4 min, 8 figures)
+# базовая серия T/A/B/C/D/E/G/F  (~4 мин, 8 рисунков)
 python3 research/b_volume_experiment.py --lang en --outdir out_en
 
-# extended battery H/I/J/K — incl. the Hou–Luo annihilation  (~3 min, 5 figures)
+# расширенная батарея H/I/J/K — включая аннигиляцию Хоу–Ло  (~3 мин, 5 рисунков)
 python3 research/b_volume_extension.py --lang en --outdir out_ext_en
 
-# replot without recompute
+# перерисовать без пересчёта
 python3 research/b_volume_extension.py --figs-only --lang ru --indir out_ext_en --outdir figs_ru
 
-# Julia mirror of the key states
+# зеркало на Julia для ключевых состояний
 julia research/b_volume_check.jl
 ```
 
-Requirements: Python ≥ 3.10, `numpy`, `matplotlib` — nothing else.
-Julia ≥ 1.10 for the mirror (stdlib only).
+Требования: Python ≥ 3.10, `numpy`, `matplotlib` — больше ничего.
+Julia ≥ 1.10 для зеркала (только стандартная библиотека).
 
 ---
 
-## 🔭 The monitor in the b-Lab (v2.2.0)
+## 🔭 Монитор в b-лаборатории
 
-The monitor `Q/(θ_b·B)` is now **part of the lab audit** of the
-[polyglot b-Lab port](https://github.com/wild8highlander/navier-stokes-b):
+Монитор `Q/(θ_b·B)` теперь — **часть аудита лаборатории**
+[полиглот-порта b-лаборатории](https://github.com/wild8highlander/navier-stokes-b):
 
 ```
 монитор b-заряда: B = 203.0695 · Q_b = 12.669442 · Q/(θ_b·B) = 0.999487   (ABC, audit)
@@ -176,11 +176,11 @@ selftest: b-charge monitor Q/(θ_b·B) ≈ 1   B = 548.1199,  Q/(θ_b·B) = 0.99
 selftest: b-монитор B = 118.4254 · Q/(θ_b·B) = 1.000183                            (Julia)
 ```
 
-Snippets and the porting recipe: [`lab-monitor/README.md`](lab-monitor/README.md).
+Фрагменты и рецепт портирования: [`lab-monitor/README.md`](lab-monitor/README.md).
 
 ---
 
-## 📖 Citation
+## 📖 Цитирование
 
 ```bibtex
 @misc{bvolume2026,
@@ -189,8 +189,8 @@ Snippets and the porting recipe: [`lab-monitor/README.md`](lab-monitor/README.md
                   a quantitative theory of the b-charge},
   year         = {2026},
   howpublished = {\url{https://github.com/wild8highlander/navier-stokes-b}},
-  note         = {Research add-on: 12 deterministic experiments,
-                  RU/EN monographs, lab monitor v2.2.0}
+  note         = {Исследовательское дополнение: 12 детерминированных
+                  экспериментов, монографии RU/EN, монитор лаборатории}
 }
 ```
 
@@ -198,3 +198,6 @@ Snippets and the porting recipe: [`lab-monitor/README.md`](lab-monitor/README.md
 
 <div align="center">
 
+Навигация: [корень репозитория](../README.md) · [мультиязычная b-лаборатория](../nsb-lab-multilang/README.md) · [лицензия IPL-RP-1.0](../LICENSE.md)
+
+</div>

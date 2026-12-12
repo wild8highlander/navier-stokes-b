@@ -4,7 +4,7 @@
 
 ### **21 JSON files of 22: the ground truth of the module — every number in every README comes from here**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the studies that wrote them →](../code/) · [the claims ledger →](../docs/CLAIMS.json)
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the studies that wrote them →] · [the claims ledger →](../docs/CLAIMS.json)
 
 [![Protocols](https://img.shields.io/badge/protocols-21_studies-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Pinned](https://img.shields.io/badge/SHA--256-locked_by_engine-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning)

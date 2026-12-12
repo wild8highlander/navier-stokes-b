@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_labs.svg" alt="NSB-96 laboratory scoreboard — 67 WIN, 7 DRAW, 2 LOSS" width="100%"/>
 </p>
@@ -30,7 +29,7 @@ records, never the other way round.
 | [`EXTRA_RESEARCH_REPORT.md`](EXTRA_RESEARCH_REPORT.md) | the extension labs L11–L17: intermittency & gradient statistics (48³ vs 96³), the spectral-flux cascade, the hyperdissipative KdV family, the P5 self-convergence scans, and the φ-audit | L11: 6·0·0, L12: 3·1·0, L13: 4·0·0, L16: 2·4·0, **L17: 13·0·2** |
 | [`EXTRA_RESEARCH_REPORT.txt`](EXTRA_RESEARCH_REPORT.txt) | the same, verbatim tool output | — |
 | [`PHI_MONOGRAPH_AUDIT.md`](PHI_MONOGRAPH_AUDIT.md) | the independent computational audit of the φ-attractor monograph: what was confirmed exactly, what are new strict results, where the monograph's formulas disagree with its own definitions | — |
-| [`PHI_FORMULA_FIXES.md`](PHI_FORMULA_FIXES.md) | the ready-to-insert corrections I1-I4 (fixes I1–I4) produced by the audit — the reduced zero-drift condition (5′), the symmetry theorem and backscatter diagnosis for formula (8), the applicability domain of (D.5), the reconciled (D.6b)–(D.8) chain | — |
+| [`PHI_FORMULA_FIXES.md`] | the ready-to-insert corrections I1-I4 (fixes I1–I4) produced by the audit — the reduced zero-drift condition (5′), the symmetry theorem and backscatter diagnosis for formula (8), the applicability domain of (D.5), the reconciled (D.6b)–(D.8) chain | — |
 
 ## The aggregate scoreboard
 
@@ -62,7 +61,7 @@ rotators) than the two-parabolic geometry of its §2, and the corrected
 life-time estimate — `τ_φ ≈ 4908` turnover times, ~15× the previously
 stated value — **strengthens** the monograph's longevity conclusion. The
 corrections are published verbatim with reproduction commands in
-[`PHI_FORMULA_FIXES.md`](PHI_FORMULA_FIXES.md) and cross-checked
+[`PHI_FORMULA_FIXES.md`] and cross-checked
 Julia↔Python (24/24 PASS, drift `1.9×10⁻¹⁴`).
 
 ## Reproduce everything

@@ -12,7 +12,7 @@ authors:
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21825394"
-    description: "Zenodo DOI (record v1.3.0 of the origin repository research-papers)"
+    description: "Zenodo DOI of the origin repository research-papers"
   - type: doi
     value: "10.5281/zenodo.21825393"
     description: "Zenodo Concept DOI (all versions)"
@@ -53,8 +53,6 @@ keywords:
   - reproducible-research
   - mathematical-physics
 license: LicenseRef-Proprietary-Wild8Highlander-1.0
-version: "1.1.0"
-date-released: "2026-12-07"
 preferred-citation:
   type: article
   authors:

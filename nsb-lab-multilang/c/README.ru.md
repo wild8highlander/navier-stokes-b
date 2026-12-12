@@ -1,177 +1,177 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
-  <img src="../../assets/brand/header_multilang.svg" alt="eleven verification lanes converging into one checksum node" width="100%"/>
+  <img src="../../assets/brand/header_multilang.svg" alt="одиннадцать верификационных дорожек сходятся в один узел контрольных сумм" width="100%"/>
 </p>
 
-# NSB C Lab — the zero-dependency C99 edition
+# NSB C Lab — издание на чистом C99 без зависимостей
 
-**`nsb_lab.c`** — the complete Navier–Stokes b-Laboratory in ~2 700 lines of
-C99 that compile with a single `cc` invocation and **no external libraries
-whatsoever** — not even zlib or libm beyond the standard math. The FFT is
-hand-written over C99 `_Complex double`, the PNG encoder implements its own
-CRC32/Adler32 and stored-deflate zlib streams, the GIF89a encoder carries
-the uncompressed-LZW bit packer, and the whole thing still passes the same
-self-test suite as every other edition in this repository.
+**`nsb_lab.c`** — полная лаборатория Навье–Стокса с b-коррекцией в ~2 700 строках
+C99, компилируемых одной командой `cc` и **без каких-либо внешних библиотек** —
+даже zlib или libm сверх стандартной математики. БПФ написано вручную поверх
+C99 `_Complex double`, PNG-кодировщик реализует собственные CRC32/Adler32 и
+zlib-потоки stored-deflate, кодировщик GIF89a несёт упаковщик битов
+несжатого-LZW, и при этом всё проходит тот же набор самопроверок, что и любое
+другое издание этого репозитория.
 
-* **Language**: C99 (tested with gcc 14 and clang; Termux clang works)
-* **Dependencies**: libc, libm. Nothing else.
-* **Build**: `cc -O2 -std=c99 c/nsb_lab.c -o nsb_lab -lm`
+* **Язык**: C99 (проверено с gcc 14 и clang; clang в Termux работает)
+* **Зависимости**: libc, libm. Больше ничего.
+* **Сборка**: `cc -O2 -std=c99 c/nsb_lab.c -o nsb_lab -lm`
 
 ---
 
-## Table of contents
+## Оглавление
 
-1. [Quick start](#quick-start)
-2. [Design goals and what "zero dependencies" buys](#design-goals)
-3. [Build system notes](#build-system-notes)
-4. [CLI reference](#cli-reference)
-5. [Memory layout and the solver core](#memory-layout)
-6. [The hand-rolled PNG encoder](#the-hand-rolled-png-encoder)
-7. [The GIF encoder and the LZW sub-block rule](#the-gif-encoder)
-8. [Checkpoints and resume](#checkpoints-and-resume)
-9. [i18n, colours, progress bar](#i18n-colours-progress)
-10. [Self-test: what it proves](#self-test)
-11. [Physics fidelity against Julia](#physics-fidelity)
-12. [Performance](#performance)
-13. [Termux notes](#termux-notes)
-14. [Troubleshooting](#troubleshooting)
+1. [Быстрый старт](#быстрый-старт)
+2. [Цели дизайна и что даёт «ноль зависимостей»](#цели-дизайна)
+3. [Замечания о системе сборки](#система-сборки)
+4. [Справочник CLI](#справочник-cli)
+5. [Раскладка памяти и ядро решателя](#раскладка-памяти)
+6. [PNG-кодировщик ручной работы](#png-кодировщик)
+7. [Кодировщик GIF и правило суб-блоков LZW](#кодировщик-gif)
+8. [Контрольные точки и продолжение](#контрольные-точки)
+9. [i18n, цвета, прогресс-бар](#i18n-цвета-прогресс)
+10. [Самопроверка: что она доказывает](#самопроверка)
+11. [Физическая точность против Julia](#физическая-точность)
+12. [Производительность](#производительность)
+13. [Замечания о Termux](#termux)
+14. [Устранение неполадок](#устранение-неполадок)
 
-## Quick start
+## Быстрый старт
 
 ```bash
 cc -O2 -std=c99 c/nsb_lab.c -o nsb_lab -lm
-./nsb_lab --selftest                      # 10 checks, ≈8 s
-./nsb_lab --quick --lang en               # TG + b-audit + reports
+./nsb_lab --selftest                      # 10 проверок, ≈8 с
+./nsb_lab --quick --lang en               # TG + b-аудит + отчёты
 ./nsb_lab --experiment tg --n 32 --t 2
 ./nsb_lab --flow katrina --gif 1
-./nsb_lab --roadmap                       # FFT benchmark + cost table
+./nsb_lab --roadmap                       # бенчмарк БПФ + таблица стоимости
 ./nsb_lab --list-flows
-./nsb_lab                                 # interactive TUI (RU/EN, 9 = toggle)
+./nsb_lab                                 # интерактивный TUI (RU/EN, 9 = переключение)
 ```
 
-Results land in `~/nsb_lab_results/{logs,data,plots,reports}`.
+Результаты попадают в `~/nsb_lab_results/{logs,data,plots,reports}`.
 
-## Design goals
+## Цели дизайна
 
-1. **One file, one command build.** A numerical lab that a student can
-   compile on whatever machine they touch — including Android/Termux,
-   hobby SBCs and locked-down cluster nodes — without a package manager.
-2. **No heap surprises.** All work buffers (`Work3D`: spectral states,
-   RK4 stages, scratch triples, transform plans) are allocated once at
-   startup and reused; the RHS is allocation-free. Sizes are `size_t`
-   throughout; N³ indexing is centralised in `IDX3`.
-3. **Same physics as Julia.** Every constant, every index map, every
-   tolerance comes from the reference. The cross-language handshake
-   (Taylor–Green `sup|ω|(0.6) = 1.7795`) reproduces to ≈1e-12.
-4. **Readability over cleverness.** The FFT is the textbook iterative
-   DIT loop; the solvers read like the equations. The one non-obvious
-   area — the deflate/GIF bit packers — is commented line by line.
+1. **Один файл, сборка одной командой.** Числовая лаборатория, которую
+   студент может скомпилировать на любой попавшейся машине — включая
+   Android/Termux, любительские одноплатники и закрытые узлы кластера —
+   без пакетного менеджера.
+2. **Никаких сюрпризов с кучей.** Все рабочие буферы (`Work3D`: спектральные
+   состояния, стадии RK4, скретч-тройки, планы преобразований) выделяются
+   один раз при старте и переиспользуются; правая часть не выделяет память.
+   Размеры всюду `size_t`; индексация N³ централизована в `IDX3`.
+3. **Та же физика, что и в Julia.** Каждая константа, каждая карта индексов,
+   каждый допуск взяты из эталона. Межъязыковое рукопожатие
+   (Тейлор–Грин `sup|ω|(0.6) = 1.7795`) воспроизводится до ≈1e-12.
+4. **Читаемость выше хитрости.** БПФ — учебный итеративный цикл DIT;
+   решатели читаются как уравнения. Единственная неочевидная область —
+   упаковщики битов deflate/GIF — прокомментирована построчно.
 
-## Build system notes
+## Система сборки
 
-The file is strict C99 with two pragmatics: `_POSIX_C_SOURCE` for
-`sysconf`/`isatty`/`localtime_r`, and C99 `_Complex` for the spectral
-arithmetic (complex multiplication, `conj`, `cabs` come from
-`<complex.h>`; the compiler lowers them to plain float ops).
+Файл — строгий C99 с двумя прагматиками: `_POSIX_C_SOURCE` для
+`sysconf`/`isatty`/`localtime_r` и C99 `_Complex` для спектральной
+арифметики (комплексное умножение, `conj`, `cabs` берутся из
+`<complex.h>`; компилятор опускает их до обычных операций с плавающей
+запятой).
 
 * **gcc**: `cc -O2 -std=c99 -Wall c/nsb_lab.c -o nsb_lab -lm`
-* **clang**: identical.
-* **tcc**: works (`tcc -run c/nsb_lab.c --version`) for quick probes.
-* **MSVC**: not supported (no `_Complex`); use the C++ edition with
-  `/std:c++17` if you are on Windows/MSVC — same feature set.
-* Warning hygiene: builds clean at `-Wall`; the remaining warnings under
-  `-Wextra` are the deliberate `if (x<0) x=0; if (x>1) x=1;` clamp style.
+* **clang**: идентично.
+* **tcc**: работает (`tcc -run c/nsb_lab.c --version`) для быстрых проб.
+* **MSVC**: не поддерживается (нет `_Complex`); на Windows/MSVC используйте
+  издание C++ с `/std:c++17` — тот же набор возможностей.
+* Гигиена предупреждений: сборка чистая при `-Wall`; оставшиеся предупреждения
+  под `-Wextra` — намеренный стиль ограничений `if (x<0) x=0; if (x>1) x=1;`.
 
-## CLI reference
+## Справочник CLI
 
-The shared grammar (root README §5) minus `--fft` (the C edition has only
-the in-house backend): `--quick --suite normal|hard --experiment
+Общая грамматика (ридми корня, §5) без `--fft` (в издании C только
+собственный бэкенд): `--quick --suite normal|hard --experiment
 tg|abc|houluo|baudit --flow <id|all|list> --roadmap --selftest
 --list-flows --report --n --nu --nu4 --dt --t --cfl --ckpt --gif --lang
---out --seed --no-color --ascii --help --version`. Interactive TUI when
-launched without arguments: menu items 1–8, item 9 toggles RU/EN live,
-item 0 exits with the uptime summary.
+--out --seed --no-color --ascii --help --version`. Интерактивный TUI при
+запуске без аргументов: пункты меню 1–8, пункт 9 переключает RU/EN на лету,
+пункт 0 выходит с итоговым временем работы.
 
-## Memory layout
+## Раскладка памяти
 
-All 3-D fields are flat `double complex` arrays of size N³ in row-major
-order `(i·N + j)·N + k`; the wavenumber triples `kx/ky/kz`, the squared
-moduli `ksq/ksq2`, the safe divisor `k2safe` and the 2/3 `mask` are
-materialised once in `nse3d_init`. The operator (`rhs3`) walks index
-`i` over all N³ points with pure pointer arithmetic — no per-point
-function calls. The RK4 stages `K1..K4, T1, T2, T3` live in `Work3D` and
-are allocated once; `ifft_field3`/`fft_field3` use the dedicated `nlhat`
-scratch (never touching the stage arrays — the bug class that the C++
-edition's first draft hit, documented in `../docs/PORTING.md` §4).
+Все 3-D поля — плоские массивы `double complex` размера N³ в построчном
+порядке `(i·N + j)·N + k`; тройки волновых чисел `kx/ky/kz`, квадраты
+модулей `ksq/ksq2`, безопасный делитель `k2safe` и маска 2/3
+материализуются один раз в `nse3d_init`. Оператор (`rhs3`) обходит индекс
+`i` по всем N³ точкам чистой арифметикой указателей — без вызовов функций
+на точку. Стадии RK4 `K1..K4, T1, T2, T3` живут в `Work3D` и выделяются
+один раз; `ifft_field3`/`fft_field3` используют выделенный скретч `nlhat`
+(никогда не трогая массивы стадий — тот класс ошибок, в который попал
+первый черновик издания C++, задокументирован в `../docs/PORTING.md` §4).
 
-The 2-D barotropic solver follows the same pattern with its own buffer
-struct; the flow runner reuses it across the 20 flows.
+2-D решатель баротропного уравнения следует той же схеме со своей
+структурой буферов; запускатель потоков переиспользует её на 20 потоках.
 
-## The hand-rolled PNG encoder
+## PNG-кодировщик
 
-PNG requires a zlib stream; zlib requires DEFLATE. The edition emits
-**stored (uncompressed) DEFLATE blocks**: `BFINAL/BTYPE=00` header bytes,
-LEN/NLEN little-endian pairs, raw bytes, and the Adler-32 trailer — a
-~40-line zlib stream with zero dependencies, decodable by every PNG
-consumer (verified: Python `zlib.decompress`, PIL, Chrome, `pngcheck`).
-The trade-off is file size (a 236×252 plot ≈ 178 KB raw → the stored
-stream is ≈ 179 KB where a real deflate would give ≈ 2 KB). For heat
-maps that is fine; if you want compressed output without losing the
-zero-dependency property, the fixed-Huffman encoder from the Julia
-edition ports in ≈ 150 lines.
+PNG требует zlib-потока; zlib требует DEFLATE. Издание пишет **сохранённые
+(несжатые) блоки DEFLATE**: байты заголовка `BFINAL/BTYPE=00`, пары
+LEN/NLEN в little-endian, сырые байты и хвост Adler-32 — zlib-поток ~40
+строк без единой зависимости, декодируемый любым потребителем PNG
+(проверено: Python `zlib.decompress`, PIL, Chrome, `pngcheck`). Плата —
+размер файла (график 236×252 ≈ 178 КБ сырых данных → stored-поток ≈
+179 КБ там, где настоящий deflate дал бы ≈ 2 КБ). Для тепловых карт это
+нормально; если нужен сжатый вывод без потери свойства «ноль зависимостей»,
+кодировщик fixed-Huffman из издания Julia портируется за ≈ 150 строк.
 
-Chunking, CRC32 (the standard reflected table), and the signature are
-shared helpers; `heat_png_write` maps a field through the shared 17-stop
-viridis table, upscales ×6, frames it, and writes the chunks.
+Разбиение на чанки, CRC32 (стандартная отражённая таблица) и подпись —
+общие помощники; `heat_png_write` прогоняет поле через общую 17-стоповую
+таблицу viridis, масштабирует ×6, обрамляет и пишет чанки.
 
-## The GIF encoder
+## Кодировщик GIF
 
-`c_gif_write` produces GIF89a with a global 256-colour viridis palette,
-a NETSCAPE looping extension, per-frame Graphic Control Extensions, and
-the **uncompressed-LZW** stream: only literal codes 0–255 are emitted,
-with a Clear code (256) injected every ≤253 literals so the LZW code
-space never grows past the 9-bit window, terminated by EOI (257). The
-bit packer is the subtle part and is worth reading:
+`c_gif_write` создаёт GIF89a с глобальной 256-цветной палитрой viridis,
+расширением зацикливания NETSCAPE, покадровыми Graphic Control Extensions
+и **несжатым-LZW** потоком: излучаются только литеральные коды 0–255, с
+кодом Clear (256), впрыскиваемым каждые ≤253 литерала, чтобы пространство
+кодов LZW никогда не выходило за 9-битное окно, и завершением EOI (257).
+Упаковщик битов — тонкое место, его стоит прочитать:
 
-* codes are 9-bit, packed little-endian into a byte buffer
+* коды 9-битные, упакованы little-endian в байтовый буфер
   (`cur |= code << nb; nb += 9; while (nb >= 8) emit byte`);
-* the byte stream is then split into **sub-blocks of ≤255 bytes, each
-  prefixed by its length byte**, terminated by `0x00` — omit this layer
-  and every decoder (PIL, Chrome, ImageMagick) rejects the file. The
-  first draft of the Python edition made exactly this mistake; the rule
-  is memorialised in `../docs/PORTING.md` §4.
+* байтовый поток затем режется на **суб-блоки ≤255 байт, каждый с
+  префиксом-байтом длины**, завершающиеся `0x00` — пропустите этот слой,
+  и каждый декодер (PIL, Chrome, ImageMagick) отвергнет файл. Первый
+  черновик издания Python сделал ровно эту ошибку; правило увековечено в
+  `../docs/PORTING.md` §4.
 
-Verified decodable by PIL (frame count, per-frame extrema) and browsers.
+Проверена декодируемость PIL (число кадров, экстремумы кадров) и браузерами.
 
-## Checkpoints and resume
+## Контрольные точки
 
-`--ckpt N` writes a binary checkpoint every N steps
-(`data/ckpt_<label>.bin`): magic `NSBC`, label, step, model time, N, the
-three û arrays, and the full time series. `--resume` reloads a matching
-checkpoint (label + N verified) and continues the loop with the sampled
-history intact — the BKM integral and λ-scanner therefore continue
-correctly instead of restarting. On successful completion the checkpoint
-is deleted. This is the *full* checkpoint implementation that the C++/
-Rust/Go editions stub out (documented deviation; the adaptive-CFL
-machinery it protects is ported everywhere).
+`--ckpt N` пишет бинарную контрольную точку каждые N шагов
+(`data/ckpt_<label>.bin`): магия `NSBC`, метка, шаг, модельное время, N,
+три массива û и полный временной ряд. `--resume` перезагружает
+совпадающую контрольную точку (метка + N проверены) и продолжает цикл с
+сохранённой историей выборки — интеграл BKM и λ-сканер поэтому продолжают
+корректно вместо перезапуска. При успешном завершении контрольная точка
+удаляется. Это *полная* реализация контрольных точек, которую издания
+C++/Rust/Go оставляют заглушкой (задокументированное отклонение; охраняемая
+ею механика адаптивного CFL портирована всюду).
 
-## i18n, colours, progress
+## i18n, цвета, прогресс
 
-The RU/EN dictionary is a static table (`I18N[]`) scanned by `L(key)`;
-menu item 9 toggles live. Colours honour `NO_COLOR`, `TERM=dumb` and
-TTY detection. The progress bar is the shared one-line design: `\r`
-redraw, UTF-8 gradient `█░` (ASCII `#-` with `--ascii`), `step n/N`,
-measured rate, monotonic-clock ETA; non-TTY output degrades to throttled
-10% markers without a duplicate 100%.
+Словарь RU/EN — статическая таблица (`I18N[]`), просматриваемая `L(key)`;
+пункт меню 9 переключает на лету. Цвета уважают `NO_COLOR`, `TERM=dumb` и
+детекцию TTY. Прогресс-бар — общий однострочный дизайн: перерисовка `\r`,
+UTF-8 градиент `█░` (ASCII `#-` с `--ascii`), `step n/N`, измеренная
+скорость, ETA по монотонным часам; вывод без TTY деградирует до прореженных
+отметок 10 % без дублирующих 100 %.
 
-## Self-test
+## Самопроверка
 
-`--selftest` (10 checks): FFT vs naive DFT, 1-D round-trip, 3-D
-round-trip, RK4 order (ladder on TG, `p = 4.125` typical), Leray
-divergence on a random field, energy non-increase, b-rotation isometry,
-full-symmetry relabeling (enstrophy match — the test that catches
-off-by-one index maps), PNG signature, GIF signature. Reference values
-from the verification run:
+`--selftest` (10 проверок): БПФ против наивного ДПФ, 1-D возврат, 3-D
+возврат, порядок RK4 (лестница на TG, типично `p = 4.125`), расхождение
+Leray на случайном поле, невозрастание энергии, изометрия b-поворота,
+полная симметрия перестановки (совпадение энстрофии — тест, ловящий
+сдвиги индексов на единицу), подпись PNG, подпись GIF. Опорные значения из
+верификационного прогона:
 
 ```text
   ПРОЙДЕНО: FFT vs naive DFT      (3.28e-15)
@@ -182,40 +182,42 @@ from the verification run:
   САМОТЕСТ: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ
 ```
 
-## Physics fidelity
+## Физическая точность
 
-The TG handshake numbers match Julia/Python/Rust/Go to ≈1e-12:
-`sup|ω|(T=0.6) = 1.7795`, `dλ/dt = −0.416 (R² = 1.00)`. The full b-audit
-(three decay windows with scheduled kicks) is ported; the 20-flow table,
-cards, DNS feasibility, the reduced β-plane runs with b-kicks and GIF
-frames, and the wave audits are all present. The only documented subset:
-the final 3-D mid-plane terminal image is computed but the rasterised
-line-plot writer of the Julia edition is reduced to the heat-map path
-(CSV/JSON carry the same data; see `../docs/PORTING.md` §3.6).
+Числа рукопожатия TG совпадают с Julia/Python/Rust/Go до ≈1e-12:
+`sup|ω|(T=0.6) = 1.7795`, `dλ/dt = −0.416 (R² = 1.00)`. Полный b-аудит
+(три окна затухания с расписанными импульсами) портирован; таблица 20
+потоков, карточки, осуществимость DNS, укороченные прогоны β-плоскости с
+b-импульсами и GIF-кадрами, а также волновые аудиты — всё присутствует.
+Единственное задокументированное подмножество: финальное терминальное
+изображение 3-D средней плоскости вычисляется, но растровый писатель
+линейных графиков издания Julia сокращён до пути тепловой карты
+(CSV/JSON несут те же данные; см. `../docs/PORTING.md` §3.6).
 
-## Performance
+## Производительность
 
-Single-threaded by design (purity over speed; the C++/Rust/Go editions
-carry the parallel-FFT flag). Reference numbers on the verification
-machine: 3-D FFT at N=32 ≈ 0.9 GFLOP/s; TG N=16 T=0.6 ≈ 4 s; TG N=32
-T=2 ≈ 90 s; a full 64² flow run ≈ 3 s; the selftest ≈ 8 s. `--roadmap`
-prints the machine-specific extrapolation table.
+Однопоточность по дизайну (чистота важнее скорости; издания C++/Rust/Go
+несут флаг параллельного БПФ). Опорные числа на верификационной машине:
+3-D БПФ при N=32 ≈ 0.9 GFLOP/s; TG N=16 T=0.6 ≈ 4 с; TG N=32
+T=2 ≈ 90 с; полный прогон потока 64² ≈ 3 с; самотест ≈ 8 с. `--roadmap`
+печатает машину-специфичную таблицу экстраполяции.
 
-## Termux notes
+## Termux
 
-`pkg install clang binutils` and the build line above just work (clang
-with lld on aarch64 handles `_Complex` fine). For long runs add
-`termux-wake-lock`. The binary is ≈ 100 KB static-ish; the results tree
-lands in the Termux home as usual. If you want a smaller footprint, the
-`--quick` path avoids the GIF encoder entirely with `--gif 0`.
+`pkg install clang binutils` — и строка сборки выше просто работает (clang
+с lld на aarch64 спокойно тянет `_Complex`). Для длинных прогонов добавьте
+`termux-wake-lock`. Бинарник ≈ 100 КБ почти статический; дерево результатов
+попадает в домашнюю папку Termux как обычно. Если нужен меньший след,
+путь `--quick` полностью избегает кодировщика GIF с `--gif 0`.
 
-## Troubleshooting
+## Устранение неполадок
 
-* **`undefined reference to cexp`** — you dropped `-lm`; the math library
-  is required for the twiddles.
-* **Checkpoint not found on `--resume`** — labels must match exactly
-  (`TG N=32` vs `TG N=32 `); the runner prints the path it looks for.
-* **GIF "unsupported" in some old viewer** — ensure your pipeline didn't
-  strip the NETSCAPE block; all modern browsers/decoders are verified.
-* **Non-ASCII verdicts garbled over serial console** — `--lang en` or
-  `--ascii`; the UTF-8 glyphs need a UTF-8 locale.
+* **`undefined reference to cexp`** — вы потеряли `-lm`; математическая
+  библиотека нужна для twiddle-факторов.
+* **Контрольная точка не найдена на `--resume`** — метки должны совпадать
+  точно (`TG N=32` против `TG N=32 `); запускатель печатает путь поиска.
+* **GIF «не поддерживается» в каком-то старом просмотрщике** — убедитесь,
+  что конвейер не вырезал блок NETSCAPE; все современные браузеры/декодеры
+  проверены.
+* **Не-ASCII вердикты искажены на последовательной консоли** — `--lang en`
+  или `--ascii`; UTF-8 глифы требуют локали UTF-8.

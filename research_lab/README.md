@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
@@ -174,7 +173,7 @@ the laboratory itself stays working.
 
 ---
 
-## Part IV — First results (v0.1.0, smoke/default presets)
+## Part IV — First results (smoke/default presets)
 
 <p align="center">
   <img src="../assets/charts/chart_convergence.png" alt="convergence" width="100%"/>
@@ -211,19 +210,19 @@ branch is for.
 
 ## Part V — Roadmap
 
-1. **v0.2 — deeper windows.** N=128–256 deep runs of the hunting
+1. **Deeper windows** N=128–256 deep runs of the hunting
    experiments; ν → 0 sequences at fixed data; self-similar collapse
    fitting (Ω, palinstrophy, sup|ω| vs (T−t)) as a first-class module with
    fitted-exponent error bars.
-2. **v0.3 — more dangerous data.** Kida-Pelz symmetric junctions;
+2. **More dangerous data** Kida-Pelz symmetric junctions;
    vortex-blob dipoles; stochastic initial-data families with stratified
    sampling instead of single fields (still not "all data", but
    systematic coverage of the dangerous similarity classes).
-3. **v0.4 — cross-language ports.** Rust/C++ ports of the solver following
+3. **Cross-language ports** Rust/C++ ports of the solver following
    the repository's port discipline (identical JSON verdicts), enabling
    longer horizons and independent-arithmetic cross-checks (different
    compilers/arithmetic catching different roundoff paths).
-4. **v0.5 — the rigorous branch.** Computer-assisted proof skeleton:
+4. **The rigorous branch** Computer-assisted proof skeleton:
    interval-arithmetic (Taylor models) enclosure of the self-similar
    profile equations; a-posteriori validation of computed profiles. This is
    the only route from numerics toward an actual theorem, one solution at

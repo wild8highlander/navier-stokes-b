@@ -1,6 +1,6 @@
 # 📦 `web/assets/` — the built front-end bundle
 
-[⬆ parent README](../README.md) · [web README →](../README.md) · [source →](../source/)
+[⬆ parent README](../README.md) · [web README →](../README.md) · [source →]
 
 The **prebuilt** Vite + React 18 bundle the shell (`../index.html`) loads.
 Content-hashed filenames — do not rename, the shell references them exactly.

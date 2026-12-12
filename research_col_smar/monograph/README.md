@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_monograph.svg" alt="open monograph with floating mathematical glyphs" width="100%"/>
 </p>
@@ -56,7 +55,7 @@ in [`reference/`](../reference/README.md) and
 | Monograph | PDF | DOCX masters |
 |---|---|---|
 | the constants monograph (this directory) | `MONOGRAPH_{RU,EN}.pdf` | [`research_col_smar/`](research_col_smar/README.md) |
-| the KdV chapter 16 | [`../../papers/kdv/`](../../papers/kdv/README.md) | [`../../docs/kdv/{ru,en}/`](../../docs/kdv/README.md) |
+| the KdV chapter 16 | [`../../papers/kdv/`](../../papers/kdv/README.md) | [`../../docs/kdv/{ru,en}/`](../../papers/kdv/README.md) |
 | the root b-correction monograph | [`../../monograph/`](../../monograph/README.md) | — |
 
 ## License

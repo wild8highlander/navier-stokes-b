@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_data.svg" alt="pinned JSON evidence layer" width="100%"/>
 </p>

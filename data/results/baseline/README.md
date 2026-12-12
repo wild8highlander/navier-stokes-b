@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_data.svg" alt="pinned JSON evidence layer" width="100%"/>
 </p>
@@ -13,7 +12,7 @@
 
 Reference outputs of the five-level verification chain, recorded from the
 executed run of
-[`verification/python_levels/verify_all.py`](../../../verification/python_levels/README.md)
+[`verification/python_levels/verify_all.py`](../../../verification/scripts/python_levels/README.md)
 on **2026-09-16**. They serve two distinct purposes. First, they are the
 source of the headline numbers quoted in the root README's results table —
 L1–L4 residuals in the 10⁻¹⁶–10⁻¹⁴ range and the RK4 order 4.0008 of L3,
@@ -47,7 +46,7 @@ The historical "3.5× BKM reduction" headline refers to the under-resolved
 N = 24 configuration of monograph chapter 11 and is *not* what the fixed
 L5 protocol reproduces — the pinned run gives its own factors (1.032× on
 the BKM integral, 1.014× on max‖ω‖∞ at N = 48), and
-[`verification/python_levels/README.md`](../../../verification/python_levels/README.md)
+[`verification/python_levels/README.md`](../../../verification/scripts/python_levels/README.md)
 documents this distinction openly. The chain's job is to make every
 number's provenance unambiguous, including the ones that changed.
 
@@ -60,10 +59,10 @@ re-checked by CI on every push.
 The baselines are not decorative: they are the concrete values that the
 [verification framework](../../../verification/README.md) must reproduce.
 The Python chain writes fresh outputs to
-[`verification/python_levels/results/`](../../../verification/python_levels/results/README.md)
+[`verification/python_levels/results/`](../../../verification/scripts/python_levels/results/README.md)
 on every run; diffing those against these pinned files is the regression
 test. The Julia twin in
-[`verification/julia_levels/`](../../../verification/julia_levels/README.md)
+[`verification/julia_levels/`](../../../verification/scripts/julia_levels/README.md)
 reproduces the same *qualitative* verdicts through an entirely independent
 code path (own FFT, different L5 grid) — the independence claim is
 deliberately not a bit-for-bit claim, and both chains' JSONs record enough

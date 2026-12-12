@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_core.svg" alt="the b-correction — unit circle with the theta_b angle" width="100%"/>
 </p>
@@ -36,7 +35,7 @@ closed forms `cos θ_b = √(1−b²)`,
 and the spectral corrections — with the honesty register (exact / declared /
 hypothesis) mirrored from Paper 2. Companion notes:
 [`CaptureCycle.NOTES.md`](../../verification/lean4/CaptureCycle.NOTES.md),
-fix log: [`docs/AUDIT_FIXES.md`](../../verification/lean4/docs/AUDIT_FIXES.md).
+fix log: [`docs/AUDIT_FIXES.md`].
 
 ## Reading path
 
@@ -44,14 +43,14 @@ fix log: [`docs/AUDIT_FIXES.md`](../../verification/lean4/docs/AUDIT_FIXES.md).
 2. read the Kirchhoff derivation — where the constant comes from and why
    it is what it is;
 3. read the regularity argument with
-   [`verification/section2_preprint/`](../../verification/section2_preprint/README.md)
+   `verification/section2_preprint/`
    open beside it — every estimate in the text is an assertion there;
 4. finish with the numerical section and
    [`data/results/`](../../data/results/README.md).
 
 ## Source and traceability
 
-The compilable LaTeX source is [`src/main/main_v2.tex`](../../src/main/README.md)
+The compilable LaTeX source is [`src/main/main_v2.tex`](../src/main/README.md)
 (the twin `main.pdf`/`main_v2.pdf` names resolve to the same bytes; the
 source tracks the stamped name). Any wording can be diffed against the
 source, and any number against the JSON protocols — the PDF is a
@@ -61,7 +60,6 @@ projection, not an authority.
 
 ---
 
-Navigation: [repository root](../../README.md) · [papers](../README.md) · [src/main](../../src/main/README.md) · [IPL-RP-1.0](../../LICENSE.md)
+Navigation: [repository root](../../README.md) · [papers](../README.md) · [src/main](../src/main/README.md) · [IPL-RP-1.0](../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*
-

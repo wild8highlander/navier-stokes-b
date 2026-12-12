@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../../assets/brand/header_papers.svg" alt="typeset papers of the b-correction program" width="100%"/>
 </p>
@@ -12,7 +11,7 @@
 The compilable LaTeX source of the full paper: the Kirchhoff derivation of
 the constant, the polarization twist, the regularity proof and the
 numerical section — everything behind
-[`papers/correction-b/main_v2.pdf`](../../papers/correction-b/README.md).
+[`papers/correction-b/main_v2.pdf`](../../correction-b/README.md).
 
 ## Files
 
@@ -33,11 +32,11 @@ cd src/main
 pdflatex main_v2.tex && pdflatex main_v2.tex    # two passes for refs/headers
 ```
 
-## Versioning convention
+## Source traceability
 
-`main.tex` and `main_v2.tex` are near-identical by design — the revision
-stamp is the delta (`diff main.tex main_v2.tex`). Real content changes take
-a *new* filename (v3, v4, …), never a silent edit of an existing pair:
+`main.tex` and `main_v2.tex` are near-identical by design — the internal
+revision stamp is the delta (`diff main.tex main_v2.tex`). Real content
+changes take a *new* filename, never a silent edit of an existing pair:
 published PDFs must remain traceable to the exact source that produced
 them.
 
@@ -45,7 +44,6 @@ them.
 
 ---
 
-Navigation: [repository root](../../README.md) · [src](../README.md) · [papers/correction-b](../../papers/correction-b/README.md) · [IPL-RP-1.0](../../LICENSE.md)
+Navigation: [repository root](../../README.md) · [src](../README.md) · [papers/correction-b](../../correction-b/README.md) · [IPL-RP-1.0](../../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) - (c) 2026 Isaev Iskhak Khamzatovich, all rights reserved.*
-

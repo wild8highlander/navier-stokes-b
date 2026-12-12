@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_research.svg" alt="research laboratory waveform" width="100%"/>
 </p>
@@ -6,7 +5,7 @@
 # 🖼 `research/figures/` — the figure gallery
 
 13 publication-grade figures. **English set** (titled — this directory) and
-**Russian set** (caption-ready, no in-image titles — [`ru/`](ru/)) — the same
+**Russian set** (caption-ready, no in-image titles — [`ru/`]) — the same
 12 experiments rendered twice, so the monographs and the README can embed
 them without re-running anything.
 

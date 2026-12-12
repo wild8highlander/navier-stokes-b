@@ -21,7 +21,7 @@
 | [methodforge_theory_EN.md](methodforge_theory_EN.md) | English | 27 KB | the same document in English (mirrored structure) |
 
 Both documents correspond to the module [forge/p7_methodforge.py](../forge/p7_methodforge.py)
-(version 2.0.0-forge) and the protocol [forge/methodforge_protocol.json](../forge/methodforge_protocol.json):
+and the protocol [forge/methodforge_protocol.json](../forge/methodforge_protocol.json):
 every number in the documents is recomputed by the module or fixed in the protocol.
 
 ---

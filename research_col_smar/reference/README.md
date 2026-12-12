@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_data.svg" alt="pinned JSON evidence layer" width="100%"/>
 </p>
@@ -46,7 +45,7 @@ they are the *pinned states* a reproduction run can diff against, the
 | lab **L16** (self-convergence) | `ck96_state_t6.npz` as the 96³ reference for the N and dt scans |
 | lab **L17** (φ-audit) | the two `phi_monograph_*` extracts |
 | the monograph's chapter 15 | `p5_bkm.csv` / `p5_bkm_96.csv` / `p5_certificate.csv` (figures 11–14) |
-| [`verification/repo_integrity/`](../../verification/repo_integrity/README.md) | the presence and non-triviality of the JSON/CSV records (group E) |
+| `verification/repo_integrity/` | the presence and non-triviality of the JSON/CSV records (group E) |
 
 ## Provenance and integrity
 
@@ -55,7 +54,7 @@ Every file here was produced by a tool in
 results manifests of [`results/`](../results/README.md); the tree-level
 sha256 ledger is [`MANIFEST.json`](../../MANIFEST.json), checked by CI on
 every push. The raw per-run records (JSON verdicts, verdict CSVs) live in
-[`results/results/`](results/results/README.md) — this directory holds
+[`results/results/`](../results/results/README.md) — this directory holds
 the heavier *states and curves*, that one the lighter *verdicts*.
 
 ## License

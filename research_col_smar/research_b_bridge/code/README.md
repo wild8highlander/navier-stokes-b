@@ -4,7 +4,7 @@
 
 ### **21 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [protocols → `data/`](../data/) · [theory → `theory/`](../theory/)
+[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [protocols → `data/`] · [theory → `theory/`]
 
 [![Studies](https://img.shields.io/badge/studies-21-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-study-scripts)
 [![LOC](https://img.shields.io/badge/LOC-12,243_(24_files)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-eighteen-study-scripts)
@@ -103,7 +103,7 @@ honesty chain and requires a re-run + a new protocol. The two historical
 gate corrections are documented in the protocols themselves
 (`first_design_record` in №11 and №12).
 
-The frozen per-study packages [`no2/`](no2/), [`no3/`](no3/), [`no4/`](no4/)
+The frozen per-study packages [`no2/`], [`no3/`], [`no4/`]
 keep the original research state of the first three studies; `make
 check-duplicates` asserts the frozen copies cannot drift from the canonical
 files (the one intended difference — `01_audit_kappa.py` vs `no2/` — is

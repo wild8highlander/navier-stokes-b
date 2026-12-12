@@ -20,4 +20,4 @@ text states them.
 
 ---
 
-Navigation: [repository root](../../../README.md) · [src](../README.md) · [papers/correction-b](../../papers/correction-b/README.md)
+Navigation: [repository root](../../../README.md) · [src](../README.md) · [papers/correction-b](../../correction-b/README.md)

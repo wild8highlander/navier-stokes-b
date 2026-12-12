@@ -1,4 +1,3 @@
-<!-- nsb-brand:v1 -->
 <p align="center">
   <img src="../../assets/brand/header_verification.svg" alt="verification matrix — cells lighting up" width="100%"/>
 </p>
@@ -12,8 +11,8 @@
 ![License](https://img.shields.io/badge/License-IPL--RP--1.0-red?style=flat-square)
 
 Executable Python programs of the b-correction program. Every run writes a
-JSON protocol to [`data/results/`](../data/results/README.md) and its final
-figures to [`data/plots/`](../data/plots/README.md). **Every number quoted in
+JSON protocol to [`data/results/`](../../../../data/results/README.md) and its final
+figures to [`data/plots/`](../../../../data/plots/README.md). **Every number quoted in
 the root README comes from these programs** — nothing in the documentation is
 hand-written, and every protocol JSON stores the command, parameters,
 tolerances and wall-clock time of its run, so any figure can be traced back to
@@ -63,7 +62,7 @@ script and register a new protocol, not to edit the pinned one.
 ## Requirements
 
 Python **3.11+** (reference environment: 3.12) with `numpy`, `scipy`,
-`matplotlib`, `mpmath` — see [`environment.yml`](../environment.yml) or run
+`matplotlib`, `mpmath` — see [`environment.yml`](../../../../environment.yml) or run
 `make install` at the repository root. All heavy loops are vectorized with
 numpy; a modern laptop runs the full chain in tens of minutes and the P6
 universality sweep (a million Rodrigues rotations) in under a minute.
@@ -83,12 +82,12 @@ universality sweep (a million Rodrigues rotations) in under a minute.
 
 Each program is idempotent and deterministic on a fixed platform: rerunning
 it must reproduce the pinned values in
-[`data/results/`](../data/results/README.md) up to the stated tolerances.
+[`data/results/`](../../../../data/results/README.md) up to the stated tolerances.
 If a value differs, treat it as a bug and file a
 [verification request](https://github.com/wild8highlander/navier-stokes-b/issues/new?template=verification_request.yml)
 — reproduction failures are triaged as high-priority. The JSON protocols are
 **immutable evidence**: their sha256 is pinned in
-[`MANIFEST.json`](../MANIFEST.json) and re-checked by CI, and regenerating
+[`MANIFEST.json`](../../../../MANIFEST.json) and re-checked by CI, and regenerating
 them is allowed only together with a re-run and a matching documentation
 update in the same change.
 
@@ -96,20 +95,20 @@ update in the same change.
 
 The physics runs consume the closed-form constant and the rotation operator
 that the verification framework asserts independently:
-[`verification/python_levels/`](../verification/python_levels/README.md)
+[`verification/python_levels/`](../python_levels/README.md)
 re-derives the L1–L5 chain these runs rest on; the L4 identity
 `ω′ = cos(dt·θ_b)·ω` is exactly what P2 and P3 exercise through the
 `b_rotation` mode; and the open-problems appendices in
-[`monograph/open-problems/`](../monograph/README.md) quote these protocols
+[`monograph/open-problems/`](../../../../monograph/README.md) quote these protocols
 as their evidence base.
 
 Since the **NSB-96-UPGRADE** package (2026-09-30), the same protocols are
 re-executed at doubled and further resolution by the laboratory suite in
-[`research_col_smar/tools/`](../research_col_smar/tools/README.md): lab L4
+[`research_col_smar/tools/`](../../../../research_col_smar/tools/README.md): lab L4
 re-runs the P5 protocol at 96³ (Ω_max 1.29966, I_BKM 17.8786 — convergence
 to the 48³ values within 1.9×10⁻²), lab L5 at 112³, labs L11/L12/L16 redo
 the diagnostics at both resolutions, and the repository auditor
-([`verification/repo_integrity/`](../verification/repo_integrity/README.md)
+(`verification/repo_integrity/`
 checks group **C** — the presence, `ok`-status and pinned values of every
 protocol this directory produces — on every run of `make verify-repo`.
 
@@ -199,6 +198,6 @@ highest-priority bugs this repository knows.
 
 ---
 
-Navigation: [repository root](../README.md) · [results](../data/results/README.md) · [plots](../data/plots/README.md) · [verification](../verification/README.md) · [IPL-RP-1.0](../LICENSE.md)
+Navigation: [repository root](../README.md) · [results](../../../../data/results/README.md) · [plots](../../../../data/plots/README.md) · [verification](../../../README.md) · [IPL-RP-1.0](../../../../LICENSE.md)
 
 *Part of [wild8highlander/navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) — © 2026 Isaev Iskhak Khamzatovich, all rights reserved.*

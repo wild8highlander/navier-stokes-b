@@ -53,7 +53,7 @@ research_predictability/
 │   ├── figure_data.json             ← the numbers behind every figure
 │   ├── results_dns.json             ← module DNS rerun (task T26 protocol)
 │   └── results_tasks_fast.txt       ← T26..T29 console reports
-└── triad_lab/                       ← THE UNIFIED LAB (v1.0.0-unified, 2026-12-05):
+└── triad_lab/ ← THE UNIFIED LAB (2026-12-05):
                                       triad frame + P7 METHODFORGE (forge/) + the
                                       unified-theory layer (gates L20-L29) + the
                                       EMPIRICAL layer (gates E01-E06 on real data:

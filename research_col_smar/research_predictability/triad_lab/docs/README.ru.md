@@ -21,7 +21,7 @@
 | [methodforge_theory_EN.md](methodforge_theory_EN.md) | английский | 27 КБ | тот же документ на английском (структура зеркальна) |
 
 Оба документа соответствуют модулю [forge/p7_methodforge.py](../forge/p7_methodforge.py)
-(версия 2.0.0-forge) и протоколу [forge/methodforge_protocol.json](../forge/methodforge_protocol.json):
+и протоколу [forge/methodforge_protocol.json](../forge/methodforge_protocol.json):
 все числа в документах пересчитываются модулем или зафиксированы в протоколе.
 
 ---
