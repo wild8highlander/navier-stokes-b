@@ -19,7 +19,7 @@ A self-contained, self-verifying theory module for the
 program: the *predictability* layer that turns the laboratory's ensemble
 practice (PROGNOZ) into an explicit theory — with a twin-DNS experiment,
 derived sigmas, proper scores, and the operational decision theory for
-**anti-hail installations** (антиградовые установки).
+**anti-hail installations**.
 
 [![Gates](https://img.shields.io/badge/gates_16%2F16_PASS-3FB950?style=for-the-badge)](#verification)
 [![Python](https://img.shields.io/badge/Python-3.9%2B%20stdlib--only-3776AB?style=flat-square&logo=python&logoColor=white)](#quick-start)

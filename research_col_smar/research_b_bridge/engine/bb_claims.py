@@ -1,6 +1,6 @@
 """bb_claims - the claims registry and the documentation drift check.
 
-Every headline number printed in README.md / README_RU.md is registered
+Every headline number printed in README.md / README.ru.md is registered
 here with the protocol it comes from, the JSON pointer inside that
 protocol, the printed value and the tolerance. "bb claims" recomputes
 each claim from the pinned protocol and reports the drift, so the

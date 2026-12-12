@@ -12,6 +12,7 @@ jobs:
   release:
     name: Build and attach release archives
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -23,7 +24,15 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq zip
           zip -qr navier-stokes-b-full.zip . -x ".git/*" -x "site/node_modules/*"
-          zip -qr navier-stokes-b-light.zip papers monograph docs code data verification/common verification/python_levels verification/section1_correction_b verification/section2_preprint verification/section3_ab_cloud verification/section4_kdv verification/section5_klein_attractor verification/section6_riemann_zeros verification/api verification/demo verification/notebooks verification/tests verification/scripts site assets src *.md *.json Makefile environment.yml pyproject.toml push_wild8highlander.sh 2>/dev/null || true
+          # the light archive: papers, monographs, docs and the verification
+          # core only (paths follow the current tree; re-check on restructure)
+          zip -qr navier-stokes-b-light.zip papers monograph docs assets data site \
+            research_lab verification/common verification/code verification/lean4 \
+            verification/pipeline verification/scripts verification/tests \
+            verification/tools verification/verify_ns_full.py verification/verify_ns_full.jl \
+            verification/Makefile verification/README.md \
+            *.md *.json CITATION.cff Makefile environment.yml pyproject.toml requirements.txt \
+            2>/dev/null || true
           ls -lh navier-stokes-b-*.zip
       - name: Compute checksums
         run: |

@@ -2,9 +2,11 @@
 
 # 🐍 `code/` — the executable studies
 
+**Russian version:** [README.ru.md](README.ru.md)
+
 ### **21 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [protocols → `data/`] · [theory → `theory/`]
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [protocols → `data/`] · [theory → `theory/`]
 
 [![Studies](https://img.shields.io/badge/studies-21-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-study-scripts)
 [![LOC](https://img.shields.io/badge/LOC-12,243_(24_files)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-eighteen-study-scripts)

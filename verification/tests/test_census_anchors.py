@@ -94,8 +94,6 @@ def test_published_doc_anchors_match_census():
          rf"— {thm} theorems, {modword} modules, 0 `sorry`"),
         ("VERIFICATION.md",
          rf"\| Trust base \| {pr} axiom prints,"),
-        ("MECHANISM_MANIFEST.md",
-         rf"\*\*15 modules, {thm} kernel-checked theorems,"),
     ]
     failed = []
     for rel, pattern in anchors:

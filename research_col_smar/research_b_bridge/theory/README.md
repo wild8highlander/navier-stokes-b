@@ -2,9 +2,11 @@
 
 # 📜 `theory/` — the theory documents
 
+**Russian version:** [README.ru.md](README.ru.md)
+
 ### **One document per study: 21 in English + 15 in Russian — the math behind every gate**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [the Russian set →] · [code →]
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [the Russian set →] · [code →]
 
 [![Docs](https://img.shields.io/badge/documents-21_EN_·_15_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Lines](https://img.shields.io/badge/size-3,492_lines_(EN)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-shelf)

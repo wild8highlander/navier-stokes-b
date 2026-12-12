@@ -4,7 +4,7 @@
 
 ### **80 figures + 42 animations + the branding kit — every pixel computed from the pinned protocols**
 
-[⬆ parent README](../README.md) · **English** · [🇷🇺 русский набор →] · [the generators →]
+[⬆ parent README](../README.md) · **English** · [🇷🇺 Russian set →] · [the generators →]
 
 [![Figures](https://img.shields.io/badge/figures-20_studies_×_PNG+SVG_×_EN/RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-layout)
 [![GIFs](https://img.shields.io/badge/animations-40_study_GIFs_·_2_hero-E4572E?style=flat-square&labelColor=0B0F1A)](#-the-layout)

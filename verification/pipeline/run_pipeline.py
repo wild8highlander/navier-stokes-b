@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """run_pipeline.py — the formalized, checkpointed verification run of the
 navier-stokes-b audit fixes.
 
@@ -44,7 +43,6 @@ import shutil
 import subprocess
 import sys
 import time
-import unicodedata
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,7 +54,8 @@ ART = os.path.join(RUNSTATE, "artifacts")
 STATE = os.path.join(RUNSTATE, "state.json")
 PY = sys.executable or "python3"
 
-REL = lambda p: os.path.relpath(p, REPO)
+def rel(p):
+    return os.path.relpath(p, REPO)
 
 # packaging steps: their inputs are the whole repo state, so they are never
 # resumed from a checkpoint — they always re-run (cheap: < 30 s total)
@@ -76,9 +75,9 @@ def hash_list(paths):
     for p in paths:
         ap = p if os.path.isabs(p) else os.path.join(REPO, p)
         if os.path.exists(ap):
-            out.append({"path": p if os.path.isabs(p) else REL(ap), "sha256": sha256(ap)})
+            out.append({"path": p if os.path.isabs(p) else rel(ap), "sha256": sha256(ap)})
         else:
-            out.append({"path": p if os.path.isabs(p) else REL(ap), "sha256": None})
+            out.append({"path": p if os.path.isabs(p) else rel(ap), "sha256": None})
     return out
 
 
@@ -105,8 +104,8 @@ def save_state(state):
 # ----------------------------------------------------------------- step bodies
 
 def step_env(_ctx):
-    import platform
     import importlib
+    import platform
     info = {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
@@ -127,7 +126,7 @@ def step_env(_ctx):
                                           capture_output=True, text=True).stdout.strip()
         st = subprocess.run(["git", "-C", REPO, "status", "--porcelain"],
                             capture_output=True, text=True).stdout
-        info["git_dirty_files"] = len([l for l in st.splitlines() if l.strip()])
+        info["git_dirty_files"] = len([ln for ln in st.splitlines() if ln.strip()])
     except Exception:
         pass
     tc = os.path.join(REPO, "verification", "lean4", "lean-toolchain")
@@ -208,7 +207,7 @@ def _rerun_deterministic(step_id, script_rel, artifact_rel, extra_checks):
         f.write("\n--- stderr ---\n")
         f.write(r.stderr)
     if r.returncode != 0:
-        raise RuntimeError(f"{script_rel} exited {r.returncode}; see {REL(log)} tail: "
+        raise RuntimeError(f"{script_rel} exited {r.returncode}; see {rel(log)} tail: "
                            f"{r.stderr[-500:]}")
     post = sha256(art)
     determinism = (pre == post) if pre is not None else None
@@ -224,7 +223,7 @@ def _rerun_deterministic(step_id, script_rel, artifact_rel, extra_checks):
     if problems:
         raise RuntimeError("; ".join(problems))
     print(f"{script_rel}: artifact byte-deterministic={determinism}; ok flag true")
-    print(f"runtime {time.time() - t0:.1f}s; log {REL(log)}")
+    print(f"runtime {time.time() - t0:.1f}s; log {rel(log)}")
     return {"deterministic": determinism, "artifact_sha256": post,
             "was_stale": determinism is False and pre is not None}
 
@@ -256,7 +255,8 @@ def step_verify_cycle(_ctx):
 def step_lean_checks(_ctx):
     return _run_child("S06_lean_checks",
                       [PY, os.path.join(REPO, "verification/lean4/capture_cycle_check.py")],
-                      outputs=[os.path.join(REPO, "verification/lean4/results/capture_cycle_lean.json")])
+                      outputs=[os.path.join(
+                          REPO, "verification/lean4/results/capture_cycle_lean.json")])
 
 
 def step_lean_static(_ctx):
@@ -346,16 +346,17 @@ def step_lean_build(_ctx):
         atomic_write_json(art_path, art)
         raise RuntimeError("axiom audit (lake env lean Tests/AxiomAudit.lean) failed; "
                            f"tail: {(r_audit.stderr or r_audit.stdout)[-400:]}")
-    lines = [l for l in r_audit.stdout.splitlines() if "depends on axioms" in l]
+    lines = [ln for ln in r_audit.stdout.splitlines() if "depends on axioms" in ln]
     art["axiom_theorems"] = len(lines)
     nonclean = []
-    for l in lines:
-        if "[" not in l or "]" not in l:
-            nonclean.append(l.strip())
+    for line in lines:
+        if "[" not in line or "]" not in line:
+            nonclean.append(line.strip())
             continue
-        used = {a for a in l[l.index("[") + 1 : l.rindex("]")].replace(" ", "").split(",") if a}
+        axioms = line[line.index("[") + 1 : line.rindex("]")].replace(" ", "")
+        used = {a for a in axioms.split(",") if a}
         if not used.issubset(ADMISSIBLE_AXIOMS):
-            nonclean.append(l.strip())
+            nonclean.append(line.strip())
     art["axiom_clean"] = not nonclean
     art["nonclean_examples"] = nonclean[:5]
     if nonclean:
@@ -372,8 +373,8 @@ def step_lean_build(_ctx):
         raise RuntimeError("lake exe check failed or printed no confirmation; "
                            f"tail: {(r_check.stderr or r_check.stdout)[-400:]}")
     art["check_output"] = " | ".join(
-        l.strip() for l in r_check.stdout.splitlines()
-        if l.strip() and not l.startswith("\u2714") and "Built" not in l)[-400:]
+        ln.strip() for ln in r_check.stdout.splitlines()
+        if ln.strip() and not ln.startswith("\u2714") and "Built" not in ln)[-400:]
     art["executed"] = True
     atomic_write_json(art_path, art)
     print(f"  | lean build: EXECUTED — {art['lean_version']}; "
@@ -383,10 +384,11 @@ def step_lean_build(_ctx):
 
 
 def step_figure(_ctx):
-    return _run_child("S08_figure",
-                      [PY, os.path.join(HERE, "steps", "make_complex_plane_figure.py")],
-                      outputs=[os.path.join(REPO, "verification/lean4/assets/complex_plane_braking.png"),
-                               os.path.join(ART, "figure_check.json")])
+    return _run_child(
+        "S08_figure",
+        [PY, os.path.join(HERE, "steps", "make_complex_plane_figure.py")],
+        outputs=[os.path.join(REPO, "verification/lean4/assets/complex_plane_braking.png"),
+                 os.path.join(ART, "figure_check.json")])
 
 
 def step_crosscheck(_ctx):
@@ -433,7 +435,7 @@ def step_patch(_ctx):
     # ensure untracked (non-ignored) files are intent-to-add so the diff is complete
     st = subprocess.run(["git", "-C", REPO, "status", "--porcelain"],
                         capture_output=True, text=True).stdout.splitlines()
-    untracked = [l[3:] for l in st if l.startswith("??")]
+    untracked = [ln[3:] for ln in st if ln.startswith("??")]
     for u in untracked:
         subprocess.run(["git", "-C", REPO, "add", "-N", u], capture_output=True)
     # --full-index: full blob SHAs make `git apply -3` usable on a machine
@@ -444,11 +446,11 @@ def step_patch(_ctx):
     dst = os.path.join(DIST, "navier-stokes-b-audit-fixes.patch")
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write(r.stdout)
-    n_files = sum(1 for l in r.stdout.splitlines()
-                  if l.startswith("diff --git "))
-    n_bin = sum(1 for l in r.stdout.splitlines()
-                if l.startswith("GIT binary patch"))
-    n_full = sum(1 for l in r.stdout.splitlines() if l.startswith("index "))
+    n_files = sum(1 for ln in r.stdout.splitlines()
+                  if ln.startswith("diff --git "))
+    n_bin = sum(1 for ln in r.stdout.splitlines()
+                if ln.startswith("GIT binary patch"))
+    n_full = sum(1 for ln in r.stdout.splitlines() if ln.startswith("index "))
     print(f"patch regenerated: {dst} ({os.path.getsize(dst)} bytes, {n_files} files, "
           f"{n_bin} binary sections, base {base[:12]} [{base_source}])")
     return {"path": dst, "sha256": sha256(dst), "files": n_files,
@@ -520,7 +522,8 @@ def step_patch_verify(_ctx):
     elif not base_rev:
         subprocess.run(["git", "-C", clone, "checkout", "--quiet", head_rev],
                        capture_output=True)
-    r = subprocess.run(["git", "-C", clone, "apply", "--check", patch], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", clone, "apply", "--check", patch],
+                       capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(f"git apply --check failed: {r.stderr[-500:]}")
     subprocess.run(["git", "-C", clone, "apply", patch], capture_output=True, text=True)
@@ -540,7 +543,7 @@ def step_patch_verify(_ctx):
     all_pass = all(v == "pass" for v in finals.values())
     print(f"clean-room clone [{clone_source}]: patch applied, "
           f"inner pipeline statuses: {finals}")
-    print(f"inner log: {REL(log)}; wall time {time.time() - t0:.1f}s")
+    print(f"inner log: {rel(log)}; wall time {time.time() - t0:.1f}s")
     if inner.returncode != 0 or not all_pass:
         raise RuntimeError(f"inner pipeline not all-pass: {finals}")
     return {"clone": clone, "clone_source": clone_source, "base": base_rev,
@@ -590,8 +593,8 @@ def step_ledger(_ctx):
     st_all = subprocess.run(["git", "-c", "core.quotepath=false", "-C", REPO,
                              "status", "--porcelain", "--untracked-files=all"],
                             capture_output=True, text=True).stdout.splitlines()
-    others = [l[3:].strip().strip('"') for l in st_all
-              if l.startswith("??") or l.startswith(" M") or l.startswith("M ")]
+    others = [ln[3:].strip().strip('"') for ln in st_all
+              if ln.startswith("??") or ln.startswith(" M") or ln.startswith("M ")]
     rels = sorted(set(tracked) | {p for p in others
                                   if os.path.isfile(os.path.join(REPO, p))})
     if os.path.exists(STATE):
@@ -612,9 +615,9 @@ def step_ledger(_ctx):
             for p in rels:
                 z.write(os.path.join(REPO, p), f"navier-stokes-b/{p}")
         zip_status = f"written {len(rels)} entries ({os.path.getsize(zip_path)} bytes)"
-    print(f"run report: {REL(dst_art)}; deliverable copies: {copied}")
+    print(f"run report: {rel(dst_art)}; deliverable copies: {copied}")
     print(f"zip: {zip_status}")
-    return {"report": REL(dst_art), "copied": copied, "zip": zip_status}
+    return {"report": rel(dst_art), "copied": copied, "zip": zip_status}
 
 
 def step_research_golden(_ctx):
@@ -651,7 +654,8 @@ STEPS = [
     ("S04_kirchhoff", "kirchhoff_triad.py re-executed, byte-determinism required",
      step_kirchhoff, [os.path.join(REPO, "papers/correction-b/derivation/kirchhoff_triad.py")]),
     ("S05_verify_cycle", "verify_capture_cycle.py re-executed, byte-determinism required",
-     step_verify_cycle, [os.path.join(REPO, "papers/correction-b/derivation/verify_capture_cycle.py")]),
+     step_verify_cycle,
+     [os.path.join(REPO, "papers/correction-b/derivation/verify_capture_cycle.py")]),
     ("S06_lean_checks", "capture_cycle_check.py — the 40 real checks",
      step_lean_checks, [os.path.join(REPO, "verification/lean4/capture_cycle_check.py")]),
     ("S07_lean_static", "static Lean audit (toolchain-free)",
@@ -693,16 +697,16 @@ def _run_child(step_id, cmd, outputs):
         f.write(r.stderr)
     if r.returncode != 0:
         raise RuntimeError(f"{os.path.basename(cmd[0])} exited {r.returncode}; "
-                           f"log {REL(log)}; tail: {(r.stderr or r.stdout)[-400:]}")
-    tail = [l for l in r.stdout.splitlines() if l.strip()][-6:]
+                           f"log {rel(log)}; tail: {(r.stderr or r.stdout)[-400:]}")
+    tail = [ln for ln in r.stdout.splitlines() if ln.strip()][-6:]
     for line in tail:
         print(f"  | {line}")
     outs = {}
     for p in outputs:
         if os.path.exists(p):
-            outs[REL(p)] = sha256(p)
+            outs[rel(p)] = sha256(p)
     return {"exit": 0, "outputs": outs, "duration_s": round(time.time() - t0, 2),
-            "log": REL(log)}
+            "log": rel(log)}
 
 
 def main():
@@ -862,8 +866,8 @@ def _final_summary(state, resumed, executed, failed, aborted):
     for sid, s in state["steps"].items():
         mark = {"pass": "PASS ", "fail": "FAIL ", "running": "RUN  "}.get(s.get("status"), "----")
         dur = s.get("duration_s")
-        print(f"{mark} {sid:20s} {s.get('title', '')[:52]:52s} "
-              f"{('%.1fs' % dur) if dur is not None else ''}")
+        dur_str = f"{dur:.1f}s" if dur is not None else ""
+        print(f"{mark} {sid:20s} {s.get('title', '')[:52]:52s} {dur_str}")
     if aborted:
         print(f"\nABORTED after a failure — {executed} executed, {failed} failed. "
               f"Re-run: python3 verification/pipeline/run_pipeline.py --resume "

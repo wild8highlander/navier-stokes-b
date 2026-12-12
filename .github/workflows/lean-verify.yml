@@ -14,14 +14,19 @@ on:
       - '.github/workflows/lean-verify.yml'
   workflow_dispatch: {}
 
+concurrency:
+  group: lean-verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lean-build-and-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build NsbCore (lean-action: elan + mathlib cache)
+      - name: "Build NsbCore (lean-action: elan + mathlib cache)"
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: verification/lean4
@@ -31,6 +36,7 @@ jobs:
       - name: Axiom audit (#print axioms — admissible base only)
         working-directory: verification/lean4
         run: |
+          set -o pipefail
           lake env lean Tests/AxiomAudit.lean | tee axiom_audit.log
           python3 - <<'PYEOF'
           import re, sys
@@ -52,6 +58,16 @@ jobs:
       - name: Runner (lake exe check)
         working-directory: verification/lean4
         run: lake exe check
+
+      - name: Publish the audit verdict to the job summary
+        if: always()
+        run: |
+          {
+            echo "### Lean axiom audit"
+            echo '```'
+            tail -n 20 verification/lean4/axiom_audit.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the axiom audit log
         uses: actions/upload-artifact@v4

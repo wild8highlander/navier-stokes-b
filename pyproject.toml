@@ -64,6 +64,17 @@ extend-exclude = [
     "verification/verify_ns_full.py",
     # the symbolic companion of the Lean core keeps Lean-lemma-style names
     "verification/lean4/braking_symbolic_check.py",
+    # the pipeline steps that re-derive the published constants and figures,
+    # and the Lean4 demo/check scripts, keep the same legacy derivation style
+    # (semicolon-packed derivation lines, long formulas, lemma-style names):
+    # rewriting them risks changing published numbers — same rationale
+    "verification/pipeline/steps/make_complex_plane_figure.py",
+    "verification/pipeline/steps/derive_constants.py",
+    "verification/pipeline/steps/crosscheck_numbers.py",
+    "verification/pipeline/steps/map_closure.py",
+    "verification/lean4/demos",
+    "verification/lean4/capture_cycle_check.py",
+    "verification/lean4/b_stability_lean_check.py",
 ]
 
 [tool.ruff.lint]

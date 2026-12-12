@@ -5,7 +5,9 @@ and the small verification scripts CI relies on.
 
 | Path | Purpose |
 |---|---|
-| [`workflows/ci.yml`](workflows/README.md) | lint + pytest matrix + verification smoke + sha256 manifest integrity |
+| [`workflows/ci.yml`](workflows/README.md) | 10 jobs: workflow YAML guard, ruff, docs hygiene, manifest integrity, pytest matrix, verification smoke / monolith / tree audit, lab smoke, research golden (S14+S15) |
+| [`workflows/lean-verify.yml`](workflows/README.md) | real Lean toolchain run on `verification/lean4/**` changes: lake build + axiom audit + runner |
+| [`workflows/nightly.yml`](workflows/README.md) | nightly heavy suites: L5 3D full, monolith tasks 1-22, full research series with the Julia mirror |
 | [`workflows/pages.yml`](workflows/README.md) | deploys [`site/`](../site/README.md) to GitHub Pages |
 | [`workflows/release.yml`](workflows/README.md) | on tags `v*`: regenerates the manifest, packs full/light archives, publishes a draft release with `SHA256SUMS.txt` |
 | [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE/) | bug report, feature request and verification request forms |

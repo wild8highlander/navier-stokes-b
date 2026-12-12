@@ -1,6 +1,6 @@
 {
  "schema": "b-bridge claims registry v1",
- "note": "Every claim is a number printed in README.md / README_RU.md together with the protocol it comes from, the JSON pointer inside that protocol and the tolerance. 'expected' is the value AS PRINTED in the documentation; the checker recomputes the protocol value and reports the relative deviation, so the text can never silently drift away from the data.",
+ "note": "Every claim is a number printed in README.md / README.ru.md together with the protocol it comes from, the JSON pointer inside that protocol and the tolerance. 'expected' is the value AS PRINTED in the documentation; the checker recomputes the protocol value and reports the relative deviation, so the text can never silently drift away from the data.",
  "claims": [
   {
    "id": "n1_cs_kappa1",

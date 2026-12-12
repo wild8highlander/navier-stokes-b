@@ -2,9 +2,11 @@
 
 # 🔧 `tools/` — external-reference anchors
 
+**Russian version:** [README.ru.md](README.ru.md)
+
 ### **The bridge to data this module does not produce: JHTDB comparators, offline by default**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [roadmap →](../docs/ROADMAP.md)
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [roadmap →](../docs/ROADMAP.md)
 
 [![Scripts](https://img.shields.io/badge/scripts-1-3776AB?style=flat-square&labelColor=0B0F1A)](#jhtdb_comparepy)
 [![Network](https://img.shields.io/badge/network-offline_by_default-3FB950?style=flat-square&labelColor=0B0F1A)](#jhtdb_comparepy)

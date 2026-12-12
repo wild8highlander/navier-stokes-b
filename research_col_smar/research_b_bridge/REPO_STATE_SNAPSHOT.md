@@ -71,7 +71,7 @@ files)** — the module this snapshot focuses on.
 | `docs/` | 11 | AUDIT_2026-12-12, CLAIMS.json, DERIVATIONS, ENVIRONMENT_PINNING, FAQ, GLOSSARY, NUMBERS_GUIDE(+RU), README(+RU), ROADMAP — **11 files; the README doc map lists 14** (A2 below) |
 | `engine/` | 9 | bb_core, bb_registry, bb_claims, bb_export, bb_manifest, bb_cli, selftest + 2 READMEs |
 | `tools/` | 3 | `jhtdb_compare.py` + 2 READMEs |
-| root files | 10 | `README.md`, `README_RU.md`, `Makefile`, `MANIFEST.sha256`, `CITATION.cff`, `LICENSE`, `environment.lock.txt`, `requirements.txt`, `requirements-min.txt`, `CITATION.cff` |
+| root files | 10 | `README.md`, `README.ru.md`, `Makefile`, `MANIFEST.sha256`, `CITATION.cff`, `LICENSE`, `environment.lock.txt`, `requirements.txt`, `requirements-min.txt`, `CITATION.cff` |
 
 Notably **absent** from the committed tree although referenced (see §5):
 `FIXES.md`, `docs/AUDIT_2026-12-11.md`, `docs/P5B_PLAN_96{,_RU}.md`,
@@ -165,15 +165,15 @@ the link checker over the committed checkout; `<…>`-wrapped and
 
 | Broken target | Referenced from |
 |---|---|
-| `FIXES.md` | README.md ×2, README_RU.md ×3 |
-| `docs/AUDIT_2026-12-11.md` | README.md, README_RU.md, docs/README.md, docs/README_RU.md, code/README.md, code/README_RU.md |
-| `docs/P5B_PLAN_96.md`, `docs/P5B_PLAN_96_RU.md` | README.md, README_RU.md, docs/README.md, docs/README_RU.md |
-| `docs/ADVISOR_REVIEW_RESPONSE.md`, `…_RU.md` | README.md, README_RU.md, docs/README.md, docs/README_RU.md |
-| `docs/DUPLICATES_AUDIT.md` | README.md, README_RU.md, docs/README.md, docs/README_RU.md, code/README.md, code/README_RU.md |
-| `root_integrations/` | README.md ×2 (+mermaid node), README_RU.md ×2 (+mermaid node) |
+| `FIXES.md` | README.md ×2, README.ru.md ×3 |
+| `docs/AUDIT_2026-12-11.md` | README.md, README.ru.md, docs/README.md, docs/README.ru.md, code/README.md, code/README.ru.md |
+| `docs/P5B_PLAN_96.md`, `docs/P5B_PLAN_96_RU.md` | README.md, README.ru.md, docs/README.md, docs/README.ru.md |
+| `docs/ADVISOR_REVIEW_RESPONSE.md`, `…_RU.md` | README.md, README.ru.md, docs/README.md, docs/README.ru.md |
+| `docs/DUPLICATES_AUDIT.md` | README.md, README.ru.md, docs/README.md, docs/README.ru.md, code/README.md, code/README.ru.md |
+| `root_integrations/` | README.md ×2 (+mermaid node), README.ru.md ×2 (+mermaid node) |
 | `no2/README_PUSH.md`, `no3/…`, `no4/…` | push_packages/README.md |
 | `../README.md` (package-level README missing) | push_packages/no2/python/README.md, no3/python/README.md, no4/code/python/README.md |
-| `../README_RU.md` (wrong level: assets/ has no README_RU) | assets/ru/README.md |
+| `../README.ru.md` (wrong level: assets/ has no README_RU) | assets/ru/README.md |
 
 Plus one **false-positive class** (not links): the math notation
 `B_θ[u](x)` inside `theory/02_b_theta_response.md` (EN/RU ×2 copies),

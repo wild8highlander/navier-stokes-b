@@ -13,9 +13,9 @@ bridge and the horizon — carried through the **universal b-correction protocol
 ([`papers/correction-b/`](../../../papers/correction-b/README.md)), and verified live in the browser by the
 same **41-gate battery** the parent repository runs.
 The console ships a single design-token source for the whole project, real depth instead of flat cards, publisher-grade self-hosted typography, the master law as an interactive MathML object, a quiet WebGL hero with the pinned `b`, a real 3D tower of glass triads tinted by K, plots with a crosshair and a log-axis toggle, the difference lens that makes the 0.146 % protocol shift visible, an HD vorticity field with streamlines, the chain as a live tape, sliders that know their forbidden domains, honest refusals drawn as ghosts, the gate battery as a 41-cell mosaic stamped with the result, the battery on a Web Worker, and the paper theme with print CSS, exports, a poster mode and a ⌘K palette.
-> Этот каталог документирован на двух языках: [README.md](README.md) (основной) и
-> [README.ru.md](README.ru.md) (русский перевод). Все тексты интерфейса, комментарии и докстринги кода —
-> на английском.
+> This directory is documented in two languages: [README.md](README.md) (primary) and
+> [README.ru.md](README.ru.md) (Russian translation). All interface texts, code comments and docstrings
+> are in English.
 ---
 ## The chain in one picture
 ```mermaid

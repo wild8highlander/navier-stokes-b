@@ -6,7 +6,7 @@
 
 ### **One geometric constant `b`. Two routes. Twenty-one measured studies — 15 verified, 6 findings filed. Every printed number machine-checked against the pinned protocols.**
 
-**English** · [Русский](README_RU.md) · [Web front-end](web/index.html) · [Docs]
+**English** · [Russian](README.ru.md) · [Web front-end](web/index.html) · [Docs]
 
 [![Studies](https://img.shields.io/badge/studies-21_measured_·_15_pass_·_6_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-one-studies)
 [![Gates](https://img.shields.io/badge/gates-125%2F149_pass_·_24_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
@@ -18,6 +18,8 @@
 [![Web](https://img.shields.io/badge/web-zero--dependency_static-B24BF3?style=flat-square)](web/)
 [![Animations](https://img.shields.io/badge/GIF_gallery-42_deterministic-E4572E?style=flat-square)](#-animation-gallery)
 [![License](https://img.shields.io/badge/license-IPL--RP--1.0-8A87A6?style=flat-square)](LICENSE)
+
+**Russian version:** [README.ru.md](README.ru.md)
 
 A self-contained, self-verifying theory module of the
 [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) research
@@ -82,7 +84,7 @@ constants from the geometric correction
 ```text
 research_b_bridge/
 ├── README.md                        ← you are here (EN)
-├── README_RU.md                     ← the same, in Russian
+├── README.ru.md                     ← the same, in Russian
 ├── MANIFEST.sha256                  ← SHA-256 of every file in this folder
 ├── Makefile                         ← verify · export · manifest · figures · studies · package
 ├── CITATION.cff ← how to cite the module 
@@ -115,7 +117,7 @@ research_b_bridge/
 │   ├── make_gifs.py                 ← gif1–gif12 (incl. the DNS-trajectory layer)
 │   ├── make_gifs_v2.py              ← gif13–gif20 (data-only, no DNS re-run)
 │   ├── no2/ · no3/ · no4/           ← the frozen per-study research packages
-│   └── README.md                    ← the code folder guide (EN) · [RU](code/README_RU.md)
+│   └── README.md                    ← the code folder guide (EN) · [RU](code/README.ru.md)
 │
 ├── theory/                          ← the theory documents, one per study (21 EN + 15 RU)
 │   └── ru/                          ← the Russian set
@@ -196,7 +198,7 @@ flowchart TD
     JSON -->|"make_figures.py"| FIG["assets/fig1–fig20<br/>PNG + SVG, EN + RU"]
     JSON -->|"make_gifs.py · make_gifs_v2.py"| GIF["assets/gif1–gif20<br/>deterministic animations, EN + RU"]
     JSON -->|"claims ledger"| CLAIMS["docs/CLAIMS.json<br/>every printed number,<br/>its pointer and tolerance"]
-    CLAIMS -->|"bb claims"| README["README.md / README_RU.md<br/>cannot drift from the data"]
+    CLAIMS -->|"bb claims"| README["README.md / README.ru.md<br/>cannot drift from the data"]
     BUNDLE --> WEB["web/index.html<br/>the React/Vite laboratory<br/>(no build step needed)"]
     TESTS["tests/ (pytest)"] -.->|"recompute"| ENG
     SELF["engine/selftest.py<br/>18/18"] -.->|"recompute"| JSON

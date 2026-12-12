@@ -25,4 +25,4 @@ The package files are byte-identical copies of the landed files in
 `research_col_smar/research_b_bridge/` (the duplication is intentional — the frozen copies cannot drift by
 construction, and the `make check-duplicates` target spot-checks it). Full documentation of each
 study lives in the module README:
-[`../README.md`](../README.md) (EN) · [`../README_RU.md`](../README_RU.md) (RU).
+[`../README.md`](../README.md) (EN) · [`../README.ru.md`](../README.ru.md) (RU).

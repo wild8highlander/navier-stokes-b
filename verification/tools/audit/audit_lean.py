@@ -65,7 +65,8 @@ def lakefile_roots() -> list:
 def main() -> int:
     roots = lakefile_roots()
     known = set(roots) | {"Main"}
-    files = [f"{mod}.lean" for mod in roots] + ["Main.lean", "Tests/AxiomAudit.lean", "lakefile.lean"]
+    files = ([f"{mod}.lean" for mod in roots]
+             + ["Main.lean", "Tests/AxiomAudit.lean", "lakefile.lean"])
 
     tot_thm = tot_def = 0
     problems = []

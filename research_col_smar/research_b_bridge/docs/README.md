@@ -2,9 +2,11 @@
 
 # 📚 `docs/` — the module's own documentation
 
+**Russian version:** [README.ru.md](README.ru.md)
+
 ### **14 files: guides, audits, the claims ledger, the glossary, the roadmap — the module explains itself**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [theory →] · [claims →](CLAIMS.json)
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [theory →] · [claims →](CLAIMS.json)
 
 [![Files](https://img.shields.io/badge/files-14-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-map)
 [![Claims](https://img.shields.io/badge/CLAIMS.json-90_entries-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)

@@ -57,7 +57,7 @@ def main() -> int:
         m = re.search(r"B\s*=\s*([0-9]+\.[0-9]+)", text)
         if m:
             out["measured"]["B_taylor_green"] = float(m.group(1))
-        m = re.search(r"(?:monitor|Q/\(θ_b·B\)|Q/\(th_b\*B\))[^\d]*"
+        m = re.search(r"(?:monitor|Q/\(θ_b·B\)|Q/\(th_b\*B\)|Q/\(theta_b\*B\))[^\d]*"
                       r"([0-9]+\.[0-9]+)", text)
         if m:
             out["measured"]["monitor_taylor_green"] = float(m.group(1))

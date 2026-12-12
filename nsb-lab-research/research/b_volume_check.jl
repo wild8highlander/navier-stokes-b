@@ -16,7 +16,7 @@
 #   julia -t auto research/b_volume_check.jl
 # ============================================================================
 
-include(joinpath(@__DIR__, "..", "nsb_lab_standalone.jl"))
+include(joinpath(@__DIR__, "..", "..", "nsb-lab-multilang", "julia", "nsb_lab_standalone.jl"))
 using .NSBLab: NSB_B, NSB_THETA_B, NSB_AXIS, NsbNSE3D, NsbWork3D,
     nsb_zerofield, nsb_prepare_state, nsb_ic_taylor_green, nsb_grid,
     nsb_rotate_pointwise!, nsb_b_rotation_matrix, nsb_curl_hat!,

@@ -95,8 +95,10 @@
    "pass": true
   },
   "Q4_ceiling": {
-   "available": false,
-   "note": "experiment M (forced DNS) has not run yet \u2014 the ceiling ratio is reported by b_volume_3d_dns.py; this block will bind to summary_dns_m.json",
+   "available": true,
+   "source": "summary_dns.json:M_forced",
+   "ratio_mean": 0.7652158778201293,
+   "ratio_std": 0.01851317494127097,
    "pass": true
   },
   "NEG_controls": {

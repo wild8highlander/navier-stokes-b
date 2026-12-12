@@ -16,7 +16,7 @@ SKIP_PARTS = {
     ".git", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache",
     ".mypy_cache", ".pytype", ".hypothesis", ".venv", "venv", ".idea",
     ".vscode", ".cache", "dist", "build", "target", "dist-newstyle",
-    ".lake", "output", "results",
+    ".lake", "output", "results", "artifacts",
 }
 
 

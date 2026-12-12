@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """lean_static_audit.py — the static formalization audit of verification/lean4.
 
 This is the honest, toolchain-free substitute for `lake build` inside the
@@ -30,7 +29,8 @@ REPO = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 LEAN4 = os.path.join(REPO, "verification", "lean4")
 ART = os.path.normpath(os.path.join(HERE, "..", "runstate", "artifacts"))
 
-DECL_RE = re.compile(r"^\s*(theorem|lemma|def|abbrev|instance|structure|example)\s+([^\s(:=\[{]+)", re.M)
+DECL_RE = re.compile(
+    r"^\s*(theorem|lemma|def|abbrev|instance|structure|example)\s+([^\s(:=\[{]+)", re.M)
 NS_RE = re.compile(r"^\s*namespace\s+([^\s]+)", re.M)
 END_RE = re.compile(r"^\s*end(\s|$)", re.M)
 IMPORT_RE = re.compile(r"^import\s+([^\s]+)", re.M)
@@ -120,7 +120,8 @@ def main():
                 all_decls[d["full"]] = rel
         # forbidden tokens (on comment-stripped code)
         for token in ("sorry", "admit", "native_decide", "#exit"):
-            for m in re.finditer(r"(?<![A-Za-z0-9_'.])" + re.escape(token) + r"(?![A-Za-z0-9_'])", code):
+            for m in re.finditer(
+                    r"(?<![A-Za-z0-9_'.])" + re.escape(token) + r"(?![A-Za-z0-9_'])", code):
                 line_no = code[:m.start()].count("\n") + 1
                 forbidden.append({"file": rel, "token": token, "line": line_no})
         for m in re.finditer(r"(?<![A-Za-z0-9_'.])axiom\s+[^\s]+", code):

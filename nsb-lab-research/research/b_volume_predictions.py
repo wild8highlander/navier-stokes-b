@@ -245,14 +245,18 @@ def exp_q4_ceiling(dns_path=None):
         return {"available": False,
                 "note": ("experiment M (forced DNS) has not run yet — the "
                          "ceiling ratio is reported by b_volume_3d_dns.py; "
-                         "this block will bind to summary_dns_m.json"),
+                         "this block will bind to its M_forced record"),
                 "pass": True}
     d = json.load(open(dns_path, encoding="utf-8"))
-    mean_ratio = d.get("ratio_mean")
-    std_ratio = d.get("ratio_std")
+    # experiment M lives under the M_forced key of summary_dns.json
+    # (b_volume_3d_dns.py); a standalone summary_dns_m.json binds the same way
+    m = d.get("M_forced", {})
+    mean_ratio = m.get("ratio_mean")
+    std_ratio = m.get("ratio_std")
     ok = mean_ratio is not None and 0.0 < mean_ratio < 2.5 \
-        and std_ratio is not None and std_ratio <= max(0.5, 0.6 * mean_ratio)
-    return {"available": True, "source": os.path.basename(dns_path),
+        and std_ratio is not None and std_ratio <= max(0.5, 0.6 * mean_ratio) \
+        and bool(m.get("pass", False))
+    return {"available": bool(m), "source": os.path.basename(dns_path) + ":M_forced",
             "ratio_mean": mean_ratio, "ratio_std": std_ratio,
             "pass": bool(ok)}
 
@@ -400,6 +404,10 @@ def exp_turb_bound(n=64):
 def main():
     ap = argparse.ArgumentParser(description="VQ1–VQ4 preregistered tests")
     ap.add_argument("--outdir", default="out_predictions")
+    ap.add_argument("--lang", choices=("en", "ru"), default="en",
+                    help="accepted for interface parity with "
+                         "b_volume_experiment.py; this battery's output is "
+                         "language-neutral (JSON + PASS/FAIL markers)")
     ap.add_argument("--dns-m", default=None,
                     help="path to exp_forced JSON (summary_dns_m.json)")
     args = ap.parse_args()

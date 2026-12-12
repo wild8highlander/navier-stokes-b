@@ -3,7 +3,7 @@
 > **Audience:** the module owner and any reviewer who receives the archive
 > and asks the three practical questions: *what do these numbers mean, which
 > tests must be run, and how does all of this land in the repository.*
-> **Contract:** every number printed in `README.md` / `README_RU.md` is
+> **Contract:** every number printed in `README.md` / `README.ru.md` is
 > registered in `docs/CLAIMS.json` (protocol → JSON pointer → tolerance) and
 > re-derived by `bb claims`. This guide explains what the numbers *say*, not
 > what they *are* — the values live in `data/`, and nothing here overrides
@@ -21,7 +21,7 @@ traced through all four:
 | measurement | `data/p*.json` (12 protocols) | the raw pinned values, gates, `all_pass`, `integrity.sha256_of_code` |
 | engine truth | `engine/bb_core.py` | the closed forms (master relation, two routes, universality curve) recomputed, not stored |
 | claims ledger | `docs/CLAIMS.json` (98 claims) | every README headline with its protocol, JSON pointer and tolerance |
-| documentation | `README.md`, `README_RU.md`, `theory/` | the prose that must match the ledger (drift is a bug) |
+| documentation | `README.md`, `README.ru.md`, `theory/` | the prose that must match the ledger (drift is a bug) |
 
 The trace of one number, end to end (the Lilly anchor):
 

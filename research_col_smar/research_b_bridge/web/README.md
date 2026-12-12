@@ -2,9 +2,11 @@
 
 # 🌐 `web/` — the B·Bridge Studio
 
+**Russian version:** [README.ru.md](README.ru.md)
+
 ### **The whole program in a browser: live DNS in a web worker, a volumetric 3D field, every closed form recomputed as you drag the sliders — and not a single hand-typed number**
 
-[⬆ parent README](../README.md) · **English** · [Русский](README_RU.md) · [open the lab](index.html) · [source]
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [open the lab](index.html) · [source]
 
 [![Build](https://img.shields.io/badge/build-prebuilt_Vite+React_18-B24BF3?style=flat-square&labelColor=0B0F1A)](source/)
 [![Deps](https://img.shields.io/badge/runtime-zero_dependencies-3FB950?style=flat-square&labelColor=0B0F1A)](#-quick-start)
