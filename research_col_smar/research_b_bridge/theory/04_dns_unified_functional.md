@@ -6,9 +6,11 @@
 > **Status:** executed 2026-12-10; every number below is produced by
 > `04_dns_unified_functional.py` and pinned in `p4d_dns_functional.json`
 > (core gates `all_pass = true`; SHA-256 of the sources recorded).
-> **Field:** stationary forced Leray DNS of the committed `p4_dns_les.py`
-> protocol (48³, ν = 0.0035, dt = 0.004, seed 424242, 24 snapshots × 10
-> steps after the pinned 1600-step spin-up), Re_λ = 167.6, ε = 5.70·10⁻³.
+> **Field:** forced Leray DNS of the committed `p4_dns_les.py` protocol —
+> the sampled window of a slowly decaying forced-decay state (the ROADMAP
+> R1 re-anchoring; 48³, ν = 0.0035, dt = 0.004, seed 424242, 24 snapshots
+> × 10 steps after the pinned 1600-step spin-up), Re_λ = 167.6,
+> ε = 5.70·10⁻³.
 > **Machinery:** the exact response functions of Research No. 2/3
 > (`02_b_response_experiment.py`) applied unchanged to DNS snapshots.
 

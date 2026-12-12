@@ -8396,7 +8396,7 @@ window.__BB_BUNDLE__ = {
     "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
     "inputs": {
      "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
-     "p15o_state_conditional_r.json": "2ca7e8fbbe3f6d7de7529983894bae0926fa5ca342124285f8794abe55c56124"
+     "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
     }
    }
   },
@@ -9817,10 +9817,74 @@ window.__BB_BUNDLE__ = {
    "gif": true
   },
   {
+   "file": "gif13_master_dial.gif",
+   "stem": "gif13_master_dial",
+   "caption_en": "gif13_master_dial",
+   "caption_ru": "gif13_master_dial",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif14_selection_rules.gif",
+   "stem": "gif14_selection_rules",
+   "caption_en": "gif14_selection_rules",
+   "caption_ru": "gif14_selection_rules",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif15_route_share_axis.gif",
+   "stem": "gif15_route_share_axis",
+   "caption_en": "gif15_route_share_axis",
+   "caption_ru": "gif15_route_share_axis",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif16_viscosity_ladder.gif",
+   "stem": "gif16_viscosity_ladder",
+   "caption_en": "gif16_viscosity_ladder",
+   "caption_ru": "gif16_viscosity_ladder",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif17_error_budget_bars.gif",
+   "stem": "gif17_error_budget_bars",
+   "caption_en": "gif17_error_budget_bars",
+   "caption_ru": "gif17_error_budget_bars",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif18_b_response_axis.gif",
+   "stem": "gif18_b_response_axis",
+   "caption_en": "gif18_b_response_axis",
+   "caption_ru": "gif18_b_response_axis",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif19_interval_closure.gif",
+   "stem": "gif19_interval_closure",
+   "caption_en": "gif19_interval_closure",
+   "caption_ru": "gif19_interval_closure",
+   "svg": false,
+   "gif": true
+  },
+  {
    "file": "gif1_dns_vorticity.gif",
    "stem": "gif1_dns_vorticity",
    "caption_en": "Animated: the DNS vorticity evolution along the pinned trajectory",
    "caption_ru": "Анимация: эволюция завихренности DNS вдоль закреплённой траектории",
+   "svg": false,
+   "gif": true
+  },
+  {
+   "file": "gif20_cross_method_check.gif",
+   "stem": "gif20_cross_method_check",
+   "caption_en": "gif20_cross_method_check",
+   "caption_ru": "gif20_cross_method_check",
    "svg": false,
    "gif": true
   },
@@ -9890,6 +9954,7 @@ window.__BB_BUNDLE__ = {
   }
  ],
  "figures_ru": [
+  "README.md",
   "fig10_multistream.png",
   "fig10_multistream.svg",
   "fig11_viscosity_ladder.png",
@@ -9933,7 +9998,15 @@ window.__BB_BUNDLE__ = {
   "gif10_backtransfer_duel.gif",
   "gif11_backtransfer_spectra.gif",
   "gif12_control_b_sweep.gif",
+  "gif13_master_dial.gif",
+  "gif14_selection_rules.gif",
+  "gif15_route_share_axis.gif",
+  "gif16_viscosity_ladder.gif",
+  "gif17_error_budget_bars.gif",
+  "gif18_b_response_axis.gif",
+  "gif19_interval_closure.gif",
   "gif1_dns_vorticity.gif",
+  "gif20_cross_method_check.gif",
   "gif2_b_rotation.gif",
   "gif3_filter_blur.gif",
   "gif4_universality_curve.gif",

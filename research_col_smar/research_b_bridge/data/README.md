@@ -38,10 +38,12 @@
 | `p17q_cross_method.json` | №17 cross-method check | 2026-12-11 | R1–R6 | 📋 R1/R5 pass; R2/R3/R4/R6 filed | code SHA pinned |
 | `p18r_control_b.json` | №18 control constants | 2026-12-11 | C1–C4 | ✅ `all_pass = true` | code SHA pinned |
 
-> ⚠️ Known provenance note: the pinned №18 protocol records its input
-> `p15o_state_conditional_r.json` at an older SHA-256 (the p15o file was
-> regenerated after №18 ran, during the k = 16 revision). All 50 measured
-> values reproduce bitwise. Details: [`docs/AUDIT_2026-12-12.md`](../docs/AUDIT_2026-12-12.md).
+> ✅ Resolved (2026-12-12): the №18 input-hash staleness noted by the
+> 2026-12-12 audit (A3) is closed. №18 was re-run against the current
+> p15o bytes by its producing study — all 50 measured values reproduce
+> bitwise, the fresh protocol was written by the script (never by hand),
+> and `tests/test_provenance_chain.py` now locks the provenance chain.
+> History: [`docs/AUDIT_2026-12-12.md`](../docs/AUDIT_2026-12-12.md) A3.
 
 ## 🔒 The pinning
 

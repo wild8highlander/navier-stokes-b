@@ -21,7 +21,10 @@ the ensemble confirmed the refutation (No. 7). See `docs/GLOSSARY.md`,
 Because they are pinned to code by SHA-256 and reproduce. The 2026-12-11
 audit reran the whole track: №2/№3/№4 reproduced their committed protocols
 **byte-identically**, №5 reproduced the №4 DNS ensemble **bitwise**
-(max abs diff = 0.0), and every protocol carries `all_pass` with
+(max abs diff = 0.0 — true in the environment that produced the pinned
+protocol; a different numerical environment gives machine-precision
+differences, see the reproduction question below), and every protocol
+carries `all_pass` with
 pre-registered gates. See `docs/AUDIT_2026-12-11.md` §1.3.
 
 **Q: The dynamic constant is negative on 21/24 snapshots — is the code

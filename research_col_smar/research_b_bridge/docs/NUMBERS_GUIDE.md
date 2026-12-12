@@ -20,7 +20,7 @@ traced through all four:
 |---|---|---|
 | measurement | `data/p*.json` (12 protocols) | the raw pinned values, gates, `all_pass`, `integrity.sha256_of_code` |
 | engine truth | `engine/bb_core.py` | the closed forms (master relation, two routes, universality curve) recomputed, not stored |
-| claims ledger | `docs/CLAIMS.json` (72 claims) | every README headline with its protocol, JSON pointer and tolerance |
+| claims ledger | `docs/CLAIMS.json` (90 claims) | every README headline with its protocol, JSON pointer and tolerance |
 | documentation | `README.md`, `README_RU.md`, `theory/` | the prose that must match the ledger (drift is a bug) |
 
 The trace of one number, end to end (the Lilly anchor):

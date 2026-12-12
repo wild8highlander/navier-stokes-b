@@ -255,7 +255,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 | # | Study | Headline result |
 |---|---|---|
-| **№4** | **The unified functional on P4 DNS** | One pass of `germano/kappa/m3_coefficients` over the stationary DNS ensemble (48³, Re_λ = 167.6): linear response verified to **4·10⁻⁵**; the base numerator `N_G(0) = +2.58·10⁻⁴` on **24/24 snapshots** (100 % forward); the b-shift **`b·N⁽¹⁾/N_G(0) = 1.08–1.13` — O(1)**, the coherence channel rivals the dynamic base; the κ_S shield ≤ 7·10⁻⁵; Route B `C_s^B = 0.0334–0.0347`, `C_K-implied ≈ 11.7–12.4`; no inertial range at 48³ (slope −3.35) — a quantified resolution limit, not a failure |
+| **№4** | **The unified functional on P4 DNS** | One pass of `germano/kappa/m3_coefficients` over the sampled window of the slowly decaying forced-decay state (48³, Re_λ = 167.6): linear response verified to **4·10⁻⁵**; the base numerator `N_G(0) = +2.58·10⁻⁴` on **24/24 snapshots** (100 % forward); the b-shift **`b·N⁽¹⁾/N_G(0) = 1.08–1.13` — O(1)**, the coherence channel rivals the dynamic base; the κ_S shield ≤ 7·10⁻⁵; Route B `C_s^B = 0.0334–0.0347`, `C_K-implied ≈ 11.7–12.4`; no inertial range at 48³ (slope −3.35) — a quantified resolution limit, not a failure |
 | **№5** | **Filter-width scaling of the two routes** | The designated №1 §5 / №4 §7.3 axis, measured over **10 filter configurations** (Δ/dx ∈ {1,2,3,4,6} × {sharp, Gaussian} × 24 snapshots): gate **G1 — bitwise reproduction of the №4 ensemble** (max abs diff = 0.0 in the producing environment; in another environment the same gate deviates at machine precision, 8.5·10⁻¹⁴ — the environment qualifier); κ_S(Δ) plateau [1.1385, 1.1467]; Route-B share `C_s^B/C_s,A` grows **0.125 → 0.335** with Δ (sharp), `C_K-implied` falls **4562 → 6.4** — the resolution statement becomes a directed curve; the Leonard structural zero `N_G(Δ=dx) = +5.3·10⁻⁹` |
 | **№6** | **The b-response of the dynamic procedure** | New theorem **T-6B**: the exact O(s) response of the dynamic constant `dC = (A₁D − AD₁)/D²` with explicit insertion functionals for the L and M kernels at both filter levels — verified on DNS to **1.1·10⁻⁷** (T-6A at 2Δ: 6.9·10⁻⁹); the measured shift `dC·b ≈ −10⁻⁴` exceeds the dynamic base by **×8.4–136**; even channel ≤ 0.3 %; raw `C_dyn²(0) < 0` on **21/24** snapshots — backscatter detection, reported unclamped |
 | **№7** | **Ensemble robustness (16 realizations)** | 8 gaussian + 8 coherent fresh realizations (seed 20261211): probe linearity ≤ **3·10⁻⁸ on 16/16**; forward sign **16/16**; the manufactured constant `c_s^{inj}/C_s,A = 0.208 ± 0.011`, **16/16 in the pre-registered band**; the w³-turnover `c₃ = −0.432 ± 0.030` — the №3 universality candidate **confirmed as an ensemble fact**; the even-channel scatter quantified (median 0.66, spread [0.10, 2.59], subdominance median 0.033) |
@@ -496,7 +496,7 @@ hand-drawn.
 | | |
 |---|---|
 | <img src="assets/gif1_dns_vorticity.gif" width="420"/> | <img src="assets/gif2_b_rotation.gif" width="420"/> |
-| *№4 — the 24 snapshots of the stationary ensemble, |ω| mid-plane* | *№2 — B_θ morphing a DNS snapshot with the live Germano numerator* |
+| *№4 — the 24 snapshots of the sampled slowly decaying window, |ω| mid-plane* | *№2 — B_θ morphing a DNS snapshot with the live Germano numerator* |
 | <img src="assets/gif3_filter_blur.gif" width="420"/> | <img src="assets/gif4_universality_curve.gif" width="420"/> |
 | *№5 — a Gaussian test filter widening, with the measured κ_S(Δ) trace* | *№3 — the two-route curve building point by point over the pinned sweep* |
 | <img src="assets/gif5_ensemble_buildup.gif" width="420"/> | <img src="assets/gif6_dynamic_procedure.gif" width="420"/> |
@@ -791,8 +791,11 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   research.
 * **Bitwise re-runs, verified.** The fast studies were re-executed from the
   committed tree: №10 and №15 reproduce the pinned protocols **bitwise
-  (byte-identical JSON)**, №18 reproduces all 50 measured values bitwise and
-  differs only in the recorded input hash of `p15o` — see the audit addendum
+  (byte-identical JSON)**; №18 was re-run against the current p15o
+  (2026-12-12, audit A3 closed) — all 50 measured values reproduce bitwise
+  and the recorded input hash now matches the committed file, with the
+  provenance chain test-locked (`tests/test_provenance_chain.py`) — see the
+  audit addendum
   [`docs/AUDIT_2026-12-12.md`](docs/AUDIT_2026-12-12.md).
 * **The environment qualifier (a v3 finding).** Bitwise reproduction is a
   statement about *one* numerical environment. Re-running №5's G1 gate in a

@@ -12,7 +12,7 @@
   "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
   "inputs": {
    "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
-   "p15o_state_conditional_r.json": "2ca7e8fbbe3f6d7de7529983894bae0926fa5ca342124285f8794abe55c56124"
+   "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
   }
  },
  "gates": {
@@ -82,7 +82,7 @@
   "sha256_of_code": "db852bcaf2a4acfcf3050430706654e756229578a291cd0fe69e7503b7f61b90",
   "inputs": {
    "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
-   "p15o_state_conditional_r.json": "2ca7e8fbbe3f6d7de7529983894bae0926fa5ca342124285f8794abe55c56124"
+   "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
   }
  }
 }

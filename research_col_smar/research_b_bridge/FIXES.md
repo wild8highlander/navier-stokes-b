@@ -34,7 +34,7 @@ before: 351 checked, 1 mismatched, 371 unlisted
 after : every file of the folder listed and matching
 ```
 
-## 2. The №18 input-hash staleness (documented, not hidden)
+## 2. The №18 input-hash staleness (fixed 2026-12-12)
 
 **Symptom.** Re-running №18 (`18_control_b_nulls.py`) from the committed
 tree reproduces all 50 measured values **bitwise**, but the protocol differs
@@ -52,10 +52,17 @@ pinned data — the module's convention is that protocols are rewritten only
 by their producing study, with a re-run and a new audit entry. Editing the
 hash by hand would be exactly the dishonesty the ledger exists to prevent.
 
-**Disposition.** Documented in [`docs/AUDIT_2026-12-12.md`](docs/AUDIT_2026-12-12.md)
-(auditor's addendum), noted in [`data/README.md`](data/README.md) and in the
-main READMEs. The clean fix (a fresh `bb`-style №18 run against the current
-p15o) is queued for the next study re-run window.
+**Disposition — CLOSED (2026-12-12).** The clean fix was executed exactly
+as the convention demands: №18 was re-run against the current p15o bytes by
+its producing study (`18_control_b_nulls.py`, deterministic, no DNS). All
+50 measured values reproduce bitwise, all four gates C1–C4 pass, and the
+only change in the fresh protocol is the recorded input hash of `p15o`
+(`2ca7e8fb…` → `a48ce481…`) — written by the script, never by hand. The
+fresh protocol replaced both copies (`code/`, `data/`), the web bundle and
+`MANIFEST.sha256` were rebuilt (`bb verify`: 90/90 claims, 0 mismatches),
+and the chain is now test-locked: `tests/test_provenance_chain.py` asserts
+that every recorded input hash of every pinned protocol equals the hash of
+the committed file it names. Resolution entry: [`docs/AUDIT_2026-12-12.md`](docs/AUDIT_2026-12-12.md) A3.
 
 ## 3. Documentation drift on the web layer (fixed)
 
@@ -150,13 +157,18 @@ studies rerun (fast): №10 bitwise identical · №15 bitwise identical ·
 (gif13–gif20, EN+RU) по исследованиям, у которых их не было, и комплект
 брендинга (лого, аватар, баннер, соцкарта, hero-анимации).
 
-**Что задокументировано, но сознательно не тронуто:** устаревший входной
-хэш `p15o` в закреплённом протоколе №18 (все числа воспроизводятся побитово;
-правка пиннед-JSON руками запрещена конвенцией модуля — нужно перезапуск
-№18, это очередь следующего окна перезапусков) и 39 lint-замечаний
+**Что задокументировано, но сознательно не тронуто:** 39 lint-замечаний
 (неиспользуемые переменные/импорты в файлах, побайтово запиненных
 протоколами; правка сломала бы цепь честности ради нулевого
 функционального выигрыша).
+
+**Закрыто 2026-12-12 (раньше было в списке «не тронуто»):** устаревший
+входной хэш `p15o` в закреплённом протоколе №18 — №18 переисполнен против
+актуального p15o производящим скриптом, все 50 измеренных значений
+совпали побитово, ворота C1–C4 зелёные, протокол переписан перезапуском
+(руками — никогда); цепь происхождения закрыта регрессионным тестом
+`tests/test_provenance_chain.py`. Подробнее: §2 выше и аддендум аудита
+(`docs/AUDIT_2026-12-12.md`, A3).
 
 **Итоговое состояние:** pytest 16/16, самотест движка 18/18, утверждения
 90/90, быстрые исследования №10/№15 воспроизводятся побитово, №18 — побитово
