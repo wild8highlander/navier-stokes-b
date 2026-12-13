@@ -476,7 +476,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Overview** | the master relation, KPI cards, the 18-step dramaturgy, the two-route table, the claims registry with live re-derivation |
 | **3D laboratory** | a real DNS in a web worker (12/16/24/32³ grids), volumetric raycast field, particle advection, three orthogonal slices, live spectrum, a-priori `C_s / N_G / κ_S` table |
 | **Studies** | interactive panels for the master relation, spectra, κ_S Monte-Carlo, the Δ-axis, B_θ response, universality, the dynamic procedure, the viscosity ladder, the error budget, streams & interval closure |
-| **Protocols** | all 19 studies with their gates and numbers straight from the pinned JSONs |
+| **Protocols** | all 21 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
 | **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 125 claims |
@@ -649,6 +649,7 @@ Real numbers, counted on the committed tree (not aspirational):
 |---|---|---|
 | 🐍 Study code (`code/*.py`) | **27 files · 13,995 LOC** | 21 studies + pinned engine copies + 3 figure/GIF layers |
 | ⚙️ Engine (`engine/*.py`) | **7 modules · 1,963 LOC** | core, registry, claims, export, manifest, CLI, selftest |
+| 🧮 Lean 4 core (`verification/lean4`) | **352 theorems · 15 modules · 6,855 lines** | kernel-checked against Mathlib; 0 `sorry`, 0 `admit`, 0 project axioms |
 | 🧪 Tests (`tests/`) | **8 test files (+conftest) · 17 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
 | 📜 Theory (`theory/`) | **38 documents** | 21 EN + 15 RU study docs, 3,843 lines (EN incl. README) |
 | 📋 Pinned protocols (`data/`) | **22 JSON** | 21 studies + 1 environment-rerun audit |

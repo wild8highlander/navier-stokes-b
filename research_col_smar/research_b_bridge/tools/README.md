@@ -57,7 +57,7 @@ python3 tools/build_release.py            # all steps, in order
 python3 tools/build_release.py --only latex
 ```
 
-Order: `verify → docx → pptx → polish_docx → polish_pptx → latex → tectonic → upgrade_docx → upgrade_pptx → pdf → scrub → verify_final`. The LaTeX pass reads the docx masters *before* the math-typography upgrade, because `gen_release_latex.py` expects the underscore notation.
+Order: `verify → docx → pptx → edit_content → polish_docx → polish_pptx → latex → tectonic → upgrade_docx → upgrade_pptx → pdf → scrub → verify_final`. The LaTeX pass reads the docx masters *before* the math-typography upgrade, because `gen_release_latex.py` expects the underscore notation.
 Requirements: `python-docx`, `python-pptx`, `pikepdf`, LibreOffice (`soffice`), `tectonic` for the four LaTeX PDFs.
 
 ### Pipeline scripts

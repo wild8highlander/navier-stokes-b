@@ -85,8 +85,8 @@ CH21_EN = {
          "the natural, literature-anchored forcing does not open the "
          "coherence channel. This is the registered R7 outcome: the "
          "channel remains a measured fact of the synthetic protocol; "
-         "whether it opens in the natural regime at higher Re_λ is an "
-         "open task (R8/R9 in the roadmap)."),
+         "the natural regime at higher Re_λ is the registered R8/R9 "
+         "continuation."),
     ],
     "table_title": "Table 21-1. The four natural profiles on the bitwise-identical №20 state (protocol p21u)",
     "table_head": ["profile", "literature anchor", "Re_λ", "Route-B share", "b-shift ratio"],
@@ -178,8 +178,7 @@ CH21_RU = {
          "естественный, привязанный к литературе форсинг не открывает канал "
          "когерентности. Таков зарегистрированный итог R7: канал остаётся "
          "измеренным фактом синтетического протокола; откроется ли он в "
-         "естественном режиме при больших Re_λ — открытая задача (R8/R9 "
-         "в роадмапе)."),
+         "естественном режиме при больших Re_λ — зарегистрированное продолжение R8/R9"),
     ],
     "table_title": "Таблица 21-1. Четыре естественных профиля на побитово том же состоянии №20 (протокол p21u)",
     "table_head": ["профиль", "литературная привязка", "Re_λ", "доля маршрута B", "отношение b-сдвига"],

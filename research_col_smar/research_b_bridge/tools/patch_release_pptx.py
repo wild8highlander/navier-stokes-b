@@ -161,8 +161,18 @@ def move_slide(prs, from_idx, to_idx):
     xml_slides.insert(to_idx, slides[from_idx])
 
 
+def _deck_has_r7_slides(prs):
+    txt = "\n".join(
+        sh.text_frame.text
+        for sl in prs.slides for sh in sl.shapes if sh.has_text_frame)
+    return ("R7 · STAGE 2 · No.20" in txt) or ("R7 · ЭТАП 2 · №20" in txt)
+
+
 for path, s20, s21 in ((EN, SLIDE_20_EN, SLIDE_21_EN), (RU, SLIDE_20_RU, SLIDE_21_RU)):
     prs = Presentation(path)
+    if _deck_has_r7_slides(prs):
+        print(f"{path.split('/')[-1]}: R7 stage slides already present — skipped")
+        continue
     n = len(prs.slides)
     # proto: S16 (index 15) — the NOT PROVED slide: text-only, no picture
     proto = 15

@@ -50,7 +50,7 @@ python tools/jhtdb_compare.py
 
 ## `build_release.py` — конвейер сборки бандла одной командой (v4.2+)
 
-Порядок шагов: Порядок: `verify → docx → pptx → polish_docx → polish_pptx → latex → tectonic → upgrade_docx → upgrade_pptx → pdf → scrub → verify_final`. Шаг LaTeX читает docx-оригиналы *до* математического апгрейда: `gen_release_latex.py` ожидает нотацию с подчёркиваниями.
+Порядок шагов: `verify → docx → pptx → edit_content → polish_docx → polish_pptx → latex → tectonic → upgrade_docx → upgrade_pptx → pdf → scrub → verify_final`. Шаг `edit_content` (v5) — идемпотентный контент-проход: счётчики → 21 исследование, главы 15/16 удалены, главы перенумерованы, оглавление собрано заново, слайды R7 пересобраны, добавлены Lean 4-предложение и плитка. Шаг LaTeX читает docx-оригиналы до математического апгрейда; `gen_release_latex.py` восстанавливает над/подстрочную нотацию из форматирования раннов.
 Зависимости: `python-docx`, `python-pptx`, `pikepdf`, LibreOffice (`soffice`), `tectonic` для четырёх LaTeX-PDF.
 
 ### Скрипты конвейера

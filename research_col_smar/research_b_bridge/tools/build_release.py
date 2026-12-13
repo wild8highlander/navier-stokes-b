@@ -3,24 +3,28 @@
 """tools/build_release.py — regenerate the whole b_bridge_release bundle
 from the live data, in one command.
 
-Steps (v4 order; the LaTeX pass reads the docx BEFORE the math-typography
+Steps (v5 order; the LaTeX pass reads the docx BEFORE the math-typography
 upgrade, because gen_release_latex.py expects the underscore notation):
 
   1. verify        — bb_cli.py verify (claims/gates/manifest) — must print OK
   2. docx          — chapters No.20/No.21 + v4.2 stats into the monograph
                      docx (idempotent: skips if "Chapter 20" is present)
   3. pptx          — the two new slides + colophon into the pptx decks
-  4. polish_docx   — editorial/metadata polish of the docx (v3, idempotent)
-  5. polish_pptx   — deck metadata scrub (v3, idempotent)
-  6. latex         — regenerate latex/*.tex from the docx/pptx masters
-  7. tectonic      — compile the four LaTeX PDFs (XeLaTeX engine)
-  8. upgrade_docx  — v4 visual upgrade: one-page cover, real sub/superscript
+  4. edit_content  — v5 content pass: counts -> 21 studies, chapters 15/16
+                     (not-proved / roadmap) removed, chapters renumbered,
+                     TOC populated, decks rebuilt (three R7 stage slides),
+                     Lean 4 sentence + tile (idempotent)
+  5. polish_docx   — editorial/metadata polish of the docx (v3, idempotent)
+  6. polish_pptx   — deck metadata scrub (v3, idempotent)
+  7. latex         — regenerate latex/*.tex from the docx/pptx masters
+  8. tectonic      — compile the four LaTeX PDFs (XeLaTeX engine)
+  9. upgrade_docx  — v4 visual upgrade: one-page cover, real sub/superscript
                      math, version-stamp sweep, booktabs tables, claim-box
                      accent bars, chapter hairlines (idempotent)
-  9. upgrade_pptx  — version-stamp sweep on the decks (idempotent)
- 10. pdf           — soffice convert docx/pptx -> pdf
- 11. scrub         — neutral PDF metadata on every PDF of the bundle
- 12. verify_final  — rebuild the manifest and verify again (all artifacts)
+ 10. upgrade_pptx  — version-stamp sweep on the decks (idempotent)
+ 11. pdf           — soffice convert docx/pptx -> pdf
+ 12. scrub         — neutral PDF metadata on every PDF of the bundle
+ 13. verify_final  — rebuild the manifest and verify again (all artifacts)
 
     python3 tools/build_release.py            # all steps
     python3 tools/build_release.py --only pdf
@@ -76,6 +80,9 @@ def step_docx():
 def step_pptx():
     sh(["python3", _locate("patch_release_pptx.py")])
 
+def step_edit_content():
+    sh(["python3", _locate("edit_release_content.py")])
+
 def step_polish_docx():
     sh(["python3", _locate("polish_release_docx.py")])
 
@@ -115,6 +122,7 @@ STEPS = {
     "verify": step_verify,
     "docx": step_docx,
     "pptx": step_pptx,
+    "edit_content": step_edit_content,
     "polish_docx": step_polish_docx,
     "polish_pptx": step_polish_pptx,
     "latex": step_latex,
@@ -125,7 +133,8 @@ STEPS = {
     "scrub": step_scrub,
     "verify_final": step_verify_final,
 }
-ORDER = ["verify", "docx", "pptx", "polish_docx", "polish_pptx", "latex",
+ORDER = ["verify", "docx", "pptx", "edit_content", "polish_docx",
+         "polish_pptx", "latex",
          "tectonic", "upgrade_docx", "upgrade_pptx", "pdf", "scrub",
          "verify_final"]
 

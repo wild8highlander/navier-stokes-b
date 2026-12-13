@@ -289,6 +289,9 @@ RULES = [
     (R(r"√"), r"\ensuremath{\sqrt{}}"),
     # --- standalone greek ---------------------------------------------------
     (R("[" + "".join(GREEK) + "]"), _greek_ensure),
+    # --- v5: generic braced superscript from run reconstruction ----------
+    (R(r"(?<!\$)([A-Za-z](?:\\_[0-9A-Za-z]{1,3})?)\^\{([^{}$\\]{1,12})\}(?!\$)"),
+     lambda m: "$" + m.group(1).replace("\\_", "_") + "^{" + m.group(2) + "}$"),
 ]
 
 
@@ -470,6 +473,51 @@ def fmt_table(rows, lang):
     return "\n".join(out)
 
 
+# --- notation reconstruction (v5) -------------------------------------
+# The math-typography upgrade (upgrade_release_docx.py) rewrites the
+# legacy notation (N_G(0), 10^-4) into real super/subscript runs; the
+# LaTeX pass may run on an already-upgraded master. Reconstruct the
+# legacy notation from the run formatting before the rule battery.
+_SUPMAP = str.maketrans("0123456789+-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207a\u207b")
+_SUBMAP = str.maketrans("0123456789", "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089")
+
+
+def _sup_emit(t):
+    if "/" in t:                       # 3/2, 3/4, -5/3 -> braced form
+        return "^{" + t + "}"
+    if all(ch in "0123456789+-" for ch in t):
+        return t.translate(_SUPMAP)    # 2 -> unicode superscript
+    return "^{" + t + "}"              # letters (inj, ...) -> generic rule
+
+
+def para_notation(p):
+    """Flatten paragraph runs, restoring legacy super/subscript notation."""
+    parts = []
+    for r in p.runs:
+        t = r.text
+        if not t:
+            continue
+        try:
+            is_sup = bool(r.font.superscript)
+            is_sub = bool(r.font.subscript)
+        except Exception:
+            is_sup = is_sub = False
+        if is_sup:
+            parts.append(_sup_emit(t))
+        elif is_sub:
+            if all(ch in "0123456789" for ch in t):
+                parts.append(t.translate(_SUBMAP))
+            else:
+                parts.append("_" + t)
+        else:
+            parts.append(t)
+    return "".join(parts)
+
+
+def cell_notation(c):
+    return "\n".join(para_notation(p) for p in c.paragraphs)
+
+
 def docx_to_tex(docx_path, lang):
     """docx body -> (body_tex, abstract). Editorial pass applied."""
     from docx import Document
@@ -482,7 +530,7 @@ def docx_to_tex(docx_path, lang):
     for el in doc.element.body:
         if el.tag == qn("w:p") and el in par_map:
             p = par_map[el]
-            st, t = p.style.name, pre_clean(p.text.strip())
+            st, t = p.style.name, pre_clean(para_notation(p).strip())
             if not t:
                 continue
             if st.startswith("toc"):
@@ -504,6 +552,9 @@ def docx_to_tex(docx_path, lang):
                     abstract.append(("p", t))
                     continue
             if t in ("Table of Contents", "Оглавление"):
+                body.append("\\section*{" +
+                            ("Contents" if lang == "EN" else "Оглавление") +
+                            "}\n")
                 continue
             if st.split(" ")[0] in ("Heading", "Заголовок") and st.endswith("1"):
                 m = re.match(r"(?:Chapter|Глава)\s+(\d+)\.\s*(.+)", t)
@@ -538,7 +589,7 @@ def docx_to_tex(docx_path, lang):
                 body.append(texify(t, lang) + "\n\n")
         elif el.tag == qn("w:tbl") and el in tbl_map:
             tbl = tbl_map[el]
-            rows = [[pre_clean(c.text.strip()) for c in row.cells] for row in tbl.rows]
+            rows = [[pre_clean(cell_notation(c).strip()) for c in row.cells] for row in tbl.rows]
             if not rows or not any("".join(r) for r in rows):
                 continue
             ncol = max(len(r) for r in rows)
@@ -706,6 +757,8 @@ def post_math(s: str) -> str:
                lambda m: r"$\sqrt{" + m.group(1) + "}$", s)
     # break opportunities inside long identifiers (space = cs terminator)
     s = s.replace("\\_", "\\_\\allowbreak ")
+    # v5: any caret left in text mode prints literally, never as math
+    s = s.replace("^", r"\textasciicircum{}")
     # restore math segments
     s = re.sub(r"\x00(\d+)\x00",
                lambda m: "$" + spans[int(m.group(1))] + "$", s)

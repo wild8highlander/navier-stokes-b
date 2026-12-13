@@ -143,9 +143,13 @@ for label, path in FILES.items():
     stats = STATS_RU if lang == "RU" else STATS_EN
     bib = BIB_NEW_RU if lang == "RU" else BIB_NEW_EN
 
-    # 1) insert chapters right BEFORE the Appendix A heading (idempotent)
-    has20 = any(p.text.strip().startswith(("Chapter 20", "Глава 20")) for p in doc.paragraphs)
-    has21 = any(p.text.strip().startswith(("Chapter 21", "Глава 21")) for p in doc.paragraphs)
+    # 1) insert chapters right BEFORE the Appendix A heading (idempotent;
+    #    detected by the stable stage wording, not the chapter number —
+    #    edit_release_content.py renumbers the chapters afterwards)
+    def _has_stage(*needles):
+        return any(any(nd in p.text for nd in needles) for p in doc.paragraphs)
+    has20 = _has_stage("R7, stage 2", "R7, этап 2")
+    has21 = _has_stage("R7, stage 3", "R7, этап 3")
     if not has20:
         i_appA = find_para(doc, "Appendix A." if lang == "EN" else "Приложение A", "Heading 1")
         insert_chapter_before(doc, i_appA, ch20)
