@@ -13,8 +13,11 @@ import re
 from pptx import Presentation
 from pptx.util import Inches, Pt
 
-EN = "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/presentation_EN/B-BRIDGE_presentation_EN.pptx"
-RU = "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/presentation_RU/B-BRIDGE_presentation_RU.pptx"
+from pathlib import Path
+
+_REL = Path(__file__).resolve().parent.parent / "b_bridge_release"
+EN = str(_REL / "presentation_EN" / "B-BRIDGE_presentation_EN.pptx")
+RU = str(_REL / "presentation_RU" / "B-BRIDGE_presentation_RU.pptx")
 
 # ------------------------------------------------------------------ EN slides
 SLIDE_20_EN = {

@@ -3,24 +3,27 @@
 """tools/build_release.py — regenerate the whole b_bridge_release bundle
 from the live data, in one command.
 
-Steps (mirrors what the v4.2 upgrade of 2026-12-13 did, now codified):
+Steps (v4 order; the LaTeX pass reads the docx BEFORE the math-typography
+upgrade, because gen_release_latex.py expects the underscore notation):
 
-  1. verify       — bb_cli.py verify (claims/gates/manifest) — must print OK
-  2. patch        — chapters No.20/No.21 + v4.2 stats into the monograph docx
-                    (idempotent: skips if "Chapter 20" already present)
-  3. slides       — the two new slides + colophon v4.2 into the pptx decks
-  4. polish_docx  — editorial/metadata polish of the docx (v3, idempotent)
-  5. polish_pptx  — deck metadata scrub (v3, idempotent)
-  6. pdf          — soffice convert docx/pptx -> pdf
-  7. scrub        — neutral PDF metadata on every PDF of the bundle
-  8. latex        — regenerate latex/*.tex from the docx/pptx (tectonic-ready)
-                    then build the four LaTeX PDFs (optional, --pdf skips)
-
-The heavy lifting lives in the same scripts that produced v4.2; they are
-versioned alongside the module so the bundle is reproducible:
+  1. verify        — bb_cli.py verify (claims/gates/manifest) — must print OK
+  2. docx          — chapters No.20/No.21 + v4.2 stats into the monograph
+                     docx (idempotent: skips if "Chapter 20" is present)
+  3. pptx          — the two new slides + colophon into the pptx decks
+  4. polish_docx   — editorial/metadata polish of the docx (v3, idempotent)
+  5. polish_pptx   — deck metadata scrub (v3, idempotent)
+  6. latex         — regenerate latex/*.tex from the docx/pptx masters
+  7. tectonic      — compile the four LaTeX PDFs (XeLaTeX engine)
+  8. upgrade_docx  — v4 visual upgrade: one-page cover, real sub/superscript
+                     math, version-stamp sweep, booktabs tables, claim-box
+                     accent bars, chapter hairlines (idempotent)
+  9. upgrade_pptx  — version-stamp sweep on the decks (idempotent)
+ 10. pdf           — soffice convert docx/pptx -> pdf
+ 11. scrub         — neutral PDF metadata on every PDF of the bundle
+ 12. verify_final  — rebuild the manifest and verify again (all artifacts)
 
     python3 tools/build_release.py            # all steps
-    python3 tools/build_release.py --only latex
+    python3 tools/build_release.py --only pdf
 
 Requirements: python-docx, python-pptx, pikepdf, LibreOffice (soffice);
 tectonic for the LaTeX PDFs.
@@ -33,20 +36,29 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent          # .../research_b_bridge/tools
 ROOT = HERE.parent                              # .../research_b_bridge
 REL = ROOT / "b_bridge_release"
+LATEX = REL / "latex"
 GEN = Path("/home/z/my-project/scripts")        # fallback: search ./tools/gen
+
 
 def sh(cmd, **kw):
     print("+", " ".join(str(c) for c in cmd))
     return subprocess.run([str(c) for c in cmd], check=True, **kw)
 
-def step_verify():
-    sh(["python3", ROOT / "engine" / "bb_cli.py", "verify"])
-    # the manifest is rebuilt by 'make manifest' when files change; keep in sync
+
+def _run_verify():
+    # informative pass: artifacts may legitimately differ from the manifest
+    r = subprocess.run(
+        ["python3", str(ROOT / "engine" / "bb_cli.py"), "verify"],
+        capture_output=True, text=True)
+    print(r.stdout[-1200:])
+    # rebuild the manifest from the current tree, then hard-require OK
     sh(["python3", ROOT / "engine" / "bb_cli.py", "manifest", "--build"])
     r = subprocess.run(["python3", str(ROOT / "engine" / "bb_cli.py"), "verify"],
                        capture_output=True, text=True)
     if "VERIFY: OK" not in r.stdout:
         sys.exit("verify failed after manifest rebuild:\n" + r.stdout[-2000:])
+    print("VERIFY: OK")
+
 
 def _locate(name):
     for c in (HERE / name, GEN / name):
@@ -54,45 +66,69 @@ def _locate(name):
             return c
     sys.exit(f"generator {name} not found (looked in tools/ and {GEN})")
 
-def step_patch_docx():
-    # the docx patcher is idempotent by design (chapter insert checks heading)
+
+def step_verify():
+    _run_verify()
+
+def step_docx():
     sh(["python3", _locate("patch_release_docx.py")])
 
-def step_patch_pptx():
+def step_pptx():
     sh(["python3", _locate("patch_release_pptx.py")])
 
 def step_polish_docx():
-    # editorial/metadata polish: claim-box title bars, table autofit+zebra,
-    # running-head v4.2, body indents, artifact drop (idempotent)
     sh(["python3", _locate("polish_release_docx.py")])
 
 def step_polish_pptx():
     sh(["python3", _locate("polish_release_pptx.py")])
 
-def step_pdf():
-    for sub in ("monograph_EN", "monograph_RU", "presentation_EN", "presentation_RU"):
-        for f in sorted((REL / sub).glob("*.docx")) + sorted((REL / sub).glob("*.pptx")):
-            sh(["soffice", "--headless", "--convert-to", "pdf", "--outdir", REL / sub, f])
-
-def step_scrub():
-    # neutral DocInfo/XMP on every PDF (soffice and tectonic alike)
-    sh(["python3", _locate("scrub_pdf_metadata.py")])
-
 def step_latex():
     sh(["python3", _locate("gen_release_latex.py")])
 
+def step_tectonic():
+    for f in ("monograph_en.tex", "monograph_ru.tex",
+              "slides_en.tex", "slides_ru.tex"):
+        sh(["tectonic", f], cwd=LATEX)
+
+def step_upgrade_docx():
+    sh(["python3", _locate("upgrade_release_docx.py")])
+
+def step_upgrade_pptx():
+    sh(["python3", _locate("upgrade_release_pptx.py")])
+
+def step_pdf():
+    for sub in ("monograph_EN", "monograph_RU",
+                "presentation_EN", "presentation_RU"):
+        for f in sorted((REL / sub).glob("*.docx")) + \
+                sorted((REL / sub).glob("*.pptx")):
+            sh(["soffice", "--headless", "--convert-to", "pdf",
+                "--outdir", REL / sub, f])
+
+def step_scrub():
+    sh(["python3", _locate("scrub_pdf_metadata.py")])
+
+def step_verify_final():
+    _run_verify()
+
+
 STEPS = {
     "verify": step_verify,
-    "docx": step_patch_docx,
-    "pptx": step_patch_pptx,
+    "docx": step_docx,
+    "pptx": step_pptx,
     "polish_docx": step_polish_docx,
     "polish_pptx": step_polish_pptx,
+    "latex": step_latex,
+    "tectonic": step_tectonic,
+    "upgrade_docx": step_upgrade_docx,
+    "upgrade_pptx": step_upgrade_pptx,
     "pdf": step_pdf,
     "scrub": step_scrub,
-    "latex": step_latex,
+    "verify_final": step_verify_final,
 }
-ORDER = ["verify", "docx", "pptx", "polish_docx", "polish_pptx", "pdf",
-         "scrub", "latex"]
+ORDER = ["verify", "docx", "pptx", "polish_docx", "polish_pptx", "latex",
+         "tectonic", "upgrade_docx", "upgrade_pptx", "pdf", "scrub",
+         "verify_final"]
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -103,6 +139,7 @@ def main():
         print(f"== step: {name}")
         STEPS[name]()
     print("bundle rebuilt under", REL)
+
 
 if __name__ == "__main__":
     main()

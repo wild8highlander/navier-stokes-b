@@ -61,7 +61,7 @@
 {\large\itshape Монография по материалам исследовательского модуля research\_b\_bridge}\\[9mm]
 {\normalsize\scshape wild8highlander}\\[1.5mm]
 {\footnotesize research\_col\_smar / research\_b\_bridge}\\[2mm]
-{\footnotesize\color{BBGray}v4.2 · 2026-12-13 · R7 завершён (№19--№21)}
+{\footnotesize\color{BBGray}2026-12-13 · R7 завершён (№19--№21)}
 \vfill
 {\scriptsize\color{BBGray}%
 Repository: {\color{BBDeep}\href{https://github.com/wild8highlander/navier-stokes-b}{github.com/wild8highlander/navier-stokes-b}}%
@@ -535,15 +535,122 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 {\large Порядок закреплён: R7 высвобождает всё остальное}\par\medskip
 \medskip
 \end{frame}
+\begin{frame}[t,allowframebreaks]{R7 · ЭТАП 2 · №20}
+{\large Перекалибровка по Re: монотонно, но не первого порядка}\par\medskip
+\medskip
+\begin{itemize}
+  \item Пятиточечная кривая P \ensuremath{\mapsto} $Re_\lambda$ на том же солвере: 31.64 → 402.3, 10 → 787.6, 3.33 → 289.4, 1.11 → 253.9, 0.37 → 209.3
+  \item Заморозка правилом ближайшей точки у зарегистрированной цели $Re_\lambda$ = 165: P\_\allowbreak STAR = 0.37 (лог–лог невязка 0.188 зафиксирована против 0.10)
+  \item W-блок в замороженной точке: доля маршрута B 0.1207 — внутри W5 [0.10, 0.30]
+  \item Зафиксировано с диагнозом: C2 ($Re_\lambda$ 209.34 > [150,180]), W4 (наклон −9.62), W4b ($C_K$ 0.111), C3 ($P_{\mathrm{in}}/\varepsilon = -0.174$)
+  \item Побитовая детерминированность: повтор 60 шагов воспроизводит состояние с нулевой разницей (D1)
+\end{itemize}
+\medskip
+{\large база всегда положительна}\par\medskip
+\medskip
+{\large колмогоровский участок}\par\medskip
+\medskip
+{\large b выделена данными}\par\medskip
+\medskip
+{\large ЗАФИКСИРОВАНО, НЕ ПОДПРАВЛЕНО — отображение монотонно; правило первого порядка не закрывает зарегистрированные полосы}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large принимается как вход}\par\medskip
+\medskip
+{\large 1 из 16 дро переходный бекскаттер}\par\medskip
+\medskip
+{\large не воспроизводится, протокол затухает}\par\medskip
+\medskip
+{\large совместимость r(b) = 1.29, но 14.6 \% подходят не хуже}\par\medskip
+\medskip
+{\large R7}\par\medskip
+\medskip
+{\large R8}\par\medskip
+\medskip
+{\large R9}\par\medskip
+\medskip
+{\large «форсируемо-стационарный протокол»}\par\medskip
+\medskip
+{\large «кампания 30–50 потоков»}\par\medskip
+\medskip
+{\large «внешний якорь JHTDB»}\par\medskip
+\medskip
+{\large исполнен 12.12.2026 (№19): P\_\allowbreak INJECT = 31.64 заморожено, D1 побитово, W5 в полосе 24/24, форвард 24/24; подшит баланс первого порядка ($Re_\lambda$ 313→379) — этап 2: калибровка по $Re_\lambda$; в плане: баланс бюджета, калибровка PINJECT, потом заморозка; открывает W4 на $96^{3}$ и сравнение величин решателей}\par\medskip
+\medskip
+{\large полуширина $6.5 \cdot 10^{-5}$ → $3.5 \cdot 10^{-5}$; сужение перцентиля b}\par\medskip
+\medskip
+{\large независимая выборка другого кода и сетки}\par\medskip
+\medskip
+{\large Порядок закреплён: R7 высвобождает всё остальное}\par\medskip
+\medskip
+\end{frame}
+\begin{frame}[t,allowframebreaks]{R7 · ЭТАП 3 · №21}
+{\large Естественный форсинг: канал не открывается при $Re_\lambda$ $\approx$ 209}\par\medskip
+\medskip
+\begin{itemize}
+  \item Четыре привязанных к литературе профиля на побитово том же состоянии №20 (T\_\allowbreak LO = 21.83): солнце (Kopp \& Lean 2011), прилив M2 (Munk \& Wunsch 1998), порывы ветра ОУ (Garratt 1977; Wieringa 1977), испарительные всплески (Yu 2007; Wang 2002)
+  \item Амплитуды привязаны к литературе, не подстраиваются; среднее m = 1 по построению (N2); базовое состояние побитово от №20 (N0)
+  \item Состояние устойчиво на всех профилях: $Re_\lambda$ 202–224 (N6); механизм работает — ветер $\mathrm{std}(m) = 0.397$ (N7a), диссипация следует форсингу (N7b)
+  \item Но канал когерентности не открывается: доля маршрута B 0.028–0.035 против полосы [0.10, 0.30] — N4 зафиксировано на каждом профиле с полной записью
+\end{itemize}
+\medskip
+{\large база всегда положительна}\par\medskip
+\medskip
+{\large колмогоровский участок}\par\medskip
+\medskip
+{\large b выделена данными}\par\medskip
+\medskip
+{\large ИТОГ R7 ЗАРЕГИСТРИРОВАН — измеренный факт синтетического протокола; естественный режим при больших $Re_\lambda$ остаётся открытым (R8/R9)}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large ↓}\par\medskip
+\medskip
+{\large принимается как вход}\par\medskip
+\medskip
+{\large 1 из 16 дро переходный бекскаттер}\par\medskip
+\medskip
+{\large не воспроизводится, протокол затухает}\par\medskip
+\medskip
+{\large совместимость r(b) = 1.29, но 14.6 \% подходят не хуже}\par\medskip
+\medskip
+{\large R7}\par\medskip
+\medskip
+{\large R8}\par\medskip
+\medskip
+{\large R9}\par\medskip
+\medskip
+{\large «форсируемо-стационарный протокол»}\par\medskip
+\medskip
+{\large «кампания 30–50 потоков»}\par\medskip
+\medskip
+{\large «внешний якорь JHTDB»}\par\medskip
+\medskip
+{\large исполнен 12.12.2026 (№19): P\_\allowbreak INJECT = 31.64 заморожено, D1 побитово, W5 в полосе 24/24, форвард 24/24; подшит баланс первого порядка ($Re_\lambda$ 313→379) — этап 2: калибровка по $Re_\lambda$; в плане: баланс бюджета, калибровка PINJECT, потом заморозка; открывает W4 на $96^{3}$ и сравнение величин решателей}\par\medskip
+\medskip
+{\large полуширина $6.5 \cdot 10^{-5}$ → $3.5 \cdot 10^{-5}$; сужение перцентиля b}\par\medskip
+\medskip
+{\large независимая выборка другого кода и сетки}\par\medskip
+\medskip
+{\large Порядок закреплён: R7 высвобождает всё остальное}\par\medskip
+\medskip
+\end{frame}
 \begin{frame}[t,allowframebreaks]{ВОСПРОИЗВОДИМОСТЬ}
 {\large 125/125}\par\medskip
 \medskip
 {\large утверждения реестра пересчитаны движком}\par\medskip
 \medskip
-\begin{center}\includegraphics[width=0.86\linewidth,height=0.44\textheight,keepaspectratio]{figslides/slide19_13.jpg}\end{center}
+\begin{center}\includegraphics[width=0.86\linewidth,height=0.44\textheight,keepaspectratio]{figslides/slide21_13.jpg}\end{center}
 {\large 125/149}\par\medskip
 \medskip
-{\large гейты, 24 (v4.2) отклонений зарегистрированы с диагнозами}\par\medskip
+{\large гейты, 24 отклонений зарегистрированы с диагнозами}\par\medskip
 \medskip
 {\large 845 файлов}\par\medskip
 \medskip
@@ -565,13 +672,13 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 \medskip
 {\large Цепочка происхождения: решётка с янтарной нитью}\par\medskip
 \medskip
-{\large research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge · v4.2 · 2026-12-13 · R7 complete}\par\medskip
+{\large research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge · 2026-12-13 · R7 complete}\par\medskip
 \medskip
 \end{frame}
 \begin{frame}[plain]{Колофон}
 \small
 \begin{itemize}
-  \item Релиз v4.2 (2026-12-13): приложение R7 завершено.
+  \item Состояние релиза (13.12.2026): приложение R7 завершено.
   \item Реестр утверждений: 125 проверенных записей · врата: 125/149 · зарегистрированных отклонений: 14 · манифест: 845 файлов.
   \item Каждое число пересчитывается из закреплённых протоколов при каждой сборке движком честности.
 \end{itemize}
@@ -580,7 +687,7 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 \footnotesize Repository: \href{https://github.com/wild8highlander/navier-stokes-b}{github.com/wild8highlander/navier-stokes-b}\\
 Release path: \texttt{research\_col\_smar/research\_b\_bridge/b\_bridge\_release}\\
 License: IPL-RP-1.0 — индивидуальная проприетарная лицензия для научных работ (см. LICENSE.md)\\
-© 2026 Isaev Iskhak Khamzatovich (wild8highlander) · XeLaTeX (tectonic) · генератор релиза b-bridge v3
+© 2026 Isaev Iskhak Khamzatovich (wild8highlander) · XeLaTeX (tectonic)
 \end{tcolorbox}
 \medskip\footnotesize\color{BBGray}Монография: B-BRIDGE\_monograph\_RU (docx/pdf) · LaTeX: latex/monograph\_ru.tex
 \end{frame}

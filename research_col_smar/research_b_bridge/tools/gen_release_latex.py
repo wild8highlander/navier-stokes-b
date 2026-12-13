@@ -560,18 +560,59 @@ DROP_PREFIXES = (
     "Примечание: оглавление",
     "Примечание: Оглавление",
 )
-# factual provenance of the release; the v4.1 cover stamps are stale
+# factual provenance of the release; version stamps are folded into a
+# plain "state as of" date (the remove-version-history pass of v4)
 STALE_STAMPS = [
     ("Repository version v4.1 · commit f63f814 · state as of 2026-12-12",
-     "Repository version v4.2 · state as of 2026-12-13"),
+     "Repository state as of 2026-12-13"),
+    ("Repository version v4.2 · state as of 2026-12-13",
+     "Repository state as of 2026-12-13"),
     ("Версия репозитория v4.1 · commit f63f814 · состояние на 2026-12-12",
-     "Версия репозитория v4.2 · состояние на 2026-12-13"),
+     "Состояние репозитория на 13.12.2026"),
+    ("Версия репозитория v4.2 · состояние на 13.12.2026",
+     "Состояние репозитория на 13.12.2026"),
     ("v4.1 · commit f63f814 · состояние на 2026-12-12",
-     "v4.2 · состояние на 2026-12-13"),
+     "Состояние на 13.12.2026"),
+    ("v4.2 · состояние на 13.12.2026", "Состояние на 13.12.2026"),
     ("Версия репозитория v4.1 · коммит f63f814 · состояние на 12.12.2026",
-     "Версия репозитория v4.2 · состояние на 13.12.2026"),
+     "Состояние репозитория на 13.12.2026"),
     ("Repository version v4.1 · commit f63f814 · state as of 12.12.2026",
-     "Repository version v4.2 · state as of 13.12.2026"),
+     "Repository state as of 13.12.2026"),
+]
+# version-history wording -> clean date-only variants (meaning kept)
+VERSION_SWEEP = [
+    ("версия v4.2 (2026-12-13), аддендум R7 завершён",
+     "состояние на 2026-12-13, аддендум R7 завершён"),
+    ("в исходном состоянии v4.1 протокол", "в исходном состоянии протокол"),
+    ("по состоянию v4.2", "по состоянию на 13.12.2026"),
+    ("замороженная таблица v4.1 (98) + главы 19–21 "
+     "(№19–№21, 27 записей; в v4.2 проверено 125)",
+     "замороженная таблица (98 записей) + главы 19–21 "
+     "(№19–№21, 27 записей; всего проверено 125)"),
+    ("version v4.2 (2026-12-13), the R7 addendum complete",
+     "state as of 2026-12-13, the R7 addendum complete"),
+    ("in the original v4.1 state", "in the original state"),
+    ("the frozen v4.1 table below prints 98",
+     "the frozen ledger table below prints 98"),
+    ("125 verified in v4.2", "125 verified in total"),
+    ("замороженный снимок v4.1 из 98", "замороженный снимок из 98 записей"),
+    ("в состоянии v4.1 была устаревшей", "в исходном состоянии была устаревшей"),
+    ("the frozen v4.1 snapshot of 98", "the frozen snapshot of 98 entries"),
+    ("was stale in the v4.1 state", "was stale in the original state"),
+    ("as of v4.2", "as of 2026-12-13"),
+    ("the frozen v4.1 table (98)", "the frozen ledger table (98 entries)"),
+    ("(v4.2, ", "("),
+    ("(v4.2, 2026-12-13)", "(2026-12-13)"),
+    (" (v4.2)", ""),
+    ("(v4.2)", ""),
+]
+# slide stamps (pptx decks) -> clean variants
+SLIDE_STAMPS = [
+    (" · v4.2 · коммит f63f814 · 12.12.2026", " · декабрь 2026"),
+    (" · v4.2 · commit f63f814 · 2026-12-12", " · December 2026"),
+    (" · v4.2 · 2026-12-13 · R7 complete", " · 2026-12-13 · R7 complete"),
+    (" (v4.2)", ""),
+    ("(v4.2)", ""),
 ]
 # repetitive connective stamps -> tighter editorial variants (meaning kept)
 STAMPS_EN = [
@@ -599,6 +640,8 @@ def pre_clean(t: str) -> str:
     """Clean a raw docx paragraph string (before esc/mathify)."""
     for a, b in STALE_STAMPS:
         t = t.replace(a, b)
+    for a, b in VERSION_SWEEP:
+        t = t.replace(a, b)
     for a, b in PSEUDO_TOKENS:
         t = re.sub(r"\b" + re.escape(a) + r"\b", b, t)
     for rx, rep in STAMPS_EN + STAMPS_RU:
@@ -611,6 +654,11 @@ def pre_clean(t: str) -> str:
 
 def clean_para(t: str) -> str:
     """Paragraph-level editorial cleanup (used for body text)."""
+    bib = re.compile("^" + chr(92) + chr(91) + chr(92) + chr(92) +
+                     "d+" + chr(92) + chr(93))
+    if bib.match(t.strip()):
+        # bibliographic citation: keep version/commit identifiers
+        return t
     return pre_clean(t)
 
 
@@ -712,7 +760,7 @@ LICENSE_NOTE_EN = ("IPL-RP-1.0 — Research Papers Individual Proprietary Licens
 LICENSE_NOTE_RU = ("IPL-RP-1.0 — индивидуальная проприетарная лицензия для "
                    "научных работ (см. LICENSE.md)")
 AUTHOR_LEGAL = "Isaev Iskhak Khamzatovich (wild8highlander)"
-VERSION = "v4.2 · 2026-12-13"
+VERSION = "2026-12-13"
 
 META = {
     "en": {
@@ -735,7 +783,7 @@ META = {
                         "rotation, Germano a priori, coherence channel, pre-registration, "
                         "reproducibility"),
         "edition": "Monograph, English edition",
-        "colophon_build": "XeLaTeX (tectonic) · b-bridge release generator v3",
+        "colophon_build": "XeLaTeX (tectonic)",
     },
     "ru": {
         "kicker": "RESEARCH COL·SMAR  |  RESEARCH B-BRIDGE",
@@ -757,7 +805,7 @@ META = {
                         "поляризации, Germano a priori, когерентный канал, "
                         "предрегистрация, воспроизводимость"),
         "edition": "Монография, русское издание",
-        "colophon_build": "XeLaTeX (tectonic) · генератор релиза b-bridge v3",
+        "colophon_build": "XeLaTeX (tectonic)",
     },
 }
 
@@ -1016,7 +1064,7 @@ def _slide_colophon_frame(lang: str, meta: dict) -> str:
     if lang == "en":
         ttl = "Colophon"
         lines = [
-            "Release v4.2 (2026-12-13): the R7 addendum is complete.",
+            "Release state (2026-12-13): the R7 addendum is complete.",
             "Claims ledger: 125 verified entries · gates: 125/149 · "
             "registered deviations: 14 · manifest: 845 files.",
             "Every number is recomputed from the pinned protocols on every build "
@@ -1027,7 +1075,7 @@ def _slide_colophon_frame(lang: str, meta: dict) -> str:
     else:
         ttl = "Колофон"
         lines = [
-            "Релиз v4.2 (2026-12-13): приложение R7 завершено.",
+            "Состояние релиза (13.12.2026): приложение R7 завершено.",
             "Реестр утверждений: 125 проверенных записей · врата: 125/149 · "
             "зарегистрированных отклонений: 14 · манифест: 845 файлов.",
             "Каждое число пересчитывается из закреплённых протоколов при каждой "
@@ -1085,6 +1133,9 @@ def pptx_to_beamer(pptx_path, lang: str, meta: dict) -> str:
 
     def _slide_text(raw: str) -> str:
         t = raw
+        for a, b in SLIDE_STAMPS:
+            if a in t:
+                t = t.replace(a, b)
         for a, b in SLIDE_TEXT_FIXES:
             t = t.replace(a, b)
         for g in "\u25a4\u25a6\u25a7\u25a8\u2726\u2727\u2736\u25c6\u25c7":

@@ -10,8 +10,9 @@ a real print defect of the delivered files.
 """
 import copy
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/z/my-project/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bb_ch20_21 import (CH20_EN, CH21_EN, CH20_RU, CH21_RU,
                          BIB_NEW_EN, BIB_NEW_RU, STATS_EN, STATS_RU)
 
@@ -19,11 +20,12 @@ from docx import Document
 from docx.shared import Twips
 from docx.enum.text import WD_BREAK
 
+_REL = Path(__file__).resolve().parent.parent / "b_bridge_release"
 FILES = {
-    "EN A4": "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/monograph_EN/B-BRIDGE_monograph_EN.docx",
-    "EN B5": "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/monograph_EN/B-BRIDGE_monograph_EN_B5.docx",
-    "RU A4": "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/monograph_RU/B-BRIDGE_monograph_RU.docx",
-    "RU B5": "/home/z/work/repo/research_col_smar/research_b_bridge/b_bridge_release/monograph_RU/B-BRIDGE_monograph_RU_B5.docx",
+    "EN A4": _REL / "monograph_EN" / "B-BRIDGE_monograph_EN.docx",
+    "EN B5": _REL / "monograph_EN" / "B-BRIDGE_monograph_EN_B5.docx",
+    "RU A4": _REL / "monograph_RU" / "B-BRIDGE_monograph_RU.docx",
+    "RU B5": _REL / "monograph_RU" / "B-BRIDGE_monograph_RU_B5.docx",
 }
 
 
@@ -132,6 +134,9 @@ def add_bib_entries(doc, entries):
 
 
 for label, path in FILES.items():
+    if not Path(path).exists():
+        print(f"{label}: file missing, skipped")
+        continue
     lang = "RU" if label.startswith("RU") else "EN"
     doc = Document(path)
     ch20, ch21 = (CH20_RU, CH21_RU) if lang == "RU" else (CH20_EN, CH21_EN)

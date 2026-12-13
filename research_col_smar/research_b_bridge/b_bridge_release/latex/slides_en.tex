@@ -61,7 +61,7 @@
 {\large\itshape A monograph based on the research module research\_b\_bridge}\\[9mm]
 {\normalsize\scshape wild8highlander}\\[1.5mm]
 {\footnotesize research\_col\_smar / research\_b\_bridge}\\[2mm]
-{\footnotesize\color{BBGray}v4.2 · 2026-12-13 · R7 complete (No.19--No.21)}
+{\footnotesize\color{BBGray}2026-12-13 · R7 complete (No.19--No.21)}
 \vfill
 {\scriptsize\color{BBGray}%
 Repository: {\color{BBDeep}\href{https://github.com/wild8highlander/navier-stokes-b}{github.com/wild8highlander/navier-stokes-b}}%
@@ -506,17 +506,108 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 {\large The order is pinned: R7 unlocks everything else.}\par\medskip
 \medskip
 \end{frame}
+\begin{frame}[t,allowframebreaks]{R7 · STAGE 2 · No.20}
+{\large The Re-targeted calibration: monotone, not first-order}\par\medskip
+\medskip
+\begin{itemize}
+  \item Five-point curve P \ensuremath{\mapsto} $Re_\lambda$ on the same solver: 31.64 → 402.3, 10 → 787.6, 3.33 → 289.4, 1.11 → 253.9, 0.37 → 209.3
+  \item Frozen by the nearest-point rule at the registered target $Re_\lambda$ = 165: P\_\allowbreak STAR = 0.37 (log–log residual 0.188 filed vs 0.10)
+  \item W-block at the frozen point: Route-B share 0.1207 — inside W5 [0.10, 0.30]
+  \item Filed with the diagnosis: C2 ($Re_\lambda$ 209.34 > [150,180]), W4 (slope −9.62), W4b ($C_K$ 0.111), C3 ($P_{\mathrm{in}}/\varepsilon = -0.174$)
+  \item Bitwise determinism: the 60-step rerun reproduces the state with zero difference (D1)
+\end{itemize}
+\medskip
+{\large the base is always positive}\par\medskip
+\medskip
+{\large the Kolmogorov range}\par\medskip
+\medskip
+{\large b is selected by the data}\par\medskip
+\medskip
+{\large FILED, NOT TUNED AWAY — the map is monotone; the first-order rule does not close the registered bandsb is taken as input}\par\medskip
+\medskip
+{\large →1 of 16 streams is a transient backscatter draw}\par\medskip
+\medskip
+{\large →not reproduced, the protocol decays}\par\medskip
+\medskip
+{\large →compatibility r(b) = 1.29, but 14.6 \% fit no worse}\par\medskip
+\medskip
+{\large R7 · STAGE 1 EXECUTED (No.19, 2026-12-12)}\par\medskip
+\medskip
+{\large R8}\par\medskip
+\medskip
+{\large R9}\par\medskip
+\medskip
+{\large the 30–50-stream campaign}\par\medskip
+\medskip
+{\large the external JHTDB anchor}\par\medskip
+\medskip
+{\large the forced-stationary protocol}\par\medskip
+\medskip
+{\large half-width 6.5·10−5 → 3.5·10−5; narrowing the percentile of b}\par\medskip
+\medskip
+{\large an independent sample from a different code and grid}\par\medskip
+\medskip
+{\large calibrated P\_\allowbreak INJECT = 31.64, frozen, $48^{3}$ run: D1 bitwise, W5 in band 24/24, forward base 24/24; the first-order balance FILED ($Re_\lambda$ 313→379) — stage 2: a Re-targeted two-point calibration}\par\medskip
+\medskip
+{\large The order is pinned: R7 unlocks everything else.}\par\medskip
+\medskip
+\end{frame}
+\begin{frame}[t,allowframebreaks]{R7 · STAGE 3 · No.21}
+{\large Natural forcing: the channel does not open at $Re_\lambda$ $\approx$ 209}\par\medskip
+\medskip
+\begin{itemize}
+  \item Four literature-anchored profiles on the bitwise-identical No.20 state (T\_\allowbreak LO = 21.83): solar (Kopp \& Lean 2011), tidal M2 (Munk \& Wunsch 1998), wind OU gusts (Garratt 1977; Wieringa 1977), evaporation bursts (Yu 2007; Wang 2002)
+  \item Amplitudes are literature-anchored, not re-tuned; mean(m) = 1 by construction (N2); base state bitwise from No.20 (N0)
+  \item State robust on all profiles: $Re_\lambda$ 202–224 (N6); the machinery works — wind $\mathrm{std}(m) = 0.397$ (N7a), dissipation tracks the forcing (N7b)
+  \item But the coherence channel does not open: Route-B share 0.028–0.035 against the band [0.10, 0.30] — N4 filed on every profile with the full record
+\end{itemize}
+\medskip
+{\large the base is always positive}\par\medskip
+\medskip
+{\large the Kolmogorov range}\par\medskip
+\medskip
+{\large b is selected by the data}\par\medskip
+\medskip
+{\large THE REGISTERED R7 OUTCOME — a measured fact of the synthetic protocol; the natural regime at higher $Re_\lambda$ stays open (R8/R9)b is taken as input}\par\medskip
+\medskip
+{\large →1 of 16 streams is a transient backscatter draw}\par\medskip
+\medskip
+{\large →not reproduced, the protocol decays}\par\medskip
+\medskip
+{\large →compatibility r(b) = 1.29, but 14.6 \% fit no worse}\par\medskip
+\medskip
+{\large R7 · STAGE 1 EXECUTED (No.19, 2026-12-12)}\par\medskip
+\medskip
+{\large R8}\par\medskip
+\medskip
+{\large R9}\par\medskip
+\medskip
+{\large the 30–50-stream campaign}\par\medskip
+\medskip
+{\large the external JHTDB anchor}\par\medskip
+\medskip
+{\large the forced-stationary protocol}\par\medskip
+\medskip
+{\large half-width 6.5·10−5 → 3.5·10−5; narrowing the percentile of b}\par\medskip
+\medskip
+{\large an independent sample from a different code and grid}\par\medskip
+\medskip
+{\large calibrated P\_\allowbreak INJECT = 31.64, frozen, $48^{3}$ run: D1 bitwise, W5 in band 24/24, forward base 24/24; the first-order balance FILED ($Re_\lambda$ 313→379) — stage 2: a Re-targeted two-point calibration}\par\medskip
+\medskip
+{\large The order is pinned: R7 unlocks everything else.}\par\medskip
+\medskip
+\end{frame}
 \begin{frame}[t,allowframebreaks]{REPRODUCIBILITY}
-\begin{center}\includegraphics[width=0.86\linewidth,height=0.44\textheight,keepaspectratio]{figslides/slide19_13.jpg}\end{center}
+\begin{center}\includegraphics[width=0.86\linewidth,height=0.44\textheight,keepaspectratio]{figslides/slide21_13.jpg}\end{center}
 {\large The program colophon}\par\medskip
 \medskip
 {\large 125/125}\par\medskip
 \medskip
-{\large ledger claims recomputed (v4.2) by the engine}\par\medskip
+{\large ledger claims recomputed by the engine}\par\medskip
 \medskip
 {\large 125/149}\par\medskip
 \medskip
-{\large gates, 24 (v4.2) deviations registered with diagnoses}\par\medskip
+{\large gates, 24 deviations registered with diagnoses}\par\medskip
 \medskip
 {\large 845 files}\par\medskip
 \medskip
@@ -538,13 +629,13 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 \medskip
 {\large Every number in this presentation has an id in docs/CLAIMS.json and is recomputed from the protocol on every build}\par\medskip
 \medskip
-{\large research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge · v4.2 · 2026-12-13 · R7 complete}\par\medskip
+{\large research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge · 2026-12-13 · R7 complete}\par\medskip
 \medskip
 \end{frame}
 \begin{frame}[plain]{Colophon}
 \small
 \begin{itemize}
-  \item Release v4.2 (2026-12-13): the R7 addendum is complete.
+  \item Release state (2026-12-13): the R7 addendum is complete.
   \item Claims ledger: 125 verified entries · gates: 125/149 · registered deviations: 14 · manifest: 845 files.
   \item Every number is recomputed from the pinned protocols on every build by the honesty engine.
 \end{itemize}
@@ -553,7 +644,7 @@ C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)
 \footnotesize Repository: \href{https://github.com/wild8highlander/navier-stokes-b}{github.com/wild8highlander/navier-stokes-b}\\
 Release path: \texttt{research\_col\_smar/research\_b\_bridge/b\_bridge\_release}\\
 License: IPL-RP-1.0 — Research Papers Individual Proprietary License (see LICENSE.md)\\
-© 2026 Isaev Iskhak Khamzatovich (wild8highlander) · XeLaTeX (tectonic) · b-bridge release generator v3
+© 2026 Isaev Iskhak Khamzatovich (wild8highlander) · XeLaTeX (tectonic)
 \end{tcolorbox}
 \medskip\footnotesize\color{BBGray}Monograph: B-BRIDGE\_monograph\_EN (docx/pdf) · LaTeX: latex/monograph\_en.tex
 \end{frame}

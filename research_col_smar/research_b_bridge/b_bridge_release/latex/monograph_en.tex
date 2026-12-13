@@ -108,7 +108,7 @@
 {\large\itshape A monograph based on the research module research\_b\_bridge}\\[26mm]
 {\large\scshape wild8highlander}\\[3mm]
 {\small research\_col\_smar / research\_b\_bridge}\\[4mm]
-{\small\color{BBGray}v4.2 · 2026-12-13 · R7 complete (No.19--No.21)}
+{\small\color{BBGray}2026-12-13 · R7 complete (No.19--No.21)}
 \vfill
 {\footnotesize
 \begin{tabular}{@{}r@{\hspace{1em}}l@{}}
@@ -117,7 +117,7 @@ Release    & \texttt{research\_col\_smar/\allowbreak research\_b\_bridge/\allowb
 Source     & \texttt{latex/monograph\_en.tex} (this document)\\
 License    & \color{BBDeep}\href{https://github.com/wild8highlander/navier-stokes-b/blob/main/LICENSE.md}{IPL-RP-1.0 — Research Papers Individual Proprietary License (see LICENSE.md)}\\
 Copyright  & © 2026 Isaev Iskhak Khamzatovich (wild8highlander). All rights reserved.\\
-Build      & XeLaTeX (tectonic) · b-bridge release generator v3 · v4.2 · 2026-12-13\\
+Build      & XeLaTeX (tectonic) · 2026-12-13\\
 \end{tabular}}
 \vspace*{16mm}
 \end{titlepage}
@@ -127,7 +127,7 @@ Build      & XeLaTeX (tectonic) · b-bridge release generator v3 · v4.2 · 2026
 \medskip
 This monograph collects, in book form, the twenty-one pre-registered studies of the b-bridge module — a program that asks whether turbulent flow selects polarization rotation by the geometric angle $\theta_b = \arcsin b$(b), where $b = 1/(4\pi + 2\sqrt{3})$ is the single numeric input of the whole construction. The program is built as a bridge between two routes for computing the closure constant: Route A (Lilly flux matching, amplitude statistics) and Route B (Germano a priori, the signed third-order correlation). Every third-order statistic responds to the rotation already at O(s) on any field — the coherence channel; the Route-A constants are shielded and respond only at O($b^{2}$).
 
-The book follows the repository: each chapter corresponds to one or two studies, every number in the text comes from the claims ledger docs/CLAIMS.json (125 entries as of v4.2; the printed table below is the frozen v4.1 snapshot of 98, the No.19–No.21 additions are printed in Chapters 19–21) and is re-verified by the bb verify engine on every build. Four block types separate proven theorems (D1–D8, T-6B, J1–J4), numerical results of the pinned protocols (p1a…p19s), registered deviations (14 of 103 gates), and open hypotheses. No threshold inside a pinned protocol is ever tuned: a fix means a new pre-registered experiment, not an edit.
+The book follows the repository: each chapter corresponds to one or two studies, every number in the text comes from the claims ledger docs/CLAIMS.json (125 entries as of 2026-12-13; the printed table below is the frozen snapshot of 98 entries, the No.19–No.21 additions are printed in Chapters 19–21) and is re-verified by the bb verify engine on every build. Four block types separate proven theorems (D1–D8, T-6B, J1–J4), numerical results of the pinned protocols (p1a…p19s), registered deviations (14 of 103 gates), and open hypotheses. No threshold inside a pinned protocol is ever tuned: a fix means a new pre-registered experiment, not an edit.
 
 Headline outcomes: the coherence channel is measured on a real cascade and survives a solver swap; the coherent-base interval closes twice (k = 10 and k = 16 streams: $N_G(0)$ = $+2.23 \cdot 10^{-4}$ [+1.39, +3.07]·$10^{-4}$, t = 5.66); the pinned constant b is data-compatible (r(b) = 1.29 inside [+0.72, +2.81]); the deviated gates are not failures but honest records (a decaying budget, a transient backscatter, a decay stage under a solver swap); stage 1 of their fix — the forced-stationary protocol R7 — was executed on 2026-12-12 as Research No.19: the Route-B share, the forward sign and determinism survived an injection 300× stronger, while the first-order balance was filed with a diagnosis and a two-point stage-2 plan.
 
@@ -144,7 +144,7 @@ Headline outcomes: the coherence channel is measured on a real cascade and survi
 
 \section{Introduction: the question and the three eras}\label{ch:1}
 
-This book is the monograph edition of the research module b-bridge (research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge, version v4.2 (2026-12-13), the R7 addendum complete). The program asks one question: is polarization rotation of the velocity by the angle $\theta_b$, whose sine equals the geometric constant $b = 1/(4\pi + 2\sqrt{3}) = 0.0623811941$, a distinguished direction of the turbulent cascade? The question descends from the parent track research\_\allowbreak col\_\allowbreak smar, where b arises as a geometric constant; here it becomes the single numeric input of an entire experimental cycle. Everything else — constants, intervals, gates — is measured, never assigned.
+This book is the monograph edition of the research module b-bridge (research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge, state as of 2026-12-13, the R7 addendum complete). The program asks one question: is polarization rotation of the velocity by the angle $\theta_b$, whose sine equals the geometric constant $b = 1/(4\pi + 2\sqrt{3}) = 0.0623811941$, a distinguished direction of the turbulent cascade? The question descends from the parent track research\_\allowbreak col\_\allowbreak smar, where b arises as a geometric constant; here it becomes the single numeric input of an entire experimental cycle. Everything else — constants, intervals, gates — is measured, never assigned.
 
 
 The module answers the question across three eras. Era I is the synthetic line (studies No.1–No.3): pure response algebra, where the rotation $B_\theta$ is expanded in powers of s = sin \ensuremath{\theta}, the corrected master relation of Route A is derived, and the determinism of the two-route curve is proved. Era II moves the measurement onto direct numerical simulation (No.4–No.11): the unified functional passes through a $48^{3}$ DNS ensemble, the filter-width axis, ensembles of realizations and streams, and the viscosity ladder. Era III is the campaign (No.12–No.18): interval closure with new streams, the resolved $96^{3}$ cascade, the cross-method check, and the measurement of control constants without using b.
@@ -505,7 +505,7 @@ The response identity $r(c) = \frac{c}{c}^{*}$ is verified to $4.4 \cdot 10^{-16
 The honest formulation of the verdict matters more than a flattering one: at the current interval width the data do not distinguish b from neighboring constants within 14.6 \% — and this is the result of the measurement, not its weakness. Narrowing the interval is the campaign's task (No.14, R8), not an editorial job. Compatibility is established; the specialness of b is an open number with a seeded error, ready to be narrowed.
 
 
-A note on provenance: in the original v4.1 state the No.18 protocol carried a stale p15o input hash (the finding record is in the 2026-12-12 audit, A3). On 2026-12-12 the chain was closed: No.18 was re-run against the current p15o by its producing script, all 50 measured values matched bitwise, gates C1–C4 pass, the protocol was rewritten by the rerun, and the regression test tests/test\_\allowbreak provenance\_\allowbreak chain.py now guards the whole provenance chain. The numbers of this chapter come from the fresh protocol.
+A note on provenance: in the original state the No.18 protocol carried a stale p15o input hash (the finding record is in the 2026-12-12 audit, A3). On 2026-12-12 the chain was closed: No.18 was re-run against the current p15o by its producing script, all 50 measured values matched bitwise, gates C1–C4 pass, the protocol was rewritten by the rerun, and the regression test tests/test\_\allowbreak provenance\_\allowbreak chain.py now guards the whole provenance chain. The numbers of this chapter come from the fresh protocol.
 
 
 Fig. 14-1. The control-constant sweep around b: $r(c) = \frac{c}{c}^{*}$, selection percentile 14.6 \%.
@@ -606,13 +606,13 @@ The build does not release files until all nine rows are green; check №3 is no
 
 \section{The ledger and provenance}\label{ch:18}
 
-The claims ledger docs/CLAIMS.json is a dictionary of 125 entries as of v4.2 (the frozen v4.1 table below prints 98; the No.19–No.21 additions are printed in Chapters 19–21): id, doc, label, protocol, pointer, expected, tol. It is a ledger of printed numbers, not a classification of claims: an entry has no type or chapter field — the classification lives in the edition's claims\_\allowbreak meta.yml. The bb\_\allowbreak claims engine recomputes every number from its protocol through the JSON pointer on every build and compares against the expectation and tolerance: 125/125 verified, 0 drifted, 0 missing (v4.2, 2026-12-13).
+The claims ledger docs/CLAIMS.json is a dictionary of 125 entries as of 2026-12-13 (the frozen ledger table below prints 98; the No.19–No.21 additions are printed in Chapters 19–21): id, doc, label, protocol, pointer, expected, tol. It is a ledger of printed numbers, not a classification of claims: an entry has no type or chapter field — the classification lives in the edition's claims\_\allowbreak meta.yml. The bb\_\allowbreak claims engine recomputes every number from its protocol through the JSON pointer on every build and compares against the expectation and tolerance: 125/125 verified, 0 drifted, 0 missing (2026-12-13).
 
 
-The provenance chain is a graph of twelve edges between protocols: the pinned rows of No.4 (p4d) feed No.5 (p5e) and No.8 (p8h); No.8 feeds No.10 (p10j), No.12 (p12l) and No.9; No.12 feeds No.14 (p14n), No.15 (p15o), No.16 (p16p) and No.17 (p17q); No.15 and No.12 feed No.18 (p18r); No.13 (p13m) feeds No.19 (p19s) — through the recorded calibration target. Each edge is a recorded SHA-256 of the input inside the derived protocol. One edge (No.18 → p15o) was stale in the v4.1 state; on 2026-12-12 it was refreshed by the No.18 rerun and is guarded by the provenance test.
+The provenance chain is a graph of twelve edges between protocols: the pinned rows of No.4 (p4d) feed No.5 (p5e) and No.8 (p8h); No.8 feeds No.10 (p10j), No.12 (p12l) and No.9; No.12 feeds No.14 (p14n), No.15 (p15o), No.16 (p16p) and No.17 (p17q); No.15 and No.12 feed No.18 (p18r); No.13 (p13m) feeds No.19 (p19s) — through the recorded calibration target. Each edge is a recorded SHA-256 of the input inside the derived protocol. One edge (No.18 → p15o) was stale in the original state; on 2026-12-12 it was refreshed by the No.18 rerun and is guarded by the provenance test.
 
 
-The manifest MANIFEST.sha256 — 845 files with hashes (v4.2, rebuilt from the module root); bb verify checks for mismatches, missing and unlisted files on every build. The web version is built from the same protocols (bb export): the numbers on the page are not typed by hand but exported from the JSON bundle, so fixing a protocol requires rebuilding the bundle — automated too, and part of the build control.
+The manifest MANIFEST.sha256 — 845 files with hashes (rebuilt from the module root); bb verify checks for mismatches, missing and unlisted files on every build. The web version is built from the same protocols (bb export): the numbers on the page are not typed by hand but exported from the JSON bundle, so fixing a protocol requires rebuilding the bundle — automated too, and part of the build control.
 
 
 The full registry of the ninety-eight numbers is given in appendix B; the protocol list with their gates is in appendix C. A reader who wants to verify any number of this book follows the chain: claim id → CLAIMS.json entry → protocol → producing script in code/ → SHA-256 in the manifest. The chain is closed from the book's text down to the bytes of the code.
@@ -643,7 +643,7 @@ B1: $\mathrm{d}E/\mathrm{d}t$ = $+5.2 \cdot 10^{-2}$ on the window against the $
 Calibrate on the achieved state, not on the draw-pair floor: measure the actual net injection P\_\allowbreak in = $\mathrm{d}E/\mathrm{d}t$ + $\varepsilon_{\mathrm{visc}}$ + sink from equilibrium trajectories at two values of P (the recorded series and this run give the points P = 10 and P = 31.64, bracketing the band), interpolate the P that holds $Re_\lambda$ \ensuremath{\in} [150, 180], re-freeze, and only then re-run the W-block — and stage 3, the cross-method block R2–R6 at the achieved climate. No threshold of any pinned protocol is touched.
 \end{claimhyp}
 
-Honesty of the record: no passage was guaranteed and none was obtained — five gates filed with the diagnosis, four pass; the protocol, the window rows and the calibration series are written verbatim (all\_\allowbreak pass = false). The claims ledger gained the No.19–No.21 entries (125/125 verified in v4.2); studies No.19–No.21 were added to the registry engine; the stage theories are written in both languages (theory/19–21 and theory/ru/19–21); the roadmap carries the R7 status update. Every printed number of this addendum is recomputed from the protocol on every build.
+Honesty of the record: no passage was guaranteed and none was obtained — five gates filed with the diagnosis, four pass; the protocol, the window rows and the calibration series are written verbatim (all\_\allowbreak pass = false). The claims ledger gained the No.19–No.21 entries (125/125 verified in total); studies No.19–No.21 were added to the registry engine; the stage theories are written in both languages (theory/19–21 and theory/ru/19–21); the roadmap carries the R7 status update. Every printed number of this addendum is recomputed from the protocol on every build.
 
 
 \section{R7, stage 2: the Re-targeted calibration (No.20)}\label{ch:20}
@@ -736,9 +736,9 @@ D7. The b-response along the filter-width axis (No.11) $r(\Delta) = b\,N^{(1)}(\
 D8. The viscosity ladder: the resolution trade-off (No.9) Resolving the dissipation range makes the band steeper, not Kolmogorov-like; the choice in favor of the R7 budget diagnostics.
 
 
-\section{B. The claims ledger: the frozen v4.1 table (98) + Chapters 19–21 (No.19–No.21, 27 entries; 125 verified in v4.2)}
+\section{B. The claims ledger: the frozen ledger table (98 entries) + Chapters 19–21 (No.19–No.21, 27 entries; 125 verified in total)}
 
-The ledger docs/CLAIMS.json: identifier, document, label, protocol, JSON pointer, expected value and tolerance. The bb\_\allowbreak claims engine recomputes every number from its protocol on every build: 125/125 verified, 0 drifted, 0 missing (v4.2, 2026-12-13).
+The ledger docs/CLAIMS.json: identifier, document, label, protocol, JSON pointer, expected value and tolerance. The bb\_\allowbreak claims engine recomputes every number from its protocol on every build: 125/125 verified, 0 drifted, 0 missing (2026-12-13).
 
 
 Table B-1. The full ledger (id · label · protocol · expected · tolerance)
@@ -934,7 +934,7 @@ Protocol — The pinned JSON of a study result (data/p*.json): values, gates, al
 Registered deviation — A gate that failed its tolerance, with a diagnosis of the cause; fixed by a new pre-registered design, never by a threshold edit.
 
 
-bb verify — The honesty engine: 125/125 claims (v4.2), 125/149 gates (v4.2), a manifest of 845 files, all protocols schema-valid.
+bb verify — The honesty engine: 125/125 claims, 125/149 gates, a manifest of 845 files, all protocols schema-valid.
 
 
 \section{E. Bibliography}
@@ -1005,13 +1005,31 @@ Typography, typesetting and tools
 [22] Wang D. Mixing and transport in turbulent Taylor–Couette flow (the mixed-layer turnover anchor) // Journal of Physical Oceanography. — 2002. — Vol. 32. — P. 1041–1056.
 
 
+[17] Kopp G., Lean J. L. A new, lower value of total solar irradiance: evidence and climate significance // Geophysical Research Letters. — 2011. — Vol. 38, No. 1. — L01706.
+
+
+[18] Munk W., Wunsch C. Abyssal recipes II: energetics of tidal and wind mixing // Deep-Sea Research Part I. — 1998. — Vol. 45. — P. 1977–2010.
+
+
+[19] Garratt J. R. Review of drag coefficients over oceans and continents // Monthly Weather Review. — 1977. — Vol. 105. — P. 915–929.
+
+
+[20] Wieringa J. Gust factors over open water and built-up areas (aeroelastic roughness) // Journal of Industrial Aerodynamics. — 1977. — Vol. 3. — P. 117–131.
+
+
+[21] Yu L. Variations of the global net air–sea heat flux during the last decade (1988–2005) // Journal of Climate. — 2007. — Vol. 20. — P. 5438–5454.
+
+
+[22] Wang D. Mixing and transport in turbulent Taylor–Couette flow (the mixed-layer turnover anchor) // Journal of Physical Oceanography. — 2002. — Vol. 32. — P. 1041–1056.
+
+
 Repository documents
 
 
 [14] B-BRIDGE. README and README\_\allowbreak RU: the program overview, three eras, the registry of studies No. 1–18 // research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge, v4.1 (commit f63f814).
 
 
-[15] B-BRIDGE. CLAIMS.json: the ledger of 125 verified numbers (v4.2); DERIVATIONS.md: derivations D1–D8; ROADMAP: tasks R1–R9 // ibid.
+[15] B-BRIDGE. CLAIMS.json: the ledger of 125 verified numbers; DERIVATIONS.md: derivations D1–D8; ROADMAP: tasks R1–R9 // ibid.
 
 
 [16] B-BRIDGE. ENVIRONMENT\_\allowbreak PINNING, FIXES, AUDIT\_\allowbreak 2026-12-11, AUDIT\_\allowbreak 2026-12-12, FAQ, GLOSSARY, NUMBERS\_\allowbreak GUIDE (EN/RU) // ibid.
