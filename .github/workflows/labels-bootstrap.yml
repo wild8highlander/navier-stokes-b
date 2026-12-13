@@ -13,6 +13,12 @@
 #
 # Idempotent: `gh label create --force` creates missing labels and updates
 # existing ones. Costs nothing, no checkout, no third-party actions.
+#
+# The step MUST carry `GH_REPO`: `gh` resolves the repository from the git
+# remotes of the working tree, and this workflow deliberately runs without
+# `actions/checkout` (an empty workspace) — without GH_REPO every call dies
+# with `failed to run git: fatal: not a git repository` (run #3, 2026-12-13).
+# The nsb_kit workflow-hygiene gate now enforces this contract on every push.
 
 name: Labels bootstrap (Dependabot contract)
 
@@ -39,6 +45,7 @@ jobs:
       - name: Create or update the label vocabulary
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           create() {
             gh label create "$1" --force --color "$2" --description "$3"

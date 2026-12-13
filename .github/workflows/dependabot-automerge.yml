@@ -22,6 +22,14 @@
 # talks to the PR API. The actor gate restricts it to dependabot[bot]
 # opening same-repository PRs.
 #
+# Because the workspace is EMPTY (no actions/checkout), every `gh` call here
+# must resolve the repository through the job-level `GH_REPO` env — without
+# it gh shells out to git and dies with `fatal: not a git repository` in an
+# empty workspace. That failure mode silently disabled this whole workflow
+# on 2026-12-13: the approve step swallowed it, the fallback loop misread it
+# as "CI is red", and no Dependabot PR could ever merge. The nsb_kit
+# workflow-hygiene gate now enforces the GH_REPO contract on every push.
+#
 # One-time repo setting (Settings -> General -> Pull Requests):
 # enable "Allow auto-merge". Without it the fallback path below still
 # merges, by watching checks to completion and then merging directly.
@@ -45,6 +53,10 @@ jobs:
     name: Auto-merge (patch/minor + actions, CI-gated)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      # The workspace is intentionally empty (no checkout): gh must never
+      # try to resolve this repository from git remotes.
+      GH_REPO: ${{ github.repository }}
     if: >-
       github.actor == 'dependabot[bot]' &&
       github.event.pull_request.draft == false &&

@@ -54,6 +54,21 @@ jobs:
               sys.exit(1)
           print("all workflows parse clean, name values safe")
           PY
+      - name: Reject gh steps that cannot resolve the repository (GH_REPO contract)
+        run: |
+          python - <<'PY'
+          import glob, sys
+          sys.path.insert(0, ".")
+          from nsb_kit.workflows import gh_steps_without_gh_repo
+          bad = []
+          for f in sorted(glob.glob(".github/workflows/*.yml")):
+              text = open(f, encoding="utf-8").read()
+              bad.extend(f"{f}: {v}" for v in gh_steps_without_gh_repo(text))
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          print("GH_REPO contract holds across every workflow in this tree")
+          PY
 
   lint:
     name: Lint (ruff)

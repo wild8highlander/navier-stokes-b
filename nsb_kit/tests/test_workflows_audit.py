@@ -4,7 +4,12 @@ from __future__ import annotations
 import pathlib
 
 from nsb_kit.audit import broken_relative_md_links, cyrillic_readme_prose, dirs_without_readme
-from nsb_kit.workflows import audit_text, unpinned_action_refs, unquoted_colon_names
+from nsb_kit.workflows import (
+    audit_text,
+    gh_steps_without_gh_repo,
+    unpinned_action_refs,
+    unquoted_colon_names,
+)
 
 SHA = "@" + "a" * 40
 
@@ -54,6 +59,84 @@ steps:
 def test_short_sha_is_not_a_pin() -> None:
     text = "- uses: actions/checkout@" + "a" * 7
     assert unpinned_action_refs(text) == [text.split("uses: ")[1]]
+
+
+# ---------------------------------------------------------------------------
+# the GH_REPO contract: every gh CLI step must resolve the repo without git
+# ---------------------------------------------------------------------------
+
+GH_STEP_WORKFLOW = """
+name: Needs the repository context
+on:
+  workflow_dispatch:
+jobs:
+  act:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Create or update the label vocabulary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          create() {
+            gh label create "$1" --force
+          }
+          create dependencies
+"""
+
+
+def test_gh_step_without_gh_repo_is_caught() -> None:
+    findings = gh_steps_without_gh_repo(GH_STEP_WORKFLOW)
+    assert len(findings) == 1
+    assert "Create or update the label vocabulary" in findings[0]
+    assert "GH_REPO" in findings[0]
+    assert any("gh repository resolution" in v for v in audit_text(GH_STEP_WORKFLOW))
+
+
+def test_gh_step_with_job_level_gh_repo_passes() -> None:
+    text = GH_STEP_WORKFLOW.replace(
+        "    runs-on: ubuntu-24.04\n",
+        "    runs-on: ubuntu-24.04\n    env:\n      GH_REPO: owner/repo\n",
+    )
+    assert gh_steps_without_gh_repo(text) == []
+
+
+def test_gh_step_with_step_level_gh_repo_passes() -> None:
+    text = GH_STEP_WORKFLOW.replace(
+        "          GH_TOKEN: ${{ github.token }}\n",
+        "          GH_TOKEN: ${{ github.token }}\n          GH_REPO: owner/repo\n",
+    )
+    assert gh_steps_without_gh_repo(text) == []
+
+
+def test_gh_mention_in_comment_or_prose_is_not_a_call() -> None:
+    text = """
+jobs:
+  act:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: nothing here
+        run: |
+          # gh label create is documented in the runbook
+          echo done
+"""
+    assert gh_steps_without_gh_repo(text) == []
+
+
+def test_non_mapping_and_unparsable_documents_are_handled() -> None:
+    assert gh_steps_without_gh_repo("- one\n- two\n") == []
+    findings = gh_steps_without_gh_repo("jobs: [unclosed\n")
+    assert findings and "does not parse as YAML" in findings[0]
+
+
+def test_real_workflows_satisfy_the_gh_repo_contract() -> None:
+    """CI gate: run #3 died on `fatal: not a git repository` (2026-12-13)."""
+    wf_dir = pathlib.Path(__file__).resolve().parents[2] / ".github" / "workflows"
+    assert wf_dir.is_dir(), "the real workflow tree must be present"
+    bad: list[str] = []
+    for wf in sorted(wf_dir.glob("*.yml")):
+        text = wf.read_text(encoding="utf-8")
+        bad.extend(f"{wf.name}: {v}" for v in gh_steps_without_gh_repo(text))
+    assert bad == []
 
 
 def _mini_tree(tmp_path: pathlib.Path) -> pathlib.Path:

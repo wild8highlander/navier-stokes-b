@@ -67,6 +67,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           subject=$(git log -1 --format=%s)
           expected="chore(deps): self-update action pins to latest same-major releases"

@@ -6,9 +6,9 @@
 | [`lean-verify.yml`](lean-verify.yml) | push to `main` touching `verification/lean4/**` or the workflow itself | real Lean toolchain run via `lean-action` (elan + mathlib cache): `lake build`, the `#print axioms` audit (admissible base only, ≥ 20 prints required), `lake exe check`; the audit log ships as an artifact |
 | [`security.yml`](security.yml) | push to `main`, weekly Monday cron, manual | CodeQL static analysis (`security-extended` queries) of the Python verification code; findings publish to the Security tab and never gate the physics jobs |
 | [`dependency-review.yml`](dependency-review.yml) | PR to `main` (manifest changes), manual | the Dependabot feedback loop closed: `actions/dependency-review-action` (v5.0.1, SHA-pinned) scans the dependency diff of the pull request against the GitHub Advisory Database and fails the PR on high+ severity; the verdict is commented on the PR itself |
-| [`dependabot-automerge.yml`](dependabot-automerge.yml) | `pull_request_target` from `dependabot[bot]` | the autonomous end of the supply line: classifies the bump (patch/minor, group roll-up, security, Actions → merge; major → review note) and arms squash auto-merge so the PR merges itself the moment CI is green; never checks out PR code, actor-gated to `dependabot[bot]` |
+| [`dependabot-automerge.yml`](dependabot-automerge.yml) | `pull_request_target` from `dependabot[bot]` | the autonomous end of the supply line: classifies the bump (patch/minor, group roll-up, security, Actions → merge; major → review note) and arms squash auto-merge so the PR merges itself the moment CI is green; never checks out PR code, actor-gated to `dependabot[bot]`; every `gh` call carries the job-level `GH_REPO` (an empty workspace has no git remote — the December 2026 fix that made the workflow actually work) |
 | [`self-update.yml`](self-update.yml) | cron 02:00 UTC nightly / manual | the only dependency path that pushes WITHOUT a pull request: re-pins every GitHub Action to the newest release of the same major (`update_action_pins.py`), commits and pushes straight to the current branch as `github-actions[bot]`, then dispatches CI to validate the new pins; major upgrades stay with Dependabot |
-| [`labels-bootstrap.yml`](labels-bootstrap.yml) | push to `main`, nightly 03:00 UTC, manual | keeps the label vocabulary of `dependabot.yml` in existence (`gh label create --force`, idempotent) — a missing label breaks a Dependabot update section before any PR opens, so this closes the contract |
+| [`labels-bootstrap.yml`](labels-bootstrap.yml) | push to `main`, nightly 03:00 UTC, manual | keeps the label vocabulary of `dependabot.yml` in existence (`gh label create --force`, idempotent) — a missing label breaks a Dependabot update section before any PR opens, so this closes the contract; runs checkout-less, so the step carries `GH_REPO` (the December 2026 fix) |
 | [`nightly.yml`](nightly.yml) | cron 03:00 UTC daily / manual | the heavy deterministic suites too slow for per-push CI: L5 3D BKM full, the monolith tasks 1–22 two-pass, the full research series with the Julia mirror and the n=64 forced-DNS experiment M, plus the `nsb_kit` toolkit full-preset invariants and a full data-quality scan; JSON protocols kept as artifacts |
 | [`pages.yml`](pages.yml) | push touching `site/` or `assets/` | deploys the tabbed project site to GitHub Pages |
 | [`release.yml`](release.yml) | tag `v*` | regenerates `MANIFEST.json`, packs `navier-stokes-b-full.zip` and `-light.zip` (SC2035-hardened: `./*`-prefixed root globs and an explicit existence guard — the December 2026 fix), computes `SHA256SUMS.txt`, opens a draft GitHub release |
@@ -17,12 +17,14 @@
 
 **Tier 1 — hygiene and trust base (9 jobs).** Workflow hygiene (every workflow
 file must parse and carry no unquoted colons in `name:` values — the guard born
-from the invalid-YAML incident), Actions lint (`actionlint` v1.7.12,
-checksum-verified, with shellcheck semantics), Actions pinning audit (every
-`uses:` is a full-length commit SHA), ruff lint (pinned `ruff==0.17.7`), docs
-hygiene, docs links, manifest integrity (sha256 of the tree), manifest
-freshness (regen idempotency — a file added without a manifest refresh fails
-fast), pip-audit of the pinned stack.
+from the invalid-YAML incident — and every `gh` CLI step must carry `GH_REPO`,
+so gh never resolves the repository from a git remote that may not exist —
+the guard born from the `fatal: not a git repository` incident), Actions lint
+(`actionlint` v1.7.12, checksum-verified, with shellcheck semantics), Actions
+pinning audit (every `uses:` is a full-length commit SHA), ruff lint (pinned
+`ruff==0.17.7`), docs hygiene, docs links, manifest integrity (sha256 of the
+tree), manifest freshness (regen idempotency — a file added without a manifest
+refresh fails fast), pip-audit of the pinned stack.
 
 **Tier 2 — correctness (10 jobs).** Tests on Python 3.11 & 3.12 (pinned stack,
 verification + nsb_kit suites), tests on Python 3.13 (unpinned resilience
