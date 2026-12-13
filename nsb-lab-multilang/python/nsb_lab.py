@@ -2183,7 +2183,7 @@ def flow_run(f: Flow, mode: str = "normal") -> Verdict:
         if potential:
             v.check("ck_div_break", True,
                     f"field is irrotational (curl ≤ {au['curl_orig']:.1e}): "
-                    f"div(Ru) = cosθ·div u + sinθ·curl u → b-rotation PRESERVES div "
+                    f"div(Ru) = cosθ·div u − sinθ·curl u → b-rotation preserves div "
                     f"({au['div_orig']:.2e} → {au['div_injected']:.2e})")
         else:
             v.check("ck_div_break",

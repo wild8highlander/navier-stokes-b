@@ -22,7 +22,7 @@ injects divergence proportional to the vorticity component along the rotation ax
 
 so the measurable carrier of the correction is not volume itself but the
 **vorticity-weighted volume** — the *b-charge* 𝔅 = ∫|n̂_b·ω| dV (units m³/s in SI).
-One kick on one vortex injects the flux **Q_b = θ_b·𝔅**. In code units the
+One kick on one vortex injects the flux **Q_b = sinθ_b·𝔅 = b·𝔅** (sin θ_b = b exactly). In code units the
 elementary b-volume at unit vorticity is **V_b = 4π + 2√3 ≈ 16.03**, i.e. 6.46 % of
 the periodic cell (2π)³. For real water the Kolmogorov bridge gives one b-correction
 per quantum vortex V₁ = (4π/3)·η³ — a mist droplet of ≈ 0.1–0.2 mm diameter for
@@ -41,7 +41,7 @@ correction is directly proportional to the liquid volume.
 дивергенцию, пропорциональную компоненте завихренности вдоль оси поворота,
 div(R_b u) = +sinθ_b·(n̂_b·ω) + (1−cosθ_b)·(n̂_b·∇)(n̂_b·u). Носитель поправки — не объём сам по себе,
 а «вращающийся объём» (объём, взвешенный завихренностью): б-заряд
-𝔅 = ∫|n̂_b·ω|dV; один пинок на один вихрь даёт поток Q_b = θ_b·𝔅. В кодовых
+𝔅 = ∫|n̂_b·ω|dV; один пинок на один вихрь даёт поток Q_b = sinθ_b·𝔅 = b·𝔅. В кодовых
 единицах элементарный б-объём при единичной завихренности равен V_b = 4π + 2√3 ≈
 16.03 (6.46 % периодического бокса). Для реальной воды одна поправка «б»
 соответствует колмогоровскому вихрю V₁ = (4π/3)η³ — капельке тумана 0.1–0.2 мм
@@ -187,17 +187,17 @@ deterministic (seed 20260103). All PASS:
 
 | Exp | Claim verified | Result |
 |---|---|---|
-| **T** | div(R_b u) = −θ_b(n̂_b·ω) regression slope = −1 on TG and 3 ring orientations | slopes −1.0002…−1.0006, R² ≥ 0.9995 |
-| **A** | additivity: Q_b over N = 1, 2, 4, 8 merged rings | Q/vortex = 0.08896 (theory 0.08736), R² = 0.99999 |
-| **B** | orientation algebra Q/(θ_b Γ L) = f_plane + O(θ²) scaling at θ_b/2 | errors 1.4/1.6/3.2 % → halved to 0.64/0.78/1.48 % |
-| **C** | volume meaning: fixed Γ → Q_b flat; fixed ω → Q_b = θ_b·ω_∥·V | slope 0.04751 vs theory 0.04634, R² = 0.99985 |
+| **T** | exact identity div(R_b u) = sinθ_b(n̂_b·ω) + (1−cosθ_b)(n̂_b·∇)(n̂_b·u), regression slope = +1 on TG and 3 ring orientations (regressor includes the spectral transport term; leading term only gives slope ≈ +1.0000) | slopes +1.00000000, R² = 1.00000000 on all four fields |
+| **A** | additivity: Q_b over N = 1, 2, 4, 8 merged rings | Q/vortex = 0.08896 (theory 0.08730), R² = 0.99999 |
+| **B** | orientation algebra Q/(sinθ_b Γ L) = f_plane + O(θ²) scaling at θ_b/2 | errors 1.42/1.70/3.24 % → halved to 0.71/0.84/1.54 % |
+| **C** | volume meaning: fixed Γ → Q_b flat; fixed ω → Q_b = sinθ_b·ω_∥·V | slope 0.04751 vs theory 0.04631, R² = 0.99985 |
 | **D** | merging: co-rotating pair 𝔅 = 2𝔅₁ (flat); anti-parallel 𝔅 → 0 | 2.0000 flat / 0.0000 at contact |
 | **E** | decay of 8 rings: 𝔅(t) near-conserved, viscosity the only sink | 𝔅(t)/𝔅(0) = 0.985…1.02 over T = 2 |
 | **G** | net angle of N kicks: N·θ_b aligned, √N·θ_b random | MC matches to 0.5 % |
 | **F** | real-water table (Kolmogorov bridge) | see §6 |
 
 Anchor measurement on the lab's main test flow (Taylor–Green, N = 32/48):
-Q_kick/(θ_b·𝔅_TG) = **0.9997** — the theorem holds on the TG state to 3 × 10⁻⁴;
+Q_kick/(sinθ_b·𝔅_TG) = Q_kick/(b·𝔅_TG) = **1.000337** — the exact flux identity holds on the TG state to 3.4 × 10⁻⁴;
 one kick costs δE/E = 1.93 × 10⁻³ of the total energy.
 
 ## 6. Real water: the volume of one b-correction
@@ -219,7 +219,7 @@ quantum vortex V₁ = (4π/3)η³, dissipation estimated as ε ~ U³/L
   everyday water (tea, taps, waves) that vortex is a **mist-droplet-sized blob of
   10–170 µm diameter (pL–nL of water)** — this is the physical "volume of one b".
 - Per unit volume of turbulent water the b-charge density is 𝔅/W = ½·ω_η (random
-  orientation factor ½) and the kick flux density is Q_b/W = θ_b·½·ω_η.
+  orientation factor ½) and the kick flux density is Q_b/W = sinθ_b·½·ω_η = b·½·ω_η.
 - One kick advances each quantum vortex by θ_b = 3.58°, i.e.
   θ_b/2π = 1/100.65 ≈ **1/100 of one full vortex turn per Kolmogorov time** —
   the correction is a *specific* (per-unit-circulation) rotation rate, scale-free
@@ -283,7 +283,7 @@ physics without the sphere idealization.
 ## 7. Formalized hypothesis (VQ1–VQ4) and falsifiable predictions
 
 - **VQ1 (quantization):** corrections are carried by discrete coherent vortices;
-  the quantum of carried flux is Q₁ = θ_b·𝔅₁.
+  the quantum of carried flux is Q₁ = sinθ_b·𝔅₁ = b·𝔅₁.
 - **VQ2 (additivity):** co-rotating merging sums charges: 𝔅_N = Σ𝔅_i; at fixed
   vorticity density 𝔅 ∝ V (liquid volume).
 - **VQ3 (orientation algebra):** aligned axes compose linearly (N·θ_b), disordered
@@ -481,9 +481,9 @@ Every number quoted above is reproduced by the script; nothing is hard-coded.
 
 | File | Content |
 |---|---|
-| `figures/fig1_theorem.png` | Exp T — div(R_b u) vs −θ_b(n̂_b·ω) scatter, slope −1 |
+| `figures/fig1_theorem.png` | Exp T — div(R_b u) vs exact RHS sinθ_b(n̂_b·ω) + (1−cosθ_b)(n̂_b·∇)(n̂_b·u) scatter, slope +1 |
 | `figures/fig2_nscan.png` | Exp A — Q_b and δE vs N merged rings (linear fits) |
-| `figures/fig3_orientation.png` | Exp B — Q/(θ_bΓL) vs exact f_plane for 3 ring planes |
+| `figures/fig3_orientation.png` | Exp B — Q/(sinθ_bΓL) vs exact f_plane for 3 ring planes |
 | `figures/fig4_volume.png` | Exp C — fixed-Γ flat line vs fixed-ω linear law |
 | `figures/fig5_annihilation.png` | Exp D — co-rotating additivity vs anti-parallel annihilation |
 | `figures/fig6_netangle.png` | Exp G — N·θ_b and √N·θ_b composition laws |
@@ -560,7 +560,7 @@ quasi-neutral, and merging vs annihilation is read off the dynamics of
 
 ## Lab integration (v2.2.0)
 
-The monitor `Q/(θ_b·B)` is now part of the b-Lab audit (Python
+The monitor `Q/(θ_b·B)` (θ_b-normalised; the exact sinθ_b-normalised value is larger by +6.5·10⁻⁴ relative) is now part of the b-Lab audit (Python
 `b_monitor3`, Julia `nsb_b_monitor`): `--experiment baudit` prints it and
 `--selftest` asserts it. Verified values: Python selftest 0.998968;
 Julia selftest 1.000183; ABC audit 0.999487. See `../lab-monitor/`.

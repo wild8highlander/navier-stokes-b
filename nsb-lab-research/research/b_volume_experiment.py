@@ -16,20 +16,28 @@ VOLUME of the liquid. What volume corresponds to one b-correction?
 What this script establishes numerically (pseudo-spectral solver, same
 algorithm as the lab: RK4 + Leray + 2/3 dealiasing, unit box [0,2*pi)^3):
 
-  T  THEOREM CHECK. For any incompressible u,
-         div(R_b u) = -th_b * (n_b . omega) + O(th_b^2),
+  T  THEOREM CHECK. For the research matrix R_b = cos(th_b) I
+     + (1-cos(th_b)) n_b n_b^T - sin(th_b) [n_b]_x and ANY field u,
+         div(R_b u) = cos(th_b) div u
+                      + (1-cos(th_b)) (n_b.grad)(n_b.u)
+                      + sin(th_b) (n_b . omega)      [EXACT identity],
      i.e. one b-kick injects divergence proportional to the vorticity
-     component along the b-axis. Hence the measurable "b-charge" of a flow
+     component along the b-axis (plus the O(th_b^2) transport term, which
+     the experiment includes via the spectral directional derivative).
+     Hence the measurable "b-charge" of a flow
          B = integral |n_b . omega| dV            ("rotating volume")
-     and one kick on one vortex injects the flux Q_b = th_b * B.
+     and one kick on one vortex injects the flux Q_b = sin(th_b) * B
+     (= b * B exactly, since sin(th_b) = b by construction).
   A  ADDITIVITY. N co-rotating vortex tubes: Q_b and kick energy loss grow
      exactly linearly in N (b-charge is extensive, like volume).
-  B  ORIENTATION ALGEBRA. For a tube with axis n_t: Q/(th_b*Gamma*L) =
+  B  ORIENTATION ALGEBRA. For a tube with axis n_t:
+     Q/(sin(th_b)*Gamma*L) = Q/(b*Gamma*L) =
      |n_b . n_t| — verified for x/y/z tubes (factors 0.3 / 0.5 / 0.8124).
   C  WHAT VOLUME MEANS. At fixed circulation Q_b is independent of the core
      size; at fixed vorticity density Q_b is exactly proportional to the
-     vortex volume. Slope dQ_b/dV = th_b * <omega_par>: the correction counts
-     the VORTICITY-WEIGHTED volume. Elementary b-volume at unit vorticity:
+     vortex volume. Slope dQ_b/dV = sin(th_b) * <omega_par>: the correction
+     counts the VORTICITY-WEIGHTED volume. Elementary b-volume at unit
+     vorticity:
      V1 = 4*pi + 2*sqrt(3) ~ 16.03 code units = 6.46% of the periodic box.
   D  MERGING. Co-rotating pair: b-charge additive at any separation.
      Anti-parallel pair: b-charge ANNIHILATES as the tubes merge.
@@ -37,7 +45,8 @@ algorithm as the lab: RK4 + Leray + 2/3 dealiasing, unit box [0,2*pi)^3):
      conserved (viscosity is its only sink), sup|omega| reacts to merging.
   F  REAL WATER. Kolmogorov bridge: eta=(nu^3/eps)^(1/4), omega_eta=(eps/nu)^1/2,
      one quantum vortex V1=(4*pi/3)*eta^3; table for tea / tap pipe /
-     Draupner wave / Katrina; b-flux density = 0.5*th_b*omega_eta per unit volume.
+     Draupner wave / Katrina; b-flux density = 0.5*sin(th_b)*omega_eta
+     per unit volume.
   G  NET ANGLE. Composition of N kicks: aligned axes add angles exactly
      (Theta = N*th_b, SO(3)), random axes give a random walk Theta_rms ~
      sqrt(N)*th_b (Monte-Carlo on the rotation group).
@@ -66,6 +75,7 @@ from matplotlib.lines import Line2D
 # ----------------------------------------------------------------------------
 B_CONST = 1.0 / (4.0 * math.pi + 2.0 * math.sqrt(3.0))   # 0.062381...
 THETA_B = math.asin(B_CONST)                             # 0.062422 rad = 3.577 deg
+COS_B = math.cos(THETA_B)                                # cos th_b
 AXIS_B = np.array([0.3, -0.5, math.sqrt(1.0 - 0.3 ** 2 - 0.5 ** 2)])  # unit; THE normalization n_b = (0.3, -0.5, sqrt(0.66)), n_z = 0.8124038404
 V_BOX = (2.0 * math.pi) ** 3                             # 248.050...
 
@@ -89,24 +99,24 @@ R_B = rodrigues(THETA_B, AXIS_B)
 # ----------------------------------------------------------------------------
 LABELS = {
     "en": {
-        "th_scatter": "Exp T: div(R$_b$u) vs $-\\theta_b\\,(\\hat n_b\\!\\cdot\\!\\omega)$",
-        "th_x": "$-\\theta_b\\,(\\hat n_b\\cdot\\omega)$   [1/time]",
+        "th_scatter": "Exp T: div(R$_b$u) vs exact RHS $\\sin\\theta_b\\,(\\hat n_b\\!\\cdot\\!\\omega)+(1-\\cos\\theta_b)(\\hat n_b\\!\\cdot\\!\\nabla)(\\hat n_b\\!\\cdot\\! u)$",
+        "th_x": "$\\sin\\theta_b\\,(\\hat n_b\\cdot\\omega)+(1-\\cos\\theta_b)(\\hat n_b\\cdot\\nabla)(\\hat n_b\\cdot u)$   [1/time]",
         "th_y": "div(R$_b$u)   [1/time]",
-        "th_note": "slope = {slope:.4f} (theory: $-1$),  R$^2$ = {r2:.6f}",
+        "th_note": "slope = {slope:.6f} (theory: $+1$),  R$^2$ = {r2:.8f}",
         "nscan_a": "Exp A: kick flux $Q_b$ vs number of merged vortices",
         "nscan_b": "Exp A: kick energy cost $\\delta E$ vs N",
         "nscan_x": "N merged vortex rings",
         "nscan_ay": "$Q_b$   [volume flux]",
         "nscan_by": "$\\delta E$   [energy]",
         "orient": "Exp B: kick flux per unit circulation — orientation algebra",
-        "orient_y": "$Q_b\\,/\\,(\\theta_b\\,\\Gamma L)$",
+        "orient_y": "$Q_b\\,/\\,(\\sin\\theta_b\\,\\Gamma L)$",
         "orient_x": "ring normal",
         "volume_a": "Exp C: fixed circulation $\\Gamma=1$ (core size varies)",
         "volume_b": "Exp C: fixed vorticity $\\omega_0=1$ (volume varies)",
         "volume_x": "vortex volume $V$   [code units]",
         "volume_y": "$Q_b$   [volume flux]",
         "vol_flat": "theory: $Q_b$ indep. of $V$ at fixed $\\Gamma$",
-        "vol_lin": "theory: $Q_b=\\theta_b\\,\\omega_\\parallel V$",
+        "vol_lin": "theory: $Q_b=\\sin\\theta_b\\,\\omega_\\parallel V$",
         "annih": "Exp D: merging of a vortex pair — b-charge vs separation",
         "annih_x": "separation $\\delta z\\,/\\,\\sigma$",
         "annih_y": "pair b-charge  $\\mathcal{B}\\,/\\,\\mathcal{B}_1$",
@@ -129,24 +139,24 @@ LABELS = {
         "water_line": "water at 20$^\\circ$C:  $V_1(\\varepsilon)$",
     },
     "ru": {
-        "th_scatter": "Опыт T: div(R$_b$u) против $-\\theta_b\\,(\\hat n_b\\!\\cdot\\!\\omega)$",
-        "th_x": "$-\\theta_b\\,(\\hat n_b\\cdot\\omega)$   [1/время]",
+        "th_scatter": "Опыт T: div(R$_b$u) против точной правой части $\\sin\\theta_b\\,(\\hat n_b\\!\\cdot\\!\\omega)+(1-\\cos\\theta_b)(\\hat n_b\\!\\cdot\\!\\nabla)(\\hat n_b\\!\\cdot\\! u)$",
+        "th_x": "$\\sin\\theta_b\\,(\\hat n_b\\cdot\\omega)+(1-\\cos\\theta_b)(\\hat n_b\\cdot\\nabla)(\\hat n_b\\cdot u)$   [1/время]",
         "th_y": "div(R$_b$u)   [1/время]",
-        "th_note": "наклон = {slope:.4f} (теория: $-1$),  R$^2$ = {r2:.6f}",
+        "th_note": "наклон = {slope:.6f} (теория: $+1$),  R$^2$ = {r2:.8f}",
         "nscan_a": "Опыт A: поток пинка $Q_b$ против числа слившихся вихрей",
         "nscan_b": "Опыт A: энергетическая цена пинка $\\delta E$ против N",
         "nscan_x": "N слившихся вихревых колец",
         "nscan_ay": "$Q_b$   [поток объёма]",
         "nscan_by": "$\\delta E$   [энергия]",
         "orient": "Опыт B: поток пинка на единицу циркуляции — алгебра ориентаций",
-        "orient_y": "$Q_b\\,/\\,(\\theta_b\\,\\Gamma L)$",
+        "orient_y": "$Q_b\\,/\\,(\\sin\\theta_b\\,\\Gamma L)$",
         "orient_x": "нормаль кольца",
         "volume_a": "Опыт C: фиксированная циркуляция $\\Gamma=1$ (меняется ядро)",
         "volume_b": "Опыт C: фиксированная завихренность $\\omega_0=1$ (меняется объём)",
         "volume_x": "объём вихря $V$   [кодовые ед.]",
         "volume_y": "$Q_b$   [поток объёма]",
         "vol_flat": "теория: $Q_b$ не зависит от $V$ при фиксированной $\\Gamma$",
-        "vol_lin": "теория: $Q_b=\\theta_b\\,\\omega_\\parallel V$",
+        "vol_lin": "теория: $Q_b=\\sin\\theta_b\\,\\omega_\\parallel V$",
         "annih": "Опыт D: слияние пары вихрей — б-заряд против расстояния",
         "annih_x": "расстояние $\\delta z\\,/\\,\\sigma$",
         "annih_y": "б-заряд пары  $\\mathcal{B}\\,/\\,\\mathcal{B}_1$",
@@ -304,7 +314,18 @@ def kick_apply(uh, kx, ky, kz, k2, kmax):
 
 
 def div_break_map(uh, kx, ky, kz, w=None):
-    """Return (div(R_b u), -th_b*(n_b.omega)) sampled in real space (Exp T)."""
+    """Return (div(R_b u), RHS_full, RHS_lead) sampled in real space (Exp T).
+
+    Exact identity for R_b = cos I + (1-cos) nn^T - sin [n]_x (th = th_b):
+        div(R_b u) = cos(th) div u + (1-cos(th)) (n.grad)(n.u)
+                     + sin(th) (n.omega),
+    so for incompressible u the regression target is
+        RHS_full = sin(th_b)(n.omega) + (1-cos(th_b)) (n.grad)(n.u)
+    with slope +1 (the transport term is computed spectrally, exact for
+    periodic fields), and
+        RHS_lead = sin(th_b)(n.omega)
+    is the leading O(th_b) term (slope ~ +1 with O(th_b^2) scatter).
+    """
     u = ifft_field(uh)
     ru = rotate_pointwise(u, R_B)
     ruh = fft_field(ru)
@@ -312,7 +333,13 @@ def div_break_map(uh, kx, ky, kz, w=None):
     if w is None:
         w = vorticity_real(uh, kx, ky, kz)
     wpar = AXIS_B[0] * w[0] + AXIS_B[1] * w[1] + AXIS_B[2] * w[2]
-    return divx.ravel(), (-THETA_B * wpar).ravel()
+    rhs_lead = (B_CONST * wpar).ravel()          # sin(th_b) = B_CONST exactly
+    gh = (AXIS_B[0] * uh[0] + AXIS_B[1] * uh[1]
+          + AXIS_B[2] * uh[2])                   # g = n.u (spectral)
+    kn = kx * AXIS_B[0] + ky * AXIS_B[1] + kz * AXIS_B[2]
+    dpar = np.real(np.fft.ifftn(1j * kn * gh))   # (n.grad)(n.u)
+    rhs_full = rhs_lead + ((1.0 - COS_B) * dpar).ravel()
+    return divx.ravel(), rhs_full, rhs_lead
 
 
 # ----------------------------------------------------------------------------
@@ -408,7 +435,8 @@ def ic_vring_lattice(n, n_rings, gamma=1.0, sigma=0.25, R0=0.6):
     return w
 
 # ----------------------------------------------------------------------------
-# EXP T — theorem check: div(R_b u) = -th_b (n_b . omega) + O(th_b^2)
+# EXP T — theorem check: div(R_b u) = sin(th_b)(n_b.omega)
+#             + (1-cos(th_b))(n_b.grad)(n_b.u)   (exact, slope +1)
 # ----------------------------------------------------------------------------
 
 def exp_theorem(n=32, tol_slope=0.02):
@@ -427,19 +455,23 @@ def exp_theorem(n=32, tol_slope=0.02):
     slopes = {}
     results = []
     for name, uh in fields.items():
-        xd, yd = div_break_map(uh, kx, ky, kz)
-        # least squares y = slope * x (no intercept: theory predicts pure line)
-        slope = float(np.dot(xd, yd) / np.dot(xd, xd))
-        pred = slope * xd
+        yd, xd_full, xd_lead = div_break_map(uh, kx, ky, kz)
+        # least squares y = slope * x (no intercept: theory predicts pure
+        # line). Exact identity: div(R_b u) = RHS_full with slope +1.
+        slope = float(np.dot(xd_full, yd) / np.dot(xd_full, xd_full))
+        pred = slope * xd_full
         ss_res = float(np.sum((yd - pred) ** 2))
         ss_tot = float(np.sum((yd - np.mean(yd)) ** 2))
         r2 = 1.0 - ss_res / max(ss_tot, 1e-300)
+        # leading-term-only slope (O(th_b^2) scatter expected)
+        slope_lead = float(np.dot(xd_lead, yd) / np.dot(xd_lead, xd_lead))
         slopes[name] = (slope, r2)
         results.append({"field": name, "slope": slope, "r2": r2,
-                        "pass": bool(abs(slope + 1.0) < tol_slope)})
+                        "slope_leading": slope_lead,
+                        "pass": bool(abs(slope - 1.0) < tol_slope)})
     # attach TG scatter for the figure + fit object
-    xd, yd = div_break_map(fields["taylor_green"], kx, ky, kz)
-    scatter = (xd, yd)
+    yd, xd_full, xd_lead = div_break_map(fields["taylor_green"], kx, ky, kz)
+    scatter = (xd_full, yd)
     tg_slope = {"slope": slopes["taylor_green"][0],
                 "r2": slopes["taylor_green"][1]}
     return {"slopes": slopes, "results": results, "scatter": scatter,
@@ -473,19 +505,19 @@ def exp_nscan(n=64, n_list=(1, 2, 4, 8), gamma=1.0, sigma=0.25, R0=0.6):
         (Qs - np.mean(Qs)) ** 2))
     return {"rows": rows, "Q_per_vortex": q_per_n, "dE_per_vortex": e_per_n,
             "Q_vs_N_r2": r2_q,
-            "theory_Q_per_vortex": THETA_B * ring_B_R0(gamma, "z", R0),
+            "theory_Q_per_vortex": B_CONST * ring_B_R0(gamma, "z", R0),
             "additivity_pass": bool(r2_q > 0.9999 and
                                     abs(q_per_n /
-                                        (THETA_B * ring_B_R0(gamma, "z", R0))
+                                        (B_CONST * ring_B_R0(gamma, "z", R0))
                                         - 1.0) < 0.05)}
 
 
 # ----------------------------------------------------------------------------
-# EXP B — orientation algebra: Q/(th_b * Gamma * L_ring) = f_plane
+# EXP B — orientation algebra: Q/(sin(th_b) * Gamma * L_ring) = f_plane
 # ----------------------------------------------------------------------------
 
 def exp_orientation(n=64, gamma=1.0, sigma=0.3, R0=1.0):
-    """Q/(th_b * Gamma * L_ring) = f_plane, plus the O(theta^2) check:
+    """Q/(sin(th_b) * Gamma * L_ring) = f_plane, plus the O(theta^2) check:
     halving the kick angle must cut the relative error ~4x."""
     kx, ky, kz, k2 = make_k(n)
     kmax = n / 3.0
@@ -498,8 +530,8 @@ def exp_orientation(n=64, gamma=1.0, sigma=0.3, R0=1.0):
         Q_half = kick_flux(uh, kx, ky, kz, R=R_half)
         theory = ring_fplane(normal)
         norm = gamma * 2.0 * math.pi * R0
-        ratio_full = Q_full / (THETA_B * norm)
-        ratio_half = Q_half / ((THETA_B / 2.0) * norm)
+        ratio_full = Q_full / (B_CONST * norm)
+        ratio_half = Q_half / ((B_CONST / 2.0) * norm)
         err_full = 100.0 * abs(ratio_full - theory) / theory
         err_half = 100.0 * abs(ratio_half - theory) / theory
         rows.append({"axis": normal, "ratio": ratio_full,
@@ -539,7 +571,7 @@ def exp_volume_scan(n=64, sigmas=(0.2, 0.25, 0.3, 0.35, 0.45), R0=1.0):
     slope = float(np.dot(vo, qo) / np.dot(vo, vo))       # through origin
     r2_lin = 1.0 - float(np.sum((qo - slope * vo) ** 2) / np.sum(
         (qo - np.mean(qo)) ** 2))
-    theory_slope = 2.0 * THETA_B * fz                    # dQ/dV = th_b*2*f_z*Omega0
+    theory_slope = 2.0 * B_CONST * fz                    # dQ/dV = sin(th_b)*2*f_z*Omega0
     return {"fixed_gamma": fixed_gamma, "fixed_omega": fixed_omega,
             "flat_rel_dev": flat_dev,
             "slope_fixed_omega": slope, "theory_slope": theory_slope,
@@ -708,7 +740,7 @@ def water_row(U, L, nu=NU_WATER):
             "omega_eta": omega_eta, "V1_m3": V1, "V1_uL": V1 * 1e9,
             "quanta_per_m3": 1.0 / V1,
             "B_density": 0.5 * omega_eta,            # <|n_b.w|> = 1/2 (random)
-            "Q_density": THETA_B * 0.5 * omega_eta,  # kick flux per unit volume
+            "Q_density": B_CONST * 0.5 * omega_eta,  # kick flux per unit volume
             "kick_turn_fraction": THETA_B / (2.0 * math.pi)}
 
 
@@ -919,7 +951,7 @@ def _print_water_table(res, lang):
         print(f"  {names[r['key']]:<26}{r['eps']:>12.3g}{r['eta_mm']:>10.3f}"
               f"{r['t_eta_s']:>10.3g}{r['omega_eta']:>10.3g}"
               f"{r['V1_uL']:>12.3g}{r['quanta_per_m3']:>12.3g}")
-    print("\n  b-flux density of water = 0.5*theta_b*omega_eta (per unit volume)")
+    print("\n  b-flux density of water = 0.5*sin(theta_b)*omega_eta (per unit volume)")
     for r in res["rows"]:
         print(f"  {names[r['key']]:<26} B/W = {r['B_density']:.4g} 1/s"
               f"   Q_b/W = {r['Q_density']:.4g} 1/s")

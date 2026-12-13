@@ -127,13 +127,19 @@ def render(lang, d):
     add(("- Точное тождество потока доказано на уровне якобиана "
          "(`FluxIdentity.flux_identity`): "
          "`div(R(θ,n)u) = cosθ·div u + (1−cosθ)(n·∇)(n·u) − sinθ(n·ω)`; "
-         "граница монитора `|m − sinθ/θ| ≤ tan(θ/2)·D` — теорема "
+         "здесь R(θ,n) — матрица верификационной цепочки `+sinθ[n]×`; "
+         "research-матрица R_b = rodrigues(−θ) меняет знак при (n·ω) на "
+         "`+sinθ_b(n̂·ω)` — оба утверждения суть одна теорема в двух "
+         "конвенциях. Граница монитора `|m − sinθ/θ| ≤ tan(θ/2)·D` — теорема "
          "`FluxIdentity.monitor_bound`." if ru else
          "- The exact flux identity is proved at the Jacobian level "
          "(`FluxIdentity.flux_identity`): "
          "`div(R(θ,n)u) = cosθ·div u + (1−cosθ)(n·∇)(n·u) − sinθ(n·ω)`; "
-         "the monitor bound `|m − sinθ/θ| ≤ tan(θ/2)·D` is the theorem "
-         "`FluxIdentity.monitor_bound`."))
+         "here R(θ,n) is the verification-chain matrix `+sinθ[n]×`; the "
+         "research matrix R_b = rodrigues(−θ) flips the sign of the (n·ω) "
+         "term to `+sinθ_b(n̂·ω)` — the two statements are one theorem in "
+         "the two conventions. The monitor bound `|m − sinθ/θ| ≤ tan(θ/2)·D` "
+         "is the theorem `FluxIdentity.monitor_bound`."))
     add("")
 
     # ---------- LEVEL 2 — numerically confirmed

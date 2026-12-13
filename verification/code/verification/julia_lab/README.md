@@ -63,7 +63,8 @@ julia -t auto julia_lab/navier_stokes_lab.jl --roadmap
 
 The lab reproduces the Python `research_lab/` conclusions: the full lattice
 symmetry is a relabeling (~1e-16 agreement); the pointwise rotation is an isometry
-that injects divergence for vortical fields (div(Ru) = cosθ·div u + sinθ·curl u —
-verified numerically; for irrotational wave fields it preserves div); the effect
+that injects divergence for vortical fields (2-D kick: div u′ = cosθ·div u − sinθ·ω_z;
+3-D nsb_rodrigues matrix: div(Ru) = cosθ·div u + (1−cosθ)(n̂·∇)(n̂·u) + sinθ_b(n̂·ω) —
+verified numerically; for irrotational wave fields (ω ≈ 0) it preserves div); the effect
 on sup|ω| is within tolerance — **no regularization mechanism found** (an honest
 zero result).

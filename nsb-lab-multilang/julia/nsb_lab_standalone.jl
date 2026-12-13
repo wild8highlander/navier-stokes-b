@@ -4391,7 +4391,7 @@ function nsb_flow_run(f::NsbFlow, mode::String = "normal")
         potential = au.curl_orig < 0.05 * au.strain_scale
         if potential
             nsb_check!(v, "ck_div_break", true,
-                       @sprintf("поле безвихревое (curl ≤ %.1e): div(Ru) = cosθ·div u + sinθ·curl u → b-поворот СОХРАНЯЕТ div (%.2e → %.2e) — для волн точечный пинк вообще не инъецирует расходимость",
+                       @sprintf("поле безвихревое (curl ≤ %.1e): div(Ru) = cosθ·div u − sinθ·curl u → b-поворот сохраняет div (%.2e → %.2e) — для волн точечный пинк вообще не инъецирует расходимость",
                                 au.curl_orig, au.div_orig, au.div_injected))
         else
             nsb_check!(v, "ck_div_break", au.div_injected > au.div_orig * 100 && au.div_injected > 1e-8,

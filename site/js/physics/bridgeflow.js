@@ -8,10 +8,11 @@
          C_s(κ_S) = 1/(π·(3·C_K/2)^(3/4)·√κ_S),   C_K = 1.5
      (protocol p1a: C_s(κ_S = 1) = 0.1732659558…, Lilly 0.17326, Δ=6e-6)
    · Route B — the b-coherence channel (protocol l5): every step the
-     resolved field is rotated by the per-step angle dt·θ_b (2D form
-     u′ = u + b·(ẑ×u) = R(θ_b)·u) and the state is re-projected —
-     div u′ = −b·ω before the projection is exactly the L4 identity
-     of nsb_kit/constants.
+     resolved field is rotated by the per-step angle φ = dt·θ_b with the
+     exact 2D rotation u′ = (cos φ·u − sin φ·v, sin φ·u + cos φ·v)
+     (karman.js rotateVelocity) and the state is re-projected —
+     div u′ = −sin φ·ω_z before the projection (the L4 identity
+     div u′ = −b·ω is the full-step case φ = θ_b, sin θ_b = b).
    · the cumulative rotation N·dt·θ_b reproduces the pinned protocol
      value 21.45900788570233° at dt = 0.004, N = 1500.
    ============================================================ */

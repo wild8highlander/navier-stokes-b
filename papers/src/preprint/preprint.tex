@@ -177,7 +177,7 @@ R(\theta, \hat{\mathbf{n}})\mathbf{u} = \mathbf{u}\cos\theta + (\hat{\mathbf{n}}
 \begin{theorem}[Properties of $b$ Rotation]
 \begin{enumerate}
     \item Length preservation: $|\mathbf{u}(t+\Delta t)| = |\mathbf{u}(t)|$
-    \item Energy preservation: $E = \frac{1}{2}\int|\mathbf{u}|^2\,dx = \mathrm{const}$
+    \item Energy preservation by the rotation: $E(R\mathbf{u}) = E(\mathbf{u})$ (the rotation step leaves $E$ unchanged; in the full system $dE/dt = -\nu\|\nabla\mathbf{u}\|^2 \le 0$ between rotations)
     \item No work: $\mathbf{F}\cdot\mathbf{v} = 0$
     \item No dissipation added
     \item Accelerated $\to$ wave motion
@@ -189,7 +189,7 @@ R(\theta, \hat{\mathbf{n}})\mathbf{u} = \mathbf{u}\cos\theta + (\hat{\mathbf{n}}
 \begin{theorem}[3D NSE Stabilization]
 If after each time step velocity $\mathbf{u}$ is rotated by $\theta_b = b\cdot\pi/2$ around vortex axis $\boldsymbol{\omega}$, then:
 \begin{enumerate}
-    \item $E(t) = \mathrm{const}$
+    \item $E(t) \le E(0)$: the rotation preserves $E$ exactly, viscosity dissipates it between rotations ($dE/dt = -\nu\|\nabla\mathbf{u}\|^2 \le 0$)
     \item $\|\boldsymbol{\omega}\|_\infty(t) \leq C(b,\nu)\|\boldsymbol{\omega}\|_\infty(0)$
     \item $\int_0^T \|\boldsymbol{\omega}\|_\infty\,dt < \infty$ (BKM)
     \item Solution $\mathbf{u}(\mathbf{x},t)$ remains smooth for all $t > 0$.

@@ -95,7 +95,6 @@ function run_l5(; N = 32, nu = 0.01, T = 6.0, dt = 0.004)
 
     function case(rotate::Bool)
         phi = dt * THETA
-        cph, sph = cos(phi), sin(phi)
         uh = copy(uh0)
         w0 = to_real(fft3_omega(uh))
         wmax_series = [maximum(sqrt.(w0[1].^2 .+ w0[2].^2 .+ w0[3].^2))]
@@ -123,7 +122,11 @@ function run_l5(; N = 32, nu = 0.01, T = 6.0, dt = 0.004)
                 cy = what[3] .* uperp[1] .- what[1] .* uperp[3]
                 cz = what[1] .* uperp[2] .- what[2] .* uperp[1]
                 Epre = sum(abs2, u) / 2 / N^3
-                un = [u[c] .+ q .* (upar[c] .+ cph .* uperp[c] .+ sph .* [cx, cy, cz][c] .- u[c]) for c in 1:3]
+                # вес — интерполяцией УГЛА (phi_eff = q·phi), не блендингом
+                # u + q.*(Ru − u): блендинг неортогонален и теряет |u′| на
+                # 2q(1−q)(1−cos φ)|u⊥|²; точный поворот на phi_eff изометричен
+                cph_q = cos.(q .* phi); sph_q = sin.(q .* phi)
+                un = [upar[c] .+ cph_q .* uperp[c] .+ sph_q .* [cx, cy, cz][c] for c in 1:3]
                 uh = proj(to_spec(un))
                 u = to_real(uh)
                 Epost = sum(abs2, u) / 2 / N^3

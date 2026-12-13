@@ -80,10 +80,10 @@ W(one correction) = 𝔅₁/ω_ref (coherent) or 2𝔅₁/ω_ref (isotropic)   [
 
 | Exp | Verifies | Result | Status |
 |---|---|---|---|
-| **T** | div-injection, O(θ) | slopes −1.000568 (TG), −1.000539/−1.000516/−1.000169 (rings x/y/z), R² ≥ 0.9995 | ✅ |
-| **A** | additivity in N | Q/N = 0.08896 vs analytic 0.08735, R² = 0.99999; dE linear, 1.44·10⁻⁴ per vortex | ✅ |
-| **B** | orientation algebra | ratios 0.6155/0.5604/0.3830 vs f_plane 0.6073/0.5513/0.3712 (x/y/z) | ✅ |
-| **C** | volume scans | fixed Γ: flat to 1.3%; fixed ω₀: slope 0.047509 vs θ_b·ω₀ = 0.046343, R² = 0.99985 | ✅ |
+| **T** | div-injection, exact identity (RHS = sinθ_b(n̂·ω) + (1−cosθ_b)(n̂·∇)(n̂·u)) | slopes +1.00000000, R² = 1.00000000 on TG and rings x/y/z | ✅ |
+| **A** | additivity in N | Q/N = 0.08896 vs analytic 0.08730, R² = 0.99999; dE linear, 1.44·10⁻⁴ per vortex | ✅ |
+| **B** | orientation algebra | ratios 0.6159/0.5607/0.3832 vs f_plane 0.6073/0.5513/0.3712 (x/y/z) | ✅ |
+| **C** | volume scans | fixed Γ: flat to 1.3%; fixed ω₀: slope 0.047509 vs sinθ_b·ω₀ = 0.046313, R² = 0.99985 | ✅ |
 | **D** | merging | co-rotating: additive at any separation; anti-parallel: 2 → 0 | ✅ |
 | **E** | decay dynamics | 8 rings, T = 2.0, ν = 0.005: B(T)/B(0) = 0.98275 | ✅ |
 | **G** | composition on SO(3) | aligned Θ = N·θ_b; random Θ_rms = √N·θ_b (4000 MC trials, < 0.2%) | ✅ |

@@ -5,10 +5,13 @@
 #
 # It verifies, with the lab's OWN solver functions, the two core identities:
 #
-#   T:  div(R_b u) = -theta_b * (n_b . omega) + O(theta_b^2)
-#       (regression slope of sampled div vs -theta_b*(n_b.omega) must be -1)
+#   T:  div(R_b u) = cos(th_b) div u + (1-cos(th_b)) (n.grad)(n.u)
+#                  + sin(th_b) (n_b . omega)          [EXACT identity]
+#       (regression of sampled div vs the exact RHS must give slope +1;
+#        the transport term is computed spectrally)
 #
-#   Q:  one b-kick on one vortex injects the flux  Q_b = theta_b * B, where
+#   Q:  one b-kick on one vortex injects the flux  Q_b = sin(th_b) * B
+#       (= b * B exactly, since sin(th_b) = b), where
 #       B = integral |n_b . omega| dV  is the b-charge (vorticity-weighted
 #       volume) — verified on Taylor-Green and on an exact axisymmetric ring.
 #
@@ -116,9 +119,9 @@ function main()
 
     B = b_charge(w, nb)
     Q = kick_flux(uhat, s, W, nsb_b_rotation_matrix())
-    ratio_tg = Q / (NSB_THETA_B * B)
+    ratio_tg = Q / (NSB_B * B)          # sin(th_b) = b exactly
 
-    # regression: div vs -theta_b*(n_b.omega)
+    # regression: div vs exact RHS sin(th_b)(n.omega) + (1-cos(th_b))(n.grad)(n.u)
     ruhat = nsb_zerofield(NG)
     nsb_rotate_pointwise!(ruhat, uhat, nsb_b_rotation_matrix(), s, W)
     divh = im .* (s.kx .* ruhat[1] .+ s.ky .* ruhat[2] .+ s.kz .* ruhat[3])
@@ -126,14 +129,19 @@ function main()
     divx = (zeros(NG, NG, NG), zr, zr)
     nsb_ifft_field!(divx, (divh, zero_complex(NG), zero_complex(NG)), W, s)
     wpar = nb[1] .* w[1] .+ nb[2] .* w[2] .+ nb[3] .* w[3]
-    xv = (-NSB_THETA_B) .* vec(wpar)
+    gh = nb[1] .* uhat[1] .+ nb[2] .* uhat[2] .+ nb[3] .* uhat[3]   # g = n.u
+    kn = s.kx .* nb[1] .+ s.ky .* nb[2] .+ s.kz .* nb[3]
+    dparx = (zeros(NG, NG, NG), zr, zr)
+    nsb_ifft_field!(dparx, (im .* kn .* gh, zero_complex(NG), zero_complex(NG)), W, s)
+    cth = cos(NSB_THETA_B)
+    xv = NSB_B .* vec(wpar) .+ (1.0 .- cth) .* vec(dparx[1])        # exact RHS
     yv = vec(divx[1])
     slope = dot(xv, yv) / dot(xv, xv)
     r2 = 1 - sum((yv .- slope .* xv).^2) / sum((yv .- mean(yv)).^2)
 
-    @printf("\n[TG]  B = %.4f   Q_b = %.6f   Q/(theta_b*B) = %.6f\n", B, Q, ratio_tg)
-    @printf("[TG]  theorem slope = %+.5f  (theory -1),  R2 = %.6f\n", slope, r2)
-    ok = ok && abs(slope + 1) < 0.02 && abs(ratio_tg - 1) < 0.01
+    @printf("\n[TG]  B = %.4f   Q_b = %.6f   Q/(b*B) = %.6f\n", B, Q, ratio_tg)
+    @printf("[TG]  theorem slope = %+.5f  (theory +1),  R2 = %.6f\n", slope, r2)
+    ok = ok && abs(slope - 1) < 0.02 && abs(ratio_tg - 1) < 0.01
 
     # --- T + Q on the exact ring -------------------------------------------
     gamma, sigma, R0 = 1.0, 0.3, 1.0
@@ -152,10 +160,10 @@ function main()
     Bring = b_charge(wrr, nb)
     Qring = kick_flux(uhat, s, W, nsb_b_rotation_matrix())
     fp = ring_fplane(:z)
-    theory = NSB_THETA_B * gamma * 2pi * R0 * fp
+    theory = NSB_B * gamma * 2pi * R0 * fp
     @printf("\n[ring] B = %.4f (exact %.4f)   Q_b = %.6f (exact %.6f)\n",
             Bring, gamma * 2pi * R0 * fp, Qring, theory)
-    @printf("[ring] Q/(theta_b*Gamma*L*f) = %.6f  (1 + O(theta_b^2))\n",
+    @printf("[ring] Q/(sin(th_b)*Gamma*L*f) = %.6f  (1 + O(theta_b^2))\n",
             Qring / theory)
     ok = ok && abs(Qring / theory - 1) < 0.05
 

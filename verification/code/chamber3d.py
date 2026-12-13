@@ -122,7 +122,6 @@ class ChamberFlow3D:
         # 2) b-поворот: угол φ = dt·θ_b вокруг локальной оси сглаженного вихря
         if self.b_rotation:
             phi = dt * THETA_B
-            c, s = math.cos(phi), math.sin(phi)
             u = [np.fft.irfftn(h, s=(self.N,) * 3) for h in uh]
             E_pre = self._norm3(u)
             # сглаженный вихрь: обнуляем моды k > N/6 ДО обратного преобразования
@@ -135,17 +134,22 @@ class ChamberFlow3D:
             wnorm = np.sqrt(wnorm2); wnorm[wnorm == 0] = 1.0
             q = (wnorm / wnorm.max()) ** 2          # квадратичный вес (L5)
             wx, wy, wz = (wi / wnorm for wi in w)
-            # u∥ = (u·ω̂)ω̂; u⊥ = u − u∥; u' = c·u⊥ + s·(ω̂×u⊥) + u∥
+            # u∥ = (u·ω̂)ω̂; u⊥ = u − u∥
             upar = (u[0]*wx + u[1]*wy + u[2]*wz)
             upx, upy, upz = u[0] - upar*wx, u[1] - upar*wy, u[2] - upar*wz
             crx = wy*upz - wz*upy
             cry = wz*upx - wx*upz
             crz = wx*upy - wy*upx
-            u2 = [c*upx + s*crx + upar*wx,
-                  c*upy + s*cry + upar*wy,
-                  c*upz + s*crz + upar*wz]
-            # вес поворота q (как в L5: ось от взвешенного вихря)
-            u2 = [u2[i] * (1.0 - q) + u[i] * q for i in range(3)]
+            # вес поворота q (как в L5: ось от взвешенного вихря) —
+            # интерполяцией УГЛА phi_eff = q·phi, а не блендингом
+            # u2*(1−q) + u*q: блендинг неортогонален (теряет |u′| на
+            # 2q(1−q)(1−cos φ)|u⊥|²) и инвертировал семантику веса L5
+            # (полный поворот доставался слабому вихрю). Точечный поворот
+            # на phi_eff изометричен при любом q: |u′(x)| = |u(x)|.
+            ceff, seff = np.cos(q * phi), np.sin(q * phi)
+            u2 = [ceff*upx + seff*crx + upar*wx,
+                  ceff*upy + seff*cry + upar*wy,
+                  ceff*upz + seff*crz + upar*wz]
             uh = [np.fft.rfftn(a) for a in u2]
             # повторная проекция Лерэ
             div = self.kx * uh[0] + self.ky * uh[1] + self.kz * uh[2]

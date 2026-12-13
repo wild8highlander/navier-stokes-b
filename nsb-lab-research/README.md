@@ -94,7 +94,7 @@ This repository **proves the mechanism and measures the constant**:
 
 | # | Exp | Verifies | Key result | Status |
 |---|-----|----------|------------|--------|
-| 1 | **T** | div-injection, O(θ) form | slope −1.0002…−1.0006, R² ≥ 0.9995 | ✅ |
+| 1 | **T** | div-injection, exact identity | slope +1.00000000, R² = 1.00000000 | ✅ |
 | 2 | **A** | additivity in N merged rings | Q/N = 0.08896 (theory 0.08735), R² = 0.99999 | ✅ |
 | 3 | **B** | L¹ orientation algebra | f_plane errors 1.4–3.2% → halved for a half-kick | ✅ |
 | 4 | **C** | volume scans | slope θ_b·ω₀: 0.04751 / 0.04634, R² = 0.99985 | ✅ |

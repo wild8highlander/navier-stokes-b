@@ -159,7 +159,7 @@ of the computed solution within the window, not a general theorem."*
 ## 6. The b-correction mathematics
 
 Rotation R = Rodrigues(θ_b, axis (0.3, −0.5, √0.66)) with
-θ_b = arcsin(1/(4π + 2√3)) ≈ 0.0783.
+θ_b = arcsin(1/(4π + 2√3)) ≈ 0.0624 rad = 3.5765° (sin θ_b = b = 0.0623812…).
 
 **Full symmetry** u′(x) = R u(R⁻¹x): for the specific quarter-turn R about z
 implemented by the lab (R(x,y,z) = (−y, x, z)), R⁻¹ maps the lattice onto
@@ -173,10 +173,11 @@ or damp anything, and the audit verifies `|sup ω′ − sup ω| / sup ω < 1e-9
 exactly preserved, verified to 1e-12), but
 
 ```
-div(Ru) = cos θ · div u + sin θ · curl u
+div(Ru) = cos θ · div u + (1 − cos θ)(n̂·∇)(n̂·u) + sin θ · (n̂·curl u)
 ```
 
-so a Beltrami field (curl u = u ≠ 0) acquires ‖div‖ = sin θ · ‖u‖ ≈ 0.078‖u‖.
+so a Beltrami field (curl u = u ≠ 0) acquires ‖div‖ ≈ sin θ_b · ‖u‖ ≈ 0.0624‖u‖
+(leading term; the transport term (n̂·∇)(n̂·u) adds the O(θ_b²) correction).
 The audit measures the injected RMS divergence, then reprojects (Leray) and
 verifies the divergence returns to machine level. Since BKM-type criteria
 rely on the vorticity structure and the structure is untouched
@@ -184,8 +185,10 @@ rely on the vorticity structure and the structure is untouched
 regularization effect is possible — which is exactly what `ck_b_effect`
 asserts numerically.
 
-**2-D kicks in the flow lab**: the same rotation is applied to (u, v) of the
-β-plane model every t_adv (or t_adv/2 in hard mode). The injected divergence
+**2-D kicks in the flow lab**: the *transpose* (opposite-direction) rotation
+u′ = (cosθ·u − sinθ·v, sinθ·u + cosθ·v) is applied to (u, v) of the
+β-plane model every t_adv (or t_adv/2 in hard mode); for it
+div u′ = cos θ · div u − sin θ · ω_z. The injected divergence
 is measured in spectral space before reprojection; typical values
 O(1e-5 … 1e-3) document that the injection is real but small, and the
 subsequent dynamics is unchanged.

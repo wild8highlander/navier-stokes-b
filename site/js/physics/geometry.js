@@ -494,11 +494,14 @@ export function brakingResiduals(b, thetaB) {
 /**
  * The discrete b-rotation of a vector — the identity
  * u′ = u∥ + cos θ_b·u⊥ + sin θ_b·(ω̂×u⊥) in the 2D reduction
- * u′ = (u_x − b·u_y, u_y + b·u_x), which is exactly a rotation
- * through θ_b because sin θ_b = b.
+ * u′ = (cosθ_b·u_x − sinθ_b·u_y, sinθ_b·u_x + cosθ_b·u_y),
+ * with sin θ_b = b and cos θ_b = √(1−b²): exactly a rotation through
+ * θ_b, so |u′| = |u| pointwise. (The first-order form u + b·(ẑ×u) is
+ * NOT the rotation — it inflates |u′|² by (1 + b²).)
  */
 export function rotate2D(x, y, b) {
-  return { x: x - b * y, y: y + b * x };
+  const c = Math.sqrt(1 - b * b);
+  return { x: c * x - b * y, y: b * x + c * y };
 }
 
 /* ---------------------------------------------------------------

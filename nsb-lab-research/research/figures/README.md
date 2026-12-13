@@ -17,7 +17,7 @@ no top/right spines, palette `#0F2440 / #C25E00 / #5B7C99` (+ gold
 
 | File | Experiment | What it shows |
 |---|---|---|
-| `fig1_theorem.png` | **T** | div(R_b u) vs −θ_b(n_b·ω) on Taylor–Green: slope −1.0006, R² = 0.99992 |
+| `fig1_theorem.png` | **T** | div(R_b u) vs the exact RHS sinθ_b(n_b·ω) + (1−cosθ_b)(n_b·∇)(n_b·u) on Taylor–Green: slope +1.000000, R² = 1.00000000 |
 | `fig2_nscan.png` | **A** | kick flux and energy cost vs N merged rings — linear, R² = 0.99999 |
 | `fig3_orientation.png` | **B** | orientation algebra: Q/(θ_b·Γ·L) for ring normals x/y/z |
 | `fig4_volume.png` | **C** | volume scans: fixed Γ (flat) and fixed ω₀ (linear, slope θ_b·ω₀) |

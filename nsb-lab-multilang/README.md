@@ -83,7 +83,8 @@ and honest Richardson/`t*` extrapolation machinery that prefers to say
 
 The `navier-stokes-b` repository proposes the following "correction": given a
 velocity field u, apply a fixed rotation R (a Rodrigues rotation by the angle
-θ_b = arcsin(1/(4π + 2√3)) ≈ 0.0783 rad around the axis (0.3, −0.5, √0.66))
+θ_b = arcsin(1/(4π + 2√3)) ≈ 0.0624 rad = 3.5765°, sin θ_b = b = 0.0623812…,
+around the axis (0.3, −0.5, √0.66))
 in one of two ways:
 
 1. **Full lattice symmetry**: u′(x) = R u(R⁻¹x). On a periodic grid with the
@@ -92,8 +93,9 @@ in one of two ways:
    itself and every conserved integral is preserved to machine precision.
 2. **Pointwise rotation**: u′(x) = R u(x). This is an isometry of L² (energy
    preserved exactly) but it **breaks incompressibility**: div(Ru) =
-   cos θ · div u + sin θ · curl u, so any field with nonzero curl acquires
-   nonzero divergence. The lab measures the injected ‖div‖ RMS and then
+   cos θ · div u + (1 − cos θ)(n̂·∇)(n̂·u) + sin θ · (n̂·curl u), so any field
+   with nonzero curl component along the rotation axis acquires nonzero
+   divergence (≈ sin θ_b · ‖n̂·curl u‖ ≈ 0.0624·‖…‖). The lab measures the injected ‖div‖ RMS and then
    demonstrates that a Leray reprojection restores div u = 0 to machine level
    while leaving the physics intact.
 

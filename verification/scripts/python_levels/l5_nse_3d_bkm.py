@@ -125,7 +125,6 @@ class Spectral3D:
 def run_case(solver, uh, nu, T, dt, rotate=False, theta=THETA):
     N = solver.N
     phi = dt * theta
-    cph, sph = math.cos(phi), math.sin(phi)
 
     def rhs(uh):
         # скоростная форма: dû/dt = −P(u·∇u) − νk²û; нелинейный член — на 3/2-сетке
@@ -172,8 +171,13 @@ def run_case(solver, uh, nu, T, dt, rotate=False, theta=THETA):
             u_par = (u * what).sum(0)[None] * what
             u_perp = u - u_par
             E_pre = float((u**2).sum() / 2 / N**3)
-            Ru = u_par + cph * u_perp + sph * np.cross(what, u_perp, axis=0)
-            u_new = u + q[None] * (Ru - u)          # поворот с весом q
+            # вес — интерполяцией УГЛА (phi_eff = q·phi), а не блендингом
+            # u + q·(Ru − u): блендинг неортогонален и теряет |u′| на
+            # 2q(1−q)(1−cos φ)|u⊥|² (точная невязка энергии 2.95e-5 в L5).
+            # Точечный поворот на phi_eff ортогонален при любом q ∈ [0, 1].
+            phi_eff = q * phi
+            cq, sq = np.cos(phi_eff), np.sin(phi_eff)
+            u_new = u_par + cq * u_perp + sq * np.cross(what, u_perp, axis=0)
             uh = solver.trunc(solver.project(solver.to_spec(u_new)))
             u = solver.to_real(uh)
             E_post = float((u**2).sum() / 2 / N**3)

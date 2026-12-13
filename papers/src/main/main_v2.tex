@@ -503,7 +503,7 @@ R(\theta, \hat{\mathbf{n}})\mathbf{u} = \mathbf{u}\cos\theta + (\hat{\mathbf{n}}
 Поворот~\eqref{eq:rotation-step}--\eqref{eq:rodrigues} обладает следующими свойствами:
 \begin{enumerate}
     \item \textbf{Сохранение длины}: $|\mathbf{u}(t+\Delta t)| = |\mathbf{u}(t)|$ (ортогональность $R$);
-    \item \textbf{Сохранение энергии}: $E(t) = \tfrac{1}{2}\int|\mathbf{u}|^2\,dx = \mathrm{const}$;
+    \item \textbf{Сохранение энергии поворотом}: $E(R\mathbf{u}) = \tfrac{1}{2}\int|R\mathbf{u}|^2\,dx = \tfrac{1}{2}\int|\mathbf{u}|^2\,dx = E(\mathbf{u})$ (шаг поворота энергию не меняет; в полной системе $dE/dt = -\nu\|\nabla\mathbf{u}\|^2 \le 0$ между поворотами);
     \item \textbf{Не совершает работу}: $\mathbf{F}\cdot\mathbf{v} = 0$;
     \item \textbf{Не добавляет диссипацию};
     \item \textbf{Превращает ускоренное движение в волновое}.
@@ -543,7 +543,7 @@ R(\theta, \hat{\mathbf{n}})\mathbf{u} = \mathbf{u}\cos\theta + (\hat{\mathbf{n}}
 \label{thm:stabilization}
 Рассмотрим 3D NSE~\eqref{eq:nse-3d} с модификацией~\eqref{eq:rotation-step}: после каждого шага по времени скорость $\mathbf{u}$ поворачивается на угол $\theta_b = b\cdot\pi/2$ вокруг оси вихря $\boldsymbol{\omega}$. Тогда:
 \begin{enumerate}
-    \item \textbf{Энергия сохраняется}: $E(t) = \tfrac{1}{2}\int|\mathbf{u}|^2\,dx = \mathrm{const}$;
+    \item \textbf{Энергия не возрастает}: поворот сохраняет $E$ точно, а между поворотами $dE/dt = -\nu\|\nabla\mathbf{u}\|^2 \le 0$, поэтому $E(t) \le E(0)$; без вязкости $E = \mathrm{const}$;
     \item \textbf{Вихрь ограничен}: $\|\boldsymbol{\omega}\|_\infty(t) \leq C(b,\nu)\cdot\|\boldsymbol{\omega}\|_\infty(0)$ для всех $t > 0$;
     \item \textbf{BKM выполнен}: $\int_0^T\|\boldsymbol{\omega}\|_\infty\,dt \leq C\cdot T\cdot\|\boldsymbol{\omega}\|_\infty(0) < \infty$;
     \item \textbf{Гладкость}: решение $\mathbf{u}(\mathbf{x},t)$ остаётся гладким для всех $t > 0$.

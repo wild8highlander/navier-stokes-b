@@ -142,11 +142,15 @@ trilinearly interpolated field advection; a neutral condensation threshold
 that stays unreached so the background remains clean.
 
 **The rotation operator** (shared): at every step the velocity field is
-rotated by `φ = dt·θ_b` about the local vorticity axis — Rodrigues form,
-Leray projection absorbing the gradient part, vorticity recomputed from
-the rotated velocity. The signed energy-injection audit runs on every
-step of every run; the recorded value is exactly zero (the |ΔE| values
-in the protocols are the *symmetric* rotation cost, not injection).
+rotated by the exact Rodrigues form with per-step angle `φ = dt·θ_b`;
+the quadratic vorticity weight enters through the ANGLE
+(`φ_eff = q·φ`, q = (|ω|/max|ω|)², as in protocol L5) — never by
+blending vectors. The Leray projection absorbs the gradient part and the
+vorticity is recomputed from the rotated velocity. The signed
+energy-injection audit runs on every step of every run; the recorded
+|ΔE| is the projection/dealiasing remainder only (≲ 1e-9,
+protocol-dependent) — the pointwise rotation itself is an exact
+isometry, so no blend loss and no energy injection occur.
 
 ## Output schema
 
