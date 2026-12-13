@@ -47,3 +47,40 @@ python tools/jhtdb_compare.py
 * it **never** modifies a pinned protocol — the comparison is a report;
 * it never touches the network; the token-based JHTDB download is the
   user's own step, outside this module.
+
+---
+
+## `build_release.py` — the one-command bundle pipeline (v4.2+)
+
+```bash
+python3 tools/build_release.py            # all steps, in order
+python3 tools/build_release.py --only latex
+```
+
+Order: `verify → docx → pptx → polish_docx → polish_pptx → pdf → scrub → latex`.
+Requirements: `python-docx`, `python-pptx`, `pikepdf`, LibreOffice (`soffice`),
+`tectonic` for the four LaTeX PDFs.
+
+### Pipeline scripts
+
+| Script | Role |
+|---|---|
+| `patch_release_docx.py` | inserts chapters No.20/No.21 + v4.2 stats (idempotent) |
+| `patch_release_pptx.py` | inserts the two R7 slides + v4.2 colophon (idempotent) |
+| `polish_release_docx.py` | **v3** — editorial/metadata polish of the docx: colour-coded claim-box title bars, table autofit + zebra + repeat headers + no mid-row splits, running-head `v4.2`, body first-line indents, Word-artifact drop, stale cover stamps updated |
+| `polish_release_pptx.py` | **v3** — deck document properties: author `wild8highlander`, proper titles, no tool traces |
+| `scrub_pdf_metadata.py` | **v3** — neutral DocInfo + XMP on every PDF of the bundle |
+| `gen_release_latex.py` | **v3** — rebuilds `latex/*.tex` from the polished masters: academic title page (double rule frame, repository link, IPL-RP-1.0 license note), running heads (chapter left / page right), five colour-coded breakable `tcolorbox` claim environments, colour square list markers, `xltabular` long tables, real display math, beamer decks with title/colophon frames |
+
+All polish/scrub steps are idempotent and safe to re-run at any time.
+
+### LaTeX rebuild after regenerating the sources
+
+```bash
+python3 tools/gen_release_latex.py
+tectonic b_bridge_release/latex/monograph_en.tex
+tectonic b_bridge_release/latex/monograph_ru.tex
+tectonic b_bridge_release/latex/slides_en.tex
+tectonic b_bridge_release/latex/slides_ru.tex
+python3 tools/scrub_pdf_metadata.py
+```

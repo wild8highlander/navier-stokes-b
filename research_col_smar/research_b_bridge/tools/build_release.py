@@ -5,12 +5,16 @@ from the live data, in one command.
 
 Steps (mirrors what the v4.2 upgrade of 2026-12-13 did, now codified):
 
-  1. verify  — bb_cli.py verify (claims/gates/manifest) — must print OK
-  2. patch   — chapters No.20/No.21 + v4.2 stats into the 4 monograph docx
-               (idempotent: skips if "Chapter 20" already present)
-  3. slides  — the two new slides + colophon v4.2 into the pptx decks
-  4. pdf     — soffice convert docx/pptx -> pdf
-  5. latex   — regenerate latex/*.tex from the docx/pptx (tectonic-ready)
+  1. verify       — bb_cli.py verify (claims/gates/manifest) — must print OK
+  2. patch        — chapters No.20/No.21 + v4.2 stats into the monograph docx
+                    (idempotent: skips if "Chapter 20" already present)
+  3. slides       — the two new slides + colophon v4.2 into the pptx decks
+  4. polish_docx  — editorial/metadata polish of the docx (v3, idempotent)
+  5. polish_pptx  — deck metadata scrub (v3, idempotent)
+  6. pdf          — soffice convert docx/pptx -> pdf
+  7. scrub        — neutral PDF metadata on every PDF of the bundle
+  8. latex        — regenerate latex/*.tex from the docx/pptx (tectonic-ready)
+                    then build the four LaTeX PDFs (optional, --pdf skips)
 
 The heavy lifting lives in the same scripts that produced v4.2; they are
 versioned alongside the module so the bundle is reproducible:
@@ -18,8 +22,8 @@ versioned alongside the module so the bundle is reproducible:
     python3 tools/build_release.py            # all steps
     python3 tools/build_release.py --only latex
 
-Requirements: python-docx, python-pptx, LibreOffice (soffice); tectonic for
-the LaTeX PDFs (optional, --pdf only builds the soffice PDFs).
+Requirements: python-docx, python-pptx, pikepdf, LibreOffice (soffice);
+tectonic for the LaTeX PDFs.
 """
 import argparse
 import subprocess
@@ -57,10 +61,22 @@ def step_patch_docx():
 def step_patch_pptx():
     sh(["python3", _locate("patch_release_pptx.py")])
 
+def step_polish_docx():
+    # editorial/metadata polish: claim-box title bars, table autofit+zebra,
+    # running-head v4.2, body indents, artifact drop (idempotent)
+    sh(["python3", _locate("polish_release_docx.py")])
+
+def step_polish_pptx():
+    sh(["python3", _locate("polish_release_pptx.py")])
+
 def step_pdf():
     for sub in ("monograph_EN", "monograph_RU", "presentation_EN", "presentation_RU"):
         for f in sorted((REL / sub).glob("*.docx")) + sorted((REL / sub).glob("*.pptx")):
             sh(["soffice", "--headless", "--convert-to", "pdf", "--outdir", REL / sub, f])
+
+def step_scrub():
+    # neutral DocInfo/XMP on every PDF (soffice and tectonic alike)
+    sh(["python3", _locate("scrub_pdf_metadata.py")])
 
 def step_latex():
     sh(["python3", _locate("gen_release_latex.py")])
@@ -69,10 +85,14 @@ STEPS = {
     "verify": step_verify,
     "docx": step_patch_docx,
     "pptx": step_patch_pptx,
+    "polish_docx": step_polish_docx,
+    "polish_pptx": step_polish_pptx,
     "pdf": step_pdf,
+    "scrub": step_scrub,
     "latex": step_latex,
 }
-ORDER = ["verify", "docx", "pptx", "pdf", "latex"]
+ORDER = ["verify", "docx", "pptx", "polish_docx", "polish_pptx", "pdf",
+         "scrub", "latex"]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
