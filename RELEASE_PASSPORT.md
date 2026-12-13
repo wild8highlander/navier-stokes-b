@@ -32,6 +32,9 @@
 | Base series T/A/B/C/D/E/G/F | **PASS** (golden match, rel 1e-9) | 2026-12-07 (S14) |
 | Extended battery H/I/J/K | **PASS** (golden match) | 2026-12-07 (S14) |
 | **S_sign** — the sign regression of the flux identity (`+sin θ_b`, fixed 2026-12-07) | **PASS**: slope div on +(n_b·ω) = 0.06238119412102829 ≈ sin θ_b; flipped = − | 2026-12-07 |
+| **Exp T exact identity** (v5: full RHS incl. spectral transport term) | **PASS**: slope **+1.00000000**, R² = 1.00000000 on TG + rings x/y/z; leading-term-only slope +1.000000 (O(θ_b²) scatter) | 2026-12-13 (v5) |
+| **L5 rotation energy audit** (v5: angle interpolation instead of blend) | **PASS**: max\|ΔE\|/step = **7.52e-10** (was 1.44e-9); chamber3d isometry 4.44e-16 | 2026-12-13 (v5) |
+| **Monograph/paper fixes** (v5): θ_b constant 0.0624 in PHYSICS/README; sign in 3 selftest messages; E(t) ≤ E(0) in legacy papers; B_VOLUME tables refreshed | **DONE** (50 files, patch v5) | 2026-12-13 |
 | Julia mirror (B = 118.638640, monitor = 0.999688) | **MANDATORY with Julia** (CI `research-golden` job); honest skip without | per push (CI) / nightly |
 | Kolmogorov bridge numbers (η = 10…84 µm; V₁ = 4.2·10⁻¹⁵…2.5·10⁻¹² m³; m_abs = 1.2301157) | corrected 2026-12-07 (review item 2) | 2026-12-07 |
 | **VQ battery** (item 7: Q1–Q4, NEG×3 controls, ARB×8 axes, TURB bound) | **ALL PASS** (`b_volume_predictions.py`, `summary_predictions.json`) | 2026-12-07 |

@@ -1,0 +1,411 @@
+\documentclass[14pt]{beamer}
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\usepackage{booktabs,tabularx,amsmath,amssymb}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\title{The b-Bridge — v4.2 (R7 complete)}
+\author{wild8highlander}
+\date{2026-12-13 $\cdot$ 125/125 claims $\cdot$ 125/149 gates $\cdot$ 845-file manifest}
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+\begin{frame}{The b-Bridge}
+\begin{itemize}
+
+\item A unified functional, two closure routes, and the coherence channel in DNS turbulence
+
+\item b = 1/(4$\pi$ + 2$\sqrt{3}$) $\approx$ 0.0623811941 — the single numeric input of the program
+
+\item research\_col\_smar/research\_b\_bridge $\cdot$ v4.2 $\cdot$ commit f63f814 $\cdot$ 2026-12-12
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Does turbulence select polarization rotation by the angle $\theta$b = arcsin(b)?}
+\begin{itemize}
+
+\item ✦
+
+\item One parameter
+
+\item b = 1/(4$\pi$ + 2$\sqrt{3}$) $\approx$ 0.0623811941 is the single numeric input; everything else is measured, never assigned.
+
+\item ✦
+
+\item Two closure routes
+
+\item ROUTE A — Lilly flux matching, amplitude statistics, shielded (responds only at O(b$^{2}$)).
+
+\item ROUTE B — Germano a priori, the signed third-order correlation, responds already at O(s) — the coherence channel.
+
+\item ▤
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The single input: the geometric constant}
+\begin{itemize}
+
+\item b = 1/(4$\pi$ + 2$\sqrt{3}$) = 0.0623811941
+
+\item $\theta$b = arcsin(b) = 0.0624217236 rad $\approx$ 3.58°
+
+\item 1 − cos $\theta$b = 1.9476$\cdot$10$^{-}$$^{3}$ $\approx$ b$^{2}$/2
+
+\item The operator B$\theta$ rotates the velocity by the angle $\theta$ about the local vorticity axis:
+
+\item B$\theta$[u] = u∥ + cos $\theta$$\cdot$u⊥ + sin $\theta$$\cdot$($\omega$̂$\times$u⊥)
+
+\item Expansion in s = sin $\theta$ with the field factor w = $\omega$̂$\times$u⊥ turns any response into a Taylor series with a single insertion — «the coherence generator».
+
+\item The operator is energy-neutral and O(3)-equivariant — the symmetry theorems are untouched
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The curve Cs(s), CK(s): determinism J1 to 6.7$\cdot$10$^{-}$$^{1}$⁶ $\cdot$ protocol p3c, all\_pass = true}
+\begin{itemize}
+
+\item J1
+
+\item The curve is deterministic (identity 6.7$\cdot$10$^{-}$$^{1}$⁶)
+
+\item J2
+
+\item The response is linear ($\beta$₁ = 1.00000002–1.00000003)
+
+\item J3
+
+\item The balance angle s* = 1.21–1.38 lies outside the rotation range (s $\le$ 1)
+
+\item J4
+
+\item At $\theta$b Route A shifts $\le$ 0.06 \%, Route B injects Csinj = 0.0338–0.0365 = 21–22 \% of the Route-A value
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Cs = 1 / ( $\pi$ $\cdot$ (3CK/2)3/4 $\cdot$ sqrt $\kappa$S($\Delta$) )}
+\begin{itemize}
+
+\item The hub
+
+\item Lives on ⟨|S̄|$^{3}$⟩, the absolute third moment of the filtered strain.
+
+\item Calibration
+
+\item The exact Gaussian benchmark $\kappa$S = 1.1418394; Cs($\kappa$S = 1) = 0.17327 against Lilly's 0.17326 ($\Delta$ = 6$\cdot$10$^{-}$⁶ — rounding level).
+
+\item What the correction means
+
+\item All field incoherence is collected in $\kappa$S($\Delta$) $\ge$ 1 (Lyapunov); the old form hid the moment closure in $\kappa$S without the root.
+
+\item Route A is shielded from the rotation: $\Delta$$\kappa$S/$\kappa$S $\le$ 0.32 \% at $\theta$b — theorem T3
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{THEOREM T3}
+\begin{itemize}
+
+\item What responds at O(s), and what at O(b$^{2}$)
+
+\item 1
+
+\item Every third-order statistic of B$\theta$u receives an O(s) response on any field, including Gaussian — verified to 3$\cdot$10$^{-}$⁸.
+
+\item 2
+
+\item $\kappa$S and E(k) respond only at O(b$^{2}$) — $\Delta$$\kappa$S/$\kappa$S $\le$ 0.32 \%, $\Delta$Cs/Cs $\le$ 0.16 \% through Route A.
+
+\item 3
+
+\item All first-order tensors A₂, A₃, B₂, B₃, Λ₁, Λ₂, M3⁽$^{1}$⁾ are in closed form — one functional, seven tensors, no unresolved contraction.
+
+\item Protocol p2b, all\_pass = true
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{24 snapshots of the sampled window, |$\omega$| mid-plane}
+\begin{itemize}
+
+\item $\nu$ =0.0035
+
+\item dt =0.004
+
+\item seed424242
+
+\item 24 snapshots $\times$10 steps
+
+\item 1600-step spin-up
+
+\item $\varepsilon$ =5.70$\cdot$10−3
+
+\item Clarification per ROADMAP R1: the numbers are properties of the sampled window of a slowly decaying forced-decay state, not of a stationary ensemble; the old stationary-DNS wording has been removed from the texts.
+
+\item Linear response 4$\cdot$10−5 $\cdot$ NG(0) = +2.58$\cdot$10−4 on 24/24 $\cdot$ b-shift 1.08–1.13 (O(1)) $\cdot$ $\kappa$S shield $\le$ 7$\cdot$10−5
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The between-run ensemble: 4 streams, 96 snapshots}
+\begin{itemize}
+
+\item 16/16
+
+\item realizations: forward sign on all (No.7)
+
+\item 96/96
+
+\item snapshots of four streams forward (No.8)
+
+\item +4.19$\cdot$10−4
+
+\item the mean base on 24/24 cross-method rows (No.17, RK4)
+
+\item The injected constant 0.208 $\pm$ 0.011 sits in the band on 16/16; the w3 rotation c3 = −0.432 $\pm$ 0.030 — the universality candidate is confirmed as an ensemble fact.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The coherence-channel share is}
+\begin{itemize}
+
+\item r = 1.93 / 1.87 / 1.10 (sharp, $\Delta$ = 2/3/4 dx)
+
+\item r = 0.88 / 0.94 / 0.91 (Gaussian, 2/4/6 dx)
+
+\item r = 0.334 at $\Delta$ = 6 dx sharp
+
+\item The $\kappa$S plateau [1.1385, 1.1467]; the Route-B share grows 0.125 $\to$ 0.335 with $\Delta$ (No.5); the blanket hypothesis of an O(1) ratio was refuted on the record — the repository’s model of honest bookkeeping. Gate G1: bitwise in the generating environment, 8.5$\cdot$10−14 (machine precision) elsewhere — the environment qualifier.
+
+\item r($\Delta$) decays to 0.334 at 6dx sharp — the No.11 finding
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Nested ANOVA of the 96-snapshot population}
+\begin{itemize}
+
+\item $\eta$2 = 0.98–1.00
+
+\item the between-stream share of every coherent quantity ($\varepsilon$’s share is only 0.056)
+
+\item 0.430
+
+\item the measured anticonservativity of the cluster bootstrap at k = 4 $\to$ the recommended interval: two-stage t(3)
+
+\item The sign is resolved (96/96, 100 \% of 4000 replicas, all LOO subsets positive), the magnitude is not: NG(0) = [−1.80; +5.48]$\cdot$10−4 contains zero.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{THE CAMPAIGN: FROM 4 TO 16 STREAMS}
+\begin{itemize}
+
+\item NG(0) = +2.23$\cdot$10−4
+
+\item [+1.39; +3.07]$\cdot$10−4 $\cdot$ t = 5.66 $\cdot$ k = 16 streams, 384 snapshots
+
+\item k = 4
+
+\item $\to$ [−1.80, +5.48]$\cdot$10−4
+
+\item (open)
+
+\item k = 10
+
+\item $\to$ +1.864$\cdot$10−4 [+0.80, +2.93]$\cdot$10−4
+
+\item (t = 3.96)
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{DEVIATION X2 $\cdot$ NOTHING TO FIX — DESCRIBE}
+\begin{itemize}
+
+\item One stream in ten is a backscatter state — and it is transient
+
+\item seed424246:NG(0) < 0 on 24/24 with healthy $\kappa$S = 1.1403 and Re$\lambda$ = 166.8
+
+\item after+1600 steps:−3.67$\cdot$10−5 $\to$ +2.28$\cdot$10−5 (forward 24/24)
+
+\item censusp̂ = 0.10, Clopper–Pearson[0.0025, 0.4450]
+
+\item No large-scale diagnostic (Elarge, Ularge, Slarge, asymmetry, vortex stretching) separates the states — the stream-level sign of the base is a property of the window phase, not a flow regime; the forward class gives r = 1.50 [+0.87, +2.13] at k = 16 — excludes zero.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Negative results: steeper, not Kolmogorov}
+\begin{itemize}
+
+\item The viscosity ladder (No.9)
+
+\item $\nu$ = 0.0035 $\to$ 0.01
+
+\item Re$\lambda$
+
+\item 166.9 $\to$ 61.7
+
+\item kmax/k$\eta$
+
+\item 1.24 $\to$ 3.32
+
+\item slope
+
+\item −3.34 $\to$ −9.73
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The sign is solver-independent; the magnitude is not — yet}
+\begin{itemize}
+
+\item R1 determinism: bitwise (0.0)
+
+\item forward base 24/24, mean +4.19$\cdot$10−4
+
+\item filed: $\kappa$S 1.1652 vs 1.1418 $\cdot$ slope −2.15 vs −3.31 $\cdot$ Re$\lambda$ 36.9 vs 161.6
+
+\item R2/R3/R4/R6 are the same decay stage as No.13 (injection cadences: 4 fields per step under RK4 versus 2 under RK2); the magnitude comparison becomes meaningful only in R7, where both solvers stand at true stationarity.
+
+\item RK4 + rotational form + full-complex FFT: nothing shared with the engine
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The sweep r(c) = c/c* on a 2001-point grid}
+\begin{itemize}
+
+\item c* = NG(0)/N(1) = 0.0485
+
+\item the b-free measurement (against the pinned b = 0.0624)
+
+\item r(b) = 1.29 $\in$ [+0.72; +2.81]
+
+\item verdict: b is data-compatible
+
+\item 14.6 \% $\pm$ 0.5 \%
+
+\item the selection percentile: the share of control constants on [0, 3b] that fit no worse than b
+
+\item At this interval width the data do not distinguish b from its neighbors — narrowing is the campaign's job (R8), not an editorial one; the identity r(c) = c/c* is verified to 4.4$\cdot$10−16.
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{NOT PROVED $\to$ MEASURED}
+\begin{itemize}
+
+\item b is derived
+
+\item $\to$b is taken as input
+
+\item the base is always positive
+
+\item $\to$1 of 16 streams is a transient backscatter draw
+
+\item the Kolmogorov range
+
+\item $\to$not reproduced, the protocol decays
+
+\item b is selected by the data
+
+\item $\to$compatibility r(b) = 1.29, but 14.6 \% fit no worse
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{The Re-targeted calibration: monotone, not first-order}
+\begin{itemize}
+
+\item • Five-point curve P $\mapsto$ Re\_$\lambda$ on the same solver: 31.64 $\to$ 402.3, 10 $\to$ 787.6, 3.33 $\to$ 289.4, 1.11 $\to$ 253.9, 0.37 $\to$ 209.3
+
+\item • Frozen by the nearest-point rule at the registered target Re\_$\lambda$ = 165: P\_STAR = 0.37 (log–log residual 0.188 filed vs 0.10)
+
+\item • W-block at the frozen point: Route-B share 0.1207 — inside W5 [0.10, 0.30]
+
+\item • Filed with the diagnosis: C2 (Re\_$\lambda$ 209.34 > [150,180]), W4 (slope −9.62), W4b (C\_K 0.111), C3 (P\_in/eps = −0.174)
+
+\item • Bitwise determinism: the 60-step rerun reproduces the state with zero difference (D1)
+
+\item FILED, NOT TUNED AWAY — the map is monotone; the first-order rule does not close the registered bandsb is taken as input
+
+\item the base is always positive
+
+\item $\to$1 of 16 streams is a transient backscatter draw
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Natural forcing: the channel does not open at Re\_$\lambda$ $\approx$ 209}
+\begin{itemize}
+
+\item • Four literature-anchored profiles on the bitwise-identical No.20 state (T\_LO = 21.83): solar (Kopp \& Lean 2011), tidal M2 (Munk \& Wunsch 1998), wind OU gusts (Garratt 1977; Wieringa 1977), evaporation bursts (Yu 2007; Wang 2002)
+
+\item • Amplitudes are literature-anchored, not re-tuned; mean(m) = 1 by construction (N2); base state bitwise from No.20 (N0)
+
+\item • State robust on all profiles: Re\_$\lambda$ 202–224 (N6); the machinery works — wind std(m) = 0.397 (N7a), dissipation tracks the forcing (N7b)
+
+\item • But the coherence channel does not open: Route-B share 0.028–0.035 against the band [0.10, 0.30] — N4 filed on every profile with the full record
+
+\item THE REGISTERED R7 OUTCOME — a measured fact of the synthetic protocol; the natural regime at higher Re\_$\lambda$ stays open (R8/R9)b is taken as input
+
+\item the base is always positive
+
+\item $\to$1 of 16 streams is a transient backscatter draw
+
+\item the Kolmogorov range
+
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{REPRODUCIBILITY}
+\begin{itemize}
+
+\item The program colophon
+
+\item 125/125
+
+\item ledger claims recomputed (v4.2) by the engine
+
+\item 125/149
+
+\item gates, 24 (v4.2) deviations registered with diagnoses
+
+\item 845 files
+
+\item the SHA-256 manifest, 0 mismatches
+
+\item 22/22
+
+\end{itemize}
+\end{frame}
+
+
+\end{document}
