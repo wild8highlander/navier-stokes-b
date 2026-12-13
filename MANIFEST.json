@@ -1076,8 +1076,8 @@
       "bytes": 3523
     },
     "nsb_kit/tests/test_workflows_audit.py": {
-      "sha256": "a97faf69b8ab2b5aa072ecbd9aeec84a16b62fdedcf8216b6b6d3706e130f3d8",
-      "bytes": 6853
+      "sha256": "1df1867f3cb194f3b6b46cedb2937d1ad68ffa37227cbd8ca63b33103daf0c65",
+      "bytes": 7964
     },
     "nsb_kit/workflows.py": {
       "sha256": "c15ed5ec55a15e0d19ef1ba46351d0d8ead462c2341f59c6973939b325350181",

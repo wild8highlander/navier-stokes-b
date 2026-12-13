@@ -30,9 +30,16 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.12"
+      - name: Install pyyaml and the pinned mpmath (the real nsb_kit import chain)
+        run: |
+          # Both pins come from requirements-ci.txt. The scientific core of
+          # nsb_kit (__init__ -> constants) imports mpmath, so the gates below
+          # run through the FULL package import path — the same runtime the
+          # tests job uses. 2026-12-13: a lighter env had no mpmath and died
+          # with ModuleNotFoundError on nsb_kit/constants.py.
+          pip install -q pyyaml==6.0.2 mpmath==1.3.0
       - name: Parse every workflow and reject unquoted colons in name values
         run: |
-          pip install -q pyyaml
           python - <<'PY'
           import glob, re, sys
           import yaml
@@ -59,6 +66,9 @@ jobs:
           python - <<'PY'
           import glob, sys
           sys.path.insert(0, ".")
+          # Full package import on purpose: nsb_kit/__init__ -> constants ->
+          # mpmath must load cleanly HERE too, not only in the tests job.
+          import nsb_kit
           from nsb_kit.workflows import gh_steps_without_gh_repo
           bad = []
           for f in sorted(glob.glob(".github/workflows/*.yml")):
@@ -67,7 +77,8 @@ jobs:
           if bad:
               print("\n".join(bad))
               sys.exit(1)
-          print("GH_REPO contract holds across every workflow in this tree")
+          print(f"GH_REPO contract holds (nsb_kit {nsb_kit.__version__}, "
+                f"full package import incl. mpmath, C_S = {nsb_kit.C_S_FLOAT})")
           PY
 
   lint:

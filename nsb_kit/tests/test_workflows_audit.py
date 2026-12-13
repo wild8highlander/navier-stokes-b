@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import pathlib
 
+import pytest
+
 from nsb_kit.audit import broken_relative_md_links, cyrillic_readme_prose, dirs_without_readme
 from nsb_kit.workflows import (
     audit_text,
@@ -137,6 +139,29 @@ def test_real_workflows_satisfy_the_gh_repo_contract() -> None:
         text = wf.read_text(encoding="utf-8")
         bad.extend(f"{wf.name}: {v}" for v in gh_steps_without_gh_repo(text))
     assert bad == []
+
+
+def test_workflows_module_imports_without_the_scientific_stack(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """A bare load of workflows.py must succeed with mpmath BLOCKED.
+
+    The workflow-hygiene job imports the real package (nsb_kit/__init__ ->
+    constants -> mpmath) and installs the pinned mpmath for exactly that
+    reason (2026-12-13 ModuleNotFoundError). This test keeps the other
+    invariant: workflows.py itself stays dependency-light (re + yaml only),
+    so a bare importlib load - the recovery path if a lightweight job ever
+    appears again - must not pull the scientific core.
+    """
+    import importlib.util
+    import sys
+
+    monkeypatch.setitem(sys.modules, "mpmath", None)  # import -> ImportError
+    module_path = pathlib.Path(__file__).resolve().parents[1] / "workflows.py"
+    spec = importlib.util.spec_from_file_location(
+        "nsb_kit_workflows_bare", module_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)  # ImportError here == the regression
+    assert hasattr(module, "gh_steps_without_gh_repo")
 
 
 def _mini_tree(tmp_path: pathlib.Path) -> pathlib.Path:
