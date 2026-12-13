@@ -1,0 +1,24 @@
+{
+  "name": "navier-stokes-b — The Universal b-Correction Program",
+  "short_name": "navier-stokes-b",
+  "description": "Analytic global regularity for the 3D Navier–Stokes equations via the universal b-correction b = 1/(4π+2√3).",
+  "start_url": "./index.html#/overview",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070c18",
+  "theme_color": "#0a1020",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
