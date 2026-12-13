@@ -1,0 +1,135 @@
+# Dependabot auto-merge — the autonomous end of the dependency supply line.
+#
+# Dependabot itself can never push without a pull request (a hard GitHub
+# platform limitation), so this workflow is the closest legal equivalent:
+# every Dependabot PR merges itself as soon as the full CI suite is green.
+# A human only ever reviews what is genuinely risky:
+#
+#   * patch/minor bumps  -> auto-merged (squash) once CI is green;
+#   * grouped roll-ups   -> auto-merged (the groups in dependabot.yml only
+#     ever contain minor+patch);
+#   * security updates   -> auto-merged immediately when CI is green;
+#   * GitHub Actions     -> auto-merged (the 31-job CI executes the very
+#     workflows being bumped, so a broken action cannot pass);
+#   * MAJOR bumps        -> kept open with a review note, merged by hand.
+#
+# Security notes: `pull_request_target` runs the workflow file from the base
+# branch (not from the PR), and the job never checks out PR code — it only
+# talks to the PR API. The actor gate restricts it to dependabot[bot]
+# opening same-repository PRs.
+#
+# One-time repo setting (Settings -> General -> Pull Requests):
+# enable "Allow auto-merge". Without it the fallback path below still
+# merges, by watching checks to completion and then merging directly.
+
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    name: Auto-merge (patch/minor + actions, CI-gated)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Classify the bump (security, semver class, group roll-up)
+        id: classify
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+
+          title = os.environ["PR_TITLE"]
+          labels = json.loads(os.environ.get("PR_LABELS") or "[]")
+          branch = os.environ.get("PR_HEAD_REF", "")
+
+          parts = branch.split("/")
+          ecosystem = parts[1] if branch.startswith("dependabot/") and len(parts) > 1 else ""
+          security = "security" in labels
+
+          bump = "unknown"
+          m = re.search(r"\sfrom\s+(\S+)\s+to\s+(\S+)", title)
+          if m:
+              old = m.group(1).lstrip("v")
+              new = m.group(2).lstrip("v")
+
+              def sem(value):
+                  try:
+                      return [int(x) for x in value.split(".")[:3]]
+                  except ValueError:
+                      return None
+
+              a, b = sem(old), sem(new)
+              if a and b:
+                  a += [0] * (3 - len(a))
+                  b += [0] * (3 - len(b))
+                  if b[0] > a[0]:
+                      bump = "major"
+                  elif b[1] > a[1]:
+                      bump = "minor"
+                  elif b[2] > a[2]:
+                      bump = "patch"
+
+          # Actions bumps are always eligible: the CI suite on this very PR
+          # executes every workflow, so a broken action cannot pass. Group
+          # roll-ups are eligible because dependabot.yml groups only ever
+          # contain minor+patch. Direct minor/patch bumps of code
+          # dependencies are eligible; majors wait for a human.
+          safe = {"minor", "patch"}
+          eligible = (
+              security
+              or ecosystem == "github_actions"
+              or (" group " in title and ecosystem in {"npm_and_yarn", "pip", "cargo"})
+              or bump in safe
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"eligible={'true' if eligible else 'false'}\n")
+              out.write(f"bump={bump}\n")
+              out.write(f"security={'true' if security else 'false'}\n")
+          print(f"ecosystem={ecosystem or 'unknown'} bump={bump} security={security} "
+                f"eligible={eligible}")
+          PY
+
+      - name: Arm auto-merge (squash as soon as every check is green)
+        if: steps.classify.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if gh pr merge "$PR" --auto --squash; then
+            echo "auto-merge armed: squash merge when CI is green"
+            exit 0
+          fi
+          echo "'--auto' unavailable (the repo setting 'Allow auto-merge' is off) -"
+          echo "falling back to watching checks, then merging directly"
+          gh pr checks "$PR" --watch --fail-fast --interval 30
+          gh pr merge "$PR" --squash
+          echo "merged (squash) after checks passed"
+
+      - name: Leave a review note on major bumps
+        if: steps.classify.outputs.eligible != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BUMP: ${{ steps.classify.outputs.bump }}
+        run: |
+          gh pr comment "$PR" --body "Major dependency update ($BUMP) - kept open for manual review by design. Read the upstream changelog, confirm CI is green, then merge (squash) or comment \`@dependabot rebase\`."

@@ -1,4 +1,4 @@
-# Dependabot — the automated dependency supply line (v3, December 2026).
+# Dependabot — the automated dependency supply line (v4, December 2026).
 #
 # Design goals, in priority order:
 #
@@ -7,16 +7,27 @@
 #    in this repository is outside Dependabot's radar (audited by the
 #    scripts in .github/scripts; ecosystems without Dependabot support —
 #    Julia, Lean 4 — are pinned by hand in their own lockfiles).
-# 2. Supply-chain safety — every ecosystem carries a `cooldown`: Dependabot
-#    waits before opening an update PR, so a freshly-published compromised
-#    release has time to be pulled by the registry before it can reach this
-#    tree. Majors wait the longest (21–30 days), patches the shortest (2–3
-#    days). Security updates bypass cooldown and open immediately.
-# 3. Low PR noise, high PR completeness — minor+patch roll up into one PR
-#    per dependency type (production / development separately), so review
-#    effort is spent on semantic changes, not on twenty identical bumps.
-# 4. Predictable rhythm — schedules are spread across Mon→Thu, 04:00 UTC
-#    start, so the queue never bursts and CI capacity stays even.
+# 2. AUTONOMY — Dependabot cannot push without a pull request (hard GitHub
+#    platform rule), so the repo completes the loop itself:
+#      * workflows/dependabot-automerge.yml merges every patch/minor roll-up,
+#        security update and Actions bump the moment CI is green;
+#      * workflows/self-update.yml re-pins the GitHub Actions nightly and
+#        pushes straight to main — no PR, by design.
+#    Majors stay the only thing a human ever merges.
+# 3. Supply-chain safety — every ecosystem carries a `cooldown` (freshly
+#    published compromised releases can be pulled before they reach the
+#    tree) plus `insecure-external-code-execution: deny` wherever the
+#    ecosystem supports it (npm/pip; no manifest here runs install scripts).
+#    Security updates bypass cooldown and open immediately.
+# 4. LOW PR noise, high PR completeness — minor+patch roll up into one PR
+#    per dependency type (production / development separately).
+# 5. Predictable rhythm — schedules Mon→Thu at 07:00–07:40 Europe/Moscow,
+#    one ecosystem per day, so the queue never bursts.
+#
+# LABEL CONTRACT: every label referenced below is guaranteed to exist by
+# workflows/labels-bootstrap.yml (runs on every push to main + nightly).
+# A missing label breaks the update section before any PR opens, so if you
+# add a label here, add it to labels-bootstrap.yml too.
 #
 # The frozen numerical core: numpy / scipy / matplotlib / mpmath are pinned
 # EXACTLY in requirements-ci.txt because the shipped research goldens
@@ -24,20 +35,23 @@
 # golden-regeneration procedure (verification/pipeline/RUNBOOK.md, S14),
 # never a routine dependency PR — hence the `ignore` blocks.
 #
-# NOTE: reviewers/assignees were removed from Dependabot option set in 2025;
-# branch protection + CODEOWNERS handle review routing instead.
+# NOTE: reviewers/assignees were removed from the Dependabot option set in
+# 2025; routing is handled by CODEOWNERS instead.
 
 version: 2
 
 updates:
   # === GitHub Actions: every workflow, one weekly roll-up PR ================
+  # Majors also arrive as PRs — but they are CI-gated and auto-merged by
+  # dependabot-automerge.yml; same-minor refreshes are done nightly by the
+  # self-update bot as direct pushes.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
       day: "monday"
-      time: "04:00"
-      timezone: "Etc/UTC"
+      time: "07:00"
+      timezone: "Europe/Moscow"
     cooldown:
       # actions are versioned like v4/v5 (not semver): a single window applies
       default-days: 5
@@ -56,8 +70,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "tuesday"
-      time: "04:00"
-      timezone: "Etc/UTC"
+      time: "07:00"
+      timezone: "Europe/Moscow"
+    insecure-external-code-execution: deny
     cooldown:
       default-days: 5
       semver-major-days: 21
@@ -89,8 +104,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "tuesday"
-      time: "04:20"
-      timezone: "Etc/UTC"
+      time: "07:20"
+      timezone: "Europe/Moscow"
+    insecure-external-code-execution: deny
     cooldown:
       default-days: 5
       semver-major-days: 21
@@ -111,8 +127,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "wednesday"
-      time: "04:00"
-      timezone: "Etc/UTC"
+      time: "07:00"
+      timezone: "Europe/Moscow"
+    insecure-external-code-execution: deny
     cooldown:
       default-days: 5
       semver-major-days: 30
@@ -137,8 +154,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "wednesday"
-      time: "04:20"
-      timezone: "Etc/UTC"
+      time: "07:20"
+      timezone: "Europe/Moscow"
+    insecure-external-code-execution: deny
     cooldown:
       default-days: 5
       semver-major-days: 30
@@ -166,8 +184,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "wednesday"
-      time: "04:40"
-      timezone: "Etc/UTC"
+      time: "07:40"
+      timezone: "Europe/Moscow"
+    insecure-external-code-execution: deny
     cooldown:
       default-days: 5
       semver-major-days: 30
@@ -192,8 +211,8 @@ updates:
     schedule:
       interval: "weekly"
       day: "thursday"
-      time: "04:00"
-      timezone: "Etc/UTC"
+      time: "07:00"
+      timezone: "Europe/Moscow"
     cooldown:
       default-days: 5
       semver-major-days: 30

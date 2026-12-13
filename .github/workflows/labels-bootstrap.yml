@@ -1,0 +1,55 @@
+# Labels bootstrap — the contract between dependabot.yml and the repo.
+#
+# Dependabot resolves every label listed in dependabot.yml against the
+# repository; an update section whose labels do not exist fails before a PR
+# is opened. This workflow keeps the whole label vocabulary in existence so
+# that can never happen again:
+#
+#   * on every push to main (labels appear within a minute of applying the
+#     automation kit);
+#   * on demand via workflow_dispatch;
+#   * nightly at 03:00 UTC, one hour before the first Dependabot schedule,
+#     as drift repair.
+#
+# Idempotent: `gh label create --force` creates missing labels and updates
+# existing ones. Costs nothing, no checkout, no third-party actions.
+
+name: Labels bootstrap (Dependabot contract)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions:
+  issues: write
+
+concurrency:
+  group: labels-bootstrap
+  cancel-in-progress: false
+
+jobs:
+  labels:
+    name: Ensure every dependabot.yml label exists
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Create or update the label vocabulary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          create() {
+            gh label create "$1" --force --color "$2" --description "$3"
+          }
+          create dependencies        "0366d6" "Pull requests that update a dependency file"
+          create javascript          "f9d0c4" "Pull requests that update JavaScript code"
+          create python              "0e8a16" "Pull requests that update Python code"
+          create rust                "dea584" "Pull requests that update Rust code"
+          create github-actions      "a67afd" "Pull requests that update GitHub Actions workflows"
+          create ci                  "c5def5" "Continuous integration plumbing"
+          create webapp              "bfe5bf" "One of the three web applications"
+          create research_b_bridge   "d4c5f9" "research_b_bridge subtree"
+          create research_predictability "fef2c0" "research_predictability subtree"
+          echo "LABELS BOOTSTRAP: vocabulary ensured"

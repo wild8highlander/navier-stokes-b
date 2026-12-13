@@ -139,3 +139,55 @@ def test_skip_prefixes_match_ci_script() -> None:
     for prefix in SKIP_PREFIXES:
         assert f'"{prefix}"' in text, f"prefix {prefix!r} missing from the CI script"
     assert re.search(r"SKIP_PREFIXES", text)
+
+
+def test_skip_names_exclude_dependency_files(tmp_path: pathlib.Path) -> None:
+    """Dependency manifests/lockfiles never enter the manifest: Dependabot
+    edits them by design, and a hash-drift gate on them painted 5 CI jobs
+    red on every dependency PR (run #180)."""
+    (tmp_path / "app").mkdir()
+    (tmp_path / "app" / "package.json").write_bytes(b'{"name": "app"}\n')
+    (tmp_path / "app" / "package-lock.json").write_bytes(b"{}\n")
+    (tmp_path / "requirements-ci.txt").write_bytes(b"numpy==1.26.4\n")
+    (tmp_path / "Cargo.toml").write_bytes(b"[package]\n")
+    (tmp_path / "Cargo.lock").write_bytes(b"version = 3\n")
+    (tmp_path / ".github" / "workflows").mkdir(parents=True)
+    (tmp_path / ".github" / "workflows" / "ci.yml").write_bytes(b"jobs: {}\n")
+    (tmp_path / "keep.py").write_bytes(b"x = 1\n")
+    (tmp_path / "MANIFEST.json").write_text("{}", encoding="utf-8")
+
+    regenerate(tmp_path, date="2026-01-01")
+    manifest = load_manifest(tmp_path)
+    assert "keep.py" in manifest
+    for excluded in ("app/package.json", "app/package-lock.json",
+                     "requirements-ci.txt", "Cargo.toml", "Cargo.lock",
+                     ".github/workflows/ci.yml"):
+        assert excluded not in manifest, excluded
+
+
+def test_verify_tolerates_stale_dependency_entries(tree: pathlib.Path) -> None:
+    """A pre-regen manifest that still lists an automation-edited file must
+    not fail verification: the entry is counted as skipped, never mismatched
+    (this is what keeps dependency PRs green on old manifests)."""
+    stale: dict[str, object] = {"sha256": "0" * 64, "bytes": 0}
+    real = load_manifest(tree)
+    report = verify_tree(tree, manifest={
+        "src/a.py": real["src/a.py"],
+        "src/b.py": real["src/b.py"],
+        "package-lock.json": stale,
+        ".github/workflows/ci.yml": stale,
+    })
+    assert report.ok
+    assert report.total == 4
+    assert report.skipped == 2
+    assert report.missing == [] and report.mismatched == []
+
+
+def test_skip_names_match_ci_script() -> None:
+    """The name-level skip set stays in sync with .github/scripts/verify_manifest.py."""
+    from nsb_kit.manifest import SKIP_NAMES
+    text = (pathlib.Path(__file__).resolve().parents[2]
+            / ".github" / "scripts" / "verify_manifest.py").read_text(encoding="utf-8")
+    for name in sorted(SKIP_NAMES):
+        assert f'"{name}"' in text, f"name {name!r} missing from the CI script"
+    assert "SKIP_NAMES" in text

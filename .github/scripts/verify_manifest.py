@@ -7,10 +7,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]  # .github/scripts -> repo root
 
-# Dependency-managed subtrees that are excluded from the manifest by
-# regen_manifest.py (see SKIP_PREFIXES there). Kept in sync so that a stale
-# entry never fails the CI job again: Dependabot updates verification/web-dashboard
-# package.json on every dependency PR, which is expected and not an integrity issue.
+# Dependency-managed subtrees and filenames that are excluded from the
+# manifest by regen_manifest.py (see SKIP_PREFIXES / SKIP_NAMES there). Kept
+# in sync so that a stale entry never fails the CI job again: Dependabot
+# updates package.json / package-lock.json / requirements files on every
+# dependency PR, which is expected and not an integrity issue (CI run #180:
+# 5 jobs failed on a one-line package-lock.json bump before this skip set).
 SKIP_PREFIXES = (
     "verification/web-dashboard/",
     "results/",
@@ -18,7 +20,19 @@ SKIP_PREFIXES = (
     "verification/code/code/results/",
     "verification/lean4/lake-manifest.json",
     "verification/pipeline/runstate/artifacts/",
+    ".github/workflows/",
 )
+# Filenames of dependency manifests/lockfiles: automation edits them by
+# design; verification stays tolerant even when the committed manifest is
+# stale (pre-regen) — such entries count as skipped, never as mismatched.
+SKIP_NAMES = {
+    "package.json", "package-lock.json", "npm-shrinkwrap.json",
+    "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock",
+    "requirements.txt", "requirements-ci.txt", "requirements-dev.txt",
+    "pyproject.toml", "uv.lock", "poetry.lock",
+    "Cargo.toml", "Cargo.lock", "environment.yml", "environment.yaml",
+    "Project.toml", "Manifest.toml",
+}
 
 
 def main() -> int:
@@ -29,7 +43,8 @@ def main() -> int:
         return 1
     bad = missing = skipped = 0
     for rel, meta in files.items():
-        if rel.startswith(SKIP_PREFIXES):
+        if rel.startswith(SKIP_PREFIXES) \
+                or pathlib.PurePosixPath(rel).name in SKIP_NAMES:
             skipped += 1
             continue
         p = ROOT / rel

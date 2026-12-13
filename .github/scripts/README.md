@@ -12,6 +12,7 @@ wherever the CI scientific stack is installed (as its CI job does).
 | [`check_readmes.py`](check_readmes.py) | `make check-readmes` | docs hygiene: every directory has a README and no README contains Cyrillic (English-only policy) |
 | [`check_md_links.py`](check_md_links.py) | CI job *Docs links* | every relative link in a tracked Markdown file resolves to an existing file (deleted research files must not leave dangling references); inline code and fenced blocks are excluded, so operator notation like `B_theta[u](x)` is not mistaken for a link |
 | [`check_action_pins.py`](check_action_pins.py) | CI job *Actions pinning audit* | every `uses:` in every workflow references a full-length commit SHA — the repository's GitHub Actions policy moves in-repo, so a tag-pinned action fails here, before a runner is even allocated |
+| [`update_action_pins.py`](update_action_pins.py) | CI job *Self-update* (nightly, via `.github/workflows/self-update.yml`) | the nightly self-update bot: re-pins every GitHub Action to the newest **same-major** release (GitHub API, dry-run by default, `--write` to apply), upgrades bare `# v4` comments to the exact release, never moves a pin backwards or across majors; majors stay with Dependabot |
 
 All scripts resolve paths relative to their own location, so they work from any working
 directory and on any platform (Linux, macOS, Windows, Termux).

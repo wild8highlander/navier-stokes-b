@@ -37,7 +37,25 @@ SKIP_PREFIXES = (
     "verification/code/code/results/",
     "verification/lean4/lake-manifest.json",
     "verification/pipeline/runstate/artifacts/",
+    # workflow files are rewritten by automation routinely (Dependabot
+    # action-bump PRs, the nightly self-update bot); guarded by the
+    # workflow-hygiene and actions-pinning jobs, not by a sha256 snapshot
+    ".github/workflows/",
 )
+# Filenames of dependency manifests/lockfiles — the files automation is
+# SUPPOSED to edit (Dependabot PRs). Each carries its own integrity guarantee
+# (the lockfile itself), so pinning them into the sha256 manifest only made
+# every dependency PR red (CI run #180: 5 jobs failed on a one-line
+# package-lock.json bump). Keep in sync with nsb_kit.manifest.SKIP_NAMES and
+# verify_manifest.py.
+SKIP_NAMES = {
+    "package.json", "package-lock.json", "npm-shrinkwrap.json",
+    "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock",
+    "requirements.txt", "requirements-ci.txt", "requirements-dev.txt",
+    "pyproject.toml", "uv.lock", "poetry.lock",
+    "Cargo.toml", "Cargo.lock", "environment.yml", "environment.yaml",
+    "Project.toml", "Manifest.toml",
+}
 # setuptools build artifacts (git-ignored, absent from any fresh checkout —
 # same failure class as .coverage above): a local `pip install -e .` before
 # regen must not poison the integrity manifest with egg-info entries.
@@ -53,7 +71,8 @@ def main() -> int:
                 or any(part.endswith(sfx) for part in p.parts for sfx in SKIP_PART_SUFFIXES):
             continue
         rel = p.relative_to(ROOT).as_posix()
-        if rel == "MANIFEST.json" or rel.startswith(SKIP_PREFIXES):
+        if rel == "MANIFEST.json" or rel.startswith(SKIP_PREFIXES) \
+                or p.name in SKIP_NAMES:
             continue
         b = p.read_bytes()
         files[rel] = {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)}

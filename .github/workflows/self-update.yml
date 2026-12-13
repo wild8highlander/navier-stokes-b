@@ -1,0 +1,78 @@
+# Self-update — nightly dependency maintenance that pushes WITHOUT a PR.
+#
+# Dependabot always works through pull requests (a hard GitHub platform
+# limitation), so this workflow is the repository's own answer to
+# "self-contained pushes without a pull request" (requested 2026-12-13):
+# once a night it re-pins every GitHub Action to the newest release of the
+# same major version and pushes the commit straight to the current branch.
+#
+# Division of labour:
+#   * this bot      — same-major pin refresh (safe, mechanical, nightly);
+#   * Dependabot    — major upgrades and the pip/npm/cargo ecosystems,
+#     delivered as CI-gated PRs that the auto-merge workflow merges itself;
+#   * the manifest  — .github/workflows/ is excluded from MANIFEST.json by
+#     design, because automation edits it on a routine basis.
+#
+# A push made with GITHUB_TOKEN does not trigger new workflow runs
+# (GitHub's anti-recursion rule), so this job explicitly dispatches the CI
+# workflow afterwards to validate the new pins on main.
+#
+# If a ruleset or branch protection later blocks the bot's push, add
+# "github-actions[bot]" (or "github-actions") to the ruleset's bypass list.
+
+name: Self-update (direct push, no PR)
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: self-update
+  cancel-in-progress: false
+
+jobs:
+  action-pins:
+    name: Re-pin actions to latest same-major (direct push)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Update the action pins (same major only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/scripts/update_action_pins.py --write
+      - name: Commit and push straight to the current branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "SELF-UPDATE: nothing to update, no push needed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows
+          git commit -m \
+            "chore(deps): self-update action pins to latest same-major releases"
+          git push
+          echo "SELF-UPDATE: pins pushed directly (no pull request)"
+      - name: Trigger CI on the new pins (token pushes skip the on:push hook)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          subject=$(git log -1 --format=%s)
+          expected="chore(deps): self-update action pins to latest same-major releases"
+          if [ "$subject" != "$expected" ]; then
+            echo "the last commit is not a pin update - skipping CI dispatch"
+            exit 0
+          fi
+          gh workflow run ci.yml --ref main
+          echo "CI dispatched on main to validate the new pins"

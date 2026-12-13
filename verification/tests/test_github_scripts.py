@@ -154,3 +154,156 @@ def test_regen_manifest_writes_date_and_files(
     assert regen_manifest.main() == 0
     doc = json.loads((tmp_path / "MANIFEST.json").read_text(encoding="utf-8"))
     assert "a.txt" in doc["files"] and doc["date"]
+
+
+# ---------------------------------------------------------------------------
+# update_action_pins.py (the nightly self-update bot)
+# ---------------------------------------------------------------------------
+
+update_action_pins = _load("update_action_pins")
+
+
+def _canned_resolver(table: dict[str, tuple[str, str]] | None = None):
+    """A resolver stub: canned answers, no network."""
+    table = table or {
+        "actions/checkout": ("a" * 40, "v7.0.2"),
+        "actions/setup-node": ("b" * 40, "v4.9.1"),
+    }
+
+    def resolve(ref: str, major: int,
+                token: str | None) -> tuple[str, str] | None:
+        return table.get(ref)
+
+    return resolve
+
+
+def _pins_workdir(tmp_path: pathlib.Path) -> dict[pathlib.Path, str]:
+    (tmp_path / "wf.yml").write_text(
+        "steps:\n"
+        "  - uses: actions/checkout@" + "1" * 40 + " # v7.0.1\n"
+        "  - uses: actions/setup-node@" + "2" * 40 + " # v4\n"
+        "  - uses: github/codeql-action/init@" + "3" * 40 + " # v3.1.0\n",
+        encoding="utf-8")
+    return {tmp_path / "wf.yml": (tmp_path / "wf.yml").read_text(encoding="utf-8")}
+
+
+def test_pin_updater_plans_same_major_and_upgrades_bare_comment(
+        tmp_path: pathlib.Path) -> None:
+    texts = _pins_workdir(tmp_path)
+    plan = update_action_pins.plan_rewrites(texts, None,
+                                            resolver=_canned_resolver())
+    # checkout: newer same-major release -> planned
+    assert plan["actions/checkout"] == ("a" * 40, "v7.0.2")
+    # setup-node: bare `# v4` comment counts as (4, 0, 0) -> documented exactly
+    assert plan["actions/setup-node"] == ("b" * 40, "v4.9.1")
+    # codeql/init: no resolver answer -> untouched
+    assert "github/codeql-action/init" not in plan
+
+
+def test_pin_updater_rewrites_preserve_indentation_and_contract(
+        tmp_path: pathlib.Path) -> None:
+    texts = _pins_workdir(tmp_path)
+    plan = update_action_pins.plan_rewrites(texts, None,
+                                            resolver=_canned_resolver())
+    new = update_action_pins.rewrite_text(texts[tmp_path / "wf.yml"], plan)
+    assert "  - uses: actions/checkout@" + "a" * 40 + " # v7.0.2" in new
+    assert "  - uses: actions/setup-node@" + "b" * 40 + " # v4.9.1" in new
+    assert "github/codeql-action/init@" + "3" * 40 in new  # untouched
+
+
+def test_pin_updater_never_moves_backwards_or_across_majors(
+        tmp_path: pathlib.Path) -> None:
+    texts = _pins_workdir(tmp_path)
+    older = _canned_resolver({"actions/checkout": ("a" * 40, "v7.0.0")})
+    assert update_action_pins.plan_rewrites(texts, None, resolver=older) == {}
+    cross = _canned_resolver({"actions/checkout": ("d" * 40, "v8.0.0")})
+    assert update_action_pins.plan_rewrites(texts, None, resolver=cross) == {}
+
+
+def test_pin_updater_apply_plan_write_and_dry_run(
+        tmp_path: pathlib.Path) -> None:
+    texts = _pins_workdir(tmp_path)
+    plan = update_action_pins.plan_rewrites(texts, None,
+                                            resolver=_canned_resolver())
+    dry = update_action_pins.apply_plan(texts, plan, write=False)
+    assert dry == [tmp_path / "wf.yml"]
+    assert "@" + "a" * 40 not in (tmp_path / "wf.yml").read_text(encoding="utf-8")
+    update_action_pins.apply_plan(texts, plan, write=True)
+    written = (tmp_path / "wf.yml").read_text(encoding="utf-8")
+    assert "@" + "a" * 40 + " # v7.0.2" in written
+    assert "@" + "b" * 40 + " # v4.9.1" in written
+
+
+def test_pin_updater_regex_boundaries() -> None:
+    ok = ("  - uses: actions/checkout@" + "1" * 40 + " # v7.0.1")
+    assert update_action_pins.USES_LINE_RE.match(ok)
+    # short sha / tag pin / local action: never matched
+    assert not update_action_pins.USES_LINE_RE.match(
+        "  - uses: actions/checkout@v7")
+    assert not update_action_pins.USES_LINE_RE.match(
+        "  - uses: ./local-action")
+    assert not update_action_pins.USES_LINE_RE.match(
+        "  - uses: actions/checkout@" + "1" * 40)
+
+
+def test_pin_updater_resolver_finds_newest_same_major(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_api(url: str, token: str | None):
+        if "/releases?" in url:
+            return [{"tag_name": "v8.0.0", "draft": False, "prerelease": False},
+                    {"tag_name": "v7.1.2", "draft": False, "prerelease": False},
+                    {"tag_name": "v7.1.1", "draft": False, "prerelease": False}]
+        if "/commits/" in url:
+            return {"sha": "e" * 40}
+        return []
+
+    monkeypatch.setattr(update_action_pins, "_api_json", fake_api)
+    got = update_action_pins.latest_same_major("actions/checkout", 7, None)
+    assert got == ("e" * 40, "v7.1.2")
+
+
+def test_pin_updater_resolver_skips_drafts_and_prereleases(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    def fake_api(url: str, token: str | None):
+        if "/releases?" in url:
+            return [{"tag_name": "v7.2.0-rc1", "prerelease": True, "draft": False},
+                    {"tag_name": "v7.2.0", "draft": True, "prerelease": False},
+                    {"tag_name": "v7.1.0", "draft": False, "prerelease": False}]
+        if "/commits/" in url:
+            return {"sha": "f" * 40}
+        return []
+
+    monkeypatch.setattr(update_action_pins, "_api_json", fake_api)
+    got = update_action_pins.latest_same_major("actions/checkout", 7, None)
+    assert got == ("f" * 40, "v7.1.0")
+
+
+def test_pin_updater_resolver_falls_back_to_tags(
+        monkeypatch: pytest.MonkeyPatch) -> None:
+    """CodeQL publishes tags, not releases: the fallback path must resolve."""
+    def fake_api(url: str, token: str | None):
+        if "/releases?" in url:
+            return []
+        if "/tags?" in url:
+            return [{"name": "v3.1.0"}]
+        if "/commits/" in url:
+            return {"sha": "9" * 40}
+        return []
+
+    monkeypatch.setattr(update_action_pins, "_api_json", fake_api)
+    got = update_action_pins.latest_same_major(
+        "github/codeql-action/init", 3, None)
+    assert got == ("9" * 40, "v3.1.0")
+
+
+def test_pin_updater_resolver_reports_api_failure(
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str]) -> None:
+    import urllib.error
+
+    def boom(url: str, token: str | None):
+        raise urllib.error.HTTPError(url, 403, "rate limit", {}, None)
+
+    monkeypatch.setattr(update_action_pins, "_api_json", boom)
+    assert update_action_pins.latest_same_major("actions/checkout", 7, None) is None
+    assert "WARN" in capsys.readouterr().out

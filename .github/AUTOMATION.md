@@ -15,10 +15,13 @@ and the small verification scripts CI relies on.
 | [`ISSUE_TEMPLATE/`](ISSUE_TEMPLATE/) | bug report, feature request and verification request forms |
 | [`PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md) | the reproducibility checklist every PR must satisfy |
 | [`CODEOWNERS`](CODEOWNERS) | default reviewer (@wild8highlander) |
-| [`dependabot.yml`](dependabot.yml) | weekly dependency updates across 7 sections (pip ×2, npm ×3, cargo, GitHub Actions), schedules spread Mon→Thu 04:00 UTC, **cooldown** on every section (patch 2 d → minor 7 d → major 21–30 d; security updates bypass it), grouped minor+patch roll-up PRs split production/development, limits 6–15, scoped commit messages, and a frozen numerical core: numpy / scipy / matplotlib / mpmath move only via the golden-regeneration procedure |
+| [`dependabot.yml`](dependabot.yml) | weekly dependency updates across 7 sections (pip ×2, npm ×3, cargo, GitHub Actions), schedules spread Mon→Thu 07:00–07:40 Europe/Moscow, **cooldown** on every section (patch 2 d → minor 7 d → major 21–30 d; security updates bypass it), grouped minor+patch roll-up PRs split production/development, limits 6–15, scoped commit messages, `insecure-external-code-execution: deny` on npm/pip, and a frozen numerical core: numpy / scipy / matplotlib / mpmath move only via the golden-regeneration procedure. The label vocabulary is guaranteed by `labels-bootstrap.yml` |
+| [`workflows/dependabot-automerge.yml`](workflows/dependabot-automerge.yml) | Dependabot PRs merge themselves: patch/minor roll-ups, security updates and Actions bumps squash-merge the moment CI is green; majors get a review note and wait for a human. Requires the one-time repo setting **Allow auto-merge** |
+| [`workflows/self-update.yml`](workflows/self-update.yml) | nightly **direct pushes without a pull request**: re-pins all GitHub Actions to the latest same-major release and pushes to the current branch, then dispatches CI on the new pins |
+| [`workflows/labels-bootstrap.yml`](workflows/labels-bootstrap.yml) | creates/guards every label referenced by `dependabot.yml` (idempotent, on push + nightly) |
 | [`FUNDING.yml`](FUNDING.yml) | sponsor links and author profiles |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Minimal Meritocracy code of conduct |
-| [`scripts/`](scripts/README.md) | `verify_manifest.py`, `regen_manifest.py`, `check_manifest_fresh.py`, `check_readmes.py`, `check_md_links.py`, `check_action_pins.py` |
+| [`scripts/`](scripts/README.md) | `verify_manifest.py`, `regen_manifest.py`, `check_manifest_fresh.py`, `check_readmes.py`, `check_md_links.py`, `check_action_pins.py`, `update_action_pins.py` |
 
 Enable once after the first push: **Settings → Actions → General** (allow Actions),
 **Settings → Pages → Source: GitHub Actions**, and **Settings → General → Discussions**

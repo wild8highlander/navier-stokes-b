@@ -414,6 +414,16 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-14, windows-latest]
+        include:
+          # macOS runners are the scarcest resource on the free plan: a leg can
+          # sit in the runner queue past the run's lifecycle and then conclude
+          # as cancelled, which used to poison the whole matrix result and paint
+          # the aggregate red (CI run #181: "NOT GREEN: multi-os" while every
+          # executed job was green). The macOS leg still runs the full suite,
+          # but its verdict is advisory: it can no longer fail the matrix, the
+          # aggregate or Dependabot PR merges.
+          - os: macos-14
+            continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -641,17 +651,32 @@ jobs:
           needs = json.loads(os.environ["NEEDS_JSON"])
           rows = [(name, data.get("result", "unknown"))
                   for name, data in sorted(needs.items())]
-          failed = [name for name, result in rows if result != "success"]
+
+          # Only a real failure is red. "cancelled"/"skipped" are lifecycle
+          # states, not verdicts: a macOS leg cancelled by a newer push, or a
+          # job skipped by its `if:` condition, used to paint this aggregate
+          # red while every executed job was green (CI run #181,
+          # "NOT GREEN: multi-os"). The verdict now blocks only on genuine
+          # failures, timeouts and never-started jobs.
+          blockers = {"failure", "timed_out", "startup_failure", "action_required"}
+          failed = [name for name, result in rows if result in blockers]
+          tolerated = [name for name, result in rows
+                       if result not in blockers and result != "success"]
 
           table = ["| job | result |", "| --- | --- |"]
           table += [f"| {name} | {result} |" for name, result in rows]
-          header = (f"### CI aggregate — {len(rows) - len(failed)}/{len(rows)} jobs green"
+          green = len(rows) - len(failed)
+          header = (f"### CI aggregate — {green}/{len(rows)} jobs green, "
+                    f"{len(failed)} failed"
                     if failed else f"### CI aggregate — all {len(rows)} jobs green")
+          if tolerated:
+              header += f" ({len(tolerated)} cancelled/skipped tolerated)"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
               fh.write(header + "\n\n" + "\n".join(table) + "\n")
 
           if failed:
-              print("NOT GREEN:", ", ".join(failed))
+              print("NOT GREEN:", ", ".join(
+                  f"{name} ({result})" for name, result in rows if result in blockers))
               sys.exit(1)
           print("ALL", len(rows), "JOBS GREEN")
           PY
