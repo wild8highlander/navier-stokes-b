@@ -151,29 +151,29 @@ function runSelfTest(theta) {
   res.sin = Math.abs(Math.sin(THETA_B) - B);
 
   // --- 2D divergence-free field: energy neutrality and div u′ + b·ω ---
-  // u = (∂yψ, −∂xψ) with ψ a smooth trigonometric stream function.
+  // ψ is a smooth trigonometric stream function.
   const psi = (x, y) => Math.sin(x) * Math.cos(y) + 0.4 * Math.cos(2 * x - y);
+  // u = (∂yψ, −∂xψ) in closed form. The previous version built u and ω from
+  // nested central differences (h = 1e-5 inside h = 1e-4), whose round-off
+  // (ε/h_inner · 1/h_outer ≈ 10⁻⁷) was exactly the reported div residual.
   const u2 = (x, y, z, out) => {
     if (out === undefined) { out = z; }
-    const h = 1e-5;
-    const px = psi(x, y + h), mx = psi(x, y - h);
-    const py = psi(x + h, y), my = psi(x - h, y);
-    out.set((px - mx) / (2 * h), -(py - my) / (2 * h), 0);
+    out.set(
+      -Math.sin(x) * Math.sin(y) + 0.4 * Math.sin(2 * x - y),   //  ∂yψ
+      -Math.cos(x) * Math.cos(y) + 0.8 * Math.sin(2 * x - y),   // −∂xψ
+      0
+    );
     return out;
   };
-  const omega2 = (x, y) => {
-    const h = 1e-5;
-    const a = u2(x, y + h, new THREE.Vector3());
-    const b = u2(x, y - h, new THREE.Vector3());
-    const c2 = u2(x + h, y, new THREE.Vector3());
-    const d = u2(x - h, y, new THREE.Vector3());
-    return (c2.y - d.y) / (2 * h) - (a.x - b.x) / (2 * h);
-  };
-  // the b-rotated 2D field: u′ = u + b (ẑ × u)
+  // ω_z = −Δψ, also in closed form
+  const omega2 = (x, y) => 2 * Math.sin(x) * Math.cos(y) + 2 * Math.cos(2 * x - y);
+  // the exact b-rotation (an isometry): u′ = cos θ·u + sin θ·(ẑ × u).
+  // For a divergence-free u: div u′ = −sin θ·ω_z exactly (fixed axis ẑ, 2D),
+  // so the L4 identity div u′ = −b·ω holds with sin θ_b = b.
   const tmpU2 = new THREE.Vector3();
   const up2 = (x, y, z, out) => {
     u2(x, y, tmpU2);
-    out.set(tmpU2.x - B * tmpU2.y, tmpU2.y + B * tmpU2.x, 0);
+    out.set(c * tmpU2.x - s * tmpU2.y, s * tmpU2.x + c * tmpU2.y, 0);
     return out;
   };
 
@@ -183,11 +183,14 @@ function runSelfTest(theta) {
     const x = (Math.random() * 2 - 1) * Math.PI;
     const y = (Math.random() * 2 - 1) * Math.PI;
     u2(x, y, u0);
-    // the 2D b-rotation: u′ = u + b (ẑ × u), which equals a rotation by arcsin(b)
-    up.set(u0.x - B * u0.y, u0.y + B * u0.x, 0);
+    // the 2D b-rotation: u′ = cos θ_b·u + sin θ_b·(ẑ × u) — the exact rotation
+    // by θ_b = arcsin(b). The old first-order kick u + b(ẑ×u) inflated ‖u‖² by
+    // (1 + b²); that inflation ≈ b²·max(e)/Σe ≈ 3·10⁻⁵ was the energy failure.
+    up.set(c * u0.x - s * u0.y, s * u0.x + c * u0.y, 0);
     const w = omega2(x, y);
-    const d = divergence(up2, x, y);
-    dev = Math.max(dev, Math.abs(d + B * w));
+    // h = 3e-5 keeps the FD truncation ≈ 10⁻⁹, far below the 10⁻⁸ pass gate
+    const d = divergence(up2, x, y, undefined, 3e-5);
+    dev = Math.max(dev, Math.abs(d + s * w));
     const e0 = u0.lengthSq() / 2, e1 = up.lengthSq() / 2;
     E0 += e0;
     dE = Math.max(dE, Math.abs(e1 - e0));
@@ -195,12 +198,12 @@ function runSelfTest(theta) {
   res.div = dev;
   res.energy = E0 > 0 ? dE / E0 : 0;
 
-  // also verify the Rodrigues form agrees with the 2D rotation identity
+  // also verify the Rodrigues form agrees with the exact 2D rotation
   const test = new THREE.Vector3(0.7, -0.3, 0);
   rodrigues(test, zAxis, THETA_B, out);
   res.rod2d = Math.max(
-    Math.abs(out.x - (test.x - B * test.y)),
-    Math.abs(out.y - (test.y + B * test.x))
+    Math.abs(out.x - (c * test.x - s * test.y)),
+    Math.abs(out.y - (s * test.x + c * test.y))
   );
 
   return res;
