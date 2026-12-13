@@ -159,6 +159,10 @@ def test_workflows_module_imports_without_the_scientific_stack(
     module_path = pathlib.Path(__file__).resolve().parents[1] / "workflows.py"
     spec = importlib.util.spec_from_file_location(
         "nsb_kit_workflows_bare", module_path)
+    # mypy: spec_from_file_location returns ModuleSpec | None and the loader
+    # slot is optional; narrow both explicitly instead of type: ignore.
+    if spec is None or spec.loader is None:  # pragma: no cover - real file
+        raise ImportError(f"importlib cannot bare-load {module_path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)  # ImportError here == the regression
     assert hasattr(module, "gh_steps_without_gh_repo")
