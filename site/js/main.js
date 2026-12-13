@@ -23,6 +23,7 @@ import { renderVerification } from './sections/verification.js';
 import { renderBKM } from './sections/bkm.js';
 import { renderSpectrum } from './sections/spectrum.js';
 import { renderLab3D } from './sections/lab3d.js';
+import { renderBBridge } from './sections/bbridge.js';
 import { renderShapes } from './sections/shapes.js';
 import { renderFlows } from './sections/flows.js';
 import { renderAtlas } from './sections/atlas.js';
@@ -50,6 +51,7 @@ export const ROUTES = [
   { id: 'bkm', shortKey: 'nav.s.bkm', labelKey: 'nav.bkm', render: renderBKM },
   { id: 'spectrum', shortKey: 'nav.s.spectrum', labelKey: 'nav.spectrum', render: renderSpectrum },
   { id: 'lab3d', shortKey: 'nav.s.lab3d', labelKey: 'nav.lab3d', render: renderLab3D },
+  { id: 'bbridge', shortKey: 'nav.s.bbridge', labelKey: 'nav.bbridge', render: renderBBridge, count: '21' },
   { id: 'shapes', shortKey: 'nav.s.shapes', labelKey: 'nav.shapes', render: renderShapes },
   { id: 'flows', shortKey: 'nav.s.flows', labelKey: 'nav.flows', render: renderFlows, count: '20' },
   { id: 'atlas', shortKey: 'nav.s.atlas', labelKey: 'nav.atlas', render: renderAtlas, count: '8' },
@@ -119,7 +121,7 @@ function renderFooter() {
   const groups = [
     { title: t('footer.program'), ids: ['overview', 'constant', 'derivation', 'programs', 'timeline'] },
     { title: t('footer.evidence'), ids: ['labs', 'verification', 'bkm', 'spectrum', 'figures'] },
-    { title: t('footer.library'), ids: ['lab3d', 'shapes', 'flows', 'atlas', 'live', 'slides'] },
+    { title: t('footer.library'), ids: ['lab3d', 'bbridge', 'shapes', 'flows', 'atlas', 'live', 'slides'] },
     { title: t('footer.about'), ids: ['architecture', 'manifest', 'papers', 'reproduce', 'glossary', 'license'] }
   ];
   groups.forEach(g => {

@@ -129,3 +129,26 @@ make manifest     # re-pins the sha256 of every file, including site/
 ---
 
 Navigation: [repository root](../README.md) · [assets](../assets/README.md) · [IPL-RP-1.0](../LICENSE.md)
+
+---
+
+## The second wave: real waves, the B·Bridge scene and five new 3D renders (2026-12)
+
+This wave adds six physically-computed features — no decoration, real
+solvers, all numbers traceable to the repository's own protocols:
+
+| feature | module | what is real |
+|---|---|---|
+| **Ocean** | `js/physics/ocean.js` | JONSWAP spectrum (Komen peak law) sampled into a GPU Gerstner surface with analytic trochoid normals and Jacobian foam; an FFT capillary–gravity ripple patch with the exact dispersion ω² = gk + (σ/ρ)k³ — Shift/click seeds drops; a Saint-Venant beach run-up (Rusanov + Audusse hydrostatic reconstruction, wet/dry front) |
+| **Internal solitons** | `js/physics/kdv.js` | the soliton scene now integrates the real KdV equation (Zabusky–Kruskal, RK4, 2/3 rule) — two solitons collide elastically, exactly as the pinned `anim_kdv_collision.gif` |
+| **Kármán street** | `js/physics/karman.js` | 2D pseudo-spectral Navier–Stokes with volume penalization at Re = 100 — St ≈ 0.195, lift/drag from the penalization force integral |
+| **Rayleigh–Bénard 3D** | `js/physics/benard3d.js` | 3D spectral Boussinesq convection: plumes mix the cell, the mixing fraction is measured from the vertical profile |
+| **Droplet splash** | `js/physics/splash.js` | Cossali's splash parameter K = We·Oh⁻⁰·⁴ vs K_c = 2100 + 5880(h/D)^1.44 decides splashing; crown, RT cusps, Worthington jet, capillary rings |
+| **Turbulent channel** | `js/physics/channel.js` | log-law mean (u⁺ = 1/0.41·ln y⁺ + 5.2) + divergence-free SEM calibrated to Moser–Kim–Mansour Re_τ = 180 fits |
+| **B·Bridge scene** | `js/physics/bridgeflow.js` | the bridge-in-flow LES: pier penalization + Smagorinsky ν_t = (C_sΔ)²|S̄| with the master-relation constant C_s(κ_S) = 1/(π(3C_K/2)^{3/4}√κ_S), and Route B — the per-step b-rotation dt·θ_b of protocol l5 with Leray re-projection |
+| **B·Bridge section** | `js/sections/bbridge.js`, `js/data/bbridge.js` | the site front-end of `research_col_smar/research_b_bridge`: the chain b → coherence → statistics → (C_K, C_s), the master relation recomputed live, the two routes, the 21 pinned studies, the 125/125 claims ledger — generated from the module's `web/data/bundle.json` (engine/bb_export.py) |
+
+New sections: **B·Bridge** (`#/bbridge`, 21 studies). The 3D laboratory
+gains five scenes: ocean, Kármán, Bénard, splash, channel (nine total).
+All new strings are EN + RU. The free surface of the bridge scene couples
+to the flow: the elevation answers the divergence of the solver velocity.

@@ -10,6 +10,8 @@ import { OrbitControls } from '../../vendor/OrbitControls.js';
 import { el, sci, clamp } from '../util.js';
 import { t } from '../i18n.js';
 import { CONSTANTS } from '../data/constants.js';
+import { KdV } from '../physics/kdv.js';
+import { createExtraModes } from '../threefx/lab3d-extra.js';
 import { sectionHead, panel, slider, switchRow, selectRow, btn, badge } from '../ui.js';
 
 const B = CONSTANTS.b_float;
@@ -385,6 +387,31 @@ export function renderLab3D(view) {
   gridHelper.position.y = -3.2;
   scene.add(gridHelper);
 
+  /* ---------- extended physically-computed scenes ----------
+     ocean / karman / benard / splash / channel — one real solver
+     each (JONSWAP+Gerstner+FFT-ripple+SWE, spectral penalization,
+     Boussinesq, Cossali splash, SEM channel). */
+  const modeHuds = {};
+  function makeHud(name) {
+    if (modeHuds[name]) return modeHuds[name];
+    const div = el('div', { class: 'lab3d__modehud', 'data-mode-hud': name });
+    div.style.display = 'none';
+    overlay.append(div);
+    modeHuds[name] = div;
+    return div;
+  }
+  const extras = createExtraModes(scene, { state, PALETTES, ramp, canvas, camera, hud: makeHud });
+  const EXTRA_IDS = new Set(extras.modes.map(m => m.id));
+  const scenePanelRow = scenePanel.querySelector('.row');
+  extras.modes.forEach(m => {
+    const b = el('button', { type: 'button', title: t('lab3d.scene.' + m.id), 'aria-label': t('lab3d.scene.' + m.id), 'data-mode': m.id });
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' + m.icon + '</svg>';
+    b.addEventListener('click', () => setMode(m.id));
+    viewBtns.append(b);
+    const sb = el('button', { class: 'btn btn--sm btn--plain', type: 'button', 'data-mode-btn': m.id, onclick: () => setMode(m.id) }, t('lab3d.scene.' + m.id));
+    scenePanelRow.append(sb);
+  });
+
   /* ---------- particles ---------- */
   const MAXP = 6000;
   const positions = new Float32Array(MAXP * 3);
@@ -449,7 +476,8 @@ export function renderLab3D(view) {
     trailLines = new THREE.LineSegments(trailGeo, new THREE.LineBasicMaterial({
       vertexColors: true, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false
     }));
-    trailLines.visible = state.trails && state.mode !== 'soliton' && state.mode !== 'rotation';
+    trailLines.visible = state.trails && state.mode !== 'soliton' &&
+      state.mode !== 'rotation' && !EXTRA_IDS.has(state.mode);
     scene.add(trailLines);
   }
 
@@ -512,6 +540,11 @@ export function renderLab3D(view) {
   soliton.scale.setScalar(0.42);
   soliton.visible = false;
   scene.add(soliton);
+
+  /* the real KdV solver behind the soliton scene (Zabusky–Kruskal) */
+  const kdvLab = new KdV({ N: 64, L: TAU * 2 });
+  kdvLab.addSoliton(1.15, 5.0);
+  kdvLab.addSoliton(0.45, 10.5);
 
   /* ---------- mode helpers ---------- */
   const tmpU = new THREE.Vector3(), tmpW = new THREE.Vector3(), tmpAxis = new THREE.Vector3(), tmpUp = new THREE.Vector3();
@@ -598,17 +631,23 @@ export function renderLab3D(view) {
     soliton:  { dist: 8.8, height: 6.2 },
     taylor:   { dist: 8.2, height: 2.2 }
   };
+  extras.modes.forEach(m => { FRAMING[m.id] = m.framing; });
   let camAnim = 0;
 
   function setMode(mode) {
     state.mode = mode;
+    const isExtra = EXTRA_IDS.has(mode);
     ringGroup.visible = mode === 'vortex';
     soliton.visible = mode === 'soliton';
     latLines.visible = mode === 'rotation';
-    points.visible = mode !== 'soliton';
+    points.visible = !isExtra && mode !== 'soliton';
     pMat.size = mode === 'rotation' ? 0.045 : 0.075;
     pMat.opacity = mode === 'rotation' ? 0.5 : 0.95;
-    if (trailLines) trailLines.visible = state.trails && mode !== 'soliton' && mode !== 'rotation';
+    if (trailLines) trailLines.visible = state.trails && !isExtra && mode !== 'soliton' && mode !== 'rotation';
+    extras.setActive(mode);
+    Object.entries(modeHuds).forEach(([k, div]) => {
+      div.style.display = k === mode ? 'block' : 'none';
+    });
     camAnim = 1.4;
     soliton.scale.setScalar(mode === 'soliton' ? 0.42 : 0.4);
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
@@ -851,23 +890,31 @@ export function renderLab3D(view) {
       helix.rotation.z -= h * 0.9;
     }
 
-    // KdV soliton surface
+    // KdV soliton surface — the REAL solver (Zabusky–Kruskal): two
+    // solitons integrated in time, colliding elastically
     if (state.mode === 'soliton') {
-      const A = 1.15, k = 0.62, c = 1.0;
+      kdvLab.advance(h * 240, { maxSteps: 9, dtMax: 2e-3 });
+      const KN = kdvLab.N, KL = kdvLab.L;
       for (let i = 0; i < solPos.count; i++) {
         const x = solPos.getX(i);
         const z = solPos.getZ(i);
-        const arg = k * (x - c * simTime);
-        const sech2 = 1 / Math.cosh(arg) ** 2;
-        const y = A * sech2 * Math.exp(-0.02 * z * z);
+        /* map the surface X onto the KdV period with wrap */
+        let xi = ((x / (TAU * 1.1) + 0.5) * KL) % KL;
+        if (xi < 0) xi += KL;
+        const ii = Math.min(KN - 1, Math.floor(xi / KL * KN));
+        const u = kdvLab.u[ii];
+        const y = u * 0.34 * Math.exp(-0.02 * z * z);
         solPos.setY(i, y);
-        const col = ramp(PALETTES[state.palette], clamp(sech2, 0, 1));
+        const col = ramp(PALETTES[state.palette], clamp(u * 0.6 + 0.12, 0, 1));
         solColors[i * 3] = col[0]; solColors[i * 3 + 1] = col[1]; solColors[i * 3 + 2] = col[2];
       }
       solPos.needsUpdate = true;
       solGeo.attributes.color.needsUpdate = true;
       solGeo.computeVertexNormals();
     }
+
+    /* ---------- extended scenes ---------- */
+    if (EXTRA_IDS.has(state.mode)) extras.updateActive(h, simTime);
 
     // palette refresh (cheap: reuse the sampled speed)
     if (acc > 0.12) { acc = 0; updateColors(); }
@@ -923,7 +970,7 @@ export function renderLab3D(view) {
   rebuildParticles();
   updateColors();
   setMode('rotation');
-  window.__NSB_LAB = { scene, camera, controls, latLines, trailLines, points, ringGroup, soliton, state, renderer };
+  window.__NSB_LAB = { scene, camera, controls, latLines, trailLines, points, ringGroup, soliton, state, renderer, extras, kdvLab };
   raf = requestAnimationFrame(loop);
 
   view.append(wrap);
@@ -931,6 +978,7 @@ export function renderLab3D(view) {
   return () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
+    extras.dispose();
     controls.dispose();
     scene.traverse(o => {
       if (o.geometry) o.geometry.dispose();

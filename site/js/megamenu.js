@@ -13,7 +13,7 @@ export const GROUPS = [
   { id: 'programme', labelKey: 'mega.group.programme', ids: ['overview', 'constant', 'derivation', 'programs', 'timeline'] },
   { id: 'evidence', labelKey: 'mega.group.evidence', ids: ['labs', 'verification', 'bkm', 'spectrum'] },
   { id: 'figures', labelKey: 'mega.group.figures', ids: ['shapes', 'figures', 'slides'] },
-  { id: 'laboratory', labelKey: 'mega.group.laboratory', ids: ['lab3d', 'flows', 'atlas', 'live'] },
+  { id: 'laboratory', labelKey: 'mega.group.laboratory', ids: ['lab3d', 'bbridge', 'flows', 'atlas', 'live'] },
   { id: 'repository', labelKey: 'mega.group.repository', ids: ['architecture', 'manifest', 'papers', 'reproduce', 'license'] },
   { id: 'reference', labelKey: 'mega.group.reference', ids: ['glossary'] }
 ];

@@ -43,10 +43,10 @@ artist's impression.
 - The animations (GIF) live next door in
   [`assets/animations/`](../animations/README.md).
 - Related (older) publication plots of the P1–P6 physics chain are in
-  [`data/plots/`](../../data/plots/README.md); the satellite's own
+  [`data/plots/`](../../../data/plots/README.md); the satellite's own
   figure families (RU/EN editions) are in
-  [`research_col_smar/figures/`](../../research_col_smar/figures/README.md).
+  [`research_col_smar/figures/`](../../../research_col_smar/figures/README.md).
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../LICENSE.md)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../../LICENSE.md)).

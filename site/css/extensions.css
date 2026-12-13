@@ -341,3 +341,114 @@ pre { overflow-x: auto; }
   .segmented__btn { padding: 5px 8px; }
   .topbar__inner { gap: var(--sp-2); }
 }
+
+/* ============================================================
+   lab3d — extended physically-computed scenes
+   ============================================================ */
+
+.lab3d__modehud {
+  position: absolute;
+  left: 14px;
+  bottom: 44px;
+  min-width: 240px;
+  max-width: 320px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+  display: none;
+  z-index: 3;
+}
+.lab3d__modehud .lab3d__test {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2.5px 0;
+  font-size: 0.78rem;
+}
+.lab3d__modehud .lab3d__test span:first-child { color: var(--dim); }
+.lab3d__modehud .num { font-family: var(--mono); color: var(--text); }
+
+/* ============================================================
+   bbridge — the phase-coherence section
+   ============================================================ */
+
+.bbridge__chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+.bbridge__node {
+  flex: 1 1 190px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.bbridge__node strong {
+  font-family: var(--mono);
+  color: var(--violet);
+  font-size: 0.95rem;
+}
+.bbridge__node small { color: var(--muted); font-size: 0.8rem; }
+.bbridge__arrow {
+  align-self: center;
+  color: var(--dim);
+  font-size: 1.2rem;
+  flex: 0 0 auto;
+}
+
+.bbridge__scenelayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--sp-5);
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .bbridge__scenelayout { grid-template-columns: 1fr; }
+}
+.bbridge__scene {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bbridge__canvas {
+  position: relative;
+  height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050a14;
+}
+.bbridge__canvas canvas { display: block; width: 100%; height: 100%; }
+.bbridge__hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  .bbridge__hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bbridge__canvas { height: 340px; }
+}
+.bbridge__hudrow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+.bbridge__hudrow .num {
+  font-family: var(--mono);
+  color: var(--teal);
+  font-size: 0.86rem;
+}
+.bbridge__studies td:nth-child(3) { white-space: nowrap; }
