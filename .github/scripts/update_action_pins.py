@@ -46,11 +46,14 @@ Resolver = typing.Callable[[str, int, str | None], "tuple[str, str] | None"]
 
 def _api_json(url: str, token: str | None) -> typing.Any:
     """One authenticated-or-anonymous GitHub API GET (JSON)."""
+    # B310 (SSRF via urlopen) is a false positive here: the URL is always the
+    # literal https-only API_BASE constant plus a repo slug parsed out of this
+    # repository's own workflow files - never user-controlled input.
     req = urllib.request.Request(url)
     req.add_header("Accept", "application/vnd.github+json")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=30) as resp:  # nosec B310
         return json.load(resp)
 
 

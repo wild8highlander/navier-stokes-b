@@ -2,7 +2,7 @@
   "package": "navier-stokes-b/b-correction-program",
   "repo": "https://github.com/wild8highlander/navier-stokes-b",
   "origin": "https://github.com/wild8highlander/research-papers",
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "provenance": {
     "L1_L4": "verification/python_levels/verify_all.py",
     "L5": "data/results/baseline/l5_nse_3d_bkm.json (зафиксированный прогон)",
@@ -80,8 +80,8 @@
       "bytes": 4182
     },
     ".github/scripts/update_action_pins.py": {
-      "sha256": "61e6bd5e84db1fe55ebf855f36cc3e927389558e3b0023d7b78875520cca320c",
-      "bytes": 7526
+      "sha256": "f63244e91eb490a34a65f70ebcca8cfb8c192d4c5f0707c7365f79b21e8267a8",
+      "bytes": 7766
     },
     ".github/scripts/verify_manifest.py": {
       "sha256": "a65ca16c1972eb9924164e8ccc9d2b812c59d8e45a1b56dbb0282a58d4124429",

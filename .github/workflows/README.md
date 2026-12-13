@@ -26,7 +26,7 @@ fast), pip-audit of the pinned stack.
 
 **Tier 2 — correctness (10 jobs).** Tests on Python 3.11 & 3.12 (pinned stack,
 verification + nsb_kit suites), tests on Python 3.13 (unpinned resilience
-track), the multi-OS matrix (ubuntu-24.04 / macos-14 / windows-latest; the
+track), the multi-OS matrix (ubuntu-24.04 / macos-15 / windows-latest; the
 macOS leg is advisory — `continue-on-error`, because free-plan macOS runners
 queue unpredictably and a cancelled leg must never paint the run red), mypy
 (strict on `nsb_kit` + the CI scripts), coverage (`pytest-cov`, nsb_kit gate

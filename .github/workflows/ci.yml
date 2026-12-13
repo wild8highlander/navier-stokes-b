@@ -413,7 +413,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14, windows-latest]
+        os: [ubuntu-24.04, macos-15, windows-latest]
         include:
           # macOS runners are the scarcest resource on the free plan: a leg can
           # sit in the runner queue past the run's lifecycle and then conclude
@@ -421,8 +421,11 @@ jobs:
           # the aggregate red (CI run #181: "NOT GREEN: multi-os" while every
           # executed job was green). The macOS leg still runs the full suite,
           # but its verdict is advisory: it can no longer fail the matrix, the
-          # aggregate or Dependabot PR merges.
-          - os: macos-14
+          # aggregate or Dependabot PR merges. (Bumped macos-14 -> macos-15:
+          # GitHub stopped allocating the macos-14 arm64 runner configuration,
+          # so every macos-14 leg died at startup with "The configuration
+          # 'macos-14-arm64-us-default' is not supported".)
+          - os: macos-15
             continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
