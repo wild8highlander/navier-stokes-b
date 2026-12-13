@@ -52,7 +52,7 @@ export function createBenardMode(scene, env) {
   group.add(ceiling);
 
   /* tracer particles coloured by temperature */
-  const MAXP = 1600;
+  const MAXP = 3600;
   const pPos = new Float32Array(MAXP * 3);
   const pCol = new Float32Array(MAXP * 3);
   const pGeo = new THREE.BufferGeometry();

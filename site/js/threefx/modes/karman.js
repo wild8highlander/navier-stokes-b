@@ -53,7 +53,7 @@ export function createKarmanMode(scene, env) {
   group.add(plane);
 
   /* tracers */
-  const MAXP = 1500;
+  const MAXP = 3600;
   const pPos = new Float32Array(MAXP * 3);
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));

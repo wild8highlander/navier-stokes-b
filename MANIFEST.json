@@ -7743,6 +7743,42 @@
       "sha256": "681b9928cb2de450d9966409c58448a9fd733b666aa2dc92ae454a0f56fd911f",
       "bytes": 21851
     },
+    "site/assets/docs/README.md": {
+      "sha256": "304fdaf31fe58005c582a6e9cad38419a83c199d55f295ace9ca64789b21d96d",
+      "bytes": 1307
+    },
+    "site/assets/docs/b-correction-infographic-landscape-preview.jpg": {
+      "sha256": "d709dd218f714323c768d99e4337457ac56446cbf4ad1e56f2227ece9d7d127c",
+      "bytes": 93032
+    },
+    "site/assets/docs/b-correction-infographic-landscape.png": {
+      "sha256": "19ca3f4f9181dc0b09f742b8409a5a2cfd140aac2d92196148432abccc396765",
+      "bytes": 4754706
+    },
+    "site/assets/docs/b-correction-infographic-portrait-preview.jpg": {
+      "sha256": "41081b03f0a4eaa5dfc3a3487e6869b8ad2b80cf5e0a423973229a7af988bdd8",
+      "bytes": 217655
+    },
+    "site/assets/docs/b-correction-infographic-portrait.png": {
+      "sha256": "4505995a54b5cce11a48062549974de7d27fef2d121d494cd8bf22b2ead42467",
+      "bytes": 4752651
+    },
+    "site/assets/docs/b-correction-infographic-square-preview.jpg": {
+      "sha256": "eba1b4f7740cfa79e342b52d8c9bf0c790c112598420cc1959b3477de99a7038",
+      "bytes": 151835
+    },
+    "site/assets/docs/b-correction-infographic-square.png": {
+      "sha256": "b298801cae89a09de377c56bf39cf20cc2d902ce1760731f15d365a9280b6e3d",
+      "bytes": 4910517
+    },
+    "site/assets/docs/b-correction-program.pdf": {
+      "sha256": "2e80f384c8ddd7b86e29b73ff017dd5492c0ec6b276f8463ad839b24d5b231e8",
+      "bytes": 12320284
+    },
+    "site/assets/docs/b-correction-slides.pptx": {
+      "sha256": "df8e1caf20178ae54e6137b1aac2a7b38014c289ba96655816b08559c0914b1e",
+      "bytes": 12350163
+    },
     "site/assets/figures/README.md": {
       "sha256": "0e558ab75fe7c5823243f20f69d5195c72402e8f5cba130e9e61da4bed7c9569",
       "bytes": 4080
@@ -7868,8 +7904,8 @@
       "bytes": 21220
     },
     "site/css/extensions.css": {
-      "sha256": "07e7d5b56dc11825b2ad7f5bb2d791467a00bea8e60d857bb732f45ab59c1475",
-      "bytes": 17759
+      "sha256": "3a28ec8c797f64ee1163ac7608e979fa908ab5239b51c15c3465c5c9a907995e",
+      "bytes": 19897
     },
     "site/css/layout.css": {
       "sha256": "53cde675e1fbc87a7c29c4557224c35ebf0f361608e2afefc692deeb7369ce0d",
@@ -7960,16 +7996,16 @@
       "bytes": 23523
     },
     "site/js/i18n.js": {
-      "sha256": "72de0f721989c0dbce810006e6f586f2f132582b3b1adb90e17b5dbc6393a642",
-      "bytes": 137530
+      "sha256": "43e2dad64a178823c542abe3ff2eda64d622b17b4963c0f3b8704c06178e19bc",
+      "bytes": 144690
     },
     "site/js/main.js": {
-      "sha256": "622fe9963217d3d5e048dd071c3169277a30c9a003825dc503d102581b52aa6d",
-      "bytes": 14930
+      "sha256": "4b74ef7ba4f4b5702cbfede0237e1c6a37585251f79c136243552b04aba53e43",
+      "bytes": 15071
     },
     "site/js/megamenu.js": {
-      "sha256": "61817f1d8cdf18bc4d37083a52e9e96de154b221f29ca7575a19f3de9c9ebd0d",
-      "bytes": 3223
+      "sha256": "7c79fb6ac67ad1c951ef91061c11518fcb13f75c9fa47702913a30af88998680",
+      "bytes": 3231
     },
     "site/js/physics/README.md": {
       "sha256": "9001877c73c73d24803b429299ee37b39b15a4a566b344fb4a7daa653efc9a8d",
@@ -8008,16 +8044,16 @@
       "bytes": 5244
     },
     "site/js/physics/ocean.js": {
-      "sha256": "67b7811a297337f9f3170ae4d113fe16eb3cf83955280a7a4c947daa7ac5bc9f",
-      "bytes": 11737
+      "sha256": "f7cb09af8ef18eb02fca33cc69a96874dc56b36ef567ccfb91714344397eb494",
+      "bytes": 13032
     },
     "site/js/physics/spectral.js": {
       "sha256": "27270b513da82f8d19f3a94572143d7cd716a36248f120bb0e24ec0f7d630766",
       "bytes": 18652
     },
     "site/js/physics/splash.js": {
-      "sha256": "9a0cad36e9c3e4a99d9a622aa2e30e8b652d57583f33d038d84cd36290ea1d63",
-      "bytes": 7238
+      "sha256": "e4d4b7b981618c205d58886ecb8f58b20bebb90909af11c9fb7e21c1de965d07",
+      "bytes": 7431
     },
     "site/js/sections/README.md": {
       "sha256": "d0afb478648c78957fba08821afb867d2fede731f309f59f0d3d6b7a1d4d9f62",
@@ -8047,6 +8083,10 @@
       "sha256": "575bbb0469ce0db7f92ce5c2b433bebdebfc0c9d6eda67d06ed94263a4059f05",
       "bytes": 8898
     },
+    "site/js/sections/docs.js": {
+      "sha256": "983bb5ba435c8c3f0f0f521964e6eaf932eced948c71ce73afa49d35eafcc39b",
+      "bytes": 6958
+    },
     "site/js/sections/figures.js": {
       "sha256": "0cbfdab5fc3dc55c96c62de8cab6f05696035592a1d307ade4045cb97d5fbb38",
       "bytes": 3327
@@ -8060,8 +8100,8 @@
       "bytes": 3311
     },
     "site/js/sections/lab3d.js": {
-      "sha256": "c6cf1f88c46f5bff160af13f1697318793982edb66a624d8041cbe842ab7fca4",
-      "bytes": 37711
+      "sha256": "918864c020aaf4a083c3142f4d6dabb755d14165b52208749d00de644668b1fa",
+      "bytes": 57004
     },
     "site/js/sections/labs.js": {
       "sha256": "0e14b9570ee1d56d9563b26d904afbb81cd44695f064ff37c5cdfb02566c587c",
@@ -8124,32 +8164,36 @@
       "bytes": 9689
     },
     "site/js/threefx/lab3d-extra.js": {
-      "sha256": "4501c8ca86ede1b819bc3b546235aa73807c6a79be20da1c8bc8b460ebbab14d",
-      "bytes": 2120
+      "sha256": "501b863c516dace93ac5773db1ddafe9eace17b22331929cf036aded2e92a32b",
+      "bytes": 2275
     },
     "site/js/threefx/modes/README.md": {
-      "sha256": "d0c5fb001d6da83d26befbd9f7ff487d43876e0944ab809556094e826efcb9f4",
-      "bytes": 1463
+      "sha256": "3b34e8c16b1cf3514216e977daa4ac9dd4f3226364b02e253cca517c156ac76a",
+      "bytes": 1803
     },
     "site/js/threefx/modes/benard.js": {
-      "sha256": "4e0a21a0b8ce031cb1661d89eb3d7a34cefea88b92d66ac3d3ff6f6533c50e91",
+      "sha256": "a3dd7bc2e9a23fbf84c11c0bc90bc34549f4dbdb84346abd084b3e6328a704a3",
       "bytes": 5205
     },
     "site/js/threefx/modes/channel.js": {
-      "sha256": "f6dfae1f717a9e1e9c775898d2ba68a6653cabc421ac12675c43f6efd45f9f41",
+      "sha256": "4c5dcf33425ff57a8375569a57dbf7f302307042a77f379aaa59850a8035f037",
       "bytes": 5335
     },
     "site/js/threefx/modes/karman.js": {
-      "sha256": "007d8e6fcd3f434969345a7ea6baa82a9a365f1cac49f8f38ce8abb8b00f3547",
+      "sha256": "a08a0735fdee380b08995db1be83fe22ac48c93062f0ffab2cdade8c4d6833af",
       "bytes": 5625
     },
     "site/js/threefx/modes/ocean.js": {
-      "sha256": "a05295ce45def3fdef746d574ff4e188aa66964d4c1daeaebf5d10d9dd0dd177",
-      "bytes": 13202
+      "sha256": "b89c651f5c2125e1a3454a74e79310cc5c20583ddb80bc09b995254dfd208b47",
+      "bytes": 14064
+    },
+    "site/js/threefx/modes/routeb.js": {
+      "sha256": "1dc26442e92982a0174011a5e5a70e285fe23d9583b2e90bb29fa7534c379c21",
+      "bytes": 8873
     },
     "site/js/threefx/modes/splash.js": {
-      "sha256": "ae0b896819d12077e5faeb16382d8acf508fcb45eca49f39ff073823ba52c5aa",
-      "bytes": 7490
+      "sha256": "364bc9785c6eb9023aa8e758df913e978602dbf9f5ca36180e5ec09d2a5245e8",
+      "bytes": 7491
     },
     "site/js/threefx/postfx.js": {
       "sha256": "86a25b3e1d4874fed1ec730299400ee44eb6ce80ed7731c1c4f2ee9dd0fb109a",

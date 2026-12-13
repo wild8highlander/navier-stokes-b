@@ -36,6 +36,7 @@ import { renderReproduce } from './sections/reproduce.js';
 import { renderTimeline } from './sections/timeline.js';
 import { renderGlossary } from './sections/glossary.js';
 import { renderSlides } from './sections/slides.js';
+import { renderDocs } from './sections/docs.js';
 import { renderLicense } from './sections/license.js';
 
 import { createMegaMenu } from './megamenu.js';
@@ -64,6 +65,7 @@ export const ROUTES = [
   { id: 'timeline', shortKey: 'nav.s.timeline', labelKey: 'nav.timeline', render: renderTimeline },
   { id: 'glossary', shortKey: 'nav.s.glossary', labelKey: 'nav.glossary', render: renderGlossary },
   { id: 'slides', shortKey: 'nav.s.slides', labelKey: 'nav.slides', render: renderSlides },
+  { id: 'docs', shortKey: 'nav.s.docs', labelKey: 'nav.docs', render: renderDocs },
   { id: 'license', shortKey: 'nav.s.license', labelKey: 'nav.license', render: renderLicense }
 ];
 
@@ -121,7 +123,7 @@ function renderFooter() {
   const groups = [
     { title: t('footer.program'), ids: ['overview', 'constant', 'derivation', 'programs', 'timeline'] },
     { title: t('footer.evidence'), ids: ['labs', 'verification', 'bkm', 'spectrum', 'figures'] },
-    { title: t('footer.library'), ids: ['lab3d', 'bbridge', 'shapes', 'flows', 'atlas', 'live', 'slides'] },
+    { title: t('footer.library'), ids: ['lab3d', 'bbridge', 'shapes', 'flows', 'atlas', 'live', 'slides', 'docs'] },
     { title: t('footer.about'), ids: ['architecture', 'manifest', 'papers', 'reproduce', 'glossary', 'license'] }
   ];
   groups.forEach(g => {

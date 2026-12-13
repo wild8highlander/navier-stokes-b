@@ -44,7 +44,7 @@ export function createChannelMode(scene, env) {
   group.add(symmetry);
 
   /* streaky tracers */
-  const MAXP = 2200;
+  const MAXP = 4200;
   const pPos = new Float32Array(MAXP * 3);
   const pCol = new Float32Array(MAXP * 3);
   const pGeo = new THREE.BufferGeometry();

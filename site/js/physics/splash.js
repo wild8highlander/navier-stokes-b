@@ -88,8 +88,11 @@ export class SplashModel {
     const rimRise = this.rimV * tc;
     this.crownH = Math.max(0, rimRise - 0.5 * G * tc * tc) * (this.reg.splash ? 1 : 0.35);
 
-    /* ---- ejecta at the cusps while the rim rises ---- */
-    if (this.reg.splash && rimRise > 0 && tc < 0.030 && Math.random() < dt * 220) {
+    /* ---- ejecta at the cusps while the rim rises ----
+       production density follows the regime margin: a stronger
+       impact (K/K_c) throws more secondary drops (Yarin–Weiss) */
+    if (this.reg.splash && rimRise > 0 && tc < 0.045 &&
+        Math.random() < dt * 260 * Math.min(3.2, this.reg.K / Math.max(1, this.reg.Kc))) {
       const cp = this.cusps[(Math.random() * this.cusps.length) | 0];
       const v0 = (0.5 + 0.9 * Math.random()) * this.rimV * cp.s;
       const phi = cp.phi;

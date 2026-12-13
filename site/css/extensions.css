@@ -343,6 +343,36 @@ pre { overflow-x: auto; }
 }
 
 /* ============================================================
+   site-v3: camera shots, snapshot tool, quality, instruments
+   ============================================================ */
+.lab3d__shots {
+  position: absolute; left: 14px; top: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 3;
+}
+.lab3d__shots button {
+  width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+  background: rgba(6, 12, 24, .72); color: var(--muted); font-size: .8rem; font-weight: 700;
+  backdrop-filter: blur(6px); display: grid; place-items: center; padding: 0; cursor: pointer;
+}
+.lab3d__shots button svg { width: 18px; height: 18px; }
+.lab3d__shots button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.lab3d__shots button:hover { color: var(--accent); border-color: var(--accent); }
+.lab3d__tools {
+  position: absolute; right: 14px; top: 56px; display: flex; gap: 6px; z-index: 3;
+}
+.lab3d__tools button {
+  width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line);
+  background: rgba(6, 12, 24, .72); color: var(--muted);
+  backdrop-filter: blur(6px); display: grid; place-items: center; padding: 0; cursor: pointer;
+}
+.lab3d__tools button svg { width: 19px; height: 19px; }
+.lab3d__tools button:hover { color: var(--accent); border-color: var(--accent); }
+.lab3d__instrcanvas {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(6, 12, 24, .45);
+}
+
+/* ============================================================
    lab3d — extended physically-computed scenes
    ============================================================ */
 
@@ -452,3 +482,17 @@ pre { overflow-x: auto; }
   font-size: 0.86rem;
 }
 .bbridge__studies td:nth-child(3) { white-space: nowrap; }
+
+/* ============================================================
+   site-v4: materials & downloads
+   ============================================================ */
+.docs__card { display: flex; flex-direction: column; gap: 10px; }
+.docs__card p { margin: 0; }
+.docs__cardhead { display: flex; gap: 12px; align-items: center; }
+.docs__cardhead h4 { margin: 0; font-size: 0.98rem; }
+.docs__icon {
+  width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 11px;
+  background: rgba(6, 12, 24, .5); color: var(--accent);
+}
+.docs__icon svg { width: 21px; height: 21px; }

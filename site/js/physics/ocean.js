@@ -25,6 +25,49 @@ export const SURFACE_TENSION = 7.4e-5;   /* σ/ρ, m³/s² */
 /* ---------------- JONSWAP + Gerstner ---------------- */
 
 /**
+ * JONSWAP sea-state parameters for a wind U10 blowing over a fetch F.
+ * Komen peak-evolution law:  ω₀ = 22·(g²/(U₁₀·F))^(1/3),
+ * equilibrium range α = 0.076·(U₁₀²/(F·g))^0.22.
+ * @param {object} opts { U10 = 8 (m/s), fetchKm = 120 }
+ * @returns {object} { U10, fetchKm, F, omegaP, alpha }
+ */
+export function jonswapParams({ U10 = 8, fetchKm = 120 } = {}) {
+  const F = fetchKm * 1000;
+  const omegaP = 22 * Math.pow(G * G / (U10 * F), 1 / 3);
+  const alpha = 0.076 * Math.pow(U10 * U10 / (F * G), 0.22);
+  return { U10, fetchKm, F, omegaP, alpha };
+}
+
+/**
+ * The JONSWAP energy density S(ω) (m²·s) at angular frequency ω:
+ *   S = α g² ω⁻⁵ (ω₀/ω)⁴ exp(−1.25 (ω₀/ω)⁴) · γ^Γ,
+ *   Γ = exp(−(ω−ω₀)²/(2σ²ω₀²)),  σ = 0.07 (ω ≤ ω₀) / 0.09,  γ = 3.3.
+ */
+export function jonswapEnergy(w, p) {
+  const r = p.omegaP / w;
+  const sig = w <= p.omegaP ? 0.07 : 0.09;
+  const Gamma = Math.exp(-Math.pow((w - p.omegaP) / (sig * p.omegaP), 2) / 2);
+  return p.alpha * G * G / Math.pow(w, 5) * Math.pow(r, 4) *
+    Math.exp(-1.25 * Math.pow(r, 4)) * Math.pow(3.3, Gamma);
+}
+
+/**
+ * Numeric significant wave height and peak period of a JONSWAP sea:
+ * Hs = 4·√m₀ with m₀ = ∫S dω (trapezoid, 240 bands around the peak).
+ */
+export function jonswapSeaState(p) {
+  let m0 = 0;
+  const nFreq = 240;
+  const wlo = p.omegaP * 0.55, whi = p.omegaP * 5.0;
+  const dw = (whi - wlo) / nFreq;
+  for (let i = 0; i < nFreq; i++) {
+    const w = wlo + (i + 0.5) * dw;
+    m0 += jonswapEnergy(w, p) * dw;
+  }
+  return { Hs: 4 * Math.sqrt(m0), Tp: 2 * Math.PI / p.omegaP, m0 };
+}
+
+/**
  * Sample a directional JONSWAP sea and return Gerstner components.
  * @param {object} opts { U10 = 8 (m/s), fetchKm = 120, nComp = 24,
  *                        spread = 3, theta0 = 0, seed = 11 }
@@ -32,30 +75,16 @@ export const SURFACE_TENSION = 7.4e-5;   /* σ/ρ, m³/s² */
  *                     Hs, Tp, Lp, alpha, omegaP }
  */
 export function jonswapComponents({ U10 = 8, fetchKm = 120, nComp = 24, spread = 3, theta0 = 0, seed = 11 } = {}) {
-  const F = fetchKm * 1000;
-  const omegaP = 22 * Math.pow(G * G / (U10 * F), 1 / 3);
-  const alpha = 0.076 * Math.pow(U10 * U10 / (F * G), 0.22);
-  const sigma = (w) => (w <= omegaP ? 0.07 : 0.09);
-  const S = (w) => {
-    const r = omegaP / w;
-    const Gamma = Math.exp(-Math.pow((w - omegaP) / (sigma(w) * omegaP), 2) / 2);
-    return alpha * G * G / Math.pow(w, 5) * Math.pow(r, 4) *
-      Math.exp(-1.25 * Math.pow(r, 4)) * Math.pow(1.7, Gamma);
-  };
+  const p = jonswapParams({ U10, fetchKm });
+  const omegaP = p.omegaP;
+  const S = (w) => jonswapEnergy(w, p);
   const D = (th) => {
     const c = Math.cos(Math.max(-Math.PI / 2, Math.min(Math.PI / 2, th)));
     return Math.pow(Math.max(0, c), 2 * spread) * (spread + 1) / (2 * Math.PI);
   };
-  /* numeric m0 for the significant height */
-  let m0 = 0;
-  const nFreq = 240;
-  const wlo = omegaP * 0.55, whi = omegaP * 5.0;
-  const dw = (whi - wlo) / nFreq;
-  for (let i = 0; i < nFreq; i++) {
-    const w = wlo + (i + 0.5) * dw;
-    m0 += S(w) * dw;
-  }
-  const Hs = 4 * Math.sqrt(m0);
+  /* numeric m0 for the significant height (the SAME jonswapEnergy
+     as the spectrum instrument — one formula, one Hs everywhere) */
+  const { Hs, m0 } = jonswapSeaState(p);
   const Lp = 2 * Math.PI * G / (omegaP * omegaP);
 
   let s = seed >>> 0;
@@ -72,6 +101,8 @@ export function jonswapComponents({ U10 = 8, fetchKm = 120, nComp = 24, spread =
     const w = wmin * Math.pow(wmax / wmin, i / (nComp - 1)) *
       (1 + 0.06 * (rnd() - 0.5));
     const dth = 2.4;                       /* directional window (rad) */
+    /* the log-spaced band width around ωᵢ */
+    const dw = w * Math.log(wmax / wmin) / (nComp - 1);
     const dS = S(w) * dw;
     const theta = theta0 + (rnd() - 0.5) * dth;
     const k = w * w / G;
@@ -90,7 +121,7 @@ export function jonswapComponents({ U10 = 8, fetchKm = 120, nComp = 24, spread =
   /* Gerstner steepness: Qᵢ·kᵢ·aᵢ·n ≤ 1 to avoid looping crests */
   const n = comps.length;
   comps.forEach(c => { c.Q = 0.35 / (c.k * c.A * n); });
-  return { comps, Hs, Tp: 2 * Math.PI / omegaP, Lp, alpha, omegaP };
+  return { comps, Hs, Tp: 2 * Math.PI / omegaP, Lp, alpha: p.alpha, omegaP, m0 };
 }
 
 /** Surface height of the Gerstner set at (x, z), time t. */

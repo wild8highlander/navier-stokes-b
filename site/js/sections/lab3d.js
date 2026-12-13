@@ -11,8 +11,11 @@ import { el, sci, clamp } from '../util.js';
 import { t } from '../i18n.js';
 import { CONSTANTS } from '../data/constants.js';
 import { KdV } from '../physics/kdv.js';
+import { jonswapParams, jonswapEnergy, jonswapSeaState } from '../physics/ocean.js';
+import { splashRegime } from '../physics/splash.js';
 import { createExtraModes } from '../threefx/lab3d-extra.js';
 import { sectionHead, panel, slider, switchRow, selectRow, btn, badge } from '../ui.js';
+import { registerChart } from '../charts.js';
 
 const B = CONSTANTS.b_float;
 const THETA_B = CONSTANTS.theta_b_rad;
@@ -264,7 +267,8 @@ export function renderLab3D(view) {
     axes: true,
     grid: true,
     palette: 'viridis',
-    running: true
+    running: true,
+    quality: 'balanced'
   };
 
   const thetaSlider = slider({
@@ -282,7 +286,7 @@ export function renderLab3D(view) {
   });
 
   const countSlider = slider({
-    label: t('lab3d.particles'), min: 400, max: 6000, step: 100, value: state.particles,
+    label: t('lab3d.particles'), min: 400, max: 12000, step: 100, value: state.particles,
     format: v => String(v),
     onInput: v => { state.particles = v; rebuildParticles(); }
   });
@@ -312,15 +316,48 @@ export function renderLab3D(view) {
     onChange: v => { state.palette = v; updateColors(); }
   });
 
+  /* render quality: absolute pixel-ratio targets; 'auto' adapts to the
+     measured frame rate between 0.7 and 1.4 */
+  let qualityAuto = 1.2;
+  let fpsAvg = 60, fpsAcc = 0, autoT = 0;
+  function applyQuality() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let pr;
+    if (state.quality === 'low') pr = 0.8;
+    else if (state.quality === 'balanced') pr = 1.2;
+    else if (state.quality === 'high') pr = Math.max(1.2, dpr);
+    else if (state.quality === 'ultra') pr = Math.min(dpr * 1.25, 2.5);
+    else pr = qualityAuto;
+    renderer.setPixelRatio(pr);
+    if (typeof resize === 'function') resize();
+  }
+  const qualitySelect = selectRow({
+    label: t('lab3d.quality'),
+    options: [
+      { value: 'auto', label: t('lab3d.quality.auto') },
+      { value: 'low', label: t('lab3d.quality.low') },
+      { value: 'balanced', label: t('lab3d.quality.balanced') },
+      { value: 'high', label: t('lab3d.quality.high') },
+      { value: 'ultra', label: t('lab3d.quality.ultra') }
+    ],
+    value: state.quality,
+    onChange: v => { state.quality = v; applyQuality(); }
+  });
+
+  const autoRotateSwitchRow = switchRow({
+    label: t('lab3d.autoRotate'), checked: state.autoRotate,
+    onChange: v => { state.autoRotate = v; }
+  });
   const viewPanel = panel({
     title: t('lab3d.panels.view'),
     body: [
       paletteSelect,
+      qualitySelect,
       switchRow({ label: t('lab3d.wire'), checked: state.wire, onChange: v => { state.wire = v; applyWireframe(); } }),
       switchRow({ label: t('lab3d.trails'), checked: state.trails, onChange: v => { state.trails = v; trailLines.visible = v; } }),
       switchRow({ label: t('lab3d.axes'), checked: state.axes, onChange: v => { state.axes = v; axes.visible = v; } }),
       switchRow({ label: t('lab3d.grid'), checked: state.grid, onChange: v => { state.grid = v; gridHelper.visible = v; } }),
-      switchRow({ label: t('lab3d.autoRotate'), checked: state.autoRotate, onChange: v => { state.autoRotate = v; } }),
+      autoRotateSwitchRow,
       el('div', { class: 'row' },
         btn(t('lab3d.play'), '#', { cls: 'btn btn--sm btn--plain' })
       )
@@ -341,6 +378,287 @@ export function renderLab3D(view) {
 
   layout.append(stage, side);
   wrap.append(layout);
+  /* ================= instruments =================
+     Three live parameter-driven instruments, each powered by the
+     SAME solver modules as the 3D scenes — no separate physics. */
+  wrap.append(sectionHead({
+    kicker: '§7 · instruments',
+    title: t('lab3d.instr.title'),
+    lead: t('lab3d.instr.lead')
+  }));
+  const instrGrid = el('div', { class: 'grid grid--3', style: { gap: 'var(--sp-5)' } });
+
+  /* ---------- JONSWAP sea-state instrument ---------- */
+  const jsState = { U10: 8, fetchKm: 130 };
+  const jsCanvas = el('canvas', { class: 'lab3d__instrcanvas', height: 210 });
+  const jsHs = el('span', { class: 'num' }, '—');
+  const jsTp = el('span', { class: 'num' }, '—');
+  const jsFp = el('span', { class: 'num' }, '—');
+  const jsAlpha = el('span', { class: 'num' }, '—');
+
+  function drawJonswap() {
+    const p = jonswapParams({ U10: jsState.U10, fetchKm: jsState.fetchKm });
+    const st = jonswapSeaState(p);
+    jsHs.textContent = st.Hs.toFixed(2) + ' m';
+    jsTp.textContent = st.Tp.toFixed(2) + ' s';
+    jsFp.textContent = (p.omegaP / (2 * Math.PI)).toFixed(3) + ' Hz';
+    jsAlpha.textContent = p.alpha.toExponential(2);
+    const W = jsCanvas.clientWidth || 420, H = 210;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    jsCanvas.width = Math.max(2, Math.round(W * dpr));
+    jsCanvas.height = Math.round(H * dpr);
+    const g = jsCanvas.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = '#060c18';
+    g.fillRect(0, 0, W, H);
+    const lo = p.omegaP * 0.35, hi = p.omegaP * 4.2;
+    let Smax = 1e-12;
+    for (let i = 0; i <= 240; i++) Smax = Math.max(Smax, jonswapEnergy(lo + (hi - lo) * i / 240, p));
+    const px = w => (w - lo) / (hi - lo) * (W - 46) + 38;
+    const py = s => H - 26 - (s / Smax) * (H - 42);
+    g.strokeStyle = 'rgba(140,160,200,0.14)';
+    g.fillStyle = 'rgba(160,180,220,0.55)';
+    g.font = '10px ui-monospace, monospace';
+    g.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const w = lo + (hi - lo) * i / 4;
+      g.beginPath(); g.moveTo(px(w), 12); g.lineTo(px(w), H - 26); g.stroke();
+      g.fillText(w.toFixed(2), px(w) - 12, H - 12);
+    }
+    /* the peak (Komen law ω₀ = 22(g²/(U₁₀F))^(1/3)) */
+    g.strokeStyle = 'rgba(252,211,77,0.55)';
+    g.setLineDash([4, 4]);
+    g.beginPath(); g.moveTo(px(p.omegaP), 12); g.lineTo(px(p.omegaP), H - 26); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = 'rgba(252,211,77,0.9)';
+    g.fillText('f_p', px(p.omegaP) + 4, 20);
+    /* S(ω) with the equilibrium range ω⁻⁵ tail */
+    g.beginPath();
+    for (let i = 0; i <= 240; i++) {
+      const w = lo + (hi - lo) * i / 240;
+      const X = px(w), Y = py(jonswapEnergy(w, p));
+      if (i === 0) g.moveTo(X, Y); else g.lineTo(X, Y);
+    }
+    g.strokeStyle = '#2dd4bf'; g.lineWidth = 2; g.stroke();
+    g.lineTo(px(hi), H - 26); g.lineTo(px(lo), H - 26); g.closePath();
+    g.fillStyle = 'rgba(45,212,191,0.12)'; g.fill();
+    g.fillStyle = 'rgba(160,180,220,0.85)';
+    g.fillText('S(ω), m²·s', 6, 16);
+    g.fillText('ω, rad/s', W - 64, 16);
+  }
+
+  const instrJonswap = panel({
+    title: t('lab3d.instr.jonswap'),
+    body: [
+      jsCanvas,
+      el('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap', margin: '6px 0 2px' } },
+        el('span', { class: 'tile__k' }, 'Hs'), jsHs,
+        el('span', { class: 'tile__k' }, 'Tp'), jsTp,
+        el('span', { class: 'tile__k' }, 'f_p'), jsFp,
+        el('span', { class: 'tile__k' }, 'α'), jsAlpha),
+      slider({
+        label: t('lab3d.instr.U10'), min: 4, max: 24, step: 0.5, value: jsState.U10,
+        format: v => v.toFixed(1) + ' m/s',
+        onInput: v => { jsState.U10 = v; drawJonswap(); }
+      }),
+      slider({
+        label: t('lab3d.instr.fetch'), min: 20, max: 800, step: 10, value: jsState.fetchKm,
+        format: v => v + ' km',
+        onInput: v => { jsState.fetchKm = v; drawJonswap(); }
+      })
+    ]
+  });
+  instrGrid.append(instrJonswap);
+  registerChart(drawJonswap);
+
+  /* ---------- Cossali splash regime map ---------- */
+  const csState = { D: 3, U: 2.5, hf: 0.8 };
+  const csCanvas = el('canvas', { class: 'lab3d__instrcanvas', height: 210 });
+  const csK = el('span', { class: 'num' }, '—');
+  const csKc = el('span', { class: 'num' }, '—');
+  const csWe = el('span', { class: 'num' }, '—');
+  const csVerdict = el('span', { class: 'tag' }, '—');
+
+  function drawCossali() {
+    const r = splashRegime({ D: csState.D, U: csState.U, hf: csState.hf });
+    csK.textContent = r.K.toFixed(0);
+    csKc.textContent = r.Kc.toFixed(0);
+    csWe.textContent = r.We.toFixed(0);
+    const splash = r.K > r.Kc;
+    csVerdict.textContent = splash ? t('lab3d.instr.crown') : t('lab3d.instr.deposit');
+    csVerdict.style.color = splash ? 'var(--rose)' : 'var(--teal)';
+    const W = csCanvas.clientWidth || 420, H = 210;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    csCanvas.width = Math.max(2, Math.round(W * dpr));
+    csCanvas.height = Math.round(H * dpr);
+    const g = csCanvas.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = '#060c18';
+    g.fillRect(0, 0, W, H);
+    const X0 = 0.02, X1 = 1.2, KLO = 500, KHI = 5e4;
+    const px = x => (x - X0) / (X1 - X0) * (W - 46) + 38;
+    const py = K => H - 26 - (Math.log10(Math.max(K, KLO)) - Math.log10(KLO)) /
+      (Math.log10(KHI) - Math.log10(KLO)) * (H - 42);
+    /* decades */
+    g.strokeStyle = 'rgba(140,160,200,0.14)';
+    g.fillStyle = 'rgba(160,180,220,0.55)';
+    g.font = '10px ui-monospace, monospace';
+    for (const dec of [1000, 10000]) {
+      g.beginPath(); g.moveTo(38, py(dec)); g.lineTo(W - 8, py(dec)); g.stroke();
+      g.fillText(dec >= 1000 ? dec / 1000 + 'k' : String(dec), 8, py(dec) + 3);
+    }
+    for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      g.beginPath(); g.moveTo(px(x), 12); g.lineTo(px(x), H - 26); g.stroke();
+      g.fillText('h/D=' + x.toFixed(1), px(x) - 22, H - 12);
+    }
+    /* the K_c(h/D) threshold 2100 + 5880·(h/D)^1.44 — Cossali 1997 */
+    g.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const x = X0 + (X1 - X0) * i / 120;
+      const Kc = 2100 + 5880 * Math.pow(x, 1.44);
+      if (i === 0) g.moveTo(px(x), py(Kc)); else g.lineTo(px(x), py(Kc));
+    }
+    g.strokeStyle = '#fbbf4c'; g.lineWidth = 2; g.stroke();
+    /* the splash region above the threshold */
+    g.lineTo(px(X1), 12); g.lineTo(px(X0), 12); g.closePath();
+    g.fillStyle = 'rgba(244,63,94,0.07)'; g.fill();
+    g.fillStyle = 'rgba(251,191,76,0.9)';
+    g.fillText('K_c(h/D) = 2100 + 5880(h/D)^1.44', 44, py(2100 + 5880 * 0.25) - 6);
+    g.fillStyle = 'rgba(244,63,94,0.8)';
+    g.fillText('splash', W - 78, 22);
+    /* the current (h/D, K) point */
+    const xNow = Math.min(X1, Math.max(X0, csState.hf / csState.D));
+    const yNow = Math.min(KHI, Math.max(KLO, r.K));
+    g.beginPath();
+    g.arc(px(xNow), py(yNow), 6, 0, Math.PI * 2);
+    g.fillStyle = splash ? 'rgba(244,63,94,0.85)' : 'rgba(45,212,191,0.85)';
+    g.fill();
+    g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 1.5; g.stroke();
+    g.fillStyle = 'rgba(160,180,220,0.85)';
+    g.fillText('K = We·Oh^−0.4', 44, 22);
+  }
+
+  const instrCossali = panel({
+    title: t('lab3d.instr.cossali'),
+    body: [
+      csCanvas,
+      el('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap', margin: '6px 0 2px' } },
+        el('span', { class: 'tile__k' }, 'K'), csK,
+        el('span', { class: 'tile__k' }, 'K_c'), csKc,
+        el('span', { class: 'tile__k' }, 'We'), csWe,
+        csVerdict),
+      slider({
+        label: t('lab3d.instr.dropD'), min: 1, max: 5, step: 0.1, value: csState.D,
+        format: v => v.toFixed(1) + ' mm',
+        onInput: v => { csState.D = v; drawCossali(); }
+      }),
+      slider({
+        label: t('lab3d.instr.impactU'), min: 1, max: 6, step: 0.1, value: csState.U,
+        format: v => v.toFixed(1) + ' m/s',
+        onInput: v => { csState.U = v; drawCossali(); }
+      }),
+      slider({
+        label: t('lab3d.instr.film'), min: 0.05, max: 2, step: 0.05, value: csState.hf,
+        format: v => v.toFixed(2) + ' mm',
+        onInput: v => { csState.hf = v; drawCossali(); }
+      })
+    ]
+  });
+  instrGrid.append(instrCossali);
+  registerChart(drawCossali);
+
+  /* ---------- KdV soliton tank (Zabusky–Kruskal) ---------- */
+  const kdState = { A1: 1.15, A2: 0.45, running: true };
+  const kdCanvas = el('canvas', { class: 'lab3d__instrcanvas', height: 210 });
+  const kdC1 = el('span', { class: 'num' }, (2 * kdState.A1).toFixed(2));
+  const kdC2 = el('span', { class: 'num' }, (2 * kdState.A2).toFixed(2));
+  /* the tank runs the proven N = 64 configuration of the soliton scene:
+     with 2/3 de-aliasing the explicit RK4 is stable at dtMax = 2e-3
+     (k_max³ ≈ 1220 → dt < 2.3·10⁻³); N = 128 would need dt ≤ 3·10⁻⁴ */
+  let kdvTank = new KdV({ N: 64, L: Math.PI * 4 });
+  function kdvReset() {
+    kdvTank = new KdV({ N: 64, L: Math.PI * 4 });
+    kdvTank.addSoliton(kdState.A1, Math.PI * 1.4);
+    kdvTank.addSoliton(kdState.A2, Math.PI * 2.6);
+    drawKdV();
+  }
+  const kdRun = btn(t('lab3d.instr.pause'), '#', { cls: 'btn btn--sm btn--plain' });
+  kdRun.addEventListener('click', () => {
+    kdState.running = !kdState.running;
+    kdRun.textContent = kdState.running ? t('lab3d.instr.pause') : t('lab3d.play');
+  });
+  const kdReset = btn(t('lab3d.reset'), '#', { cls: 'btn btn--sm btn--plain' });
+  kdReset.addEventListener('click', () => { kdvReset(); });
+
+  function drawKdV() {
+    const W = kdCanvas.clientWidth || 420, H = 210;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const bw = Math.max(2, Math.round(W * dpr));
+    if (kdCanvas.width !== bw) { kdCanvas.width = bw; kdCanvas.height = Math.round(H * dpr); }
+    const g = kdCanvas.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.fillStyle = '#060c18';
+    g.fillRect(0, 0, W, H);
+    const LN = kdvTank.L, N = kdvTank.N;
+    let umax = 1e-6;
+    for (let i = 0; i < N; i++) umax = Math.max(umax, Math.abs(kdvTank.u[i]));
+    const px = x => x / LN * (W - 20) + 10;
+    const py = u => H - 30 - (u / (umax * 1.15)) * (H - 55);
+    g.strokeStyle = 'rgba(140,160,200,0.25)';
+    g.beginPath(); g.moveTo(10, py(0)); g.lineTo(W - 10, py(0)); g.stroke();
+    g.beginPath();
+    for (let i = 0; i < N; i++) {
+      const X = px(i / N * LN), Y = py(kdvTank.u[i]);
+      if (i === 0) g.moveTo(X, Y); else g.lineTo(X, Y);
+    }
+    g.strokeStyle = '#a78bfa'; g.lineWidth = 2; g.stroke();
+    g.lineTo(px(LN), py(0)); g.lineTo(px(0), py(0)); g.closePath();
+    g.fillStyle = 'rgba(167,139,250,0.10)'; g.fill();
+    g.fillStyle = 'rgba(160,180,220,0.85)';
+    g.font = '10px ui-monospace, monospace';
+    g.fillText('u(x, t=' + kdvTank.t.toFixed(1) + ')', 12, 16);
+    g.fillText('c = 2A (exact)', W - 84, 16);
+  }
+
+  const instrKdV = panel({
+    title: t('lab3d.instr.kdv'),
+    body: [
+      kdCanvas,
+      el('div', { class: 'row', style: { gap: '10px', flexWrap: 'wrap', margin: '6px 0 2px' } },
+        el('span', { class: 'tile__k' }, 'c₁ = 2A₁'), kdC1,
+        el('span', { class: 'tile__k' }, 'c₂ = 2A₂'), kdC2,
+        kdRun, kdReset),
+      slider({
+        label: t('lab3d.instr.a1'), min: 0.2, max: 1.6, step: 0.05, value: kdState.A1,
+        format: v => v.toFixed(2),
+        onInput: v => { kdState.A1 = v; kdC1.textContent = (2 * v).toFixed(2); kdvReset(); }
+      }),
+      slider({
+        label: t('lab3d.instr.a2'), min: 0.1, max: 1.0, step: 0.05, value: kdState.A2,
+        format: v => v.toFixed(2),
+        onInput: v => { kdState.A2 = v; kdC2.textContent = (2 * v).toFixed(2); kdvReset(); }
+      })
+    ]
+  });
+  instrGrid.append(instrKdV);
+
+  wrap.append(instrGrid);
+  /* the tank runs its own light rAF, paused with the section */
+  let kdvRaf = 0, kdvLast = performance.now();
+  function kdvTick(now) {
+    kdvRaf = requestAnimationFrame(kdvTick);
+    const dt = Math.min(0.05, (now - kdvLast) / 1000);
+    kdvLast = now;
+    if (kdState.running && wrap.isConnected) {
+      kdvTank.advance(dt * 140, { maxSteps: 12, dtMax: 2e-3 });
+      drawKdV();
+    }
+  }
+  kdvRaf = requestAnimationFrame(kdvTick);
+  /* first paint once the panels have their layout width */
+  requestAnimationFrame(() => { drawJonswap(); drawCossali(); drawKdV(); });
+  kdvReset();
+
 
   /* ---------------- three.js ---------------- */
   let renderer;
@@ -412,8 +730,43 @@ export function renderLab3D(view) {
     scenePanelRow.append(sb);
   });
 
+  /* ---------- camera shots (ракурсы) + snapshot tool ---------- */
+  const shotsBox = el('div', { class: 'lab3d__shots' });
+  for (let i = 0; i < 3; i++) {
+    const sb = el('button', {
+      type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false',
+      title: t('lab3d.shot') + ' ' + (i + 1),
+      'aria-label': t('lab3d.shot') + ' ' + (i + 1),
+      'data-shot': String(i)
+    });
+    sb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+      '<circle cx="12" cy="12" r="3.2"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg>';
+    sb.addEventListener('click', () => applyShot(i));
+    shotsBox.append(sb);
+  }
+  stage.append(shotsBox);
+
+  const toolsBox = el('div', { class: 'lab3d__tools' });
+  const snapBtn = el('button', {
+    type: 'button', title: t('lab3d.screenshot'), 'aria-label': t('lab3d.screenshot'),
+    'data-snapshot': ''
+  });
+  snapBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+    '<rect x="2.5" y="6.5" width="19" height="13" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6.5 9.6 3.5h4.8L16 6.5"/></svg>';
+  snapBtn.addEventListener('click', () => {
+    renderer.render(scene, camera);
+    try {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'nsb-lab3d-' + state.mode + '-' +
+        new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.png';
+      a.click();
+    } catch { /* tainted canvas — ignore */ }
+  });
+  toolsBox.append(snapBtn);
+  stage.append(toolsBox);
   /* ---------- particles ---------- */
-  const MAXP = 6000;
+  const MAXP = 12000;
   const positions = new Float32Array(MAXP * 3);
   const colors = new Float32Array(MAXP * 3);
   const pGeo = new THREE.BufferGeometry();
@@ -633,6 +986,49 @@ export function renderLab3D(view) {
   };
   extras.modes.forEach(m => { FRAMING[m.id] = m.framing; });
   let camAnim = 0;
+  /* ---------- camera shots: named viewpoints per scene ----------
+     az — azimuth in degrees (null keeps the user's azimuth);
+     dist — horizontal radius, height — absolute camera Y. */
+  const SHOTS = {
+    rotation: [{ dist: 8.6, height: 2.6 }, { dist: 5.5, height: 4.8, az: -40 }, { dist: 10.5, height: 0.9, az: 25 }],
+    vortex:   [{ dist: 7.0, height: 2.2 }, { dist: 5.2, height: 5.5, az: -55 }, { dist: 9.5, height: 1.1, az: 30 }],
+    soliton:  [{ dist: 8.8, height: 6.2 }, { dist: 11.5, height: 2.6, az: -35 }, { dist: 6.6, height: 9.4, az: 55 }],
+    taylor:   [{ dist: 8.2, height: 2.2 }, { dist: 5.8, height: 5.2, az: -30 }, { dist: 10.2, height: 1.2, az: 40 }],
+    ocean:    [{ dist: 17, height: 7.5 }, { dist: 26, height: 1.8, az: -128 }, { dist: 12, height: 11, az: 18 }],
+    karman:   [{ dist: 13.5, height: 6 }, { dist: 18, height: 2.1, az: -22 }, { dist: 9.5, height: 9.5, az: 35 }],
+    benard:   [{ dist: 12, height: 7 }, { dist: 16, height: 1.7, az: -40 }, { dist: 8.8, height: 12, az: 0 }],
+    splash:   [{ dist: 9, height: 4.5 }, { dist: 5.6, height: 2.3, az: -45 }, { dist: 12, height: 6.5, az: 25 }],
+    channel:  [{ dist: 13, height: 4.5 }, { dist: 18, height: 1.9, az: -25 }, { dist: 10, height: 8, az: 30 }],
+    routeb:   [{ dist: 14, height: 6.5 }, { dist: 18, height: 2.3, az: -25 }, { dist: 10, height: 10, az: 20 }]
+  };
+  let camShot = 0;
+
+  function shotsFor(mode) {
+    return SHOTS[mode] || [{ dist: FRAMING[mode]?.dist ?? 8.6, height: FRAMING[mode]?.height ?? 2.6 }];
+  }
+  function shortestAngle(d) {
+    return ((d + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  }
+  function applyShot(i, instant = false) {
+    const n = shotsFor(state.mode).length;
+    camShot = Math.max(0, Math.min(n - 1, i));
+    camAnim = instant ? 0.001 : 1.4;
+    if (state.autoRotate) {
+      state.autoRotate = false;
+      const inp = autoRotateSwitchRow.querySelector('input');
+      if (inp) inp.checked = false;
+    }
+    shotsBox.querySelectorAll('button').forEach((b, bi) =>
+      b.setAttribute('aria-pressed', String(bi === camShot)));
+  }
+  /* keyboard 1–3 selects the shot while the lab is on screen */
+  const onShotKey = (e) => {
+    if (e.target && e.target.closest && e.target.closest('input, select, textarea, button')) return;
+    if (!wrap.isConnected) return;
+    const n = '123'.indexOf(e.key);
+    if (n >= 0 && shotsFor(state.mode).length > n) applyShot(n);
+  };
+  window.addEventListener('keydown', onShotKey);
 
   function setMode(mode) {
     state.mode = mode;
@@ -649,6 +1045,9 @@ export function renderLab3D(view) {
       div.style.display = k === mode ? 'block' : 'none';
     });
     camAnim = 1.4;
+    camShot = 0;
+    shotsBox.querySelectorAll('button').forEach((b, bi) =>
+      b.setAttribute('aria-pressed', String(bi === 0)));
     soliton.scale.setScalar(mode === 'soliton' ? 0.42 : 0.4);
     document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     document.querySelectorAll('[data-mode-btn]').forEach(b => b.classList.toggle('btn--ghost', b.dataset.modeBtn === mode));
@@ -670,6 +1069,7 @@ export function renderLab3D(view) {
   mkReadout('bkm', t('lab3d.bkm'));
   mkReadout('div', t('lab3d.div'));
   mkReadout('re', t('lab3d.re'));
+  mkReadout('fps', t('lab3d.fps'));
 
   let bkmAccum = 0;
   let simTime = 0;
@@ -927,15 +1327,38 @@ export function renderLab3D(view) {
     last = now;
     acc += dt;
     if (state.running) step(dt);
-    // glide to the framing of the active scene, preserving the user's azimuth
+    /* fps meter + the auto-quality controller */
+    fpsAvg += ((dt > 0 ? 1 / dt : 60) - fpsAvg) * 0.06;
+    fpsAcc += dt;
+    if (fpsAcc > 0.5) {
+      fpsAcc = 0;
+      readoutEls.fps.textContent = String(Math.round(fpsAvg));
+    }
+    if (state.quality === 'auto') {
+      autoT += dt;
+      if (autoT > 1.6) {
+        autoT = 0;
+        if (fpsAvg < 27 && qualityAuto > 0.7) {
+          qualityAuto = Math.max(0.7, qualityAuto - 0.15); applyQuality();
+        } else if (fpsAvg > 55 && qualityAuto < 1.4) {
+          qualityAuto = Math.min(1.4, qualityAuto + 0.1); applyQuality();
+        }
+      }
+    }
+    /* glide to the shot of the active scene */
     if (camAnim > 0) {
       camAnim -= dt;
-      const f = FRAMING[state.mode];
+      const shots = shotsFor(state.mode);
+      const s = shots[Math.min(camShot, shots.length - 1)];
       const off = camera.position.clone().sub(controls.target);
       const horiz = Math.hypot(off.x, off.z) || 1;
-      const want = new THREE.Vector3(off.x / horiz * f.dist, f.height, off.z / horiz * f.dist);
-      off.lerp(want, Math.min(1, dt * 2.6));
-      camera.position.copy(controls.target).add(off);
+      const curAz = Math.atan2(off.x, off.z);
+      const wantAz = (s.az == null) ? curAz : s.az * Math.PI / 180;
+      const k = Math.min(1, dt * 2.6);
+      const az = curAz + shortestAngle(wantAz - curAz) * k;
+      const r = horiz + (s.dist - horiz) * k;
+      const hh = off.y + (s.height - off.y) * k;
+      camera.position.copy(controls.target).add(new THREE.Vector3(Math.sin(az) * r, hh, Math.cos(az) * r));
     }
     controls.autoRotate = state.autoRotate;
     controls.autoRotateSpeed = 0.7 * state.speed;
@@ -970,13 +1393,24 @@ export function renderLab3D(view) {
   rebuildParticles();
   updateColors();
   setMode('rotation');
-  window.__NSB_LAB = { scene, camera, controls, latLines, trailLines, points, ringGroup, soliton, state, renderer, extras, kdvLab };
+
+  /* deep link: '#/lab3d?scene=ocean' preselects a scene (read-only —
+     the router's own hash parsing splits at '?') */
+  try {
+    const ALL_IDS = new Set([...modes.map(m => m.id), ...EXTRA_IDS]);
+    const m = (location.hash.split('?')[1] || '').match(/scene=([a-z0-9]+)/);
+    if (m && ALL_IDS.has(m[1])) setMode(m[1]);
+  } catch { /* noop */ }
+
+  window.__NSB_LAB = { scene, camera, controls, latLines, trailLines, points, ringGroup, soliton, state, renderer, extras, kdvLab, setMode, applyShot, shots: SHOTS };
   raf = requestAnimationFrame(loop);
 
   view.append(wrap);
 
   return () => {
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(kdvRaf);
+    window.removeEventListener('keydown', onShotKey);
     ro.disconnect();
     extras.dispose();
     controls.dispose();

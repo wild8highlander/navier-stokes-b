@@ -70,7 +70,7 @@ export function createSplashMode(scene, env) {
   group.add(crown);
 
   /* ejecta particles */
-  const MAXP = 700;
+  const MAXP = 1800;
   const pPos = new Float32Array(MAXP * 3);
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));

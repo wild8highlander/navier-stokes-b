@@ -19,6 +19,9 @@ import { clamp } from '../../util.js';
 
 const OCEAN_SIZE = 84;          /* metres of the visible sea */
 const SEG = 128;
+/* vertical exaggeration of the rendered surface (standard practice in
+   ocean visualization; the HUD prints the REAL Hs/Tp of the spectrum) */
+const EXAG = 2.2;
 
 export function createOceanMode(scene, env) {
   const { PALETTES, state, hud, camera } = env;
@@ -52,10 +55,10 @@ export function createOceanMode(scene, env) {
       uPar: { value: uPar },
       uPhase: { value: uPhase },
       uQ: { value: uQ },
-      uSun: { value: new THREE.Vector3(0.45, 0.5, 0.35).normalize() },
-      uDeep: { value: new THREE.Color(0x06253a) },
-      uShallow: { value: new THREE.Color(0x0e6a86) },
-      uFoam: { value: new THREE.Color(0xdff3f7) }
+      uSun: { value: new THREE.Vector3(0.35, 0.72, 0.28).normalize() },
+      uDeep: { value: new THREE.Color(0x0a3050) },
+      uShallow: { value: new THREE.Color(0x1178a0) },
+      uFoam: { value: new THREE.Color(0xe8f7fb) }
     },
     vertexShader: `
       uniform float uTime; uniform int uN;
@@ -76,19 +79,19 @@ export function createOceanMode(scene, env) {
           float ph = dot(dk, xz) - w * uTime + uPhase[i];
           float s = sin(ph), c = cos(ph);
           float k = length(dk);
-          disp.y += A * s;
-          disp.xz += Q * A * dk * c;
-          /* analytic trochoid normal */
-          nrm.x -= dk.x * A * c;
-          nrm.z -= dk.y * A * c;
-          nrm.y -= Q * k * A * s;
+          disp.y += A * s * ${EXAG};
+          disp.xz += Q * A * dk * c * ${EXAG};
+          /* analytic trochoid normal (slopes scale with the exaggeration) */
+          nrm.x -= dk.x * A * c * ${EXAG};
+          nrm.z -= dk.y * A * c * ${EXAG};
+          nrm.y -= Q * k * A * s * ${EXAG};
           /* crest compression → foam */
           compress += Q * k * A * s;
         }
         pos += disp;
         vNormal = normalize(nrm);
-        vFoam = clamp(compress * 6.0, 0.0, 1.0);
-        vCrest = clamp(disp.y * 0.9 + 0.35, 0.0, 1.0);
+        vFoam = clamp(compress * 7.0, 0.0, 1.0);
+        vCrest = clamp(disp.y * 0.55 + 0.35, 0.0, 1.0);
         vWorld = (modelMatrix * vec4(pos, 1.0)).xyz;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }`,
@@ -103,8 +106,11 @@ export function createOceanMode(scene, env) {
         vec3 col = mix(uDeep, uShallow, clamp(vCrest * 1.3, 0.0, 1.0));
         float spec = pow(max(dot(reflect(-uSun, n), viewDir), 0.0), 90.0);
         col += vec3(1.0, 0.95, 0.85) * spec * 0.9;
+        /* broad glitter lobe — the low-sun path across the water */
+        float glit = pow(max(dot(reflect(-uSun, n), viewDir), 0.0), 14.0);
+        col += vec3(1.0, 0.85, 0.62) * glit * 0.5;
         col = mix(col, uFoam, vFoam * 0.8);
-        col = mix(col, vec3(0.05, 0.12, 0.20), fres * 0.25);
+        col = mix(col, vec3(0.05, 0.12, 0.20), fres * 0.12);
         gl_FragColor = vec4(col, 1.0);
       }`
   });
@@ -162,7 +168,7 @@ export function createOceanMode(scene, env) {
   group.add(internal);
 
   /* ---------- spray particles ---------- */
-  const MAXP = 900;
+  const MAXP = 2400;
   const pPos = new Float32Array(MAXP * 3);
   const pVel = new Float32Array(MAXP * 3);
   const pLife = new Float32Array(MAXP);
@@ -237,6 +243,7 @@ export function createOceanMode(scene, env) {
   mk('runup', 'SWE run-up');
   mk('kdv', 'KdV solitons');
   mk('drops', 'ripple drops');
+  mk('vexag', 'v-scale');
 
   let acc = 0;
   let lastRunup = { frontX: 0, runup: 0 };
@@ -246,7 +253,7 @@ export function createOceanMode(scene, env) {
     for (const c of sea.comps) {
       hh += c.A * Math.sin(c.kx * x + c.kz * z - c.omega * t + c.phase);
     }
-    return hh;
+    return hh * EXAG;
   }
 
   const handle = {
@@ -297,11 +304,19 @@ export function createOceanMode(scene, env) {
       acc += h;
       if (acc > 0.05) {
         acc = 0;
-        for (let s = 0; s < 3; s++) {
+        for (let s = 0; s < 8; s++) {
           const x = (Math.random() - 0.5) * OCEAN_SIZE * 0.7;
           const z = (Math.random() - 0.5) * OCEAN_SIZE * 0.7;
           const y = gerstnerSample(x, z, t);
           if (y > 0.85) spawnSpray(x, y - 1.15, z);
+        }
+        /* the run-up front kicks up its own sheet of spray */
+        if (lastRunup.frontX > 0.2) {
+          for (let s = 0; s < 2; s++) {
+            spawnSpray(13 + lastRunup.frontX,
+              -1.15 + Math.max(0, lastRunup.runup - 0.6) * 6 + 0.15,
+              (Math.random() - 0.5) * 3);
+          }
         }
       }
       for (let i = 0; i < MAXP; i++) {
@@ -329,6 +344,7 @@ export function createOceanMode(scene, env) {
         ? 'A=' + kdv.maxU().toFixed(2) + ', t=' + kdv.t.toFixed(1)
         : 'off';
       rows.drops.textContent = String(dropCount);
+      rows.vexag.textContent = '×' + EXAG + ' (display)';
     },
     dispose() {
       onHide();
