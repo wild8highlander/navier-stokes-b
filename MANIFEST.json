@@ -76,16 +76,16 @@
       "bytes": 2921
     },
     ".github/scripts/regen_manifest.py": {
-      "sha256": "a560c8e740147080e75170ee65e9d55394c0af63cd8c64c91f2eafad1da1ab79",
-      "bytes": 4182
+      "sha256": "8991dc9f3405e117e35a7c8d307f229a24e0f32f0fb6c48e097901168d5292e8",
+      "bytes": 4524
     },
     ".github/scripts/update_action_pins.py": {
       "sha256": "f63244e91eb490a34a65f70ebcca8cfb8c192d4c5f0707c7365f79b21e8267a8",
       "bytes": 7766
     },
     ".github/scripts/verify_manifest.py": {
-      "sha256": "a65ca16c1972eb9924164e8ccc9d2b812c59d8e45a1b56dbb0282a58d4124429",
-      "bytes": 2567
+      "sha256": "4270be97adefe7f81de509f37e5235da3b3aa2b780ccaf3cdbb23e646e3f1636",
+      "bytes": 2985
     },
     ".gitignore": {
       "sha256": "c7b17606dab02a17b50f6eb8e867ea5b696f6efb831fade3ea1d6acb7a5cb75c",
@@ -1008,8 +1008,8 @@
       "bytes": 3885
     },
     "nsb_kit/manifest.py": {
-      "sha256": "749104f9f47f72a6b39d5d86c14b0edda0ccc7a070b5be2406b16456852478f4",
-      "bytes": 6624
+      "sha256": "8fa202807065a2db14831ff7903c99a5cd0f75a557a6a69896c8dbd6d63567d0",
+      "bytes": 6881
     },
     "nsb_kit/plotting.py": {
       "sha256": "2176250cff5488964074ad51b7d2f3f5528749cba7ae052bd5fec62f7c62f3b3",
@@ -1060,8 +1060,8 @@
       "bytes": 3035
     },
     "nsb_kit/tests/test_manifest.py": {
-      "sha256": "4178ae0fbd74ab742794dd09549072f17a09bd2ccde81ec0a3aca94b3745a907",
-      "bytes": 7926
+      "sha256": "cf48eec6ed23d56b44fdb27351e485bf71eefb907746b2fbb5ae813cac73aabb",
+      "bytes": 9820
     },
     "nsb_kit/tests/test_rotation.py": {
       "sha256": "e8cd76711631bed11113c66d886a9ee421d9ac3ba97e56190d218c2ea44e227f",
@@ -7482,6 +7482,18 @@
     "research_webapp_fluid/nextjs-source/src/app/page.tsx": {
       "sha256": "c59f5f16f018467e11bb733c98cf266d05b6c6929d4d39b8318c20d6f71a257d",
       "bytes": 12055
+    },
+    "research_webapp_fluid/nextjs-source/src/components/README.md": {
+      "sha256": "90ea2d6b7051090d3478137474f80a2652907147663615428f77cf07b099cc7f",
+      "bytes": 568
+    },
+    "research_webapp_fluid/nextjs-source/src/components/ui/README.md": {
+      "sha256": "6432c30390016f6f96dedd4bd0a2b54348f159b90d1360a945cf67238cdd9437",
+      "bytes": 741
+    },
+    "research_webapp_fluid/nextjs-source/src/components/ui/toaster.tsx": {
+      "sha256": "bf1d512537e2bfda8e840f846bdacf146c574cac12fb712889b62171024e90d6",
+      "bytes": 1157
     },
     "research_webapp_fluid/nextjs-source/src/lib/README.md": {
       "sha256": "ac8860ac1df6b1d2564bddc5a134d083d28a308dd5e280c16757c68c492fc9d8",

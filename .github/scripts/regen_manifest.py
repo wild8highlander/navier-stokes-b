@@ -59,7 +59,12 @@ SKIP_NAMES = {
 # setuptools build artifacts (git-ignored, absent from any fresh checkout —
 # same failure class as .coverage above): a local `pip install -e .` before
 # regen must not poison the integrity manifest with egg-info entries.
-SKIP_PART_SUFFIXES = (".egg-info",)
+# .tsbuildinfo — TypeScript incremental build info (2026-12-13 failure class):
+# a local `npx tsc --noEmit` before regen wrote
+# research_webapp_fluid/nextjs-source/tsconfig.tsbuildinfo; the file is
+# git-ignored and absent from every fresh clone, so listing it made the
+# manifest-integrity job report a missing file on CI.
+SKIP_PART_SUFFIXES = (".egg-info", ".tsbuildinfo")
 
 
 def main() -> int:

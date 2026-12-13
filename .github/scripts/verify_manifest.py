@@ -33,6 +33,11 @@ SKIP_NAMES = {
     "Cargo.toml", "Cargo.lock", "environment.yml", "environment.yaml",
     "Project.toml", "Manifest.toml",
 }
+# Suffixes of build artifacts that regen_manifest.py excludes: a stale
+# committed entry for one of them (e.g. tsconfig.tsbuildinfo written by a
+# local `npx tsc` before regen, 2026-12-13 failure class) counts as skipped,
+# never as missing.
+SKIP_PART_SUFFIXES = (".egg-info", ".tsbuildinfo")
 
 
 def main() -> int:
@@ -44,7 +49,9 @@ def main() -> int:
     bad = missing = skipped = 0
     for rel, meta in files.items():
         if rel.startswith(SKIP_PREFIXES) \
-                or pathlib.PurePosixPath(rel).name in SKIP_NAMES:
+                or pathlib.PurePosixPath(rel).name in SKIP_NAMES \
+                or any(pathlib.PurePosixPath(rel).name.endswith(sfx)
+                       for sfx in SKIP_PART_SUFFIXES):
             skipped += 1
             continue
         p = ROOT / rel

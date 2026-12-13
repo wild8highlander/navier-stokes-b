@@ -109,6 +109,19 @@ def test_compute_files_skips_egg_info_artifacts(tmp_path: pathlib.Path) -> None:
     assert not any("egg-info" in rel for rel in computed)
 
 
+def test_compute_files_skips_tsbuildinfo_artifacts(tmp_path: pathlib.Path) -> None:
+    """A local `npx tsc` leaves tsconfig.tsbuildinfo behind: never in a manifest
+    (2026-12-13 failure class: the git-ignored artifact was absent from every
+    fresh clone, so the manifest-integrity job reported a missing file)."""
+    (tmp_path / "app").mkdir()
+    (tmp_path / "app" / "tsconfig.tsbuildinfo").write_bytes(b'{"version": "5.9.3"}\n')
+    (tmp_path / "keep.py").write_bytes(b"x = 1\n")
+    (tmp_path / "MANIFEST.json").write_text("{}", encoding="utf-8")
+    computed = compute_files(tmp_path)
+    assert "keep.py" in computed
+    assert not any("tsbuildinfo" in rel for rel in computed)
+
+
 def test_regen_is_idempotent_given_fixed_date(tree: pathlib.Path) -> None:
     before = (tree / "MANIFEST.json").read_text(encoding="utf-8")
     regenerate(tree, date="2026-01-01")
@@ -183,6 +196,22 @@ def test_verify_tolerates_stale_dependency_entries(tree: pathlib.Path) -> None:
     assert report.missing == [] and report.mismatched == []
 
 
+def test_verify_tolerates_stale_tsbuildinfo_entries(tree: pathlib.Path) -> None:
+    """A pre-regen manifest that still lists a *.tsbuildinfo build artifact
+    must not fail verification: the entry is skipped, never missing (the
+    artifact exists on the author machine, never on a fresh clone)."""
+    stale: dict[str, object] = {"sha256": "0" * 64, "bytes": 0}
+    real = load_manifest(tree)
+    report = verify_tree(tree, manifest={
+        "src/a.py": real["src/a.py"],
+        "research_webapp_fluid/nextjs-source/tsconfig.tsbuildinfo": stale,
+    })
+    assert report.ok
+    assert report.total == 2
+    assert report.skipped == 1
+    assert report.missing == [] and report.mismatched == []
+
+
 def test_skip_names_match_ci_script() -> None:
     """The name-level skip set stays in sync with .github/scripts/verify_manifest.py."""
     from nsb_kit.manifest import SKIP_NAMES
@@ -191,3 +220,13 @@ def test_skip_names_match_ci_script() -> None:
     for name in sorted(SKIP_NAMES):
         assert f'"{name}"' in text, f"name {name!r} missing from the CI script"
     assert "SKIP_NAMES" in text
+
+
+def test_skip_part_suffixes_match_ci_script() -> None:
+    """The artifact-suffix skip set stays in sync with .github/scripts/verify_manifest.py."""
+    from nsb_kit.manifest import SKIP_PART_SUFFIXES
+    text = (pathlib.Path(__file__).resolve().parents[2]
+            / ".github" / "scripts" / "verify_manifest.py").read_text(encoding="utf-8")
+    for sfx in SKIP_PART_SUFFIXES:
+        assert f'"{sfx}"' in text, f"suffix {sfx!r} missing from the CI script"
+    assert "SKIP_PART_SUFFIXES" in text

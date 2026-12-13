@@ -29,9 +29,11 @@ SKIP_PARTS: frozenset[str] = frozenset({
     ".coverage", "coverage.xml", ".tsbuildinfo",
 })
 
-# Path-component suffixes of setuptools build artifacts (git-ignored, absent
-# from any fresh checkout — same failure class as .coverage above).
-SKIP_PART_SUFFIXES: tuple[str, ...] = (".egg-info",)
+# Path-component suffixes of build artifacts (git-ignored, absent from any
+# fresh checkout — same failure class as .coverage above): setuptools
+# egg-info directories and TypeScript incremental build info
+# (tsconfig.tsbuildinfo, the 2026-12-13 failure class).
+SKIP_PART_SUFFIXES: tuple[str, ...] = (".egg-info", ".tsbuildinfo")
 
 # Dependency-managed / git-ignored subtrees excluded from the integrity
 # manifest (see regen_manifest.py for the full history of each entry).
@@ -123,7 +125,9 @@ def verify_tree(root: pathlib.Path,
     report = VerifyReport(total=len(manifest))
     for rel, meta in manifest.items():
         if rel.startswith(SKIP_PREFIXES) \
-                or pathlib.PurePosixPath(rel).name in SKIP_NAMES:
+                or pathlib.PurePosixPath(rel).name in SKIP_NAMES \
+                or any(pathlib.PurePosixPath(rel).name.endswith(sfx)
+                       for sfx in SKIP_PART_SUFFIXES):
             # Tolerant by design: even a stale manifest that still lists an
             # automation-edited file (e.g. pre-regen checkout of this fix)
             # must not fail a dependency PR.

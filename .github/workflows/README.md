@@ -38,8 +38,9 @@ monolith, verification tree audit, research lab smoke, research golden
 build of B-Bridge Studio (`npm ci` + typecheck + `vite build`, node 22), the
 triad-lab-app build (npm ci, design-tokens check, typecheck, `node --test`,
 vite build — node 24), the fluid Next.js app (npm ci + `prisma generate` +
-eslint; `tsc` runs informational until the missing `ui/toaster` module is
-restored), the Rust crate (`cargo check` + clippy + test, zero external
+eslint + strict `tsc --noEmit`; the `ui/toaster` module was restored on
+2026-12-13, so the typecheck is a hard gate again), the Rust crate
+(`cargo check` + clippy + test, zero external
 crates by design), the Julia smoke suite (stdlib-only: constants, Rodrigues
 orthogonality, energy neutrality, KdV soliton — Julia 1.10), packaging
 (`python -m build` + `twine check` + clean-venv install + `nsb-kit` CLI
