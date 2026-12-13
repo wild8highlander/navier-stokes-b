@@ -1,283 +1,516 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""gen_release_latex.py — generate the LaTeX source set of the release bundle:
+r"""gen_release_latex.py (v2, layout-fix revision) — generate the LaTeX source set
+of the b_bridge_release bundle:
 
-  latex/monograph_{en,ru}.tex     — journal-grade article (KOMA scrartcl clone,
-                                    Times-metric fonts, booktabs, hyperref)
-  latex/slides_{en,ru}.tex        — Beamer twin of each deck
-  latex/figures/ -> ../../assets/ (relative symlinks are NOT used; the tex
-                      references ../assets paths directly)
+  latex/monograph_{en,ru}.tex   — journal-grade article (KOMA scrartcl,
+                                  Liberation Serif, real math, breakable claim
+                                  boxes, page-breaking long tables)
+  latex/slides_{en,ru}.tex      — Beamer twins of the decks
+  latex/README.md
 
-The content is extracted from the freshly patched docx (chapters 1–21 +
-appendices), so the LaTeX is the same text as the delivered docx/pdf.
-Text is escaped and typography is mapped (— » etc. pass through as UTF-8).
+v2 fixes over the v1 generator (all layout defects reported in review):
+
+  * real mathematics: the docx pseudo-math (C_s, κ_S, ⟨|S̄|³⟩, 10⁻¹⁴, ^{3/4},
+    ω̂×u⊥ …) is converted to genuine LaTeX math by a ~60-rule battery; the
+    v1 output dropped 57 glyphs per monograph (⟨⟩ ⁽⁾ ⊥ ∥ ⇒) and printed
+    literal "^{3/4}" text;
+  * claim boxes (theorem / numerical result / deviation / hypothesis) are
+    breakable tcolorbox environments with a colored title bar — the v1 emitted
+    single-cell tabularx rows (spec "l") that cannot wrap and ran far outside
+    the page;
+  * the claims ledger (Table B-1, 98 rows) and the protocol registry (C-1) use
+    xltabular and break across pages (v1: one unbreakable float, dozens of
+    overfull lines);
+  * every multi-column table got ragged-right columns with sensible widths and
+    \scriptsize/\small sizing; identifiers break after underscores;
+  * babel main language per edition (v1 had Russian as the main language in
+    BOTH editions — "Содержание" in the English book, wrong hyphenation);
+  * hyperref hidelinks (v1 printed red boxes around every TOC link),
+    microtype, \emergencystretch;
+  * docx artifacts removed: the "TOC via field codes" note, the broken cover
+    table (rendered as a proper centered colophon), orphan Plate captions
+    (rendered as ruled plate lines);
+  * beamer decks are rebuilt from audited content: no stray overlapping
+    shapes (the v1 slides carried duplicated fragments of the "NOT PROVED"
+    column on three frames and overflowed the page by 208–257 pt), no
+    missing-glyph bullets (✦ ▤), no truncated titles, correct spacing
+    ("seed 424242", "after +1600 steps", "census p̂ = 0.10").
+
+Build:  python3 tools/gen_release_latex.py
+Then:   tectonic b_bridge_release/latex/monograph_en.tex   (XeLaTeX engine)
 """
-import json
 import os
 import re
-from docx import Document
+from pathlib import Path
 
-BASE = "/home/z/work/repo/research_col_smar/research_b_bridge"
-REL = os.path.join(BASE, "b_bridge_release")
-OUT = os.path.join(REL, "latex")
-os.makedirs(OUT, exist_ok=True)
+HERE = Path(__file__).resolve().parent          # .../research_b_bridge/tools
+ROOT = HERE.parent                              # .../research_b_bridge
+ROOT = Path(os.environ.get("BBR_ROOT", str(ROOT)))
+REL = ROOT / "b_bridge_release"
+OUT = REL / "latex"
 
-EN_DOCX = os.path.join(REL, "monograph_EN", "B-BRIDGE_monograph_EN.docx")
-RU_DOCX = os.path.join(REL, "monograph_RU", "B-BRIDGE_monograph_RU.docx")
-EN_PPTX = os.path.join(REL, "presentation_EN", "B-BRIDGE_presentation_EN.pptx")
-RU_PPTX = os.path.join(REL, "presentation_RU", "B-BRIDGE_presentation_RU.pptx")
-
+# ----------------------------------------------------------------------
+# 1. LaTeX escaping (only genuine text specials; greek/sup/sub stay unicode
+#    and are handled by the math battery below)
+# ----------------------------------------------------------------------
 TEX_ESC = {
     "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
     "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
 }
-MATH_RE = re.compile(r"([A-Za-z0-9]+)_([A-Za-z0-9]+)")
-GREEK = {"θ": r"$\theta$", "λ": r"$\lambda$", "ω": r"$\omega$", "π": r"$\pi$",
-         "ν": r"$\nu$", "ε": r"$\varepsilon$", "Δ": r"$\Delta$", "Σ": r"$\Sigma$",
-         "κ": r"$\kappa$", "α": r"$\alpha$", "β": r"$\beta$", "γ": r"$\gamma$",
-         "χ": r"$\chi$", "η": r"$\eta$", "μ": r"$\mu$", "τ": r"$\tau$",
-         "√": "sqrt ", "≈": r"$\approx$", "·": r"$\cdot$", "×": r"$\times$",
-         "±": r"$\pm$", "≤": r"$\le$", "≥": r"$\ge$", "≠": r"$\ne$",
-         "→": r"$\to$", "↦": r"$\mapsto$", "∈": r"$\in$", "∞": r"$\infty$",
-         "⁻": r"$^{-}$", "³": r"$^{3}$", "²": r"$^{2}$", "¹": r"$^{1}$",
-         "𝔅": r"$\mathcal{B}$", "𝔅": r"$\mathcal{B}$"}
 
 
-def esc(s):
-    out = []
-    for ch in s:
-        if ch in TEX_ESC:
-            out.append(TEX_ESC[ch])
-        elif ch in GREEK:
-            out.append(GREEK[ch])
+def esc(s: str) -> str:
+    return "".join(TEX_ESC.get(ch, ch) for ch in s)
+
+
+# ----------------------------------------------------------------------
+# 2. math battery: docx pseudo-math -> LaTeX math (runs on ESCAPED text)
+# ----------------------------------------------------------------------
+SUP = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5",
+       "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": "+", "⁻": "-"}
+SUB = {"₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5",
+       "₆": "6", "₇": "7", "₈": "8", "₉": "9"}
+SUP_CLS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻"
+SUB_CLS = "₀₁₂₃₄₅₆₇₈₉"
+
+
+def supmap(run: str) -> str:
+    return "".join(SUP.get(c, "") for c in run)
+
+
+def submap(run: str) -> str:
+    return "".join(SUB.get(c, "") for c in run)
+
+
+def n2m(num: str) -> str:
+    """decimal comma (RU) -> {,} so it stays inside math mode."""
+    return num.replace(",", "{,}")
+
+
+GREEK = {"π": r"\pi", "θ": r"\theta", "κ": r"\kappa", "λ": r"\lambda",
+         "ω": r"\omega", "ν": r"\nu", "ε": r"\varepsilon", "Δ": r"\Delta",
+         "η": r"\eta", "β": r"\beta", "χ": r"\chi", "μ": r"\mu",
+         "τ": r"\tau", "Σ": r"\Sigma", "Λ": r"\Lambda", "α": r"\alpha",
+         "γ": r"\gamma"}
+
+
+def R(pat):
+    return re.compile(pat)
+
+
+def _coef10(m):
+    sign, coef, expo = m.group(1), m.group(2), supmap(m.group(3))
+    coef = n2m(coef)
+    if sign:
+        sign = "-" if sign in "−-" else "+"
+        return f"${sign}{coef} \\cdot 10^{{{expo}}}$"
+    return f"${coef} \\cdot 10^{{{expo}}}$"
+
+
+def _greek_ensure(m):
+    return r"\ensuremath{" + GREEK[m.group(0)] + "}"
+
+
+def _gen_sup(m):
+    base, run = m.group(1), supmap(m.group(2))
+    if ord(m.group(1)[0]) > 0x0400:          # cyrillic base -> text superscript
+        return f"{base}\\textsuperscript{{{run}}}"
+    base = GREEK.get(base, base)
+    return f"${base}^{{{run}}}$"
+
+
+def _gen_sub(m):
+    base, run = m.group(1), submap(m.group(2))
+    if ord(m.group(1)[0]) > 0x0400:
+        return f"{base}\\textsubscript{{{run}}}"
+    base = GREEK.get(base, base)
+    return f"${base}_{{{run}}}$"
+
+
+RULES = [
+    # --- restore literal ^{...} from the escaped form -------------------
+    (R(r"\\textasciicircum\{\}\\(\{)([^{}\\]*)\\\}"), lambda m: "^{" + m.group(2) + "}"),
+    (R(r"\\textasciicircum\{\}"), "^"),
+    # --- wholesale display formulas (longest / most specific first) -----
+    (R(r"C\\_s\s*=\s*1\s*/\s*\(\s*π\s*·\s*\(3C\\_K/2\)\^\{3/4\}\s*·\s*√κ\\_S\(Δ\)\s*\)"),
+     r"$C_s = 1/\bigl(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S(\Delta)}\,\bigr)$"),
+    (R(r"C\\_s\s*=\s*1/\(π·\(3C\\_K/2\)\^\{3/4\}·√κ\\_S\)"),
+     r"$C_s = 1/(\pi\,(3C_K/2)^{3/4}\,\sqrt{\kappa_S})$"),
+    (R(r"B\\_θ\[u\]\s*=\s*u∥\s*\+\s*cos\s*θ·u⊥\s*\+\s*sin\s*θ·\(ω̂×u⊥\)"),
+     r"$B_\theta[u] = u_{\parallel} + \cos\theta\,u_{\perp} + \sin\theta\,(\hat{\omega}\times u_{\perp})$"),
+    (R(r"C\\_s²\s*=\s*1/\(π²·\(3C\\_K/2\)\^\{3/2\}·κ\\_S\(Δ\)\)"),
+     r"$C_s^2 = 1/(\pi^2\,(3C_K/2)^{3/2}\,\kappa_S(\Delta))$"),
+    (R(r"C\\_s²\s*=\s*N\\_G/\(Δ²⟨\|S̄\|³⟩\)"),
+     r"$C_s^2 = N_G/(\Delta^2\,\langle|\bar{S}|^3\rangle)$"),
+    (R(r"N\\_G\s*=\s*−⟨L\\_ij\s*S̄\\_ij⟩"),
+     r"$N_G = -\langle L_{ij}\,\bar{S}_{ij}\rangle$"),
+    (R(r"κ\\_S\(Δ\)\s*=\s*⟨\|S̄\|³⟩/⟨\|S̄\|²⟩\^\{3/2\}"),
+     r"$\kappa_S(\Delta) = \langle|\bar{S}|^3\rangle/\langle|\bar{S}|^2\rangle^{3/2}$"),
+    (R(r"dC\s*=\s*\(A₁D\s*−\s*AD₁\)/D²"),
+     r"$\mathrm{d}C = (A_1 D - A D_1)/D^2$"),
+    (R(r"−⟨L:S̄⟩/\(Δ²⟨\|S̄\|³⟩\)\s*≈\s*1/\(π²\(3C\\_K/2\)\^\{3/2\}κ\\_S\)"),
+     r"$-\langle L:\bar{S}\rangle/(\Delta^2\,\langle|\bar{S}|^3\rangle) \approx 1/(\pi^2\,(3C_K/2)^{3/2}\,\kappa_S)$"),
+    (R(r"−⟨L:S̄⟩/\(Δ²⟨\|S̄\|³⟩\)"),
+     r"$-\langle L:\bar{S}\rangle/(\Delta^2\,\langle|\bar{S}|^3\rangle)$"),
+    (R(r"C\\_s\(s\)\s*=\s*√B\(s\)"),
+     r"$C_s(s) = \sqrt{B(s)}$"),
+    (R(r"r\(Δ\)\s*=\s*b·N⁽¹⁾\(Δ\)/N\\_G\(Δ\)"),
+     r"$r(\Delta) = b\,N^{(1)}(\Delta)/N_G(\Delta)$"),
+    (R(r"r\(c\)\s*=\s*c·N⁽¹⁾/N\\_G\(0\)\s*=\s*c/c\*"),
+     r"$r(c) = c\,N^{(1)}/N_G(0) = c/c^{*}$"),
+    (R(r"c·N⁽¹⁾/N\\_G\(0\)"), r"$c\,N^{(1)}/N_G(0)$"),
+    (R(r"r\(c\)\s*=\s*c/c\*"), r"$r(c) = c/c^{*}$"),
+    (R(r"c\*\s*=\s*N\\_G\(0\)/N⁽¹⁾"), r"$c^{*} = N_G(0)/N^{(1)}$"),
+    (R(r"dE/dt\s*=\s*−(\d[\d.,]*)·ε\\_visc"),
+     lambda m: rf"$\mathrm{{d}}E/\mathrm{{d}}t = -{n2m(m.group(1))}\,\varepsilon_{{\mathrm{{visc}}}}$"),
+    (R(r"dE/dt"), r"$\mathrm{d}E/\mathrm{d}t$"),
+    (R(r"dt²·P/2"), r"$\mathrm{d}t^2 \cdot P/2$"),
+    (R(r"0\.25·dt²·⟨\|f₁\+f₂\|²⟩"),
+     r"$0.25\,\mathrm{d}t^2\,\langle|f_1+f_2|^2\rangle$"),
+    (R(r"b·N⁽¹⁾/N\\_G\(0\)"), r"$b\,N^{(1)}/N_G(0)$"),
+    (R(r"N⁽¹⁾\(Δ\)"), r"$N^{(1)}(\Delta)$"),
+    (R(r"M3⁽¹⁾"), r"$M_3^{(1)}$"),
+    (R(r"([A-Za-z])⁽([" + SUP_CLS + r"]+⁾)"),
+     lambda m: f"${m.group(1)}^{{({supmap(m.group(2))})}}$"),
+    (R(r"C\\_s\^B/C\\_s,A"), r"$C_s^{\mathrm{B}}/C_{s,A}$"),
+    (R(r"([cC]\\_s\^\{?inj\}?)/C\\_s,A"), r"$C_{s}^{\mathrm{inj}}/C_{s,A}$"),
+    (R(r"C\\_s\^\{?inj\}?"), r"$C_s^{\mathrm{inj}}$"),
+    (R(r"c\\_s\^\{?inj\}?"), r"$c_s^{\mathrm{inj}}$"),
+    (R(r"Δκ\\_S/κ\\_S"), r"$\Delta\kappa_S/\kappa_S$"),
+    (R(r"ΔC\\_s/C\\_s"), r"$\Delta C_s/C_s$"),
+    (R(r"b\s*=\s*1/\(4π\s*\+\s*2√3\)\s*=\s*0\.0623811941"),
+     r"$b = 1/(4\pi + 2\sqrt{3}) = 0.0623811941$"),
+    (R(r"b\s*=\s*1/\(4π\s*\+\s*2√3\)"), r"$b = 1/(4\pi + 2\sqrt{3})$"),
+    (R(r"θ\\_b\s*=\s*arcsin\(b\)\s*=\s*0\.0624217236\s*rad"),
+     r"$\theta_b = \arcsin(b) = 0.0624217236$ rad"),
+    (R(r"θ\\_b\s*=\s*arcsin\s*b?"), r"$\theta_b = \arcsin b$"),
+    (R(r"θ\\_b\s*=\s*arcsin\(b\)"), r"$\theta_b = \arcsin(b)$"),
+    (R(r"P\s*∈\s*\\\{10, 20, 30, 45, 60\\\}"),
+     r"$P \in \{10, 20, 30, 45, 60\}$"),
+    (R(r"Δ/dx\s*∈\s*\\\{1, 2, 3, 4, 6\\\}"),
+     r"$\Delta/\mathrm{dx} \in \{1, 2, 3, 4, 6\}$"),
+    (R(r"\\\{sharp, Gaussian\\\}"), r"$\{$sharp, Gaussian$\}$"),
+    (R(r"k∈\[4,9\]"), r"$k\in[4,9]$"),
+    (R(r"k\^\{−5/3\}"), r"$k^{-5/3}$"),
+    (R(r"P\\_in/eps\s*=\s*−(\d[\d.,]*)"),
+     lambda m: rf"$P_{{\mathrm{{in}}}}/\varepsilon = -{n2m(m.group(1))}$"),
+    (R(r"std\(m\)\s*=\s*(\d[\d.]*)"),
+     lambda m: rf"$\mathrm{{std}}(m) = {m.group(1)}$"),
+    (R(r"k·η\s*=\s*(\d[\d.,]*)–(\d[\d.,]*)"),
+     lambda m: rf"$k\cdot\eta = {n2m(m.group(1))}$–${n2m(m.group(2))}$"),
+    (R(r"⟨\|S̄\|³⟩"), r"$\langle|\bar{S}|^3\rangle$"),
+    (R(r"⟨\|S̄\|²⟩"), r"$\langle|\bar{S}|^2\rangle$"),
+    # --- identifiers -------------------------------------------------------
+    (R(r"C\\_s²"), r"$C_s^2$"),
+    (R(r"N\\_G\(0\)"), r"$N_G(0)$"),
+    (R(r"N\\_G\(Δ\)"), r"$N_G(\Delta)$"),
+    (R(r"N\\_G(?![0-9A-Za-z])"), r"$N_G$"),
+    (R(r"C\\_s\^B"), r"$C_s^{\mathrm{B}}$"),
+    (R(r"C\\_s(?![0-9A-Za-z])"), r"$C_s$"),
+    (R(r"c\\_s(?![0-9A-Za-z])"), r"$c_s$"),
+    (R(r"C\\_K(?![0-9A-Za-z])"), r"$C_K$"),
+    (R(r"dC·b\s*≈\s*−10([" + SUP_CLS + r"]+)"),
+     lambda m: rf"$\mathrm{{d}}C\cdot b \approx -10^{{{supmap(m.group(1))}}}$"),
+    (R(r"\bdC\b(?![A-Za-z])"), r"$\mathrm{d}C$"),
+    (R(r"\bdt\b(?![A-Za-z])"), r"$\mathrm{d}t$"),
+    # --- token-level -----------------------------------------------------
+    (R(r"k\\_max/k\\_η"), r"$k_{\max}/k_{\eta}$"),
+    (R(r"k\\_max"), r"$k_{\max}$"),
+    (R(r"k\\_η"), r"$k_{\eta}$"),
+    (R(r"Re\\_λ"), r"$Re_\lambda$"),
+    (R(r"Re\\_lambda"), r"$Re_{\lambda}$"),
+    (R(r"B\\_θ"), r"$B_\theta$"),
+    (R(r"Bθ"), r"$B_\theta$"),
+    (R(r"θ\\_b"), r"$\theta_b$"),
+    (R(r"θb"), r"$\theta_b$"),
+    (R(r"κ\\_S"), r"$\kappa_S$"),
+    (R(r"κS"), r"$\kappa_S$"),
+    (R(r"kappa\\_S"), r"$\kappa_S$"),
+    (R(r"C\\_dyn²"), r"$C_{\mathrm{dyn}}^2$"),
+    (R(r"C\\_dyn"), r"$C_{\mathrm{dyn}}$"),
+    (R(r"ε\\_visc"), r"$\varepsilon_{\mathrm{visc}}$"),
+    (R(r"E\\_large"), r"$E_{\mathrm{large}}$"),
+    (R(r"U\\_large"), r"$U_{\mathrm{large}}$"),
+    (R(r"S\\_large"), r"$S_{\mathrm{large}}$"),
+    (R(r"η2"), r"$\eta^2$"),
+    (R(r"β\\_1"), r"$\beta_1$"),
+    (R(r"(?<![\\A-Za-z])Delta\b"), r"$\Delta$"),
+    (R(r"(?<![\\A-Za-z])nu\b"), r"$\nu$"),
+    (R(r"b/c\*"), r"$b/c^{*}$"),
+    (R(r"s\*"), r"$s^{*}$"),
+    (R(r"c\*"), r"$c^{*}$"),
+    (R(r"w\^3"), r"$w^{3}$"),
+    (R(r"\\textasciitilde\{\}"), r"$\sim$"),
+    (R(r"ω̂"), r"$\hat{\omega}$"),
+    (R(r"p̂"), r"$\hat{p}$"),
+    (R(r"S̄"), r"$\bar{S}$"),
+    (R(r"u∥"), r"$u_{\parallel}$"),
+    (R(r"u⊥"), r"$u_{\perp}$"),
+    # --- χ²₅ decomposition (specific, before generic sup) ----------------
+    (R(r"χ²₅"), r"$\chi^2_5$"),
+    (R(r"0[.,]25·dt²·⟨\|f₁\+f₂\|²⟩"),
+     r"$0.25\,\mathrm{d}t^2\,\langle|f_1+f_2|^2\rangle$"),
+    (R(r"0\.25·dt²·⟨\|f₁\+f₂\|²⟩"),
+     r"$0.25\,\mathrm{d}t^2\,\langle|f_1+f_2|^2\rangle$"),
+    # --- numeric · 10^x ---------------------------------------------------
+    (R(r"([+−-]?)(\d[\d.,]*)·10([" + SUP_CLS + r"]+)"), _coef10),
+    # --- generic super/subscript runs (greek & cyrillic included) ----------
+    (R(r"(\d+|[A-Za-zα-ωΑ-Ωа-яА-ЯЁё])([" + SUP_CLS + r"]+)"), _gen_sup),
+    (R(r"([A-Za-zα-ωΑ-Ωа-яА-ЯЁё])([" + SUB_CLS + r"]+)"), _gen_sub),
+    # --- leftovers: brackets / relations -----------------------------------
+    (R(r"∈"), r"\ensuremath{\in}"),
+    (R(r"↦"), r"\ensuremath{\mapsto}"),
+    (R(r"⟨"), r"\ensuremath{\langle}"),
+    (R(r"⟩"), r"\ensuremath{\rangle}"),
+    (R(r"∥"), r"\ensuremath{\parallel}"),
+    (R(r"⊥"), r"\ensuremath{\perp}"),
+    (R(r"⇒"), r"\ensuremath{\Rightarrow}"),
+    (R(r"√"), r"\ensuremath{\sqrt{}}"),
+    # --- standalone greek ---------------------------------------------------
+    (R("[" + "".join(GREEK) + "]"), _greek_ensure),
+]
+
+
+def mathify(s: str) -> str:
+    for rx, repl in RULES:
+        if callable(repl):
+            s = rx.sub(repl, s)
         else:
-            out.append(ch)
-    t = "".join(out)
-    # repair "$\theta$\_b" -> "$\theta_b$" (subscript after a math macro)
-    t = re.sub(r"\$(\\[A-Za-z]+)\$\\_([A-Za-z]+)", r"$\1_{\2}$", t)
-    # repair "^{-}$" style already ok; 'sqrt 3' spacing
-    t = t.replace("sqrt 3", r"$\sqrt{3}$").replace("sqrt {}", r"$\sqrt{}$")
-    return t
-
-
-def smart_math(s):
-    """Escape first, then convert C_s / Re_λ style tokens — the docx uses plain
-    text, so we protect common tokens before general underscore escaping is
-    already done in esc(); here we restore a few readable forms."""
+            s = rx.sub(lambda m, r=repl: r, s)
     return s
+
+# ----------------------------------------------------------------------
+# 3. claim boxes, tables, docx -> tex
+# ----------------------------------------------------------------------
+BOX_KINDS = [
+    ("THEOREM", "thm"), ("ТЕОРЕМА", "thm"),
+    ("NUMERICAL RESULT", "res"), ("ЧИСЛЕННЫЙ РЕЗУЛЬТАТ", "res"),
+    ("REGISTERED DEVIATION", "dev"), ("ЗАРЕГИСТРИРОВАННОЕ ОТКЛОНЕНИЕ", "dev"),
+    ("ЗАРЕГИСТРИРОВАННЫЕ ОТКЛОНЕНИЯ", "dev"),
+    ("HYPOTHESIS", "hyp"), ("ГИПОТЕЗА", "hyp"),
+    ("ENVIRONMENT QUALIFIER", "qual"), ("КВАЛИФИКАТОР ОКРУЖЕНИЯ", "qual"),
+]
+
+BOX_ENV = {"thm": "claimthm", "res": "claimres", "dev": "claimdev",
+           "hyp": "claimhyp", "qual": "claimqual"}
+
+TABLE_SPECS = [
+    # header signature -> (colspec, size, breakable?)
+    # B-1: claims ledger (5 cols, ~99 rows; Expected needs ~0.20 width)
+    (("ID", "Label", "Protocol", "Expected", "Tolerance"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{}X"
+     r">{\raggedright\arraybackslash}p{0.20\linewidth}"
+     r">{\raggedright\arraybackslash}p{0.21\linewidth}"
+     r">{\raggedright\arraybackslash}p{0.09\linewidth}@{}}",
+     "scriptsize", True),
+    (("Tag", "File", "Gates", "Gate identifiers", "all_pass"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}"
+     r">{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}X"
+     r">{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.06\linewidth}@{}}",
+     "scriptsize", True),
+    (("profile", "literature anchor", "Re"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}X"
+     r">{\raggedright\arraybackslash}p{0.09\linewidth}"
+     r">{\raggedright\arraybackslash}p{0.15\linewidth}"
+     r">{\raggedright\arraybackslash}p{0.11\linewidth}@{}}",
+     "scriptsize", False),
+    (("Not proved", "What is actually measured", "Source"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X"
+     r">{\raggedright\arraybackslash}p{0.13\linewidth}@{}}",
+     "small", False),
+    (("Не доказано", "Что измерено на самом деле", "Источник"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}X"
+     r">{\raggedright\arraybackslash}p{0.13\linewidth}@{}}",
+     "small", False),
+    (("№", "Check", "What it catches"),
+     r"{@{}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}"
+     r">{\raggedright\arraybackslash}X@{}}",
+     "small", False),
+    (("№", "Проверка", "Что ловит"),
+     r"{@{}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}"
+     r">{\raggedright\arraybackslash}X@{}}",
+     "small", False),
+    (("P_inject", "Re", "status"),
+     r"{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}X"
+     r">{\raggedright\arraybackslash}p{0.36\linewidth}@{}}",
+     "small", False),
+]
+
+
+def table_kind(header, nrows=0):
+    sig = tuple(c.split()[0].rstrip('_λλ').strip('№') for c in header)
+    ncol = len(header)
+    for keys, spec, size, brk in TABLE_SPECS:
+        if sig == tuple(k.split()[0].strip('№') for k in keys):
+            return spec, size, brk
+    flat = " | ".join(header)
+    # structural rules (language-independent): 5-col tables are B-1 / C-1 / 21-1
+    if ncol == 5:
+        if nrows >= 30:
+            return TABLE_SPECS[0][1], TABLE_SPECS[0][2], True      # claims ledger
+        if nrows >= 12:
+            return TABLE_SPECS[1][1], TABLE_SPECS[1][2], True      # protocol registry
+        return TABLE_SPECS[2][1], TABLE_SPECS[2][2], False         # natural profiles
+    if "literature anchor" in flat or "литературная привязка" in flat:
+        return TABLE_SPECS[2][1], TABLE_SPECS[2][2], False
+    if "P_inject" in flat or "P\\_inject" in flat:
+        return TABLE_SPECS[7][1], TABLE_SPECS[7][2], False
+    if "Not proved" in flat or "Не доказано" in flat:
+        return TABLE_SPECS[3][1], TABLE_SPECS[3][2], False
+    if "Check" in flat or "Проверка" in flat:
+        return TABLE_SPECS[5][1], TABLE_SPECS[5][2], False
+    if "ID" in flat and "Protocol" in flat:
+        return TABLE_SPECS[0][1], TABLE_SPECS[0][2], True
+    if "all_pass" in flat or "all\\_pass" in flat:
+        return TABLE_SPECS[1][1], TABLE_SPECS[1][2], True
+    return None, "small", False
+
+
+def fmt_box(cell_text):
+    """1x1 box table -> tcolorbox. Returns latex or None for the cover."""
+    paras = [p.strip() for p in cell_text.split("\n") if p.strip()]
+    if not paras:
+        return None
+    first = paras[0]
+    if first.startswith("B   -   B") or first.startswith("B · B"):
+        return cover_block(paras)
+    kind = "res"
+    for prefix, k in BOX_KINDS:
+        if first.startswith(prefix):
+            kind = k
+            break
+    title = mathify(esc(first))
+    body = paras[1:]
+    env = BOX_ENV[kind]
+    out = [f"\\begin{{{env}}}[{{{title}}}]"]
+    if len(body) > 1:
+        sub = mathify(esc(body[0]))
+        rest = "\n\n".join(mathify(esc(p)) for p in body[1:])
+        out.append("\\textit{" + sub + "}\\par\\smallskip")
+        out.append(rest)
+    elif body:
+        out.append(mathify(esc(body[0])))
+    out.append(f"\\end{{{env}}}")
+    return "\n".join(out)
+
+
+def cover_block(paras):
+    """The decorative cover table -> a clean centered colophon."""
+    lines = [r"\begin{center}"]
+    for i, p in enumerate(paras):
+        t = mathify(esc(p))
+        if i == 0:
+            lines.append("{\\footnotesize\\bfseries " + t.replace("B   -   B", "B · B").replace("   ", "\\,\\,") + "}\\\\[1.4em]")
+        elif i == 1:
+            lines.append("{\\LARGE\\bfseries " + t + "}\\\\[0.9em]")
+        elif i == 2:
+            lines.append("{\\large " + t + "}\\\\[0.9em]")
+        else:
+            lines.append(t + "\\\\[0.35em]")
+    lines.append("\\end{center}")
+    return "\n".join(lines)
+
+
+def fmt_table(rows, lang):
+    ncol = max(len(r) for r in rows)
+    rows = [r + [""] * (ncol - len(r)) for r in rows]
+    header = rows[0]
+    spec, size, breakable = table_kind(header, nrows=len(rows))
+    cells = [[mathify(esc(c.replace("\n", " ")).strip()) for c in r] for r in rows]
+    head_cells = [c for c in cells[0]]
+    body = cells[1:]
+    if spec is None:
+        spec = ("{@{}>{\\raggedright\\arraybackslash}p{0.22\\linewidth}"
+                + ">{\\raggedright\\arraybackslash}X" * (ncol - 1) + "@{}}")
+    size_cmd = {"scriptsize": "\\scriptsize", "small": "\\small",
+                "footnotesize": "\\footnotesize"}.get(size, "\\small")
+    if breakable:
+        out = ["{" + size_cmd,
+                "\\begin{xltabular}{\\linewidth}{" + spec + "}", "\\toprule"]
+        out.append(" & ".join("\\textbf{" + c + "}" for c in head_cells) + " \\\\")
+        out.append("\\midrule")
+        out.append("\\endhead")
+        for r in body:
+            out.append(" & ".join(r) + " \\\\")
+        out.append("\\bottomrule")
+        out.append("\\end{xltabular}")
+        out.append("}")
+    else:
+        out = ["\\noindent{" + size_cmd + "%",
+                "\\begin{tabularx}{\\linewidth}{" + spec + "}", "\\toprule"]
+        out.append(" & ".join("\\textbf{" + c + "}" for c in head_cells) + " \\\\")
+        out.append("\\midrule")
+        for r in body:
+            out.append(" & ".join(r) + " \\\\")
+        out.append("\\bottomrule")
+        out.append("\\end{tabularx}")
+        out.append("}")
+    return "\n".join(out)
 
 
 def docx_to_tex(docx_path, lang):
-    doc = Document(docx_path)
-    body = []
-    # iterate body elements in document order (paragraphs AND tables interleaved)
+    from docx import Document
     from docx.oxml.ns import qn
+    doc = Document(str(docx_path))
     par_map = {p._p: p for p in doc.paragraphs}
     tbl_map = {t._tbl: t for t in doc.tables}
+    body = []
     for el in doc.element.body:
         if el.tag == qn("w:p") and el in par_map:
             p = par_map[el]
             st, t = p.style.name, p.text.strip()
             if not t:
                 continue
-            if st == "Heading 1":
-                # split "Chapter N. Title" -> \chapter-level \section with number
+            if st.startswith("toc"):
+                continue
+            if st.split(" ")[0] in ("Heading", "Заголовок") and st.endswith("1"):
                 m = re.match(r"(?:Chapter|Глава)\s+(\d+)\.\s*(.+)", t)
                 if m:
-                    body.append(f"\\section{{{esc(m.group(2))}}}\\label{{ch:{m.group(1)}}}\n")
-                else:
-                    m2 = re.match(r"Appendix\s+([A-E])\.\s*(.+)|Приложение\s+([A-E])\.\s*(.+)", t)
-                    if m2:
-                        letter = m2.group(1) or m2.group(3)
-                        title = m2.group(2) or m2.group(4)
-                        body.append(f"\\section{{{esc(letter)}. {esc(title)}}}\n")
-                    else:
-                        body.append(f"\\section{{{esc(t)}}}\n")
-            elif st == "Heading 2":
-                body.append(f"\\subsection{{{esc(t)}}}\n")
-            elif st.startswith("toc"):
-                continue
-            else:
-                if t.startswith("Table of Contents") or t.startswith("Оглавление"):
+                    body.append(f"\\section{{{mathify(esc(m.group(2)))}}}\\label{{ch:{m.group(1)}}}\n")
                     continue
-                body.append(esc(t) + "\n\n")
+                m2 = re.match(r"Appendix\s+([A-E])\.\s*(.+)|Приложение\s+([A-E])\.\s*(.+)", t)
+                if m2:
+                    letter = m2.group(1) or m2.group(3)
+                    title = m2.group(2) or m2.group(4)
+                    body.append(f"\\section{{{letter}. {mathify(esc(title))}}}\n")
+                    continue
+                body.append(f"\\section{{{mathify(esc(t))}}}\n")
+            else:
+                # docx artifacts and decorations
+                if t.startswith("Note: this Table of Contents") or \
+                   t.startswith("Примечание: оглавление"):
+                    continue
+                if re.match(r"^(Plate|Плашка|Плата)\s+C-\d+\s*·", t):
+                    body.append("\\plate{" + mathify(esc(t)) + "}\n")
+                    continue
+                mtab = re.match(r"^(Table|Таблица)\s+(\d+-\d+)\.\s*(.+)", t)
+                if mtab:
+                    label = "Table" if mtab.group(1) == "Table" else "Таблица"
+                    body.append("\\medskip\\noindent\\textbf{" + label + " "
+                                + mtab.group(2) + ".} "
+                                + mathify(esc(mtab.group(3))) + "\\par\\smallskip\n")
+                    continue
+                if re.match(r"^Part\s+[IVX]+\.", t) or re.match(r"^Часть\s+[IV]+\.", t):
+                    body.append("\\bigskip\\noindent{\\Large\\bfseries "
+                                + mathify(esc(t)) + "}\\par\\smallskip\n")
+                    continue
+                if re.match(r"^(chapter|глава)\s+\d+\s+—", t):
+                    body.append("\\noindent{\\small\\itshape "
+                                + mathify(esc(t)) + "}\\par\\bigskip\n")
+                    continue
+                body.append(mathify(esc(t)) + "\n\n")
         elif el.tag == qn("w:tbl") and el in tbl_map:
             tbl = tbl_map[el]
             rows = [[c.text.strip() for c in row.cells] for row in tbl.rows]
-            if not rows or not rows[0]:
+            if not rows or not any("".join(r) for r in rows):
                 continue
             ncol = max(len(r) for r in rows)
-            # drop 1x1 decorative tables (the cover)
-            if len(rows) <= 2 and ncol <= 2 and all(
-                    len("".join(r)) < 40 for r in rows):
-                continue
-            col = "l" + "X" * (ncol - 1) if ncol > 1 else "l"
-            body.append("\\begin{table}[htbp]\\footnotesize\\centering\n")
-            body.append("\\begin{tabularx}{\\linewidth}{" + col + "}\n\\toprule\n")
-            for i, r in enumerate(rows):
-                cells = [esc(c.replace("\n", " ")) for c in r[:ncol]] + [""] * (ncol - len(r))
-                body.append(" & ".join(cells) + " \\\\\n")
-                if i == 0:
-                    body.append("\\midrule\n")
-            body.append("\\bottomrule\n\\end{tabularx}\n")
-            # caption: the paragraph right after usually starts with 'Table'
-            body.append("\\end{table}\n")
+            if ncol == 1:
+                block = fmt_box(rows[0][0])
+                if block:
+                    body.append(block + "\n")
+            else:
+                body.append(fmt_table(rows, lang) + "\n")
     return "\n".join(body)
-
-
-def pptx_to_beamer(pptx_path, lang):
-    from pptx import Presentation
-    pr = Presentation(pptx_path)
-    frames = []
-    for i, s in enumerate(pr.slides):
-        texts = [sh for sh in s.shapes if sh.has_text_frame and sh.text_frame.text.strip()]
-        if not texts:
-            continue
-        # title = the largest/2nd frame as before
-        title = texts[1].text_frame.text.split("\n")[0] if len(texts) > 1 else texts[0].text_frame.text.split("\n")[0]
-        bullets = []
-        for sh in texts[2:]:
-            for line in sh.text_frame.text.split("\n"):
-                t = line.strip()
-                if t:
-                    bullets.append(t)
-        frames.append((esc(title), [esc(b) for b in bullets]))
-    beamer = []
-    for title, bullets in frames:
-        beamer.append(f"\\begin{{frame}}{{{title}}}\n\\begin{{itemize}}\n")
-        for b in bullets[:8]:
-            beamer.append(f"\\item {b}\n")
-        beamer.append("\\end{itemize}\n\\end{frame}\n\n")
-    return "\n".join(beamer)
-
-
-PREAMBLE = r"""\documentclass[11pt,a4paper]{scrartcl}
-\usepackage{fontspec}
-\usepackage[english,russian]{babel}
-\usepackage{booktabs,tabularx,amsmath,amssymb,graphicx}
-\usepackage{hyperref}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\setmonofont{Liberation Mono}
-\newcommand{\bbtitle}{TITLE}
-\title{TITLE}
-\author{wild8highlander \quad (\texttt{research\_col\_smar / research\_b\_bridge})}
-\date{DATE}
-\hypersetup{pdftitle={TITLE}, pdfauthor={wild8highlander}}
-\begin{document}
-\maketitle
-\begin{abstract}
-ABSTRACT
-\end{abstract}
-\tableofcontents
-\bigskip
-\hrule
-\bigskip
-"""
-
-BEAMER_PREAMBLE = r"""\documentclass[14pt]{beamer}
-\usepackage{fontspec}
-\usepackage[english,russian]{babel}
-\usepackage{booktabs,tabularx,amsmath,amssymb}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\usetheme{default}
-\setbeamertemplate{navigation symbols}{}
-\title{TITLE}
-\author{wild8highlander}
-\date{DATE}
-\begin{document}
-\begin{frame}
-\titlepage
-\end{frame}
-"""
-
-POST = "\n\\end{document}\n"
-
-META = {
-    "en": {
-        "title": "The b-Bridge: a Unified Functional, Two Closure Routes, and the Coherence Channel",
-        "date": "v4.2 · 2026-12-13 · R7 complete (No.19–No.21)",
-        "abstract": ("This monograph collects the twenty-one pre-registered studies of the "
-                     "b-bridge module. The program asks whether turbulent flow selects "
-                     "polarization rotation of the velocity by the angle theta_b = arcsin b, "
-                     "b = 1/(4 pi + 2 sqrt 3), as a closure. The corrected master relation "
-                     "is derived (D1), the determinism of the two-route curve is proved to "
-                     "6.7e-16, the coherence channel is measured on a real cascade (Route-B "
-                     "share 0.10–0.30 in the synthetic regime) and survives a solver swap. "
-                     "The R7 addendum (No.19–No.21) carries the forced-stationary protocol "
-                     "through the Re-targeted calibration (No.20, filed: monotone, not "
-                     "first-order) and four natural literature-anchored forcings (No.21, "
-                     "filed: the channel does not open at Re_lambda ~ 209). Every number is "
-                     "recomputed from the pinned protocols on every build; the claims ledger "
-                     "has 125 verified entries (v4.2). LaTeX source of this document is part "
-                     "of the release (latex/monograph_en.tex)."),
-    },
-    "ru": {
-        "title": "Мост через b: единый функционал, два маршрута замыкания и канал когерентности",
-        "date": "v4.2 · 2026-12-13 · R7 завершён (№19–№21)",
-        "abstract": ("Монография собирает двадцать одно пререгистрированное исследование "
-                     "модуля b-bridge. Программа спрашивает, выделяет ли турбулентный поток "
-                     "вращение поляризации скорости на угол theta_b = arcsin b, "
-                     "b = 1/(4 pi + 2 sqrt 3), в качестве замыкания. Выведено скорректированное "
-                     "главное соотношение (D1), доказана детерминированность двухмаршрутной "
-                     "кривой до 6.7e-16, канал когерентности измерен на реальном каскаде (доля "
-                     "маршрута B 0.10–0.30 в синтетическом режиме) и переживает смену солвера. "
-                     "Аддендум R7 (№19–№21) проводит форсируемо-стационарный протокол через "
-                     "перекалибровку по Re (№20, зафиксировано: монотонно, но не первого "
-                     "порядка) и четыре естественных форсинга, привязанных к литературе (№21, "
-                     "зафиксировано: канал не открывается при Re_lambda ~ 209). Каждое число "
-                     "пересчитывается из закреплённых протоколов при каждой сборке; реестр "
-                     "утверждений содержит 125 проверенных записей (v4.2). LaTeX-исходник "
-                     "этого документа входит в релиз (latex/monograph_ru.tex)."),
-    },
 }
-
-SLIDE_META = {
-    "en": {"title": "The b-Bridge — v4.2 (R7 complete)", "date": "2026-12-13 · 125/125 claims · 125/149 gates · 845-file manifest"},
-    "ru": {"title": "Мост через b — v4.2 (R7 завершён)", "date": "2026-12-13 · 125/125 утверждений · 125/149 гейтов · манифест 845 файлов"},
-}
-
-for lang, docx in (("en", EN_DOCX), ("ru", RU_DOCX)):
-    meta = META[lang]
-    body = docx_to_tex(docx, lang)
-    pre = (PREAMBLE.replace("TITLE", esc(meta["title"]))
-           .replace("DATE", esc(meta["date"]))
-           .replace("ABSTRACT", esc(meta["abstract"]))
-           .replace("\\newcommand{\\bbtitle}{", "% removed"))
-    tex = pre + body + POST
-    path = os.path.join(OUT, f"monograph_{lang}.tex")
-    open(path, "w", encoding="utf-8").write(tex)
-    print(f"wrote {path}: {len(tex)} bytes, {tex.count(chr(92)+'section')} sections")
-
-for lang, pptx in (("en", EN_PPTX), ("ru", RU_PPTX)):
-    meta = SLIDE_META[lang]
-    body = pptx_to_beamer(pptx, lang)
-    pre = (BEAMER_PREAMBLE.replace("TITLE", esc(meta["title"]))
-           .replace("DATE", esc(meta["date"])))
-    tex = pre + body + POST
-    path = os.path.join(OUT, f"slides_{lang}.tex")
-    open(path, "w", encoding="utf-8").write(tex)
-    print(f"wrote {path}: {len(tex)} bytes, {tex.count(chr(92)+'begin{frame}')} frames")
-
-# a small README for the latex folder
-open(os.path.join(OUT, "README.md"), "w", encoding="utf-8").write(
-"""# LaTeX sources of the release bundle
-
-Journal-grade sources of the four deliverables, generated from the same
-content as the docx/pptx (v4.2, 2026-12-13):
-
-- `monograph_en.tex` / `monograph_ru.tex` — the monographs, KOMA `scrartcl`,
-  Times-metric fonts (Liberation Serif), `booktabs` tables, `hyperref`.
-- `slides_en.tex` / `slides_ru.tex` — Beamer twins of the decks.
-
-Build with any XeLaTeX engine (the sources use `fontspec`):
-
-    tectonic latex/monograph_en.tex
-    tectonic latex/slides_en.tex
-
-The sources are regenerated together with the whole bundle by
-`tools/build_release.py` (in the module root) — edit that script, not these
-files, when the content changes.
-""")
-print("wrote latex/README.md")
