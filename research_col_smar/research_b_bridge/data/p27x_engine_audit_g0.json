@@ -1,0 +1,194 @@
+{
+ "program": "P27_engine_audit_g0",
+ "title": "G0 engine audit: DNS.nl vs the exact dealiased Leray term, and the S5 before/after diagnostic table",
+ "date": "2026-12-14",
+ "parameters": {
+  "grid": 48,
+  "nu": 0.0035,
+  "dt": 0.004,
+  "seed_stream": 424246,
+  "snapshots": 24,
+  "delta": "4 dx sharp",
+  "fix": "quadrants + (npad/n)^3 normalisation (DNSfix subclass)",
+  "runtime": "audit ~1 min; full S5 pair ~45 min",
+  "note": "S5 pair produced 2026-12-14 by code/27_engine_audit_g0.py (numpy 1.x, FFTW backend); pointwise trajectory is chaos-sensitive, ensemble diagnostics reproduce the external audit to 2-3 digits"
+ },
+ "engine_audit": {
+  "carrier_kx_indices": [
+   0,
+   15
+  ],
+  "ref_tgv_rms": 0.0721687836487031,
+  "ref_energy_residual": 4.743384504624082e-20,
+  "orig_taylor_green_ratio": 1.2530516982415156e-16,
+  "orig_taylor_green_relerr": 1.0,
+  "orig_random_solenoidal_ratio": 0.056227519655133736,
+  "orig_random_solenoidal_relerr": 0.9893133364093368,
+  "quadfix_only_ratio": 0.29629629630454546,
+  "quadfix_scalefix_relerr": 4.784678323144736e-08,
+  "dnsfix_random_relerr": 4.784678323144736e-08,
+  "dnsfix_tgv_relerr": 2.6071763400412986e-15
+ },
+ "gates": {
+  "E1_fixed_taylor_green_relerr": true,
+  "E1_fixed_random_relerr": true,
+  "E1_orig_taylor_green_machine_zero": true,
+  "G1_quadrant_factor_exact": true,
+  "E2_betchov1_fixed": true,
+  "E2_betchov2_fixed": true,
+  "E3_fluxbalance_fixed": true,
+  "E4_re_factor_six": true,
+  "G10_clock_fixed": true,
+  "G9_galilean_linearity": true
+ },
+ "stream_original": {
+  "summary": {
+   "NG0_mean": -3.666610208838129e-05,
+   "NG0_std": 8.51974508324668e-06,
+   "N1_mean": 0.004282887455604079,
+   "N1_std": 0.00020512765827672492,
+   "S3_raw_mean": -0.00999078322969428,
+   "S3_raw_std": 0.0009277335703647842,
+   "c1_betchov34_mean": 0.9999999995838215,
+   "c1_betchov34_std": 4.5565495637922086e-10,
+   "c2_trS3_over_s13_mean": 50.09908434239825,
+   "c2_trS3_over_s13_std": 4.7942684015076615,
+   "c3_neg_omSo_over_s13_mean": 66.79877914823338,
+   "c3_neg_omSo_over_s13_std": 6.392357844189165,
+   "iso_s1sq_mean": 1.0381013052195343,
+   "iso_s1sq_std": 0.00041818027770859634,
+   "iso_om2_vs_2S2F_mean": 1.0,
+   "iso_om2_vs_2S2F_std": 1.5536512468907993e-16,
+   "re_code_mean": 167.34309514957894,
+   "re_code_std": 0.5677719566449677,
+   "re_text_mean": 21.07290916432688,
+   "re_text_std": 0.01512735183386428,
+   "slope_band49_mean": -3.2016697605370603,
+   "slope_band49_std": 0.14186801623673345,
+   "E_spec_over_phys_mean": 1.3235258465563107,
+   "E_spec_over_phys_std": 0.0047207006372133025,
+   "kappa_filt_mean": 1.140197358617635,
+   "kappa_filt_std": 0.000146211148680668,
+   "r_b_mean": -7.642457631407154,
+   "r_b_std": 1.583298672226444,
+   "D_NL_mean": 3.661367828010405e-05,
+   "D_NL_std": 2.9306007690696126e-06,
+   "D_VIS_mean": 3.560125553066997e-06,
+   "D_VIS_std": 1.9986158142293954e-06,
+   "N1_sol_mean": -0.002317061531991235,
+   "N1_sol_std": 0.00012291639531024403,
+   "N1_unif_mean": -0.0025423889129180077,
+   "N1_unif_std": 0.0001356018568769874,
+   "NG0_forward_fraction": 0.0,
+   "fluxbalance_mismatch_frac": 0.42282479320968225,
+   "fluxbalance_corr": 0.022175816077397142,
+   "clock_N1sol_over_N1unif_mean": 0.9113856886757298,
+   "galilean_N1_mean_by_U": {
+    "-1": 0.004393514867478879,
+    "1": 0.004133387999611075,
+    "2": 0.004003324565677176
+   },
+   "clark_ratio_mean": {
+    "1": 0.00016063774918231925,
+    "2": 0.535986121837374,
+    "3": 2.078563738937477,
+    "4": -0.5089308118300483,
+    "6": 12.344084313288338
+   }
+  }
+ },
+ "stream_fixed": {
+  "summary": {
+   "NG0_mean": 0.0004075880260958588,
+   "NG0_std": 2.9440618084362333e-05,
+   "N1_mean": 0.000782652694446437,
+   "N1_std": 2.675631218459537e-05,
+   "S3_raw_mean": -0.46486403872030335,
+   "S3_raw_std": 0.002484200050477464,
+   "c1_betchov34_mean": 1.000008636033933,
+   "c1_betchov34_std": 6.972355138156044e-06,
+   "c2_trS3_over_s13_mean": 14.353471207789747,
+   "c2_trS3_over_s13_std": 0.35793383419146363,
+   "c3_neg_omSo_over_s13_mean": 19.13779367225187,
+   "c3_neg_omSo_over_s13_std": 0.47713588269430424,
+   "iso_s1sq_mean": 0.9537834808916448,
+   "iso_s1sq_std": 0.007514846337263681,
+   "iso_om2_vs_2S2F_mean": 1.0,
+   "iso_om2_vs_2S2F_std": 1.896066778761455e-16,
+   "re_code_mean": 124.38446826746058,
+   "re_code_std": 0.7539324570463961,
+   "re_text_mean": 11.474860585848987,
+   "re_text_std": 0.022922081538393625,
+   "slope_band49_mean": -2.788404826860942,
+   "slope_band49_std": 0.08963196004157907,
+   "E_spec_over_phys_mean": 1.8066411808053218,
+   "E_spec_over_phys_std": 0.012737978804946596,
+   "kappa_filt_mean": 1.158841041488955,
+   "kappa_filt_std": 0.0010590868382668232,
+   "r_b_mean": 0.12011361558397966,
+   "r_b_std": 0.004555274819245954,
+   "D_NL_mean": 4.332239786747747e-05,
+   "D_NL_std": 3.87532436300556e-06,
+   "D_VIS_mean": -0.0001472991446006476,
+   "D_VIS_std": 1.3726644276552177e-05,
+   "N1_sol_mean": -5.555071260464343e-05,
+   "N1_sol_std": 5.124969523586554e-07,
+   "N1_unif_mean": -5.3184586200601994e-05,
+   "N1_unif_std": 2.0239106948317832e-06,
+   "NG0_forward_fraction": 1.0,
+   "fluxbalance_mismatch_frac": 0.07749409825965808,
+   "fluxbalance_corr": 0.7456702588103388,
+   "clock_N1sol_over_N1unif_mean": 1.045977341599545,
+   "galilean_N1_mean_by_U": {
+    "-1": 0.0007877072962250639,
+    "1": 0.0007753617267327279,
+    "2": 0.0007691889419865604
+   },
+   "clark_ratio_mean": {
+    "1": 0.0030372977901235642,
+    "2": 0.7323905840666232,
+    "3": 1.497068816912069,
+    "4": 2.3195765129297037,
+    "6": 6.113393061059226
+   }
+  }
+ },
+ "critic_crosscheck": {
+  "NG0": {
+   "critic": -3.67e-05,
+   "no27": -3.666610208838129e-05
+  },
+  "N1_raw": {
+   "critic": 0.00428,
+   "no27": 0.004282887455604079
+  },
+  "N1_sol": {
+   "critic": -0.00232,
+   "no27": -0.002317061531991235
+  },
+  "r_raw": {
+   "critic": -7.64,
+   "no27": -7.642457631407154
+  },
+  "clock": {
+   "critic": 0.911,
+   "no27": 0.9113856886757298
+  },
+  "betchov1": {
+   "critic": "1 \u00b1 5e-10",
+   "no27": "1 \u00b1 4.6e-10"
+  },
+  "quadfix_ratio": {
+   "critic": 0.296296,
+   "no27": 0.29629629630454546
+  },
+  "fix_tgv_relerr": {
+   "critic": 2.6e-15,
+   "no27": 2.6071763400412986e-15
+  }
+ },
+ "all_pass": true,
+ "integrity": {
+  "sha256_of_code": "f8858b5d8824a7ee22041c329ab38921d0a8c1d7382eb22ee09e8ed8a3a763c7"
+ }
+}
