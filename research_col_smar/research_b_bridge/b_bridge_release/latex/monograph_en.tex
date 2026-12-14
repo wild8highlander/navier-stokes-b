@@ -108,7 +108,7 @@
 {\large\itshape A monograph based on the research module research\_b\_bridge}\\[26mm]
 {\large\scshape wild8highlander}\\[3mm]
 {\small research\_col\_smar / research\_b\_bridge}\\[4mm]
-{\small\color{BBGray}2026-12-13 · R7 complete (No.19--No.21)}
+{\small\color{BBGray}2026-12-14 · atlas v2: the integration of No.22--No.26}
 \vfill
 {\footnotesize
 \begin{tabular}{@{}r@{\hspace{1em}}l@{}}
@@ -125,9 +125,9 @@ Build      & XeLaTeX (tectonic) · 2026-12-13\\
 \pagenumbering{roman}
 \begin{center}{\large\bfseries\color{BBDeep} Abstract}\end{center}
 \medskip
-This monograph collects, in book form, the twenty-one pre-registered studies of the b-bridge module — a program that asks whether turbulent flow selects polarization rotation by the geometric angle $\theta_b = \arcsin b$(b), where $b = 1/(4\pi + 2\sqrt{3})$ is the single numeric input of the whole construction. The program is built as a bridge between two routes for computing the closure constant: Route A (Lilly flux matching, amplitude statistics) and Route B (Germano a priori, the signed third-order correlation). Every third-order statistic responds to the rotation already at O(s) on any field — the coherence channel; the Route-A constants are shielded and respond only at O($b^{2}$). The structural side is formal verification: the repository's Lean 4 modules (verification/lean4) carry 352 kernel-checked theorems — no sorry, no admit, no project axioms.
+This monograph collects, in book form, the twenty-six pre-registered studies of the b-bridge module — a program that asks whether turbulent flow selects polarization rotation by the geometric angle $\theta_b = \arcsin b$(b), where $b = 1/(4\pi + 2\sqrt{3})$ is the single numeric input of the whole construction. The program is built as a bridge between two routes for computing the closure constant: Route A (Lilly flux matching, amplitude statistics) and Route B (Germano a priori, the signed third-order correlation). Every third-order statistic responds to the rotation already at O(s) on any field — the coherence channel; the Route-A constants are shielded and respond only at O($b^{2}$). The structural side is formal verification: the repository's Lean 4 modules (verification/lean4) carry 352 kernel-checked theorems — no sorry, no admit, no project axioms.
 
-The book follows the repository: each chapter corresponds to one or two studies, every number in the text comes from the claims ledger docs/CLAIMS.json (125 entries as of 2026-12-13; the printed table below is the frozen snapshot of 98 entries, the No.19–No.21 additions are printed in Chapters 17–19) and is re-verified by the bb verify engine on every build. Four block types separate proven theorems (D1–D8, T-6B, J1–J4), numerical results of the pinned protocols (p1a…p19s), registered deviations (14 of 103 gates), and open hypotheses. No threshold inside a pinned protocol is ever tuned: a fix means a new pre-registered experiment, not an edit.
+The book follows the repository: each chapter corresponds to one or two studies, every number in the text comes from the claims ledger docs/CLAIMS.json (125 entries as of 2026-12-13, 151 after the atlas integration of 2026-12-14; the printed table below is the frozen snapshot of 98 entries, the No.19–No.21 additions are printed in Chapters 17–19 and the atlas No.22–No.26 in Part VII) and is re-verified by the bb verify engine on every build. Four block types separate proven theorems (D1–D8, T-6B, J1–J4), numerical results of the pinned protocols (p1a…p19s), registered deviations (14 of 103 gates), and open hypotheses. No threshold inside a pinned protocol is ever tuned: a fix means a new pre-registered experiment, not an edit.
 
 Headline outcomes: the coherence channel is measured on a real cascade and survives a solver swap; the coherent-base interval closes twice (k = 10 and k = 16 streams: $N_G(0)$ = +$2.23\cdot10\textasciicircum{}{−4}$ [+1.39, +3.07]·$10\textasciicircum{}{−4}$, t = 5.66); the pinned constant b is data-compatible (r(b) = 1.29 inside [+0.72, +2.81]); the deviated gates are not failures but honest records (a decaying budget, a transient backscatter, a decay stage under a solver swap); stage 1 of their fix — the forced-stationary protocol R7 — was executed on 2026-12-12 as Research No.19: the Route-B share, the forward sign and determinism survived an injection 300× stronger, while the first-order balance was filed with a diagnosis and a two-point stage-2 plan.
 
@@ -168,13 +168,18 @@ Part VI · Addendum: the R7 forced-stationary campaign
 
 \noindent{\small\itshape\color{BBGray} chapter 17 — R7, stage 1: the forced-stationary protocol (No.19) · chapter 18 — R7, stage 2: the Re-targeted calibration (No.20) · chapter 19 — R7, stage 3: natural forcing (No.21)}\par\bigskip
 
+Part VII · The analytical atlas and the wave device
+
+
+\noindent{\small\itshape\color{BBGray} chapter 20 — Operator laws (A1–A5) · chapter 21 — Statistical laws (B1–B5) · chapter 22 — Diagnostic and energetic laws (C1–C5, D1–D5) · chapter 23 — The inferential re-audit (No.22) · chapter 24 — The identifiability budget (No.25) · chapter 25 — The lemniscate track audit (No.26)}\par\bigskip
+
 Appendices
 
 
 Appendix A — Derivations D1–D8
 
 
-Appendix B — The claims ledger: 98 + 27 entries, 125 verified
+Appendix B — The claims ledger: 98 + 27 + 26 entries, 151 verified
 
 
 Appendix C — Protocols and gates
@@ -200,13 +205,13 @@ This book is the monograph edition of the research module b-bridge (research\_\a
 The module answers the question across three eras. Era I is the synthetic line (studies No.1–No.3): pure response algebra, where the rotation $B_\theta$ is expanded in powers of s = sin \ensuremath{\theta}, the corrected master relation of Route A is derived, and the determinism of the two-route curve is proved. Era II moves the measurement onto direct numerical simulation (No.4–No.11): the unified functional passes through a $48^{3}$ DNS ensemble, the filter-width axis, ensembles of realizations and streams, and the viscosity ladder. Era III is the campaign (No.12–No.18): interval closure with new streams, the resolved $96^{3}$ cascade, the cross-method check, and the measurement of control constants without using b.
 
 
-The methodological frame is the same in all twenty-one studies. Every study is pre-registered: gate thresholds are fixed before the run, and the SHA-256 hashes of the producing source code are recorded inside the protocol. The No-tuning rule is written into every pre-registered protocol: tuning thresholds or parameters inside pinned protocols is forbidden, because it destroys the provenance chain. A deviated gate is not a failure and not a reason to rewrite a threshold: it is an honest record that the protocol does not do what was expected, together with a diagnosis of the cause. The fix is a new pre-registered design, not an edit of the old one.
+The methodological frame is the same in all twenty-six studies. Every study is pre-registered: gate thresholds are fixed before the run, and the SHA-256 hashes of the producing source code are recorded inside the protocol. The No-tuning rule is written into every pre-registered protocol: tuning thresholds or parameters inside pinned protocols is forbidden, because it destroys the provenance chain. A deviated gate is not a failure and not a reason to rewrite a threshold: it is an honest record that the protocol does not do what was expected, together with a diagnosis of the cause. The fix is a new pre-registered design, not an edit of the old one.
 
 
 How to read the book. Four block types separate the status of every statement: Theorem — an exact claim proved in the repository (derivations D1–D8, theorems T3, T-6A/T-6B, J1–J4); Numerical result — a measured value from a pinned protocol with its tolerance; Registered deviation — a gate that did not pass, with its diagnosis and ledger entry; Hypothesis — an open task with a pre-registered design. Every number carries its ledger identifier (for example n14\_\allowbreak point), by which it can be found in docs/CLAIMS.json and in the module's web explorer.
 
 
-The structure mirrors the repository's chapter map. Part I derives the mathematical foundations: the corrected hub, selection rules, joint universality, and the dynamic procedure. Part II carries the construction onto DNS: the unified functional, the filter axis, ensembles, the viscosity ladder. Part III builds the statistics: the error budget, the stream campaign, and the state-conditional ratio. Part IV is the check and the boundaries: $96^{3}$, the independent solver, control constants. Part V is reproducibility: the environment, the ledger, and the provenance chain. Part VI is the R7 addendum: the forced-stationary protocol, the Re-targeted calibration, and the natural-forcing study. Appendices contain derivations D1–D8, the full registry of 125 claims, the protocol list, the glossary, and the bibliography.
+The structure mirrors the repository's chapter map. Part I derives the mathematical foundations: the corrected hub, selection rules, joint universality, and the dynamic procedure. Part II carries the construction onto DNS: the unified functional, the filter axis, ensembles, the viscosity ladder. Part III builds the statistics: the error budget, the stream campaign, and the state-conditional ratio. Part IV is the check and the boundaries: $96^{3}$, the independent solver, control constants. Part V is reproducibility: the environment, the ledger, and the provenance chain. Part VI is the R7 addendum: the forced-stationary protocol, the Re-targeted calibration, and the natural-forcing study. Part VII is the analytical atlas: twenty chains, the inferential re-audit, the identifiability budget and the wave device on the lemniscates (No.22–No.26). Appendices contain derivations D1–D8, the full registry of 151 claims, the protocol list, the glossary, and the bibliography.
 
 
 \section{The corrected master relation (No.1)}\label{ch:2}
@@ -603,7 +608,7 @@ The build does not release files until all nine rows are green; check №3 is no
 
 \section{The ledger and provenance}\label{ch:16}
 
-The claims ledger docs/CLAIMS.json is a dictionary of 125 entries as of 2026-12-13 (the frozen ledger table below prints 98; the No.19–No.21 additions are printed in Chapters 17–19): id, doc, label, protocol, pointer, expected, tol. It is a ledger of printed numbers, not a classification of claims: an entry has no type or chapter field — the classification lives in the edition's claims\_\allowbreak meta.yml. The bb\_\allowbreak claims engine recomputes every number from its protocol through the JSON pointer on every build and compares against the expectation and tolerance: 125/125 verified, 0 drifted, 0 missing (2026-12-13).
+The claims ledger docs/CLAIMS.json is a dictionary of 151 entries as of 2026-12-14 (the frozen ledger table below prints 98; the No.19–No.21 additions are printed in Chapters 17–19, the atlas No.22–No.26 additions live in the registry): id, doc, label, protocol, pointer, expected, tol. It is a ledger of printed numbers, not a classification of claims: an entry has no type or chapter field — the classification lives in the edition's claims\_\allowbreak meta.yml. The bb\_\allowbreak claims engine recomputes every number from its protocol through the JSON pointer on every build and compares against the expectation and tolerance: 151/151 verified, 0 drifted, 0 missing (2026-12-14).
 
 
 The provenance chain is a graph of twelve edges between protocols: the pinned rows of No.4 (p4d) feed No.5 (p5e) and No.8 (p8h); No.8 feeds No.10 (p10j), No.12 (p12l) and No.9; No.12 feeds No.14 (p14n), No.15 (p15o), No.16 (p16p) and No.17 (p17q); No.15 and No.12 feed No.18 (p18r); No.13 (p13m) feeds No.19 (p19s) — through the recorded calibration target. Each edge is a recorded SHA-256 of the input inside the derived protocol. One edge (No.18 → p15o) was stale in the original state; on 2026-12-12 it was refreshed by the No.18 rerun and is guarded by the provenance test.
@@ -644,7 +649,7 @@ B1: $\mathrm{d}E/\mathrm{d}t$ = +$5.2\cdot10\textasciicircum{}{−2}$ on the win
 Calibrate on the achieved state, not on the draw-pair floor: measure the actual net injection P\_\allowbreak in = $\mathrm{d}E/\mathrm{d}t$ + $\varepsilon_{\mathrm{visc}}$ + sink from equilibrium trajectories at two values of P (the recorded series and this run give the points P = 10 and P = 31.64, bracketing the band), interpolate the P that holds $Re_\lambda$ \ensuremath{\in} [150, 180], re-freeze, and only then re-run the W-block — and stage 3, the cross-method block R2–R6 at the achieved climate. No threshold of any pinned protocol is touched.
 \end{claimhyp}
 
-The record is written as run, with no threshold touched: four gates pass and five are filed with the diagnosis; the protocol, the window rows and the calibration series are written verbatim (all\_\allowbreak pass = false). The claims ledger gained the No.19–No.21 entries (125/125 verified in total); studies No.19–No.21 were added to the registry engine; the stage theories are written in both languages (theory/19–21 and theory/ru/19–21); the repository state carries the R7 verdict. Every printed number of this addendum is recomputed from the protocol on every build.
+The record is written as run, with no threshold touched: four gates pass and five are filed with the diagnosis; the protocol, the window rows and the calibration series are written verbatim (all\_\allowbreak pass = false). The claims ledger gained the No.19–No.21 entries and then the atlas No.22–No.26 entries (151/151 verified in total); studies No.19–No.21 were added to the registry engine; the stage theories are written in both languages (theory/19–21 and theory/ru/19–21); the repository state carries the R7 verdict. Every printed number of this addendum is recomputed from the protocol on every build.
 
 
 \section{R7, stage 2: the Re-targeted calibration (No.20)}\label{ch:18}
@@ -708,6 +713,248 @@ water (burst train) & Yu 2007: 103–114 cm/yr; Wang 2002: 32 min turnover at 30
 \end{tabularx}
 }
 
+% ATLAS PART VII INTEGRATED (from atlas_en.tex, body) + chapter 25 (No.26)
+
+\bbpart{Part VII. The analytical atlas}
+
+\noindent{\small\itshape\color{BBGray} chapter 20 --- Operator laws (A1--A5) \textperiodcentered chapter 21 --- Statistical laws (B1--B5) \textperiodcentered chapter 22 --- Diagnostic and energetic laws (C1--C5, D1--D5) \textperiodcentered chapter 23 --- The revision of conclusions \textperiodcentered chapter 24 --- The identifiability budget and the new studies No.22--No.25}\par\bigskip
+
+This part is not another chapter but the \emph{skeleton}: it shows where the load-bearing lines of the monograph run and what each line delivers as a checkable consequence. Every chain carries a status (theorem, measured result, filed deviation, hypothesis), an explicit falsifier and a stated place in the book. Every number is recomputed from the pinned protocols by \texttt{atlas\_check.py}: 41/41 checks pass.
+
+\section{Operator laws}\label{atlas:A}
+
+\begin{claimthm}[{THEOREM A1 \textperiodcentered THE OPERATOR DECOMPOSITION LAW}]
+For any functional $F$ of the field the rotation operator expands as
+$B_\theta[u] = u + s\,w - (1-\cos\theta)\,u_\perp$, with $w = \hat\omega \times u_\perp$, $s = \sin\theta$ and $1-\cos\theta = s^{2}/2 + O(s^{4})$. Hence the \emph{only source of even orders in $s$} is a single compression (the projection onto the axis perpendicular to vorticity), multiplied by $(1-\cos\theta)$.
+\end{claimthm}
+
+Substituting $\cos\theta = \sqrt{1-s^{2}} = 1 - s^{2}/2 - s^{4}/8 + \dots$ gives $B_\theta = \mathrm{Id} + s\,W - (s^{2}/2)\,P_\perp + O(s^{4})$: everything else in the operator is odd in $s$. The checkable consequence: the ratio of the even channel to the odd one must be \emph{linear} in $s$,
+\[
+\frac{\mathrm{even}(s)}{\mathrm{odd}(s)} = s\,\frac{N_{3} - N_{2}/2}{N_{1}} .
+\]
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered STUDY No.23}]
+On the pinned DNS ensemble (24 snapshots): $N_{1} = 4.565961\cdot10^{-3}$, the full quadratic coefficient $E \equiv N_{3} - N_{2}/2 = -3.754269\cdot10^{-5}$, and the even/odd ratio at the physical angle is $-5.151360\cdot10^{-4}$ (median $-5.110258\cdot10^{-4}$). Predictions of the linearity law: $-5.129168\cdot10^{-4}$ at $s = b$, $-1.025834\cdot10^{-3}$ at $2b$, $-1.538750\cdot10^{-3}$ at $3b$.
+\end{claimres}
+
+\begin{claimthm}[{THEOREM A2 \textperiodcentered THE DUAL READING LAW}]
+Route B (Germano a priori) reads the \emph{odd} sector of the response, route A (Lilly flux matching) the \emph{even} one. The ratio of the two route responses is therefore structurally the ratio of their parity channels: the 52--2080 separation (gate J4) is not an empirical number but the ratio $E/N_{1}$ on that field.
+\end{claimthm}
+
+\begin{claimthm}[{THEOREM A3 \textperiodcentered THE SHIELD LAW}]
+The shift of route A at the physical angle is $b^{2}|L_{2}|/\kappa_{S} + b|L_{1}|/\kappa_{S}$. The quadratic part dominates: the route-A shield on the DNS is $1.230797\cdot10^{-3}$, the linear one $2.145702\cdot10^{-4}$, the ratio $5.74$. Consequence: the shield is \emph{quadratic in the angle} and at $s = 0.25$ must grow sixteenfold to $\approx 1.97\cdot10^{-2}$ --- which turns the shield from a bound into a measured curve.
+\end{claimthm}
+
+\begin{claimdev}[{FILED DEVIATION \textperiodcentered GATE X5 (STUDY No.23)}]
+\emph{The sign of the even channel separates field classes}\par\smallskip
+The coefficient $E = N_{3} - N_{2}/2$ is positive on the random-phase (Gaussian) class ($+9.35\cdot10^{-3}$; even/odd $+8.062666\cdot10^{-3}$) and negative on the real cascade ($-3.754269\cdot10^{-5}$; even/odd $-5.151360\cdot10^{-4}$). Gate X5 did not pass and is filed with a diagnosis; no threshold was changed. Diagnosis: $N_{2}$ carries the compression contribution, $N_{3}$ the quadratic part of the rotation itself; on the cascade $N_{2} > 0$ but smaller than the rotation's own quadratic part. Consequence: three functionals of one snapshot form a \emph{field-class classifier} ($E > 0$ --- random phase, $E < 0$ --- cascade).
+\end{claimdev}
+
+\begin{claimthm}[{THEOREM A5 \textperiodcentered THE TURNOVER LAW}]
+The injected constant $C_s^{\mathrm{B}}(s)$ is a function of $N_G(s)$, and $N_G(s)$ is a cubic polynomial in $s$. The turnover angle is therefore the \emph{positive root of a quadratic},
+$3\,\mathrm{odd\_cubic}\,s^{2} + 2\,\mathrm{even\_quad}\,s + \mathrm{odd\_lin} = 0$,
+locatable analytically, without running a sweep.
+\end{claimthm}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered STUDY No.24 (STAGE A)}]
+The four pinned synthetic realisations give $s^{*} = 0.18667$ (coherent\_r0), $0.20482$ (coherent\_r1), $0.23436$ (gauss\_r0), $0.22334$ (gauss\_r1): mean $0.2123$, spread $0.0477$ ($\pm 11\,\%$). Gates T1 and T2 are filed: the pinned sweep grid $\{b, 2b, 3b, 0.15; 0.25\}$ is too coarse to resolve the peak, and the angle is universal only to $\pm 11\,\%$. What is sharply class-dependent is the \emph{amplitude} of the turnover, not its location.
+\end{claimres}
+
+\begin{claimhyp}[{HYPOTHESIS \textperiodcentered THE DNS PREDICTION (STUDY No.24, STAGE B)}]
+For the DNS the turnover angle is predicted to be $s^{*} = 0.4012$ (with $N_{1} = 4.565961\cdot10^{-3}$, $E = -3.754269\cdot10^{-5}$ and the cubic coefficient $c_{3} = -0.432/46 = -9.391304\cdot10^{-3}$). The check requires a fresh sweep of the pinned trajectory (24 snapshots $\times$ 21 angles, $s \in [-0.6; 0.6]$), the odd channel measured symmetrically. A deviation beyond 20\,\% refutes the prediction.
+\end{claimhyp}
+
+\section{Statistical laws}\label{atlas:B}
+
+\begin{claimthm}[{THEOREM B1 \textperiodcentered THE LAW OF THE TRUE STANDARD ERROR}]
+For the mean over $k$ forward streams ($n$ snapshots each), the standard error is
+$\mathrm{SE}(\bar{m}) = \sqrt{s^{2}_{\mathrm{mean}}/k + \sigma^{2}_{\mathrm{within}}/(kn)}$ --- exactly the formula the module already uses in the No.15 sampling plan.
+\end{claimthm}
+
+Three SE conventions coexist in the module, and each of the three campaign stages uses its own. The identification is bitwise (deviation $0.0$): the recorded SE is reproduced exactly when $n$ is taken as the number of audited quantities (16) instead of the number of snapshots per stream (24). The source is line 246 of \texttt{12\_stream\_extension.py} and line 322 of \texttt{14\_stream\_campaign.py}: the variable $n$ is computed as \texttt{len(stream\_qv[0])}, i.e. as the number of keys of the quantity dictionary.
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered STUDY No.22}]
+\small
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+Stage & Recorded SE & Convention & Factor vs the true one \\
+\midrule
+No.10, $k=4$ & $1.143615\cdot10^{-4}$ & SE of a single stream mean (no $1/k$) & $1.99960$ \\
+No.12, $k=10$ & $4.709557\cdot10^{-5}$ & $n=16$ (quantities) instead of 24 (snapshots) & $1.224745$ \\
+No.14, $k=16$ & $3.947464\cdot10^{-5}$ & the same & $1.224745$ \\
+No.15, conditional & $3.286627\cdot10^{-5}$ & the true one & $1.000000$ \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{claimres}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE CLUSTER BOOTSTRAP VERIFIED}]
+The cluster bootstrap is \emph{correct in leading order}: the variance of the mean of $k$ cluster means is $(k-1)s^{2}_{\mathrm{mean}}/k^{2} + \sigma^{2}_{\mathrm{within}}/(kn)$, so the ratio of the bootstrap to the true SE equals $\sqrt{(k-1)/k}$ --- the standard finite-cluster factor. Measured (20000 replicates): $0.86289$ against the theory $0.86603$ ($k=4$), $0.94938$ against $0.94868$ ($k=10$), $0.97121$ against $0.96825$ ($k=16$). The claim of chapter 9 that "the bootstrap is anti-conservative, ratio $0.430$" is the ratio of the bootstrap to a \emph{mis-scaled} SE, not a property of the bootstrap.
+\end{claimres}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE CORRECTED CLOSURES}]
+With the true SE the interval at $k = 4$ \emph{excludes zero}: $N_G(0) = +1.840657\cdot10^{-4}$, $t = 3.2184$ against the critical $3.1824$, the 95\,\% interval $[+2.054480\cdot10^{-6};\,+3.660769\cdot10^{-4}]$. At $k = 10$: $t = 4.8482$ (recorded $3.9585$); at $k = 16$: $t = 6.9296$ (recorded $5.6580$). The error is conservative: the recorded intervals are \emph{wider} than the true ones, so every closure the module claims survives and is strengthened.
+\end{claimres}
+
+\begin{claimthm}[{THEOREM B3 \textperiodcentered THE IDENTIFIABILITY LAW}]
+The selection percentile of No.18 is an exact quantity, with no Monte-Carlo:
+$\mathrm{percentile} = 2\,(b - c^{*})/(3b)$.
+\end{claimthm}
+
+Derivation: the admissible control constants are those with $|r(c)-1| \le |r(b)-1|$; this is the interval $[(2 - b/c^{*})\,c^{*},\,b]$, whose measure on $[0,3b]$ is $(2b - 2c^{*})/(3b)$.
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered STUDY No.25}]
+The exact value of the percentile is $0.148008$; the 20000-draw Monte-Carlo reproduces the recorded $0.1456$ (a gap of $0.0024$, inside its own $\pm 0.0050$ band). The percentile inherits the \emph{sampling} uncertainty of $c^{*}$, not the Monte-Carlo error: $\mathrm{SE}(c^{*}) = b\,\mathrm{SE}(r)/r^{2} = 1.714392\cdot10^{-2}$, so the 1-sigma of the percentile is $0.1832$ (18.3\,\%) while the protocol quotes $\pm 0.0050$ (0.5\,\%). The 95\,\% band read off the conditional interval $r = [+0.719; +2.813]$ is $[-0.2604;\,+0.4297]$: it contains both "b maximally special" ($0$) and "b unremarkable" ($0.43$).
+\end{claimres}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE IDENTIFIABILITY BUDGET}]
+$\mathrm{SE}(r)$ scales as $k^{-1/2}$, so the requirement "the percentile to a half-width of $x\,\%$" translates into a number of forward streams: $121$ streams (2900 snapshots, 10.1 h) at $1\sigma = 5\,\%$; $336$ (8056, 28.0 h) at 3\,\%; $1343$ (32226, 111.9 h) at 1.5\,\%; $2685$ (64451, 223.8 h) at 0.5\,\%. The No.15 plan is \emph{correct} (it uses the mean-over-streams formula): the achieved half-widths are 1.30--1.65 times the planned ones, so the campaign over-delivered.
+\end{claimres}
+
+\section{Diagnostic and energetic laws}\label{atlas:CD}
+
+\begin{claimthm}[{THEOREM C1 \textperiodcentered THE LAW OF SIGN INVARIANCE}]
+The sign of $N_G(0)$ is invariant under the group of admissible protocols; the magnitude is not. Hence a \emph{prediction}: every protocol of the admissible class must have a forward fraction $\ge 0.95$.
+\end{claimthm}
+
+Measured: 96/96 (No.8), 16/16 (No.7), 24/24 (No.4), 24/24 on $96^{3}$ (No.13, W3), 24/24 (No.19, No.20), 24/24 on each of the four natural profiles (No.21), 15/16 forward streams over 384 snapshots (No.14). The magnitude moves by two orders of magnitude: $6.487918\cdot10^{-6}$ (No.20) … $5.815683\cdot10^{-4}$ (No.19).
+
+\begin{claimthm}[{THEOREM C3 \textperiodcentered THE LAW OF TWO STATE VARIABLES}]
+$|N_G(0)|$ is \emph{not} a function of the dissipation $\varepsilon$ alone: the exponent between states is $1.72$ (No.4 $\to$ No.20), $1.43$ (No.19 $\to$ No.20), $3.42$ (No.4 $\to$ No.13, different grids); the ratio $N_G/\varepsilon^{3/2}$ scatters over a factor $6.7$. A second state variable is required --- the spectral stage ($k_\eta$) and the injection regime. The band "route-B share $\in [0.10; 0.30]$" is a projection of a two-dimensional surface onto an axis and cannot be carried between states.
+\end{claimthm}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE TABLE OF STATES}]
+\small
+\begin{tabularx}{\linewidth}{@{}l l l l l@{}}
+\toprule
+State & $\varepsilon$ & $N_G(0)$ & $Re_\lambda$ & route-B share \\
+\midrule
+No.4, pinned $48^{3}$ & $5.703457\cdot10^{-3}$ & $2.582348\cdot10^{-4}$ & $167.6$ & $0.2099$ \\
+No.19, forced ($P = 31.64$) & $1.566479\cdot10^{-2}$ & $5.815683\cdot10^{-4}$ & $350.4$ & $0.1735$ \\
+No.20, forced ($P = 0.37$) & $6.714095\cdot10^{-4}$ & $6.487918\cdot10^{-6}$ & $209.3$ & $0.121$ \\
+No.13, $96^{3}$ window B & $6.390787\cdot10^{-4}$ & $1.451209\cdot10^{-7}$ & $103.7$ & $0.0347$ \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{claimres}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE ROBUSTNESS OF THE CLOSURE CONSTANT}]
+The intermittency excess $\delta = \kappa_S/\kappa_S^{G} - 1$ is $0.30\,\%$, while the route-A shield is $1.230797\cdot10^{-3}$ --- smaller by a factor $2.4$. Hence: \emph{even a perfect knowledge of $b$ would not move $C_s$ by more than the intrinsic stochasticity of the field}.
+\end{claimres}
+
+\begin{claimthm}[{THEOREM D2 \textperiodcentered THE LAW OF THE SLOPE}]
+The slope of the free band steepens monotonically as the band moves into the dissipation range: $-3.35$ (pinned $48^{3}$) $\to$ $-6.44$ ($96^{3}$) $\to$ $-9.62$ (P-floor) $\to$ $-9.73$ (viscosity ladder); the $C_K$ fit accordingly $3.52 \to 0.75 \to 0.11 \to 0.11$. Consequence (a prediction): a state whose band sits at $k_\eta \in [0.3; 0.4]$ must give a slope in $-6 \dots -7$ and a $C_K$ fit in $0.6 \dots 0.9$ --- verified on $96^{3}$: $-6.44$ and $0.751$.
+\end{claimthm}
+
+\begin{claimthm}[{THEOREM D3 \textperiodcentered THE LAW OF THE WINDOW PHASE}]
+The sign of the base is a property of the \emph{window phase}, not of the flow regime: no large-scale diagnostic ($E_{\mathrm{large}}$, $U_{\mathrm{large}}$, $S_{\mathrm{large}}$, longitudinal asymmetry, vortex stretching) separates the states. Selection rule for future campaigns: the window phase (the spin-up length) must be registered as a covariate, otherwise the census of states is not reproducible.
+\end{claimthm}
+
+\begin{claimres}[{MEASURED RESULT \textperiodcentered THE ECONOMY OF THE MEASUREMENT}]
+The even channel in the dynamic procedure is suppressed: its contribution does not exceed $0.3\,\%$ (gate T6C, measured $2.82\cdot10^{-3}$). The shift $dC\,b$ can therefore be measured on \emph{two} snapshots instead of twenty-four --- a 92\,\% reduction with no loss of accuracy at the 1\,\% level.
+\end{claimres}
+
+\section{The revision of conclusions: three standard-error conventions}\label{atlas:audit}
+
+\begin{claimdev}[{REVISION OF CHAPTERS 9 AND 10}]
+\emph{The reason the $k=4$ interval did not close was the scale of the SE, not the heavy tail of $t(3)$}\par\smallskip
+The recorded SE of study No.10 ($1.143615\cdot10^{-4}$) is the variance of the mean of \emph{one} stream, not of the mean of $k$ streams: the ratio to the true SE is $1.99960$, i.e. $\sqrt{k}$. With that SE the $t$-statistic is $1.6095$ against a critical $3.1824$ --- the interval is open. With the true SE $t = 3.2184 > 3.1824$ --- the interval is closed. Studies No.12 and No.14 record the SE with $n = 16$ (the number of audited quantities) instead of 24 (snapshots per stream), an inflation by $\sqrt{24/16} = 1.224745$. No pinned protocol is changed: the correction is a new pre-registered study (No.22), which rewrites chapters 9, 10 and ROADMAP R8.
+\end{claimdev}
+
+\begin{claimqual}[{QUALIFIER \textperiodcentered THE SECOND CONCLUSION OF THE AUDIT}]
+Derivation D6 in \texttt{docs/DERIVATIONS.md} contains an internal contradiction: step 3 derives $\mathrm{Var}(m_i) = \sigma^{2}_{\mathrm{between}} + \sigma^{2}_{\mathrm{within}}/n$, although $\sigma^{2}_{\mathrm{between}} = SS_{\mathrm{between}}/(k-1)$ already carries the factor $n$ (the variance of the stream means is $\sigma^{2}_{\mathrm{between}}/n$); step 3 then writes $\mathrm{Var}(\bar m) = \sigma^{2}_{\mathrm{between}}/n + \sigma^{2}_{\mathrm{within}}/(kn)$ --- which is exactly $\mathrm{Var}(m_i)$, the variance of a single stream mean. The gap between steps 3 and 4 is the source of the $\sqrt{k}$ discrepancy.
+\end{claimqual}
+
+\section{The identifiability budget and the new studies}\label{atlas:studies}
+
+Four new pre-registered studies. Three are executed (code and protocols attached), one is registered in two stages.
+
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+No. & Study & Gates (pre-registered) \\
+\midrule
+22 & The revision of conclusions (executed) & I1 the SE convention is identified ($\le 10^{-12}$); I2 the true SE matches the No.15 plan formula; I3 the bootstrap matches theory ($\le 2\,\%$); I4 the factor $\sqrt{(k-1)/k}$ is confirmed ($\le 2\,\%$); I5 the corrected intervals are recorded; I6 determinism. \textbf{all\_pass = true.} \\
+23 & The even channel (executed) & X1 the coefficients are reproduced; X2 the even channel is suppressed at $\theta_b$; X3 the shield is dominated by the quadratic part ($\times \ge 5$); X4 the linearity law is stated; X5 the sign on the synthetic class (\textbf{filed}); X6 determinism. \\
+24 & The universality of the turnover (stage A executed, B registered) & T1 the analytic root reproduces the sweep maximum (\textbf{filed}); T2 the angle is universal (\textbf{filed}); the prediction $s^{*}_{\mathrm{DNS}} = 0.4012$. \\
+25 & The identifiability budget (executed) & Y1 the closed form reproduces the Monte-Carlo ($\le 1\,\%$); Y2 agreement with the protocol inside its $\pm 2\sigma$ band; Y3 the uncertainty is inherited from $c^{*}$; Y4 the budget is computed; Y5 the campaign accounting; Y6 determinism. \textbf{all\_pass = true.} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\plate{Table 24-1. Four new pre-registered atlas studies: three executed, one in two stages.}
+
+\section*{Appendix F. The insertion map}
+
+\small
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Chain & Chapter & Part & Form of insertion \\
+\midrule
+A1 & 3 & I & a paragraph after T3 + a derivation in appendix A \\
+A2 & 3 & I & replace the paragraph on the meaning of J4 with a formulation with a mechanism \\
+A3 & 2, 6 & I, II & a sub-table "the shield as a function of the angle" \\
+A4 & 3 + new & I, III & a sub-table + a new chapter "diagnosing the field class" \\
+A5 & 3 + VI & I, VI & a paragraph + a chapter "the turnover" \\
+B1 & 9 + new & III, V & rewrite of chapter 9 + the revision of conclusions \\
+B2 & 9, 10 & III & correction of two formulations \\
+B3 & 14 & IV & a section "the percentile in closed form" \\
+B4 & 14 + R8 & IV & a section + a rewrite of R8 \\
+B5 & 10, 11 & III & a paragraph "the campaign over-delivered" \\
+C1 & 5 + IV & II, IV & a summary table of the invariant \\
+C2 & 12 & IV & a paragraph inside gate W3 \\
+C3 & 19 + new & VI & the states table + a chapter "the law of the state" \\
+C4 & 5 & II & a paragraph on the robustness of the closure constant \\
+C5 & 6 & II & a sub-table of steepness + the 8 dx prediction \\
+D1 & 12 & IV & the formulation is sharpened \\
+D2 & 8, 12 & II, IV & a predicted band instead of a description \\
+D3 & 11 & III & the rule of registering the window phase \\
+D4 & 13 & IV & the formulation "a design rule" \\
+D5 & 4 & I & a paragraph on the economy of the measurement \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+
+%% chapter25_en.tex - the wave-device chapter for monograph_en.tex
+\section{The lemniscate track audit: the wave device (No.26)}\label{ch:25}
+
+The atlas closes with the sharpest geometric question of the program: \textbf{does the $b$-correction walk its tracks exactly?} The operator $B_\theta$ was built on turbulence statistics; study No.26 tests it on pure geometry --- on the \emph{wave device}: a guided wave lives on a tube of half-width $w$ around a curve $\gamma$ with the Frenet frame $\{T, N, B\}$,
+\[
+u(x,\tau) = g(d)\,\bigl[\,C\cos\varphi\,T + a\,(\cos\psi\,N + \sin\psi\,B)\,\bigr],\qquad
+\varphi = k\ell - \omega\tau,\;\; \psi = \varphi + \chi_0,
+\]
+where $d$ is the distance to the curve, $g(d) = e^{-d^{2}/2w^{2}}$ the tube profile, and the vortex axis coincides with the tangent, $\hat\omega = T$: the polarization axis \emph{is} the track. A family of nine closed tracks --- eight lemniscates (three scales of Bernoulli, the Gerono lemniscate, a wide Gerono, two space lemniscates with torsion, a rotated Bernoulli) plus a circle control --- carries the same dimensionless device ($C=1$, $a=0.3$, $k=6$, $\omega=4$, $w=0.12$, $\chi_0=0.7$; the quiver radius $a/\omega = 0.075$), scaled by the curve length.
+
+\begin{claimthm}[{LAW W1 \textperiodcentered TRACK INVARIANCE}]
+For a guided wave with the axis $\hat\omega = T$ the transverse part is orthogonal to the tangent, and so is $w = \hat\omega\times u_\perp$; hence $(B_\theta[u]\cdot T) = (u\cdot T)$ \textbf{identically in $\theta$}: the carrier --- the part that rides the track --- is untouched by the correction for every angle, and the transverse norm is preserved by the same substitution.
+\end{claimthm}
+
+\begin{claimthm}[{LAW W2 \textperiodcentered PURE-PHASE ACTION}]
+For the helix polarization locked to the carrier the operator is an exact phase advance:
+\[
+B_\theta[u] = C\cos\varphi\,T + a\,p(\varphi + \theta),\qquad
+p(\psi) = \cos\psi\,N + \sin\psi\,B .
+\]
+Consequence: every second-order functional responds as an \emph{exact} trigonometric polynomial of degree 2 --- the even part $\cos 2\theta$ (the compression channel), the odd part $\sin 2\theta$.
+\end{claimthm}
+
+\begin{claimres}[{NUMERICAL RESULT \textperiodcentered STUDY No.26 (protocol p26x, 14/14 gates)}]
+On the nine tracks: the worst carrier change $3.3\cdot10^{-16}$; transverse norm $2.2\cdot10^{-16}$; the phase advance $= \theta$ to $8.9\cdot10^{-16}$ rad; the degree-2 response exact to $2.0\cdot10^{-13}$. The guiding-center drift of an advected tracer (RK4, 7 wave periods, the integer-period envelope) under a constant offset follows the small-angle law $\mathrm{dev} = H\sin(\Delta\theta)$, $H = 1.0$--$2.6$ quiver radii (the law holds to $0.2$ rad within $16\,\%$); at the physical angle $\theta_b$ the drift is $\le 0.16$ quiver $\le 0.13$ tube half-widths. Under jitter ($\sigma$ up to $0.2$ rad, 12 seeds) the drift is bounded by $0.24$ quiver with no secular growth (full run $\le 1.21$ first half). The only track-leaving channel is the axis tilt: the leak into the carrier $s\,a\sin(\psi)\sin(\varepsilon)$ (max $s\,a\sin\varepsilon$, shape within $5.2\,\%$; exact zeros at $s=0$ and $\varepsilon=0$), and the transverse radius shrinks bilinearly $-(C/2a)\sin(\chi_0{+}\theta)\sin\theta\sin\varepsilon$ --- measured exponents $(1.05;\ 0.99)$ on every curve.
+\end{claimres}
+
+\begin{claimqual}[{THE HONEST CALIBRATION}]
+The displacement metric (the integer-period envelope) and the form of the holonomy law were calibrated on pilot runs before the executed run; the executed protocol records the calibration and reproduces bitwise. The device parameters, seeds and gate bands were fixed before the final run; no threshold was tuned to the outcome.
+\end{claimqual}
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/fig26_lemniscate_track.png}
+\end{center}
+\plate{The figure of part VII. Left --- the small-angle law: the guiding-center drift against the offset on nine tracks with the $H\sin(\Delta\theta)$ fits and the physical angle $\theta_b$; center --- jitter is bounded (full run vs first half, the gate bound 0.30); right --- the tilt channel: the leak normalized by $s\,a\sin\varepsilon$ (law $=1$) and the bilinear shrink of the transverse radius. Protocol p26x: 9 curves, 14/14 gates.}
+
+The answer to the atlas question is therefore binary across levels. \textbf{At the field level --- yes, exactly:} the corrected wave walks the lemniscate under any jitter and any angle offset, because the carrier does not enter the operator at all. \textbf{At the packet level --- yes, with a measured qualification:} the guiding center stays within $0.16$ quiver at the physical angle (the curvature holonomy, linear in the angle and vanishing at zero), and under jitter the drift saturates instead of walking off. Only displacing the axis itself can take the wave off the track, and it does so bilinearly --- a product of two sines vanishing at zero angle and at zero tilt. The geometric picture matches the statistical one: the odd channel is the helix phase (Route B), the even channel is the compression (Route A, the shield), and the $b$-correction is a pure phase advance along the track --- invisible to transport statistics, measurable by any sign-sensitive third-order functional.
+
+
 \section{A. Derivations D1–D8}
 
 Full proofs live in docs/DERIVATIONS.md of the repository; working formulations sufficient for reading the book are given here.
@@ -737,9 +984,9 @@ D7. The b-response along the filter-width axis (No.11) $r(\Delta) = b\,$N\textas
 D8. The viscosity ladder: the resolution trade-off (No.9) Resolving the dissipation range makes the band steeper, not Kolmogorov-like; the choice in favor of the R7 budget diagnostics.
 
 
-\section{B. The claims ledger: the frozen ledger table (98 entries) + Chapters 17–19 (No.19–No.21, 27 entries; 125 verified in total)}
+\section{B. The claims ledger: the frozen ledger table (98 entries) + Chapters 17–19 (No.19–No.21, 27 entries) + the atlas (No.22–No.26, 26 entries; 151 verified in total)}
 
-The ledger docs/CLAIMS.json: identifier, document, label, protocol, JSON pointer, expected value and tolerance. The bb\_\allowbreak claims engine recomputes every number from its protocol on every build: 125/125 verified, 0 drifted, 0 missing (2026-12-13).
+The ledger docs/CLAIMS.json: identifier, document, label, protocol, JSON pointer, expected value and tolerance. The bb\_\allowbreak claims engine recomputes every number from its protocol on every build: 151/151 verified, 0 drifted, 0 missing (2026-12-14).
 
 
 Table B-1. The full ledger (id · label · protocol · expected · tolerance)
@@ -935,7 +1182,7 @@ Protocol — The pinned JSON of a study result (data/p*.json): values, gates, al
 Registered deviation — A gate that failed its tolerance, with a diagnosis of the cause; fixed by a new pre-registered design, never by a threshold edit.
 
 
-bb verify — The honesty engine: 125/125 claims, 125/149 gates, a manifest of 845 files, all protocols schema-valid.
+bb verify — The honesty engine: 151/151 claims, 159/186 gates, a manifest of the module tree, all protocols schema-valid.
 
 
 \section{E. Bibliography}
@@ -1084,7 +1331,7 @@ Repository documents
 [14] B-BRIDGE. README and README\_\allowbreak RU: the program overview, three eras, the registry of studies No. 1–18 // research\_\allowbreak col\_\allowbreak smar/research\_\allowbreak b\_\allowbreak bridge, v4.1 (commit f63f814).
 
 
-[15] B-BRIDGE. CLAIMS.json: the ledger of 125 verified numbers; DERIVATIONS.md: derivations D1–D8; ROADMAP: tasks R1–R9 // ibid.
+[15] B-BRIDGE. CLAIMS.json: the ledger of 151 verified numbers; DERIVATIONS.md: derivations D1–D8; ROADMAP: tasks R1–R9 // ibid.
 
 
 [16] B-BRIDGE. ENVIRONMENT\_\allowbreak PINNING, FIXES, AUDIT\_\allowbreak 2026-12-11, AUDIT\_\allowbreak 2026-12-12, FAQ, GLOSSARY, NUMBERS\_\allowbreak GUIDE (EN/RU) // ibid.

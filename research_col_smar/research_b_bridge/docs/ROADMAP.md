@@ -108,13 +108,33 @@ ratio and C_K acquire honest ensemble errors at a fixed climate.
 `|dE/dt| ≤ 0.05·ε_visc` over the window; B2 Re_λ ∈ [150, 180] at 48³;
 B3 the 96³ W1–W5 block re-registered unchanged.
 
-## R8 — **[new]** the 30–50-stream campaign completion
+## R8 — **[re-written by the atlas, Research No. 25 (2026-12-14)]** the 30–50-stream campaign completion
 
 The №14 driver at `NEW_SEEDS` extended to seeds 424258+ (the №15 plan's
 k = 30/50 rows): the pooled N_G(0) half-width → 4.5·10⁻⁵ / 3.5·10⁻⁵, the
 backscatter census p̂ to its CP interval at the larger k, and the
 conditional r to its asymptotic width. Linear in compute; the machinery
 is complete and resumable.
+
+**The identifiability budget re-aims this item (chain B4, `p25x`).** The
+selection percentile inherits the sampling error of c* (1σ = 18.3 % at
+k = 9 forward streams), and SE ∝ k^(−1/2): a 30–50-stream campaign
+leaves 1σ(percentile) at 12–9 %. The honest targets are now: 5 %
+→ 121 forward streams (≈ 10 h), 3 % → 336 (≈ 28 h), 1.5 % → 1,343
+(≈ 112 h) on the same engine. R8 is therefore a compute-scale campaign,
+not a design task, and its goal statement is the identifiability table
+of №25 — not the bare stream count.
+
+## R9a — **[new, atlas v2]** the lemniscate track audit continuations
+
+Research No. 26 (`p26x`) registered the wave device on eight lemniscates
+(track invariance W1, pure-phase action W2, bilinear tilt law W3). The
+registered continuations: (a) the tilt channel on a **3-D** guided wave
+with torsion (the osculating plane rotates — does the b-rotation track
+the Frenet frame exactly?); (b) the even-channel functional sweep at
+2b/3b on the wave field (the zero-cost falsifier of chain A1's linearity
+law); (c) the wave-device image in the module's own functionals: the
+helix phase shift θ_b as the measured analogue of the coherence channel.
 
 ## R9 — **[new]** the external-reference anchor (JHTDB)
 

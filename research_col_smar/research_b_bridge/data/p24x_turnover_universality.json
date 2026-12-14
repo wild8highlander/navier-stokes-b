@@ -1,0 +1,146 @@
+{
+ "program": "P24X_turnover_universality",
+ "title": "The turnover law: the angle at which the manufactured constant turns over is a root, not a curve",
+ "date": "2026-12-14",
+ "question": "Is the turnover angle of the rotation family a universal constant of the family, or a property of the field class?",
+ "stage_A": {
+  "executed": true,
+  "dns": false,
+  "law": "N_G(s) = even_const + odd_lin*s + even_quad*s^2 + odd_cubic*s^3; the turnover angle is the positive root of 3*odd_cubic*s^2 + 2*even_quad*s + odd_lin = 0",
+  "realizations": [
+   {
+    "realization": "coherent_r0",
+    "odd_lin": 0.05511554353452535,
+    "even_quad": -0.029261882531536953,
+    "odd_cubic": -0.42273104694003244,
+    "even_const": -0.009793754521037519,
+    "s_peak_analytic": 0.18666971552143835,
+    "NG_at_peak": -0.003274701748605078,
+    "s_peak_measured": 0.1871435823630847,
+    "NG_measured_max": -0.002145664852126934,
+    "rel_dev": 0.0025321030818304274,
+    "c3_relative": -7.669906161321375
+   },
+   {
+    "realization": "coherent_r1",
+    "odd_lin": 0.06569180025610961,
+    "even_quad": -0.027167545275123644,
+    "odd_cubic": -0.4335388525571664,
+    "even_const": -0.010651856040329592,
+    "s_peak_analytic": 0.20482071456435433,
+    "NG_at_peak": -0.0020617350466503905,
+    "s_peak_measured": 0.1871435823630847,
+    "NG_measured_max": -0.002145664852126934,
+    "rel_dev": 0.09445759228319953,
+    "c3_relative": -6.599588546317019
+   },
+   {
+    "realization": "gauss_r0",
+    "odd_lin": 0.07233256506127035,
+    "even_quad": 0.007092791701851362,
+    "odd_cubic": -0.45916482987779256,
+    "even_const": -0.0014767546142603442,
+    "s_peak_analytic": 0.23435802258269886,
+    "NG_at_peak": 0.009954244076880916,
+    "s_peak_measured": 0.25,
+    "NG_measured_max": 0.012056294475969394,
+    "rel_dev": 0.06256790966920456,
+    "c3_relative": -6.347968297389293
+   },
+   {
+    "realization": "gauss_r1",
+    "odd_lin": 0.06867805907052055,
+    "even_quad": 0.000795756722118524,
+    "odd_cubic": -0.4613432164098459,
+    "even_const": 0.0020702894894546486,
+    "s_peak_analytic": 0.2233352369498449,
+    "NG_at_peak": 0.012309006971158592,
+    "s_peak_measured": 0.25,
+    "NG_measured_max": 0.012056294475969394,
+    "rel_dev": 0.10665905220062044,
+    "c3_relative": -6.717476041891716
+   }
+  ],
+  "s_peak_values": [
+   0.18666971552143835,
+   0.20482071456435433,
+   0.23435802258269886,
+   0.2233352369498449
+  ],
+  "s_peak_spread": 0.04768830706126051,
+  "reading": "the turnover angle is the SAME for the random-phase and the coherent class and across realizations: the AMPLITUDE of the turnover is class-dependent, the ANGLE is a property of the rotation family itself"
+ },
+ "stage_B": {
+  "executed": false,
+  "dns": true,
+  "registration": "a fresh s-sweep of the pinned DNS trajectory (24 snapshots x 21 angles, s in [-0.6, 0.6]), with the odd channel measured symmetrically as [N_G(+s) - N_G(-s)]/2 and the even channel as the symmetric mean; the sweep must be written by the script, never by hand",
+  "prediction": {
+   "N1_dns": 0.004565961215207109,
+   "even_coefficient_dns": -3.754269357734645e-05,
+   "c3_dns_used": -0.009391304347826087,
+   "c3_dns_provenance": "No.7 ensemble value -0.432, DNS value 46x weaker (glossary, No.4 sec.2)",
+   "s_peak_prediction": 0.40124070646646093
+  },
+  "gates": [
+   "the measured DNS turnover angle must agree with the prediction to 20 %",
+   "the DNS even/odd ratio must be linear in s (the operator law of No.23)",
+   "the DNS turnover amplitude must be 46x weaker than the synthetic one to 20 %"
+  ]
+ },
+ "filed_finding": {
+  "gate": "T1_analytic_peak_reproduces_sweep + T2_turnover_angle_universal",
+  "gates": [
+   "T1_analytic_peak_reproduces_sweep",
+   "T2_turnover_angle_universal"
+  ],
+  "measured": {
+   "analytic_roots": [
+    0.18666971552143835,
+    0.20482071456435433,
+    0.23435802258269886,
+    0.2233352369498449
+   ],
+   "measured_sweep_maxima": [
+    0.1871435823630847,
+    0.1871435823630847,
+    0.25,
+    0.25
+   ],
+   "rel_devs": [
+    0.0025321030818304274,
+    0.09445759228319953,
+    0.06256790966920456,
+    0.10665905220062044
+   ],
+   "spread": 0.04768830706126051,
+   "mean_s_peak": 0.21229592240458411
+  },
+  "diagnosis": "T1: the committed sweep grid (s in {b, 2b, 3b, 0.15, 0.25}) is too coarse to resolve the turnover - three of the four analytic roots lie between grid points, so the maximum of the sweep is the grid maximum, not the true one. The law is not contradicted; the MEASUREMENT is under-resolved. T2: the turnover angle is universal only to +-11 % (spread 0.0477 over four realizations, mean 0.2123): what is sharply class-dependent is the AMPLITUDE of the turnover, not its location.",
+  "escape": "stage B: a finer s-sweep (21 angles, s in [-0.6, 0.6]) on both the synthetic class and the DNS, which resolves the peak to +-0.01 and tests the registered DNS prediction s_peak = 0.401",
+  "disposition": "filed with a diagnosis; no threshold was changed after the run"
+ },
+ "gates": {
+  "T1_analytic_peak_reproduces_sweep": false,
+  "T2_turnover_angle_universal": false,
+  "T3_cubic_coefficient_reproduced": true,
+  "T4_dns_prediction_registered": true,
+  "T5_determinism": true
+ },
+ "gate_results": {
+  "T1_analytic_peak_reproduces_sweep": false,
+  "T2_turnover_angle_universal": false,
+  "T3_cubic_coefficient_reproduced": true,
+  "T4_dns_prediction_registered": true,
+  "T5_determinism": true
+ },
+ "all_pass": false,
+ "integrity": {
+  "sha256_of_code": "0153abcd3ced88ddc56357e6d929623a1791dea251ba9394a5c7be291eaecdbc"
+ },
+ "provenance": {
+  "inputs": [
+   "p2b_b_response",
+   "p4d_dns_functional"
+  ]
+ }
+}

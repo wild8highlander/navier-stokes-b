@@ -2,6 +2,7 @@
 #
 #   make            verify + export + manifest (the fast path)
 #   make studies    re-run the study scripts (minutes to hours; DNS)
+#   make studies-atlas  the Era IV audits (No.22-26 + atlas_check; seconds)
 #   make figures    regenerate the figures from the pinned protocols
 #   make serve      local preview of the web front-end
 #   make package    build research_b_bridge_v3.zip
@@ -13,7 +14,7 @@ DATA    := data
 WEB     := web
 ROOT    := .
 
-.PHONY: all verify studies studies-fast studies-v4-dns studies-r7 test export figures manifest selftest serve package check-duplicates clean help
+.PHONY: all verify studies studies-fast studies-v4-dns studies-r7 studies-atlas test export figures manifest selftest serve package check-duplicates clean help
 
 help:
 	@sed -n '2,9p' Makefile
@@ -49,6 +50,16 @@ studies-r7:
 	@cd $(CODE) && $(PY) 19_forced_stationary.py && cp p19s_forced_stationary.json ../$(DATA)/
 	@cd $(CODE) && $(PY) 20_forced_stationary_stage2.py && cp p20t_forced_stationary_stage2.json ../$(DATA)/
 	@cd $(CODE) && $(PY) 21_natural_forcing.py && cp p21u_natural_forcing.json ../$(DATA)/
+
+# Era IV: the atlas audits (pure functions of the pinned protocols;
+# seconds, no DNS) + the wave-device lemniscate audit + the machine check
+studies-atlas:
+	@cd $(CODE) && $(PY) 22_inferential_reaudit.py && cp p22x_inferential_reaudit.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 23_even_channel_decomposition.py && cp p23x_even_channel.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 24_turnover_universality.py && cp p24x_turnover_universality.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 25_identifiability_budget.py && cp p25x_identifiability_budget.json ../$(DATA)/
+	@cd $(CODE) && $(PY) 26_lemniscate_track.py && cp p26x_lemniscate_track.json ../$(DATA)/
+	@cd $(CODE) && BB_ROOT=.. $(PY) atlas_check.py
 
 # the pytest suite (fast, no DNS)
 test:

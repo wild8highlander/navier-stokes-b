@@ -1,0 +1,141 @@
+{
+ "program": "P23X_even_channel",
+ "title": "The even channel, quantified: the b^2-shield of Route A as a number, not a bound",
+ "date": "2026-12-14",
+ "question": "How large is the even (quadratic) channel of the rotation at the physical angle, and what does it shield?",
+ "operator_law": "B_theta[u] = u + s*w - (1-cos theta)*u_perp with 1-cos theta = s^2/2 + O(s^4): the even channel of every statistic is (1-cos theta) times one universal functional, hence even(s)/odd(s) is LINEAR in s",
+ "dns": {
+  "n_snapshots": 24,
+  "N1_mean": 0.004565961215207109,
+  "N2_mean": 0.0005953986588855621,
+  "N3_mean": 0.00026015663586543463,
+  "even_coefficient_mean": -3.754269357734645e-05,
+  "even_coefficient_std": 5.677252719735799e-06,
+  "even_over_odd_at_theta_b": {
+   "mean": -0.0005151359700923697,
+   "median": -0.0005110257942529165,
+   "min": -0.0006770386388460353,
+   "max": -0.00035264519185830416
+  },
+  "even_over_NG0_at_theta_b": {
+   "mean": -0.0005671040466793885,
+   "median": -0.0005694701321802982
+  },
+  "shield_even_quadratic": {
+   "mean": 0.0012307971778037204,
+   "median": 0.0012290793558004057,
+   "min": 0.0012143270780794809,
+   "max": 0.0012492488994590859
+  },
+  "shield_odd_linear": {
+   "mean": 0.0002145701838484822,
+   "median": 0.00021385088940235588
+  },
+  "shield_even_over_shield_odd": 5.736105341983779,
+  "measured_odd_shield_bound_No4_TD3": 6.910098083482892e-05,
+  "linearity_prediction_even_over_odd": {
+   "1x": -0.0005129167650558984,
+   "2x": -0.0010258335301117968,
+   "3x": -0.0015387502951676947,
+   "4x": -0.0020516670602235935,
+   "0.5x": -0.0002564583825279492
+  },
+  "k_eta_note": "kappa_S plateau on the DNS: [1.1385, 1.1467]; Gaussian benchmark 1.1418394"
+ },
+ "synthetic": {
+  "gauss": [
+   {
+    "N1": 0.07232249239846035,
+    "N2": -0.004756493900370673,
+    "N3": 0.006969315564561283,
+    "even_coef": 0.00934756251474662,
+    "even_coeff_pred": 0.00934756251474662,
+    "L1": -0.00038356464321020285,
+    "L2": -0.5041928974004128,
+    "kappa0": 1.1335192566358374,
+    "even_over_odd_theta_b": 0.008062666156168996,
+    "shield_even_theta_b": 0.001730912797062279,
+    "shield_odd_theta_b": 2.1108790455904563e-05
+   },
+   {
+    "N1": 0.06866817833536659,
+    "N2": 0.004674150175743947,
+    "N3": 0.004830467188882217,
+    "even_coef": 0.0024933921010102432,
+    "even_coeff_pred": 0.0024933921010102432,
+    "L1": 0.008682264684198462,
+    "L2": -0.5382874452332782,
+    "kappa0": 1.1383901291001088,
+    "even_over_odd_theta_b": 0.002265107076429452,
+    "shield_even_theta_b": 0.001840053697851389,
+    "shield_odd_theta_b": 0.0004757683897903015
+   }
+  ],
+  "coherent": [
+   {
+    "N1": 0.05510889677894252,
+    "N2": -0.024314194932387463,
+    "N3": -0.06056077809853269,
+    "even_coef": -0.04840368063233896,
+    "even_coeff_pred": -0.04840368063233896,
+    "L1": 0.015068571723376972,
+    "L2": 0.36711758176815895,
+    "kappa0": 1.1894274599099344,
+    "even_over_odd_theta_b": -0.05479114216004329,
+    "shield_even_theta_b": 0.0012010873448485334,
+    "shield_odd_theta_b": 0.0007902924133547362
+   },
+   {
+    "N1": 0.06568508806275146,
+    "N2": -0.031357934163702854,
+    "N3": -0.06448696605989711,
+    "even_coef": -0.04880799897804568,
+    "even_coeff_pred": -0.04880799897804568,
+    "L1": -0.005902369378464556,
+    "L2": 0.28366881809991884,
+    "kappa0": 1.176874588824068,
+    "even_over_odd_theta_b": -0.04635300566240691,
+    "shield_even_theta_b": 0.0009379696398543079,
+    "shield_odd_theta_b": 0.00031285988623470256
+   }
+  ]
+ },
+ "filed_finding": {
+  "gate": "X5_synthetic_class_same_sign",
+  "measured": {
+   "dns_even_over_odd_theta_b": -0.0005151359700923697,
+   "synthetic_gauss_even_over_odd_theta_b": 0.005163886616299224,
+   "synthetic_coherent_even_over_odd_theta_b": -0.050572073911225104
+  },
+  "summary": "the even channel does not have a universal SIGN: on the random-phase synthetic class it REINFORCES the odd channel at theta_b, on the real cascade it OPPOSES it",
+  "diagnosis": "E = N3 - N2/2 is positive on the Gaussian class (N2 < 0 there) and negative on the DNS (N2 > 0): the sign of E is a structural signature of the field class, not a nuisance. Consequence: E (three functionals of one snapshot) is a cheap CLASSIFIER of random-phase vs real-cascade states - and the b^2 term is diagnostic rather than merely small.",
+  "consequence": "new prediction (No.24 stage B / a fresh random-phase realization): E > 0 on random-phase fields, E < 0 on the cascade; the magnitude on the DNS is 3.8e-5 against 9.3e-3 on the synthetic class - two orders of magnitude apart",
+  "disposition": "filed with a diagnosis; no threshold was touched"
+ },
+ "gates": {
+  "X1_coefficients_reproduce": true,
+  "X2_even_channel_suppressed_at_theta_b": true,
+  "X3_shield_is_quadratic_dominated": true,
+  "X4_linearity_law_stated": true,
+  "X5_synthetic_class_same_sign": false,
+  "X6_determinism": true
+ },
+ "gate_results": {
+  "X1_coefficients_reproduce": true,
+  "X2_even_channel_suppressed_at_theta_b": true,
+  "X3_shield_is_quadratic_dominated": true,
+  "X4_linearity_law_stated": true,
+  "X5_synthetic_class_same_sign": false,
+  "X6_determinism": true
+ },
+ "all_pass": false,
+ "integrity": {
+  "sha256_of_code": "af06025b97f37d4b114d3ec8656b99522f390e1cc927c617a53d0bad95c48696"
+ },
+ "provenance": {
+  "inputs": [
+   "p4d_dns_functional",
+   "p2b_b_response"
+  ]
+ }
+}

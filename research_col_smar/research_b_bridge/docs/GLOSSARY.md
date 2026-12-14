@@ -151,12 +151,18 @@ coherence-side quantity, 0.056 for ε (No. 10).
 pooled mean ± `t(0.975, k−1)·SE` with the two-stage standard error and
 `k−1` degrees of freedom (3 for the committed four-stream ensemble).
 Conservative by construction, unlike the cluster bootstrap at k = 4.
+**(Revised by No. 22, see D6R: the recorded two-stage SEs of the pooled
+stages were √k- and √(24/16)-too-large; against the corrected SE the
+bootstrap is consistent, and the k = 4 interval closes.)**
 
 **Cluster (hierarchical) bootstrap** — resample the `k` forcing streams
 with replacement, then the snapshots inside each drawn stream. Correct in
 the limit `k → ∞`; at k = 4 it underestimates the error by a factor
 ≈ 1/√(k−1)/k — measured 0.43 relative to the two-stage estimator
-(No. 10, gate E1b).
+(No. 10, gate E1b). **(Revised by No. 22: the 0.43 was the ratio to the
+wrongly scaled recorded SE; against the corrected grand-mean SE the
+measured factor is 0.86289 = the finite-cluster factor √((k−1)/k) within
+0.4 % — the bootstrap is correct in leading order.)**
 
 **Leave-one-stream-out (LOO) jackknife** — recompute the pooled estimate
 with each stream removed in turn: the cheapest honest test of whether a
@@ -188,6 +194,71 @@ Kolmogorov-constant fit. At 48³ it is dissipation-dominated at every
 rung of the ladder (slope −3.34 → −9.73, always steeper than −5/3), so
 the `C_K` of the fit is a diagnostic of the band, not a measurement of
 the constant (No. 9, §3).
+
+## The atlas vocabulary (No. 22–No. 26)
+
+**`E = N3 − N2/2`** — the full quadratic (even) coefficient of the N_G
+response: the compression channel's fingerprint. Its **sign**
+classifies the field: random-phase (gaussian) classes have E > 0, the
+real cascade has E < 0 (No. 23, gate X5 filed with this diagnosis) —
+three functionals of one snapshot (N1, N2, N3) are a field classifier.
+
+**`even(s)/odd(s)`** — the ratio of the even channel to the odd channel
+of a response; by the operator decomposition law it is **linear in s**:
+`even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS
+ensemble: −5.151360·10⁻⁴.
+
+**Route-A shield** — the suppression of the Lilly-flux response under
+the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic
+part `s²·|L2|/κ_S`; on the pinned DNS the quadratic dominates 5.74:1
+(shield = 1.230797·10⁻³, No. 23).
+
+**SE conventions** — the three standard-error conventions the campaign
+stages used before the re-audit: the one-stream SE (No. 10), the
+grand-mean SE with n = number of audited quantities (Nos. 12, 14), and
+the correct grand-mean SE `sqrt((s²_between/24 + s²_within/24)/k)` (the
+№15 plan formula; No. 22). All corrections were conservative — the
+pinned closures survive and strengthen.
+
+**Finite-cluster factor** — `√((k−1)/k)`: the exact factor by which the
+cluster-bootstrap variance of a mean of k cluster means falls short of
+the grand-mean variance. Measured 0.86289 / 0.94938 / 0.97121 against
+theory 0.86603 / 0.94868 / 0.96825 at k = 4/10/16 (No. 22) — the
+bootstrap is correct in leading order.
+
+**`percentile`** — the selection percentile of the control-constant
+study: the share of c ∈ [0, 3b] no worse than b under
+`|c/c* − 1| ≤ |b/c* − 1|`; exact closed form
+`2·(b − c*)/(3·b)` = 0.148008 (No. 25). Its honest 1σ inherits the
+sampling error of c* and equals 0.1832 — the Monte-Carlo band ±0.0050
+measured the estimator, not the datum.
+
+**`s*` (the turnover angle)** — where the injected constant
+`C_s^B(s)` turns over: the positive root of
+`3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class:
+0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.4012
+(No. 24, stage B pending).
+
+**`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau:
+0.30 %. The Route-A shield (1.23·10⁻³) is 2.4× smaller — even exact
+knowledge of b would move C_s less than the field's own intermittency.
+
+**The wave device** — the guided-wave realization of the operator used
+by the lemniscate track audit (No. 26): carrier `C·cos φ·T` along the
+track tangent + transverse circular polarization `a·p(φ + χ₀)` in the
+normal/binormal cross-section of a tube around the curve. The operator
+acts as a **pure phase advance** of the helix: `B_θ[u] = C·cos φ·T +
+a·p(φ + θ + χ₀)` — track, amplitude and speed invariant in θ (laws
+W1–W2, `p26x`).
+
+**Axis-tilt channel** — the only way the correction leaves the track:
+with the axis tilted by ε off the tangent, the cross-track drift is
+bilinear `∝ sin θ·sin ε`, vanishing at s = 0 and at ε = 0 (law W3).
+
+**`s²_mean` / `σ²_within`** — the variance components of the nested
+ANOVA as used by the corrected grand-mean estimator: the sample
+variance of the k stream means, and the within-stream snapshot variance
+(No. 22; the `η²` entry above is their ANOVA share).
 
 ## The studies (one line each)
 

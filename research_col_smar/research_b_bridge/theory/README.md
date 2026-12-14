@@ -4,11 +4,11 @@
 
 **Russian version:** [README.ru.md](README.ru.md)
 
-### **One document per study: 21 in English + 15 in Russian — the math behind every gate**
+### **One document per study: 26 in English + 19 in Russian — the math behind every gate**
 
 [⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [the Russian set →] · [code →]
 
-[![Docs](https://img.shields.io/badge/documents-21_EN_·_15_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
+[![Docs](https://img.shields.io/badge/documents-26_EN_·_19_RU-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![Lines](https://img.shields.io/badge/size-3,492_lines_(EN)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-shelf)
 [![KaTeX](https://img.shields.io/badge/web-view_in_the_lab-B24BF3?style=flat-square&labelColor=0B0F1A)](../web/)
 
@@ -41,8 +41,13 @@
 | 19 | [`19_forced_stationary.md`](19_forced_stationary.md) | №19 | the forced-stationary protocol (R7 stage 1) |
 | 20 | [`20_forced_stationary_stage2.md`](20_forced_stationary_stage2.md) | №20 | the Re-targeted calibration (R7 stage 2): the measured map, the filed band verdict |
 | 21 | [`21_natural_forcing.md`](21_natural_forcing.md) | №21 | the natural-forcing response: the sun, the moon, the wind and the water cycle against the headline claims |
+| 22 | [`22_inferential_reaudit.md`](22_inferential_reaudit.md) | №22 | the inferential re-audit: three SE conventions identified bitwise, the corrected closures, the bootstrap vindicated |
+| 23 | [`23_even_channel_decomposition.md`](23_even_channel_decomposition.md) | №23 | the even channel: the Route-A shield as a number, the sign classifier |
+| 24 | [`24_turnover_universality.md`](24_turnover_universality.md) | №24 | the turnover angle as a quadratic root + the registered DNS prediction |
+| 25 | [`25_identifiability_budget.md`](25_identifiability_budget.md) | №25 | the percentile closed form, the honest inherited sigma, the stream budget |
+| 26 | [`26_lemniscate_track.md`](26_lemniscate_track.md) | №26 | the wave device: does the b-correction walk the lemniscates exactly? (14/14 gates) |
 
-The Russian set lives in [`ru/`] (studies 01–12 and 19–21; 13–18 are
+The Russian set lives in [`ru/`] (studies 01–12, 19–26; 13–18 are
 currently EN-only — the module README notes this asymmetry).
 
 ## 🔗 How the shelf connects

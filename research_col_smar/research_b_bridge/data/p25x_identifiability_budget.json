@@ -1,0 +1,194 @@
+{
+ "program": "P25X_identifiability_budget",
+ "title": "The identifiability budget: the selection percentile in closed form, and what it takes to sharpen it",
+ "date": "2026-12-14",
+ "question": "What does the 14.6 % selection percentile actually measure, and how many streams does it take to sharpen it?",
+ "closed_form": {
+  "statement": "percentile = 2 (b - c*) / (3 b)",
+  "derivation": "the admissible controls are {c in [0,3b] : |c/c* - 1| <= |b/c* - 1|}; the upper end is exactly b, the lower end is (2 - b/c*) c*, so the measure is (2b - 2c*)/(3b)",
+  "b": 0.06238119412102824,
+  "c_star": 0.04853182843549414,
+  "r_b": 1.2853666579643073,
+  "percentile_exact": 0.14800791467873467,
+  "percentile_closed_form": 0.14800791467873467,
+  "percentile_monte_carlo_recomputed": 0.1456,
+  "percentile_protocol": 0.1456,
+  "protocol_monte_carlo_half_width_2sd": 0.004987998396150504,
+  "admissible_c_interval": [
+   0.03468246274996004,
+   0.06238119412102824
+  ]
+ },
+ "inherited_uncertainty": {
+  "statement": "the percentile inherits the SAMPLING error of c*, not the Monte-Carlo error of the draw",
+  "conditional_r_interval_k10": [
+   0.7191067266352775,
+   2.813222061785911
+  ],
+  "se_r": 0.4540571508917152,
+  "se_c_star": 0.017143920460707885,
+  "se_of_percentile": 0.18321676056672126,
+  "percentile_interval_from_conditional_interval": [
+   -0.26040944314254133,
+   0.42969046925854304
+  ],
+  "reading": "the 95 % band of the percentile spans a range that contains 0 (b maximally special) and a value above 0.4 (b unremarkable): the data do not yet distinguish the pinned geometric constant from the best-fitting one",
+  "percentile_of_monte_carlo_only_error": 0.004987998396150504
+ },
+ "identifiability_budget": {
+  "se_pct_0_05": {
+   "target_se_of_percentile": 0.05,
+   "se_r_target": 0.12391255840547492,
+   "forward_streams_needed": 120.84617286922774,
+   "total_snapshots_needed": 2900.3081488614657,
+   "hours_at_measured_cost": {
+    "streams_per_30min": 6.0,
+    "hours": 10.070514405768979
+   }
+  },
+  "se_pct_0_03": {
+   "target_se_of_percentile": 0.03,
+   "se_r_target": 0.07434753504328497,
+   "forward_streams_needed": 335.68381352563256,
+   "total_snapshots_needed": 8056.411524615181,
+   "hours_at_measured_cost": {
+    "streams_per_30min": 6.0,
+    "hours": 27.973651127136048
+   }
+  },
+  "se_pct_0_015": {
+   "target_se_of_percentile": 0.015,
+   "se_r_target": 0.03717376752164248,
+   "forward_streams_needed": 1342.7352541025302,
+   "total_snapshots_needed": 32225.646098460726,
+   "hours_at_measured_cost": {
+    "streams_per_30min": 6.0,
+    "hours": 111.89460450854419
+   }
+  },
+  "se_pct_0_005": {
+   "target_se_of_percentile": 0.005,
+   "se_r_target": 0.012391255840547493,
+   "forward_streams_needed": 12084.617286922774,
+   "total_snapshots_needed": 290030.8148861466,
+   "hours_at_measured_cost": {
+    "streams_per_30min": 6.0,
+    "hours": 1007.0514405768978
+   }
+  }
+ },
+ "campaign_accounting": {
+  "plan": {
+   "k16": {
+    "projected_halfwidth_NG0": 6.4796189136309e-05,
+    "closure_threshold": 6.4796189136309e-05,
+    "expected_backscatter_draws": 1.6
+   },
+   "k30": {
+    "projected_halfwidth_NG0": 4.540627238855328e-05,
+    "closure_threshold": 4.540627238855328e-05,
+    "expected_backscatter_draws": 3.0
+   },
+   "k50": {
+    "projected_halfwidth_NG0": 3.45584032031297e-05,
+    "closure_threshold": 3.45584032031297e-05,
+    "expected_backscatter_draws": 5.0
+   }
+  },
+  "achieved": {
+   "k10": {
+    "halfwidth_measured": 0.0001065375738950449,
+    "halfwidth_planned": 6.4796189136309e-05,
+    "ratio_measured_over_planned": 1.6441950570723585
+   },
+   "k16": {
+    "halfwidth_measured": 8.41381953196953e-05,
+    "halfwidth_planned": 6.4796189136309e-05,
+    "ratio_measured_over_planned": 1.298505304728606
+   }
+  },
+  "corrected_stages": {
+   "k4": {
+    "k": 4,
+    "n": 24,
+    "se_correct": 5.719222645725178e-05,
+    "t_crit": 3.182446305283701,
+    "point": 0.0001840656697244909,
+    "halfwidth_correct": 0.00018201118977982967,
+    "halfwidth_recorded": 0.00036394925736928004,
+    "ratio_recorded_over_correct": 1.9995982544234323,
+    "t_stat_correct": 3.2183686687223205,
+    "t_stat_recorded": 1.6095076406487017,
+    "ci_correct": [
+     2.0544799446612207e-06,
+     0.0003660768595043206
+    ],
+    "excludes_zero_correct": true
+   },
+   "k10": {
+    "k": 10,
+    "n": 24,
+    "se_correct": 3.845336931322614e-05,
+    "t_crit": 2.2621571627981485,
+    "point": 0.00018643000956429132,
+    "halfwidth_correct": 8.698756482563703e-05,
+    "halfwidth_recorded": 0.00010653757389504489,
+    "ratio_recorded_over_correct": 1.2247448713915892,
+    "t_stat_correct": 4.848209998081188,
+    "t_stat_recorded": 3.9585468870529072,
+    "ci_correct": [
+     9.94424447386543e-05,
+     0.00027341757438992834
+    ],
+    "excludes_zero_correct": true
+   },
+   "k16": {
+    "k": 16,
+    "n": 24,
+    "se_correct": 3.22309054638769e-05,
+    "t_crit": 2.1314495455595877,
+    "point": 0.0002233469085821386,
+    "halfwidth_correct": 6.869854880395444e-05,
+    "halfwidth_recorded": 8.413819531969531e-05,
+    "ratio_recorded_over_correct": 1.224744871391589,
+    "t_stat_correct": 6.929588398701886,
+    "t_stat_recorded": 5.657985234776526,
+    "ci_correct": [
+     0.00015464835977818415,
+     0.00029204545738609303
+    ],
+    "excludes_zero_correct": true
+   }
+  },
+  "reading": "the plan of No.15 used the CORRECT grand-mean formula; the intervals actually recorded are 22.5 % wider because the pooled stages divide by the number of audited quantities instead of the number of snapshots - the campaign over-delivered, and the plan itself needs no revision"
+ },
+ "gates": {
+  "Y1_closed_form_reproduces_MonteCarlo": true,
+  "Y2_closed_form_agrees_with_protocol_within_its_own_2sd": true,
+  "Y3_uncertainty_inherited_not_MonteCarlo": true,
+  "Y4_budget_computed": true,
+  "Y5_campaign_accounting": true,
+  "Y6_determinism": true
+ },
+ "gate_results": {
+  "Y1_closed_form_reproduces_MonteCarlo": true,
+  "Y2_closed_form_agrees_with_protocol_within_its_own_2sd": true,
+  "Y3_uncertainty_inherited_not_MonteCarlo": true,
+  "Y4_budget_computed": true,
+  "Y5_campaign_accounting": true,
+  "Y6_determinism": true
+ },
+ "all_pass": true,
+ "integrity": {
+  "sha256_of_code": "b569e0337825289f1d33c448155acbd1e4aa460e62dfe5432bf222d546e7d2fb"
+ },
+ "provenance": {
+  "inputs": [
+   "p18r_control_b",
+   "p15o_state_conditional_r",
+   "p10j_error_budget",
+   "p12l_stream_extension",
+   "p14n_stream_campaign"
+  ]
+ }
+}

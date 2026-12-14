@@ -5,10 +5,10 @@ window.__BB_BUNDLE__ = {
   "title": "B-Bridge - the phase-coherence program",
   "subtitle": "b -> phase coherence -> transport statistics -> (C_K, C_s)",
   "generated_by": "engine/bb_export.py",
-  "n_studies": 21,
-  "n_gates": 149,
-  "n_gates_pass": 125,
-  "n_studies_pass": 15
+  "n_studies": 26,
+  "n_gates": 186,
+  "n_gates_pass": 159,
+  "n_studies_pass": 18
  },
  "constants": {
   "b": 0.06238119412102824,
@@ -8886,11 +8886,367 @@ window.__BB_BUNDLE__ = {
    "series": {},
    "constants": {},
    "provenance": {}
+  },
+  {
+   "no": 22,
+   "key": "p22x_inferential_reaudit",
+   "program": "P22X_inferential_reaudit",
+   "title_en": "The inferential re-audit: which standard error each pooled interval uses, and the corrected one",
+   "title_ru": "Ревизия выводов: три конвенции стандартной ошибки",
+   "question_en": "Which standard error does each pooled interval actually use, and what is the corrected one?",
+   "question_ru": "Какую стандартную ошибку каждый объединённый интервал использует на самом деле?",
+   "headline_ru": "Конвенции SE идентифицированы ПОБИТОВО: №10 использовал SE одного потока (фактор 1.99960), №12/№14 делили на 16 величин вместо 24 снимков (1.224745); при верной SE интервал k = 4 ИСКЛЮЧАЕТ НОЛЬ (t = 3.2184 > 3.1824), при k = 10/16 сужается (t = 4.85/6.93); кластерный бутстреп корректен в главном порядке (0.86289/0.94938/0.97121 против 0.866/0.949/0.968 в пределах 0.4 %); все закрытия модуля сохраняются и усиливаются (all_pass = true)",
+   "date": "2026-12-14",
+   "script": "code/22_inferential_reaudit.py",
+   "figure": null,
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "I1_convention_identified",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "I2_correct_matches_module_plan",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "I3_bootstrap_matches_theory",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "I4_finite_cluster_factor",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "I5_corrected_closure_recorded",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "I6_determinism",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {
+    "inputs": [
+     "p8h_multistream",
+     "p10j_error_budget",
+     "p12l_stream_extension",
+     "p14n_stream_campaign",
+     "p15o_state_conditional_r"
+    ]
+   }
+  },
+  {
+   "no": 23,
+   "key": "p23x_even_channel",
+   "program": "P23X_even_channel",
+   "title_en": "The even channel, quantified: the b^2-shield of Route A as a number, not a bound",
+   "title_ru": "Разложение чётного канала",
+   "question_en": "What is the Route-A shield as a number, and what does the sign of the even channel mean?",
+   "question_ru": "Каков щит маршрута A числом и что значит знак чётного канала?",
+   "headline_ru": "even/odd при theta_b = -5.151360e-04 (канал маршрута B чисто нечётный до 5 знаков); щит маршрута A: квадратичная часть 1.230797e-03 против линейной 2.145702e-04 (отношение 5.74 - доминирует компрессия, цепь A3); закон линейности: -1.026e-03 при 2b, -1.539e-03 при 3b; ПОДШИТО: X5 - знак E = N3 - N2/2 классифицирует поле (гаусс +8.06e-03 против DNS -5.15e-04, знаки противоположны)",
+   "date": "2026-12-14",
+   "script": "code/23_even_channel_decomposition.py",
+   "figure": null,
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "X1_coefficients_reproduce",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "X2_even_channel_suppressed_at_theta_b",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "X3_shield_is_quadratic_dominated",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "X4_linearity_law_stated",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "X5_synthetic_class_same_sign",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "X6_determinism",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {
+    "inputs": [
+     "p4d_dns_functional",
+     "p2b_b_response"
+    ]
+   }
+  },
+  {
+   "no": 24,
+   "key": "p24x_turnover_universality",
+   "program": "P24X_turnover_universality",
+   "title_en": "The turnover law: the angle at which the manufactured constant turns over is a root, not a curve",
+   "title_ru": "Универсальность переворота",
+   "question_en": "Is the turnover angle the root of a quadratic equation, and is it universal?",
+   "question_ru": "Угол переворота - корень квадратного уравнения?",
+   "headline_ru": "Стадия A исполнена: аналитические корни 0.18667 / 0.20482 / 0.23436 / 0.22334 (среднее 0.2123, разброс 0.0477); зарегистрированное предсказание для DNS s* = 0.4012 ждёт свип стадии B; ПОДШИТО: T1 (закреплённая сетка свипа слишком груба) и T2 (class-dependent - амплитуда, а не положение)",
+   "date": "2026-12-14",
+   "script": "code/24_turnover_universality.py",
+   "figure": null,
+   "all_pass": false,
+   "gates": [
+    {
+     "name": "T1_analytic_peak_reproduces_sweep",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "T2_turnover_angle_universal",
+     "threshold": null,
+     "pass": false,
+     "measured": null
+    },
+    {
+     "name": "T3_cubic_coefficient_reproduced",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "T4_dns_prediction_registered",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "T5_determinism",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {
+    "inputs": [
+     "p2b_b_response",
+     "p4d_dns_functional"
+    ]
+   }
+  },
+  {
+   "no": 25,
+   "key": "p25x_identifiability_budget",
+   "program": "P25X_identifiability_budget",
+   "title_en": "The identifiability budget: the selection percentile in closed form, and what it takes to sharpen it",
+   "title_ru": "Бюджет идентифицируемости",
+   "question_en": "What does the selection percentile actually measure, and how many streams does an honest precision cost?",
+   "question_ru": "Что именно измеряет перцентиль отбора и сколько потоков нужно на честную точность?",
+   "headline_ru": "У перцентиля точная замкнутая форма 2(b - c*)/(3b) = 0.148008 (воспроизводит Монте-Карло 0.1456 внутри его собственной полосы 2 сигм); честная 1 сигма наследует выборочную ошибку c*: 0.1832 - в 37 раз шире монте-карловской; полоса 95 % [-0.2604; +0.4297] содержит и 'b максимально специфичен', и 'b ничем не примечателен'; бюджет: 5 % -> 121 поток (10 ч), 3 % -> 336 (28 ч), 1.5 % -> 1343 (112 ч) (all_pass = true)",
+   "date": "2026-12-14",
+   "script": "code/25_identifiability_budget.py",
+   "figure": null,
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "Y1_closed_form_reproduces_MonteCarlo",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "Y2_closed_form_agrees_with_protocol_within_its_own_2sd",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "Y3_uncertainty_inherited_not_MonteCarlo",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "Y4_budget_computed",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "Y5_campaign_accounting",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "Y6_determinism",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {
+    "inputs": [
+     "p18r_control_b",
+     "p15o_state_conditional_r",
+     "p10j_error_budget",
+     "p12l_stream_extension",
+     "p14n_stream_campaign"
+    ]
+   }
+  },
+  {
+   "no": 26,
+   "key": "p26x_lemniscate_track",
+   "program": "P26X_lemniscate_track_audit",
+   "title_en": "The lemniscate track audit: does the b-correction walk the lemniscates exactly under angle jitter and offset?",
+   "title_ru": "Лемнискатный аудит трека (устройство волны)",
+   "question_en": "Does the b-correction walk the lemniscates exactly under angle jitter and offset?",
+   "question_ru": "Ходит ли поправка b строго по лемнискатам при дрожании и смещении угла?",
+   "headline_ru": "Устройство волны (несущая + спираль на трубе вокруг 8 лемнискат + контрольной окружности): исправленная волна едет по треку ТОЧНО - изменение несущей 3.3e-16, сдвиг фазы = theta с точностью 8.9e-16 рад - при любом дрожании и смещении угла (W1/W2); голономный дрейф частицы = H*sin(dtheta) (H = 1.0-2.6 дрожания), при theta_b <= 0.16 дрожания = 0.13 полуширины трубы; дрожание ограничено 0.24 дрожания без секулярного расползания; единственный канал схода с трека - наклон оси, билинейный sin(theta)*sin(eps): утечка = s*a*sin(eps) в пределах 5.2 %, поперечный радиус сжимается с показателями (1.05, 0.99) на каждой кривой; отклик степени 2 точен до 2.0e-13 (all_pass = true, 14/14 ворот, побитовая воспроизводимость)",
+   "date": "2026-12-14",
+   "script": "code/26_lemniscate_track.py",
+   "figure": "fig26_lemniscate_track",
+   "all_pass": true,
+   "gates": [
+    {
+     "name": "L1_carrier_invariance_exact",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L2_transverse_norm_invariant",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L3_phase_advance_exact",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L4_holonomy_small_angle",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L4_drift_at_theta_b_bounded",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L4_stress_bounded",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L5_jitter_bounded",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L5_no_secular_growth",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L6a_tilt_leak_bilinear",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L6a_tilt_zeros_exact",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L6b_quiver_law_bilinear",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L7_universality_across_curves",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L8_degree2_fourier_response",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    },
+    {
+     "name": "L9_determinism",
+     "threshold": null,
+     "pass": true,
+     "measured": null
+    }
+   ],
+   "issues": [],
+   "highlights": [],
+   "series": {},
+   "constants": {},
+   "provenance": {
+    "inputs": [],
+    "note": "standalone geometric audit of the operator; no pinned protocol is read or modified"
+   }
   }
  ],
  "claims": {
-  "n_claims": 125,
-  "n_ok": 125,
+  "n_claims": 151,
+  "n_ok": 151,
   "n_drift": 0,
   "n_missing": 0,
   "results": [
@@ -10268,6 +10624,292 @@ window.__BB_BUNDLE__ = {
     "actual": 0.39697012596557124,
     "rel_dev": 0.0,
     "status": "OK"
+   },
+   {
+    "id": "n22_se_k4_correct",
+    "doc": "README.md",
+    "label": "No.22 corrected SE at k = 4",
+    "pointer": "stages.0.corrected_se",
+    "expected": 5.719222645725178e-05,
+    "tol": 1e-12,
+    "actual": 5.719222645725178e-05,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_se_k10_correct",
+    "doc": "README.md",
+    "label": "No.22 corrected SE at k = 10",
+    "pointer": "stages.1.corrected_se",
+    "expected": 3.845336931322614e-05,
+    "tol": 1e-12,
+    "actual": 3.845336931322614e-05,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_se_k16_correct",
+    "doc": "README.md",
+    "label": "No.22 corrected SE at k = 16",
+    "pointer": "stages.2.corrected_se",
+    "expected": 3.22309054638769e-05,
+    "tol": 1e-12,
+    "actual": 3.22309054638769e-05,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_t_k4_correct",
+    "doc": "README.md",
+    "label": "No.22 corrected t-statistic at k = 4",
+    "pointer": "stages.0.corrected_t_stat",
+    "expected": 3.2183686687223205,
+    "tol": 1e-06,
+    "actual": 3.2183686687223205,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_bootstrap_factor_k4",
+    "doc": "README.md",
+    "label": "No.22 cluster bootstrap over corrected SE at k = 4",
+    "pointer": "stages.0.bootstrap_over_corrected",
+    "expected": 0.8628870312915798,
+    "tol": 0.005,
+    "actual": 0.8628870312915798,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n23_even_over_odd",
+    "doc": "README.md",
+    "label": "No.23 even/odd at theta_b (DNS)",
+    "pointer": "dns.even_over_odd_at_theta_b.mean",
+    "expected": -0.0005151359700923697,
+    "tol": 1e-09,
+    "actual": -0.0005151359700923697,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n23_shield_even",
+    "doc": "README.md",
+    "label": "No.23 Route-A shield, quadratic part",
+    "pointer": "dns.shield_even_quadratic.mean",
+    "expected": 0.0012307971778037204,
+    "tol": 1e-09,
+    "actual": 0.0012307971778037204,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n23_shield_ratio",
+    "doc": "README.md",
+    "label": "No.23 shield quadratic/linear ratio",
+    "pointer": "dns.shield_even_over_shield_odd",
+    "expected": 5.736105341983779,
+    "tol": 0.01,
+    "actual": 5.736105341983779,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n23_gauss_even_over_odd",
+    "doc": "README.md",
+    "label": "No.23 even/odd at theta_b (gaussian class)",
+    "pointer": "synthetic.gauss.0.even_over_odd_theta_b",
+    "expected": 0.008062666156168996,
+    "tol": 1e-09,
+    "actual": 0.008062666156168996,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n24_speak_mean",
+    "doc": "README.md",
+    "label": "No.24 mean turnover angle (stage A)",
+    "pointer": "filed_finding.measured.mean_s_peak",
+    "expected": 0.21229592240458411,
+    "tol": 0.005,
+    "actual": 0.21229592240458411,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n24_speak_spread",
+    "doc": "README.md",
+    "label": "No.24 turnover angle spread",
+    "pointer": "stage_A.s_peak_spread",
+    "expected": 0.04768830706126051,
+    "tol": 0.005,
+    "actual": 0.04768830706126051,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n24_speak_dns_pred",
+    "doc": "README.md",
+    "label": "No.24 registered DNS turnover prediction",
+    "pointer": "stage_B.prediction.s_peak_prediction",
+    "expected": 0.40124070646646093,
+    "tol": 0.001,
+    "actual": 0.40124070646646093,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n25_percentile_exact",
+    "doc": "README.md",
+    "label": "No.25 selection percentile, closed form",
+    "pointer": "closed_form.percentile_exact",
+    "expected": 0.14800791467873467,
+    "tol": 1e-06,
+    "actual": 0.14800791467873467,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n25_percentile_se",
+    "doc": "README.md",
+    "label": "No.25 1-sigma of the percentile (inherited)",
+    "pointer": "inherited_uncertainty.se_of_percentile",
+    "expected": 0.18321676056672126,
+    "tol": 1e-05,
+    "actual": 0.18321676056672126,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n25_streams_for_1p5pct",
+    "doc": "README.md",
+    "label": "No.25 forward streams for 1-sigma = 1.5 %",
+    "pointer": "identifiability_budget.se_pct_0_015.forward_streams_needed",
+    "expected": 1342.7352541025302,
+    "tol": 0.005,
+    "actual": 1342.7352541025302,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_all_pass",
+    "doc": "README.md",
+    "label": "No.26 all gates pass (1 = true)",
+    "pointer": "all_pass",
+    "expected": 1.0,
+    "tol": 0.0,
+    "actual": 1.0,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_carrier_invariance",
+    "doc": "README.md",
+    "label": "No.26 worst field-level carrier change",
+    "pointer": "gate_summary.carrier_worst",
+    "expected": 3.3306690738754696e-16,
+    "tol": 1e-06,
+    "actual": 3.3306690738754696e-16,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_phase_worst",
+    "doc": "README.md",
+    "label": "No.26 worst helix phase-advance deviation (rad)",
+    "pointer": "gate_summary.phase_worst",
+    "expected": 1.3322676295501878e-15,
+    "tol": 1e-06,
+    "actual": 1.3322676295501878e-15,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_holonomy_H_canonical",
+    "doc": "README.md",
+    "label": "No.26 holonomy slope H (canonical Bernoulli, quiver units)",
+    "pointer": "curves.0.holonomy_H",
+    "expected": 1.9407842921240364,
+    "tol": 0.005,
+    "actual": 1.9407842921240364,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_theta_b_drift_quiver",
+    "doc": "README.md",
+    "label": "No.26 theta_b drift, worst curve (quiver radii)",
+    "pointer": "curves.2.envelope_ratio_theta_b",
+    "expected": 0.16114383354377898,
+    "tol": 0.005,
+    "actual": 0.16114383354377898,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_theta_b_drift_tube",
+    "doc": "README.md",
+    "label": "No.26 theta_b drift, worst curve (tube half-widths)",
+    "pointer": "curves.2.envelope_ratio_theta_b_tube",
+    "expected": 0.1317104873954795,
+    "tol": 0.005,
+    "actual": 0.1317104873954795,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_jitter_worst",
+    "doc": "README.md",
+    "label": "No.26 worst jitter envelope drift (quiver radii)",
+    "pointer": "gate_summary.jitter_worst",
+    "expected": 0.2365193052483816,
+    "tol": 0.005,
+    "actual": 0.2365193052483816,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_leak_shape_worst",
+    "doc": "README.md",
+    "label": "No.26 worst tilt-leak shape deviation",
+    "pointer": "gate_summary.leak_worst_shape_dev",
+    "expected": 0.05215684021278877,
+    "tol": 0.01,
+    "actual": 0.05215684021278877,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_quiver_law_alpha",
+    "doc": "README.md",
+    "label": "No.26 transverse-radius law exponent in sin(theta)",
+    "pointer": "curves.0.tilt_quiver_law_field.alpha",
+    "expected": 1.0472197254102902,
+    "tol": 0.005,
+    "actual": 1.0472197254102902,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_quiver_law_beta",
+    "doc": "README.md",
+    "label": "No.26 transverse-radius law exponent in sin(eps)",
+    "pointer": "curves.0.tilt_quiver_law_field.beta",
+    "expected": 0.9906546516530093,
+    "tol": 0.005,
+    "actual": 0.9906546516530093,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n26_fourier_worst",
+    "doc": "README.md",
+    "label": "No.26 worst degree-2 Fourier validation deviation",
+    "pointer": "gate_summary.fourier_worst",
+    "expected": 2.0166053035317562e-13,
+    "tol": 1e-06,
+    "actual": 2.0166053035317562e-13,
+    "rel_dev": 0.0,
+    "status": "OK"
    }
   ]
  },
@@ -10375,7 +11017,7 @@ window.__BB_BUNDLE__ = {
   {
    "term": "Cluster (hierarchical) bootstrap",
    "section": "The inferential vocabulary (No. 10)",
-   "text": "resample the `k` forcing streams with replacement, then the snapshots inside each drawn stream. Correct in the limit `k → ∞`; at k = 4 it underestimates the error by a factor ≈ 1/√(k−1)/k — measured 0.43 relative to the two-stage estimator (No. 10, gate E1b)."
+   "text": "resample the `k` forcing streams with replacement, then the snapshots inside each drawn stream. Correct in the limit `k → ∞`; at k = 4 it underestimates the error by a factor ≈ 1/√(k−1)/k — measured 0.43 relative to the two-stage estimator (No. 10, gate E1b). **(Revised by No. 22: the 0.43 was the ratio to the wrongly scaled recorded SE; against the corrected grand-mean SE the measured factor is 0.86289 = the finite-cluster factor √((k−1)/k) within 0.4 % — the bootstrap is correct in leading order.)**"
   },
   {
    "term": "Leave-one-stream-out (LOO) jackknife",
@@ -10400,7 +11042,47 @@ window.__BB_BUNDLE__ = {
   {
    "term": "Free band",
    "section": "The inferential vocabulary (No. 10)",
-   "text": "the fit window k ∈ [4, 9] in grid units used for the Kolmogorov-constant fit. At 48³ it is dissipation-dominated at every rung of the ladder (slope −3.34 → −9.73, always steeper than −5/3), so the `C_K` of the fit is a diagnostic of the band, not a measurement of the constant (No. 9, §3). | № | file | question | headline | |---|---|---|---| | 1 | `01_audit_kappa.py` | where is the hidden moment closure? | corrected master relation; κ_S^G = 1.1418394 | | 2 | `02_b_response_experiment.py` | what does B_θ change? | odd–even selection rules; unified coherence functional | | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b | | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit | | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) | | 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² | | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 | | 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) | | 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like | | 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** | | 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |"
+   "text": "the fit window k ∈ [4, 9] in grid units used for the Kolmogorov-constant fit. At 48³ it is dissipation-dominated at every rung of the ladder (slope −3.34 → −9.73, always steeper than −5/3), so the `C_K` of the fit is a diagnostic of the band, not a measurement of the constant (No. 9, §3)."
+  },
+  {
+   "term": "E = N3 − N2/2",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the full quadratic (even) coefficient of the N_G response: the compression channel's fingerprint. Its **sign** classifies the field: random-phase (gaussian) classes have E > 0, the real cascade has E < 0 (No. 23, gate X5 filed with this diagnosis) — three functionals of one snapshot (N1, N2, N3) are a field classifier."
+  },
+  {
+   "term": "even(s)/odd(s)",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the ratio of the even channel to the odd channel of a response; by the operator decomposition law it is **linear in s**: `even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS ensemble: −5.151360·10⁻⁴."
+  },
+  {
+   "term": "Route-A shield",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the suppression of the Lilly-flux response under the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic part `s²·|L2|/κ_S`; on the pinned DNS the quadratic dominates 5.74:1 (shield = 1.230797·10⁻³, No. 23)."
+  },
+  {
+   "term": "SE conventions",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the three standard-error conventions the campaign stages used before the re-audit: the one-stream SE (No. 10), the grand-mean SE with n = number of audited quantities (Nos. 12, 14), and the correct grand-mean SE `sqrt((s²_between/24 + s²_within/24)/k)` (the №15 plan formula; No. 22). All corrections were conservative — the pinned closures survive and strengthen."
+  },
+  {
+   "term": "Finite-cluster factor",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "`√((k−1)/k)`: the exact factor by which the cluster-bootstrap variance of a mean of k cluster means falls short of the grand-mean variance. Measured 0.86289 / 0.94938 / 0.97121 against theory 0.86603 / 0.94868 / 0.96825 at k = 4/10/16 (No. 22) — the bootstrap is correct in leading order."
+  },
+  {
+   "term": "percentile",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the selection percentile of the control-constant study: the share of c ∈ [0, 3b] no worse than b under `|c/c* − 1| ≤ |b/c* − 1|`; exact closed form `2·(b − c*)/(3·b)` = 0.148008 (No. 25). Its honest 1σ inherits the sampling error of c* and equals 0.1832 — the Monte-Carlo band ±0.0050 measured the estimator, not the datum. **`s*` (the turnover angle)** — where the injected constant `C_s^B(s)` turns over: the positive root of `3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class: 0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.4012 (No. 24, stage B pending). **`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau: 0.30 %. The Route-A shield (1.23·10⁻³) is 2.4× smaller — even exact knowledge of b would move C_s less than the field's own intermittency."
+  },
+  {
+   "term": "The wave device",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the guided-wave realization of the operator used by the lemniscate track audit (No. 26): carrier `C·cos φ·T` along the track tangent + transverse circular polarization `a·p(φ + χ₀)` in the normal/binormal cross-section of a tube around the curve. The operator acts as a **pure phase advance** of the helix: `B_θ[u] = C·cos φ·T + a·p(φ + θ + χ₀)` — track, amplitude and speed invariant in θ (laws W1–W2, `p26x`)."
+  },
+  {
+   "term": "Axis-tilt channel",
+   "section": "The atlas vocabulary (No. 22–No. 26)",
+   "text": "the only way the correction leaves the track: with the axis tilted by ε off the tangent, the cross-track drift is bilinear `∝ sin θ·sin ε`, vanishing at s = 0 and at ε = 0 (law W3). **`s²_mean` / `σ²_within`** — the variance components of the nested ANOVA as used by the corrected grand-mean estimator: the sample variance of the k stream means, and the within-stream snapshot variance (No. 22; the `η²` entry above is their ANOVA share). | № | file | question | headline | |---|---|---|---| | 1 | `01_audit_kappa.py` | where is the hidden moment closure? | corrected master relation; κ_S^G = 1.1418394 | | 2 | `02_b_response_experiment.py` | what does B_θ change? | odd–even selection rules; unified coherence functional | | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b | | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit | | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) | | 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² | | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 | | 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) | | 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like | | 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** | | 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |"
   }
  ],
  "figures": [
@@ -10497,6 +11179,22 @@ window.__BB_BUNDLE__ = {
    "stem": "fig20_control_b",
    "caption_en": "The control-constant study: is the pinned b selected by the data?",
    "caption_ru": "Контрольные константы: выделена ли закреплённая b данными?",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig26_lemniscate_gallery.svg",
+   "stem": "fig26_lemniscate_gallery",
+   "caption_en": "fig26_lemniscate_gallery",
+   "caption_ru": "fig26_lemniscate_gallery",
+   "svg": true,
+   "gif": false
+  },
+  {
+   "file": "fig26_lemniscate_track.svg",
+   "stem": "fig26_lemniscate_track",
+   "caption_en": "fig26_lemniscate_track",
+   "caption_ru": "fig26_lemniscate_track",
    "svg": true,
    "gif": false
   },
@@ -10726,7 +11424,7 @@ window.__BB_BUNDLE__ = {
   }
  ],
  "figures_ru": [
-  "README.md",
+  "README.ru.md",
   "fig10_multistream.png",
   "fig10_multistream.svg",
   "fig11_viscosity_ladder.png",
@@ -10751,6 +11449,10 @@ window.__BB_BUNDLE__ = {
   "fig1_selection_rules.svg",
   "fig20_control_b.png",
   "fig20_control_b.svg",
+  "fig26_lemniscate_gallery.png",
+  "fig26_lemniscate_gallery.svg",
+  "fig26_lemniscate_track.png",
+  "fig26_lemniscate_track.svg",
   "fig2_universality_curve.png",
   "fig2_universality_curve.svg",
   "fig3_separation_theorem.png",

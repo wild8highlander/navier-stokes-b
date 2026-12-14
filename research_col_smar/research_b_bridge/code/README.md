@@ -4,11 +4,11 @@
 
 **Russian version:** [README.ru.md](README.ru.md)
 
-### **21 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
+### **26 pre-registered studies · 3 generation layers · every producing file SHA-256-pinned by its protocol**
 
 [⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [protocols → `data/`] · [theory → `theory/`]
 
-[![Studies](https://img.shields.io/badge/studies-21-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-study-scripts)
+[![Studies](https://img.shields.io/badge/studies-26-7B2FF7?style=flat-square&labelColor=0B0F1A)](#-the-study-scripts)
 [![LOC](https://img.shields.io/badge/LOC-12,243_(24_files)-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-eighteen-study-scripts)
 [![Pinned](https://img.shields.io/badge/producing_code-SHA--256_locked-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-pinning-policy)
 [![Deps](https://img.shields.io/badge/deps-numpy_·_matplotlib_only-013243?style=flat-square&labelColor=0B0F1A)](#-dependencies)
@@ -72,6 +72,13 @@ flowchart LR
 | `19_forced_stationary.py` | №19 forced-stationary (R7 stage 1) | 48³ / 424242 | ~10 min | `p19s_forced_stationary.json` |
 | `20_forced_stationary_stage2.py` | №20 stage 2: Re-targeted calibration | 48³ × ladder / 424242 | ~85 min (resumable) | `p20t_forced_stationary_stage2.json` |
 | `21_natural_forcing.py` | №21 natural-forcing response | 48³ × 4 profiles / 424242 | ~2 h (resumable) | `p21u_natural_forcing.json` |
+| `22_inferential_reaudit.py` | №22 the SE re-audit (atlas) | pinned rows / 20261222 | ~20 s | `p22x_inferential_reaudit.json` |
+| `23_even_channel_decomposition.py` | №23 even channel (atlas) | pinned rows | seconds | `p23x_even_channel.json` |
+| `24_turnover_universality.py` | №24 turnover roots (atlas, stage A) | pinned fits | seconds | `p24x_turnover_universality.json` |
+| `25_identifiability_budget.py` | №25 identifiability budget (atlas) | pinned rows | seconds | `p25x_identifiability_budget.json` |
+| `26_lemniscate_track.py` | №26 the wave device on 8 lemniscates | 9 curves × 480 steps / 20261226 | ~3 min | `p26x_lemniscate_track.json` |
+| `atlas_check.py` | the atlas machine check | pinned protocols | seconds | exit code (41/41 checks) |
+| `make_fig26.py` | fig26 (the audit figures) | pinned p26x | seconds | `../assets/fig26_*.{png,svg}` (EN+RU) |
 
 > The resumable runners (№13, №14, №16, №17, №20, №21) accept
 > `--budget SECONDS` and continue from their checkpoint files (or the

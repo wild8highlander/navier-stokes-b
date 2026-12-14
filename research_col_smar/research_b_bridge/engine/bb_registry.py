@@ -379,6 +379,145 @@ STUDIES = [
                     "N7b - диссипация на уровне снимков не отслеживает "
                     "порывы; полный по периоду отклик солнца/луны - "
                     "зарегистрированное продолжение"},
+    {"no": 22, "key": "p22x_inferential_reaudit",
+     "script": "code/22_inferential_reaudit.py", "figure": None,
+     "question_en": "Which standard error does each pooled interval "
+                    "actually use, and what is the corrected one?",
+     "title_ru": "Ревизия выводов: три конвенции стандартной ошибки",
+     "question_ru": "Какую стандартную ошибку каждый объединённый "
+                    "интервал использует на самом деле?",
+     "headline_en": "The recorded interval conventions are identified "
+                    "BITWISE: No.10 used the one-stream SE (factor "
+                    "sqrt(k) = 1.99960), Nos.12/14 divided by 16 "
+                    "audited quantities instead of 24 snapshots "
+                    "(factor 1.224745); with the corrected grand-mean "
+                    "SE the k = 4 interval EXCLUDES ZERO (t = 3.2184 > "
+                    "3.1824), k = 10/16 tighten to t = 4.85/6.93; the "
+                    "cluster bootstrap is CORRECT in leading order "
+                    "(0.86289/0.94938/0.97121 vs the finite-cluster "
+                    "factor 0.866/0.949/0.968 within 0.4 %); every "
+                    "pinned closure survives and strengthens "
+                    "(all_pass = true, gates I1-I6)",
+     "headline_ru": "Конвенции SE идентифицированы ПОБИТОВО: №10 "
+                    "использовал SE одного потока (фактор 1.99960), "
+                    "№12/№14 делили на 16 величин вместо 24 снимков "
+                    "(1.224745); при верной SE интервал k = 4 "
+                    "ИСКЛЮЧАЕТ НОЛЬ (t = 3.2184 > 3.1824), при "
+                    "k = 10/16 сужается (t = 4.85/6.93); кластерный "
+                    "бутстреп корректен в главном порядке "
+                    "(0.86289/0.94938/0.97121 против 0.866/0.949/0.968 "
+                    "в пределах 0.4 %); все закрытия модуля "
+                    "сохраняются и усиливаются (all_pass = true)"},
+    {"no": 23, "key": "p23x_even_channel",
+     "script": "code/23_even_channel_decomposition.py", "figure": None,
+     "question_en": "What is the Route-A shield as a number, and what "
+                    "does the sign of the even channel mean?",
+     "title_ru": "Разложение чётного канала",
+     "question_ru": "Каков щит маршрута A числом и что значит знак "
+                    "чётного канала?",
+     "headline_en": "even/odd at theta_b = -5.151360e-04 (the Route-B "
+                    "channel is pure odd to 5 digits); the Route-A "
+                    "shield splits into the quadratic 1.230797e-03 and "
+                    "the linear 2.145702e-04 (ratio 5.74 - the "
+                    "compression channel dominates, chain A3); the "
+                    "linearity law predicts -1.026e-03 at 2b and "
+                    "-1.539e-03 at 3b; FILED: X5 - the sign of E = "
+                    "N3 - N2/2 classifies the field (gaussian +8.06e-03 "
+                    "vs DNS -5.15e-04, opposite signs)",
+     "headline_ru": "even/odd при theta_b = -5.151360e-04 (канал "
+                    "маршрута B чисто нечётный до 5 знаков); щит "
+                    "маршрута A: квадратичная часть 1.230797e-03 против "
+                    "линейной 2.145702e-04 (отношение 5.74 - доминирует "
+                    "компрессия, цепь A3); закон линейности: "
+                    "-1.026e-03 при 2b, -1.539e-03 при 3b; ПОДШИТО: "
+                    "X5 - знак E = N3 - N2/2 классифицирует поле "
+                    "(гаусс +8.06e-03 против DNS -5.15e-04, знаки "
+                    "противоположны)"},
+    {"no": 24, "key": "p24x_turnover_universality",
+     "script": "code/24_turnover_universality.py", "figure": None,
+     "question_en": "Is the turnover angle the root of a quadratic "
+                    "equation, and is it universal?",
+     "title_ru": "Универсальность переворота",
+     "question_ru": "Угол переворота - корень квадратного уравнения?",
+     "headline_en": "Stage A executed: the analytic roots are 0.18667 / "
+                    "0.20482 / 0.23436 / 0.22334 (mean 0.2123, spread "
+                    "0.0477); the registered DNS prediction s* = 0.4012 "
+                    "awaits the stage-B sweep; FILED: T1 (the pinned "
+                    "sweep grid is too coarse to resolve the peak) and "
+                    "T2 (the amplitude, not the position, is "
+                    "class-dependent)",
+     "headline_ru": "Стадия A исполнена: аналитические корни 0.18667 / "
+                    "0.20482 / 0.23436 / 0.22334 (среднее 0.2123, "
+                    "разброс 0.0477); зарегистрированное "
+                    "предсказание для DNS s* = 0.4012 ждёт свип стадии "
+                    "B; ПОДШИТО: T1 (закреплённая сетка свипа слишком "
+                    "груба) и T2 (class-dependent - амплитуда, а не "
+                    "положение)"},
+    {"no": 25, "key": "p25x_identifiability_budget",
+     "script": "code/25_identifiability_budget.py", "figure": None,
+     "question_en": "What does the selection percentile actually measure, "
+                    "and how many streams does an honest precision cost?",
+     "title_ru": "Бюджет идентифицируемости",
+     "question_ru": "Что именно измеряет перцентиль отбора и сколько "
+                    "потоков нужно на честную точность?",
+     "headline_en": "The percentile has the exact closed form "
+                    "2(b - c*)/(3b) = 0.148008 (reproduces the "
+                    "Monte-Carlo 0.1456 inside its own 2-sigma band); "
+                    "the HONEST 1-sigma inherits the sampling error of "
+                    "c*: 0.1832 - 37x the Monte-Carlo band; the 95 % "
+                    "band [-0.2604; +0.4297] contains both 'b maximally "
+                    "specific' and 'b unremarkable'; the budget: 5 % "
+                    "-> 121 forward streams (10 h), 3 % -> 336 (28 h), "
+                    "1.5 % -> 1343 (112 h) (all_pass = true, gates Y1-Y6)",
+     "headline_ru": "У перцентиля точная замкнутая форма "
+                    "2(b - c*)/(3b) = 0.148008 (воспроизводит "
+                    "Монте-Карло 0.1456 внутри его собственной полосы "
+                    "2 сигм); честная 1 сигма наследует выборочную "
+                    "ошибку c*: 0.1832 - в 37 раз шире "
+                    "монте-карловской; полоса 95 % [-0.2604; +0.4297] "
+                    "содержит и 'b максимально специфичен', и 'b ничем "
+                    "не примечателен'; бюджет: 5 % -> 121 поток (10 ч), "
+                    "3 % -> 336 (28 ч), 1.5 % -> 1343 (112 ч) "
+                    "(all_pass = true)"},
+    {"no": 26, "key": "p26x_lemniscate_track",
+     "script": "code/26_lemniscate_track.py",
+     "figure": "fig26_lemniscate_track",
+     "question_en": "Does the b-correction walk the lemniscates exactly "
+                    "under angle jitter and offset?",
+     "title_ru": "Лемнискатный аудит трека (устройство волны)",
+     "question_ru": "Ходит ли поправка b строго по лемнискатам при "
+                    "дрожании и смещении угла?",
+     "headline_en": "The wave device (carrier + helix on a tube around "
+                    "8 lemniscates + a circle control): the corrected "
+                    "wave rides the track EXACTLY - carrier change "
+                    "3.3e-16, phase advance = theta to 8.9e-16 rad - "
+                    "under any angle jitter and offset (W1/W2); the "
+                    "packet holonomy drift = H*sin(dtheta) (H = 1.0-2.6 "
+                    "quiver), at theta_b <= 0.16 quiver = 0.13 tube "
+                    "half-widths; jitter bounded at 0.24 quiver with no "
+                    "secular walk-off; the only track-leaving channel "
+                    "is the axis tilt, bilinear sin(theta)*sin(eps): "
+                    "the leak = s*a*sin(eps) within 5.2 %, the "
+                    "transverse radius shrinks with exponents (1.05, "
+                    "0.99) on every curve; the degree-2 Fourier "
+                    "response exact to 2.0e-13 (all_pass = true, "
+                    "14/14 gates, bitwise reproducible)",
+     "headline_ru": "Устройство волны (несущая + спираль на трубе "
+                    "вокруг 8 лемнискат + контрольной окружности): "
+                    "исправленная волна едет по треку ТОЧНО - изменение "
+                    "несущей 3.3e-16, сдвиг фазы = theta с точностью "
+                    "8.9e-16 рад - при любом дрожании и смещении угла "
+                    "(W1/W2); голономный дрейф частицы = H*sin(dtheta) "
+                    "(H = 1.0-2.6 дрожания), при theta_b <= 0.16 "
+                    "дрожания = 0.13 полуширины трубы; дрожание "
+                    "ограничено 0.24 дрожания без секулярного "
+                    "расползания; единственный канал схода с трека - "
+                    "наклон оси, билинейный sin(theta)*sin(eps): "
+                    "утечка = s*a*sin(eps) в пределах 5.2 %, "
+                    "поперечный радиус сжимается с показателями "
+                    "(1.05, 0.99) на каждой кривой; отклик степени 2 "
+                    "точен до 2.0e-13 (all_pass = true, 14/14 ворот, "
+                    "побитовая воспроизводимость)"},
 ]
 
 REQUIRED_KEYS = ["program", "title", "date"]

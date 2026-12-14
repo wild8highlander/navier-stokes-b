@@ -1,6 +1,6 @@
 {
  "schema": "b-bridge claims registry v1",
- "note": "Every claim is a number printed in README.md / README.ru.md together with the protocol it comes from, the JSON pointer inside that protocol and the tolerance. 'expected' is the value AS PRINTED in the documentation; the checker recomputes the protocol value and reports the relative deviation, so the text can never silently drift away from the data.",
+ "note": "Every claim is a number printed in README.md / README.ru.md together with the protocol it comes from, the JSON pointer inside that protocol and the tolerance. 'expected' is the value AS PRINTED in the documentation; the checker recomputes the protocol value and reports the relative deviation, so the text can never silently drift away from the data. Claims n22*..n26* follow the same rule for the atlas studies No.22-No.26 (added 2026-12-14, atlas integration + the lemniscate track audit).",
  "claims": [
   {
    "id": "n1_cs_kappa1",
@@ -1126,6 +1126,240 @@
    "pointer": "profiles.2.aggregates.m_realized_std",
    "expected": 0.39697012596557124,
    "tol": 0.02
+  },
+  {
+   "id": "n22_se_k4_correct",
+   "doc": "README.md",
+   "label": "No.22 corrected SE at k = 4",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.0.corrected_se",
+   "expected": 5.719222645725178e-05,
+   "tol": 1e-12
+  },
+  {
+   "id": "n22_se_k10_correct",
+   "doc": "README.md",
+   "label": "No.22 corrected SE at k = 10",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.1.corrected_se",
+   "expected": 3.845336931322614e-05,
+   "tol": 1e-12
+  },
+  {
+   "id": "n22_se_k16_correct",
+   "doc": "README.md",
+   "label": "No.22 corrected SE at k = 16",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.2.corrected_se",
+   "expected": 3.22309054638769e-05,
+   "tol": 1e-12
+  },
+  {
+   "id": "n22_t_k4_correct",
+   "doc": "README.md",
+   "label": "No.22 corrected t-statistic at k = 4",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.0.corrected_t_stat",
+   "expected": 3.2183686687223205,
+   "tol": 1e-06
+  },
+  {
+   "id": "n22_bootstrap_factor_k4",
+   "doc": "README.md",
+   "label": "No.22 cluster bootstrap over corrected SE at k = 4",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.0.bootstrap_over_corrected",
+   "expected": 0.8628870312915798,
+   "tol": 0.005
+  },
+  {
+   "id": "n23_even_over_odd",
+   "doc": "README.md",
+   "label": "No.23 even/odd at theta_b (DNS)",
+   "protocol": "p23x_even_channel",
+   "pointer": "dns.even_over_odd_at_theta_b.mean",
+   "expected": -0.0005151359700923697,
+   "tol": 1e-09
+  },
+  {
+   "id": "n23_shield_even",
+   "doc": "README.md",
+   "label": "No.23 Route-A shield, quadratic part",
+   "protocol": "p23x_even_channel",
+   "pointer": "dns.shield_even_quadratic.mean",
+   "expected": 0.0012307971778037204,
+   "tol": 1e-09
+  },
+  {
+   "id": "n23_shield_ratio",
+   "doc": "README.md",
+   "label": "No.23 shield quadratic/linear ratio",
+   "protocol": "p23x_even_channel",
+   "pointer": "dns.shield_even_over_shield_odd",
+   "expected": 5.736105341983779,
+   "tol": 0.01
+  },
+  {
+   "id": "n23_gauss_even_over_odd",
+   "doc": "README.md",
+   "label": "No.23 even/odd at theta_b (gaussian class)",
+   "protocol": "p23x_even_channel",
+   "pointer": "synthetic.gauss.0.even_over_odd_theta_b",
+   "expected": 0.008062666156168996,
+   "tol": 1e-09
+  },
+  {
+   "id": "n24_speak_mean",
+   "doc": "README.md",
+   "label": "No.24 mean turnover angle (stage A)",
+   "protocol": "p24x_turnover_universality",
+   "pointer": "filed_finding.measured.mean_s_peak",
+   "expected": 0.21229592240458411,
+   "tol": 0.005
+  },
+  {
+   "id": "n24_speak_spread",
+   "doc": "README.md",
+   "label": "No.24 turnover angle spread",
+   "protocol": "p24x_turnover_universality",
+   "pointer": "stage_A.s_peak_spread",
+   "expected": 0.04768830706126051,
+   "tol": 0.005
+  },
+  {
+   "id": "n24_speak_dns_pred",
+   "doc": "README.md",
+   "label": "No.24 registered DNS turnover prediction",
+   "protocol": "p24x_turnover_universality",
+   "pointer": "stage_B.prediction.s_peak_prediction",
+   "expected": 0.40124070646646093,
+   "tol": 0.001
+  },
+  {
+   "id": "n25_percentile_exact",
+   "doc": "README.md",
+   "label": "No.25 selection percentile, closed form",
+   "protocol": "p25x_identifiability_budget",
+   "pointer": "closed_form.percentile_exact",
+   "expected": 0.14800791467873467,
+   "tol": 1e-06
+  },
+  {
+   "id": "n25_percentile_se",
+   "doc": "README.md",
+   "label": "No.25 1-sigma of the percentile (inherited)",
+   "protocol": "p25x_identifiability_budget",
+   "pointer": "inherited_uncertainty.se_of_percentile",
+   "expected": 0.18321676056672126,
+   "tol": 1e-05
+  },
+  {
+   "id": "n25_streams_for_1p5pct",
+   "doc": "README.md",
+   "label": "No.25 forward streams for 1-sigma = 1.5 %",
+   "protocol": "p25x_identifiability_budget",
+   "pointer": "identifiability_budget.se_pct_0_015.forward_streams_needed",
+   "expected": 1342.7352541025302,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_all_pass",
+   "doc": "README.md",
+   "label": "No.26 all gates pass (1 = true)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "all_pass",
+   "expected": 1.0,
+   "tol": 0.0
+  },
+  {
+   "id": "n26_carrier_invariance",
+   "doc": "README.md",
+   "label": "No.26 worst field-level carrier change",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "gate_summary.carrier_worst",
+   "expected": 3.3306690738754696e-16,
+   "tol": 1e-06
+  },
+  {
+   "id": "n26_phase_worst",
+   "doc": "README.md",
+   "label": "No.26 worst helix phase-advance deviation (rad)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "gate_summary.phase_worst",
+   "expected": 1.3322676295501878e-15,
+   "tol": 1e-06
+  },
+  {
+   "id": "n26_holonomy_H_canonical",
+   "doc": "README.md",
+   "label": "No.26 holonomy slope H (canonical Bernoulli, quiver units)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "curves.0.holonomy_H",
+   "expected": 1.9407842921240364,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_theta_b_drift_quiver",
+   "doc": "README.md",
+   "label": "No.26 theta_b drift, worst curve (quiver radii)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "curves.2.envelope_ratio_theta_b",
+   "expected": 0.16114383354377898,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_theta_b_drift_tube",
+   "doc": "README.md",
+   "label": "No.26 theta_b drift, worst curve (tube half-widths)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "curves.2.envelope_ratio_theta_b_tube",
+   "expected": 0.1317104873954795,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_jitter_worst",
+   "doc": "README.md",
+   "label": "No.26 worst jitter envelope drift (quiver radii)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "gate_summary.jitter_worst",
+   "expected": 0.2365193052483816,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_leak_shape_worst",
+   "doc": "README.md",
+   "label": "No.26 worst tilt-leak shape deviation",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "gate_summary.leak_worst_shape_dev",
+   "expected": 0.05215684021278877,
+   "tol": 0.01
+  },
+  {
+   "id": "n26_quiver_law_alpha",
+   "doc": "README.md",
+   "label": "No.26 transverse-radius law exponent in sin(theta)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "curves.0.tilt_quiver_law_field.alpha",
+   "expected": 1.0472197254102902,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_quiver_law_beta",
+   "doc": "README.md",
+   "label": "No.26 transverse-radius law exponent in sin(eps)",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "curves.0.tilt_quiver_law_field.beta",
+   "expected": 0.9906546516530093,
+   "tol": 0.005
+  },
+  {
+   "id": "n26_fourier_worst",
+   "doc": "README.md",
+   "label": "No.26 worst degree-2 Fourier validation deviation",
+   "protocol": "p26x_lemniscate_track",
+   "pointer": "gate_summary.fourier_worst",
+   "expected": 2.0166053035317562e-13,
+   "tol": 1e-06
   }
  ]
 }

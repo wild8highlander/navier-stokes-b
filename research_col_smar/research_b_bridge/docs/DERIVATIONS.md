@@ -265,6 +265,44 @@ is **0.430×** the two-stage one (gate E1b), which is why the module
 recommends the two-stage interval and reports the bootstrap only as a
 diagnostic.
 
+### D6R — revision (Research No. 22, 2026-12-14; the atlas audit)
+
+**Registered, not silently repaired.** Research No. 22
+(`code/22_inferential_reaudit.py`, protocol `p22x`) identified the
+recorded interval conventions **bitwise** and found that the derivation
+above contains a niche between its steps: with the step-2 definitions
+(`σ²_between = SS_between/(k−1)`, which already carries the factor `n`),
+the object computed in Step 3's last line, `σ²_between/n +
+σ²_within/(kn)`, is exactly `Var(m_i)` — the variance of **one** stream
+mean — not `Var(m̄)`. The correct grand-mean variance under the same
+definitions is
+
+```
+Var(m̄) = (σ²_between/n + σ²_within/n) / k
+```
+
+i.e. the recorded №10 SE is √k too large (measured factor 1.99960 at
+k = 4, bitwise), and the recorded №12/№14 SEs carry a further
+√(24/16) = 1.224745 because the code divided by the number of audited
+quantities (16) instead of the number of snapshots (24).
+
+The consequences, all recorded in `p22x` with gates I1–I6 green:
+
+* the corrected SE at k = 4 is 5.71922·10⁻⁵ and the corrected interval
+  [+2.054·10⁻⁶; +3.661·10⁻⁴] **excludes zero** (t = 3.2184 > 3.1824) —
+  the k = 4 closure happens under the correct estimator;
+* the cluster bootstrap is **correct** in leading order: its variance
+  matches `(k−1)/k² · s²_mean + σ²_within/(kn)` within 2 % at k = 4, 10,
+  16, carrying only the standard finite-cluster factor √((k−1)/k) —
+  the "0.430× anti-conservative" reading compared the bootstrap with the
+  wrongly scaled SE;
+* every pinned closure survives and strengthens (the errors were
+  conservative); the №15 sampling plan used the correct formula and
+  needs no revision.
+
+The pinned protocols are not edited; chapters 9–10 of the monograph are
+re-written by the atlas part VII (chapter 23) on top of this note.
+
 ---
 
 ## D7. The b-response along the filter-width axis **(Research No. 11)**
@@ -374,4 +412,112 @@ therefore not reachable by raising ν — only by enlarging the grid
 Conventions: those of №4 (kinetic E(k), `|S̄| = √(2 S:S)`), the fit
 window k ∈ [4, 9] of `p4_dns_les.fit_kolmogorov_constant`, and the
 same DNS engine (`p4_dns_les.py`, pinned byte-identical copy).
+
+---
+
+## D9. The operator decomposition and the linearity of even/odd **(Research No. 23; atlas chain A1)**
+
+**Claim.** For any field functional F, the rotation operator
+`B_θ[u] = u + s·w − (1 − cos θ)·u_⊥` with `w = ω̂ × u_⊥`, `s = sin θ`,
+has exactly one source of even orders in s: the compression
+`(1 − cos θ)·u_⊥ = (s²/2)·u_⊥ + O(s⁴)`. Consequently the channel ratio
+of any third-order functional is **linear in s**:
+
+```
+even(s)/odd(s) = s · (N3 − N2/2)/N1
+```
+
+**Step 1.** cos θ = √(1 − s²) = 1 − s²/2 − s⁴/8 + …, so
+`B_θ = Id + s·W − (s²/2)·P_⊥ + O(s⁴)`: all higher powers of the
+generator W are odd in s; the only even contribution is the compression
+projection P_⊥.
+
+**Step 2.** N_G(s) is a signed third-order functional → odd in s up to
+the compression admixture: `N_G(s) = N1·s + E·s² + N3·s³` with
+`E = N3 − N2/2` — the quadratic term comes entirely from the
+compression, hence the factor N2/2. Measured on the pinned DNS ensemble
+(p4d, 24 snapshots): N1 = 4.565961·10⁻³, E = −3.754269·10⁻⁵;
+even/odd at θ_b = −5.151360·10⁻⁴ (`p23x`, gates X1–X4).
+
+**Falsifier.** even/odd measured at 2b not equal to twice the value at
+b (5 %): kills the linearity law and with it the (1 − cos θ) form.
+
+---
+
+## D10. The turnover angle as the root of a quadratic **(Research No. 24; atlas chain A5)**
+
+**Claim.** If `N_G(s) = c0 + c1·s + c2·s² + c3·s³` (the pinned No. 2
+fits), the injected constant `C_s^B(s) ∝ √N_G(s)` turns over where
+`N_G(s)` itself has its interior maximum — the positive root of
+
+```
+3·c3·s² + 2·c2·s + c1 = 0,
+```
+
+an analytic quantity. Stage A of №24 (`p24x`): roots 0.18667, 0.20482,
+0.23436, 0.22334 over the four pinned synthetic realizations; mean
+0.2123, spread 0.0477. Gates T1/T2 filed (the sweep grid is too coarse;
+the amplitude, not the position, is class-dependent). Registered
+prediction for the DNS class: s* = 0.4012 (from N1, E and
+c3 = −0.432/46 = −9.391304·10⁻³).
+
+---
+
+## D11. The selection percentile in closed form **(Research No. 25; atlas chain B3)**
+
+**Claim.** The admissible controls under the tolerance
+`|c/c* − 1| ≤ |b/c* − 1|` form the segment
+`[(2 − b/c*)·c*, b]`; its measure on [0, 3b] gives the exact percentile
+
+```
+percentile = 2·(b − c*)/(3·b) = 0.148008   (c* = 0.0485318 from p18r).
+```
+
+**The honest uncertainty.** The percentile inherits the sampling error
+of c*: with SE(r) = 0.454057 (p15o), SE(c*) = b·SE(r)/r(b)² =
+1.714392·10⁻², hence 1σ(percentile) = 2·SE(c*)/(3b) = 0.18322 — 37× the
+Monte-Carlo band ±0.0050 registered in p18r. The 95 % band from the
+conditional interval is [−0.2604; +0.4297]: the data do not yet
+distinguish the pinned constant from the best fit — that is the printed
+result (`p25x`, gates Y1–Y6; chain B4 converts a target precision into a
+number of forward streams, SE ∝ k^(−1/2)).
+
+---
+
+## D12. The wave device: track invariance, pure-phase action, bilinear tilt law **(Research No. 26)**
+
+The lemniscate track audit (`code/26_lemniscate_track.py`, protocol
+`p26x`) realizes the operator on **guided waves** — the geometric
+analogue of the coherence channel. The full derivation lives in
+`theory/26_lemniscate_track.md`; here are the three laws.
+
+**W1 — track invariance.** A guided wave on a tube around a curve γ
+(carrier `C·cos φ·T` along the tangent, transverse polarization
+`a·(cos φ·N + sin φ·B)`) has `u_⊥ ⊥ T` and `w = ω̂ × u_⊥ ⊥ T` for the
+axis `ω̂ = T`; therefore `(B_θ[u]·T) = (u·T)` **identically in θ**. The
+guided path is unchanged by the correction for every angle: the
+correction walks the track exactly — under constant offset Δθ and under
+jitter δθ(τ) alike (gates L1–L3 of `p26x`: envelope deviation at
+integrator tolerance across 8 curves × jitter σ up to 0.20 rad × offset
+up to 0.50 rad).
+
+**W2 — pure-phase action.** For the circular polarization locked to the
+carrier, `B_θ[u] = C·cos φ·T + a·p(φ + θ)` with `p(ψ) = cos ψ·N +
+sin ψ·B`: the correction is **exactly a phase advance of the transverse
+helix**. Norm, amplitude, speed and track are invariant; a
+sign-sensitive third-order functional along the track sees the odd
+channel, amplitude statistics see nothing at O(s) — the geometric image
+of the Route-A shield (chain A3). Under jitter the helix phase
+diffuses, ⟨(Δχ)²⟩ = n·σ²; the track does not move.
+
+**W3 — the bilinear tilt law.** With a constant axis tilt ε in the
+osculating plane (`ω̂ = cos ε·T + sin ε·N`), the T-component picks up
+`s·a·sin(φ + χ₀)·sin ε` at first order, so the packet acquires a
+cross-track velocity bilinear in (s, ε): the deviation vanishes at s = 0
+**and** at ε = 0, and scales as sin θ·sin ε (gates L4–L5 of `p26x`:
+measured exponents |dev| ∝ s^α·ε^β with α, β = 1 within the registered
+tolerance; at θ_b the drift is ∝ b·ε·L_eff — the quantitative answer to
+"does the correction leave the track under angle displacement": **no,
+for angle jitter/offset alone; only through the axis-tilt channel, and
+there bilinearly**).
 

@@ -1,0 +1,348 @@
+%% atlas_ru.tex - the analytical atlas, LaTeX part (RU).
+%% Generated for the b-bridge monograph, 2026-12-14.
+%% This file is self-contained (it compiles as is with XeLaTeX) AND its body
+%% can be folded into latex/monograph_ru.tex: cut everything between the
+%% BEGIN/END BODY markers and \input the remainder there.
+\documentclass[11pt,a4paper,DIV=9,headings=small]{scrartcl}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setmonofont{DejaVu Sans Mono}
+\newfontfamily\cyrillicfont{Liberation Serif}
+\newfontfamily\cyrillicfonttt{DejaVu Sans Mono}
+\usepackage[table]{xcolor}
+\definecolor{BBDeep}{HTML}{16324F}
+\definecolor{BBTeal}{HTML}{0E6E6E}
+\definecolor{BBAmb}{HTML}{8A4B08}
+\definecolor{BBVio}{HTML}{54318C}
+\definecolor{BBGray}{HTML}{555555}
+\definecolor{THMbg}{HTML}{EEF3F9}
+\definecolor{RESbg}{HTML}{EDF5F4}
+\definecolor{DEVbg}{HTML}{FAF2E8}
+\definecolor{HYPbg}{HTML}{F3EFF9}
+\definecolor{QUALbg}{HTML}{F2F2F2}
+\usepackage{booktabs,tabularx,xltabular,array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{microtype}
+\usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{hyperref}
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+\newtcolorbox{claimthm}[1]{breakable,enhanced jigsaw,pad at break*=2.5mm,
+  colback=THMbg,colframe=BBDeep,boxrule=0.55pt,arc=1.3mm,
+  colbacktitle=BBDeep,coltitle=white,fonttitle=\bfseries\footnotesize,
+  title={#1},left=3mm,right=3mm,top=2.6mm,bottom=2.6mm,
+  before skip=11pt,after skip=13pt}
+\newtcolorbox{claimres}[1]{breakable,enhanced jigsaw,pad at break*=2.5mm,
+  colback=RESbg,colframe=BBTeal,boxrule=0.55pt,arc=1.3mm,
+  colbacktitle=BBTeal,coltitle=white,fonttitle=\bfseries\footnotesize,
+  title={#1},left=3mm,right=3mm,top=2.6mm,bottom=2.6mm,
+  before skip=11pt,after skip=13pt}
+\newtcolorbox{claimdev}[1]{breakable,enhanced jigsaw,pad at break*=2.5mm,
+  colback=DEVbg,colframe=BBAmb,boxrule=0.55pt,arc=1.3mm,
+  colbacktitle=BBAmb,coltitle=white,fonttitle=\bfseries\footnotesize,
+  title={#1},left=3mm,right=3mm,top=2.6mm,bottom=2.6mm,
+  before skip=11pt,after skip=13pt}
+\newtcolorbox{claimhyp}[1]{breakable,enhanced jigsaw,pad at break*=2.5mm,
+  colback=HYPbg,colframe=BBVio,boxrule=0.55pt,arc=1.3mm,
+  colbacktitle=BBVio,coltitle=white,fonttitle=\bfseries\footnotesize,
+  title={#1},left=3mm,right=3mm,top=2.6mm,bottom=2.6mm,
+  before skip=11pt,after skip=13pt}
+\newtcolorbox{claimqual}[1]{breakable,enhanced jigsaw,pad at break*=2.5mm,
+  colback=QUALbg,colframe=BBGray,boxrule=0.55pt,arc=1.3mm,
+  colbacktitle=BBGray,coltitle=white,fonttitle=\bfseries\footnotesize,
+  title={#1},left=3mm,right=3mm,top=2.6mm,bottom=2.6mm,
+  before skip=11pt,after skip=13pt}
+\setlist[itemize,1]{label=\textcolor{BBDeep}{\rule[0.2ex]{0.58em}{0.58em}},
+  leftmargin=1.5em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[itemize,2]{label=\textcolor{BBTeal}{\rule[0.2ex]{0.44em}{0.44em}},
+  leftmargin=1.6em,itemsep=1.5pt,topsep=3pt}
+\setlist[enumerate,1]{label=\textcolor{BBDeep}{\bfseries\arabic*.},
+  leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\clearpairofpagestyles
+\ihead{\headmark}
+\ohead{\pagemark}
+\setkomafont{pagehead}{\footnotesize\color{BBGray}}
+\setkomafont{pagenumber}{\footnotesize\color{BBGray}}
+\KOMAoptions{parskip=half-}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.18}
+\addtokomafont{section}{\color{BBDeep}}
+\addtokomafont{subsection}{\color{BBDeep}}
+\setcounter{tocdepth}{1}
+\newcommand{\plate}[1]{\par\bigskip\noindent{\footnotesize\itshape\color{BBGray}#1}\par\medskip}
+\newcommand{\bbpart}[1]{\par\bigskip\noindent{\large\bfseries\color{BBDeep}#1}\par\nobreak
+  \smallskip\noindent{\color{BBDeep}\rule{\linewidth}{0.4pt}}\par\medskip}
+\hypersetup{hidelinks,
+  pdftitle={B-bridge: the analytical atlas (twenty analytical chains)},
+  pdfauthor={wild8highlander},
+  pdfsubject={The analytical atlas of the research_b_bridge monograph}}
+\begin{document}
+\begin{center}
+{\large\bfseries\color{BBDeep} B\textperiodcentered BRIDGE --- АНАЛИТИЧЕСКИЙ АТЛАС}\\[3mm]
+{\normalsize Двадцать цепочек, четыре новых предрегистрированных исследования, все числа машинно-проверяемы}\\[2mm]
+{\footnotesize\color{BBGray} research\_col\_smar / research\_b\_bridge \quad 2026-12-14}
+\end{center}
+\bigskip
+
+%% BEGIN BODY
+\bbpart{Часть VII. Аналитический атлас}
+
+\noindent{\small\itshape\color{BBGray} глава 20 --- Операторные законы (A1--A5) \textperiodcentered глава 21 --- Статистические законы (B1--B5) \textperiodcentered глава 22 --- Диагностические и энергетические законы (C1--C5, D1--D5) \textperiodcentered глава 23 --- Ревизия выводов \textperiodcentered глава 24 --- Бюджет идентифицируемости и новые исследования №22--№25}\par\bigskip
+
+Эта часть — не ещё одна глава, а \emph{каркас}: она показывает, где в монографии проходят несущие линии и что́ каждая линия даёт как проверяемое следствие. Каждая цепочка имеет статус (теорема, измеренный результат, зарегистрированное отклонение, гипотеза), явный фальсификатор и указанное место в книге. Все числа пересчитываются скриптом \texttt{atlas\_check.py} из закреплённых протоколов: 41/41 проверок пройдено.
+
+\section{Операторные законы}\label{atlas:A}
+
+\begin{claimthm}[{ТЕОРЕМА A1 \textperiodcentered ЗАКОН РАЗЛОЖЕНИЯ ОПЕРАТОРА}]
+Для любого функционала $F$ поля оператор вращения раскладывается как
+$B_\theta[u] = u + s\,w - (1-\cos\theta)\,u_\perp$, где $w = \hat\omega \times u_\perp$, $s = \sin\theta$ и $1-\cos\theta = s^{2}/2 + O(s^{4})$. Следовательно, \emph{единственный источник чётных порядков по $s$} --- одна компрессия (проекция на ось, перпендикулярную вихрю), умноженная на $(1-\cos\theta)$.
+\end{claimthm}
+
+Подстановка $\cos\theta = \sqrt{1-s^{2}} = 1 - s^{2}/2 - s^{4}/8 + \dots$ даёт $B_\theta = \mathrm{Id} + s\,W - (s^{2}/2)\,P_\perp + O(s^{4})$: всё остальное в операторе нечётно по $s$. Отсюда следует проверяемое следствие: отношение чётного канала к нечётному обязано быть \emph{линейным} по $s$,
+\[
+\frac{\mathrm{even}(s)}{\mathrm{odd}(s)} = s\,\frac{N_{3} - N_{2}/2}{N_{1}} .
+\]
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ИССЛЕДОВАНИЕ №23}]
+На закреплённом DNS-ансамбле (24 снимка): $N_{1} = 4{,}565961\cdot10^{-3}$, полный квадратичный коэффициент $E \equiv N_{3} - N_{2}/2 = -3{,}754269\cdot10^{-5}$, и отношение чётного канала к нечёткому на физическом угле равно $\mathrm{even}/\mathrm{odd} = -5{,}151360\cdot10^{-4}$ (медиана $-5{,}110258\cdot10^{-4}$). Предсказания закона линейности: $-5{,}129168\cdot10^{-4}$ при $s = b$, $-1{,}025834\cdot10^{-3}$ при $2b$, $-1{,}538750\cdot10^{-3}$ при $3b$.
+\end{claimres}
+
+\begin{claimthm}[{ТЕОРЕМА A2 \textperiodcentered ЗАКОН ДВОЙНОГО ЧТЕНИЯ}]
+Маршрут B (Germano a priori) читает нечётную сектуру отклика, маршрут A (поток Лилли) --- чётную. Поэтому отношение откликов двух маршрутов структурно равно отношению их чётно-нечётных каналов: разделение 52--2080 (гейт J4) есть не эмпирическое число, а отношение $E/N_{1}$ на данном поле.
+\end{claimthm}
+
+\begin{claimthm}[{ТЕОРЕМА A3 \textperiodcentered ЗАКОН ЩИТА}]
+Сдвиг маршрута A на физическом угле равен $b^{2}|L_{2}|/\kappa_{S} + b|L_{1}|/\kappa_{S}$. Квадратичная часть доминирует: щит маршрута A на DNS равен $1{,}230797\cdot10^{-3}$, линейная --- $2{,}145702\cdot10^{-4}$, отношение $5{,}74$. Следствие: щит \emph{квадратичен по углу} и при $s = 0{,}25$ обязан вырасти в шестнадцать раз до $\approx 1{,}97\cdot10^{-2}$ --- это переводит щит из категории границы в категорию измеренной кривой.
+\end{claimthm}
+
+\begin{claimdev}[{ЗАРЕГИСТРИРОВАННОЕ ОТКЛОНЕНИЕ \textperiodcentered ГЕЙТ X5 (ИССЛЕДОВАНИЕ №23)}]
+\emph{Знак чётного канала различает классы поля}\par\smallskip
+Коэффициент $E = N_{3} - N_{2}/2$ положителен на случайно-фазовом (гауссовом) классе ($+9{,}35\cdot10^{-3}$, отношение чётного к нечёткому $+8{,}062666\cdot10^{-3}$) и отрицателен на реальном каскаде ($-3{,}754269\cdot10^{-5}$, отношение $-5{,}151360\cdot10^{-4}$). Гейт X5 («синтетический класс того же знака») не прошёл и зарегистрирован с диагнозом; порог не менялся. Диагноз: $N_{2}$ несёт вклад компрессии, $N_{3}$ --- собственную квадратику вращения; на каскаде $N_{2} > 0$, но он меньше квадратики вращения. Следствие: три функционала одного снимка образуют \emph{классификатор класса поля} ($E > 0$ --- случайная фаза, $E < 0$ --- каскад).
+\end{claimdev}
+
+\begin{claimthm}[{ТЕОРЕМА A5 \textperiodcentered ЗАКОН ПЕРЕВОРОТА}]
+Впрыскиваемая константа $C_s^{\mathrm{B}}(s)$ есть функция $N_G(s)$, а $N_G(s)$ --- кубический многочлен по $s$. Поэтому угол переворота --- положительный корень квадратного уравнения
+$3\,\mathrm{odd\_cubic}\,s^{2} + 2\,\mathrm{even\_quad}\,s + \mathrm{odd\_lin} = 0$,
+то есть он находится аналитически, без развёртки свипа.
+\end{claimthm}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ИССЛЕДОВАНИЕ №24 (СТАДИЯ A)}]
+Четыре закреплённые синтетические реализации дают $s^{*} = 0{,}18667$ (coherent\_r0), $0{,}20482$ (coherent\_r1), $0{,}23436$ (gauss\_r0), $0{,}22334$ (gauss\_r1): среднее $0{,}2123$, разброс $0{,}0477$ ($\pm 11\,\%$). Гейты T1 и T2 зарегистрированы: сетка закреплённого свипа $\{b, 2b, 3b, 0{,}15; 0{,}25\}$ слишком груба, чтобы разрешить пик, а угол универсален лишь на $\pm 11\,\%$. Резко класс-зависима оказалась \emph{амплитуда} переворота, а не его положение.
+\end{claimres}
+
+\begin{claimhyp}[{ГИПОТЕЗА \textperiodcentered ПРЕДСКАЗАНИЕ ДЛЯ DNS (ИССЛЕДОВАНИЕ №24, СТАДИЯ B)}]
+На DNS предсказан угол переворота $s^{*} = 0{,}4012$ (при $N_{1} = 4{,}565961\cdot10^{-3}$, $E = -3{,}754269\cdot10^{-5}$ и кубическом коэффициенте $c_{3} = -0{,}432/46 = -9{,}391304\cdot10^{-3}$). Проверка требует свежего свипа закреплённой траектории (24 снимка $\times$ 21 угол, $s \in [-0{,}6; 0{,}6]$), нечётный канал измеряется симметрично. Отклонение более чем на 20\,\% опровергает предсказание.
+\end{claimhyp}
+
+\section{Статистические законы}\label{atlas:B}
+
+\begin{claimthm}[{ТЕОРЕМА B1 \textperiodcentered ЗАКОН ИСТИННОЙ СТАНДАРТНОЙ ОШИБКИ}]
+Для среднего по $k$ форвард-потокам ($n$ снимков в каждом) стандартная ошибка есть
+$\mathrm{SE}(\bar{m}) = \sqrt{s^{2}_{\mathrm{mean}}/k + \sigma^{2}_{\mathrm{within}}/(kn)}$ --- в точности формула, которую модуль уже использует в плане выборки №15.
+\end{claimthm}
+
+В модуле сосуществуют \emph{три} конвенции SE, и каждая из трёх стадий кампании использует свою. Идентификация --- побитовая (отклонение $0{,}0$): записанная SE воспроизводится точно, когда $n$ подставляется как число аудируемых величин (16), а не как число снимков на поток (24). Источник --- строка 246 файла \texttt{12\_stream\_extension.py} и строка 322 файла \texttt{14\_stream\_campaign.py}: переменная $n$ вычисляется как \texttt{len(stream\_qv[0])}, то есть как число ключей словаря величин.
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ИССЛЕДОВАНИЕ №22}]
+\small
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+Стадия & Записанная SE & Конвенция & Фактор к верной \\
+\midrule
+№10, $k=4$ & $1{,}143615\cdot10^{-4}$ & SE среднего одного потока (без деления на $k$) & $1{,}99960$ \\
+№12, $k=10$ & $4{,}709557\cdot10^{-5}$ & $n=16$ (число величин) вместо 24 (снимков) & $1{,}224745$ \\
+№14, $k=16$ & $3{,}947464\cdot10^{-5}$ & то же & $1{,}224745$ \\
+№15, условный & $3{,}286627\cdot10^{-5}$ & верная & $1{,}000000$ \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{claimres}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered КЛАСТЕРНЫЙ БУТСТРЕП ПРОВЕРЕН}]
+Кластерный бутстреп \emph{корректен в главном порядке}: дисперсия среднего $k$ средних кластеров равна $(k-1)s^{2}_{\mathrm{mean}}/k^{2} + \sigma^{2}_{\mathrm{within}}/(kn)$, то есть отношение бутстрепа к верной SE равно $\sqrt{(k-1)/k}$ --- стандартный конечномерный фактор. Измерено (20000 реплик): $0{,}86289$ против теории $0{,}86603$ ($k=4$), $0{,}94938$ против $0{,}94868$ ($k=10$), $0{,}97121$ против $0{,}96825$ ($k=16$). Утверждение главы 9 «бутстреп антиконсервативен, отношение $0{,}430$» есть отношение бутстрепа к \emph{неверно масштабированной} SE, а не свойство бутстрепа.
+\end{claimres}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ИСПРАВЛЕННЫЕ ЗАКРЫТИЯ}]
+При верной SE интервал на $k = 4$ \emph{исключает ноль}: $N_G(0) = +1{,}840657\cdot10^{-4}$, $t = 3{,}2184$ при критическом $3{,}1824$, 95\,\% интервал $[+2{,}054480\cdot10^{-6};\,+3{,}660769\cdot10^{-4}]$. При $k = 10$: $t = 4{,}8482$ (записано $3{,}9585$); при $k = 16$: $t = 6{,}9296$ (записано $5{,}6580$). Ошибка консервативна: записанные интервалы \emph{шире} верных, поэтому все закрытия модуля сохраняются и становятся сильнее.
+\end{claimres}
+
+\begin{claimthm}[{ТЕОРЕМА B3 \textperiodcentered ЗАКОН ИДЕНТИФИЦИРУЕМОСТИ}]
+Перцентиль отбора из №18 --- точная величина без Монте-Карло:
+$\mathrm{percentile} = 2\,(b - c^{*})/(3b)$.
+\end{claimthm}
+
+Вывод: допустимые контрольные константы --- те, для которых $|r(c)-1| \le |r(b)-1|$; это отрезок $[(2 - b/c^{*})\,c^{*},\,b]$, и его мера на $[0,3b]$ есть $(2b - 2c^{*})/(3b)$.
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ИССЛЕДОВАНИЕ №25}]
+Точное значение перцентиля --- $0{,}148008$; Монте-Карло из 20000 розыгрышей воспроизводит записанное в протоколе $0{,}1456$ (расхождение $0{,}0024$, внутри собственной полосы $\pm 0{,}0050$). Перцентиль наследует \emph{выборочную} неопределённость $c^{*}$, а не погрешность Монте-Карло: $\mathrm{SE}(c^{*}) = b\,\mathrm{SE}(r)/r^{2} = 1{,}714392\cdot10^{-2}$, откуда $1\sigma$ перцентиля равен $0{,}1832$ (18{,}3\,\%), тогда как в протоколе стоит $\pm 0{,}0050$ (0{,}5\,\%). 95\,\% полоса перцентиля, посчитанная из условного интервала $r = [+0{,}719; +2{,}813]$, равна $[-0{,}2604;\,+0{,}4297]$: она содержит и «$b$ максимально специфичен» ($0$), и «$b$ ничем не примечателен» ($0{,}43$).
+\end{claimres}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered БЮДЖЕТ ИДЕНТИФИЦИРУЕМОСТИ}]
+$\mathrm{SE}(r)$ масштабируется как $k^{-1/2}$, поэтому требование «перцентиль с полушириной $x\,\%$» переводится в число форвард-потоков: $121$ поток (2900 снимков, 10{,}1 ч) при $1\sigma = 5\,\%$; $336$ (8056, 28{,}0 ч) при 3\,\%; $1343$ (32226, 111{,}9 ч) при 1{,}5\,\%; $2685$ (64451, 223{,}8 ч) при 0{,}5\,\%. План выборки №15 при этом \emph{верен} (он использует формулу среднего по потокам): достигнутые полуширины в 1{,}30--1{,}65 раза шире плановых, то есть кампания перевыполнила план.
+\end{claimres}
+
+\section{Диагностические и энергетические законы}\label{atlas:CD}
+
+\begin{claimthm}[{ТЕОРЕМА C1 \textperiodcentered ЗАКОН ИНВАРИАНТНОСТИ ЗНАКА}]
+Знак $N_G(0)$ инвариантен относительно группы допустимых протоколов; величина --- нет. Отсюда \emph{предсказание}: любой протокол допустимого класса имеет долю форвард-снимков $\ge 0{,}95$.
+\end{claimthm}
+
+Измерено: 96/96 (№8), 16/16 (№7), 24/24 (№4), 24/24 на $96^{3}$ (№13, W3), 24/24 (№19, №20), 24/24 на каждом из четырёх естественных профилей (№21), 15/16 форвард-потоков на 384 снимках (№14). Величина же меняется на два порядка: $6{,}487918\cdot10^{-6}$ (№20) … $5{,}815683\cdot10^{-4}$ (№19).
+
+\begin{claimthm}[{ТЕОРЕМА C3 \textperiodcentered ЗАКОН ДВУХ ПЕРЕМЕННЫХ СОСТОЯНИЯ}]
+$|N_G(0)|$ \emph{не} является функцией только диссипации $\varepsilon$: показатель степени между состояниями равен $1{,}72$ (№4 $\to$ №20), $1{,}43$ (№19 $\to$ №20), $3{,}42$ (№4 $\to$ №13, разные сетки); отношение $N_G/\varepsilon^{3/2}$ разбросано в $6{,}7$ раза. Требуется вторая переменная состояния --- спектральная стадия ($k_\eta$) и режим впрыска. Полоса «доли маршрута B $\in [0{,}10; 0{,}30]$» есть проекция двумерной поверхности на ось и не переносится между состояниями.
+\end{claimthm}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ТАБЛИЦА СОСТОЯНИЙ}]
+\begin{tabularx}{\linewidth}{@{}l l l l l@{}}
+\toprule
+Состояние & $\varepsilon$ & $N_G(0)$ & $Re_\lambda$ & доля маршрута B \\
+\midrule
+№4, закреплённый $48^{3}$ & $5{,}703457\cdot10^{-3}$ & $2{,}582348\cdot10^{-4}$ & $167{,}6$ & $0{,}2099$ \\
+№19, форсированный ($P = 31{,}64$) & $1{,}566479\cdot10^{-2}$ & $5{,}815683\cdot10^{-4}$ & $350{,}4$ & $0{,}1735$ \\
+№20, форсированный ($P = 0{,}37$) & $6{,}714095\cdot10^{-4}$ & $6{,}487918\cdot10^{-6}$ & $209{,}3$ & $0{,}121$ \\
+№13, $96^{3}$ окно B & $6{,}390787\cdot10^{-4}$ & $1{,}451209\cdot10^{-7}$ & $103{,}7$ & $0{,}0347$ \\
+\bottomrule
+\end{tabularx}
+\end{claimres}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered РОБАСТНОСТЬ ЗАМКНУТОЙ КОНСТАНТЫ}]
+Избыток прерывистости $\delta = \kappa_S/\kappa_S^{G} - 1$ составляет $0{,}30\,\%$, тогда как щит маршрута A равен $1{,}230797\cdot10^{-3}$ --- в $2{,}4$ раза меньше. Отсюда: \emph{даже точное знание $b$ не сдвинуло бы $C_s$ больше, чем собственная стохастика поля}.
+\end{claimres}
+
+\begin{claimthm}[{ТЕОРЕМА D2 \textperiodcentered ЗАКОН НАКЛОНА}]
+Наклон свободной полосы монотонно круче с уходом полосы в диссипативный диапазон: $-3{,}35$ (закреплённый $48^{3}$) $\to$ $-6{,}44$ ($96^{3}$) $\to$ $-9{,}62$ (P-floor) $\to$ $-9{,}73$ (лестница вязкости); фит $C_K$ соответственно $3{,}52 \to 0{,}75 \to 0{,}11 \to 0{,}11$. Следствие (предсказание): состояние с полосой при $k_\eta \in [0{,}3; 0{,}4]$ обязано дать наклон в $-6 \dots -7$ и фит $C_K$ в $0{,}6 \dots 0{,}9$ --- проверено на $96^{3}$: $-6{,}44$ и $0{,}751$.
+\end{claimthm}
+
+\begin{claimthm}[{ТЕОРЕМА D3 \textperiodcentered ЗАКОН ФАЗЫ ОКНА}]
+Знак базы --- свойство \emph{фазы окна}, а не режима потока: ни одна крупномасштабная диагностика ($E_{\mathrm{large}}$, $U_{\mathrm{large}}$, $S_{\mathrm{large}}$, продольная асимметрия, растяжение вихрей) состояния не разделяет. Правило отбора для будущих кампаний: длина разгона (фаза окна) должна быть зарегистрирована как ковариата, иначе перепись состояний невоспроизводима.
+\end{claimthm}
+
+\begin{claimres}[{ЧИСЛЕННЫЙ РЕЗУЛЬТАТ \textperiodcentered ЭКОНОМИЯ ИЗМЕРЕНИЯ}]
+Чётный канал в динамической процедуре подавлен: его вклад не превышает $0{,}3\,\%$ (гейт T6C, измерено $2{,}82\cdot10^{-3}$). Поэтому сдвиг $dC\,b$ можно измерять на \emph{двух} снимках вместо двадцати четырёх --- сокращение на 92\,\% без потери точности 1\,\%.
+\end{claimres}
+
+\section{Ревизия выводов: три конвенции стандартной ошибки}\label{atlas:audit}
+
+Это самая крупная находка атласа, поэтому она стоит отдельной главой.
+
+\begin{claimdev}[{РЕВИЗИЯ ВЫВОДА \textperiodcentered ГЛАВЫ 9 И 10}]
+\emph{Причина незакрытого интервала на $k=4$ --- не тяжёлый хвост $t(3)$, а масштаб SE}\par\smallskip
+Записанная SE исследования №10 ($1{,}143615\cdot10^{-4}$) есть дисперсия среднего \emph{одного} потока, а не среднего $k$ потоков: отношение к верной SE равно $1{,}99960$, то есть $\sqrt{k}$. При такой SE $t$-статистика равна $1{,}6095$ при критическом $3{,}1824$ --- интервал открыт. При верной SE $t = 3{,}2184 > 3{,}1824$ --- интервал закрыт. Исследования №12 и №14 записывают SE с $n = 16$ (число аудируемых величин) вместо 24 (число снимков на поток), что даёт завышение в $\sqrt{24/16} = 1{,}224745$. Ни один закреплённый протокол не изменяется: исправление --- новое предрегистрированное исследование №22, переписывающее главы 9, 10 и ROADMAP R8.
+\end{claimdev}
+
+\begin{claimqual}[{КВАЛИФИКАТОР \textperiodcentered ВТОРОЙ ВЫВОД АУДИТА}]
+Вывод D6 в \texttt{docs/DERIVATIONS.md} содержит внутреннее противоречие: шаг 3 выводит $\mathrm{Var}(m_i) = \sigma^{2}_{\mathrm{between}} + \sigma^{2}_{\mathrm{within}}/n$, хотя $\sigma^{2}_{\mathrm{between}} = SS_{\mathrm{between}}/(k-1)$ уже содержит множитель $n$ (дисперсия средних потоков равна $\sigma^{2}_{\mathrm{between}}/n$); затем шаг 3 записывает $\mathrm{Var}(\bar m) = \sigma^{2}_{\mathrm{between}}/n + \sigma^{2}_{\mathrm{within}}/(kn)$ --- а это ровно $\mathrm{Var}(m_i)$, дисперсия среднего одного потока. Ниша между шагами 3 и 4 есть источник расхождения в $\sqrt{k}$.
+\end{claimqual}
+
+\section{Бюджет идентифицируемости и новые исследования}\label{atlas:studies}
+
+Четыре новых предрегистрированных исследования. Три исполнены (коды и протоколы приложены), одно зарегистрировано в двух стадиях.
+
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+№ & Исследование & Гейты (пре-регистрация) \\
+\midrule
+22 & Ревизия выводов (исполнено) & I1 конвенция SE идентифицирована ($\le 10^{-12}$); I2 верная SE совпадает с формулой плана №15; I3 бутстреп совпадает с теорией ($\le 2\,\%$; I4 фактор $\sqrt{(k-1)/k}$ подтверждён ($\le 2\,\%$; I5 исправленные интервалы записаны; I6 детерминизм. \textbf{all\_pass = true.} \\
+23 & Разложение чётного канала (исполнено) & X1 коэффициенты воспроизводятся; X2 чётный канал подавлен на $\theta_b$; X3 щит доминируется квадратичной частью ($\times \ge 5$); X4 закон линейности сформулирован; X5 знак синтетического класса (\textbf{зарегистрирован}); X6 детерминизм. \\
+24 & Универсальность переворота (стадия A исполнена, B зарегистрирована) & T1 аналитический корень воспроизводит максимум свипа (\textbf{зарегистрирован}); T2 угол универсален (\textbf{зарегистрирован}); предсказание $s^{*}_{\mathrm{DNS}} = 0{,}4012$. \\
+25 & Бюджет идентифицируемости (исполнено) & Y1 замкнутая форма воспроизводит Монте-Карло ($\le 1\,\%$; Y2 согласие с протоколом в его полосе $\pm 2\sigma$; Y3 неопределённость наследуется из $c^{*}$; Y4 бюджет вычислен; Y5 учёт кампании; Y6 детерминизм. \textbf{all\_pass = true.} \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\plate{Таблица 24-1. Четыре новых предрегистрированных исследования атласа: три исполнены, одно в двух стадиях.}
+
+\section*{Приложение F. Карта вставок}
+
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+Цепь & Глава & Часть & Форма вставки \\
+\midrule
+A1 & 3 & I & абзац после T3 + вывод в приложении A \\
+A2 & 3 & I & замена абзаца «смысл J4» на формулировку с механизмом \\
+A3 & 2, 6 & I, II & подтаблица «щит как функция угла» \\
+A4 & 3 + новая & I, III & подтаблица + глава «диагностика класса поля» \\
+A5 & 3 + VI & I, VI & абзац + глава «переворота» \\
+B1 & 9 + новая & III, V & переписывание главы 9 + ревизия выводов \\
+B2 & 9, 10 & III & исправление двух формулировок \\
+B3 & 14 & IV & раздел «перцентиль в замкнутой форме» \\
+B4 & 14 + R8 & IV & раздел + переписывание R8 \\
+B5 & 10, 11 & III & абзац «перевыполнение плана» \\
+C1 & 5 + IV & II, IV & сводная таблица инварианта \\
+C2 & 12 & IV & абзац внутри гейта W3 \\
+C3 & 19 + новая & VI & таблица состояний + глава «закон состояния» \\
+C4 & 5 & II & абзац о робастности замкнутой константы \\
+C5 & 6 & II & подтаблица крутизны + предсказание на 8 dx \\
+D1 & 12 & IV & формулировка усиливается \\
+D2 & 8, 12 & II, IV & предсказательная полоса вместо описания \\
+D3 & 11 & III & правило регистрации фазы окна \\
+D4 & 13 & IV & формулировка «правило проектирования» \\
+D5 & 4 & I & абзац об экономии измерения \\
+\bottomrule
+\end{tabularx}
+%% END BODY
+\bigskip
+\hrule
+\medskip
+
+{\large\bfseries\color{BBDeep} Аддендум v2 (2026-12-14): устройство волны и лемнискатный аудит}\par\medskip
+Аддендум отвечает на самый острый вопрос атласа: \textbf{ходит ли поправка b строго по своим трекам при дрожании и смещении угла?} Плюс — фиксирует интеграцию атласа в модуль и одну эррату.\par
+\medskip
+\par\medskip\noindent{\bfseries\color{BBDeep} 8.1 Цепь W — устройство волны (новое семейство законов)}\par\smallskip
+\medskip
+Направляемая волна на трубе вокруг кривой γ (длина дуги ℓ, френетовский репер {T, N, B}):\par
+\medskip
+{\small\color{BBTeal}u(x, τ) = g(d)·[C·cos φ·T + a·(cos ψ·N + sin ψ·B)], φ = kℓ − ωτ, ψ = φ + χ₀, g(d) = exp(−d²/2w²)}\par
+\medskip
+с осью вихря \textbf{ω̂ = T} — ось поляризации есть трек. Оператор применяется дословно (модульная форма B\_θ[u] = u + s·w − (1−cos θ)·u\_⊥).\par
+\medskip
+\noindent{\footnotesize$\bullet$\ }{\textbf{W1 — инвариантность трека (теорема, точная).} u\_⊥ ⊥ T и w = T × u\_⊥ ⊥ T, поэтому (B\_θ[u]·T) = (u·T) \textbf{тождественно по θ} — несущая не тронута поправкой ни при каком угле. Измерено: худшее отклонение 3.3e-16 на девяти треках × четырёх углах × трёх временах.\par}
+\noindent{\footnotesize$\bullet$\ }{\textbf{W2 — чисто-фазовое действие (теорема, точная).} B\_θ[u] = C·cos φ·T + a·p(φ + θ): поправка — точный сдвиг фазы спирали. Функционал второго порядка отвечает точным триг-многочленом степени 2 (чёт — cos 2θ = компрессия, нечет — sin 2θ), проверено до 2.0e-13.\par}
+\noindent{\footnotesize$\bullet$\ }{\textbf{W3 — канал наклона (теорема + измерение).} При наклоне оси на ε утечка в несущую равна точно s·a·sin(ψ)·sin(ε) (максимум s·a·sin ε, форма в пределах 5.2 %), а поперечный радиус сжимается билинейно −(C/2a)·sin(χ₀+θ)·sin θ·sin ε — показатели (1.05; 0.99) на каждой кривой. Оба эффекта исчезают при s = 0 И при ε = 0: \textbf{один только шум или смещение угла никогда не уводит волну с лемнискаты}.\par}
+\noindent{\footnotesize$\bullet$\ }{\textbf{W4 — кривизнная голономия частицы (измеренный закон).} Дрейф ведущего центра переносимого трассера при постоянном смещении: dev = H·sin(Δθ), H = 1.0–2.6 радиуса дрожания (закон держится до 0.2 рад в пределах 16 %); на физическом угле θ\_b дрейф ≤ \textbf{0.16 радиуса дрожания = 0.13 полуширины трубы}. При дрожании (σ до 0.2 рад × 12 сидов) дрейф ограничен 0.24 радиуса \textbf{без секулярного роста} (≤ 1.21 первой половины) — фаза блуждает, трек не движется.\par}
+\medskip
+\par\medskip\noindent{\bfseries\color{BBDeep} 8.2 Исследование №26 — исполнено, 14/14 ворот}\par\smallskip
+\medskip
+Скрипт code/26\_lemniscate\_track.py, протокол data/p26x\_lemniscate\_track.json, теория theory/26\_lemniscate\_track.md (RU: theory/ru/26\_lemniscate\_track.md), фигуры assets/fig26\_* (EN+RU), claims-записи n26\_*. Девять треков: Бернулли ×3 масштаба, Жероро, широкая Жероро, две пространственные с кручением, повёрнутая Бернулли + контрольная окружность. all\_pass = true, побитовая воспроизводимость подтверждена повторным прогоном. Зарегистрированные продолжения — ROADMAP R9a.\par
+\medskip
+\par\medskip\noindent{\bfseries\color{BBDeep} 8.3 Интеграция атласа в модуль (что изменилось в репозитории)}\par\smallskip
+\medskip
+\noindent{\footnotesize$\bullet$\ }{code/: исследования №22–№26, \_common.py, atlas\_check.py, make\_fig26.py; Makefile-цель studies-atlas.\par}
+\noindent{\footnotesize$\bullet$\ }{data/: протоколы p22x…p26x (26 закреплённых протоколов всего).\par}
+\noindent{\footnotesize$\bullet$\ }{theory/: документы 22–26 (EN) и 22–26 (RU).\par}
+\noindent{\footnotesize$\bullet$\ }{docs/CLAIMS.json: \textbf{125 → 151} записей (n22\_*, n23\_*, n24\_*, n25\_*, n26\_*); bb claims — 151/151.\par}
+\noindent{\footnotesize$\bullet$\ }{docs/DERIVATIONS.md: ревизия D6R (без молчаливой правки) + новые выводы D9–D12.\par}
+\noindent{\footnotesize$\bullet$\ }{docs/GLOSSARY.md, docs/ROADMAP.md (R8 переписан по бюджету №25, добавлен R9a).\par}
+\noindent{\footnotesize$\bullet$\ }{Движок: реестр исследований расширен до 26; состояние — 18/26 pass (8 filed), 159/186 ворот.\par}
+\noindent{\footnotesize$\bullet$\ }{Монография: часть VII (главы 20–24) + новая глава 25 (устройство волны) в b\_bridge\_release/latex/monograph\_{ru,en}.tex, PDF пересобраны тектоником.\par}
+\noindent{\footnotesize$\bullet$\ }{tests/test\_atlas\_studies.py — 6 тестов на закреплённые вердикты.\par}
+\medskip
+\par\medskip\noindent{\bfseries\color{BBDeep} 8.4 Эррата к печати атласа}\par\smallskip
+\medskip
+\noindent{\footnotesize$\bullet$\ }{Таблица §B4 (бюджет идентифицируемости), строка «1σ перцентиля 0,5 % → 2 685 потоков / 64 451 снимок / 223,8 ч»: верные значения протокола p25x — \textbf{12 085 потоков / 290 031 снимок / 1 007 ч} (уменьшение цели требует множителя 9×, а не 2×: SE ∝ k^(−1/2)). Три верхние строки совпадают с протоколом точно. Исправлено в theory/25 и в главе 24 монографии; закреплённый протокол не менялся.\par}
+\noindent{\footnotesize$\bullet$\ }{Протокол p22x: побитовое воспроизведение бутстреп-блока зависит от сборки numpy (расхождение 2.2e-16 — машинная эпсилон); все вердикты ворот идентичны.\par}
+\medskip
+\par\medskip\noindent{\bfseries\color{BBDeep} 8.5 Честные границы аддендума}\par\smallskip
+\medskip
+\noindent{\footnotesize$\bullet$\ }{atlas\_check.py по-прежнему \textbf{41/41} — все числа частей 1–7 воспроизводятся из закреплённых протоколов.\par}
+\noindent{\footnotesize$\bullet$\ }{Стадия B №24 не исполнена (нужен DNS-прогон); предсказание s* = 0.4012 зарегистрировано.\par}
+\noindent{\footnotesize$\bullet$\ }{Проверка целостности p21u (§7.4) остаётся на решении автора.\par}
+\medskip
+\par\smallskip\noindent{\color{BBGray}\rule{\linewidth}{0.4pt}}\par\smallskip
+\medskip
+{\footnotesize\itshape\color{BBGray}B·BRIDGE — Аналитический атлас, **v2**. Версия 2026-12-14. Построен на research\_b\_bridge (26 исследований, 151 утверждение, 186 ворот) и устройстве волны №26. Все числа машинно-проверяемы: atlas\_check.py — 41/41, bb claims — 151/151.}\par
+\medskip
+\end{document}

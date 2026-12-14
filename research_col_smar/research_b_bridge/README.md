@@ -4,13 +4,13 @@
 
 # 🌉 B·BRIDGE — the Phase-Coherence Program
 
-### **One geometric constant `b`. Two routes. Twenty-one measured studies — 15 verified, 6 findings filed. Every printed number machine-checked against the pinned protocols.**
+### **One geometric constant `b`. Two routes. Twenty-six measured studies — 18 verified, 8 findings filed. Every printed number machine-checked against the pinned protocols.**
 
 **English** · [Russian](README.ru.md) · [Web front-end](web/index.html) · [Docs]
 
-[![Studies](https://img.shields.io/badge/studies-21_measured_·_15_pass_·_6_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-one-studies)
-[![Gates](https://img.shields.io/badge/gates-125%2F149_pass_·_24_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
-[![Claims](https://img.shields.io/badge/claims-125%2F125_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
+[![Studies](https://img.shields.io/badge/studies-26_measured_·_18_pass_·_8_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-six-studies)
+[![Gates](https://img.shields.io/badge/gates-159%2F186_pass_·_27_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
+[![Claims](https://img.shields.io/badge/claims-151%2F151_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
 [![Tests](https://img.shields.io/badge/pytest-16%2F16_pass-3FB950?style=flat-square&labelColor=0B0F1A)](tests/)
 [![Engine](https://img.shields.io/badge/engine_selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](engine/)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_numpy--only-3776AB?style=flat-square&logo=python&logoColor=white)](#-quick-start)
@@ -42,7 +42,7 @@ constants from the geometric correction
 | 🧩 | [What is inside](#-what-is-inside) | 🎞️ | [Animation gallery](#-animation-gallery) |
 | ⚛️ | [The theory in one diagram](#-the-theory-in-one-diagram) | 🖼️ | [Figure gallery](#-figure-gallery) |
 | 🏭 | [The module pipeline](#-the-module-pipeline) | 🔬 | [Verification](#-verification) |
-| 🗺️ | [The twenty-one studies](#-the-twenty-one-studies) | 📊 | [Module statistics](#-module-statistics) |
+| 🗺️ | [The twenty-six studies](#-the-twenty-six-studies) | 📊 | [Module statistics](#-module-statistics) |
 | 🔀 | [The two routes](#-the-two-routes-where-the-geometry-enters) | 🧪 | [Provenance & honesty](#-provenance--honesty) |
 | 🚀 | [Quick start](#-quick-start) | 🧭 | [Repository placement](#-repository-placement) |
 | ⚙️ | [The engine CLI](#-the-engine-cli) | 🗺️ | [Roadmap snapshot](#-roadmap-snapshot) |
@@ -60,7 +60,7 @@ constants from the geometric correction
 | Does it survive real turbulence? | Yes — the b-shift rivals the dynamic base on a 48³ DNS (`r = 1.08–1.13`), and the forward base survives the cross-method solver | №4, №11, №17 |
 | Is `N_G(0)` resolved? | The **sign** is (96/96 → 384/384 snapshots); the **magnitude** closes at k = 10 and tightens at k = 16 (`t = 5.66`) | №10, №12, №14 |
 | Is `b` special? | `r(b) = 1.29` sits inside the conditional interval `[+0.72, +2.81]` — **data-compatible** (percentile 14.6 %) | №18 |
-| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (125/125) | engine + tests |
+| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (151/151) | engine + tests |
 | Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/] |
 
 <details>
@@ -90,7 +90,7 @@ research_b_bridge/
 ├── CITATION.cff ← how to cite the module 
 ├── LICENSE                          ← IPL-RP-1.0 (points at the root licenses)
 │
-├── code/                            ← 21 executable studies + the figure/GIF layers
+├── code/                            ← 26 executable studies + the figure/GIF layers
 │   ├── 01_audit_kappa.py            ← No.1: the executable κ_S moment-closure audit
 │   ├── 02_b_response_experiment.py  ← No.2: THE module — response calculus of B_θ
 │   ├── 03_joint_universality.py     ← No.3: theorems J1–J4 (imports №2, same fields)
@@ -112,17 +112,25 @@ research_b_bridge/
 │   ├── 19_forced_stationary.py      ← No.19: the forced-stationary protocol (R7 stage 1)
 │   ├── 20_forced_stationary_stage2.py ← No.20: stage 2 — the Re-targeted calibration (resumable)
 │   ├── 21_natural_forcing.py        ← No.21: the natural-forcing response (sun/moon/wind/water)
+│   ├── 22_inferential_reaudit.py    ← No.22: the SE re-audit (three conventions, bitwise ID)
+│   ├── 23_even_channel_decomposition.py ← No.23: the even channel and the Route-A shield
+│   ├── 24_turnover_universality.py  ← No.24: the turnover angle as a quadratic root
+│   ├── 25_identifiability_budget.py ← No.25: the percentile closed form + the stream budget
+│   ├── 26_lemniscate_track.py       ← No.26: the wave device — does b walk the lemniscates?
+│   ├── atlas_check.py · _common.py  ← the atlas machine check (41/41) + shared helpers
 │   ├── sk_core.py · sk_core_kappa.py· p4_dns_les.py   ← pinned copies of the master track
 │   ├── make_figures.py              ← regenerates fig1–fig20 (PNG+SVG, EN+RU) from the protocols
+│   ├── make_fig26.py                ← regenerates fig26 (the lemniscate audit figures, EN+RU)
 │   ├── make_gifs.py                 ← gif1–gif12 (incl. the DNS-trajectory layer)
 │   ├── make_gifs_v2.py              ← gif13–gif20 (data-only, no DNS re-run)
 │   ├── no2/ · no3/ · no4/           ← the frozen per-study research packages
 │   └── README.md                    ← the code folder guide (EN) · [RU](code/README.ru.md)
 │
-├── theory/                          ← the theory documents, one per study (21 EN + 15 RU)
+├── theory/                          ← the theory documents, one per study (26 EN + 19 RU)
 │   └── ru/                          ← the Russian set
-├── data/                            ← 22 pinned JSON protocols (21 studies + 1 rerun audit)
-├── assets/                          ← 80 figures (20 studies × PNG+SVG × EN/RU) + 40 GIFs
+├── atlas/                           ← the analytical atlas (RU+EN md + LaTeX, v2 with the wave device)
+├── data/                            ← 26 pinned JSON protocols (26 studies + 1 rerun audit)
+├── assets/                          ← 84 figures (22 studies × PNG+SVG × EN/RU) + 40 GIFs
 │   ├── branding/                    ← logo, banner, avatar, social card, hero animations
 │   └── ru/                          ← the Russian-labelled set
 ├── engine/                          ← the management and calculation layer (7 modules)
@@ -130,7 +138,7 @@ research_b_bridge/
 │   ├── index.html · assets/ · data/ · figures/
 │   └── source/                      ← the TypeScript/Vite source of the laboratory
 ├── docs/                            ← the module's own documentation (11 files)
-├── tests/                           ← 8 pytest files against the pinned protocols
+├── tests/                           ← 9 pytest files against the pinned protocols
 ├── tools/                           ← external-data comparators (JHTDB)
 └── push_packages/                   ← the preserved per-study push machinery (no2–no12)
 ```
@@ -208,13 +216,13 @@ flowchart TD
 `code/` file that produced it; `bb manifest` pins the SHA-256 of every file
 in the folder; `bb claims` re-derives every headline number printed here;
 `pytest` recomputes the engine's formulas independently; the browser
-laboratory re-computes SHA-256 of the files it serves and re-resolves 90
+laboratory re-computes SHA-256 of the files it serves and re-resolves 151
 claims against the protocols. Four independent witnesses, one data set.
 ---
 
-## 🗺️ The twenty-one studies
+## 🗺️ The twenty-six studies
 
-Three eras, one arc. Every study is a **pre-registered protocol**: fixed
+Four eras, one arc. Every study is a **pre-registered protocol**: fixed
 seeds, fixed grids, gates with an independent formula and a threshold, and a
 pinned JSON in `data/` that locks the code by SHA-256. A gate that cannot be
 computed fails honestly; a failed gate is *filed*, never hidden.
@@ -303,6 +311,22 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 </details>
 
+### Era IV — the analytical atlas and the wave device (№22–№26)
+
+The atlas integration (2026-12-14): four pre-registered audit studies over
+the pinned protocols (pure functions of the committed data, no DNS, no
+tuning) plus the geometric audit of the operator itself — the wave device
+on eight lemniscates. Everything below is machine-checked
+(`atlas_check.py` — 41/41) and registered in the claims ledger.
+
+| # | Study | Question | Verdict | Protocol |
+|---|---|---|---|---|
+| **№22** | **The inferential re-audit** | Which standard error does each pooled interval actually use? | ✅ the conventions are identified **bitwise** (№10 = one-stream SE, √k too large; №12/№14 divided by 16 quantities instead of 24 snapshots); with the corrected SE **k = 4 closes: t = 3.2184 > 3.1824**, k = 10/16 tighten to t = 4.85/6.93; the cluster bootstrap is **correct** in leading order (0.86289 = √((k−1)/k) within 0.4 %) — every pinned closure survives and strengthens | 🔒 `p22x` |
+| **№23** | **The even-channel decomposition** | What is the Route-A shield as a number? | ✅ even/odd at θ_b = **−5.15·10⁻⁴** (Route B is pure odd to 5 digits); the shield is **quadratic-dominated** (1.23·10⁻³ vs 2.15·10⁻⁴, ratio 5.74); the linearity law predicts 2b/3b; 📋 **filed**: X5 — the sign of E = N3−N2/2 **classifies the field** (gaussian +8.1·10⁻³ vs DNS −5.2·10⁻⁴) | 🔒 `p23x` |
+| **№24** | **The turnover universality** | Is the turnover angle the root of a quadratic? | ✅ stage A: analytic roots 0.18667/0.20482/0.23436/0.22334 (mean 0.2123); the **registered DNS prediction s* = 0.4012** awaits the stage-B sweep; 📋 **filed**: T1 (the pinned sweep grid is too coarse) and T2 (the amplitude, not the position, is class-dependent) | 🔒 `p24x` |
+| **№25** | **The identifiability budget** | What does the selection percentile measure? | ✅ the exact closed form **2(b−c*)/(3b) = 0.148008**; the honest 1σ **inherits the sampling error of c\*: 0.1832 — 37× the Monte-Carlo band**; the 95 % band [−0.26; +0.43] contains both "b maximally specific" and "b unremarkable"; the budget: 5 % → 121 streams, 1.5 % → 1,343 (≈ 112 h) | 🔒 `p25x` |
+| **№26** | **The lemniscate track audit (the wave device)** | Does the b-correction walk the lemniscates exactly under angle jitter and offset? | ✅ **YES — exactly**: the carrier is untouched (3.3·10⁻¹⁶), the helix phase advances by exactly θ (8.9·10⁻¹⁶ rad) on 8 lemniscates + a circle control; the packet holonomy drift = H·sin(Δθ), at θ_b ≤ **0.16 quiver = 0.13 tube half-widths**; jitter bounded (≤ 0.24 quiver, no secular walk-off); the only track-leaving channel is the **axis tilt, bilinear sin θ·sin ε** — the leak = s·a·sin ε within 5.2 %, the radius shrink exponents (1.05, 0.99); the degree-2 Fourier response exact to 2.0·10⁻¹³ — **14/14 gates, bitwise reproducible** | 🔒 `p26x` |
+
 ### The arc of the program
 
 **№1** finds that the constants live on two independent routes and only one
@@ -350,7 +374,10 @@ flowchart LR
     subgraph E3["Era III · campaign"]
         N12["№12 📋"] --- N13["№13 📋"] --- N14["№14 ✅"] --- N15["№15 ✅"] --- N16["№16 ✅"] --- N17["№17 📋"] --- N18["№18 ✅"] --- N19["№19 📋"] --- N20["№20 📋"] --- N21["№21 📋"]
     end
-    E1 --> E2 --> E3
+    subgraph E4["Era IV · atlas + wave device"]
+        N22["№22 ✅"] --- N23["№23 📋"] --- N24["№24 📋"] --- N25["№25 ✅"] --- N26["№26 ✅"]
+    end
+    E1 --> E2 --> E3 --> E4
 ```
 
 ✅ = all gates pass · 📋 = at least one gate **filed** (documented finding,
@@ -407,7 +434,16 @@ python3 19_forced_stationary.py        # №19: forced-stationary stage 1 (~10 m
 python3 20_forced_stationary_stage2.py # №20: stage 2 calibration (~85 min; resumable)
 python3 21_natural_forcing.py          # №21: natural-forcing response (~2 h; resumable)
 
+# Era IV — the atlas audits (pure functions of the pinned protocols; seconds)
+python3 22_inferential_reaudit.py      # №22: the SE re-audit → p22x_inferential_reaudit.json
+python3 23_even_channel_decomposition.py  # №23: the even channel → p23x_even_channel.json
+python3 24_turnover_universality.py    # №24: the turnover roots → p24x_turnover_universality.json
+python3 25_identifiability_budget.py   # №25: the percentile budget → p25x_identifiability_budget.json
+python3 26_lemniscate_track.py         # №26: the wave device on the lemniscates (~3 min)
+python3 atlas_check.py                 # the atlas machine check: 41/41
+
 python3 make_figures.py                # fig7–20 → ../assets/ (EN+RU); --all for fig1–6
+python3 make_fig26.py                  # fig26 → ../assets/ (EN+RU)
 python3 make_gifs.py                   # gif1–12 (re-runs the pinned DNS trajectory)
 python3 make_gifs_v2.py                # gif13–20 (data-only, seconds)
 ```
@@ -453,8 +489,8 @@ python3 bb_cli.py calc cs --ck 1.5 --kappa 1.1418394
 Current state (as verified on the committed tree):
 
 ```text
-studies: 15/21 pass (6 filed)     gates: 125/149 pass (24 filed)
-claims : 125/125 verified           selftest: 18/18 passed
+studies: 18/26 pass (8 filed)     gates: 159/186 pass (27 filed)
+claims : 151/151 verified           selftest: 18/18 passed
 manifest: every file pinned       pytest: 16/16 passed
 ```
 
@@ -476,10 +512,10 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Overview** | the master relation, KPI cards, the 18-step dramaturgy, the two-route table, the claims registry with live re-derivation |
 | **3D laboratory** | a real DNS in a web worker (12/16/24/32³ grids), volumetric raycast field, particle advection, three orthogonal slices, live spectrum, a-priori `C_s / N_G / κ_S` table |
 | **Studies** | interactive panels for the master relation, spectra, κ_S Monte-Carlo, the Δ-axis, B_θ response, universality, the dynamic procedure, the viscosity ladder, the error budget, streams & interval closure |
-| **Protocols** | all 21 studies with their gates and numbers straight from the pinned JSONs |
+| **Protocols** | all 26 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
-| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 125 claims |
+| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 151 claims |
 
 EN/RU switch, dark/light theme, no network, no build step. The TypeScript
 source lives in [`web/source/`] (`npm install && npm run dev`);
