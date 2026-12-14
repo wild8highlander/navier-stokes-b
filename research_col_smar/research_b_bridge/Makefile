@@ -3,6 +3,8 @@
 #   make            verify + export + manifest (the fast path)
 #   make studies    re-run the study scripts (minutes to hours; DNS)
 #   make studies-atlas  the Era IV audits (No.22-26 + atlas_check; seconds)
+#   make gate-g0    the G0 engine gate (No.27; the committed engine must
+#                   equal the exact dealiased Leray term; seconds)
 #   make figures    regenerate the figures from the pinned protocols
 #   make serve      local preview of the web front-end
 #   make package    build research_b_bridge_v3.zip
@@ -14,7 +16,7 @@ DATA    := data
 WEB     := web
 ROOT    := .
 
-.PHONY: all verify studies studies-fast studies-v4-dns studies-r7 studies-atlas test export figures manifest selftest serve package check-duplicates clean help
+.PHONY: all verify studies studies-fast studies-v4-dns studies-r7 studies-atlas gate-g0 test export figures manifest selftest serve package check-duplicates clean help
 
 help:
 	@sed -n '2,9p' Makefile
@@ -60,6 +62,16 @@ studies-atlas:
 	@cd $(CODE) && $(PY) 25_identifiability_budget.py && cp p25x_identifiability_budget.json ../$(DATA)/
 	@cd $(CODE) && $(PY) 26_lemniscate_track.py && cp p26x_lemniscate_track.json ../$(DATA)/
 	@cd $(CODE) && BB_ROOT=.. $(PY) atlas_check.py
+
+# the G0 engine gate (Research No.27, 2026-12-14): the committed engine
+# must equal the exact dealiased Leray term P[-(u.grad)u] to < 1e-4
+# relative L2 on Taylor-Green and a random solenoidal field (seconds).
+# NOTE: the full audit code/27_engine_audit_g0.py documents the DEFECT, so
+# its "original" arm must be reproduced at the v1 engine (git history:
+# p4_dns_les.py before the G0-fix commit); re-running it on the fixed
+# engine would overwrite its pinned protocol with a failing E1_orig gate.
+gate-g0:
+	@cd $(CODE) && BB_CODE_DIR=. $(PY) gate_G0_engine.py
 
 # the pytest suite (fast, no DNS)
 test:
