@@ -1,5 +1,17 @@
 """P4: 3D pseudo-spectral DNS and a priori / dynamic Smagorinsky tests.
 
+ENGINE VERSION 2 (the G0 fix, Research No.27, 2026-12-14).
+The v1 nonlinear term kept only the [:crit,:crit,:crit+1] block of the
+3/2-padded half-spectrum -- i.e. it dropped three of the four (kx,ky)
+quadrants -- and omitted the (npad/n)^3 padding normalisation, so nl(u)
+was NOT P[-(u.grad)u] (relative L2 error 0.989 on a random solenoidal
+field; exactly the (2/3)^3 factor with the quadrants fixed alone).
+Version 2 keeps all four quadrants and applies the normalisation; the
+exact-dealiased Leray reference is recovered to 4.8e-8 (random field) and
+2.6e-15 (Taylor-Green) relative L2 -- see protocol p27x_engine_audit_g0
+and docs/FIXES.md.  Every DNS-based study of this module is re-run under
+this engine; the pinned v1 protocols are superseded.
+
 Executes monograph ch. 9 on REAL turbulence (non-Gaussian, intermittent):
 
   (1) forced 3D DNS on a 48^3 periodic box, 2/3-rule dealiasing, RK2
@@ -45,6 +57,7 @@ STAT_SKIP = 400
 SAMPLE_EVERY = 4
 FCUT = 2.5
 P_INJECT = 0.1
+ENGINE_VERSION = "v2-g0fix (No.27: full quadrants + (npad/n)^3 normalisation)"
 
 
 def wavevectors(n: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
@@ -102,40 +115,45 @@ class DNS:
         return self.div_free(fh)
 
     def nl(self, uh: np.ndarray) -> np.ndarray:
-        """Dealiased pseudo-spectral non-linear term -u.j grad(u_i).
+        """Dealiased pseudo-spectral non-linear term -u.j grad(u_i), engine v2.
 
-        Uses the convective form N_i = -sum_j u_j du_i/dx_j evaluated on a
-        3/2-padded grid, followed by the Leray projection that removes the
-        longitudinal (pressure) part. The projection keeps the field
+        The convective form N_i = -sum_j u_j du_i/dx_j is evaluated on the
+        3/2-padded grid and followed by the Leray projection that removes
+        the longitudinal (pressure) part, so the field stays
         divergence-free in time: d/dt (k . u_h) = 0 exactly.
+
+        Engine v2 (the G0 fix, Research No.27): the padded half-spectrum
+        keeps ALL FOUR (kx,ky) quadrants -- the rows [0:crit+1] and
+        [n-crit:n] of the full-FFT ordering, the latter placed at
+        [npad-crit:npad] -- and the (npad/n)^3 padding normalisation is
+        applied, so that nl(uh) equals the exact dealiased Leray term
+        P[-(u.grad)u] to 4.8e-8 relative L2 on random solenoidal fields
+        and 2.6e-15 on Taylor-Green (protocol p27x_engine_audit_g0).
         """
-        npad = self.np
-        crit = self.crit
+        n, npad, crit = self.n, self.np, self.crit
+        src = np.r_[0:crit + 1, n - crit:n]
+        dst = np.r_[0:crit + 1, npad - crit:npad]
+        kz = np.arange(crit + 1)
+        sc = (npad / n) ** 3
+
+        def pad(comp: np.ndarray) -> np.ndarray:
+            out = np.zeros((npad, npad, npad // 2 + 1), dtype=complex)
+            out[np.ix_(dst, dst, kz)] = comp[np.ix_(src, src, kz)]
+            return out
 
         def phys(comp: np.ndarray) -> np.ndarray:
-            out = np.zeros((npad, npad, npad // 2 + 1), dtype=complex)
-            out[:crit, :crit, : crit + 1] = comp[:crit, :crit, : crit + 1]
-            return np.fft.irfftn(out, s=(npad, npad, npad), axes=(0, 1, 2))
+            return np.fft.irfftn(pad(comp), s=(npad, npad, npad),
+                                 axes=(0, 1, 2)) * sc
 
         up = np.stack([phys(uh[a]) for a in range(3)])
-        grad = []
-        for a in range(3):
-            for b in range(3):
-                # g = du_b/dx_a (component b, derivative direction a)
-                g = 1j * self.kv(a) * uh[b]
-                gp = np.zeros((npad, npad, npad // 2 + 1), dtype=complex)
-                gp[:crit, :crit, : crit + 1] = g[:crit, :crit, : crit + 1]
-                grad.append(np.fft.irfftn(gp, s=(npad, npad, npad), axes=(0, 1, 2)))
-        # nl_b = -sum_a u_a du_b/dx_a
+        # nl_b = -sum_a u_a du_b/dx_a  (all four quadrants, engine v2)
         nl_p = np.zeros((3, npad, npad, npad))
-        idx = 0
         for a in range(3):
             for b in range(3):
-                nl_p[b] -= up[a] * grad[idx]
-                idx += 1
-        fh = np.fft.rfftn(nl_p, axes=(1, 2, 3))
+                nl_p[b] -= up[a] * phys(1j * self.kv(a) * uh[b])
+        fh = np.fft.rfftn(nl_p, axes=(1, 2, 3)) / sc
         out = np.zeros_like(uh)
-        out[:, :crit, :crit, : crit + 1] = fh[:, :crit, :crit, : crit + 1]
+        out[np.ix_(range(3), src, src, kz)] = fh[np.ix_(range(3), dst, dst, kz)]
         # Leray projection: subtract the longitudinal part k (k.N)/|k|^2
         div = (self.kx * out[0] + self.ky * out[1] + self.kz * out[2]) / self.k2e
         out = np.stack([out[a] - self.kv(a) * div for a in range(3)])
