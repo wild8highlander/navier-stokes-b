@@ -20,10 +20,11 @@
 No. 2 and No. 3 pinned the response calculus on four protocol fields. Two
 of their findings were explicitly realization-level quantities that a
 4-field protocol can only hint at: the w³-turnover coefficient
-`c₃ ≈ −0.46` ("the same coefficient on all four fields — itself a
-universality candidate worth measuring on an ensemble", No. 3 §5.5) and
+`c₃ = −0.42…−0.46` ("the same sign and magnitude class on all four
+fields — itself a universality candidate worth measuring on an ensemble",
+No. 3 §5.4) and
 the even s²-channel of the Germano numerator, reproduced only at the
-25–65 % level on the fixed fields (No. 2 §3.1, No. 3 §2.1 caveat).
+0.35–0.76 level on the fixed fields (No. 2 §3.1, No. 3 §2.1 caveat).
 No. 7 turns both into ensemble statistics on 16 fresh realizations, and
 adds the ensemble statement the 4-field protocol could not make:
 
@@ -31,11 +32,11 @@ adds the ensemble statement the 4-field protocol could not make:
    4-field accident.** The a-priori constant manufactured at θ_b from the
    odd coherence signal, `c_s^{inj} = √(b·N⁽¹⁾/(Δ²⟨|S̄|³⟩))`, concentrates
    at **0.214 ± 0.006** (gaussian, range 0.206–0.226) and
-   **0.202 ± 0.013** (coherent, range 0.180–0.226) of the Route-A value —
+   **0.202 ± 0.013** (coherent, range 0.182–0.222) of the Route-A value —
    **16/16 realizations inside the pre-registered band [0.15, 0.30]**.
    The 20.9–22.4 % headline of No. 3 is thereby promoted from a 4-field
    observation to an ensemble-stable property of the K41-Pao protocol
-   class (two-sample spread ≤ 6 %).
+   class (relative std 2.7 % gaussian, 6.2 % coherent).
 2. **The w³-turnover coefficient is universal at the ±7 % level.** The
    odd cubic coefficient of the Route-B curve, measured per realization
    over the mid window |s| ≤ 0.25, is
@@ -48,7 +49,7 @@ adds the ensemble statement the 4-field protocol could not make:
 3. **The even-channel caveat is quantified as a distribution.** The
    measured/predicted ratio of the even s²-channel on the sign-symmetric
    class spreads over [0.10, 2.59] with median 0.66 across the 8 gaussian
-   realizations (No. 2/3 saw 0.36–0.76 on 2 fields): the even channel is
+   realizations (the four pinned fields: 0.35–0.76): the even channel is
    a genuinely realization-dependent quantity whose ensemble median
    reproduces the prediction at the ~66 % level — while its *magnitude*
    stays physically irrelevant (median |c₂/c₁| = 0.033, max 0.14, gate
@@ -56,17 +57,16 @@ adds the ensemble statement the 4-field protocol could not make:
    not a footnote.
 4. **The response calculus is machine-exact on every realization.** The
    probe-window linearity of the Germano carrier holds to
-   |c₁/N⁽¹⁾ − 1| ≤ **3·10⁻⁸** and of the triad carrier to ≤
+   |c₁/N⁽¹⁾ − 1| ≤ **6.3·10⁻⁸** and of the triad carrier to ≤
    **1.2·10⁻⁷** on all 16 realizations (gates G1/G2 ≤ 10⁻⁵) — the
    insertion theorem of No. 2 is not a property of four special fields
    but of the functional family itself.
 5. **The forward sign is ensemble-absolute.** `N_G^{odd}(b) > 0` on
    **16/16** realizations of both classes (gate G3) — the θ_b > 0
    handedness selects the forward (dissipative) manufactured closure on
-   the entire protocol class, with no exception and no marginal case
-   (the smallest odd numerator is 12σ above zero in realization units).
+   the entire protocol class, with no exception and no marginal case.
 6. **The κ_S shield is ensemble-stable.** The odd part of κ_S at θ_b is
-   −0.0002 ± 0.0005 relative (max |shift| 0.13 % over 16 realizations) —
+   −0.00013 ± 0.00054 relative (max |shift| 0.13 % over 16 realizations) —
    Route A stays b-neutral at the per-mille level across the ensemble,
    exactly as the selection rules demand.
 
@@ -85,8 +85,8 @@ of risk:
 | quantity | No. 2/3 status | No. 7 ensemble answer |
 |---|---|---|
 | `c_s^{inj}/C_s,A` | 0.209–0.224 on 4 fields | **0.214 ± 0.006 / 0.202 ± 0.013**, 16/16 in band |
-| w³-turnover `c₃` | ≈ −0.46, "same on all fields" | **−0.432 ± 0.030**, range [−0.467, −0.355] |
-| even s²-channel | 25–65 % of prediction, 2 fields | median 0.66, spread [0.10, 2.59] |
+| w³-turnover `c₃` | −0.42…−0.46, same sign class on all fields | **−0.432 ± 0.030**, range [−0.476, −0.355] |
+| even s²-channel | 0.35–0.76 of prediction, 4 fields | median 0.66, spread [0.10, 2.59] |
 
 The ensemble converts each from "a number on the pinned fields" into a
 distribution with a spread — and in all three cases the pinned values
@@ -112,15 +112,14 @@ mid-window [s, s³] fits, and the physical-angle verdict at ±b.
 | class | c_s^{inj}/C_s,A: mean ± std | range | in band [0.15, 0.30] |
 |---|---|---|---|
 | gaussian (8) | **0.2139 ± 0.0058** | [0.2061, 0.2259] | 8/8 |
-| coherent (8) | **0.2021 ± 0.0126** | [0.180, 0.226] | 8/8 |
-| pooled (16) | 0.208 ± 0.011 | [0.180, 0.226] | **16/16** |
+| coherent (8) | **0.2021 ± 0.0126** | [0.182, 0.222] | 8/8 |
+| pooled (16) | 0.208 ± 0.011 | [0.182, 0.226] | **16/16** |
 
-The gaussian class is tighter than the coherent one (0.6 % vs 1.3 %
-relative std) — on sign-symmetric fields the manufactured signal depends
+The gaussian class is tighter than the coherent one (std 0.0058 vs 0.0126;
+2.7 % vs 6.2 % relative) — on sign-symmetric fields the manufactured signal depends
 only on the insertion coefficient `N⁽¹⁾` (zero-mean parent), while the
 coherent class adds the base-numerator coupling. The forward sign holds
-on 16/16 (the smallest `N_G^{odd}(b)` in realization units is 12σ from
-zero). Reference example: gauss_r0 — `N⁽¹⁾ = +6.046·10⁻²`,
+on 16/16. Reference example: gauss_r0 — `N⁽¹⁾ = +6.046·10⁻²`,
 `β₁ = 2.219·10⁻²` (the pinned No. 3 field: 2.194·10⁻² — inside the
 ensemble spread), `c_s^{inj} = 0.0367`, fraction 0.226.
 
@@ -133,9 +132,10 @@ ensemble spread), `c_s^{inj} = 0.0367`, fraction 0.226.
 | pooled (16) | **−0.4319 ± 0.0304** | [−0.476, −0.355] |
 
 One negative coefficient of remarkable stability: ±7 % relative spread
-across two field classes with different sign structure. No. 3 measured
-c₃ ≈ −0.46 over the wide window (|s| ≤ 0.9) on the pinned fields; the
-mid-window ensemble value (−0.432 ± 0.030) is consistent with it and adds
+across two field classes with different sign structure. No. 3 pinned
+c₃ = −0.423…−0.461 over the ±b family (−0.453…−0.506 over the wide
+window |s| ≤ 0.9) on the pinned fields; the
+mid-window ensemble value (−0.432 ± 0.030) sits inside both and adds
 the population error bar. **Any candidate theory of the Route-B curve
 must now reproduce this number** — it is no longer "a fit coefficient"
 but a measured universality datum with an ensemble standard.
@@ -166,15 +166,15 @@ channel, subdominance gated.
 
 * The partition `N⁽¹⁾/M3⁽¹⁾` (No. 4's field-class diagnostic) is **not**
   an ensemble-stable number on the synthetic class: M3⁽¹⁾ changes sign
-  across realizations (gaussian values from +1.09·10⁻² to −9.69·10⁻²),
+  across realizations (gaussian values from +3.99·10⁻² to −9.69·10⁻²),
   so the ratio diverges near its zeros. The ensemble verdict refines
   No. 4: the partition is a *per-field* diagnostic (it separates field
   classes robustly — synthetic vs DNS — but not individual realizations
   within a class).
 * The `N⁽¹⁾` coefficient itself is ensemble-stable per class:
   gaussian +5.83·10⁻² ± 1.10·10⁻² (range [3.21, 7.05]·10⁻²), coherent
-  +6.65·10⁻² ± 1.29·10⁻² — the pinned No. 2 fields (7.23/6.57·10⁻²) sit
-  in the upper half of the gaussian spread, inside it.
+  +6.65·10⁻² ± 1.29·10⁻² — the pinned No. 2 fields (6.87 and 7.23·10⁻²) sit
+  at the upper edge of the gaussian spread (ensemble max 7.05·10⁻²).
 * κ_S odd shift at θ_b: −0.0002 ± 0.0005 relative, max 0.13 % — the
   Route-A shield at the per-mille level on the whole ensemble (T3
   selection rules, confirmed as a population statement).
@@ -194,12 +194,12 @@ channel, subdominance gated.
    ensemble universals: `c₃ = −0.432 ± 0.030` and the forward-sign
    absoluteness (16/16). A replacement theory that fails either fails on
    a population, not on a draw.
-3. **The DNS transfer keeps its anchor.** No. 4 measured the DNS cubic
-   channel as 46× weaker than synthetic (`c₃ = −0.0100` vs −0.459); the
-   ensemble pins the synthetic side at −0.432 ± 0.030, so the
-   synthetic-vs-DNS contrast is now a 40σ statement — the w³-turnover is
-   a property of the synthetic protocol class, and its absence on DNS is
-   a measured structural difference, not noise.
+3. **The DNS transfer keeps its anchor.** No. 4 measures the DNS cubic
+   channel at `c₃ ≈ −2.0·10⁻³` against the synthetic −0.432 ± 0.030
+   pinned here; the synthetic-vs-DNS contrast is two orders of
+   magnitude — the w³-turnover is a property of the synthetic protocol
+   class, and its absence on DNS is a measured structural difference,
+   not noise.
 4. **Next axis.** The ensemble protocol extends mechanically to the DNS
    side (the 24 snapshots of No. 4 are already an ensemble of one run);
    the remaining statistical gap is **between runs** — different forcing

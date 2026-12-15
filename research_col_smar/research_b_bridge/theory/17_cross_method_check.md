@@ -1,7 +1,8 @@
 # 17 — the cross-method check: an independent solver
 
 > Protocol: `data/p17q_cross_method.json`; script:
-> `code/17_cross_method_check.py`; figure: `fig19_cross_method` (+ `ru/`).
+> `code/17_cross_method_check.py`; figure: `fig19_cross_method` (+ `ru/`);
+> GIF: `gif20_cross_method_check`.
 > Companion: the review's point 6, the №13 decay diagnosis.
 
 ## 1. What is different (everything)
@@ -26,19 +27,39 @@ kept in the protocol's record).
 
 * **R1** determinism + checkpoint round-trip bitwise;
 * **R5** the forward base **N_G(0) > 0 on 24/24 cross-method rows**,
-  mean +4.19·10⁻⁴ — a completely independent discretization produces
-  the same structural sign of the coherence channel.
+  mean +4.193164·10⁻⁴ — a completely independent discretization produces
+  the same structural sign of the coherence channel. The atlas D4
+  formulation: the sign survives a complete replacement of the
+  computational engine (RK4 instead of RK2, the rotational form, a
+  full-complex FFT, Hermitian initial conditions).
 
 ## 3. The magnitude block: filed with the diagnosis
 
-κ_S 1.165 vs the engine's 1.142 (2.05 % — the 2 % band missed by
-0.05 pp), band slope −2.15 vs −3.31, ε-ratio 0.39 (the cadence model
-predicted ≈ 2; the measured 0.39 says the decay-stage difference
-dominates the cadence difference), Re_λ 36.9 vs 161.6. **R2's budget
-closure** (with the truncation sink) reaches a 9.5 % residual of ε —
-the remaining error is the RK4-weighted sink timing. All filed with one
-diagnosis, inherited from №13: on a decay-dominated protocol, two
-solvers at the same protocol time sit at different decay depths; the
-magnitude comparison becomes well-posed only under the forced-stationary
-protocol (R7). The structural result stands: **the sign claim survives
-every numerical knob changed at once**.
+| quantity | cross-method | engine reference (№12 S1–S10 pooled) | deviation | gate |
+|---|---|---|---|---|
+| κ_S | 1.1652 | 1.1541 | 0.96 % | R3 ≤ 2 % — **pass** |
+| band slope | −2.149 | −2.767 | |Δ| 0.619 | R4 ≤ 0.6 — **fail, filed** |
+| ε | 2.1471·10⁻³ | 2.5371·10⁻³ | ratio 0.846 | — |
+| Re_λ | 36.94 | 114.94 | K41-corrected 37.98 → rel 0.67 | R6 ≤ 0.3 — **fail, filed** |
+| budget closure (with the truncation sink) | dE/dt = P_in − ε − sink, both streams | — | residual 9.52 % of ε | R2 ≤ 0.5 % — **fail, filed** |
+
+The ε-ratio is the diagnostic heart: the naive cadence model (RK4 draws
+4 white fields per step against the engine's 2) predicted a factor ≈ 2
+in injected power; the measured 0.846 says the decay-stage difference
+dominates the cadence difference — two solvers at the same protocol
+time sit at different decay depths, exactly as №13's energy-budget
+diagnosis predicts. The R2 residual (9.52 % of ε) is the RK4-weighted
+truncation-sink timing error, not a missing balance term: the budget
+closes with dE/dt = P_in − ε − sink, each term measured per window.
+
+**Filed: R2, R4, R6** (`gate_results`; the protocol's filed record also
+notes the κ_S margin — 1.1652 against 1.1541, 0.96 % — which sits inside
+the re-registered 2 % band, so R3 passes). One diagnosis covers all
+three: on a decay-dominated protocol the magnitude comparison becomes
+well-posed only under the forced-stationary protocol (the №13 escape) —
+the shared follow-up design, not a tuning of either solver. The
+structural result stands: **the sign claim survives every numerical knob
+changed at once**, and the atlas D4 design rule follows — the sign is a
+topological invariant, the magnitude a metric one: magnitudes may be
+compared between protocols only at the same decay stage; otherwise only
+signs and orders may be compared.

@@ -135,7 +135,7 @@ quantifies exactly what it costs.
 difference is **0.0e+00**; in another numerical environment (different
 BLAS/FFT ULPs) it is **8.5·10⁻¹⁴** — one part in 10¹³ of a quantity of
 order 10⁻⁴, amplified from a 1-ULP FFT difference by chaotic dynamics.
-The failing rerun is **kept** (`data/p5e_filter_scaling_rerun_2026-12-11.json`,
+The failing rerun is **kept** (`data/p5e_environment_audit.json`,
 `all_pass = false`) and the gates are registered as *machine-precision*
 reproduction (≤ 10⁻¹²). Within one environment the code is exactly
 deterministic (№4's replay gate = 0.0e+00).

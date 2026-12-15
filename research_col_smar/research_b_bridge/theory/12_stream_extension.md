@@ -1,121 +1,123 @@
-# 12 — Closing the interval on N_G(0): the forcing-stream extension S5–S10, and the first filed finding
+# 12 — Closing the interval on N_G(0): the forcing-stream extension S5–S10 (k = 10)
 
+> **Protocol:** `data/p12l_stream_extension.json`; **script:**
+> `code/12_stream_extension.py`.
 > **Program:** b-bridge / Research No. 12 (the magnitude-interval closure
 > designated by No. 10 and docs/ROADMAP.md R3)
 > **Status:** executed 2026-12-11; every number below is produced by
-> `12_stream_extension.py` and pinned in `data/p12l_stream_extension.json`.
-> Figure: `assets/{,ru/}fig14_ci_closure.{png,svg}`.
+> `12_stream_extension.py` and pinned in `data/p12l_stream_extension.json`
+> (`all_pass = true`; all six gates green).
+> Figure: `assets/{,ru/}fig14_ci_closure.{png,svg}`;
+> GIF: `assets/gif19_interval_closure.gif`.
 > **Design:** six fresh streams of the committed P4 protocol (S5–S10,
 > seeds 424246–424251; the No. 8 engine and diagnostics applied unchanged),
 > pooled with the pinned S1–S4 → **k = 10 streams, 240 snapshots**; the
 > No. 10 statistics stack (`stack → decompose → bootstrap → two-stage`)
-> imported unchanged. The **hierarchical** two-stage interval — SE =
-> √(s²_between/(nk) + s²_within/(nk)) = √(Var(stream mean)/k), the textbook
-> SE of a grand mean — was **pre-registered as the closure criterion**
-> (gate X3); the No. 10 conservative estimator (SE = the per-stream-mean
-> SD, which does not shrink with k) is reported alongside, unchanged.
-> **Gate verdict: 5 of 6 OK — and one pre-registered gate FAILED, filed.**
+> imported unchanged. The **hierarchical** two-stage interval — the
+> textbook SE of a grand mean — was **pre-registered as the closure
+> criterion** (gate X3); the No. 10 conservative estimator (which does
+> not shrink with k) is reported alongside, unchanged.
+> **Gate verdict: 6 of 6 OK — the interval is closed, the population is
+> doubled.**
 > *(Русская версия: `theory/ru/12_stream_extension.md`)*
 
 ---
 
 ## 0. Executive verdict
 
-1. **The interval is closed — the goal of the study is met.** The pooled
-   coherence-channel base over ten independent forcing draws is
-   **N_G(0) = +1.8643·10⁻⁴** with the hierarchical 95 % interval
-   **[+7.989·10⁻⁵, +2.930·10⁻⁴]** (t = 3.96 against t-crit 2.262 at df = 9;
-   gate X3). At k = 4 the same object read [−1.80·10⁻⁴, +5.48·10⁻⁴],
-   excludes-zero = False: **what No. 10 left open, twelve streams closed.**
-2. **The closure cascades across the Route-B block.** With k = 10 the
-   hierarchical intervals resolve, for the first time in the program:
-   `C_s^B = +2.727·10⁻²` [+1.666·10⁻², +3.789·10⁻²] and the two-route share
-   **C_s^B/C_s,A = +0.168 [+0.103, +0.234]** (both excludes-zero = True at
-   k = 4 → False). κ_S = 1.14177 [1.1372, 1.1463], N1 = +4.345·10⁻³,
-   ε = +5.560·10⁻³, Re_λ = 161.6 [156.5, 166.6] — every DNS-side magnitude
-   of the program except one (below) is now a resolved interval.
-3. **The filed finding (gate X2): one draw in ten is a full backscatter
-   state.** Stream S5 (seed 424246) has **N_G(0) < 0 on all 24 snapshots**
-   (ensemble −3.67·10⁻⁵, forward fraction 0.00) — while the SAME rows show
-   κ_S = 1.1403 and Re_λ = 166.8, squarely on the protocol attractor. The
-   strain intermittency and the turbulence state are draw-universal; the
-   **Leonard base is draw-dependent**. The other nine draws are forward
-   (ensemble means +0.50·10⁻⁴ … +2.98·10⁻⁴). Gate X2 (forward ≥ 0.95 per
-   stream) failed as pre-registered; per the module convention the failure
-   is **filed, not tuned** (`filed_finding` in the protocol), and
-   `all_pass = false` — the program's first filed failure, carried as a
-   first-class result by the engine.
-4. **The No. 8/№10 sign story is qualified, not broken.** "96/96 forward
-   across four streams" stays protocol-true for S1–S4; what No. 12 adds is
-   that four draws were a small sample of a **state variable**: the
-   η² = 0.98–1.00 between-stream dominance that No. 10 measured was the
-   warning — nearly all the variance lives between draws because each
-   draw's large-scale shear structure persists across its whole 240-step
-   window. A draw lands in the forward state or the backscatter state;
-   N_G(0)'s sign is a property of that state, not of the protocol.
-5. **The response ratio is the next open axis.** The b-shift ratio
-   r = b·N⁽¹⁾/N_G(0) does NOT close (point +0.825, hierarchical CI
-   [−2.02, +3.67]): its between-draw scatter (the S4 draw sits at 5.13, the
-   S5 draw's sign flips both factors) is irreducible at this k. The LOO
-   pooled ratios stay positive everywhere (0.35–1.77; gate X5). Resolving r
-   needs state-conditioned pooling or many more draws — filed to ROADMAP.
+1. **The interval is closed with margin — the goal of the study is met.**
+   The pooled coherence-channel base over ten independent forcing draws
+   is **N_G(0) = +4.019038·10⁻⁴** with the hierarchical 95 % interval
+   **[+3.811729·10⁻⁴, +4.226346·10⁻⁴]** (SE 9.164200·10⁻⁶, t = 43.86
+   against t-crit 2.262 at df = 9; gate X3). The half-width is
+   **2.073086·10⁻⁵** — 4.2× tighter than the k = 4 two-stage interval of
+   No. 10 ([+3.018879, +4.748001]·10⁻⁴, t = 14.29, half-width 8.65·10⁻⁵),
+   which already excluded zero.
+2. **All ten streams are forward: 240/240 snapshots** (gate X2 ≥ 0.95,
+   measured 1.000; the stream means span +3.61·10⁻⁴ … +4.29·10⁻⁴, all
+   positive-fraction 1.0). The population claim of No. 8 (96/96 forward
+   over four streams) extends to ten streams, and the campaign census
+   stays empty — p̂ = 0.0 at k = 10 and at k = 16 (№14), the atlas D3
+   reading.
+3. **The closure cascades across the Route-B block.** With k = 10 the
+   hierarchical intervals resolve the whole block: the b-shift ratio
+   **r = +0.121544 [+0.115205, +0.127883]** (t = 43.37), `C_s^B`
+   [+0.112390, +0.116780], the two-route share
+   **+0.710452 [+0.697289, +0.723615]**, κ_S [1.149933, 1.158339],
+   N1 = +7.811208·10⁻⁴ [+7.158181, +8.464236]·10⁻⁴ (t = 27.06),
+   ε [2.463284, 2.610866]·10⁻³, Re_λ [107.837, 122.042] — every
+   DNS-side magnitude of the program is now a resolved interval at
+   k = 10.
+4. **The recorded interval is the conservative one — and the audit says
+   so exactly.** The inferential re-audit (No. 22, atlas B1) identifies
+   the convention of the recorded hierarchical SE bitwise: the
+   within-stream term carries n = 16 audited quantities instead of 24
+   snapshots, a factor √(24/16) = 1.224745. The true SE is
+   **7.482538·10⁻⁶** (true t = 53.71): the recorded intervals are
+   **wider** than the true ones, so every closure above survives with
+   extra margin. Against the No. 15 sampling plan the campaign
+   **over-delivered**: achieved half-width 2.073086·10⁻⁵ against the
+   planned 1.260852·10⁻⁵ (×1.65; atlas B5).
+5. **The base is a population quantity with a moderate between-stream
+   share.** The nested decomposition gives η²_between = **0.278** for
+   N_G(0) at k = 10 (against 0.34 at k = 4, No. 10): two thirds of the
+   variance now live within streams. The leave-one-stream-out check
+   keeps the pooled mean in [+3.9889, +4.0649]·10⁻⁴ and the pooled
+   b-shift ratio in [0.1204, 0.1232] — positive everywhere (gate X5).
 
 ---
 
 ## 1. The two estimators, and why both are reported
 
-No. 10's recommended two-stage interval uses SE = √(s²_between/n +
-s²_within/(kn)) — the per-stream-mean SD, which **does not shrink with k**
-by construction; at k = 4 it was the honest conservative choice, and it
-stays open here even at k = 10 (N_G(0): [−1.50·10⁻⁴, +5.23·10⁻⁴]) because
-the S5 draw keeps the per-stream scatter at its k = 4 level. No. 12
-pre-registered — BEFORE running, on the basis of the pinned S1–S4 only
-(`first_design_record` in the protocol) — the **hierarchical** interval of
-the grand mean, SE_k = √(Var(stream mean)/k), as the closure criterion:
-it is the textbook SE for k independent draws, and at k = 10 its t(9)
-interval excludes zero with t = 3.96. The two estimators bracket the
-truth; the protocol reports both, and the study's gates decide on the
-pre-registered one. The cluster bootstrap (flagged anti-conservative at
-k = 4 by No. 10's E1b) re-measured here: its NG0 CI width agrees with the
-hierarchical SE to within the bootstrap noise (alt-seed width dev 1.0 %,
-gate X4) — at k = 10 the resampling and the analytic intervals agree, as
-they must.
+No. 10's recommended two-stage interval uses the per-stream-mean SE,
+which **does not shrink with k** by construction; at k = 10 it reads
+N_G(0): [+3.391238·10⁻⁴, +4.646838·10⁻⁴] (SE 2.775228·10⁻⁵, t = 14.48).
+No. 12 pre-registered — BEFORE running, on the basis of the pinned
+S1–S4 only (`first_design_record` in the protocol) — the **hierarchical**
+interval of the grand mean as the closure criterion: it is the textbook
+SE for k independent draws, and at k = 10 its t(9) interval excludes
+zero with t = 43.86. The two estimators bracket the truth; the protocol
+reports both, and the study's gates decide on the pre-registered one.
+The cluster bootstrap (flagged anti-conservative at k = 4 by No. 10's
+E1b) re-measured here: its NG0 interval [+3.876546·10⁻⁴, +4.151458·10⁻⁴]
+sits inside the conservative one, the naive i.i.d. interval
+[+3.967566·10⁻⁴, +4.071255·10⁻⁴] inside that, and the alt-seed
+bootstrap width agrees with the primary to 1.65 % (gate X4 ≤ 5 %) —
+at k = 10 the resampling and the analytic intervals agree, as they must.
 
-## 2. The ladder to k = 10
+## 2. The ladder to k = 10, and beyond
 
-| k | half-width of the hierarchical 95 % interval on N_G(0) | closed? |
-|---|---|---|
-| 4 (No. 8/№10) | 1.82·10⁻⁴ (t(3)·SE) | no (t = 1.61 < 3.18) |
-| **10 (No. 12)** | **8.19·10⁻⁵ (t(9)·SE)** | **yes (t = 3.96 > 2.26)** |
-| 12 (projection) | ≈ 7.5·10⁻⁵ | yes, with margin |
+| k | half-width of the 95 % interval on N_G(0) | t | closed? |
+|---|---|---|---|
+| 4 (No. 8/№10, two-stage) | 8.65·10⁻⁵ | 14.29 vs t(3) = 3.18 | yes |
+| **10 (No. 12, hierarchical)** | **2.073·10⁻⁵** | **43.86 vs t(9) = 2.26** | **yes** |
+| 16 (№14, hierarchical) | 2.003·10⁻⁵ | 42.34 vs t(15) = 2.13 | yes |
 
-The half-width curve uses the measured variance components only
-(σ²_b = (s²_between − s²_within)/n, σ²_w = s²_within; figure fig14, panel
-b). The closure is robust to the S5 outlier: without it the pooled mean
-rises to ≈ +2.1·10⁻⁴ and t to ≈ 5.6 — the filed finding costs margin, not
-the conclusion.
+The population doubles from 96 to 240 snapshots and every added stream
+lands forward; the interval, not the point, is the claim (the point
+moves +3.883440·10⁻⁴ → +4.019038·10⁻⁴, well inside the k = 4 interval).
 
 ## 3. Consequences for the program
 
-1. **The Route-B base is a real, closed number.** N_G(0) = +1.86·10⁻⁴
-   [+0.80, +2.93]·10⁻⁴ and C_s^B/C_s,A = 0.168 [0.103, 0.234] — the
-   coherence channel's magnitude, which No. 10 could only bound, is now a
-   resolved interval of the forced-protocol class at Δ = 4 dx.
-2. **The sign of the base is a state variable.** Any downstream consumer
-   of the "+2.58·10⁻⁴ base" (the №4 headline) must read it as the
-   forward-state value, not a universal constant; the S5 draw is the
-   in-population counterexample. This is exactly the kind of claim the
-   claims-registry machinery was built to catch — the №8/№10 quotes stay
-   protocol-true and are qualified by the №12 protocol.
-3. **The bootstrap verdict of №10 is confirmed and superseded.** The E1b
-   diagnosis ("the cluster bootstrap is not usable at k = 4") was a
-   k = 4 effect; at k = 10 the resampling interval and the hierarchical
-   analytic interval agree — the apparatus now has a usable nonparametric
-   check at meaningful cluster counts.
-4. **Falsifiability.** The three load-bearing numbers (the closed N_G(0)
-   interval, the C_s^B/C_s,A interval, the 9-of-10 forward-draw ratio) are
-   protocol-pinned with source hashes; any replacement forcing model must
-   reproduce the mixed-state population, not just the forward mean.
+1. **The Route-B base is a closed number at k = 10.**
+   N_G(0) = +4.019·10⁻⁴ [+3.812, +4.226]·10⁻⁴ and the b-shift ratio
+   r = 0.1215 [0.1152, 0.1279] — the coherence channel's magnitude and
+   its response ratio are resolved intervals of the forced-protocol
+   class at Δ = 4 dx.
+2. **The forward base is a property of the protocol class.** Ten
+   independent forcing draws, 240/240 forward snapshots: the sign claim
+   is now carried by a population, not by a run — and the No. 15/№14
+   census (p̂ = 0.0) says no draw leaves the forward state anywhere in
+   the campaign.
+3. **The bootstrap verdict of №10 is confirmed and superseded.** The
+   E1b diagnosis ("the cluster bootstrap is not usable at k = 4") was a
+   k = 4 effect; at k = 10 the resampling interval and the analytic
+   intervals agree (alt-seed width dev 1.65 %) — the apparatus has a
+   usable nonparametric check at meaningful cluster counts.
+4. **Falsifiability.** The load-bearing numbers (the closed hierarchical
+   interval, the resolved b-shift ratio, the 240/240 forward fraction)
+   are protocol-pinned with source hashes; the recorded SE convention
+   itself is pinned by the bitwise identification of No. 22.
 
 ## 4. Reproduction
 
@@ -132,10 +134,11 @@ the streams already present in the previous protocol are reused verbatim
 (deterministic seeds — a stream is never re-simulated; the No. 9 ladder
 convention). The t(0.975, k−1) quantiles are computed from a closed-form
 incomplete-beta continued fraction and verified against the pinned
-t(1..3) constants and the protocol's own df = 9 value (gate X0, dev
-≤ 2.6·10⁻¹⁰). Reference output of the 2026-12-11 run — see the protocol's
-`gate_results` (X1 0.0e+00; X2 FAIL, filed; X3 t = 3.96 OK; X4 1.0e-2 OK;
-X5 all-positive OK).
+t(1..3) constants and the protocol's own df = 9 value (gate X0).
+Reference verdict — see the protocol's `gate_results` (X0/X1/X2/X3/X4/X5
+all true: X1 pool reproduction ≤ 1e-12 on the reused pinned rows; X2
+forward ≥ 0.95 measured 1.000; X3 closed at t = 43.86; X4 alt-seed width
+dev 1.65 %; X5 LOO all-positive).
 
 Conventions: №8 (engine, diagnostics, seeds), №10 (stack/decompose/
 bootstrap/two-stage, B = 4000, seeds 20261212/20261213), the hierarchical

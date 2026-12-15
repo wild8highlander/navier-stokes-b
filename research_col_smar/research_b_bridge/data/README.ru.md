@@ -21,7 +21,7 @@
 | `p3c_joint_universality.json` | №3 J1–J4 | J1–J4 × 4 поля | ✅ `all_pass = true` |
 | `p4d_dns_functional.json` | №4 единый функционал | T-D0…T-D4 | ✅ `all_pass = true` |
 | `p5e_filter_scaling.json` | №5 ось ширины фильтра | G1–G4 | ✅ `all_pass = true` |
-| `p5e_filter_scaling_rerun_2026-12-11.json` | №5 перезапуск (другой FFT) | G1–G4 | ⚠️ `all_pass = false` — квалификатор окружения, хранится как доказательство |
+| `p5e_environment_audit.json` | №5 перезапуск (другой FFT) | G1–G4 | ⚠️ `all_pass = false` — квалификатор окружения, хранится как доказательство |
 | `p6f_dynamic_b_procedure.json` | №6 динамическая процедура | T-6A…T-6C | ✅ `all_pass = true` |
 | `p7g_ensemble_robustness.json` | №7 16 реализаций | G1–G5 | ✅ `all_pass = true` |
 | `p8h_multistream.json` | №8 4 форсирующих потока | S1–S4 | ✅ `all_pass = true` |

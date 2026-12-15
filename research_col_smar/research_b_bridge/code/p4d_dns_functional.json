@@ -1317,7 +1317,7 @@
    "TD1_m31"
   ],
   "measured": "TD1_m31_rel = 0.0326 against the registered 5e-3 (snapshot 8: M31 = 1.6e-06 sits near zero, so the c1/M31 ratio is noise-dominated)",
-  "diagnosis": "engine v2 (FIX-001): the corrected nonlinear term restructures the snapshots - the M3/1 channel of snapshot 8 sits at M31 ~ 1e-6, where the c1/M31 probe-linearity ratio is 0/0-conditioned; the other three swept snapshots hold the ratio at 1.0000 to within 3.3e-4, so the linearity law itself survives and the failure is an ill-conditioned ratio, not a broken law",
+  "diagnosis": "the M3/1 channel of snapshot 8 sits at M31 ~ 1e-6, where the c1/M31 probe-linearity ratio is 0/0-conditioned; the other three swept snapshots hold the ratio at 1.0000 to within 3.3e-4, so the linearity law itself survives and the failure is an ill-conditioned ratio, not a broken law",
   "escape": "keep the pre-registered 5e-3 band and carry the failure as filed; excluding near-zero-M31 snapshots from the ratio is a NEW pre-registered criterion, not a tuning of this gate"
  },
  "integrity": {

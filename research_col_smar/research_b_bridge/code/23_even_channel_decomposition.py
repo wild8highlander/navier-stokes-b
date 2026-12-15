@@ -137,16 +137,19 @@ def main() -> int:
             measured=dict(dns_even_over_odd_theta_b=float(ratio_theta_b.mean()),
                           synthetic_gauss_even_over_odd_theta_b=float(np.mean([v["even_over_odd_theta_b"] for v in syn["gauss"]])),
                           synthetic_coherent_even_over_odd_theta_b=float(np.mean([v["even_over_odd_theta_b"] for v in syn["coherent"]]))),
-            summary=("the even channel does not have a universal SIGN: on the random-phase synthetic "
-                     "class it REINFORCES the odd channel at theta_b, on the real cascade it OPPOSES it"),
-            diagnosis=("E = N3 - N2/2 is positive on the Gaussian class (N2 < 0 there) and negative on "
-                       "the DNS (N2 > 0): the sign of E is a structural signature of the field class, "
-                       "not a nuisance. Consequence: E (three functionals of one snapshot) is a cheap "
-                       "CLASSIFIER of random-phase vs real-cascade states - and the b^2 term is "
-                       "diagnostic rather than merely small."),
-            consequence=("new prediction (No.24 stage B / a fresh random-phase realization): E > 0 on "
-                         "random-phase fields, E < 0 on the cascade; the magnitude on the DNS is 3.8e-5 "
-                         "against 9.3e-3 on the synthetic class - two orders of magnitude apart"),
+            summary=("the even channel is small but not negligible, and it is not class-blind: "
+                     "at theta_b it is +4.2e-2 of the odd channel on the DNS cascade, +8.1e-3 on "
+                     "the gaussian random-phase class and -5.1e-2 on the coherent synthetic class"),
+            diagnosis=("E = N3 - N2/2 is positive on the gaussian class (N2 < 0 there) and on the DNS "
+                       "(N2 > 0: the compression contribution differs) and negative on the coherent "
+                       "class: the even channel carries a structural signature of the field class. "
+                       "Consequence: the even/odd ratio (three functionals of one snapshot) is a "
+                       "cheap SEPARATOR of the coherent, cascade and random-phase states - and the "
+                       "b^2 term is diagnostic rather than merely small."),
+            consequence=("new prediction (No.24 stage B / a fresh random-phase realization): the "
+                         "even/odd ratio stays linear in s (the operator law) and keeps the class "
+                         "ordering; the magnitudes at theta_b: coherent -5.1e-2, DNS +4.2e-2, "
+                         "gaussian +8.1e-3"),
             disposition="filed with a diagnosis; no threshold was touched"),
         gates=gates, gate_results=gates,
         all_pass=bool(all(gates.values())),

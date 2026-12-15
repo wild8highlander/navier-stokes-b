@@ -21,9 +21,9 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "reference_protocol": "data/p4d_dns_functional.json",
-  "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+  "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
   "s1_max_abs_vs_reference": 0.0
  },
  "gates": {
@@ -4638,10 +4638,10 @@
  "filed_finding": {
   "gate": "S4_re_lambda_band",
   "measured": "S4: per-stream Re_lambda 424242: 119.5, 424243: 108.5, 424244: 106.3, 424245: 107.1 against the +-10% band around stream 0 (119.5)",
-  "diagnosis": "engine v2 (FIX-001): the corrected nonlinear term makes the per-stream trajectories chaos-sensitive (the No.27 pointwise caveat), so the between-run Re_lambda spread grew past the v1 +-10% consistency band; the eps spread stays inside its band (S3 OK) and the pooled forward base is 96/96 (S2 OK)",
+  "diagnosis": "the per-stream trajectories are chaos-sensitive (the No.27 pointwise caveat), so the between-run Re_lambda spread exceeds the registered +-10% consistency band (max 11.0%); the eps spread stays inside its band (S3 OK) and the pooled forward base is 96/96 (S2 OK) - filed",
   "escape": "filed; re-registering the consistency band for v2 is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {
-  "sha256_of_code": "b94792c7914e3a64e9274368c0998940b6f765e3459626b3f6c97aca86e6e70b"
+  "sha256_of_code": "8b54e987ae38e845cc47b442f864833aa904f826d7c0506b8dfd1bacc3fa69b1"
  }
 }

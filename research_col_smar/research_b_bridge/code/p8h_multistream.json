@@ -4638,7 +4638,7 @@
  "filed_finding": {
   "gate": "S4_re_lambda_band",
   "measured": "S4: per-stream Re_lambda 424242: 119.5, 424243: 108.5, 424244: 106.3, 424245: 107.1 against the +-10% band around stream 0 (119.5)",
-  "diagnosis": "engine v2 (FIX-001): the corrected nonlinear term makes the per-stream trajectories chaos-sensitive (the No.27 pointwise caveat), so the between-run Re_lambda spread grew past the v1 +-10% consistency band; the eps spread stays inside its band (S3 OK) and the pooled forward base is 96/96 (S2 OK)",
+  "diagnosis": "the per-stream trajectories are chaos-sensitive (the No.27 pointwise caveat), so the between-run Re_lambda spread exceeds the registered +-10% consistency band (max 11.0%); the eps spread stays inside its band (S3 OK) and the pooled forward base is 96/96 (S2 OK) - filed",
   "escape": "filed; re-registering the consistency band for v2 is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {

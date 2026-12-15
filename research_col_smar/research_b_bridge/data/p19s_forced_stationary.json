@@ -3,7 +3,7 @@
  "title": "The forced-stationary protocol variant (ROADMAP R7, stage 1: 48^3) - the injection raised to balance the measured loss; a NEW pre-registered protocol, the pinned P4 machinery untouched",
  "date": "2026-12-12",
  "motivation": {
-  "escape": "No.13/No.17: the pinned protocol is decay-dominated (dE/dt = -2.0..-3.7 x eps_visc; the RK2 deposit ~4.7e-5 per unit time at P_INJECT = 0.1 is 4.3x below the scheme's ceiling dt*P/2 = 2e-4 and two orders below the window loss ~2.1e-2) - no grid size fixes a decaying state",
+  "escape": "No.13/No.17: the pinned protocol is decay-dominated (dE/dt = -1.9 x eps_viscous on the resolved grids and down to -3.9 x eps_viscous across the states; the RK2 injection at P_INJECT = 0.1 deposits 6.6e-5 per unit time, three-fold below the scheme's ceiling dt*P/2 = 2e-4) - no grid size fixes a decaying state",
   "physics": "real geophysical turbulence is externally forced - wind stress, solar-driven convection, tidal (lunar) forcing, evaporation-precipitation and the coupled atmosphere-ocean machinery - so a maintained forced state is the physically representative regime",
   "no_tuning": "nu, dt, the filter family and the diagnostics are the pinned ones; only P_INJECT changes, and it is set by the pre-registered calibration, frozen before the main run"
  },
@@ -620,16 +620,17 @@
   "D1_determinism_bitwise": true
  },
  "filed_finding": {
-  "gate": "the first-order loss-targeted balance overshoots: the forced equilibrium sits at Re_lambda ~350-380 against the band [150, 180], the band slope and the C_K fit leave their bands, and the draw-pair floor does not close the accounting at strong forcing",
+  "gate": "the first-order loss-targeted balance overshoots: the forced equilibrium sits at Re_lambda 219.7 against the band [150, 180], the band slope, the C_K fit and the Route-B share leave their bands, and the draw-pair floor does not close the accounting at strong forcing",
   "gates": [
    "B1_budget_balance",
    "B2_re_lambda_band",
    "B4_accounting_closes",
    "W4_slope_band",
-   "W4b_ck_band"
+   "W4b_ck_band",
+   "W5_routeB_share_band"
   ],
-  "measured": "Re_lambda 313->379 across the window (mean 350.4); band slope -1.74->-2.24 (mean -1.99); C_K fit 4.00->3.55 (mean 3.78); dE/dt +5.2e-2 against the 0.05*eps threshold 7.8e-4; implied sink share -2.23",
-  "diagnosis": "the first-order calibration balanced the loss of the DECAYING pinned window, whose loss includes a transient truncation sink; at a maintained forced state the spectrum relaxes (k_eta = 24.6, k_max/k_eta = 0.98 Nyquist - dissipation-straddled again) and the equilibrium Reynolds number sits far above the window the target was taken from; the u-dependent part of the RK2 deposit dominates the draw-pair floor at strong forcing, so the floor-based accounting does not close",
+  "measured": "B1: dE/dt = +8.24e-3 against the 0.05*eps_visc threshold 3.94e-4; B2: Re_lambda mean 219.7 (range 204.5-234.7) against [150, 180]; B4: truncation-sink share -0.735 against [0, 1]; W4: band slope -2.34 against [-1.9, -1.4]; W4b: C_K fit 2.30 against [1.2, 1.9]; W5: Route-B share 0.629 against [0.10, 0.30]; the forward base N_G(0) = +1.7598e-3 on 24/24 snapshots (forward fraction 1.0), b-shift 0.1284, k_eta = 20.70 (k_max/k_eta = 1.16 Nyquist)",
+  "diagnosis": "the first-order calibration balanced the loss of the DECAYING pinned window, whose loss includes a transient truncation sink; at the maintained forced state the spectrum relaxes (k_eta = 20.70) and the equilibrium Reynolds number sits above the band the target was taken from; the u-dependent part of the RK2 deposit dominates the draw-pair floor at strong forcing, so the budget does not balance and the floor-based accounting does not close; six gates are filed (B1/B2/B4/W4/W4b/W5), B0 and D1 pass",
   "escape": "stage 2, registered: a Re-targeted two-point calibration on the achieved state - measure the actual net injection P_in = dE/dt + eps_visc + sink from equilibrium trajectories at P = 10 and P = 31.64 (the recorded series brackets the band), interpolate the P holding Re_lambda in [150, 180], re-freeze, re-run the W-block"
  },
  "gate_bands": {
@@ -650,9 +651,9 @@
  "integrity": {
   "sha256_of_code": "ebba0d1ec48448c2a09cc9d99f4854b38cc490eee06b7569f284cdc61bfa684e",
   "inputs": {
-   "p4_dns_les.py": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+   "p4_dns_les.py": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
    "13_resolution_96.py": "71ba306d762b40260768ed45817072cf1ec600d0148bdeebf56576ad712e1dd2",
-   "p13m_resolution_96.json": "254bae2e3b31963e0352a7af4c1192ddbedb982f02e791448c1f37dd65be562b"
+   "p13m_resolution_96.json": "a971644a53391e87309f72d051b5fac05b2676a40b3f125bf0ed02ce4cb3feea"
   }
  }
 }

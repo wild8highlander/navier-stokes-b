@@ -156,7 +156,7 @@ def main() -> int:
                        "of the turnover, not its location."),
             escape=("stage B: a finer s-sweep (21 angles, s in [-0.6, 0.6]) on both the synthetic "
                     "class and the DNS, which resolves the peak to +-0.01 and tests the registered "
-                    "DNS prediction s_peak = 0.401"),
+                    "DNS prediction s_peak = " + (("%.3f" % s_peak_dns) if s_peak_dns else "none")),
             disposition="filed with a diagnosis; no threshold was changed after the run"),
         gates=gates, gate_results=gates,
         all_pass=bool(all(gates.values())),

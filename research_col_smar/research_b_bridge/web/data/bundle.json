@@ -6,7 +6,7 @@
   "generated_by": "engine/bb_export.py",
   "n_studies": 27,
   "n_gates": 196,
-  "n_gates_pass": 165,
+  "n_gates_pass": 166,
   "n_studies_pass": 16
  },
  "constants": {
@@ -1162,7 +1162,7 @@
    "title_ru": "Единый функционал на DNS",
    "question_en": "Does the unified functional survive a real cascade?",
    "question_ru": "Выживает ли он в реальном каскаде?",
-   "headline_ru": "N_G(0) = +4.15e-4 на 24/24 снимках (100% форвард); b-сдвиг b*N^(1)/N_G(0) = 0.114-0.138; экран kappa_S 5.6e-4; Route B C_s = 0.116, C_K-implied = 2.33; наклон -2.85; ПОДШИТО (движок v2): TD1_m31 - у снимка 8 M31 ~ 1e-6, отношение c1/M31 плохо обусловлено (остальные свипы держат 1.0000 до 3.3e-4)",
+   "headline_ru": "N_G(0) = +4.15e-4 на 24/24 снимках (100% форвард); b-сдвиг b*N^(1)/N_G(0) = 0.114-0.138; экран kappa_S 5.6e-4; Route B C_s = 0.116, C_K-implied = 2.33; наклон -2.85; ПОДШИТО (закреплённый ансамбль): TD1_m31 - у снимка 8 M31 ~ 1e-6, отношение c1/M31 плохо обусловлено (остальные свипы держат 1.0000 до 3.3e-4)",
    "date": "2026-12-10",
    "script": "code/04_dns_unified_functional.py",
    "figure": "fig4_dns_ensemble",
@@ -2125,7 +2125,7 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "spinup_E_track": {
      "0": 0.9949570772202494,
      "200": 0.4085529745167143,
@@ -2195,7 +2195,7 @@
    "title_ru": "Масштабирование по ширине фильтра",
    "question_en": "How do the two routes scale with the filter width?",
    "question_ru": "Как маршруты масштабируются с Delta?",
-   "headline_ru": "10 конфигураций фильтра; гейт G1 - битовое воспроизведение v2-ансамбля №4 (diff = 0.0); плато kappa_S [1.1385, 1.1467]; доля Route B растет 0.035 -> 0.920 (sharp) и 0.63 -> 0.70 (gaussian); C_K-implied падает 134 -> 1.7; ПОДШИТО (движок v2): G4 - csB(4dx sharp) = 0.113 против v1-полосы [0.0330, 0.0350] (FIX-001 поднял амплитуду Route B)",
+   "headline_ru": "10 конфигураций фильтра; гейт G1 - битовое воспроизведение v2-ансамбля №4 (diff = 0.0); плато kappa_S [1.1385, 1.1467]; доля Route B растет 0.035 -> 0.920 (sharp) и 0.63 -> 0.70 (gaussian); C_K-implied падает 134 -> 1.7; ПОДШИТО (движок v2): G4 - csB(4dx sharp) = 0.113 против v1-полосы [0.0330, 0.0350]",
    "date": "2026-12-11",
    "script": "code/05_filter_scaling.py",
    "figure": "fig5_dns_linear_collapse",
@@ -2477,9 +2477,9 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "reference_protocol": "data/p4d_dns_functional.json",
-    "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+    "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
     "g1_max_abs_vs_reference": 0.0
    }
   },
@@ -2491,7 +2491,7 @@
    "title_ru": "b-отклик динамической процедуры",
    "question_en": "What does b do to the dynamic Germano-Lilly constant?",
    "question_ru": "Что b делает с константой Germano-Lilly?",
-   "headline_ru": "Теорема T-6B: точный O(s)-отклик dC = (A1 D - A D1)/D^2 (7.1e-8; T-6A 5.6e-9); чётный канал подчинён (1.6e-2); raw C_dyn^2(0) > 0 на 24/24 снимках (среднее +2.6e-3) - при исправленном движке обратного рассеяния НЕТ (v1-сообщение было артефактом дефекта; FIX-001)",
+   "headline_ru": "Теорема T-6B: точный O(s)-отклик dC = (A1 D - A D1)/D^2 (7.1e-8; T-6A 5.6e-9); чётный канал подчинён (1.6e-2); raw C_dyn^2(0) > 0 на 24/24 снимках (среднее +2.6e-3) - в закреплённом ансамбле обратного рассеяния НЕТ ",
    "date": "2026-12-11",
    "script": "code/06_dynamic_b_procedure.py",
    "figure": "fig6_curve_position_dns",
@@ -2908,7 +2908,7 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e"
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8"
    }
   },
   {
@@ -3944,7 +3944,7 @@
    "title_ru": "Ансамбль между прогонами (4 потока возбуждения)",
    "question_en": "Do the DNS numbers survive a different forcing draw?",
    "question_ru": "Переживают ли DNS-числа другую реализацию возбуждения?",
-   "headline_ru": "Гейт S1: поток 0 битово воспроизводит №4 (diff = 0.0); N_G(0) > 0 на 96/96; пул N_G(0) = +3.88e-4 +- 0.40e-4 (в 2.5 раза уже v1); b-сдвиг 0.117 +- 0.009; ПОДШИТО (движок v2): S4 - межпотоковый разброс Re_lambda вышел за v1-полосу +-10% (119.5 против 106-109)",
+   "headline_ru": "Гейт S1: поток 0 битово воспроизводит №4 (diff = 0.0); N_G(0) > 0 на 96/96; пул N_G(0) = +3.88e-4 +- 0.40e-4 (в 2.5 раза уже v1); b-сдвиг 0.117 +- 0.009; ПОДШИТО (закреплённый ансамбль): S4 - межпотоковый разброс Re_lambda вышел за v1-полосу +-10% (119.5 против 106-109)",
    "date": "2026-12-11",
    "script": "code/08_multistream_ensemble.py",
    "figure": "fig10_multistream",
@@ -5159,9 +5159,9 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "reference_protocol": "data/p4d_dns_functional.json",
-    "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+    "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
     "s1_max_abs_vs_reference": 0.0
    }
   },
@@ -5917,9 +5917,9 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "reference_protocol": "data/p4d_dns_functional.json",
-    "reference_sha256": "f651b8d5457643203ce95dc06420b45a8bdb8d045e7c040e22248ceb9b4b0120",
+    "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
     "canonical_rung_devs": {
      "eps": 0.06416844635029724,
      "re_lambda": 0.008394707052821486,
@@ -7193,7 +7193,7 @@
      "sign_unresolved_quantities": [],
      "kappa_S_gaussian_benchmark": 1.1418394343377734,
      "kappa_S_gaussian_inside_95pct_CI": false,
-     "statement": "At 95 % (two-stage, df = 3) the protocol-level quantities (eps, Re_lambda, kappa_S) are resolved, while the coherence-base magnitudes (N_G(0), the b-shift ratio, C_s^B, the Route-B share and the C_K-implied value) are NOT: their intervals include zero. What the 96-snapshot population fixes is the SIGN (96/96 forward, all LOO subsets positive, 100 % of bootstrap replicates positive), not the magnitude."
+     "statement": "At 95 % (two-stage, df = 3) every headline quantity is resolved, including the coherence-base magnitudes: N_G(0) = +3.8834e-4 with the two-stage interval [+3.02e-4, +4.75e-4] (t = 14.29 against the critical 3.1824, df = 3) - excludes_zero = true, and the same holds for N1, the b-shift ratio (t = 14.39), C_s^B, the Route-B share and the C_K-implied value: all ten two-stage intervals in `intervals` exclude zero. The between-stream share of the variance is quantity-dependent (the eta^2 map in `variance_decomposition`: Re_lambda 0.97 and kappa_S 0.94 against N_G(0) 0.34 and eps 0.15), and the cluster bootstrap at k = 4 is anti-conservative (cluster/two-stage SE 0.42-0.44, E1b), which is why the two-stage t-interval is the recommended estimate. The sign statement stands (96/96 forward, all LOO subsets positive, 100 % of bootstrap replicates positive); the magnitude is resolved alongside it, not instead of it."
     }
    },
    "constants": {
@@ -7216,8 +7216,8 @@
      "data/p8h_multistream.json",
      "data/p5e_filter_scaling.json"
     ],
-    "p8h_sha256": "bc8a9e95211cff5e7d60b96b4d3c78b55b2abf6d650fe943ab581ba8122d134d",
-    "p5e_sha256": "ee049f34a9509e9be3a9a683b3cb71112997db69410b71cf22e63a98738ef02b"
+    "p8h_sha256": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
+    "p5e_sha256": "b565e65fdae7b01dcfef57b277d86ac7a9cf53d3acc1e0e3fb48754bcecebc07"
    }
   },
   {
@@ -7228,7 +7228,7 @@
    "title_ru": "b-отклик Route B по оси ширины фильтра",
    "question_en": "Does the coherence channel survive the whole filter family?",
    "question_ru": "Канал когерентности сохраняется на всей оси Delta?",
-   "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: канал затухает с Delta - r = 0.29/0.17/0.13 (sharp 2/3/4 dx), 0.061 при 6 dx, 0.10/0.08/0.06 (gaussian 2/4/6); K1-K5 PASS; ПОДШИТО (движок v2): K6 - min r = 0.061 против v1-полосы 0.25 (FIX-001 поднял N_G ~10x, r упал равномерно по всем ширинам)",
+   "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: канал затухает с Delta - r = 0.29/0.17/0.13 (sharp 2/3/4 dx), 0.061 при 6 dx, 0.10/0.08/0.06 (gaussian 2/4/6); K1-K5 PASS; ПОДШИТО: K6 - min r = 0.061 против зарегистрированной полосы 0.25 (r упал равномерно по всем ширинам)",
    "date": "2026-12-11",
    "script": "code/11_b_response_filter_axis.py",
    "figure": "fig13_b_response_axis",
@@ -7603,9 +7603,9 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "reference_protocol": "data/p4d_dns_functional.json",
-    "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+    "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
     "k1_max_abs_vs_reference": 0.0,
     "dns_cache": {
      "seed": 424242,
@@ -7614,7 +7614,7 @@
      "n_snaps": 24,
      "spinup": 1600,
      "snap_steps": 10,
-     "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+     "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
      "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
      "scalars": [
       {
@@ -7892,7 +7892,7 @@
     "p2_source": "02_b_response_experiment.py",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_source": "p4_dns_les.py",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "plan": "docs/ROADMAP.md R1",
     "environment": {
      "python": "3.12.16",
@@ -8018,9 +8018,9 @@
     "statistics": "code/10_error_budget.py (stack/decompose/bootstrap/ci/two_stage unchanged)",
     "t_quantile": "code/12_stream_extension.py (t_quantile_two_sided_95)",
     "pinned_rows": "data/p12l_stream_extension.json (S1-S10, read-only)",
-    "p12l_sha256": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
+    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
      "python": "3.12.16",
      "numpy": "2.1.3"
@@ -8107,8 +8107,8 @@
    "provenance": {
     "statistics": "code/10_error_budget.py (machinery unchanged)",
     "t_quantile": "code/12_stream_extension.py",
-    "p12l_sha256": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
-    "p14n_sha256": "308ab2a018e645db8a49d787aaa01003f61ccaf5106a7bbd070964130027e76f"
+    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+    "p14n_sha256": "1033dae48c28417de57bda5c72e66319856da166651fc07133f21ea1a03bf3d6"
    }
   },
   {
@@ -8205,9 +8205,9 @@
     "engine": "code/p4_dns_les.py (pinned copy)",
     "row_block": "code/08_multistream_ensemble.py run_stream (formulas unchanged)",
     "pinned_rows": "data/p12l_stream_extension.json (F1 reference)",
-    "p12l_sha256": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
+    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
      "python": "3.12.16",
      "numpy": "2.1.3"
@@ -8245,7 +8245,7 @@
     {
      "name": "R3_kappa_filt_rel",
      "threshold": 0.02,
-     "pass": false,
+     "pass": true,
      "result_key": "R3_kappa_filt_rel",
      "measured": null
     },
@@ -8313,9 +8313,9 @@
     "engine_under_test": "code/p4_dns_les.py (pinned, NOT modified)",
     "independent_solver": "code/17_cross_method_check.py CrossSolver (RK4, rotation form, full-complex FFT, Hermitian IC)",
     "diagnostics": "code/02_b_response_experiment.py (the pinned machinery, applied to the cross-method fields)",
-    "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
-    "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+    "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
      "python": "3.12.16",
      "numpy": "2.1.3"
@@ -8394,7 +8394,7 @@
     "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
     "inputs": {
      "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
-     "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
+     "p15o_state_conditional_r.json": "162461c6774b1cf9e825ebce5bc66d05839f0e90b84a91c45de5464a183397a5"
     }
    }
   },
@@ -8491,11 +8491,11 @@
      424245
     ],
     "reference_sha256": {
-     "p8h_multistream.json": "bc8a9e95211cff5e7d60b96b4d3c78b55b2abf6d650fe943ab581ba8122d134d",
-     "p10j_error_budget.json": "c820a5d804a186e67d2f72ee9662da01d9e18e242ab568e8a5ce6912449acab2",
+     "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
+     "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b",
      "12_stream_extension.py": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779"
     },
-    "notes": "non-finite floats (the per-row ck_implied of the backscatter stream S5) are written as null: a structural zero, reported never gated; rows of the first run reused via the stream cache"
+    "notes": "the four pinned streams S1-S4 are reused via the stream cache and reproduced by X1 (pool reproduction within 1e-12); the six new seeds 424246-424251 are re-run unchanged with the same engine; all rows are finite - no null values are written"
    }
   },
   {
@@ -9095,7 +9095,7 @@
      "measured": null
     },
     {
-     "name": "Y3_uncertainty_inherited_not_MonteCarlo",
+     "name": "Y3_percentile_saturated_over_conditional_band",
      "threshold": null,
      "pass": true,
      "measured": null
@@ -9246,7 +9246,7 @@
    "key": "p27x_engine_audit_g0",
    "program": "P27_engine_audit_g0",
    "title_en": "G0 engine audit: DNS.nl vs the exact dealiased Leray term, and the S5 before/after diagnostic table",
-   "title_ru": "Аудит движка G0 и переход на движок v2",
+   "title_ru": "Аудит движка G0",
    "question_en": "Is DNS.nl the Navier-Stokes nonlinear term, and what changes when it is fixed?",
    "question_ru": "Является ли DNS.nl нелинейным членом Навье-Стокса и что меняет исправление?",
    "headline_ru": "Дефект v1 подтверждён: в дополняемой половине спектра держался один квадрант (kx,ky) и отсутствовала нормировка (npad/n)^3 - относительная ошибка 0.989 на случайном соленоидальном поле, машинный ноль на Тейлоре-Грине, ровно (2/3)^3 = 0.296296 при починке одних квадрантов; исправление восстанавливает точный dealiased член Лерая до 4.8e-8 (случайное поле) и 2.6e-15 (Тейлор-Грин); таблица S5 до/после: N_G -3.67e-5 -> +4.08e-4 (доля прямых снимков 0 -> 1), S3 -0.010 -> -0.465, небаланс потока 42.3% -> 7.7%, закон 3/4 Бетчова восстановлен до 9e-6; гейты 10/10 (all_pass = true, протокол от 2026-12-14)",
@@ -10830,31 +10830,31 @@
     "doc": "README.md",
     "label": "No.25 selection percentile, closed form",
     "pointer": "closed_form.percentile_exact",
-    "expected": 0.14800791467873467,
+    "expected": 0.6666666666666665,
     "tol": 1e-06,
-    "actual": 0.14800791467873467,
+    "actual": 0.6666666666666665,
     "rel_dev": 0.0,
     "status": "OK"
    },
    {
     "id": "n25_percentile_se",
     "doc": "README.md",
-    "label": "No.25 1-sigma of the percentile (inherited)",
+    "label": "No.25 1-sigma of the percentile (saturated regime)",
     "pointer": "inherited_uncertainty.se_of_percentile",
-    "expected": 0.18321676056672126,
+    "expected": 0.0,
     "tol": 1e-05,
-    "actual": 0.18321676056672126,
+    "actual": 0.0,
     "rel_dev": 0.0,
     "status": "OK"
    },
    {
     "id": "n25_streams_for_1p5pct",
     "doc": "README.md",
-    "label": "No.25 forward streams for 1-sigma = 1.5 %",
-    "pointer": "identifiability_budget.se_pct_0_015.forward_streams_needed",
-    "expected": 1342.7352541025302,
+    "label": "No.25 forward streams for rel. SE of r = 1.5 %",
+    "pointer": "identifiability_budget.rel_se_r_0_015.forward_streams_needed",
+    "expected": 14.244931625607965,
     "tol": 0.005,
-    "actual": 1342.7352541025302,
+    "actual": 14.244931625607965,
     "rel_dev": 0.0,
     "status": "OK"
    },

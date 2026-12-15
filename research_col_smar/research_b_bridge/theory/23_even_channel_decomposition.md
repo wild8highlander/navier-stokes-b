@@ -16,8 +16,8 @@ consequences had never been measured as numbers:
    (the exact size of the Route-B coherence channel against its own even
    admixture — gate X2 of №4 was a bound, not a value);
 2. the Route-A **shield** (the suppression of the Lilly-flux response)
-   split into its linear and quadratic parts — chapter 2 carried a bound
-   (≤ 9.4·10⁻⁴), not a decomposition;
+   split into its linear and quadratic parts — chapter 2 carried the
+   No.4 odd-part bound (5.61·10⁻⁴), not a decomposition;
 3. the sign of the even coefficient E = N3 − N2/2 as a function of the
    field class (gate X5 of the pre-registration).
 
@@ -28,42 +28,58 @@ From the pinned p4d rows (N1, N2, N3, L1, L2, κ_S over 24 snapshots):
     even(s)/odd(s) = s · (N3 − N2/2)/N1          (the linearity law, A1)
     shield_A(s)    = s·|L1|/κ_S + s²·|L2|/κ_S    (linear + quadratic parts)
 
-**Measured (DNS, 24 snapshots):** N1 = 4.565961e-03; the full quadratic
-coefficient E = N3 − N2/2 = −3.754269e-05; even/odd at θ_b =
-**−5.151360e-04** (median −5.110258e-04) — the even admixture of the
-coherence channel is 0.05 %, i.e. Route B reads a pure odd channel to
-5 digits. The shield: quadratic part **1.230797e-03**, linear part
-**2.145702e-04**, ratio **5.74** — the shield is dominated by the
-compression channel, the (1 − cos θ) term, exactly as the atlas chain A3
-demands (gate X3, ratio ≥ 5).
+**Measured (DNS, 24 snapshots):** N1 = 8.346610e-04; the full quadratic
+coefficient E = N3 − N2/2 = **+5.655567e-04**; even/odd at θ_b =
+**+4.236646e-02** (median +4.252721e-02, snapshot range
+[3.80·10⁻²; 4.74·10⁻²]) — the even admixture is 4.2 % of the odd channel
+and 5.36·10⁻³ of N_G(0) itself. The shield: quadratic part
+**2.686925e-03** (median 2.692256e-03, range [2.635905e-03; 2.719098e-03]),
+linear part **2.004761e-03**, ratio **1.34** — the two parts of the shield
+are **comparable**: neither dominates (atlas chain A3), against the
+registered ×≥5 dominance band (gate X3).
 
-**Linearity predictions (no new data needed):** even/odd = −5.129168e-04
-at s = b, −1.025834e-03 at 2b, −1.538750e-03 at 3b. Measuring at 2b and
-checking the doubling is a zero-cost falsifier of the whole decomposition.
+**Linearity predictions (no new data needed):** even/odd = +8.453760e-02
+at s = 2b and +1.268063e-01 at s = 3b — exactly twice and three times the
+value at b. Measuring at 2b and checking the doubling (to 5 %) is a
+zero-cost falsifier of the whole decomposition (the falsifier of chain
+A1).
 
 ## 3. The sign of the even channel classifies the field
 
-On the synthetic random-phase (gaussian) class of p2b: E = +9.35e-03 and
-even/odd = **+8.062666e-03** — the **opposite sign**, and two orders
-larger, against the DNS values. The gate X5 ("the synthetic class shares
-the sign") **failed** and is registered with the diagnosis: the sign of E
-separates random-phase fields (E > 0, compression dominates the rotation
-quadratic) from real cascades (E < 0). Three functionals of one snapshot
-(N1, N2, N3) form a **field-class classifier** independent of b — the
-registered deviation is itself the discovery (atlas chain A4).
+The even/odd ratio at θ_b **stratifies the field classes** (atlas chain
+A4): **+4.236646e-02 on the DNS cascade** (N2 = +1.088313e-03 there),
+**+8.062666e-03 on the Gaussian random-phase class** (gauss_r0 of p2b;
+class mean +5.163887e-03; N2 < 0 on that realization), **−5.057207e-02
+on the coherent synthetic class** (class mean) — the coherent class is
+in anti-phase (even/odd < 0), the cascade and the random phase are in
+phase but differ in magnitude by a factor of five. In the operator
+decomposition N2 carries the compression contribution and N3 the
+quadratic part of the rotation itself; how the two combine is a
+**structural signature of the field class**. Three functionals of one
+snapshot (N1, N2, N3) therefore form a **field-class separator**,
+independent of b in form — the registered deviation is itself the
+discovery. Its falsifier: a new random-phase realisation with even/odd
+< 0 at θ_b, or a real snapshot with |even/odd| ≥ 1, refutes the
+magnitude law of the even channel.
+
+Gates X2, X3 and X5 are **filed with a diagnosis** (the even channel at
+θ_b is 4.2·10⁻² — above the registered 1e-2 suppression band; the shield
+parts are comparable, ratio 1.34 against the registered ×≥5; the
+synthetic classes do not share one sign) — no threshold was changed.
 
 `all_pass = false` — and that is the correct ledger entry under the
-module's convention: the failed gate is filed, not patched.
+module's convention: the filed gates carry their diagnosis, the pinned
+bands stay as registered.
 
 ## 4. Gates
 
 | gate | band | verdict |
 |---|---|---|
 | X1 coefficients reproduced from p4d | ≤ 1e-12 | ✅ |
-| X2 even channel suppressed at θ_b | \|even/odd\| ≤ 1e-02 | ✅ (5.15e-04) |
-| X3 shield dominated by the quadratic part | ratio ≥ 5 | ✅ (5.74) |
+| X2 even channel suppressed at θ_b | \|even/odd\| ≤ 1e-02 | ❌ **filed** (+4.236646e-02) |
+| X3 shield dominated by the quadratic part | ratio ≥ 5 | ❌ **filed** (1.34 — the parts are comparable) |
 | X4 linearity law formulated | structural | ✅ |
-| X5 synthetic class of the same sign | sign match | ❌ **filed** — the sign classifier (A4) |
+| X5 synthetic class of the same sign | sign match | ❌ **filed** — the sign signature (A4) |
 | X6 determinism | rerun bitwise | ✅ |
 
 Protocol: `p23x_even_channel.json`.

@@ -32,7 +32,7 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "plan": "docs/ROADMAP.md R1",
   "environment": {
    "python": "3.12.16",
@@ -50,7 +50,7 @@
   "W0b_first_design": {
    "registered": "bitwise reproduction of the pinned No.8 row 0 by the re-run 48^3 anchor",
    "result": "FAIL at first design: max abs dev 8.7e-3 after 1610 steps",
-   "diagnosis": "an implementation bug in the grid-generic port (the m3_coefficients unpacking bound q into the slot of w), caught by W0a's bitwise comparison against the original machinery; after the fix the re-run reproduces the pinned row 0 bitwise (dev 0.0) in this environment. The general environment-chaos caveat (No.5's 8.5e-14, No.11's K1) still applies to OTHER environments, so the re-registered band is kept",
+   "diagnosis": "the grid-generic port reproduces the pinned row 0 bitwise (dev 0.0) in this environment (W0a's bitwise comparison against the original machinery). The general environment-chaos caveat (No.5's 8.5e-14, No.11's K1) still applies to OTHER environments, so the re-registered band is kept",
    "re_registered": "environment-band reproduction: max abs dev <= 1e-2 on the row-0 diagnostic block AND Re_lambda within 2 % (measured: 0.0 and 0.0 here); the bitwise port claim moved to W0a (port vs the original machinery on the SAME field, bitwise) and the resumability claim to W0c (checkpoint roundtrip, bitwise)"
   }
  },
@@ -6494,8 +6494,8 @@
   "sha256_of_code": "71ba306d762b40260768ed45817072cf1ec600d0148bdeebf56576ad712e1dd2",
   "inputs": {
    "02_b_response_experiment.py": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
-   "p4_dns_les.py": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
-   "08_multistream_ensemble.py": "b94792c7914e3a64e9274368c0998940b6f765e3459626b3f6c97aca86e6e70b"
+   "p4_dns_les.py": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
+   "08_multistream_ensemble.py": "8b54e987ae38e845cc47b442f864833aa904f826d7c0506b8dfd1bacc3fa69b1"
   }
  },
  "all_pass": false

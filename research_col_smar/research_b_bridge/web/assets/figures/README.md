@@ -1,17 +1,12 @@
-# Study Figures Served by the Deployed Laboratory (English Labels)
+# Served Figures — English Set
 
-The figure folder inside the deployed app bundle (`web/index.html` loads its
-scripts from this `assets/` directory): the twenty static study figures as
-SVG plus their twenty animated counterparts.
+The English figure set copied into the built app by Vite (see `../README.md`):
 
-- `fig1_selection_rules.svg` ... `fig20_cross_method.svg` — the study series:
-  selection rules, the universality curve, the separation theorem, the DNS
-  ensemble, the DNS linear collapse, the curve position, filter scaling, the
-  dynamic procedure, ensemble robustness, multistream, the viscosity ladder,
-  the error budget, the b-response axis, the interval closure, the 96^3
-  resolution, the stream campaign, the state-conditional, the backtransfer
-  state, the cross-method check, the control-b study.
-- `gif1_dns_vorticity.gif` ... `gif20_cross_method_check.gif` — the twenty
-  animations of the same series.
+- `fig1_selection_rules.png` / `.svg` ... `fig14_ci_closure.png` / `.svg` —
+  the fourteen static figures of the served set, PNG plus SVG (28 files).
+- `gif1_dns_vorticity.gif` ... `gif6_dynamic_procedure.gif` — the six
+  animations.
 
-English labels throughout; the Russian-labelled SVG twins are in `ru/`.
+These are the figures the Gallery view displays when the interface language
+is English; the Russian-labelled twins live in `ru/`. Copies of the module's
+asset sets — regenerate through the figure pipeline, not by hand.

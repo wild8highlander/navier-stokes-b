@@ -117,13 +117,13 @@ conditional r to its asymptotic width. Linear in compute; the machinery
 is complete and resumable.
 
 **The identifiability budget re-aims this item (chain B4, `p25x`).** The
-selection percentile inherits the sampling error of c* (1σ = 18.3 % at
-k = 9 forward streams), and SE ∝ k^(−1/2): a 30–50-stream campaign
-leaves 1σ(percentile) at 12–9 %. The honest targets are now: 5 %
-→ 121 forward streams (≈ 10 h), 3 % → 336 (≈ 28 h), 1.5 % → 1,343
-(≈ 112 h) on the same engine. R8 is therefore a compute-scale campaign,
-not a design task, and its goal statement is the identifiability table
-of №25 — not the bare stream count.
+selection percentile is saturated: at c* = 8.25·b ≥ 2b it equals 2/3
+exactly, with 1σ = 0 and a 163σ saturation margin (No. 25). The honest
+targets are the relative SE of r: 5 % → 1.3 forward streams (≈ 0.11 h),
+3 % → 3.6 (≈ 0.3 h), 1.5 % → 14.2 (≈ 1.2 h), 0.5 % → 128.2 (≈ 10.7 h).
+R8 is therefore a measurement-precision task at modest stream counts,
+and its goal statement is the identifiability table of №25 — not the
+bare stream count.
 
 ## R9a — **[new, atlas v2]** the lemniscate track audit continuations
 

@@ -470,17 +470,18 @@ c3 = −0.432/46 = −9.391304·10⁻³).
 `[(2 − b/c*)·c*, b]`; its measure on [0, 3b] gives the exact percentile
 
 ```
-percentile = 2·(b − c*)/(3·b) = 0.148008   (c* = 0.0485318 from p18r).
+percentile = measure{c ∈ [0, 3b] : |c − c*| ≤ |b − c*|} / (3b), saturated
+at 2/3 whenever c* ≥ 2b; c* = 0.5145219 = 8.25·b ≥ 2b (p18r), so
+percentile = 2/3 = 0.666667 exactly (p25x); Monte-Carlo 0.6715 ± 0.0066.
 ```
 
-**The honest uncertainty.** The percentile inherits the sampling error
-of c*: with SE(r) = 0.454057 (p15o), SE(c*) = b·SE(r)/r(b)² =
-1.714392·10⁻², hence 1σ(percentile) = 2·SE(c*)/(3b) = 0.18322 — 37× the
-Monte-Carlo band ±0.0050 registered in p18r. The 95 % band from the
-conditional interval is [−0.2604; +0.4297]: the data do not yet
-distinguish the pinned constant from the best fit — that is the printed
-result (`p25x`, gates Y1–Y6; chain B4 converts a target precision into a
-number of forward streams, SE ∝ k^(−1/2)).
+**The honest uncertainty.** At saturation the percentile is locally
+constant in c*: 1σ(percentile) = 0 and the saturation margin is 163σ
+(p25x). The estimator's sampling error (SE(r) = 0.454057, p15o) moves
+the percentile only through the saturation edge r_hi, and the budget
+chain B4 converts a target relative SE of r into a number of forward
+streams, SE ∝ k^(−1/2). That is the printed result (`p25x`, gates
+Y1–Y6, all pass).
 
 ---
 

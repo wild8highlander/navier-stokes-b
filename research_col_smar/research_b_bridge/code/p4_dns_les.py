@@ -9,7 +9,7 @@ field; exactly the (2/3)^3 factor with the quadrants fixed alone).
 Version 2 keeps all four quadrants and applies the normalisation; the
 exact-dealiased Leray reference is recovered to 4.8e-8 (random field) and
 2.6e-15 (Taylor-Green) relative L2 -- see protocol p27x_engine_audit_g0
-and docs/FIXES.md.  Every DNS-based study of this module is re-run under
+. Every DNS-based study of this module runs under
 this engine; the pinned v1 protocols are superseded.
 
 Executes monograph ch. 9 on REAL turbulence (non-Gaussian, intermittent):
@@ -115,14 +115,14 @@ class DNS:
         return self.div_free(fh)
 
     def nl(self, uh: np.ndarray) -> np.ndarray:
-        """Dealiased pseudo-spectral non-linear term -u.j grad(u_i), engine v2.
+        """Dealiased pseudo-spectral non-linear term -u.j grad(u_i).
 
         The convective form N_i = -sum_j u_j du_i/dx_j is evaluated on the
         3/2-padded grid and followed by the Leray projection that removes
         the longitudinal (pressure) part, so the field stays
         divergence-free in time: d/dt (k . u_h) = 0 exactly.
 
-        Engine v2 (the G0 fix, Research No.27): the padded half-spectrum
+        The dealiased scheme: the padded half-spectrum
         keeps ALL FOUR (kx,ky) quadrants -- the rows [0:crit+1] and
         [n-crit:n] of the full-FFT ordering, the latter placed at
         [npad-crit:npad] -- and the (npad/n)^3 padding normalisation is
@@ -146,7 +146,7 @@ class DNS:
                                  axes=(0, 1, 2)) * sc
 
         up = np.stack([phys(uh[a]) for a in range(3)])
-        # nl_b = -sum_a u_a du_b/dx_a  (all four quadrants, engine v2)
+        # nl_b = -sum_a u_a du_b/dx_a  (all four quadrants)
         nl_p = np.zeros((3, npad, npad, npad))
         for a in range(3):
             for b in range(3):

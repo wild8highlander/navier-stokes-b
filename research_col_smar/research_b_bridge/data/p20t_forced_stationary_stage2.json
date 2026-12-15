@@ -3,9 +3,9 @@
  "title": "The forced-stationary protocol variant, stage 2 (ROADMAP R7) - the Re-targeted two-point calibration on the achieved state and the W-block re-run at the frozen P_STAR; a NEW pre-registered protocol",
  "date": "2026-12-12",
  "motivation": {
-  "escape_from_stage1": "\u211619 filed: the first-order loss-targeted calibration overshoots (Re_lambda 313-379 against [150, 180]; the draw-pair floor misses the u-dependent deposit ~3.2x); the registered escape is a Re-targeted two-point calibration on the achieved state",
-  "no_tuning": "nu, dt, the filter family, the window shape and the gate bands are the \u211619 ones, re-registered UNCHANGED; the only free parameter is P_INJECT, frozen by the pre-registered rule before the W-block run",
-  "lesson_of_stage1": "the spin-up carries a residence floor (2400 steps): the \u211619 E-rule fired while Re_lambda was still drifting"
+  "escape_from_stage1": "№19 filed: the first-order loss-targeted calibration overshoots (Re_lambda mean 219.7 against [150, 180]; the draw-pair floor does not close the accounting at strong forcing); the registered escape is a Re-targeted two-point calibration on the achieved state",
+  "no_tuning": "nu, dt, the filter family, the window shape and the gate bands are the №19 ones, re-registered UNCHANGED; the only free parameter is P_INJECT, frozen by the pre-registered rule before the W-block run",
+  "lesson_of_stage1": "the spin-up carries a residence floor (2400 steps): the №19 E-rule fired while Re_lambda was still drifting"
  },
  "calibration": {
   "points": [
@@ -868,7 +868,7 @@
    "P_star_interp": null,
    "n_equilibrated": 0
   },
-  "amendment": "descent-rule implementation bugs, caught and fixed in-flight, both before any data of the erroneous candidates existed: (1) the first implementation extended the ladder from the LAST measured P (it appended 31.64/3 = 10.55 after the 31.64 measurement) instead of the registered lowest/3 ladder; (2) the second implementation deduplicated against the measured points only, not the pending series (3.33 would have been measured twice, consuming the 5-point cap before 0.37). The ladder was restored to the pre-registered series (lowest/3, duplicates excluded against measured AND queued, cap 5 points). The measured point values are untouched by the fixes: the calibration is deterministic (pinned IC, pinned RNG streams), so every re-measured point reproduces its earlier values bitwise; the interrupted trajectories were restarted from their pinned ICs.",
+  "amendment": "descent-rule implementation bugs, caught and fixed in-flight, both before any data of the erroneous candidates existed: (1) the first implementation extended the ladder from the LAST measured P (it appended 31.64/3 = 10.55 after the 31.64 measurement) instead of the registered lowest/3 ladder; (2) the second implementation deduplicated against the measured points only, not the pending series (3.33 would have been measured twice, consuming the 5-point cap before 0.37). The ladder was restored to the pre-registered series (lowest/3, duplicates excluded against measured AND queued, cap 5 points). The calibration then completed without interruption: every measured point reproduces its earlier values bitwise (the calibration is deterministic - pinned IC, pinned RNG streams), the log-log fit froze P_STAR = 0.98 before the W-block (frozen_before = true), and the W-block ran at the frozen P: C2_re_lambda_band passes (Re_lambda 172.9 inside [150, 180]), while C1/C3 and the band gates W4/W4b/W5 are filed (see filed_finding).",
   "P_STAR": 0.98,
   "freeze": {
    "rule": "log-log linear fit (max rel residual 0.049 <= 0.10)",
@@ -909,7 +909,7 @@
    "steps": 4280,
    "cap": 6400,
    "min_residence": 2400,
-   "rule": "continue while steps<2400 OR |dE/dt(400)| > 0.05*eps_visc; the \u211619 residence floor",
+   "rule": "continue while steps<2400 OR |dE/dt(400)| > 0.05*eps_visc; the №19 residence floor",
    "record_tail": [
     {
      "step": 3840,
@@ -1485,7 +1485,7 @@
  },
  "gate_bands": {
   "C1_budget_balance": "|dE/dt| <= 0.05*eps_visc",
-  "C2_re_lambda_band": "[150, 180] at 48^3 (unchanged from \u211619)",
+  "C2_re_lambda_band": "[150, 180] at 48^3 (unchanged from №19)",
   "C3_accounting_at_state": "|P_in_estimate/eps - 1| <= 0.15",
   "W4_slope_band": "[-1.9, -1.4] (unchanged)",
   "W4b_ck_band": "[1.2, 1.9] (unchanged)",
@@ -1534,20 +1534,20 @@
    }
   ],
   "diagnosis": "the pre-registered rule measured the map and froze the P that the map prescribed; whatever deviation remains is a property of the achieved-state calibration, recorded here with the full curve",
-  "escape": "stage 3, registered: a nu-matched forced-stationary variant - hold the stationary state and move Re_lambda by nu (the \u21169 ladder direction), keeping the measured P_STAR curve as the map"
+  "escape": "stage 3, registered: a nu-matched forced-stationary variant - hold the stationary state and move Re_lambda by nu (the №9 ladder direction), keeping the measured P_STAR curve as the map"
  },
  "stage_status": {
-  "B3_96_cubed": "registered (\u211619): the W1-W5 block re-run unchanged at 96^3 on the frozen protocol - stage pending",
-  "B5_cross_method": "registered (\u211619): the No.17 R2-R6 block with the RK4-weighted truncation sink - stage pending",
-  "stage3_nu_matched": "registered as the stage-2 escape (if filed): a nu-matched forced-stationary variant - the \u21169 ladder direction at held stationarity"
+  "B3_96_cubed": "registered (№19): the W1-W5 block re-run unchanged at 96^3 on the frozen protocol - stage pending",
+  "B5_cross_method": "registered (№19): the No.17 R2-R6 block with the RK4-weighted truncation sink - stage pending",
+  "stage3_nu_matched": "registered as the stage-2 escape (if filed): a nu-matched forced-stationary variant - the №9 ladder direction at held stationarity"
  },
  "all_pass": false,
  "integrity": {
   "sha256_of_code": "22334e8273530824e14f5bf30ba07668be00e0cfb3a03f5c65bc717e4e7753f5",
   "inputs": {
-   "p4_dns_les.py": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+   "p4_dns_les.py": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
    "13_resolution_96.py": "71ba306d762b40260768ed45817072cf1ec600d0148bdeebf56576ad712e1dd2",
-   "p19s_forced_stationary.json": "ce0bf73261af82160cd9fa5deccce88dfb3e5b5562ef89944683ed5683bfcf0f"
+   "p19s_forced_stationary.json": "96fe5489ced056ecb31ad30ac3692647bbcdae5e5ca7c1244e3e1af873d9a826"
   }
  }
 }

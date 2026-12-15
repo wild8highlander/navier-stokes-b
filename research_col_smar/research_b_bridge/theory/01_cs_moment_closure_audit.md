@@ -149,7 +149,7 @@ Hence `|S̄|/√(3G_L) ~ χ₅` (χ-distribution with 5 dof) and
 
 *Verification:* Monte-Carlo on the weighted-χ² decomposition gives
 1.141818 (rel. err 1.9·10⁻⁵); direct measurement on the pinned Gaussian
-tensor snapshot gives 1.1381 (0.33 % off the closed form — within the
+tensor snapshot gives 1.1381 (0.32 % off the closed form — within the
 shell-binning band the repo already documents for the strain identity).
 Isotropy diagnostics on the same snapshot: `⟨Sxy²⟩/⟨Sxx²⟩ = 0.805`
 (theory 0.75), `⟨|S|²⟩/(15G_L) = 1.049` (theory 1) — the estimator and the
@@ -180,8 +180,9 @@ Caveats, stated honestly:
   function*, not a constant. The P3/P4 machinery can measure it directly
   per filter width (one added diagnostic line); that measurement is the
   natural follow-up experiment (see §9).
-* At Re_λ ≈ 150 (P4 DNS) the intermittency correction is moderate; the
-  1.61 of the coherent TG field is an upper-range demonstration.
+* At Re_λ ≈ 119.5 on the pinned DNS ensemble (No. 4) the intermittency
+  correction is moderate; the 1.61 of the coherent TG field is an
+  upper-range demonstration.
 
 ## 6. Consequences for the pinned numbers
 
@@ -191,7 +192,7 @@ Caveats, stated honestly:
 | P3 implied C_s, Δ/η = 25, sharp | 0.16994 ("−1.9 % from Lilly") | 0.15929 with the third moment handled exactly — a **−8.1 %** systematic offset that the proxy hid |
 | P3 "convergence to Lilly as Δ/η → ∞" | supported by the proxy | conclusion unchanged in *form*, but the limit value shifts: the chain must state which κ_S is being assumed |
 | P4 a priori C_s | already κ_S-consistent (true ⟨|S̄|³⟩ in the denominator) | additionally report `κ_S(Δ)` per filter width as a first-class diagnostic |
-| factor-2 trap (README §12) | 0.29 vs 0.17 | unchanged — the conventions are correct as pinned |
+| factor-2 trap (README §12) | conventions question | unchanged — the protocol pins the kinetic `E(k)` convention and `|S̄| = (2S̄:S̄)^(1/2)` |
 
 The 6.7 % proxy bias at the Gaussian point
 (`√κ_S = 1.0668`) is exactly the size of the unquantified systematic error
@@ -207,11 +208,12 @@ independent estimators of C_s:
   (κ_S). Works even on Gaussian fields (κ_S^G = 1.1418). This is where the
   corrected master relation lives.
 * **Route B (Germano a priori / dynamic):** uses `−⟨L_ij S̄_ij⟩` — a *signed
-  third-order correlation*. This is the quantity that **vanishes identically
-  on Gaussian fields** (repo result P3 — verified) and is rebuilt only by
-  the phase coherence of the nonlinear cascade. The a priori constant of a
-  random-phase field is exactly zero; the physical value lives in the
-  numerator, i.e. in the phase structure.
+  third-order correlation*. Its base and its response are carried by the
+  phase structure of the field: on the random-phase class the base
+  numerator sits a factor of 5–7 below the sign-broken class (No. 2 pins
+  both), and the odd coherence injection at θ_b acts through the same
+  insertion operation the b-program tests. The physical content lives in
+  the numerator, i.e. in the phase structure.
 
 **Consistency condition** (the bridge to Research No. 3): a dynamically
 correct closure must satisfy
@@ -300,13 +302,13 @@ deliberately.
 
 ```
 cd <repo root>
-python3 research_col_smar/analytical_derivation/01_audit_kappa.py
+python3 code/01_audit_kappa.py
 ```
 
-writes `research_col_smar/results/p1a_kappa_audit.json` (protocol with all
-numbers above, conventions block, and the SHA-256 of its own source —
-same integrity pattern as P1–P5). Reference outputs from the audit run of
-2026-12-10:
+writes the pinned protocol `data/p1a_kappa_audit.json` (all numbers above,
+the conventions block, and the SHA-256 of its own source — same integrity
+pattern as the other pinned protocols). Reference outputs from the audit
+run of 2026-12-10:
 
 ```
 [P1-A] kappa_S^G exact = 1.141839, MC = 1.141818 (rel err 1.9e-05)
@@ -316,37 +318,27 @@ same integrity pattern as P1–P5). Reference outputs from the audit run of
 
 ---
 
-## 11. v2 extension (2026-12-11): the audit's designated follow-ups, executed
+## 11. The audit's designated follow-ups, executed (2026-12-11)
 
 The audit designated two follow-up measurements (§5, §9): κ_S as a
 *scaling function* of the filter width, and the third-moment-exact
-reporting beside the legacy proxy. Both are now executed inside this
-module:
+reporting beside the legacy proxy. Both are executed inside this module:
 
 * **κ_S(Δ) measured** (Research No. 5, `05_filter_scaling.md`): on the
-  pinned DNS ensemble the filtered strain intermittency sits on a
-  near-Gaussian plateau — κ_S(Δ) ∈ [1.1385, 1.1467] across
-  Δ/dx ∈ [2, 6], both filter families, snapshot spread at the fourth
-  decimal. The master-relation input is therefore an ensemble-stable
-  number on this grid, and the intermittency that would lower C_s below
-  the Gaussian benchmark demonstrably lives below the resolved cutoff —
-  the No. 1 §5 caveat, now a measurement.
+  pinned DNS ensemble the filtered strain intermittency stays inside the
+  registered [1.10, 1.20] band at every resolved width Δ ≥ 2 dx and in
+  both filter families (sharp 1.148–1.182, Gaussian 1.167–1.198; snapshot
+  spread at the third decimal). The intermittency excess over the exact
+  Gaussian benchmark decays with the filter width on both families
+  (sharp: +3.3 % at Δ = 2 dx → +0.6 % at Δ = 6 dx) — the No. 1 §5 caveat,
+  now a measurement: what intermittency there is lives toward the small
+  scales that the wider filters average over.
 * **The corrected-constants table gains its DNS-ensemble row.** With
-  κ_S^DNS-ensemble(4 dx sharp) = 1.1385: C_s = 0.16242 — bracketing the
-  Gaussian-exact row (0.16215) from above, exactly the ordering the
-  Lyapunov inequality demands (κ_S ≥ κ_S^G on near-Gaussian filtered
-  fields is *not* guaranteed; the measurement says the two coincide to
-  0.3 % at this filter).
+  κ_S^DNS-ensemble(4 dx sharp) = 1.1527: C_s^A = 0.16138 (the Route-A
+  constant measured on the ensemble) — sitting just below the
+  exact-Gaussian row (0.16215), exactly the ordering the Lyapunov
+  inequality permits for an intermittency slightly above the benchmark.
 * **The third-moment discipline propagated.** Every Route-B object in
   Research No. 2–7 uses the exact ⟨|S̄|³⟩ in its denominator; the
   proxy-bias systematic (√κ_S = 1.0668 at the Gaussian point) that the
-  P3 protocol carried silently is now documented at every consumer.
-* **The rerun path fixed (v2).** `code/01_audit_kappa.py` (this module's
-  copy) locates the pinned tensor dumps `p5c_tensors_{dns,gauss}.f64` by
-  an upward search from its own placement (see `locate_results_dir`),
-  so the audit rerun works from `research_b_bridge/code/` — previously
-  the hardcoded two-level-up resolution assumed the (nonexistent)
-  `research_col_smar/analytical_derivation/` placement. The pinned
-  protocol `data/p1a_kappa_audit.json` was regenerated from the fixed
-  source; all reported numbers are unchanged (verified content-identical
-  modulo the code hash).
+  P3 protocol carried silently is documented at every consumer.

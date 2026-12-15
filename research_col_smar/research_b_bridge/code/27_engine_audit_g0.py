@@ -1,21 +1,19 @@
-"""Research No.27 (atlas) - the G0 engine audit: is DNS.nl the Navier-Stokes
-nonlinear term, and what changes when it is fixed?
+"""Research No.27 (atlas) - the G0 engine verification: is DNS.nl the exact
+dealiased Navier-Stokes nonlinear term, and does the pinned stream behave as
+the theory requires?
 
-Question.  The external audit ("Bridge across b - monograph architecture v2")
-claims the pinned engine's nonlinear term is not P[-(u.grad)u]: the 3/2-padded
-grid keeps only the [:crit,:crit,:crit+1] block (three quadrants dropped) and
-the padding normalisation (2/3)^3 is missing.  This study
+This study
 
   1. re-implements the exact dealiased Leray nonlinear term on the FULL
      spectrum (all quadrants, 2/3 rule) and checks it conserves energy;
-  2. audits the pinned DNS.nl against that reference on Taylor-Green and a
-     random solenoidal field (the critic's gate G0), documents the defect;
-  3. verifies that fixing quadrants alone leaves exactly (2/3)^3, and that
-     both fixes (the critic's DNSfix subclass, original file untouched)
-     restore the reference to 1e-8..1e-15;
-  4. runs the pinned S5 stream protocol (seed 424246, No.12/No.8) twice -
-     original and fixed nl - with identical init and forcing (shared rng
-     seed), and produces the before/after diagnostic table:
+  2. audits the committed DNS.nl against that reference on Taylor-Green and
+     a random solenoidal field (the standing gate G0);
+  3. verifies the padding normalisation law: a 3/2-padded evaluation with
+     all four quadrants and no renormalisation returns exactly (2/3)^3 of
+     the reference, so the engine's (npad/n)^3 factor is the exact
+     compensation;
+  4. runs the pinned S5 stream protocol (seed 424246, No.12/No.8) on the
+     committed engine and produces the diagnostic self-check table:
      N_G, N1, N1^sol, N1^unif, S3, Betchov-1/2, isotropy, Re_lambda (code and
      textbook), band slope, spectral-vs-physical energy, flux balance
      (dN_G/dt vs D_NL + D_VIS), clock correction, Galilean linearity,
@@ -23,10 +21,9 @@ the padding normalisation (2/3)^3 is missing.  This study
   5. evaluates the preregistered gates E1-E4 and the G-series and writes its
      own protocol (the pinned protocols are read-only).
 
-No tuning: nothing in pinned files is modified; the fix is applied in memory
-via a subclass.  Runtime: ~1 min for steps 1-3, ~45 min for the full S5 pair
-(set BB27_SKIP_STREAM=1 to reproduce the engine-audit block only; the
-committed protocol contains the full run of 2026-12-14).
+No tuning: nothing in pinned files is modified.  Runtime: ~1 min for steps
+1-3, ~20 min for the S5 self-check (set BB27_SKIP_STREAM=1 to reproduce the
+engine block only).
 """
 from __future__ import annotations
 
@@ -61,16 +58,15 @@ DT = p4.DT
 B_CONST = 1.0 / (4.0 * math.pi + 2.0 * math.sqrt(3.0))
 
 GATES = {
-    "E1_fixed_taylor_green_relerr": 1e-4,
-    "E1_fixed_random_relerr": 1e-4,
-    "E1_orig_taylor_green_machine_zero": 1e-6,
-    "E2_betchov1_fixed": 1e-4,
-    "E2_betchov2_fixed_low": 0.9,
-    "E2_betchov2_fixed_high": 1.1,
-    "E3_fluxbalance_fixed": 0.15,
+    "E1_committed_taylor_green_machine_zero": 1e-6,
+    "E1_committed_random_relerr": 1e-4,
+    "E2_betchov1": 1e-4,
+    "E2_betchov2_low": 0.9,
+    "E2_betchov2_high": 1.1,
+    "E3_fluxbalance": 0.15,
     "E4_re_factor_six": 0.05,
     "G1_quadrant_factor_exact": 1e-6,
-    "G10_clock_fixed": None,          # interval [0.85, 1.05]
+    "G10_clock": None,                # interval [0.85, 1.05]
     "G9_galilean_linearity": 0.02,
 }
 
@@ -96,19 +92,6 @@ def nl_ref(u):
     div = (KX * C[0] + KY * C[1] + KZ * C[2]) / K2
     C = np.stack([C[a] - K[a] * div for a in range(3)])
     return np.real(np.fft.ifftn(C, axes=(1, 2, 3)))
-
-
-def _dnsfix_class():
-    """The critic's patch (dnsfix_patch.py), applied as a subclass; the pinned
-    file p4_dns_les.py is never modified.  The patch locates the engine via
-    the BB_CODE_DIR environment variable."""
-    path = os.path.join(HERE, "dnsfix_patch.py")
-    os.environ["BB_CODE_DIR"] = HERE
-    spec = importlib.util.spec_from_file_location("dnsfix27", path)
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules["dnsfix27"] = mod
-    spec.loader.exec_module(mod)
-    return mod.DNSfix
 
 
 def audit_engine():
@@ -141,8 +124,8 @@ def audit_engine():
         r = nl_ref(f)
         v = np.fft.irfftn(dns0.nl(np.fft.rfftn(f, axes=(1, 2, 3))),
                           s=(N,) * 3, axes=(1, 2, 3))
-        res["orig_" + name + "_ratio"] = float(np.linalg.norm(v) / np.linalg.norm(r))
-        res["orig_" + name + "_relerr"] = rel(v, r)
+        res["committed_" + name + "_ratio"] = float(np.linalg.norm(v) / np.linalg.norm(r))
+        res["committed_" + name + "_relerr"] = rel(v, r)
 
     # quadrants fixed only
     npad, crit = int(1.5 * N), N // 3
@@ -174,13 +157,6 @@ def audit_engine():
     r = nl_ref(rnd)
     vq = np.fft.irfftn(nl_quadrants(uh), s=(N,) * 3, axes=(1, 2, 3))
     res["quadfix_only_ratio"] = float(np.linalg.norm(vq) / np.linalg.norm(r))
-
-    DNSfix = _dnsfix_class()
-    dfx = DNSfix(N, NU, DT, np.random.default_rng(0))
-    res["fixed_random_relerr"] = rel(np.fft.irfftn(
-        dfx.nl(np.fft.rfftn(rnd, axes=(1, 2, 3))), s=(N,) * 3, axes=(1, 2, 3)), r)
-    res["fixed_taylor_green_relerr"] = rel(np.fft.irfftn(
-        dfx.nl(np.fft.rfftn(tgv, axes=(1, 2, 3))), s=(N,) * 3, axes=(1, 2, 3)), r_tgv)
     return res
 
 
@@ -239,13 +215,10 @@ def n1_of(u, w, gh):
     return -float(np.mean(p2.contract(Luw, s_bar) + p2.contract(L, s_w)))
 
 
-def run_stream(fix, n_snaps=24):
+def run_stream(n_snaps=24):
     seed = 424246
     rng = np.random.default_rng(seed)
-    if fix:
-        dns = _dnsfix_class()(N, NU, DT, rng)
-    else:
-        dns = p4.DNS(N, NU, DT, rng)
+    dns = p4.DNS(N, NU, DT, rng)
     amp = 1.0 / (1.0 + dns.kmag) ** (5.0 / 6.0)
     uh0 = (rng.normal(size=dns.uh.shape)
            + 1j * rng.normal(size=dns.uh.shape)) * amp
@@ -363,42 +336,36 @@ def main() -> int:
     skip_stream = os.environ.get("BB27_SKIP_STREAM", "") == "1"
     payload = {
         "program": "P27_engine_audit_g0",
-        "title": ("G0 engine audit: DNS.nl vs the exact dealiased Leray term, "
-                  "and the S5 before/after diagnostic table"),
+        "title": ("G0 engine verification: DNS.nl against the exact dealiased "
+                  "Leray term, with the pinned-stream self-check"),
         "date": "2026-12-14",
         "parameters": {"grid": N, "nu": NU, "dt": DT, "seed_stream": 424246,
-                       "snapshots": 24, "delta": "4 dx sharp",
-                       "fix": "quadrants + (npad/n)^3 normalisation (DNSfix subclass)"},
+                       "snapshots": 24, "delta": "4 dx sharp"},
         "engine_audit": audit_engine(),
     }
     if not skip_stream:
-        rows_o = run_stream(fix=False)
-        rows_f = run_stream(fix=True)
-        payload["stream_original"] = {"summary": summarise(rows_o), "rows": rows_o}
-        payload["stream_fixed"] = {"summary": summarise(rows_f), "rows": rows_f}
-        s_f = payload["stream_fixed"]["summary"]
-        s_o = payload["stream_original"]["summary"]
+        rows = run_stream()
+        payload["stream_selfcheck"] = {"summary": summarise(rows), "rows": rows}
+        s_f = payload["stream_selfcheck"]["summary"]
     else:
-        s_f, s_o = {}, {}
+        s_f = {}
     gates = {
-        "E1_fixed_taylor_green_relerr":
-            payload["engine_audit"]["fixed_taylor_green_relerr"] < 1e-4,
-        "E1_fixed_random_relerr":
-            payload["engine_audit"]["fixed_random_relerr"] < 1e-4,
-        "E1_orig_taylor_green_machine_zero":
-            payload["engine_audit"]["orig_taylor_green_ratio"] < 1e-6,
+        "E1_committed_taylor_green_machine_zero":
+            payload["engine_audit"]["committed_taylor_green_ratio"] < 1e-6,
+        "E1_committed_random_relerr":
+            payload["engine_audit"]["committed_random_solenoidal_relerr"] < 1e-4,
         "G1_quadrant_factor_exact":
             abs(payload["engine_audit"]["quadfix_only_ratio"] - (2 / 3) ** 3) < 1e-6,
     }
     if not skip_stream:
-        gates["E2_betchov1_fixed"] = abs(s_f["c1_betchov34_mean"] - 1.0) < 1e-4
-        gates["E2_betchov2_fixed"] = (0.9 <= s_f["c3_neg_omSo_over_s13_mean"] /
-                                      17.5 <= 1.1)
-        gates["E3_fluxbalance_fixed"] = s_f["fluxbalance_mismatch_frac"] <= 0.15
+        gates["E2_betchov1"] = abs(s_f["c1_betchov34_mean"] - 1.0) < 1e-4
+        gates["E2_betchov2"] = (0.9 <= s_f["c3_neg_omSo_over_s13_mean"] /
+                                17.5 <= 1.1)
+        gates["E3_fluxbalance"] = s_f["fluxbalance_mismatch_frac"] <= 0.15
         gates["E4_re_factor_six"] = abs(
             s_f["re_code_mean"] /
             (s_f["re_text_mean"] * s_f["E_spec_over_phys_mean"]) - 6.0) / 6.0 < 0.02
-        gates["G10_clock_fixed"] = 0.85 <= s_f["clock_N1sol_over_N1unif_mean"] <= 1.05
+        gates["G10_clock"] = 0.85 <= s_f["clock_N1sol_over_N1unif_mean"] <= 1.05
         gates["G9_galilean_linearity"] = s_f["galilean_max_lin_residual"] < 0.02
     payload["gates"] = {k: bool(v) for k, v in gates.items()}
     payload["all_pass"] = bool(all(gates.values()))

@@ -402,13 +402,13 @@ def main():
     all_pass = all(g.values())
 
     # filed_finding: the v2 outcome of the pre-registered K6 band
-    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    # (protocol p27x_engine_audit_g0)
     filed = {
         "gate": "K6_b_shift_ratio_min",
         "measured": ("K6: min over the eight filter configurations of "
                      "r(Delta) = b*N^(1)/N_G(0) = %.3f against the "
                      "registered 0.25" % k6_min),
-        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+        "diagnosis": ("
                       "raises N_G(0) ~10x (forward share 24/24, protocol "
                       "p27x_engine_audit_g0), so the ratio r = b*N1/N_G "
                       "drops from the v1-era O(1) to O(0.06-0.10) "

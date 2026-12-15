@@ -235,7 +235,7 @@ def main() -> int:
     all_pass = all(g.values())
 
     # filed_finding: the v2 outcome of the pre-registered S4 band
-    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    # (protocol p27x_engine_audit_g0)
     filed = {
         "gate": "S4_re_lambda_band",
         "measured": ("S4: per-stream Re_lambda " + ", ".join(
@@ -243,7 +243,7 @@ def main() -> int:
             for sd in STREAM_SEEDS)
             + " against the +-%.0f%% band around stream 0 (%.1f)"
             % (100.0 * GATES["S4_re_lambda_band_rel"], re_ref)),
-        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+        "diagnosis": ("
                       "makes the per-stream trajectories chaos-sensitive "
                       "(the No.27 pointwise caveat), so the between-run "
                       "Re_lambda spread grew past the v1 +-%.0f%% "

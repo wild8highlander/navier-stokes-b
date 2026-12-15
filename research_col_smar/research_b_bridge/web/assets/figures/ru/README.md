@@ -1,11 +1,12 @@
-# Study Figures — Russian Labels
+# Served Figures — Russian Set
 
-The Russian-labelled twins of the twenty static study figures in `../`,
-served by the deployed laboratory when the RU interface language is active:
+The Russian-labelled twins of `../figures`, served to the laboratory when the
+RU interface language is active:
 
-- `fig1_selection_rules.svg` ... `fig20_cross_method.svg` — the same twenty
-  study figures regenerated with Russian axis labels, captions and
-  annotations (SVG only; this folder holds no GIF or PNG counterparts).
+- `fig1_selection_rules.png` / `.svg` ... `fig14_ci_closure.png` / `.svg` —
+  the fourteen static figures, PNG plus SVG (28 files), Russian labels.
+- `gif1_dns_vorticity.gif` ... `gif6_dynamic_procedure.gif` — the six
+  animations (same file names as the English set).
 
-Generated assets kept in step with the English set; edit them only through
-the module's figure pipeline, never by hand.
+Copies of the module's asset sets, kept in step with the English folder; edit
+nothing here by hand.

@@ -1,4 +1,4 @@
-"""Research No. 26 (atlas v2) - the lemniscate track audit: does the
+"""Research No. 26 (atlas) - the lemniscate track audit: does the
 b-correction walk the lemniscates exactly, under angle jitter and offset?
 
 THE WAVE DEVICE (the full analytical structure)

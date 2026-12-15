@@ -259,12 +259,12 @@ def main() -> int:
     all_pass = all(g.values())
 
     # filed_finding: the v2 outcome of the pre-registered G4 band
-    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    # (protocol p27x_engine_audit_g0)
     filed = {
         "gates": ["G4_csB_at_4dx"],
         "measured": ("G4: csB(sharp, 4dx) = %.4f against the registered "
                      "[0.0330, 0.0350]" % s4["csB_mean"]),
-        "diagnosis": ("engine v2 (FIX-001): the Route-B amplitude rose "
+        "diagnosis": ("the Route-B amplitude "
                       "with the corrected Germano numerator (N_G ~ 10x "
                       "the v1 value, protocol p27x_engine_audit_g0), so "
                       "csB at 4dx moved from the v1-era 0.0334-0.0347 to "

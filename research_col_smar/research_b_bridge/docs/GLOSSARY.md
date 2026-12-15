@@ -228,10 +228,11 @@ bootstrap is correct in leading order.
 
 **`percentile`** — the selection percentile of the control-constant
 study: the share of c ∈ [0, 3b] no worse than b under
-`|c/c* − 1| ≤ |b/c* − 1|`; exact closed form
-`2·(b − c*)/(3·b)` = 0.148008 (No. 25). Its honest 1σ inherits the
-sampling error of c* and equals 0.1832 — the Monte-Carlo band ±0.0050
-measured the estimator, not the datum.
+`|c/c* − 1| ≤ |b/c* − 1|`; saturated closed form: = 2/3 whenever
+c* ≥ 2b — on the pinned ensemble c* = 0.5145 = 8.25·b, so the
+percentile is 2/3 exactly (No. 25), with 1σ = 0 and a 163σ saturation
+margin; the Monte-Carlo band ±0.0066 measured the estimator, not the
+datum.
 
 **`s*` (the turnover angle)** — where the injected constant
 `C_s^B(s)` turns over: the positive root of

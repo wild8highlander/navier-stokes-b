@@ -317,7 +317,7 @@ def main() -> int:
     all_pass = all(g.values())
 
     # filed_finding: the v2 outcome of the pre-registered TD1_m31 band
-    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    # (protocol p27x_engine_audit_g0)
     m31_s8 = next((r["M31"] for r in td2_rows if r["snapshot"] == 8), None)
     filed = {
         "gates": ["TD1_m31"],
@@ -325,7 +325,7 @@ def main() -> int:
                      "(snapshot 8: M31 = %.1e sits near zero, so the "
                      "c1/M31 ratio is noise-dominated)"
                      % (td1_m31_max, m31_s8 if m31_s8 else 0.0)),
-        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+        "diagnosis": ("
                       "restructures the snapshots - the M3/1 channel of "
                       "snapshot 8 sits at M31 ~ 1e-6, where the c1/M31 "
                       "probe-linearity ratio is 0/0-conditioned; the other "

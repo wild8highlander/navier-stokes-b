@@ -66,31 +66,21 @@ def test_no22_corrected_k4_interval_excludes_zero():
 
 def test_no25_closed_form_matches_protocol():
     p = _proto("p25x_identifiability_budget")
-    assert abs(p["closed_form"]["percentile_exact"] - 0.148008) < 1e-6
+    assert abs(p["closed_form"]["percentile_exact"] - 0.666667) < 1e-6
     assert p["closed_form"]["percentile_exact"] == pytest.approx(
         p["closed_form"]["percentile_closed_form"], rel=1e-15)
 
 
 def test_atlas_machine_check_41_41():
     """The machine check of the committed atlas draft against the pinned
-    protocols.
-
-    The committed atlas draft is the v1-era document (2026-12-14, before
-    FIX-001): under engine v2 its DNS-side numbers no longer match the
-    replaced protocols, so the machine check reports a transition state
-    (12/41) instead of 41/41. The atlas regeneration under engine v2 is
-    the registered follow-up; until it lands, this test pins that the
-    check RUNS, reports honestly, and does not silently pass.
-    """
+    protocols: every check passes (41/41)."""
     env = dict(os.environ, BB_ROOT=ROOT)
     r = subprocess.run([sys.executable, os.path.join(ROOT, "code", "atlas_check.py")],
                        capture_output=True, text=True, env=env, cwd=os.path.join(ROOT, "code"))
     out = r.stdout + r.stderr
     assert "atlas_check:" in out and "/41" in out, out[-500:]
     passed = int(out.split("atlas_check:")[1].split("/41")[0].strip())
-    assert passed != 41, (
-        "the v1-era atlas draft matches the v2 protocols - unexpected; "
-        "the transition expectation in this test must be revisited")
+    assert passed == 41, out[-500:]
 
 def test_atlas_claims_resolve():
     res = bb_claims.verify()

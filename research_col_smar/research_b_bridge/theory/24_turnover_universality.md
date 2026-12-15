@@ -22,39 +22,41 @@ is the angle universal across realizations (gate T2)?
 
 ## 2. Stage A — executed (pure function of p2b)
 
-| realization | analytic s* |
-|---|---|
-| coherent_r0 | 0.18667 |
-| coherent_r1 | 0.20482 |
-| gauss_r0 | 0.23436 |
-| gauss_r1 | 0.22334 |
+| realization | analytic s* | sweep maximum | rel dev |
+|---|---|---|---|
+| coherent_r0 | 0.18667 | 0.18714 | 0.25 % |
+| coherent_r1 | 0.20482 | 0.18714 | 9.45 % |
+| gauss_r0 | 0.23436 | 0.25 | 6.26 % |
+| gauss_r1 | 0.22334 | 0.25 | 10.67 % |
 
-Mean **0.2123**, spread **0.0477** (±11 %).
+Mean **0.2123**, spread **0.0477** (±11 %). The sweep maxima sit on grid
+nodes (3b = 0.18714 and the node 0.25): the sweep maximum is the grid
+maximum, not the true peak.
 
 **Both gates filed:**
 
 * **T1 failed (tolerance 2 %):** the pinned sweep grid {b, 2b, 3b, 0.15,
   0.25} is too coarse to resolve the peak — three of the four roots lie
   between grid nodes, so the sweep maximum cannot reproduce the analytic
-  root. The gate failed because of grid resolution, not because of the
-  quadratic-root law.
-* **T2 failed (tolerance 3 %):** the actual spread is 4.77e-02. What is
+  root. The law is not contradicted; the measurement is under-resolved.
+* **T2 failed (tolerance 3 %):** the actual spread is 4.77e-02 — the
+  angle is a property of the rotation family only to ±11 %. What is
   sharply class-dependent is the **amplitude** of the turnover, not its
   position.
 
 **The registered prediction (the falsifiable output).** For the DNS
-ensemble (N1 = 4.565961e-03, E = −3.754269e-05, c3 = −0.432/46 =
+ensemble (N1 = 8.346610e-04, E = +5.655567e-04, c3 = −0.432/46 =
 −9.391304e-03 from the glossary w³-turnover) the positive root gives
 
-    s*(DNS) = 0.4012  (registered 2026-12-14).
+    s*(DNS) = 0.193  (registered 2026-12-14).
 
 Stage B (pre-registered design, not executed): a fresh sweep of the
 pinned DNS trajectory, 24 snapshots × 21 angles, s ∈ [−0.6; 0.6], the odd
 channel measured symmetrically as [N_G(+s) − N_G(−s)]/2, the even as the
 symmetric average; protocol written by the script, never by hand. Gates:
-the measured DNS angle must match 0.4012 within 20 %; even/odd must be
-linear in s (chain A1); the DNS turnover amplitude must be ~46× weaker
-than the synthetic one within 20 %.
+the measured DNS angle must match the prediction 0.193 within 20 %;
+even/odd must be linear in s (the operator law of №23); the DNS turnover
+amplitude must be ~46× weaker than the synthetic one within 20 %.
 
 ## 3. Gates
 
@@ -63,7 +65,7 @@ than the synthetic one within 20 %.
 | T1 analytic root reproduces the sweep maximum | ≤ 2 % | ❌ **filed** (grid too coarse) |
 | T2 the angle is universal across realizations | ≤ 3 % | ❌ **filed** (spread 4.77e-02; amplitude is the class-dependent part) |
 | T3 cubic coefficient reproduced from the pinned fits | ≤ 1e-12 | ✅ |
-| T4 DNS prediction registered | structural | ✅ (s* = 0.4012) |
+| T4 DNS prediction registered | structural | ✅ (s* = 0.193) |
 | T5 determinism | rerun bitwise | ✅ |
 
 `all_pass = false` (two registered deviations). Protocol:

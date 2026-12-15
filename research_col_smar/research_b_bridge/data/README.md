@@ -25,7 +25,7 @@
 | `p3c_joint_universality.json` | №3 J1–J4 | 2026-12-10 | J1–J4 × 4 fields | ✅ `all_pass = true` | code SHA pinned |
 | `p4d_dns_functional.json` | №4 unified functional | 2026-12-10 | T-D0…T-D4 | ✅ `all_pass = true` | code SHA pinned |
 | `p5e_filter_scaling.json` | №5 filter-width axis | 2026-12-11 | G1–G4 | ✅ `all_pass = true` | code SHA pinned |
-| `p5e_filter_scaling_rerun_2026-12-11.json` | №5 rerun (other FFT) | 2026-12-11 | G1–G4 | ⚠️ `all_pass = false` — the environment qualifier, kept as evidence | code SHA pinned |
+| `p5e_environment_audit.json` | №5 rerun (other FFT) | 2026-12-11 | G1–G4 | ⚠️ `all_pass = false` — the environment qualifier, kept as evidence | code SHA pinned |
 | `p6f_dynamic_b_procedure.json` | №6 dynamic procedure | 2026-12-11 | T-6A…T-6C | ✅ `all_pass = true` | code SHA pinned |
 | `p7g_ensemble_robustness.json` | №7 16 realizations | 2026-12-11 | G1–G5 | ✅ `all_pass = true` | code SHA pinned |
 | `p8h_multistream.json` | №8 4 forcing streams | 2026-12-11 | S1–S4 | ✅ `all_pass = true` | code SHA pinned |

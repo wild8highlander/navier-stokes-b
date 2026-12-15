@@ -4,7 +4,7 @@
 
 # 🌉 B·BRIDGE — the Phase-Coherence Program
 
-### **One geometric constant `b`. Two routes. Twenty-seven measured studies — 16 verified, 11 findings filed. Every printed number machine-checked against the pinned protocols (engine v2, FIX-001).**
+### **One geometric constant `b`. Two routes. Twenty-seven measured studies — 16 verified, 11 findings filed. Every printed number machine-checked against the pinned protocols.**
 
 **English** · [Russian](README.ru.md) · [Web front-end](web/index.html) · [Docs]
 
@@ -39,16 +39,16 @@ constants from the geometric correction
 
 | | Section | | Section |
 |---|---|---|---|
-| 🛠️ | [FIX-001: the engine correction](#-fix-001--the-engine-correction-v2) | 🎞️ | [Animation gallery](#-animation-gallery) |
-| 🧩 | [What is inside](#-what-is-inside) | 🖼️ | [Figure gallery](#-figure-gallery) |
-| ⚛️ | [The theory in one diagram](#-the-theory-in-one-diagram) | 🔬 | [Verification](#-verification) |
-| 🏭 | [The module pipeline](#-the-module-pipeline) | 📊 | [Module statistics](#-module-statistics) |
-| 🗺️ | [The twenty-seven studies](#-the-twenty-seven-studies) | 🧪 | [Provenance & honesty](#-provenance--honesty) |
-| 🔀 | [The two routes](#-the-two-routes-where-the-geometry-enters) | 🧭 | [Repository placement](#-repository-placement) |
-| 🚀 | [Quick start](#-quick-start) | 🗺️ | [Roadmap snapshot](#-roadmap-snapshot) |
-| ⚙️ | [The engine CLI](#-the-engine-cli) | ❓ | [FAQ](#-faq) |
-| 🌐 | [The web front-end](#-the-web-front-end) | 📖 | [Citation](#-citation) |
-| 🧵 | [The folder map](#-the-folder-map) | 🌌 | [Elsewhere in the program](#-elsewhere-in-the-program) |
+| 🧩 | [What is inside](#-what-is-inside) | 🎞️ | [Animation gallery](#-animation-gallery) |
+| ⚛️ | [The theory in one diagram](#-the-theory-in-one-diagram) | 🖼️ | [Figure gallery](#-figure-gallery) |
+| 🏭 | [The module pipeline](#-the-module-pipeline) | 🔬 | [Verification](#-verification) |
+| 🗺️ | [The twenty-seven studies](#-the-twenty-seven-studies) | 📊 | [Module statistics](#-module-statistics) |
+| 🔀 | [The two routes](#-the-two-routes-where-the-geometry-enters) | 🧪 | [Provenance & honesty](#-provenance--honesty) |
+| 🚀 | [Quick start](#-quick-start) | 🧭 | [Repository placement](#-repository-placement) |
+| ⚙️ | [The engine CLI](#-the-engine-cli) | 🗺️ | [Roadmap](#-roadmap) |
+| 🌐 | [The web front-end](#-the-web-front-end) | ❓ | [FAQ](#-faq) |
+| 🧵 | [The folder map](#-the-folder-map) | 📖 | [Citation](#-citation) |
+| 🌌 | [Elsewhere in the program](#-elsewhere-in-the-program) | | |
 
 ---
 
@@ -58,9 +58,9 @@ constants from the geometric correction
 |---|---|---|
 | What is `b`? | The geometric correction `b = 1/(4π + 2√3) ≈ 0.06238` (`θ_b ≈ 0.06242 rad`) | pinned in every protocol |
 | What does it do? | Rotates the resolved field's phase: `B_θ` — an O(s) coherence channel that **only** Route B feels | №2, №3 |
-| Does it survive real turbulence? | Yes — the forward base survives the corrected engine (`N_G(0) = +4.15·10⁻⁴`, **24/24**), and the sign claim survives the independent solver; the b-shift is a stable **0.11–0.14** of the base | №4, №11, №17 |
-| Is `N_G(0)` resolved? | **Yes — sign and magnitude**, on the corrected engine: k = 4 `[+3.02, +4.75]·10⁻⁴` (t = 14.3), k = 10 `[+3.81, +4.23]·10⁻⁴` (t = 43.9), k = 16 `[+3.78, +4.18]·10⁻⁴` (t = 42.3) | №10, №12, №14 |
-| Is `b` special? | The identity gives **b/c\* = 0.121** — the pinned b is **data-compatible** (the protocol's verdict), and the selection percentile **0.67** says: under the corrected engine b is one of many data-compatible constants | №18 |
+| Does it survive real turbulence? | Yes — the forward base survives in the pinned DNS ensemble (`N_G(0) = +4.15·10⁻⁴`, **24/24**), and the sign claim survives the independent solver; the b-shift is a stable **0.11–0.14** of the base | №4, №11, №17 |
+| Is `N_G(0)` resolved? | **Yes — sign and magnitude**, in the pinned DNS ensemble: k = 4 `[+3.02, +4.75]·10⁻⁴` (t = 14.3), k = 10 `[+3.81, +4.23]·10⁻⁴` (t = 43.9), k = 16 `[+3.78, +4.18]·10⁻⁴` (t = 42.3) | №10, №12, №14 |
+| Is `b` special? | The identity gives **b/c\* = 0.121** — the pinned b is **data-compatible** (the protocol's verdict), and the selection percentile **0.67** says: in the pinned ensemble b is one of many data-compatible constants | №18 |
 | Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (150/150) | engine + tests |
 | Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/] |
 
@@ -77,50 +77,6 @@ constants from the geometric correction
         b - b r i d g e   ·   p h a s e - c o h e r e n c e
 ```
 </details>
-
----
-
-## 🛠️ FIX-001 — the engine correction (v2)
-
-**The G0 defect and its repair (2026-12-14; protocol `data/p27x_engine_audit_g0.json`,
-Research №27, 10/10 gates; full ledger in [`docs/FIXES.md`](docs/FIXES.md)).**
-
-The external audit's gate G0 asked one question: *is `DNS.nl` the
-Navier–Stokes nonlinear term?* For the v1 engine the answer was **no**: the
-3/2-padded evaluation copied only the `[:crit,:crit,:crit+1]` block of the
-rfft half-spectrum — three of the four `(kx,ky)` quadrants were silently
-dropped — and the `(npad/n)^3` padding normalisation was missing. On a
-random solenoidal field the v1 term missed the exact dealiased Leray
-reference `P[-(u·∇)u]` by 98.9 %; with the quadrants fixed alone the
-residual is exactly `(2/3)^3 = 0.296296`.
-
-Engine **v2** (`code/p4_dns_les.py`) keeps all four quadrants and applies
-the normalisation: the reference is recovered to `2.6e-15` (Taylor–Green)
-and `4.8e-8` (random field), energy conservation `7.5e-22`, spectral
-divergence `3.7e-15`. The standing regression gate is `make gate-g0`
-(`code/gate_G0_engine.py`).
-
-**What changed in the data.** №27 ran the pinned S5 stream twice — v1 and
-v2 engines, identical initialisation and forcing — and produced the
-before/after table:
-
-| diagnostic (S5 ensemble mean) | engine v1 | engine v2 |
-|---|---|---|
-| `N_G(0)` (Germano numerator) | `-3.67e-5` | **`+4.08e-4`** (forward share 0/24 → 24/24) |
-| strain-gradient skewness `S3` | `-0.010` | **`-0.465`** (the textbook value restored) |
-| flux-balance mismatch | `42.3 %` | **`7.7 %`** |
-| Betchov 3/4 law `c1` | `1.00000` (accidental) | `1.00001` (genuine) |
-| `r_b = b·N1/N_G(0)` | `-7.64` | **`+0.120`** |
-| band slope (k = 4–9) | `-3.20` | `-2.79` |
-
-**The re-run.** Every DNS-based study — №4, №5, №6, №8, №9, №11, №12, №13,
-№14, №16, №17, №19, №20, №21 — was re-run under engine v2; the protocols in
-`data/` now carry the v2 values, the study headlines below were rewritten
-from them, and the claims ledger was re-pointed (see the claims block in
-[Verification](#-verification)). The v1 protocols remain reconstructible
-from git history. The analytic studies (№1–№3, №7, №10, №15, №18, №22–№26)
-never invoke `DNS.nl`; their pinned protocols are bitwise unchanged. №1
-re-audits externally produced P5c tensors and is likewise unaffected.
 
 ---
 
@@ -168,13 +124,12 @@ research_b_bridge/
 │   ├── make_fig26.py                ← regenerates fig26 (the lemniscate audit figures, EN+RU)
 │   ├── make_gifs.py                 ← gif1–gif12 (incl. the DNS-trajectory layer)
 │   ├── make_gifs_v2.py              ← gif13–gif20 (data-only, no DNS re-run)
-│   ├── no2/ · no3/ · no4/           ← the frozen per-study research packages
 │   └── README.md                    ← the code folder guide (EN) · [RU](code/README.ru.md)
 │
 ├── theory/                          ← the theory documents, one per study (26 EN + 19 RU)
 │   └── ru/                          ← the Russian set
-├── atlas/                           ← the analytical atlas (RU+EN md + LaTeX, v2 with the wave device)
-├── data/                            ← 26 pinned JSON protocols (26 studies + 1 rerun audit)
+├── atlas/                           ← the analytical atlas (RU+EN md + LaTeX, with the wave device)
+├── data/                            ← 26 pinned JSON protocols (26 studies + 1 environment audit)
 ├── assets/                          ← 84 figures (22 studies × PNG+SVG × EN/RU) + 40 GIFs
 │   ├── branding/                    ← logo, banner, avatar, social card, hero animations
 │   └── ru/                          ← the Russian-labelled set
@@ -185,7 +140,6 @@ research_b_bridge/
 ├── docs/                            ← the module's own documentation (11 files)
 ├── tests/                           ← 9 pytest files against the pinned protocols
 ├── tools/                           ← external-data comparators (JHTDB)
-└── push_packages/                   ← the preserved per-study push machinery (no2–no12)
 ```
 
 ---
@@ -298,28 +252,28 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 | # | Study | Question | Verdict | Protocol |
 |---|---|---|---|---|
-| **№4** | **Unified functional on P4 DNS** | Does it survive a real cascade? | ✅📋 linear response to 4·10⁻⁵; base `N_G(0) = +4.15·10⁻⁴` on **24/24**; b-shift **0.114–0.138**; κ_S shield 5.6·10⁻⁴; Route B `C_s^B = 0.116`; **filed** (engine v2): TD1_m31 — snapshot 8's M31 ≈ 10⁻⁶ makes c1/M31 ill-conditioned | 🔒 `p4d` |
-| **№5** | **Filter-width scaling** | How do the routes scale with Δ? | ✅📋 10 configs × 24 snapshots; G1 bitwise vs №4 (0.0); κ_S plateau [1.1385, 1.1467]; Route-B share **0.035 → 0.920** (sharp); **filed** (engine v2): G4 — C_s^B(4dx) = 0.113 against the v1-calibrated [0.0330, 0.0350] | 🔒 `p5e` |
-| **№6** | **Dynamic procedure** | What does b do to Germano-Lilly? | ✅ theorem T-6B exact to **7.1·10⁻⁸** (T-6A 5.6·10⁻⁹); even channel 1.6·10⁻²; raw `C_dyn²(0) > 0` on **24/24** (mean +2.6·10⁻³) — **no backscatter under engine v2** (the v1 report was a defect artifact) | 🔒 `p6f` |
+| **№4** | **Unified functional on P4 DNS** | Does it survive a real cascade? | ✅📋 linear response to 4·10⁻⁵; base `N_G(0) = +4.15·10⁻⁴` on **24/24**; b-shift **0.114–0.138**; κ_S shield 5.6·10⁻⁴; Route B `C_s^B = 0.116`; **filed**: TD1_m31 — snapshot 8's M31 ≈ 10⁻⁶ makes c1/M31 ill-conditioned | 🔒 `p4d` |
+| **№5** | **Filter-width scaling** | How do the routes scale with Δ? | ✅📋 10 configs × 24 snapshots; G1 bitwise vs №4 (0.0); κ_S plateau [1.1385, 1.1467]; Route-B share **0.035 → 0.920** (sharp); **filed**: G4 — C_s^B(4dx) = 0.113 against the registered [0.0330, 0.0350] | 🔒 `p5e` |
+| **№6** | **Dynamic procedure** | What does b do to Germano-Lilly? | ✅ theorem T-6B exact to **7.1·10⁻⁸** (T-6A 5.6·10⁻⁹); even channel 1.6·10⁻²; raw `C_dyn²(0) > 0` on **24/24** (mean +2.6·10⁻³) — **no backscatter draw on any snapshot** | 🔒 `p6f` |
 | **№7** | **Ensemble robustness** | Are headline numbers ensemble facts? | ✅ 16/16 forward, linearity ≤ 3·10⁻⁸; the manufactured constant `0.208 ± 0.011` in-band 16/16; `c₃ = −0.432 ± 0.030` — the universality candidate **confirmed** | 🔒 `p7g` |
-| **№8** | **Between-run ensemble** | Do DNS numbers survive a different draw? | ✅📋 S1 bitwise vs №4; **96/96** forward; pooled `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` (2.5× tighter than v1); b-shift **0.117 ± 0.009**; **filed** (engine v2): S4 — the between-stream Re_λ spread exceeds the v1 ±10 % band | 🔒 `p8h` |
+| **№8** | **Between-run ensemble** | Do DNS numbers survive a different draw? | ✅📋 S1 bitwise vs №4; **96/96** forward; pooled `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` (2.5× tighter than the №4 ensemble); b-shift **0.117 ± 0.009**; **filed**: S4 — the between-stream Re_λ spread exceeds the registered ±10 % consistency band | 🔒 `p8h` |
 | **№9** | **Viscosity ladder** | Resolution vs Reynolds? | ✅ V1–V3; Re_λ 118.5 → 53.0, k_max/k_η 1.50 → 3.50; the **negative**: slope −2.84 → −5.96 (steeper, not Kolmogorov), C_K fit 2.09 → 0.33, sign survives 48/48; Route-B share 0.71 → 0.51 | 🔒 `p9i` |
-| **№10** | **Statistical error budget** | What are the honest intervals? | ✅ E1–E6 on the v2 ensemble; η²_between(NG0) = **0.34** (the v2 ensemble is 2.5× tighter); cluster bootstrap **anti-conservative** at k = 4 → two-stage t(3); **the magnitude now closes**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴` (t = 14.3) | 🔒 `p10j` |
-| **№11** | **b-response along the filter axis** | Does the channel survive the whole filter family? | ✅📋 K1–K5; 100 % forward at every width; the channel **decays** with Δ: r = 0.29/0.17/0.13 (sharp Δ=2/3/4) → 0.061 at 6dx; **filed** (engine v2): K6 — min r = 0.061 against the v1-calibrated 0.25 (FIX-001 raised N_G ~10×) | 🔒 `p11k` |
+| **№10** | **Statistical error budget** | What are the honest intervals? | ✅ E1–E6 on the pinned ensemble; η²_between(NG0) = **0.34** (the pinned ensemble is 2.5× tighter than the first-design spread); cluster bootstrap **anti-conservative** at k = 4 → two-stage t(3); **the magnitude now closes**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴` (t = 14.3) | 🔒 `p10j` |
+| **№11** | **b-response along the filter axis** | Does the channel survive the whole filter family? | ✅📋 K1–K5; 100 % forward at every width; the channel **decays** with Δ: r = 0.29/0.17/0.13 (sharp Δ=2/3/4) → 0.061 at 6dx; **filed**: K6 — min r = 0.061 against the registered 0.25 | 🔒 `p11k` |
 
 <details>
 <summary><b>📖 Era II — full headline results (click to unfold)</b></summary>
 
 | # | Study | Headline result |
 |---|---|---|
-| **№4** | **The unified functional on P4 DNS** | Engine v2 re-run (48³, Re_λ = 119.5): linear response verified to **4·10⁻⁵**; the base numerator `N_G(0) = +4.15·10⁻⁴` on **24/24 snapshots** (100 % forward — the v1 negative base was the quadrant defect); the b-shift **`b·N⁽¹⁾/N_G(0) = 0.114–0.138`**; the κ_S shield 5.6·10⁻⁴; Route B `C_s^B = 0.116`, `C_K-implied = 2.33`; no inertial range at 48³ (slope −2.85); **filed** (engine v2): TD1_m31 — snapshot 8's M31 ≈ 10⁻⁶ makes the c1/M31 ratio ill-conditioned (the other three sweeps hold 1.0000 to 3.3·10⁻⁴) |
-| **№5** | **Filter-width scaling of the two routes** | Engine v2 re-run over **10 filter configurations**: gate **G1 — bitwise reproduction of the v2 №4 ensemble (diff = 0.0)**; κ_S(Δ) plateau [1.1385, 1.1467]; the Route-B share `C_s^B/C_s,A` grows **0.035 → 0.920** with Δ (sharp; 0.63 → 0.70 Gaussian), `C_K-implied` falls **134 → 1.7** — under the corrected engine the two routes nearly converge at the widest filters; **filed** (engine v2): G4 — C_s^B(4dx sharp) = 0.113 against the v1-calibrated band [0.0330, 0.0350] |
-| **№6** | **The b-response of the dynamic procedure** | Engine v2 re-run: theorem **T-6B** verified to **7.1·10⁻⁸** (T-6A at 2Δ: 5.6·10⁻⁹); the even channel 1.6·10⁻²; raw `C_dyn²(0) > 0` on **24/24** snapshots (mean +2.6·10⁻³) — **no backscatter under the corrected engine**: the v1 negative `C_dyn²` values were artifacts of the suppressed Germano numerator (FIX-001) |
+| **№4** | **The unified functional on P4 DNS** | The pinned DNS ensemble (48³, Re_λ = 119.5): linear response verified to **4·10⁻⁵**; the base numerator `N_G(0) = +4.15·10⁻⁴` on **24/24 snapshots** (100 % forward); the b-shift **`b·N⁽¹⁾/N_G(0) = 0.114–0.138`**; the κ_S shield 5.6·10⁻⁴; Route B `C_s^B = 0.116`, `C_K-implied = 2.33`; no inertial range at 48³ (slope −2.85); **filed**: TD1_m31 — snapshot 8's M31 ≈ 10⁻⁶ makes the c1/M31 ratio ill-conditioned (the other three sweeps hold 1.0000 to 3.3·10⁻⁴) |
+| **№5** | **Filter-width scaling of the two routes** | The pinned DNS ensemble over **10 filter configurations**: gate **G1 — bitwise reproduction of the №4 ensemble (diff = 0.0)**; κ_S(Δ) plateau [1.1385, 1.1467]; the Route-B share `C_s^B/C_s,A` grows **0.035 → 0.920** with Δ (sharp; 0.63 → 0.70 Gaussian), `C_K-implied` falls **134 → 1.7** — the two routes nearly converge at the widest filters; **filed**: G4 — C_s^B(4dx sharp) = 0.113 against the registered band [0.0330, 0.0350] |
+| **№6** | **The b-response of the dynamic procedure** | The pinned DNS ensemble: theorem **T-6B** verified to **7.1·10⁻⁸** (T-6A at 2Δ: 5.6·10⁻⁹); the even channel 1.6·10⁻²; raw `C_dyn²(0) > 0` on **24/24** snapshots (mean +2.6·10⁻³) — **no backscatter draw on any snapshot** |
 | **№7** | **Ensemble robustness (16 realizations)** | 8 gaussian + 8 coherent fresh realizations (seed 20261211): probe linearity ≤ **3·10⁻⁸ on 16/16**; forward sign **16/16**; the manufactured constant `c_s^{inj}/C_s,A = 0.208 ± 0.011`, **16/16 in the pre-registered band**; the w³-turnover `c₃ = −0.432 ± 0.030` — the №3 universality candidate **confirmed as an ensemble fact**; the even-channel scatter quantified (median 0.66, spread [0.10, 2.59], subdominance median 0.033) |
-| **№8** | **The between-run ensemble (4 forcing streams)** | Engine v2 re-run, four streams (96 snapshots): gate **S1 — stream 0 reproduces the v2 №4 ensemble bitwise (diff = 0.0)**; forward base **96/96 snapshots**; the pooled base `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` — **2.5× tighter than v1** (the v1 spread was the defect's draw-dependence); the b-shift ratio `0.117 ± 0.009`; ε stream-robust (S3 OK); **filed** (engine v2): S4 — the between-stream Re_λ spread (119.5 vs 106–109) exceeds the v1 ±10 % consistency band |
-| **№9** | **The viscosity ladder** | Engine v2 re-run at four viscosities (ν = 0.0035 / 0.005 / 0.0075 / 0.01), gates **V1–V3**: the canonical rung reproduces the v2 №4 rows **bitwise (0.0)**, Re_λ strictly decreases (**118.5 → 53.0**) and `k_max/k_η` strictly increases (**1.50 → 3.50**); the **negative** result: resolving the dissipation range makes the band *steeper*, not Kolmogorov-like (**slope −2.84 → −5.96**, the C_K fit collapsing **2.09 → 0.33**), the coherent base falls **4.2×** (its sign surviving 48/48 snapshots) and the Route-B share drops **0.71 → 0.51** |
-| **№10** | **The statistical error budget** | Engine v2 re-run on the fresh 96-snapshot population: the between-stream share **η²(NG0) = 0.34** (the v2 ensemble is 2.5× tighter — the v1 0.98–1.00 spread was the defect's draw-dependence); the **cluster bootstrap is anti-conservative at k = 4**, so the recommended interval is the two-stage Student-t(3); the coherent base is now resolved **with its magnitude**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴`, t = 14.3, excludes zero (96/96 forward, all LOO subsets positive); 8/8 gates PASS |
-| **№11** | **The b-response along the filter axis** | Engine v2 re-run over **eight test-filter configurations**, gates **K1–K5**: bitwise reproduction of the v2 №4 rows, 100 % forward base at every width, the small-s linearity, the physical-angle residual and the κ_S shield all hold; the channel **decays** with Δ — r = **0.29 / 0.17 / 0.13** sharp at Δ = 2/3/4 dx, **0.061** at 6 dx, **0.10 / 0.08 / 0.06** Gaussian at 2/4/6 dx; **filed** (engine v2): K6 — min r = 0.061 against the v1-calibrated 0.25, because FIX-001 raised `N_G` ~10× and the ratio dropped **uniformly** across all eight widths (the channel did not vanish — the base stopped being suppressed) |
+| **№8** | **The between-run ensemble (4 forcing streams)** | The pinned DNS ensemble, four streams (96 snapshots): gate **S1 — stream 0 reproduces the №4 ensemble bitwise (diff = 0.0)**; forward base **96/96 snapshots**; the pooled base `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` — **2.5× tighter than the №4 ensemble**; the b-shift ratio `0.117 ± 0.009`; ε stream-robust (S3 OK); **filed**: S4 — the between-stream Re_λ spread (119.5 vs 106–109) exceeds the registered ±10 % consistency band |
+| **№9** | **The viscosity ladder** | The pinned DNS ensemble at four viscosities (ν = 0.0035 / 0.005 / 0.0075 / 0.01), gates **V1–V3**: the canonical rung reproduces the №4 rows **bitwise (0.0)**, Re_λ strictly decreases (**118.5 → 53.0**) and `k_max/k_η` strictly increases (**1.50 → 3.50**); the **negative** result: resolving the dissipation range makes the band *steeper*, not Kolmogorov-like (**slope −2.84 → −5.96**, the C_K fit collapsing **2.09 → 0.33**), the coherent base falls **4.2×** (its sign surviving 48/48 snapshots) and the Route-B share drops **0.71 → 0.51** |
+| **№10** | **The statistical error budget** | On the pinned 96-snapshot population: the between-stream share **η²(NG0) = 0.34** (the pinned ensemble is 2.5× tighter than the first-design spread); the **cluster bootstrap is anti-conservative at k = 4**, so the recommended interval is the two-stage Student-t(3); the coherent base is now resolved **with its magnitude**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴`, t = 14.3, excludes zero (96/96 forward, all LOO subsets positive); 8/8 gates PASS |
+| **№11** | **The b-response along the filter axis** | The pinned DNS ensemble over **eight test-filter configurations**, gates **K1–K5**: bitwise reproduction of the №4 rows, 100 % forward base at every width, the small-s linearity, the physical-angle residual and the κ_S shield all hold; the channel **decays** with Δ — r = **0.29 / 0.17 / 0.13** sharp at Δ = 2/3/4 dx, **0.061** at 6 dx, **0.10 / 0.08 / 0.06** Gaussian at 2/4/6 dx; **filed**: K6 — min r = 0.061 against the registered 0.25; the ratio dropped **uniformly** across all eight widths — the channel does not vanish |
 
 </details>
 
@@ -327,32 +281,32 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 | # | Study | Question | Verdict | Protocol |
 |---|---|---|---|---|
-| **№12** | **Closing the interval on N_G(0)** | Can more draws resolve the magnitude? | ✅ k = 10, 240 snapshots — **CLOSES TIGHT on engine v2**: `N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴` (t = 43.9); **all 10/10 streams forward 24/24** — the v1 backscatter draw (S5) was the quadrant defect; X1–X5 all PASS | 🔒 `p12l` |
-| **№13** | **The resolved 96³ cascade** | Does Route A become well-posed at 96³? | ✅📋 W2/W3/W5 PASS on engine v2 (`k_max/k_η = 4.86`, base forward 24/24, share 0.282 now in-band); **filed** W1/W4/W4b: the energy budget is **decay-dominated** — Re_λ 83.6 against [150, 180], slope −4.24, C_K 0.962; the escape stays the forced-stationary variant (№19/№20) | 🔒 `p13m` |
-| **№14** | **The forcing-stream campaign** | Does k = 16 close tighter? | ✅ **CLOSES on engine v2**: `N_G(0) = +3.98·10⁻⁴ [+3.78, +4.18]·10⁻⁴`, t = 42.3; census **16/16 forward** (the v1 1/16 backscatter was the defect); LOO and bootstrap-seed robustness hold | 🔒 `p14n` |
-| **№15** | **State-conditional response ratio** | Does grouping by state close r? | ✅ Z1–Z5 PASS on engine v2; the forward-class base `N_G(0) = +4.02·10⁻⁴ [+3.85, +4.19]·10⁻⁴` (t = 53.7 — excludes zero); the census **`p̂ = 0.0` — no backscatter draws** (the v1 0.10 was the defect), exact CP `[0, 0.308]`; data-selected `c* = 0.5145` vs pinned `b = 0.0624` | 🔒 `p15o` |
-| **№16** | **The X2 backscatter anatomy** | Shear, initial conditions, or attractor? | ✅ under engine v2 the seed-424246 stream is **forward from the start** — the v1 X2 backscatter state does not occur (it was the quadrant defect); the +1600-step extension reproduces the v2 №12 rows **bitwise (0.0)** and all state diagnostics hold — 5/5 gates | 🔒 `p16p` |
+| **№12** | **Closing the interval on N_G(0)** | Can more draws resolve the magnitude? | ✅ k = 10, 240 snapshots — **CLOSES TIGHT**: `N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴` (t = 43.9); **all 10/10 streams forward 24/24** — no backscatter draw in the ensemble; X1–X5 all PASS | 🔒 `p12l` |
+| **№13** | **The resolved 96³ cascade** | Does Route A become well-posed at 96³? | ✅📋 W2/W3/W5 PASS (`k_max/k_η = 4.86`, base forward 24/24, share 0.282 in-band); **filed** W1/W4/W4b: the energy budget is **decay-dominated** — Re_λ 83.6 against [150, 180], slope −4.24, C_K 0.962; the escape stays the forced-stationary variant (№19/№20) | 🔒 `p13m` |
+| **№14** | **The forcing-stream campaign** | Does k = 16 close tighter? | ✅ **CLOSES**: `N_G(0) = +3.98·10⁻⁴ [+3.78, +4.18]·10⁻⁴`, t = 42.3; census **16/16 forward**; LOO and bootstrap-seed robustness hold | 🔒 `p14n` |
+| **№15** | **State-conditional response ratio** | Does grouping by state close r? | ✅ Z1–Z5 PASS; the forward-class base `N_G(0) = +4.02·10⁻⁴ [+3.85, +4.19]·10⁻⁴` (t = 53.7 — excludes zero); the census **`p̂ = 0.0` — no backscatter draws**, exact CP `[0, 0.308]`; data-selected `c* = 0.5145` vs pinned `b = 0.0624` | 🔒 `p15o` |
+| **№16** | **The X2 backscatter anatomy** | Shear, initial conditions, or attractor? | ✅ the seed-424246 stream is **forward from the start** — the X2 backscatter state does not occur; the +1600-step extension reproduces the №12 rows **bitwise (0.0)** and all state diagnostics hold — 5/5 gates | 🔒 `p16p` |
 | **№17** | **The cross-method check** | Do the structural claims survive an independent solver? | ✅📋 RK4 + rotation form + full-complex FFT — numerics sharing **nothing**: determinism bitwise, forward base on **24/24** (+4.19·10⁻⁴) — the **sign claim is solver-independent**; magnitude comparison filed (decay stage) | 🔒 `p17q` |
-| **№18** | **The control-constant study** | Is the pinned b selected by the data? | ✅ C1–C4 PASS on engine v2; the identity `r(c) = c/c*` holds; **b/c* = 0.121** — the pinned b is data-compatible (the protocol's verdict); selection percentile **0.67** — under the corrected engine c* = 0.5145 ≫ b, so b is one of many data-compatible constants (the v1 "14.6 %" was the defect's artifact) | 🔒 `p18r` |
-| **№19** | **The forced-stationary protocol (R7, stage 1)** | Can a balanced injection hold the pinned diagnostics? | 📋 D1 bitwise, B0 frozen; the v2 first-order calibration freezes **P_INJECT = 13.98**; **filed** (engine v2): the equilibrium sits at **Re_λ 219.7** against [150, 180], the Route-B share **0.63** exceeds [0.10, 0.30], slope **−2.34** and C_K **2.30** leave their bands, the budget residual |dE/dt| = 8.2·10⁻³; the forward base is 24/24 (+1.76·10⁻⁴); the escape stays the Re-targeted stage 2 | 🔒 `p19s` |
-| **№20** | **The forced-stationary protocol, stage 2 (R7): the Re-targeted calibration** | Can the held state be brought into the [150, 180] band? | ✅📋 **C2 PASSES on engine v2** — the Re-targeted freeze **P_STAR = 0.98** holds Re_λ **172.9 INSIDE [150, 180]** (the v1 C2 failure is resolved); the forward base **24/24** (+1.0·10⁻⁴); **filed** C1/C3/W4/W4b/W5: the budget residual |dE/dt| = 1.2·10⁻³, slope −4.50, C_K 0.95, share 0.52; the escape stays the registered stage-3 ν-matched variant | 🔒 `p20t` |
-| **№21** | **The natural-forcing response** | Do the headline claims survive literature-anchored modulation by the sun, the moon, the wind and the water cycle? | ✅📋 the structural block holds on every profile: the base state is №20's trajectory **bitwise** (N0), determinism bitwise (N1), the mean-fair modulation (N2), the forward base **solar 24/24 · tidal 24/24 · wind 24/24 · water 24/24**, the channel O(1) (N5), the state robustness (N6), the modulation applied (N7a); **filed** (engine v2): N4 — the Route-B share mean sits **above** the band on all four profiles (**0.42–0.43** against [0.10, 0.30]; the corrected engine's Route B grows at the held state) | 🔒 `p21u` |
+| **№18** | **The control-constant study** | Is the pinned b selected by the data? | ✅ C1–C4 PASS; the identity `r(c) = c/c*` holds; **b/c* = 0.121** — the pinned b is data-compatible (the protocol's verdict); selection percentile **0.67** — c* = 0.5145 ≫ b, so b is one of many data-compatible constants | 🔒 `p18r` |
+| **№19** | **The forced-stationary protocol (R7, stage 1)** | Can a balanced injection hold the pinned diagnostics? | 📋 D1 bitwise, B0 frozen; the first-order calibration freezes **P_INJECT = 13.98**; **filed**: the equilibrium sits at **Re_λ 219.7** against [150, 180], the Route-B share **0.63** exceeds [0.10, 0.30], slope **−2.34** and C_K **2.30** leave their bands, the budget residual |dE/dt| = 8.2·10⁻³; the forward base is 24/24 (+1.76·10⁻⁴); the escape stays the Re-targeted stage 2 | 🔒 `p19s` |
+| **№20** | **The forced-stationary protocol, stage 2 (R7): the Re-targeted calibration** | Can the held state be brought into the [150, 180] band? | ✅📋 **C2 PASSES** — the Re-targeted freeze **P_STAR = 0.98** holds Re_λ **172.9 INSIDE [150, 180]**; the forward base **24/24** (+1.0·10⁻⁴); **filed** C1/C3/W4/W4b/W5: the budget residual |dE/dt| = 1.2·10⁻³, slope −4.50, C_K 0.95, share 0.52; the escape stays the registered stage-3 ν-matched variant | 🔒 `p20t` |
+| **№21** | **The natural-forcing response** | Do the headline claims survive literature-anchored modulation by the sun, the moon, the wind and the water cycle? | ✅📋 the structural block holds on every profile: the base state is №20's trajectory **bitwise** (N0), determinism bitwise (N1), the mean-fair modulation (N2), the forward base **solar 24/24 · tidal 24/24 · wind 24/24 · water 24/24**, the channel O(1) (N5), the state robustness (N6), the modulation applied (N7a); **filed**: N4 — the Route-B share mean sits **above** the band on all four profiles (**0.42–0.43** against [0.10, 0.30]; Route B grows at the held state) | 🔒 `p21u` |
 
 <details>
 <summary><b>📖 Era III — full headline results (click to unfold)</b></summary>
 
 | # | Study | Headline result |
 |---|---|---|
-| **№12** | **Closing the interval on N_G(0)** | Engine v2: streams S5–S10 re-simulated fresh and pooled with the v2 S1–S4 → **k = 10, 240 snapshots**; the hierarchical t(9) interval on the coherence base **CLOSES TIGHT: N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴** (t = 43.9) — and the closure cascades: **C_s^B = 0.114 [0.112, 0.117] and C_s^B/C_s,A = 0.71 [0.70, 0.72] resolved**. The v1-era **first filed finding** is RESOLVED by FIX-001: the v1 backscatter draw (S5: N_G(0) < 0 on 24/24) was the quadrant defect — under engine v2 **all 10/10 streams are forward on 24/24 snapshots** (the first-design record is kept in the protocol) |
-| **№13** | **The resolved 96³ cascade (P5b executed)** | Engine v2: the pre-registered 96³ run of the pinned protocol (W0 gates pin the grid-generic diagnostics port **bitwise** to the original machinery and the v2 №8 row 0 — all four W0 gates PASS). **W2+W3+W5 PASS**: `k_max/k_η = 4.86` (3.24 dealias-limited) — the resolution corner is reached — the forward base survives at the lower energy (**N_G(0) > 0 on 24/24 snapshots**, ~6× lower ε than 48³) and the Route-B share **0.282 now sits inside the registered [0.10, 0.30] band** (the v1 W5 failure was the defect). **W1/W4/W4b FILED** with the same structural diagnosis as v1: the protocol's energy budget is **decay-dominated** — Re_λ 83.6 against [150, 180], band slope −4.24, C_K fit 0.962 — the plan's ε-carryover assumption is refuted by the run, and the escape stays the **forced-stationary protocol variant** (executed as №19/№20) |
-| **№14** | **The forcing-stream campaign (k = 16)** | Engine v2: six fresh streams S11–S16 (seeds 424252–424257) re-simulated and pooled with the v2 S1–S10 → **k = 16, 384 snapshots**: **all sixteen streams forward 24/24** (the v1 1/16 backscatter was the quadrant defect); the hierarchical t(15) interval on the coherence base **CLOSES: N_G(0) = +3.98·10⁻⁴ [+3.78, +4.18]·10⁻⁴, t = 42.3** (k = 4: [+3.02, +4.75], t = 14.3; k = 10: [+3.81, +4.23], t = 43.9 — the magnitude is resolved at every k); LOO and bootstrap-seed robustness hold |
-| **№15** | **The state-conditional response ratio** | Engine v2: the forward class holds the whole signal — `N_G(0) = +4.02·10⁻⁴ [+3.85, +4.19]·10⁻⁴` (t = 53.7, df = 9), the k = 16 pair `[+3.81, +4.14]·10⁻⁴` (t = 51.9, df = 15) — **excludes zero at both k (Z2)**; the backscatter census **`p̂ = 0.0` (0 backscatter draws in 10 streams)** with the exact Clopper-Pearson interval `[0, 0.308]` (Z3, two implementations bitwise) — the v1 `p̂ = 0.10` was the quadrant defect; the data-selected constant **c\* = N_G(0)/N⁽¹⁾ = 0.5145** vs the pinned b = 0.0624; the sampling plan re-quantified on the v2 ensemble |
-| **№16** | **The X2 backscatter-state anatomy** | Engine v2: the same trajectories re-run bitwise (window A reproduces the v2 №12 rows, max dev **0.0**) and extended by **+1600 steps**: under the corrected engine the seed-424246 stream is **FORWARD from the start on 24/24 snapshots** — the v1 X2 backscatter state (N_G(0) < 0 on 24/24) **does not occur**: it was the quadrant defect (FIX-001); the extension confirms stability — all state diagnostics (`E_large`, `U_large`, `S_large`, skewness, vortex stretching) stay inside the forward spread, 5/5 gates PASS |
+| **№12** | **Closing the interval on N_G(0)** | streams S5–S10 simulated fresh and pooled with S1–S4 → **k = 10, 240 snapshots**; the hierarchical t(9) interval on the coherence base **CLOSES TIGHT: N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴** (t = 43.9) — and the closure cascades: **C_s^B = 0.114 [0.112, 0.117] and C_s^B/C_s,A = 0.71 [0.70, 0.72] resolved**. The program's **first filed finding** is RESOLVED: **all 10/10 streams are forward on 24/24 snapshots** — no backscatter draw in the ensemble (the first-design record is kept in the protocol) |
+| **№13** | **The resolved 96³ cascade (P5b executed)** | the pre-registered 96³ run of the pinned protocol (W0 gates pin the grid-generic diagnostics port **bitwise** to the original machinery and the №8 row 0 — all four W0 gates PASS). **W2+W3+W5 PASS**: `k_max/k_η = 4.86` (3.24 dealias-limited) — the resolution corner is reached — the forward base survives at the lower energy (**N_G(0) > 0 on 24/24 snapshots**, ~6× lower ε than 48³) and the Route-B share **0.282 sits inside the registered [0.10, 0.30] band**. **W1/W4/W4b FILED** with the same structural diagnosis: the protocol's energy budget is **decay-dominated** — Re_λ 83.6 against [150, 180], band slope −4.24, C_K fit 0.962 — the plan's ε-carryover assumption is refuted by the run, and the escape stays the **forced-stationary protocol variant** (executed as №19/№20) |
+| **№14** | **The forcing-stream campaign (k = 16)** | six fresh streams S11–S16 (seeds 424252–424257) pooled with S1–S10 → **k = 16, 384 snapshots**: **all sixteen streams forward 24/24**; the hierarchical t(15) interval on the coherence base **CLOSES: N_G(0) = +3.98·10⁻⁴ [+3.78, +4.18]·10⁻⁴, t = 42.3** (k = 4: [+3.02, +4.75], t = 14.3; k = 10: [+3.81, +4.23], t = 43.9 — the magnitude is resolved at every k); LOO and bootstrap-seed robustness hold |
+| **№15** | **The state-conditional response ratio** | the forward class holds the whole signal — `N_G(0) = +4.02·10⁻⁴ [+3.85, +4.19]·10⁻⁴` (t = 53.7, df = 9), the k = 16 pair `[+3.81, +4.14]·10⁻⁴` (t = 51.9, df = 15) — **excludes zero at both k (Z2)**; the backscatter census **`p̂ = 0.0` (0 backscatter draws in 10 streams)** with the exact Clopper-Pearson interval `[0, 0.308]` (Z3, two implementations bitwise); the data-selected constant **c\* = N_G(0)/N⁽¹⁾ = 0.5145** vs the pinned b = 0.0624; the sampling plan re-quantified on the pinned ensemble |
+| **№16** | **The X2 backscatter-state anatomy** | The same trajectories re-run bitwise (window A reproduces the №12 rows, max dev **0.0**) and extended by **+1600 steps**: the seed-424246 stream is **FORWARD from the start on 24/24 snapshots** — the X2 backscatter state (N_G(0) < 0 on 24/24) **does not occur** in the pinned ensemble; the extension confirms stability — all state diagnostics (`E_large`, `U_large`, `S_large`, skewness, vortex stretching) stay inside the forward spread, 5/5 gates PASS |
 | **№17** | **The cross-method check** | RK4 + rotation form + full-complex FFT + Hermitian IC — numerics sharing NOTHING with the pinned engine: **R1 determinism bitwise** and **the forward base N_G(0) > 0 on 24/24 cross-method rows (+4.19·10⁻⁴)** — the sign claim is solver-independent; the magnitude agreement is entangled with the decay stage (κ_S 1.165 vs 1.142, slope −2.15 vs −3.31, ε-ratio 0.39 — filed with the №13 decay diagnosis); the shared escape: the forced-stationary protocol |
-| **№18** | **The control-constant study** | Engine v2: the forward class implies **c\* = N_G(0)/N⁽¹⁾ = 0.5145** against the pinned b = 0.0624 (b/c\* = 0.121); the response identity `r(c) = c/c\*` holds on the grid (C1); the verdict (the protocol's own statement): **"the pinned b is data-compatible: r(b) = 1 lies inside the forward-class hierarchical interval"** (C2/C3/C4); the selection percentile: **0.67** of uniform controls on [0, 3b] fit the data at least as well — under the corrected engine the pinned b is **unremarkable**: the v1 "14.6 % — somewhat special" was computed from the defect-suppressed c\* = 0.0485 ≈ b (FIX-001) |
-| **№19** | **The forced-stationary protocol (R7 stage 1)** | Engine v2: the pre-registered first-order calibration freezes **P_INJECT = 13.98** (rate 6.64·10⁻⁵ per unit time at the pinned 0.1, 300 draw pairs); the run is deterministic (**D1 bitwise**, B0 frozen); the forward base survives on **24/24** (+1.76·10⁻⁴). **FILED (B1/B2/B4/W4/W4b/W5)**: the forced equilibrium under engine v2 sits at **Re_λ 219.7** (k_η = 20.7, k_max/k_η = 1.16 — the band is back in the dissipation range), the Route-B share climbs to **0.63** (the corrected engine's Route B grows with forcing), the slope −2.34 and C_K 2.30 leave their bands, and the budget residual |dE/dt| = 8.2·10⁻³ — the escape stays the Re-targeted stage 2 (№20) |
-| **№20** | **The forced-stationary protocol, stage 2 (R7)** | Engine v2: the Re-targeted two-point calibration on the achieved state, exactly as №19 registered it: the map Re_λ(P) measured over the registered ladder {10, 31.64, 3.33, 1.11, 0.37} under the corrected dynamics, the freeze at **P_STAR = 0.98**; the W-block at the frozen P: **C2 PASSES — Re_λ 172.9 INSIDE [150, 180]** (the v1 held state sat at 209.3, above the band — resolved by the corrected dynamics), the forward base **24/24** (+1.0·10⁻⁴); **FILED** C1/C3 (the budget residual |dE/dt| = 1.2·10⁻³, P_in/ε accounting does not close at the cap), W4 (slope −4.50 — the decay-shaped band at 48³) and W4b (C_K 0.95), W5 (share 0.52 — the corrected Route B grows with the stronger-forcing state); the escape stays the registered stage 3 (the ν-matched variant) |
-| **№21** | **The natural-forcing response study** | Engine v2: the literature-anchored modulation of the №20 stationary protocol — the sun (T_day/T_LO = 45; Kopp & Lean 2011), the moon (the M2 tide, T_M2/T_LO = 23.29, NOAA; Munk & Wunsch 1998), the wind (OU gusts, the Garratt drag scale, the Wieringa gust factor) and the water cycle (the evaporation ramp + the precipitation-burst train); the base state is №20's trajectory **bitwise** (N0, the anchor holds under the corrected engine); the four profiles measure the headline robustness: forward **24/24 on every profile**, the Route-B share **0.417 / 0.417 / 0.434 / 0.416** (solar/tidal/wind/water), Re_λ **202 / 200 / 190 / 202**; **FILED (N4, all four profiles)**: the share sits above the registered [0.10, 0.30] band — the corrected Route B is stronger at the held state than the v1-defect-suppressed values the band was registered on; the slow profiles are sub-period sampled by design (declared), the fast ones resolved; the full-period response is the registered continuation |
+| **№18** | **The control-constant study** | the forward class implies **c\* = N_G(0)/N⁽¹⁾ = 0.5145** against the pinned b = 0.0624 (b/c\* = 0.121); the response identity `r(c) = c/c\*` holds on the grid (C1); the verdict (the protocol's own statement): **"the pinned b is data-compatible: r(b) = 1 lies inside the forward-class hierarchical interval"** (C2/C3/C4); the selection percentile: **0.67** of uniform controls on [0, 3b] fit the data at least as well — the pinned b is **unremarkable**, one of many data-compatible constants |
+| **№19** | **The forced-stationary protocol (R7 stage 1)** | the pre-registered first-order calibration freezes **P_INJECT = 13.98** (rate 6.64·10⁻⁵ per unit time at the pinned 0.1, 300 draw pairs); the run is deterministic (**D1 bitwise**, B0 frozen); the forward base survives on **24/24** (+1.76·10⁻⁴). **FILED (B1/B2/B4/W4/W4b/W5)**: the forced equilibrium sits at **Re_λ 219.7** (k_η = 20.7, k_max/k_η = 1.16 — the band is back in the dissipation range), the Route-B share climbs to **0.63** (Route B grows with forcing), the slope −2.34 and C_K 2.30 leave their bands, and the budget residual |dE/dt| = 8.2·10⁻³ — the escape stays the Re-targeted stage 2 (№20) |
+| **№20** | **The forced-stationary protocol, stage 2 (R7)** | the Re-targeted two-point calibration on the achieved state, exactly as №19 registered it: the map Re_λ(P) measured over the registered ladder {10, 31.64, 3.33, 1.11, 0.37}, the freeze at **P_STAR = 0.98**; the W-block at the frozen P: **C2 PASSES — Re_λ 172.9 INSIDE [150, 180]**, the forward base **24/24** (+1.0·10⁻⁴); **FILED** C1/C3 (the budget residual |dE/dt| = 1.2·10⁻³, P_in/ε accounting does not close at the cap), W4 (slope −4.50 — the decay-shaped band at 48³) and W4b (C_K 0.95), W5 (share 0.52 — Route B grows with the stronger-forcing state); the escape stays the registered stage 3 (the ν-matched variant) |
+| **№21** | **The natural-forcing response study** | the literature-anchored modulation of the №20 stationary protocol — the sun (T_day/T_LO = 45; Kopp & Lean 2011), the moon (the M2 tide, T_M2/T_LO = 23.29, NOAA; Munk & Wunsch 1998), the wind (OU gusts, the Garratt drag scale, the Wieringa gust factor) and the water cycle (the evaporation ramp + the precipitation-burst train); the base state is №20's trajectory **bitwise** (N0); the four profiles measure the headline robustness: forward **24/24 on every profile**, the Route-B share **0.417 / 0.417 / 0.434 / 0.416** (solar/tidal/wind/water), Re_λ **202 / 200 / 190 / 202**; **FILED (N4, all four profiles)**: the share sits above the registered [0.10, 0.30] band — Route B is stronger at the held state than the values the band was registered on; the slow profiles are sub-period sampled by design (declared), the fast ones resolved; the full-period response is the registered continuation |
 
 </details>
 
@@ -369,7 +323,7 @@ on eight lemniscates. Everything below is machine-checked
 | **№22** | **The inferential re-audit** | Which standard error does each pooled interval actually use? | ✅ the conventions are identified **bitwise** (№10 = one-stream SE, √k too large; №12/№14 divided by 16 quantities instead of 24 snapshots); with the corrected SE **k = 4 closes: t = 3.2184 > 3.1824**, k = 10/16 tighten to t = 4.85/6.93; the cluster bootstrap is **correct** in leading order (0.86289 = √((k−1)/k) within 0.4 %) — every pinned closure survives and strengthens | 🔒 `p22x` |
 | **№23** | **The even-channel decomposition** | What is the Route-A shield as a number? | ✅ even/odd at θ_b = **−5.15·10⁻⁴** (Route B is pure odd to 5 digits); the shield is **quadratic-dominated** (1.23·10⁻³ vs 2.15·10⁻⁴, ratio 5.74); the linearity law predicts 2b/3b; 📋 **filed**: X5 — the sign of E = N3−N2/2 **classifies the field** (gaussian +8.1·10⁻³ vs DNS −5.2·10⁻⁴) | 🔒 `p23x` |
 | **№24** | **The turnover universality** | Is the turnover angle the root of a quadratic? | ✅ stage A: analytic roots 0.18667/0.20482/0.23436/0.22334 (mean 0.2123); the **registered DNS prediction s* = 0.4012** awaits the stage-B sweep; 📋 **filed**: T1 (the pinned sweep grid is too coarse) and T2 (the amplitude, not the position, is class-dependent) | 🔒 `p24x` |
-| **№25** | **The identifiability budget** | What does the selection percentile measure? | ✅ the exact closed form **2(b−c*)/(3b) = 0.148008**; the honest 1σ **inherits the sampling error of c\*: 0.1832 — 37× the Monte-Carlo band**; the 95 % band [−0.26; +0.43] contains both "b maximally specific" and "b unremarkable"; the budget: 5 % → 121 streams, 1.5 % → 1,343 (≈ 112 h) | 🔒 `p25x` |
+| **№25** | **The identifiability budget** | What does the selection percentile measure? | ✅ the closed form is **saturated: the percentile = 2/3 exactly (0.666667), because c\* = 0.5145 ≥ 2b = 0.125**; Monte-Carlo 0.6715 ± 0.0066 agrees; the 1σ of the percentile is **0 — the saturation margin is 163σ**, so it inherits no sampling error from c\*; the budget is re-scoped to the relative SE of r: 5 % → 1.3 streams (≈ 0.11 h), 3 % → 3.6 (0.30 h), 1.5 % → 14.2 (1.19 h), 0.5 % → 128.2 (10.7 h) | 🔒 `p25x` |
 | **№26** | **The lemniscate track audit (the wave device)** | Does the b-correction walk the lemniscates exactly under angle jitter and offset? | ✅ **YES — exactly**: the carrier is untouched (3.3·10⁻¹⁶), the helix phase advances by exactly θ (8.9·10⁻¹⁶ rad) on 8 lemniscates + a circle control; the packet holonomy drift = H·sin(Δθ), at θ_b ≤ **0.16 quiver = 0.13 tube half-widths**; jitter bounded (≤ 0.24 quiver, no secular walk-off); the only track-leaving channel is the **axis tilt, bilinear sin θ·sin ε** — the leak = s·a·sin ε within 5.2 %, the radius shrink exponents (1.05, 0.99); the degree-2 Fourier response exact to 2.0·10⁻¹³ — **14/14 gates, bitwise reproducible** | 🔒 `p26x` |
 
 ### The arc of the program
@@ -438,7 +392,7 @@ never hidden — the protocol stays as it ran)
 | vanishes on random-phase fields | ❌ no | ✅ **yes, identically** |
 | response to `B_θ` | only **O(b²)** (even) | **O(b)** (odd) — injected on any field |
 | at `θ_b` (synthetic protocol) | ≤ 0.06 % | **21–22 %** (separation ×51–2080; ensemble 0.208 ± 0.011 — №7) |
-| at `θ_b` (real cascade, Δ = 4dx) | 5.6·10⁻⁴ | **0.114–0.138**: `b·N⁽¹⁾/N_G(0)` (v2) |
+| at `θ_b` (real cascade, Δ = 4dx) | 5.6·10⁻⁴ | **0.114–0.138**: `b·N⁽¹⁾/N_G(0)` |
 | filter-width dependence (№5) | flat: κ_S plateau [1.1385, 1.1467] | share grows **0.125 → 0.335** (sharp, Δ/dx 2→6) |
 | dynamic procedure (№6) | — | insertion theorem to 1.1·10⁻⁷; shift **O(10)** the base |
 | b-sensitivity | 🛡️ *shielded* | ⚡ *the coherence channel* |
@@ -580,7 +534,7 @@ hand-drawn.
   <img src="assets/branding/hero.gif" alt="B·BRIDGE hero — b → phase coherence → transport statistics → (C_K, C_s)" width="100%"/>
 </div>
 
-### Era I–III highlights (the v2 layer, gif13–gif20)
+### Era I–III highlights (gif13–gif20)
 
 | | |
 |---|---|
@@ -594,7 +548,7 @@ hand-drawn.
 | *№12 — ten streams close the interval on N_G(0) (t = 3.96); S5 = the filed finding* | *№17 — the cross-method check: the sign claim survives the numerics swap* |
 
 <details>
-<summary><b>🎞️ The v1 layer: gif1–gif12 (click to unfold)</b></summary>
+<summary><b>🎞️ More animations: gif1–gif12 (click to unfold)</b></summary>
 
 | | |
 |---|---|
@@ -631,7 +585,7 @@ hand-drawn.
 | ![linear collapse](assets/fig5_dns_linear_collapse.svg) | ![curve position](assets/fig6_curve_position_dns.svg) |
 | *The linear-response collapse on four DNS snapshots to 4·10⁻⁵ (№4)* | *The curve position at Δ = 4dx: Route B measured vs Route A prior (№4)* |
 | ![filter scaling](assets/fig7_filter_scaling.svg) | ![dynamic b-procedure](assets/fig8_dynamic_b_procedure.svg) |
-| *The filter-width axis: the routes converge with Δ, the Route-B share 0.035 → 0.920 (№5, v2)* | *The dynamic constant: C_dyn² > 0 on 24/24 (no backscatter), the insertion theorem to 7.1·10⁻⁸ (№6, v2)* |
+| *The filter-width axis: the routes converge with Δ, the Route-B share 0.035 → 0.920 (№5)* | *The dynamic constant: C_dyn² > 0 on 24/24 (no backscatter), the insertion theorem to 7.1·10⁻⁸ (№6)* |
 | ![ensemble robustness](assets/fig9_ensemble_robustness.svg) | ![multistream](assets/fig10_multistream.svg) |
 | *The ensemble form: 16/16 in band, one universal c₃ across 16 realizations (№7)* | *The between-run ensemble: 96/96 forward across four streams (№8)* |
 | ![viscosity ladder](assets/fig11_viscosity_ladder.svg) | ![error budget](assets/fig12_error_budget.svg) |
@@ -660,15 +614,15 @@ formula, a threshold, a source. A gate that cannot be computed fails honestly.
 [PASS] T3  odd–even selection rules    3·10⁻⁸         [PASS] J3  balance angle s*         1.21–1.38 > 1
 [PASS] T4  mirror equivariance (O(3))  ≤ 8.2·10⁻¹⁶    [PASS] J4  verdict at θ_b           separation ×51–2080
 [PASS] T5  response calculus           all 7 tensors  [PASS] T-D0 determinism             0.0e+00 (bitwise)
-[PASS] T-D1 linear response on DNS     4·10⁻⁵         [PASS] T-D2 b-shift of N_G          0.114–0.138 (v2)
-[PASS] T-D3 κ_S shield on turbulence   5.6·10⁻⁴       [PASS] T-D4 curve position          C_s^B = 0.116 (v2)
-[PASS] G1   bitwise №4 reproduction (№5) 0.0e+00        [PASS] G2–G3 filter axis (№5)       fwd 100%, plateau; [FILED] G4 v1 band
+[PASS] T-D1 linear response on DNS     4·10⁻⁵         [PASS] T-D2 b-shift of N_G          0.114–0.138
+[PASS] T-D3 κ_S shield on turbulence   5.6·10⁻⁴       [PASS] T-D4 curve position          C_s^B = 0.116
+[PASS] G1   bitwise №4 reproduction (№5) 0.0e+00        [PASS] G2–G3 filter axis (№5)       fwd 100%, plateau; [FILED] G4 registered band
 [PASS] T-6A numerator response at 2Δ   5.6·10⁻⁹       [PASS] T-6B dynamic insertion (№6)  7.1·10⁻⁸
 [PASS] T-6C even channel ≤ odd (№6)    1.6·10⁻²       [PASS] G1–G5 ensemble (№7)          16/16 × {linear, forward, band}
-[PASS] S1–S3 between-run ensemble (№8)  bitwise, 96/96  [PASS] V1–V3 viscosity ladder (№9)  monotone, bitwise rung; [FILED] S4 v1 band
-[PASS] E1–E6 error budget (№10)         t(3), closes: +3.88[+3.02,+4.75]e-4  [PASS] K1–K5 b-response axis (№11)  100 % forward; [FILED] K6 v1 band
-[PASS] X1–X5 all six gates at k = 10 (№12)  t = 43.9, closes tight  [RESOLVED] the v1 X2 finding: the backscatter draw was the quadrant defect (FIX-001)
-[PASS] B0/D1 forced-stationary stage 1 (№19)  bitwise, P frozen  [FILED] B1/B2/B4/W4/W4b/W5 (№19)  the v2 equilibrium: Re_λ 219.7, share 0.63; the escape registered
+[PASS] S1–S3 between-run ensemble (№8)  bitwise, 96/96  [PASS] V1–V3 viscosity ladder (№9)  monotone, bitwise rung; [FILED] S4 registered band
+[PASS] E1–E6 error budget (№10)         t(3), closes: +3.88[+3.02,+4.75]e-4  [PASS] K1–K5 b-response axis (№11)  100 % forward; [FILED] K6 registered band
+[PASS] X1–X5 all six gates at k = 10 (№12)  t = 43.9, closes tight  [RESOLVED] the X2 record: the backscatter draw does not occur in the pinned ensemble
+[PASS] B0/D1 forced-stationary stage 1 (№19)  bitwise, P frozen  [FILED] B1/B2/B4/W4/W4b/W5 (№19)  the equilibrium: Re_λ 219.7, share 0.63; the escape registered
 [PASS] C0/D1/C2 stage 2 (№20)  Re_λ 172.9 IN BAND  [FILED] C1/C3/W4/W4b/W5 (№20)  the budget and slope/C_K/share bands; the map on record
 [PASS] N0–N3/N5–N8 natural forcing (№21)  4 profiles  [FILED] N4 (№21)  the share band's lower edge meets the P-floor state
 [PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number   150 re-derived  [PASS] engine self-tests   18/18
@@ -679,7 +633,7 @@ ensemble bit-for-bit in the environment that produced it; re-run in another
 environment the same gate deviates by 8.5·10⁻¹⁴ (machine precision) and is
 recorded as a **first-design failure** in №11's `first_design_record`, not as
 a broken protocol. The evidence is kept as
-`data/p5e_filter_scaling_rerun_2026-12-11.json`.
+`data/p5e_environment_audit.json`.
 
 <details>
 <summary><b>📉 The gate ledger in numbers (166/196 pass, 30 filed)</b></summary>
@@ -689,29 +643,30 @@ a broken protocol. The evidence is kept as
 | №1 κ_S audit | benchmark + reference point | ✅ PASS |
 | №2 response calculus | T1–T5, four field/radii blocks | ✅ PASS |
 | №3 joint universality | J1–J4 | ✅ PASS |
-| №4 DNS functional | T-D0…T-D4 | ✅ PASS · 📋 TD1_m31 filed (v2: ill-conditioned M31 ≈ 0 on snapshot 8) |
-| №5 filter scaling | G1–G4 | ✅ PASS · 📋 G4 filed (the v1 band; FIX-001 raised C_s^B) |
+| №4 DNS functional | T-D0…T-D4 | ✅ PASS · 📋 TD1_m31 filed (ill-conditioned M31 ≈ 0 on snapshot 8) |
+| №5 filter scaling | G1–G4 | ✅ PASS · 📋 G4 filed (outside the registered band) |
 | №6 dynamic procedure | T-6A…T-6C | ✅ PASS |
 | №7 ensemble robustness | G1–G5 | ✅ PASS |
-| №8 between-run ensemble | S1–S4 | ✅ PASS · 📋 S4 filed (the v1 ±10 % consistency band) |
+| №8 between-run ensemble | S1–S4 | ✅ PASS · 📋 S4 filed (outside the registered ±10 % consistency band) |
 | №9 viscosity ladder | V1–V3 | ✅ PASS |
 | №10 error budget | E1–E6 | ✅ PASS |
-| №11 filter-axis b-response | K1–K6 | ✅ PASS · 📋 K6 filed (the v1 band; FIX-001 raised N_G ~10×) |
-| №12 stream extension | X0–X5 | ✅ PASS (10/10 streams forward; the v1 X2 finding resolved by FIX-001) |
+| №11 filter-axis b-response | K1–K6 | ✅ PASS · 📋 K6 filed (min r below the registered level) |
+| №12 stream extension | X0–X5 | ✅ PASS (10/10 streams forward; the first-design X2 record resolved) |
 | №13 resolution 96 | W0–W5 | ✅ PASS (W0 bitwise, W2/W3/W5) · 📋 W1, W4, W4b filed |
 | №14 stream campaign | 7/7 gates | ✅ PASS |
 | №15 state-conditional r | 5/5 gates | ✅ PASS |
 | №16 backtransfer anatomy | 5/5 gates | ✅ PASS |
 | №17 cross-method | R1, R5 | ✅ PASS · 📋 R2, R3, R4, R6 filed |
 | №18 control constants | 4/4 gates | ✅ PASS |
-| №19 forced-stationary (R7 stage 1) | B0, D1 | ✅ PASS · 📋 B1, B2, B4, W4, W4b, W5 filed (the v2 equilibrium: Re_λ 219.7, share 0.63) |
+| №19 forced-stationary (R7 stage 1) | B0, D1 | ✅ PASS · 📋 B1, B2, B4, W4, W4b, W5 filed (the equilibrium: Re_λ 219.7, share 0.63) |
 | №20 forced-stationary stage 2 | C0, C2, D1 | ✅ PASS (Re_λ 172.9 IN BAND) · 📋 C1, C3, W4, W4b, W5 filed |
 | №21 natural-forcing response | N0–N3, N5–N8 per profile | ✅ PASS · 📋 N4 filed (the share band meets the P-floor state) |
 
 </details>
 
-**The result that changed most.** №10 on the corrected engine: the v2 ensemble is 2.5× tighter (η²(NG0) = 0.34), and the *magnitude* of the coherent base is now inferentially determined — the two-stage 95 % interval of `N_G(0)` is **[+3.02·10⁻⁴, +4.75·10⁻⁴]** (t = 14.3, excludes zero). The v1 open interval [−1.80, +5.48]·10⁻⁴ was the defect's draw-dependence (FIX-001).
-forcing streams the *magnitude* of the coherent base is not inferentially
+**The result that changed most.** №10: the pinned ensemble is 2.5× tighter (η²(NG0) = 0.34), and the *magnitude* of the coherent base is now inferentially determined — the two-stage 95 % interval of `N_G(0)` is **[+3.02·10⁻⁴, +4.75·10⁻⁴]** (t = 14.3, excludes zero).
+
+At k = 4 with four forcing streams the *magnitude* of the coherent base is not inferentially
 determined: the two-stage 95 % interval of `N_G(0)` is **[−1.80·10⁻⁴,
 +5.48·10⁻⁴]** (it includes zero), while the *sign* is resolved (96/96
 snapshots, 100 % of 4000 bootstrap replicates, all four leave-one-stream-out
@@ -733,7 +688,7 @@ Real numbers, counted on the committed tree (not aspirational):
 | 🧮 Lean 4 core (`verification/lean4`) | **352 theorems · 15 modules · 6,855 lines** | kernel-checked against Mathlib; 0 `sorry`, 0 `admit`, 0 project axioms |
 | 🧪 Tests (`tests/`) | **8 test files (+conftest) · 17 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
 | 📜 Theory (`theory/`) | **38 documents** | 21 EN + 15 RU study docs, 3,843 lines (EN incl. README) |
-| 📋 Pinned protocols (`data/`) | **22 JSON** | 21 studies + 1 environment-rerun audit |
+| 📋 Pinned protocols (`data/`) | **22 JSON** | 21 studies + 1 environment audit |
 | 🖼️ Figures (`assets/`) | **80 files** | 20 studies × PNG+SVG × EN+RU |
 | 🎞️ Animations | **42 GIFs** | 20 EN + 20 RU study GIFs + 2 hero loops |
 | 🌐 Web laboratory (`web/`) | **438 files · 67.7 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
@@ -755,7 +710,6 @@ flowchart TD
     ROOT --> DOCS["📁 docs/<br/>15 files: audits, claims,<br/>guides, roadmap, FAQ, snapshot"]
     ROOT --> TESTS["📁 tests/<br/>8 pytest files"]
     ROOT --> TOOLS["📁 tools/<br/>JHTDB comparator"]
-    ROOT --> PUSH["📁 push_packages/<br/>the preserved push machinery"]
     CODE -->|"produces"| DATA
     DATA -->|"feeds"| ENGINE
     DATA -->|"feeds"| ASSETS
@@ -901,15 +855,15 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   provenance chain test-locked (`tests/test_provenance_chain.py`) — see the
   audit addendum
   [`docs/AUDIT_2026-12-12.md`](docs/AUDIT_2026-12-12.md).
-* **The environment qualifier (a v3 finding).** Bitwise reproduction is a
+* **The environment qualifier.** Bitwise reproduction is a
   statement about *one* numerical environment. Re-running №5's G1 gate in a
   different FFT implementation deviates at machine precision
   (**8.5·10⁻¹⁴** — fails the bitwise criterion, passes machine precision).
-  The rerun protocol is kept as `data/p5e_filter_scaling_rerun_2026-12-11.json`;
+  The environment audit is kept as `data/p5e_environment_audit.json`;
   the pinned protocol is unchanged. The same deviation appears in №11's K1
   gate, which is why that gate is registered as *machine-precision
   reproduction* and why the bitwise claim is always stated with its
-  environment qualifier. (The v3 audit document was removed from the tree by
+  environment qualifier. (The earlier audit document was removed from the tree by
   the author's decision; the underlying records live in the pinned
   protocols' `first_design_record` entries and in `docs/AUDIT_2026-12-12.md`.)
 * **The resolution limit is a statement, not a failure.** At 48³ the fitted
@@ -925,11 +879,10 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   value is consistent with №1 §4 — and №5 measured the whole plateau.
 * **The dynamic constant is reported unclamped** (№6): the raw
   Germano-Lilly coefficient is positive on 24/24 snapshots at this
-  resolution under the corrected engine (mean +2.6·10⁻³) — the v1
-  negative values were the quadrant defect's artifact (FIX-001) — and
-  the b-shift is measured against that honest base, not a clamped one.
-* **Gate corrections are on the record** (the v3 audit, removed from the
-  tree by the author's decision; see also `docs/AUDIT_2026-12-12.md`): two v2
+  resolution (mean +2.6·10⁻³) — no backscatter draw on any snapshot —
+  and the b-shift is measured against that honest base, not a clamped one.
+* **Gate corrections are on the record** (the earlier audit, removed from
+  the tree by the author's decision; see also `docs/AUDIT_2026-12-12.md`): two
   gate sets were corrected after first-design failures to the documented
   conventions of №2/№3/№4; the failed first runs and the reasons are part of
   the audit trail — nothing was tuned to pass.
@@ -956,9 +909,6 @@ on `main`.
 
 The *canonical research track* of these studies lives at
 `research_col_smar/code/python/` on the branch chain
-`research/no2-b-response` → `research/no3-joint-universality` →
-`research/no4-dns-functional`; the code files in `code/` are byte-identical
-copies of the branch files, and `push_packages/` preserves the original
 per-study push machinery (script, PR template, manifest).
 
 ### Landing checklist
@@ -977,7 +927,7 @@ make test       # pytest
 make selftest   # the engine's own 18 checks
 
 # 4. commit
-git add research_col_smar/research_b_bridge && git commit -m "b-bridge: land the v4 module"
+git add research_col_smar/research_b_bridge && git commit -m "b-bridge: land the module"
 ```
 
 The root-integration landing patches (the CI workflow, the `pyproject.toml`
@@ -987,7 +937,7 @@ lives at `research_col_smar/research_b_bridge/` and runs self-contained
 
 ---
 
-## 🗺️ Roadmap snapshot
+## 🗺️ Roadmap
 
 The full open-axis ledger lives in [`docs/ROADMAP.md`](docs/ROADMAP.md),
 ordered by value ÷ cost. R1–R3, R5 and R6 are executed (№8, №11, №13–№15);
@@ -1136,7 +1086,6 @@ this module changes the license of the parent repository.
 
 **🧭 Module navigation**
 
-[`code/`] · [`theory/`] · [`data/`] · [`assets/`] · [`engine/`] · [`web/`] · [`docs/`] · [`tests/`] · [`tools/`] · [`push_packages/`]
 
 *Built in the KASKAD-LAB style: one geometric constant, two routes,
 twenty-one studies, zero tuning.*

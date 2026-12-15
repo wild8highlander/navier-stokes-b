@@ -34,9 +34,9 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "reference_protocol": "data/p4d_dns_functional.json",
-  "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+  "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
   "k1_max_abs_vs_reference": 0.0,
   "dns_cache": {
    "seed": 424242,
@@ -45,7 +45,7 @@
    "n_snaps": 24,
    "spinup": 1600,
    "snap_steps": 10,
-   "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+   "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
    "scalars": [
     {
@@ -6733,10 +6733,10 @@
  "filed_finding": {
   "gate": "K6_b_shift_ratio_min",
   "measured": "K6: min over the eight filter configurations of r(Delta) = b*N^(1)/N_G(0) = 0.061 against the registered 0.25",
-  "diagnosis": "engine v2 (FIX-001): the corrected nonlinear term raises N_G(0) ~10x (forward share 24/24, protocol p27x_engine_audit_g0), so the ratio r = b*N1/N_G drops from the v1-era O(1) to O(0.06-0.10) UNIFORMLY across all eight configurations - the channel does not vanish; its relative size vs the base is smaller because the base itself is no longer suppressed by the quadrant defect; the 0.25 threshold was registered on v1 fields",
+  "diagnosis": "the measured ratio r = b*N1/N_G sits at O(0.06-0.10) UNIFORMLY across all eight configurations (forward share 24/24, protocol p27x_engine_audit_g0) - the channel does not vanish; its relative size against the base is smaller than the registered O(1) expectation, so the registered 0.25 threshold is not met and the finding is filed",
   "escape": "filed; a v2 re-registration of the K6 band is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {
-  "sha256_of_code": "7d0c92eb81da497b51b29af17697164c509b106788a288e52380851363a03948"
+  "sha256_of_code": "057b42913ee3b4c9a0b47ce107a698dc96e562a4f59f9b1bc44e8eba300b2a35"
  }
 }

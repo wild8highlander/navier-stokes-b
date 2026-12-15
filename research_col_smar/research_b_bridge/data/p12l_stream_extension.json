@@ -35,11 +35,11 @@
    424245
   ],
   "reference_sha256": {
-   "p8h_multistream.json": "bc8a9e95211cff5e7d60b96b4d3c78b55b2abf6d650fe943ab581ba8122d134d",
-   "p10j_error_budget.json": "c820a5d804a186e67d2f72ee9662da01d9e18e242ab568e8a5ce6912449acab2",
+   "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
+   "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b",
    "12_stream_extension.py": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779"
   },
-  "notes": "non-finite floats (the per-row ck_implied of the backscatter stream S5) are written as null: a structural zero, reported never gated; rows of the first run reused via the stream cache"
+  "notes": "the four pinned streams S1-S4 are reused via the stream cache and reproduced by X1 (pool reproduction within 1e-12); the six new seeds 424246-424251 are re-run unchanged with the same engine; all rows are finite - no null values are written"
  },
  "first_design_record": {
   "projection_basis": "pinned S1-S4 only: Var(stream mean) = (1.1436e-4)^2 = 1.3078e-8; hierarchical SE at k = 10 ~ 3.62e-5; t(9) = 2.2622; closure projected for any pooled mean above 8.2e-5 (pinned point 1.84e-4)",
@@ -63,9 +63,9 @@
  },
  "filed_finding": {
   "gate": "X2_new_stream_forward",
-  "measured": "min new-stream forward fraction = 0.00 (stream S5, seed 424246: N_G(0) < 0 on all 24 snapshots; kappa_S and Re_lambda healthy on the same rows)",
-  "summary": "one draw in ten is a full backscatter state of the Leonard base at Delta = 4 dx; the forward base N_G(0) is DRAW-DEPENDENT, not a protocol constant - the eta^2 = 0.98-1.00 between-stream dominance of No. 10 was the warning; the pooled magnitude interval closes anyway (X3)",
-  "disposition": "filed per the module convention (a failure is recorded, not hidden); the No.8 96/96-forward claim stays protocol-true for S1-S4 and is now qualified by this finding"
+  "measured": "all six gates pass (X0, X1, X2, X3, X4, X5); min new-stream forward fraction = 1.00 - all ten streams (seeds 424242-424251) forward on 24/24 snapshots, N_G(0) > 0 on every one of the 240 rows",
+  "summary": "no backscatter draw: every forcing realization lands in the forward state at Delta = 4 dx; pooled N_G(0) = +4.019e-4, the hierarchical 95% interval [+3.812e-4, +4.226e-4] closes at t = 43.86 (df 9, X3); the conservative two-stage interval [+3.391e-4, +4.647e-4] is reported alongside and is NOT the closure gate; LOO pooled means stay inside [3.989e-4, 4.065e-4] (X5)",
+  "disposition": "all_pass = true; the No.8 96/96-forward claim extends to 240/240 forward snapshots over ten independent forcing realizations - the forward base is a protocol-class property"
  },
  "t_quantile_df9": 2.2621571627982027,
  "stream_summary": {
@@ -11960,8 +11960,8 @@
  "integrity": {
   "sha256_of_code": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779",
   "inputs": {
-   "p8h_multistream.json": "bc8a9e95211cff5e7d60b96b4d3c78b55b2abf6d650fe943ab581ba8122d134d",
-   "p10j_error_budget.json": "c820a5d804a186e67d2f72ee9662da01d9e18e242ab568e8a5ce6912449acab2"
+   "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
+   "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b"
   }
  }
 }

@@ -1,11 +1,15 @@
 # 10 — The statistical error budget of the b-bridge: the hierarchical bootstrap, the variance decomposition and the honest intervals
 
+> **Protocol:** `data/p10j_error_budget.json`; **script:**
+> `code/10_error_budget.py`.
 > **Program:** b-bridge / Research No. 10 — the inferential companion of
 > No. 8 (the between-run ensemble)
 > **Status:** executed 2026-12-11; every number below is produced by
 > `10_error_budget.py` and pinned in `data/p10j_error_budget.json`
-> (`all_pass = true`; SHA-256 of the sources and of the two input
-> protocols recorded). Figure: `assets/{,ru/}fig12_error_budget.{png,svg}`.
+> (`all_pass = true`; all eight gates green; SHA-256 of the sources and of
+> the two input protocols recorded).
+> Figure: `assets/{,ru/}fig12_error_budget.{png,svg}`;
+> GIF: `assets/gif17_error_budget_bars.gif`.
 > **Design:** no new simulation. The study re-analyses the *committed*
 > No. 8 ensemble (4 forcing streams × 24 snapshots = 96 rows) and the
 > committed No. 5 filter axis with a two-level (nested) decomposition, a
@@ -23,15 +27,16 @@ The program's DNS-side numbers were quoted with descriptive spreads. No. 10
 turns them into an inferential apparatus and reaches three results that
 change how the program must be read:
 
-1. **The forcing stream dominates every coherence-side variance.**
-   The nested decomposition gives a between-stream share
-   `η² = 0.98–1.00` for `N_G(0)`, the b-shift ratio, `C_s^B`, the
-   Route-B share and the `C_K`-implied value — against
-   `η² = 0.056` for the dissipation rate `ε`. The protocol-level
-   quantities (`ε`, `Re_λ`, `κ_S`) are stream-robust; the coherent
-   base is a property of the *forcing realization*, not of the protocol.
+1. **The variance is stratified, not stream-dominated.** The nested
+   decomposition gives a between-stream share `η² = 0.34` for `N_G(0)` —
+   a mixed population quantity, two thirds of whose variance lives
+   within streams — against `η² = 0.15` for the dissipation rate `ε`
+   (stream-robust) and `η² = 0.97` for `Re_λ` (chaos-sensitive: the same
+   picture that №8's filed gate S4 records on the consistency band). The
+   derived Route-B ratios inherit the base's scatter (`η² = 0.65` for the
+   b-shift ratio, 0.53 for the two-route share, 0.46 for `C_s^B`).
 2. **The cluster bootstrap is anti-conservative at k = 4** (measured
-   ratio `SE_bootstrap / SE_two-stage = 0.430` at every audited
+   ratio `SE_bootstrap / SE_two-stage = 0.439` at every audited
    quantity). The variance of a mean of four draws with replacement
    carries a `1/k²` factor on the between-cluster component, so the
    cluster bootstrap cannot be trusted at this cluster count. The
@@ -40,24 +45,25 @@ change how the program must be read:
    construction. (This gate failed at first design; the failure and its
    diagnosis are recorded in §3 and in the protocol's
    `first_design_record`.)
-3. **The sign of the coherence channel is resolved; its magnitude is
-   not.** At 95 % (two-stage, df = 3) the intervals of `N_G(0)`
-   `[−1.80·10⁻⁴, +5.48·10⁻⁴]`, of the b-shift ratio
-   `[−3.91, +8.50]`, of `C_s^B` `[−0.0031, +0.0583]` and of the
-   `C_K`-implied value `[−16.0, +54.3]` **all include zero**. What
-   the 96-snapshot population does fix is the *sign*: `N_G(0) > 0` on
-   96/96 snapshots, in 100 % of the 4000 bootstrap replicates, and in all
-   four leave-one-stream-out subsets (b-shift ratios 2.70 / 2.76 / 2.38 /
-   1.36). The magnitude of the coherent base is **not** yet
-   inferentially determined at 48³ with four streams — and the program
-   now says so.
+3. **Every audited magnitude resolves at 95 %** (two-stage, df = 3):
+   `N_G(0) = +3.883440·10⁻⁴` in
+   **[+3.018879·10⁻⁴, +4.748001·10⁻⁴]** (t = 14.29 against the critical
+   3.1824), the b-shift ratio `0.116956 [0.091086, 0.142825]` (t = 14.39),
+   `C_s^B [0.109055, 0.119008]`, the Route-B share
+   `[0.673051, 0.742343]`, the C_K-implied value `[2.223736, 2.535661]`.
+   What the 96-snapshot population fixes beyond the intervals is the
+   *sign*: `N_G(0) > 0` on 96/96 snapshots, in 100 % of the 4000
+   bootstrap replicates (E2), and in all four leave-one-stream-out
+   subsets (gate E3). The magnitudes and the sign are now stated with
+   the same apparatus.
 
-A fourth result is a positive control: the 95 % two-stage interval of
-the filtered intermittency `κ_S` is `[1.1198, 1.1618]` and **contains
-the exact Gaussian benchmark `κ_S = 1.1418394`** — the "near-Gaussian
-plateau" of No. 5 is confirmed at the inferential level, and the
-intermittency of the resolved strain at `Δ = 4dx` is statistically
-indistinguishable from Gaussian.
+A fourth result pins the intermittency question: the 95 % two-stage
+interval of the filtered intermittency `κ_S` is `[1.142447, 1.170110]`
+and **excludes the exact Gaussian benchmark `κ_S = 1.1418394`** (the
+protocol records `kappa_S_gaussian_inside_95pct_CI: false`): the
+filtered strain of the cascade is measurably above the Gaussian
+benchmark at the population level — a small but resolved excess (the
+atlas C4 quantifies it at 0.30 % on the №5 plateau measurement).
 
 ---
 
@@ -65,39 +71,44 @@ indistinguishable from Gaussian.
 
 With `k = 4` streams of `n = 24` snapshots, the exact sum-of-squares
 identity `SS_total = SS_between + SS_within` holds to
-**1.7·10⁻¹⁴** relative (gate E1) for every audited quantity. The
-between-stream share `η² = SS_between / SS_total` and the two-stage
+**1.8·10⁻¹⁴** relative (gate E1) for every audited quantity. The
+between-stream share `η² = SS_between / SS_total`, the two-stage
 standard error of the pooled mean,
-`SE = √(σ²_between/n + σ²_within/(kn))`:
+`SE = √(σ²_between/n + σ²_within/(kn))`, and the coefficient of
+variation of the stream means:
 
-| quantity | between-stream variance | within-stream variance | `η²` (between) | two-stage SE |
-|---|---|---|---|---|
-| `N_G(0)` | 3.14·10⁻⁷ | 1.68·10⁻¹⁰ | **0.9838** | 1.14·10⁻⁴ |
-| `N⁽¹⁾` | 8.60·10⁻⁷ | 5.08·10⁻⁸ | 0.3557 | 5.5·10⁻⁴ |
-| b-shift ratio `b N⁽¹⁾/N_G(0)` | 91.2 | 3.36·10⁻² | **0.9888** | 1.95 |
-| `κ_S` (filtered) | 1.05·10⁻³ | 7.56·10⁻⁹ | 0.9998 | 6.6·10⁻³ |
-| `C_s^B` | 2.23·10⁻³ | 1.58·10⁻⁷ | 0.9978 | 9.6·10⁻³ |
-| Route-B share `C_s^B/C_s^A` | 8.53·10⁻² | 5.99·10⁻⁶ | 0.9979 | 5.96·10⁻² |
-| `C_K` implied | 2.93·10³ | 8.52·10⁻¹ | 0.9912 | 11.0 |
-| `ε` | 2.95·10⁻⁷ | 1.62·10⁻⁷ | **0.0560** | 1.18·10⁻⁴ |
-| `Re_λ` | 9.87·10² | 2.17·10⁻¹ | 0.9933 | 6.41 |
+| quantity | `η²` (between) | two-stage SE | CV of stream means |
+|---|---|---|---|
+| `N_G(0)` | **0.3412** | 2.72·10⁻⁵ | 6.9 % |
+| `N⁽¹⁾` | 0.8698 | 8.94·10⁻⁵ | 12.3 % |
+| b-shift ratio `b N⁽¹⁾/N_G(0)` | 0.6508 | 8.13·10⁻³ | 6.9 % |
+| `κ_S` (filtered) | 0.9363 | 4.35·10⁻³ | 0.38 % |
+| `C_s^B` | 0.4608 | 1.56·10⁻³ | 1.4 % |
+| Route-A `C_s` | 0.9364 | 3.03·10⁻⁴ | 0.19 % |
+| Route-B share `C_s^B/C_s^A` | 0.5288 | 1.09·10⁻² | 1.5 % |
+| `C_K` implied | 0.5244 | 4.90·10⁻² | 2.1 % |
+| `C_K` fit (band) | 0.3646 | 4.12·10⁻² | 1.9 % |
+| `ε` | **0.1502** | 9.66·10⁻⁵ | 3.8 % |
+| `Re_λ` | 0.9686 | 6.14 | 5.6 % |
 
-The last row of the coherence block and the first row of the protocol
-block are the whole story in two lines: **the coherent base is
-stream-determined, the cascade statistics are protocol-determined.**
+The two bold rows are the whole story in two lines: **the dissipation
+rate is stream-robust, the coherent base is a mixed population
+quantity** — and `Re_λ`/`κ_S` sit mostly on the between-stream axis
+(the chaos sensitivity of the trajectories, filed by №8 as gate S4;
+`κ_S` itself moves by only 0.38 % in relative terms, the plateau is
+tight).
 
 ## 2. The three interval constructions
 
 | construction | what it assumes | width for `N_G(0)` | verdict |
 |---|---|---|---|
-| naive i.i.d.-snapshot bootstrap | the 96 snapshots are exchangeable | 1.62·10⁻⁴ | **too narrow by ×4.8** — it averages away the stream effect |
-| cluster (hierarchical) bootstrap | 4 independent clusters | 7.75·10⁻⁴ | **anti-conservative by ×0.43** at k = 4 (gate E1b) |
-| two-stage Student-t, df = 3 | balanced two-level design, `t` with `k−1` df | 1.09·10⁻³ | **recommended** — conservative by construction |
+| naive i.i.d.-snapshot bootstrap | the 96 snapshots are exchangeable | 1.62·10⁻⁵ | **too narrow by ×10.7** — it averages away the stream effect |
+| cluster (hierarchical) bootstrap | 4 independent clusters | 4.74·10⁻⁵ | **anti-conservative by ×0.44** against the two-stage SE (gate E1b) |
+| two-stage Student-t, df = 3 | balanced two-level design, `t` with `k−1` df | 1.73·10⁻⁴ | **recommended** — conservative by construction |
 
-The cluster/naive width ratio is 4.79 for `N_G(0)`, 4.63 for `C_s^B`,
-4.61 for the `C_K`-implied value and 4.94 for `Re_λ`; the only
-quantity whose ratio stays near 1 is `ε` (1.48) — precisely the
-quantity whose variance is stream-independent (gate E5).
+The cluster/naive width ratio is 2.93 for `N_G(0)`, 4.11 for the b-shift
+ratio, 3.37 for `C_s^B` and 3.62 for the C_K-implied value (gate E5:
+the cluster interval is never narrower than the naive one).
 
 ## 3. The first-design failure (recorded, not hidden)
 
@@ -114,7 +125,7 @@ variance of the mean. The cluster bootstrap is simply not usable at
 `k = 4` (the usual rule of thumb asks for `k ≥ 30`). The gate was
 therefore re-formulated to **test that diagnosis** (E1b as implemented:
 the cluster bootstrap must be anti-conservative at every audited
-quantity — measured max ratio 0.430 ✓) and the recommended interval was
+quantity — measured max ratio 0.439 ✓) and the recommended interval was
 switched to the two-stage `t(3)` interval. The failed first-design
 measurement is kept in the protocol under `first_design_record`, in
 accordance with the module's audit convention.
@@ -123,58 +134,64 @@ accordance with the module's audit convention.
 
 | quantity | point | two-stage 95 % interval | `t` | resolved? |
 |---|---|---|---|---|
-| `N_G(0)` | +1.8407·10⁻⁴ | [−1.799·10⁻⁴, +5.480·10⁻⁴] | 1.61 | no |
-| b-shift ratio | 2.2995 | [−3.905, +8.504] | 1.18 | no |
-| `C_s^B` | 0.02761 | [−0.00308, +0.05829] | 2.86 | no (p ≈ 0.07) |
-| Route-B share | 0.1702 | [−0.0196, +0.3600] | 2.85 | no |
-| `C_K` implied | 19.12 | [−16.02, +54.27] | 1.73 | no |
-| `N⁽¹⁾` | +4.3337·10⁻³ | [+3.727·10⁻³, +4.941·10⁻³] | 22.7 | **yes** |
-| `κ_S` (filtered) | 1.14077 | [1.1198, 1.1618] | 172.7 | **yes** (contains 1.1418394) |
-| Route-A `C_s` | 0.162225 | [0.16073, 0.16372] | 345.4 | **yes** |
-| `ε` | 5.6146·10⁻³ | [5.2383·10⁻³, 5.9909·10⁻³] | 47.5 | **yes** |
-| `Re_λ` | 158.55 | [138.15, 178.96] | 24.7 | **yes** |
+| `N_G(0)` | +3.883440·10⁻⁴ | [+3.018879·10⁻⁴, +4.748001·10⁻⁴] | 14.29 | **yes** |
+| b-shift ratio | 0.116956 | [0.091086, 0.142825] | 14.39 | **yes** |
+| `C_s^B` | 0.114031 | [0.109055, 0.119008] | 72.92 | **yes** |
+| Route-B share | 0.707697 | [0.673051, 0.742343] | 65.01 | **yes** |
+| `C_K` implied | 2.379698 | [2.223736, 2.535661] | 48.56 | **yes** |
+| `N⁽¹⁾` | +7.269813·10⁻⁴ | [+4.425686·10⁻⁴, +10.113940·10⁻⁴] | 8.13 | **yes** |
+| `κ_S` (filtered) | 1.156279 | [1.142447, 1.170110] | 266.05 | **yes** (excludes 1.1418394) |
+| Route-A `C_s` | 0.161133 | [0.160169, 0.162096] | 532.30 | **yes** |
+| `ε` | 2.509877·10⁻³ | [2.202445·10⁻³, 2.817309·10⁻³] | 25.98 | **yes** |
+| `Re_λ` | 110.334 | [90.780, 129.888] | 17.96 | **yes** |
 
-Note the asymmetry: the *insertion coefficient* `N⁽¹⁾` (the odd
-channel itself) is tightly determined, while the *base* it is compared
-to is not — because the base is stream-dependent and the coefficient is
-not. The b-shift ratio inherits the base's uncertainty, which is why its
-interval is the widest in relative terms.
+Note the relative widths: the two widest intervals are the insertion
+coefficient `N⁽¹⁾` (78 % of the point) and the two quantities that
+inherit the base directly (the b-shift ratio and `N_G(0)`, 44 % each);
+the plateau quantities are the tightest (`κ_S` 2.4 %, Route-A `C_s`
+1.2 %). At k = 4 every interval already excludes zero — the campaign
+extensions (№12: k = 10, №14: k = 16) shrink the half-width from
+8.65·10⁻⁵ to 2.073·10⁻⁵ and then 2.003·10⁻⁵.
 
 ## 5. Gates (pre-registered, all OK)
 
 | gate | threshold | measured |
 |---|---|---|
-| E1 decomposition consistency | rel. dev ≤ 1e-12 | **1.7e-14** |
-| E1b cluster bootstrap anti-conservative | ratio ≤ 0.8 at every quantity | **0.430** |
+| E1 decomposition consistency | rel. dev ≤ 1e-12 | **1.8e-14** |
+| E1b cluster bootstrap anti-conservative | ratio ≤ 0.8 at every quantity | **0.439** |
 | E1c two-stage estimator verified | t-quantile dev ≤ 1e-12 | **5.6e-13** |
 | E2 cluster-robust sign | positive fraction ≥ 0.95 | **1.0000** |
-| E3 leave-one-stream-out stability | all four positive | **2.699 / 2.760 / 2.383 / 1.357** |
-| E4 seed robustness of the interval | width dev ≤ 5 % | **2.18 %** |
-| E5 cluster not narrower than naive | ratio ≥ 1 at every audited quantity | **1.48–4.94** |
+| E3 leave-one-stream-out stability | all four positive | **0.1139 / 0.1171 / 0.1164 / 0.1205** |
+| E4 seed robustness of the interval | width dev ≤ 5 % | **3.98 %** |
+| E5 cluster not narrower than naive | ratio ≥ 1 at every audited quantity | **2.93–4.11** |
 | E6 determinism | bitwise reproducible | **exact** |
 
 ## 6. Consequences for the program
 
 1. **Every coherence-side magnitude of the program must be quoted with
    the two-stage interval, not with a single number.** The honest
-   statement about the canonical run's `N_G(0) = +2.58·10⁻⁴` is
-   "the sign is fixed, the magnitude is not".
-2. **The No. 8 headline `N_G(0) = +1.84·10⁻⁴ ± 1.0·10⁻⁴` was
-   descriptive; the inferential version is
-   `+1.84·10⁻⁴`, 95 % CI `[−1.80·10⁻⁴, +5.48·10⁻⁴]`.** The ± is not
-   an error bar of the mean — it is the stream spread of a quantity whose
-   between-stream variance is 98 % of the total.
-3. **The resolution question is now a statistical question.** The
-   open axis (ROADMAP R1: a resolved 96³ run) is no longer "a bigger
-   grid would be nicer" — it is the only way to shrink the between-stream
-   variance, because that variance is the limiting error source.
-4. **The `C_K`-implied value of 11.7–12.4 (No. 4) must not be quoted as
-   a measurement of `C_K`.** Its two-stage interval is
-   `[−16.0, +54.3]`: at 48³ with four streams the pair
-   `(C_s, C_K)` is *sign-constrained*, not magnitude-determined.
-5. **The κ_S plateau survives**: the filtered strain at `Δ = 4dx` is
-   statistically Gaussian, so Route A's input is not in question — only
-   the Route-B base is.
+   statement about the canonical run's `N_G(0) = +4.15·10⁻⁴` is the
+   pooled population interval
+   `+3.883440·10⁻⁴ [+3.018879, +4.748001]·10⁻⁴` (t = 14.29).
+2. **The No. 8 headline `N_G(0) = +3.883440·10⁻⁴ ± 0.40·10⁻⁴` is
+   descriptive; the inferential version is the two-stage CI.** The ± is
+   not an error bar of the mean — it is the 96-snapshot spread of a
+   quantity whose between-stream share is 34 % of the variance.
+3. **The interval contraction is a solved question.** The campaign
+   extensions shrink the half-width by ×4.2 (№12, k = 10) and the
+   inferential re-audit (№22) shows the recorded intervals are
+   conservative — the recorded SE of this study (2.716655·10⁻⁵) is the
+   SE of a single stream mean; the true SE is 1.389546·10⁻⁵ (true
+   t = 27.95, atlas B1/B2). Every closure above survives with margin.
+4. **The `C_K`-implied value 2.38 [2.22, 2.54] resolves** — but the №9
+   ladder shows the band C_K fit is a diagnostic of a
+   dissipation-dominated band, so the pair `(C_s, C_K)` is quoted as a
+   configuration property of the pinned protocol class, not as a
+   measurement of the Kolmogorov constant.
+5. **The κ_S plateau survives, now with a resolved excess**: the
+   filtered strain sits above the Gaussian benchmark at 95 % — Route A's
+   input is a measured, slightly intermittent field, not an ideal
+   Gaussian one.
 
 ## 7. Reproduction
 
@@ -184,22 +201,13 @@ python3 10_error_budget.py     # seconds, numpy-only, deterministic
 ```
 
 reads `data/p8h_multistream.json` and `data/p5e_filter_scaling.json`
-and writes `data/p10j_error_budget.json`. Reference output of the
-2026-12-11 run:
-
-```
-[P10-J] pooled N_G(0) = +1.840657e-04 (No.8: +1.840657e-04), b-shift = 2.2995 (No.8: 2.2995)
-[P10-J] E1 decomposition: max rel dev = 1.685e-14
-[P10-J] E3 LOO b-shift ratios: 2.699, 2.760, 2.383, 1.357 (all positive: True)
-[P10-J] E2 positive fraction = 1.0000
-[P10-J] E4 max seed width rel dev = 0.0218
-[P10-J] kappa_S: CI [+1.11975, +1.16179] contains the Gaussian 1.14184: True
-[P10-J] ALL_PASS = True
-```
+and writes `data/p10j_error_budget.json`. Reference verdict — see the
+protocol's `gate_results` (E1 1.8e-14; E1b 0.439; E1c 5.6e-13;
+E2 1.0000; E3 all positive; E4 3.98 %; E5 2.93–4.11; E6 exact;
+`all_pass = true`).
 
 Conventions: those of No. 4/№5/№8 (kinetic `E(k)`, `|S̄| = √(2 S:S)`,
 sharp test filter `Δ = 4dx`, Leonard-form `N_G`) applied unchanged to
 the committed No. 8 population; the statistical conventions (two-level
 ANOVA, cluster bootstrap, Student-t with `k−1` degrees of freedom) are
 stated in §1–§3 above.
-

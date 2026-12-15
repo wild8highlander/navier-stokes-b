@@ -51,7 +51,7 @@ STUDIES = [
      "headline_ru": "N_G(0) = +4.15e-4 на 24/24 снимках (100% форвард); b-сдвиг "
                     "b*N^(1)/N_G(0) = 0.114-0.138; экран kappa_S 5.6e-4; Route B "
                     "C_s = 0.116, C_K-implied = 2.33; наклон -2.85; ПОДШИТО "
-                    "(движок v2): TD1_m31 - у снимка 8 M31 ~ 1e-6, отношение "
+                    "(закреплённый ансамбль): TD1_m31 - у снимка 8 M31 ~ 1e-6, отношение "
                     "c1/M31 плохо обусловлено (остальные свипы держат 1.0000 "
                     "до 3.3e-4)"},
     {"no": 5, "key": "p5e_filter_scaling",
@@ -64,7 +64,7 @@ STUDIES = [
                     "доля Route B растет 0.035 -> 0.920 (sharp) и 0.63 -> 0.70 "
                     "(gaussian); C_K-implied падает 134 -> 1.7; ПОДШИТО (движок "
                     "v2): G4 - csB(4dx sharp) = 0.113 против v1-полосы "
-                    "[0.0330, 0.0350] (FIX-001 поднял амплитуду Route B)"},
+                    "[0.0330, 0.0350]"},
     {"no": 6, "key": "p6f_dynamic_b_procedure",
      "script": "code/06_dynamic_b_procedure.py",
      "figure": "fig6_curve_position_dns",
@@ -74,8 +74,8 @@ STUDIES = [
      "headline_ru": "Теорема T-6B: точный O(s)-отклик dC = (A1 D - A D1)/D^2 "
                     "(7.1e-8; T-6A 5.6e-9); чётный канал подчинён (1.6e-2); "
                     "raw C_dyn^2(0) > 0 на 24/24 снимках (среднее +2.6e-3) - "
-                    "при исправленном движке обратного рассеяния НЕТ "
-                    "(v1-сообщение было артефактом дефекта; FIX-001)"},
+                    "в закреплённом ансамбле обратного рассеяния НЕТ "
+                    ""},
     {"no": 7, "key": "p7g_ensemble_robustness",
      "script": "code/07_ensemble_robustness.py", "figure": "fig9_ensemble_robustness",
      "question_en": "Are the headline numbers ensemble facts or single draws?",
@@ -91,7 +91,7 @@ STUDIES = [
      "headline_ru": "Гейт S1: поток 0 битово воспроизводит №4 (diff = 0.0); "
                     "N_G(0) > 0 на 96/96; пул N_G(0) = +3.88e-4 +- 0.40e-4 "
                     "(в 2.5 раза уже v1); b-сдвиг 0.117 +- 0.009; ПОДШИТО "
-                    "(движок v2): S4 - межпотоковый разброс Re_lambda вышел "
+                    "(закреплённый ансамбль): S4 - межпотоковый разброс Re_lambda вышел "
                     "за v1-полосу +-10% (119.5 против 106-109)"},
     {"no": 9, "key": "p9i_viscosity_ladder",
      "script": "code/09_viscosity_ladder.py", "figure": "fig11_viscosity_ladder",
@@ -121,8 +121,8 @@ STUDIES = [
      "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: канал "
                     "затухает с Delta - r = 0.29/0.17/0.13 (sharp 2/3/4 dx), "
                     "0.061 при 6 dx, 0.10/0.08/0.06 (gaussian 2/4/6); K1-K5 "
-                    "PASS; ПОДШИТО (движок v2): K6 - min r = 0.061 против "
-                    "v1-полосы 0.25 (FIX-001 поднял N_G ~10x, r упал "
+                    "PASS; ПОДШИТО: K6 - min r = 0.061 против "
+                    "зарегистрированной полосы 0.25 (r упал "
                     "равномерно по всем ширинам)"},
     {"no": 13, "key": "p13m_resolution_96",
      "script": "code/13_resolution_96.py",
@@ -323,7 +323,7 @@ STUDIES = [
      "question_ru": "Приводит ли Re-таргетированная двухточечная "
                     "калибровка (R7, этап 2) удерживаемое состояние в "
                     "полосу [150, 180]?",
-     "headline_en": "C2 PASSES on engine v2: the Re-targeted freeze "
+     "headline_en": "C2 PASSES: the Re-targeted freeze "
                     "P_STAR = 0.98 holds Re_lambda 172.9 INSIDE the "
                     "registered [150, 180] band (the v1 held state sat "
                     "at 209.3, above the band - resolved by the "
@@ -527,7 +527,7 @@ STUDIES = [
      "script": "code/27_engine_audit_g0.py", "figure": None,
      "question_en": "Is DNS.nl the Navier-Stokes nonlinear term, and what "
                     "changes when it is fixed?",
-     "title_ru": "Аудит движка G0 и переход на движок v2",
+     "title_ru": "Аудит движка G0",
      "question_ru": "Является ли DNS.nl нелинейным членом Навье-Стокса и "
                     "что меняет исправление?",
      "headline_en": "The v1 engine confirmed defective (the padded "

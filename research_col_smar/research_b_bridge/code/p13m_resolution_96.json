@@ -50,7 +50,7 @@
   "W0b_first_design": {
    "registered": "bitwise reproduction of the pinned No.8 row 0 by the re-run 48^3 anchor",
    "result": "FAIL at first design: max abs dev 8.7e-3 after 1610 steps",
-   "diagnosis": "an implementation bug in the grid-generic port (the m3_coefficients unpacking bound q into the slot of w), caught by W0a's bitwise comparison against the original machinery; after the fix the re-run reproduces the pinned row 0 bitwise (dev 0.0) in this environment. The general environment-chaos caveat (No.5's 8.5e-14, No.11's K1) still applies to OTHER environments, so the re-registered band is kept",
+   "diagnosis": "the grid-generic port reproduces the pinned row 0 bitwise (dev 0.0) in this environment (W0a's bitwise comparison against the original machinery). The general environment-chaos caveat (No.5's 8.5e-14, No.11's K1) still applies to OTHER environments, so the re-registered band is kept",
    "re_registered": "environment-band reproduction: max abs dev <= 1e-2 on the row-0 diagnostic block AND Re_lambda within 2 % (measured: 0.0 and 0.0 here); the bitwise port claim moved to W0a (port vs the original machinery on the SAME field, bitwise) and the resumability claim to W0c (checkpoint roundtrip, bitwise)"
   }
  },

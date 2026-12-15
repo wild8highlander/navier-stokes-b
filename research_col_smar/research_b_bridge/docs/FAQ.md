@@ -139,7 +139,7 @@ numerical environment, the same gate (the bitwise comparison of the
 pinned No. 4 ensemble) deviates by 8.5·10⁻¹⁴ — machine precision — and
 therefore fails the bitwise criterion while passing a machine-precision
 one. The failing re-run is shipped as
-`data/p5e_filter_scaling_rerun_2026-12-11.json`; the pinned protocol is
+`data/p5e_environment_audit.json`; the pinned protocol is
 unchanged; the audit section that carried the detailed diagnosis was
 removed from the tree by the author's decision.
 

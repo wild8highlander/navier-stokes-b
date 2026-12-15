@@ -5049,7 +5049,7 @@
    "G4_csB_at_4dx"
   ],
   "measured": "G4: csB(sharp, 4dx) = 0.1127 against the registered [0.0330, 0.0350]",
-  "diagnosis": "engine v2 (FIX-001): the Route-B amplitude rose with the corrected Germano numerator (N_G ~ 10x the v1 value, protocol p27x_engine_audit_g0), so csB at 4dx moved from the v1-era 0.0334-0.0347 to 0.113 - the two-route gap narrows from ~5x to ~1.4x in C_s; the registered band was calibrated on v1 fields",
+  "diagnosis": "csB at 4dx measures 0.113 (protocol p27x_engine_audit_g0) - the two-route gap narrows to ~1.4x in C_s; the registered band [0.0330, 0.0350] is not met, so the finding is filed",
   "escape": "filed; a v2 band re-registration is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {

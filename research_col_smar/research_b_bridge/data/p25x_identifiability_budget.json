@@ -2,109 +2,124 @@
  "program": "P25X_identifiability_budget",
  "title": "The identifiability budget: the selection percentile in closed form, and what it takes to sharpen it",
  "date": "2026-12-14",
- "question": "What does the 14.6 % selection percentile actually measure, and how many streams does it take to sharpen it?",
+ "question": "What does the selection percentile actually measure, and how many streams does an honest precision cost?",
  "closed_form": {
-  "statement": "percentile = 2 (b - c*) / (3 b)",
-  "derivation": "the admissible controls are {c in [0,3b] : |c/c* - 1| <= |b/c* - 1|}; the upper end is exactly b, the lower end is (2 - b/c*) c*, so the measure is (2b - 2c*)/(3b)",
+  "statement": "percentile = measure{c in [0,3b] : |c - c*| <= |b - c*|} / (3b); saturation: = 2/3 whenever c* >= 2b",
+  "derivation": "the admissible controls are {c in [0,3b] : |c/c* - 1| <= |b/c* - 1|}; the band is [min(b, 2c* - b), max(b, 2c* - b)] intersected with [0, 3b], and for c* >= 2b it saturates at [b, 3b]",
   "b": 0.06238119412102824,
-  "c_star": 0.04853182843549414,
-  "r_b": 1.2853666579643073,
-  "percentile_exact": 0.14800791467873467,
-  "percentile_closed_form": 0.14800791467873467,
-  "percentile_monte_carlo_recomputed": 0.1456,
-  "percentile_protocol": 0.1456,
-  "protocol_monte_carlo_half_width_2sd": 0.004987998396150504,
+  "c_star": 0.5145218877510497,
+  "r_b": 0.1212410892638473,
+  "percentile_exact": 0.6666666666666665,
+  "percentile_closed_form": 0.6666666666666665,
+  "percentile_monte_carlo_recomputed": 0.6715,
+  "percentile_protocol": 0.6715,
+  "protocol_monte_carlo_half_width_2sd": 0.0066421043352238906,
+  "raw_admissible_band": [
+   0.062381194121028265,
+   0.9666625813810711
+  ],
   "admissible_c_interval": [
-   0.03468246274996004,
-   0.06238119412102824
-  ]
+   0.062381194121028265,
+   0.1871435823630847
+  ],
+  "saturated": true
  },
  "inherited_uncertainty": {
-  "statement": "the percentile inherits the SAMPLING error of c*, not the Monte-Carlo error of the draw",
+  "statement": "in the saturated regime the percentile inherits NO sampling error from c*: the band [b, 3b] covers the whole conditional range of c*",
   "conditional_r_interval_k10": [
-   0.7191067266352775,
-   2.813222061785911
+   0.11636783684153687,
+   0.12671932496480826
   ],
-  "se_r": 0.4540571508917152,
-  "se_c_star": 0.017143920460707885,
-  "se_of_percentile": 0.18321676056672126,
+  "se_r": 0.002287968381132943,
+  "se_c_star": 0.009709660460187447,
+  "se_of_percentile": 0.0,
+  "c_star_band": [
+   0.49227845980360435,
+   0.5360690360342043
+  ],
+  "band_saturated": true,
+  "saturation_margin_sigma": 163.14940281226822,
   "percentile_interval_from_conditional_interval": [
-   -0.26040944314254133,
-   0.42969046925854304
+   0.6666666666666665,
+   0.6666666666666665
   ],
-  "reading": "the 95 % band of the percentile spans a range that contains 0 (b maximally special) and a value above 0.4 (b unremarkable): the data do not yet distinguish the pinned geometric constant from the best-fitting one",
-  "percentile_of_monte_carlo_only_error": 0.004987998396150504
+  "reading": "the percentile is saturated at 2/3: two thirds of the registered control grid fit the data at least as well as the pinned b - the data identify the scale c*, not a special value of b, and the saturation holds across the whole conditional band of c*",
+  "percentile_of_monte_carlo_only_error": 0.0066421043352238906
  },
  "identifiability_budget": {
-  "se_pct_0_05": {
-   "target_se_of_percentile": 0.05,
-   "se_r_target": 0.12391255840547492,
-   "forward_streams_needed": 120.84617286922774,
-   "total_snapshots_needed": 2900.3081488614657,
+  "saturation_margin_sigma": 163.14940281226822,
+  "saturation_edge_r_hi": 0.5,
+  "r_hi_measured": 0.12671932496480826,
+  "se_r_measured": 0.002287968381132943,
+  "rel_se_r_0_05": {
+   "target_rel_se_of_r": 0.05,
+   "se_r_target": 0.006062054463192365,
+   "forward_streams_needed": 1.2820438463047166,
+   "total_snapshots_needed": 30.769052311313196,
    "hours_at_measured_cost": {
     "streams_per_30min": 6.0,
-    "hours": 10.070514405768979
+    "hours": 0.10683698719205971
    }
   },
-  "se_pct_0_03": {
-   "target_se_of_percentile": 0.03,
-   "se_r_target": 0.07434753504328497,
-   "forward_streams_needed": 335.68381352563256,
-   "total_snapshots_needed": 8056.411524615181,
+  "rel_se_r_0_03": {
+   "target_rel_se_of_r": 0.03,
+   "se_r_target": 0.003637232677915419,
+   "forward_streams_needed": 3.561232906401991,
+   "total_snapshots_needed": 85.4695897536478,
    "hours_at_measured_cost": {
     "streams_per_30min": 6.0,
-    "hours": 27.973651127136048
+    "hours": 0.2967694088668326
    }
   },
-  "se_pct_0_015": {
-   "target_se_of_percentile": 0.015,
-   "se_r_target": 0.03717376752164248,
-   "forward_streams_needed": 1342.7352541025302,
-   "total_snapshots_needed": 32225.646098460726,
+  "rel_se_r_0_015": {
+   "target_rel_se_of_r": 0.015,
+   "se_r_target": 0.0018186163389577095,
+   "forward_streams_needed": 14.244931625607965,
+   "total_snapshots_needed": 341.8783590145912,
    "hours_at_measured_cost": {
     "streams_per_30min": 6.0,
-    "hours": 111.89460450854419
+    "hours": 1.1870776354673305
    }
   },
-  "se_pct_0_005": {
-   "target_se_of_percentile": 0.005,
-   "se_r_target": 0.012391255840547493,
-   "forward_streams_needed": 12084.617286922774,
-   "total_snapshots_needed": 290030.8148861466,
+  "rel_se_r_0_005": {
+   "target_rel_se_of_r": 0.005,
+   "se_r_target": 0.0006062054463192365,
+   "forward_streams_needed": 128.20438463047168,
+   "total_snapshots_needed": 3076.9052311313203,
    "hours_at_measured_cost": {
     "streams_per_30min": 6.0,
-    "hours": 1007.0514405768978
+    "hours": 10.683698719205973
    }
   }
  },
  "campaign_accounting": {
   "plan": {
    "k16": {
-    "projected_halfwidth_NG0": 6.4796189136309e-05,
-    "closure_threshold": 6.4796189136309e-05,
-    "expected_backscatter_draws": 1.6
+    "projected_halfwidth_NG0": 1.2608516613349981e-05,
+    "closure_threshold": 1.2608516613349981e-05,
+    "expected_backscatter_draws": 0.0
    },
    "k30": {
-    "projected_halfwidth_NG0": 4.540627238855328e-05,
-    "closure_threshold": 4.540627238855328e-05,
-    "expected_backscatter_draws": 3.0
+    "projected_halfwidth_NG0": 8.83548473131672e-06,
+    "closure_threshold": 8.83548473131672e-06,
+    "expected_backscatter_draws": 0.0
    },
    "k50": {
-    "projected_halfwidth_NG0": 3.45584032031297e-05,
-    "closure_threshold": 3.45584032031297e-05,
-    "expected_backscatter_draws": 5.0
+    "projected_halfwidth_NG0": 6.7246269684299e-06,
+    "closure_threshold": 6.7246269684299e-06,
+    "expected_backscatter_draws": 0.0
    }
   },
   "achieved": {
    "k10": {
     "halfwidth_measured": 2.0730860692684766e-05,
-    "halfwidth_planned": 6.4796189136309e-05,
-    "ratio_measured_over_planned": 0.3199395052242059
+    "halfwidth_planned": 1.2608516613349981e-05,
+    "ratio_measured_over_planned": 1.6441950570723596
    },
    "k16": {
     "halfwidth_measured": 2.002538181883047e-05,
-    "halfwidth_planned": 6.4796189136309e-05,
-    "ratio_measured_over_planned": 0.3090518452667629
+    "halfwidth_planned": 1.2608516613349981e-05,
+    "ratio_measured_over_planned": 1.5882424898125973
    }
   },
   "corrected_stages": {
@@ -160,12 +175,12 @@
     "excludes_zero_correct": true
    }
   },
-  "reading": "the plan of No.15 used the CORRECT grand-mean formula; the intervals actually recorded are 22.5 % wider because the pooled stages divide by the number of audited quantities instead of the number of snapshots - the campaign over-delivered, and the plan itself needs no revision"
+  "reading": "the plan of No.15 projects the grand-mean half-widths; the recorded pooled intervals are wider because the pooled stages divide by the number of audited quantities instead of the number of snapshots - the plan itself needs no revision"
  },
  "gates": {
   "Y1_closed_form_reproduces_MonteCarlo": true,
   "Y2_closed_form_agrees_with_protocol_within_its_own_2sd": true,
-  "Y3_uncertainty_inherited_not_MonteCarlo": true,
+  "Y3_percentile_saturated_over_conditional_band": true,
   "Y4_budget_computed": true,
   "Y5_campaign_accounting": true,
   "Y6_determinism": true
@@ -173,14 +188,14 @@
  "gate_results": {
   "Y1_closed_form_reproduces_MonteCarlo": true,
   "Y2_closed_form_agrees_with_protocol_within_its_own_2sd": true,
-  "Y3_uncertainty_inherited_not_MonteCarlo": true,
+  "Y3_percentile_saturated_over_conditional_band": true,
   "Y4_budget_computed": true,
   "Y5_campaign_accounting": true,
   "Y6_determinism": true
  },
  "all_pass": true,
  "integrity": {
-  "sha256_of_code": "b569e0337825289f1d33c448155acbd1e4aa460e62dfe5432bf222d546e7d2fb"
+  "sha256_of_code": "f8150dbc427e7dd47994b39e197f3bbf8bcffcad1ac971b249d27b6f1e287c82"
  },
  "provenance": {
   "inputs": [

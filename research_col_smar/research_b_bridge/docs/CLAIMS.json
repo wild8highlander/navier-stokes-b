@@ -1232,25 +1232,25 @@
    "label": "No.25 selection percentile, closed form",
    "protocol": "p25x_identifiability_budget",
    "pointer": "closed_form.percentile_exact",
-   "expected": 0.14800791467873467,
+   "expected": 0.6666666666666665,
    "tol": 1e-06
   },
   {
    "id": "n25_percentile_se",
    "doc": "README.md",
-   "label": "No.25 1-sigma of the percentile (inherited)",
+   "label": "No.25 1-sigma of the percentile (saturated regime)",
    "protocol": "p25x_identifiability_budget",
    "pointer": "inherited_uncertainty.se_of_percentile",
-   "expected": 0.18321676056672126,
+   "expected": 0.0,
    "tol": 1e-05
   },
   {
    "id": "n25_streams_for_1p5pct",
    "doc": "README.md",
-   "label": "No.25 forward streams for 1-sigma = 1.5 %",
+   "label": "No.25 forward streams for rel. SE of r = 1.5 %",
    "protocol": "p25x_identifiability_budget",
-   "pointer": "identifiability_budget.se_pct_0_015.forward_streams_needed",
-   "expected": 1342.7352541025302,
+   "pointer": "identifiability_budget.rel_se_r_0_015.forward_streams_needed",
+   "expected": 14.244931625607965,
    "tol": 0.005
   },
   {
