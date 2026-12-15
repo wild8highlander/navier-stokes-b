@@ -75,11 +75,11 @@
   "dns": true,
   "registration": "a fresh s-sweep of the pinned DNS trajectory (24 snapshots x 21 angles, s in [-0.6, 0.6]), with the odd channel measured symmetrically as [N_G(+s) - N_G(-s)]/2 and the even channel as the symmetric mean; the sweep must be written by the script, never by hand",
   "prediction": {
-   "N1_dns": 0.004565961215207109,
-   "even_coefficient_dns": -3.754269357734645e-05,
+   "N1_dns": 0.0008346610437543978,
+   "even_coefficient_dns": 0.0005655567212229691,
    "c3_dns_used": -0.009391304347826087,
    "c3_dns_provenance": "No.7 ensemble value -0.432, DNS value 46x weaker (glossary, No.4 sec.2)",
-   "s_peak_prediction": 0.40124070646646093
+   "s_peak_prediction": 0.19336044588214046
   },
   "gates": [
    "the measured DNS turnover angle must agree with the prediction to 20 %",

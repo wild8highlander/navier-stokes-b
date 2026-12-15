@@ -125,7 +125,7 @@
    "label": "No.4 N_G(0) ensemble mean",
    "protocol": "p4d_dns_functional",
    "pointer": "ensemble.means.NG0",
-   "expected": 0.000258,
+   "expected": 0.000415,
    "tol": 0.005
   },
   {
@@ -143,7 +143,7 @@
    "label": "No.4 kappa_S shield",
    "protocol": "p4d_dns_functional",
    "pointer": "TD3_kappa_odd_max_rel",
-   "expected": 7e-05,
+   "expected": 0.00056,
    "tol": 0.05
   },
   {
@@ -152,7 +152,7 @@
    "label": "No.4 C_s Route B (snapshot 0)",
    "protocol": "p4d_dns_functional",
    "pointer": "TD4_curve.0.cs_routeB",
-   "expected": 0.0334,
+   "expected": 0.116,
    "tol": 0.005
   },
   {
@@ -161,7 +161,7 @@
    "label": "No.4 C_K-implied (snapshot 0)",
    "protocol": "p4d_dns_functional",
    "pointer": "TD4_curve.0.ck_implied",
-   "expected": 12.37,
+   "expected": 2.328,
    "tol": 0.005
   },
   {
@@ -170,7 +170,7 @@
    "label": "No.4 free band slope",
    "protocol": "p4d_dns_functional",
    "pointer": "ensemble.means.slope_free",
-   "expected": -3.35,
+   "expected": -2.85,
    "tol": 0.005
   },
   {
@@ -179,7 +179,7 @@
    "label": "No.4 b-shift ratio (snapshot 0)",
    "protocol": "p4d_dns_functional",
    "pointer": "TD1_TD2_sweeps.0.b_shift_over_NG0",
-   "expected": 1.134,
+   "expected": 0.1142,
    "tol": 0.005
   },
   {
@@ -188,7 +188,7 @@
    "label": "No.5 kappa_S at Delta = 4dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.3.kappa_mean",
-   "expected": 1.1385,
+   "expected": 1.1527,
    "tol": 0.0001
   },
   {
@@ -197,7 +197,7 @@
    "label": "No.5 kappa_S at Delta = 6dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.4.kappa_mean",
-   "expected": 1.1467,
+   "expected": 1.1486,
    "tol": 0.0001
   },
   {
@@ -206,7 +206,7 @@
    "label": "No.5 Route-B share at 2dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.1.csB_over_csA_mean",
-   "expected": 0.125,
+   "expected": 0.479,
    "tol": 0.005
   },
   {
@@ -215,7 +215,7 @@
    "label": "No.5 Route-B share at 6dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.4.csB_over_csA_mean",
-   "expected": 0.335,
+   "expected": 0.92,
    "tol": 0.005
   },
   {
@@ -224,7 +224,7 @@
    "label": "No.5 C_K-implied at 1dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.0.ck_implied_mean",
-   "expected": 4563.0,
+   "expected": 134.19,
    "tol": 0.001
   },
   {
@@ -233,7 +233,7 @@
    "label": "No.5 C_K-implied at 6dx sharp",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.4.ck_implied_mean",
-   "expected": 6.44,
+   "expected": 1.68,
    "tol": 0.005
   },
   {
@@ -242,7 +242,7 @@
    "label": "No.5 Leonard structural zero at 1dx",
    "protocol": "p5e_filter_scaling",
    "pointer": "summary.0.NG_mean",
-   "expected": 5.3e-09,
+   "expected": 2.6e-07,
    "tol": 0.01
   },
   {
@@ -251,7 +251,7 @@
    "label": "No.6 T-6A numerator response at 2Delta",
    "protocol": "p6f_dynamic_b_procedure",
    "pointer": "t6a_max_dev",
-   "expected": 6.9e-09,
+   "expected": 5.6e-09,
    "tol": 0.01
   },
   {
@@ -260,7 +260,7 @@
    "label": "No.6 T-6B dynamic insertion",
    "protocol": "p6f_dynamic_b_procedure",
    "pointer": "t6b_max_dev",
-   "expected": 1.1e-07,
+   "expected": 7.1e-08,
    "tol": 0.02
   },
   {
@@ -269,7 +269,7 @@
    "label": "No.6 T-6C even channel subdominance",
    "protocol": "p6f_dynamic_b_procedure",
    "pointer": "t6c_max_ratio",
-   "expected": 0.003,
+   "expected": 0.016,
    "tol": 0.15
   },
   {
@@ -278,7 +278,7 @@
    "label": "No.6 backscatter fraction",
    "protocol": "p6f_dynamic_b_procedure",
    "pointer": "ensemble.backscatter_fraction",
-   "expected": 0.875,
+   "expected": 0.0,
    "tol": 1e-09
   },
   {
@@ -368,7 +368,7 @@
    "label": "No.8 N_G(0) pooled",
    "protocol": "p8h_multistream",
    "pointer": "population.NG0_pooled_mean",
-   "expected": 0.000184,
+   "expected": 0.000388,
    "tol": 0.005
   },
   {
@@ -377,7 +377,7 @@
    "label": "No.8 N_G(0) pooled spread",
    "protocol": "p8h_multistream",
    "pointer": "population.NG0_pooled_std",
-   "expected": 0.0001,
+   "expected": 4e-05,
    "tol": 0.01
   },
   {
@@ -386,7 +386,7 @@
    "label": "No.8 b-shift ratio pooled",
    "protocol": "p8h_multistream",
    "pointer": "population.b_shift_over_NG0_pooled_mean",
-   "expected": 2.3,
+   "expected": 0.117,
    "tol": 0.005
   },
   {
@@ -395,7 +395,7 @@
    "label": "No.8 b-shift ratio spread",
    "protocol": "p8h_multistream",
    "pointer": "population.b_shift_over_NG0_pooled_std",
-   "expected": 1.7,
+   "expected": 0.0087,
    "tol": 0.005
   },
   {
@@ -422,7 +422,7 @@
    "label": "No.10 between-stream share of N_G(0)",
    "protocol": "p10j_error_budget",
    "pointer": "variance_decomposition.NG0.eta2_between",
-   "expected": 0.984,
+   "expected": 0.341,
    "tol": 0.005
   },
   {
@@ -431,7 +431,7 @@
    "label": "No.10 cluster/naive width ratio",
    "protocol": "p10j_error_budget",
    "pointer": "intervals.NG0.cluster_over_naive_width",
-   "expected": 4.79,
+   "expected": 2.93,
    "tol": 0.01
   },
   {
@@ -449,7 +449,7 @@
    "label": "No.10 cluster anti-conservative factor",
    "protocol": "p10j_error_budget",
    "pointer": "diagnostics.e1b_max_cluster_over_two_stage",
-   "expected": 0.43,
+   "expected": 0.44,
    "tol": 0.01
   },
   {
@@ -458,7 +458,7 @@
    "label": "No.11 b-shift ratio, sharp Delta=2dx",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "summary.1.b_shift_ratio_mean",
-   "expected": 1.93,
+   "expected": 0.286,
    "tol": 0.01
   },
   {
@@ -467,7 +467,7 @@
    "label": "No.11 b-shift ratio, sharp Delta=4dx",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "summary.3.b_shift_ratio_mean",
-   "expected": 1.1,
+   "expected": 0.126,
    "tol": 0.01
   },
   {
@@ -476,7 +476,7 @@
    "label": "No.11 b-shift ratio, sharp Delta=6dx (the decay)",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "summary.4.b_shift_ratio_mean",
-   "expected": 0.334,
+   "expected": 0.0607,
    "tol": 0.005
   },
   {
@@ -485,7 +485,7 @@
    "label": "No.11 b-shift ratio, Gaussian Delta=4dx",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "summary.6.b_shift_ratio_mean",
-   "expected": 0.94,
+   "expected": 0.08,
    "tol": 0.01
   },
   {
@@ -494,7 +494,7 @@
    "label": "No.11 Route-B share, sharp Delta=6dx",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "summary.4.csB_over_csA_mean",
-   "expected": 0.335,
+   "expected": 0.92,
    "tol": 0.005
   },
   {
@@ -512,7 +512,7 @@
    "label": "No.11 worst kappa_S shield (measured max over the resolved widths)",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "diagnostics.k5_max_kappa_shield_rel",
-   "expected": 0.000935,
+   "expected": 0.000648,
    "tol": 0.005
   },
   {
@@ -521,7 +521,7 @@
    "label": "No.11 K1 max abs deviation from the pinned No.4 rows",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "diagnostics.k1_max_abs",
-   "expected": 8.5e-14,
+   "expected": 0.0,
    "tol": 0.005
   },
   {
@@ -530,7 +530,7 @@
    "label": "No.11 K1 max relative deviation from the pinned No.4 rows",
    "protocol": "p11k_b_response_filter_axis",
    "pointer": "diagnostics.k1_max_rel",
-   "expected": 3.5e-15,
+   "expected": 0.0,
    "tol": 0.05
   },
   {
@@ -539,7 +539,7 @@
    "label": "No.9 Re_lambda at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.re_lambda_mean",
-   "expected": 61.7,
+   "expected": 53.0,
    "tol": 0.005
   },
   {
@@ -548,7 +548,7 @@
    "label": "No.9 Re_lambda at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.re_lambda_mean",
-   "expected": 166.9,
+   "expected": 118.5,
    "tol": 0.005
   },
   {
@@ -557,7 +557,7 @@
    "label": "No.9 k_max/k_eta at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.k_max_over_k_eta_mean",
-   "expected": 3.32,
+   "expected": 3.5,
    "tol": 0.005
   },
   {
@@ -566,7 +566,7 @@
    "label": "No.9 k_max/k_eta at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.k_max_over_k_eta_mean",
-   "expected": 1.24,
+   "expected": 1.5,
    "tol": 0.005
   },
   {
@@ -575,7 +575,7 @@
    "label": "No.9 free-band slope at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.slope_free",
-   "expected": -9.73,
+   "expected": -5.96,
    "tol": 0.005
   },
   {
@@ -584,7 +584,7 @@
    "label": "No.9 free-band slope at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.slope_free",
-   "expected": -3.34,
+   "expected": -2.84,
    "tol": 0.005
   },
   {
@@ -593,7 +593,7 @@
    "label": "No.9 C_K fit of the band at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.ck_fit",
-   "expected": 3.19,
+   "expected": 2.09,
    "tol": 0.005
   },
   {
@@ -602,7 +602,7 @@
    "label": "No.9 C_K fit of the band at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.ck_fit",
-   "expected": 0.11,
+   "expected": 0.33,
    "tol": 0.05
   },
   {
@@ -611,7 +611,7 @@
    "label": "No.9 coherent base N_G(0) at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.NG0_mean",
-   "expected": 0.0002666,
+   "expected": 0.0004481,
    "tol": 0.005
   },
   {
@@ -620,7 +620,7 @@
    "label": "No.9 coherent base N_G(0) at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.NG0_mean",
-   "expected": 1.425e-05,
+   "expected": 0.0001071,
    "tol": 0.005
   },
   {
@@ -629,7 +629,7 @@
    "label": "No.9 Route-B share at nu = 0.0035",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.0.summary.csB_over_csA",
-   "expected": 0.208,
+   "expected": 0.71,
    "tol": 0.005
   },
   {
@@ -638,7 +638,7 @@
    "label": "No.9 Route-B share at nu = 0.01",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "rungs.3.summary.csB_over_csA",
-   "expected": 0.138,
+   "expected": 0.513,
    "tol": 0.005
   },
   {
@@ -647,7 +647,7 @@
    "label": "No.9 V1 max abs deviation from the pinned No.4 rows",
    "protocol": "p9i_viscosity_ladder",
    "pointer": "provenance.canonical_rung_snapshot_devs.re_lambda",
-   "expected": 8.5e-14,
+   "expected": 0.0,
    "tol": 0.005
   },
   {
@@ -656,7 +656,7 @@
    "label": "No.12 pooled coherence base over k = 10 streams",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.NG0.point",
-   "expected": 0.00018643000956429132,
+   "expected": 0.0004019037694190516,
    "tol": 1e-12
   },
   {
@@ -665,7 +665,7 @@
    "label": "No.12 hierarchical interval lower bound",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.NG0.two_stage_hierarchical.lo",
-   "expected": 7.989243566924643e-05,
+   "expected": 0.0003811729087263668,
    "tol": 1e-12
   },
   {
@@ -674,7 +674,7 @@
    "label": "No.12 hierarchical interval upper bound",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.NG0.two_stage_hierarchical.hi",
-   "expected": 0.0002929675834593362,
+   "expected": 0.0004226346301117364,
    "tol": 1e-12
   },
   {
@@ -683,7 +683,7 @@
    "label": "No.12 closure t-statistic (df = 9)",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
-   "expected": 3.9585468870529072,
+   "expected": 43.85584873799867,
    "tol": 1e-09
   },
   {
@@ -692,7 +692,7 @@
    "label": "No.12 resolved two-route share",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.csB_over_csA.point",
-   "expected": 0.1682108742611861,
+   "expected": 0.7104521341364155,
    "tol": 1e-12
   },
   {
@@ -701,7 +701,7 @@
    "label": "No.12 two-route share, upper bound",
    "protocol": "p12l_stream_extension",
    "pointer": "intervals.csB_over_csA.two_stage_hierarchical.hi",
-   "expected": 0.2337116967474366,
+   "expected": 0.7236153609688859,
    "tol": 1e-12
   },
   {
@@ -710,7 +710,7 @@
    "label": "No.13 k_max/k_eta Nyquist",
    "protocol": "p13m_resolution_96",
    "pointer": "stationary_diagnostics.kmax_over_keta_nyquist",
-   "expected": 4.34,
+   "expected": 4.86,
    "tol": 0.001
   },
   {
@@ -728,7 +728,7 @@
    "label": "No.13 window-B eps",
    "protocol": "p13m_resolution_96",
    "pointer": "stationary_diagnostics.eps_mean",
-   "expected": 0.000639,
+   "expected": 0.000408,
    "tol": 0.005
   },
   {
@@ -737,7 +737,7 @@
    "label": "No.14 N_G(0) pooled k=16",
    "protocol": "p14n_stream_campaign",
    "pointer": "intervals.NG0.point",
-   "expected": 0.000223,
+   "expected": 0.000398,
    "tol": 0.005
   },
   {
@@ -746,7 +746,7 @@
    "label": "No.14 interval lo",
    "protocol": "p14n_stream_campaign",
    "pointer": "intervals.NG0.two_stage_hierarchical.lo",
-   "expected": 0.000139,
+   "expected": 0.000378,
    "tol": 0.005
   },
   {
@@ -755,7 +755,7 @@
    "label": "No.14 interval hi",
    "protocol": "p14n_stream_campaign",
    "pointer": "intervals.NG0.two_stage_hierarchical.hi",
-   "expected": 0.000307,
+   "expected": 0.000418,
    "tol": 0.005
   },
   {
@@ -764,7 +764,7 @@
    "label": "No.15 forward-class r at k=16",
    "protocol": "p15o_state_conditional_r",
    "pointer": "k16_pair.conditional.b_shift_ratio.point_forward",
-   "expected": 1.5,
+   "expected": 0.12,
    "tol": 0.005
   },
   {
@@ -791,7 +791,7 @@
    "label": "No.16 S5 NG0 mean window B",
    "protocol": "p16p_backtransfer_state",
    "pointer": "persistence.424246.NG0_mean_B",
-   "expected": 2.28e-05,
+   "expected": 0.000107,
    "tol": 0.005
   },
   {
@@ -809,7 +809,7 @@
    "label": "No.18 selection percentile",
    "protocol": "p18r_control_b",
    "pointer": "selection_percentile.value",
-   "expected": 0.1456,
+   "expected": 0.6715,
    "tol": 0.001
   },
   {
@@ -827,7 +827,7 @@
    "label": "No.19 frozen P_INJECT (calibrated)",
    "protocol": "p19s_forced_stationary",
    "pointer": "calibration.P_STAR",
-   "expected": 31.64,
+   "expected": 13.98,
    "tol": 1e-09
   },
   {
@@ -836,7 +836,7 @@
    "label": "No.19 N_G(0) window mean",
    "protocol": "p19s_forced_stationary",
    "pointer": "run.aggregates.NG0_mean",
-   "expected": 0.0005815683082851618,
+   "expected": 0.001759813570357265,
    "tol": 0.05
   },
   {
@@ -854,7 +854,7 @@
    "label": "No.19 Route-B share (W5 in band)",
    "protocol": "p19s_forced_stationary",
    "pointer": "run.aggregates.routeB_share_mean",
-   "expected": 0.17347987939101714,
+   "expected": 0.6286921520316288,
    "tol": 0.02
   },
   {
@@ -863,7 +863,7 @@
    "label": "No.19 Re_lambda window mean (filed: drifts 313->379)",
    "protocol": "p19s_forced_stationary",
    "pointer": "run.aggregates.re_lambda_mean",
-   "expected": 350.39752608796704,
+   "expected": 219.6561050296508,
    "tol": 0.05
   },
   {
@@ -872,7 +872,7 @@
    "label": "No.19 band slope mean (filed)",
    "protocol": "p19s_forced_stationary",
    "pointer": "run.aggregates.slope_free_mean",
-   "expected": -1.992480889865334,
+   "expected": -2.342247920678354,
    "tol": 0.05
   },
   {
@@ -881,7 +881,7 @@
    "label": "No.19 C_K fit mean (filed)",
    "protocol": "p19s_forced_stationary",
    "pointer": "run.aggregates.ck_fit_mean",
-   "expected": 3.7846155943675903,
+   "expected": 2.297490373662791,
    "tol": 0.05
   },
   {
@@ -890,7 +890,7 @@
    "label": "No.20 frozen P_STAR (nearest-point rule)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "parameters.P_inject_frozen",
-   "expected": 0.37,
+   "expected": 0.98,
    "tol": 1e-09
   },
   {
@@ -899,7 +899,7 @@
    "label": "No.20 calibration curve Re(10)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "calibration.points.0.window.re_lambda_mean",
-   "expected": 402.34028411950686,
+   "expected": 286.58466705784525,
    "tol": 1e-09
   },
   {
@@ -908,7 +908,7 @@
    "label": "No.20 calibration curve Re(31.64)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "calibration.points.1.window.re_lambda_mean",
-   "expected": 787.6045870689136,
+   "expected": 394.387862929115,
    "tol": 1e-09
   },
   {
@@ -917,7 +917,7 @@
    "label": "No.20 calibration curve Re(3.33)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "calibration.points.2.window.re_lambda_mean",
-   "expected": 289.4156507384881,
+   "expected": 211.8338125400832,
    "tol": 1e-09
   },
   {
@@ -926,16 +926,7 @@
    "label": "No.20 calibration curve Re(1.11)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "calibration.points.3.window.re_lambda_mean",
-   "expected": 253.85625604059214,
-   "tol": 1e-09
-  },
-  {
-   "id": "n20_curve_p037",
-   "doc": "README.md",
-   "label": "No.20 calibration curve Re(0.37)",
-   "protocol": "p20t_forced_stationary_stage2",
-   "pointer": "calibration.points.4.window.re_lambda_mean",
-   "expected": 209.3447471019,
+   "expected": 176.31427064501372,
    "tol": 1e-09
   },
   {
@@ -944,7 +935,7 @@
    "label": "No.20 map log-log residual (filed: > 0.10)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "calibration.fit.max_rel_residual",
-   "expected": 0.18769204230740183,
+   "expected": 0.048849846083873515,
    "tol": 0.01
   },
   {
@@ -953,7 +944,7 @@
    "label": "No.20 W-block Re_lambda mean (filed: above the band)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "run.aggregates.re_lambda_mean",
-   "expected": 209.3447471019,
+   "expected": 172.9312755973,
    "tol": 1e-09
   },
   {
@@ -962,7 +953,7 @@
    "label": "No.20 Route-B share (W5 in band)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "run.aggregates.routeB_share_mean",
-   "expected": 0.1207429152423717,
+   "expected": 0.5203880063169032,
    "tol": 0.02
   },
   {
@@ -980,7 +971,7 @@
    "label": "No.20 band slope mean (filed)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "run.aggregates.slope_free_mean",
-   "expected": -9.621024994384884,
+   "expected": -4.501758163241323,
    "tol": 0.02
   },
   {
@@ -989,7 +980,7 @@
    "label": "No.20 C_K fit mean (filed)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "run.aggregates.ck_fit_mean",
-   "expected": 0.11046927059265725,
+   "expected": 0.9534060919028846,
    "tol": 0.02
   },
   {
@@ -998,7 +989,7 @@
    "label": "No.20 P_in/eps at the state (C3 filed)",
    "protocol": "p20t_forced_stationary_stage2",
    "pointer": "run.aggregates.P_in_over_eps",
-   "expected": -0.1740492648568396,
+   "expected": 2.323704398287597,
    "tol": 0.02
   },
   {
@@ -1007,7 +998,7 @@
    "label": "No.21 measured T_LO of the base state",
    "protocol": "p21u_natural_forcing",
    "pointer": "parameters.T_LO_dns",
-   "expected": 21.82789051897512,
+   "expected": 22.11679659361668,
    "tol": 1e-09
   },
   {
@@ -1016,7 +1007,7 @@
    "label": "No.21 solar (the one-sided diurnal cycle): Re_lambda mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.0.aggregates.re_lambda_mean",
-   "expected": 224.4799765008696,
+   "expected": 202.5345338557036,
    "tol": 1e-09
   },
   {
@@ -1025,7 +1016,7 @@
    "label": "No.21 solar (the one-sided diurnal cycle): Route-B share mean (N4 filed)",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.0.aggregates.routeB_share_mean",
-   "expected": 0.028403261153782135,
+   "expected": 0.4165653612232399,
    "tol": 0.02
   },
   {
@@ -1034,7 +1025,7 @@
    "label": "No.21 solar (the one-sided diurnal cycle): b-shift ratio mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.0.aggregates.b_shift_ratio_mean",
-   "expected": 1.7446816554471176,
+   "expected": 0.2938856237115342,
    "tol": 0.02
   },
   {
@@ -1043,7 +1034,7 @@
    "label": "No.21 tidal (the M2 moon): Re_lambda mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.1.aggregates.re_lambda_mean",
-   "expected": 224.26126243457176,
+   "expected": 199.8852333721148,
    "tol": 1e-09
   },
   {
@@ -1052,7 +1043,7 @@
    "label": "No.21 tidal (the M2 moon): Route-B share mean (N4 filed)",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.1.aggregates.routeB_share_mean",
-   "expected": 0.028689441193486976,
+   "expected": 0.41656724615357693,
    "tol": 0.02
   },
   {
@@ -1061,7 +1052,7 @@
    "label": "No.21 tidal (the M2 moon): b-shift ratio mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.1.aggregates.b_shift_ratio_mean",
-   "expected": 1.7509229872361634,
+   "expected": 0.30312260498377247,
    "tol": 0.02
   },
   {
@@ -1070,7 +1061,7 @@
    "label": "No.21 wind (the OU gusts): Re_lambda mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.2.aggregates.re_lambda_mean",
-   "expected": 202.28066354182178,
+   "expected": 189.69321008017656,
    "tol": 1e-09
   },
   {
@@ -1079,7 +1070,7 @@
    "label": "No.21 wind (the OU gusts): Route-B share mean (N4 filed)",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.2.aggregates.routeB_share_mean",
-   "expected": 0.03472169200619633,
+   "expected": 0.4337578023768692,
    "tol": 0.02
   },
   {
@@ -1088,7 +1079,7 @@
    "label": "No.21 wind (the OU gusts): b-shift ratio mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.2.aggregates.b_shift_ratio_mean",
-   "expected": 0.8780878842708999,
+   "expected": 0.2917063255617034,
    "tol": 0.02
   },
   {
@@ -1097,7 +1088,7 @@
    "label": "No.21 water (the burst train): Re_lambda mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.3.aggregates.re_lambda_mean",
-   "expected": 224.1110324934866,
+   "expected": 201.8020229453916,
    "tol": 1e-09
   },
   {
@@ -1106,7 +1097,7 @@
    "label": "No.21 water (the burst train): Route-B share mean (N4 filed)",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.3.aggregates.routeB_share_mean",
-   "expected": 0.028651804169918044,
+   "expected": 0.4159285378905235,
    "tol": 0.02
   },
   {
@@ -1115,7 +1106,7 @@
    "label": "No.21 water (the burst train): b-shift ratio mean",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.3.aggregates.b_shift_ratio_mean",
-   "expected": 1.7530355939611357,
+   "expected": 0.2973112365604102,
    "tol": 0.02
   },
   {
@@ -1124,7 +1115,7 @@
    "label": "No.21 wind: realized modulation std",
    "protocol": "p21u_natural_forcing",
    "pointer": "profiles.2.aggregates.m_realized_std",
-   "expected": 0.39697012596557124,
+   "expected": 0.3745418167314989,
    "tol": 0.02
   },
   {
@@ -1133,7 +1124,7 @@
    "label": "No.22 corrected SE at k = 4",
    "protocol": "p22x_inferential_reaudit",
    "pointer": "stages.0.corrected_se",
-   "expected": 5.719222645725178e-05,
+   "expected": 1.389546022916027e-05,
    "tol": 1e-12
   },
   {
@@ -1142,7 +1133,7 @@
    "label": "No.22 corrected SE at k = 10",
    "protocol": "p22x_inferential_reaudit",
    "pointer": "stages.1.corrected_se",
-   "expected": 3.845336931322614e-05,
+   "expected": 7.4825379746509e-06,
    "tol": 1e-12
   },
   {
@@ -1151,7 +1142,7 @@
    "label": "No.22 corrected SE at k = 16",
    "protocol": "p22x_inferential_reaudit",
    "pointer": "stages.2.corrected_se",
-   "expected": 3.22309054638769e-05,
+   "expected": 7.67114371574451e-06,
    "tol": 1e-12
   },
   {
@@ -1160,7 +1151,7 @@
    "label": "No.22 corrected t-statistic at k = 4",
    "protocol": "p22x_inferential_reaudit",
    "pointer": "stages.0.corrected_t_stat",
-   "expected": 3.2183686687223205,
+   "expected": 27.94754479701856,
    "tol": 1e-06
   },
   {
@@ -1169,7 +1160,7 @@
    "label": "No.22 cluster bootstrap over corrected SE at k = 4",
    "protocol": "p22x_inferential_reaudit",
    "pointer": "stages.0.bootstrap_over_corrected",
-   "expected": 0.8628870312915798,
+   "expected": 0.8781526184130255,
    "tol": 0.005
   },
   {
@@ -1178,7 +1169,7 @@
    "label": "No.23 even/odd at theta_b (DNS)",
    "protocol": "p23x_even_channel",
    "pointer": "dns.even_over_odd_at_theta_b.mean",
-   "expected": -0.0005151359700923697,
+   "expected": 0.0423664576274926,
    "tol": 1e-09
   },
   {
@@ -1187,7 +1178,7 @@
    "label": "No.23 Route-A shield, quadratic part",
    "protocol": "p23x_even_channel",
    "pointer": "dns.shield_even_quadratic.mean",
-   "expected": 0.0012307971778037204,
+   "expected": 0.002686925367409473,
    "tol": 1e-09
   },
   {
@@ -1196,7 +1187,7 @@
    "label": "No.23 shield quadratic/linear ratio",
    "protocol": "p23x_even_channel",
    "pointer": "dns.shield_even_over_shield_odd",
-   "expected": 5.736105341983779,
+   "expected": 1.340272321866564,
    "tol": 0.01
   },
   {
@@ -1232,7 +1223,7 @@
    "label": "No.24 registered DNS turnover prediction",
    "protocol": "p24x_turnover_universality",
    "pointer": "stage_B.prediction.s_peak_prediction",
-   "expected": 0.40124070646646093,
+   "expected": 0.19336044588214046,
    "tol": 0.001
   },
   {
@@ -1361,5 +1352,6 @@
    "expected": 2.0166053035317562e-13,
    "tol": 1e-06
   }
- ]
+ ],
+ "n_claims": null
 }

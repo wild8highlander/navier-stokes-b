@@ -11,8 +11,8 @@
  "provenance": {
   "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
   "inputs": {
-   "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
-   "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
+   "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
+   "p15o_state_conditional_r.json": "162461c6774b1cf9e825ebce5bc66d05839f0e90b84a91c45de5464a183397a5"
   }
  },
  "gates": {
@@ -28,61 +28,61 @@
   "C4_pool_reproduction": true
  },
  "b_free_ratio": {
-  "c_star_forward": 0.04853182843549414,
-  "c_star_back": -0.008561070648822298,
-  "b_over_c_star": 1.2853666579643073
+  "c_star_forward": 0.5145218877510497,
+  "c_star_back": null,
+  "b_over_c_star": 0.1212410892638473
  },
  "response_grid": {
-  "r_at_b": 1.2853666579643073,
-  "identity_max_dev": 4.440892098500626e-16
+  "r_at_b": 0.1212410892638473,
+  "identity_max_dev": 5.551115123125783e-17
  },
  "selection_percentile": {
-  "value": 0.1456,
-  "half_width_2sd": 0.004987998396150504,
+  "value": 0.6715,
+  "half_width_2sd": 0.0066421043352238906,
   "note": "the fraction of uniform control constants on [0, 3b] whose response ratio fits the data at least as well as the pinned b - small means b is distinguished"
  },
  "neighbor_table": {
   "0.5b": {
    "c_over_b": 0.5,
-   "r": 0.6426833289821536
+   "r": 0.06062054463192365
   },
   "1b": {
    "c_over_b": 1.0,
-   "r": 1.2853666579643073
+   "r": 0.1212410892638473
   },
   "1.5b": {
    "c_over_b": 1.5,
-   "r": 1.928049986946461
+   "r": 0.18186163389577095
   },
   "2b": {
    "c_over_b": 2.0,
-   "r": 2.5707333159286145
+   "r": 0.2424821785276946
   },
   "3b": {
    "c_over_b": 3.0,
-   "r": 3.856099973892922
+   "r": 0.3637232677915419
   }
  },
  "verdict": {
   "forward_class_r_interval": {
-   "lo": 0.7191067266352775,
-   "hi": 2.813222061785911,
-   "width": 2.0941153351506334,
-   "se": 0.4540571508917152,
-   "t_crit": 2.306004135204165,
-   "df": 8,
-   "t_stat": 3.8897402909348604,
+   "lo": 0.11636783684153687,
+   "hi": 0.12671932496480826,
+   "width": 0.01035148812327139,
+   "se": 0.002287968381132943,
+   "t_crit": 2.2621571627982027,
+   "df": 9,
+   "t_stat": 53.12292857954065,
    "excludes_zero": true
   },
-  "b_inside_interval": true,
-  "statement": "the pinned b is data-compatible: r(b) = 1 lies inside the forward-class hierarchical interval"
+  "b_inside_interval": false,
+  "statement": "at the current interval width the data do not distinguish b from the neighboring constants - the honest statement, to be narrowed by the campaign (No.14), not by wording"
  },
  "all_pass": true,
  "integrity": {
   "sha256_of_code": "db852bcaf2a4acfcf3050430706654e756229578a291cd0fe69e7503b7f61b90",
   "inputs": {
-   "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
-   "p15o_state_conditional_r.json": "a48ce481636144285f6564d7c8f82932775b2f3f9c2d1c24af67caa9965c3c3e"
+   "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
+   "p15o_state_conditional_r.json": "162461c6774b1cf9e825ebce5bc66d05839f0e90b84a91c45de5464a183397a5"
   }
  }
 }

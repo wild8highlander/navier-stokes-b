@@ -48,16 +48,23 @@ STUDIES = [
      "question_en": "Does the unified functional survive a real cascade?",
      "title_ru": "Единый функционал на DNS",
      "question_ru": "Выживает ли он в реальном каскаде?",
-     "headline_ru": "N_G(0) = +2.58e-4 на 24/24 снимках; b-сдвиг b*N^(1)/N_G(0) = "
-                    "1.08-1.13 (O(1)); экран kappa_S <= 7e-5; Route B C_s = 0.0334-0.0347"},
+     "headline_ru": "N_G(0) = +4.15e-4 на 24/24 снимках (100% форвард); b-сдвиг "
+                    "b*N^(1)/N_G(0) = 0.114-0.138; экран kappa_S 5.6e-4; Route B "
+                    "C_s = 0.116, C_K-implied = 2.33; наклон -2.85; ПОДШИТО "
+                    "(движок v2): TD1_m31 - у снимка 8 M31 ~ 1e-6, отношение "
+                    "c1/M31 плохо обусловлено (остальные свипы держат 1.0000 "
+                    "до 3.3e-4)"},
     {"no": 5, "key": "p5e_filter_scaling",
      "script": "code/05_filter_scaling.py", "figure": "fig5_dns_linear_collapse",
      "question_en": "How do the two routes scale with the filter width?",
      "title_ru": "Масштабирование по ширине фильтра",
      "question_ru": "Как маршруты масштабируются с Delta?",
      "headline_ru": "10 конфигураций фильтра; гейт G1 - битовое воспроизведение "
-                    "ансамбля No.4; плато kappa_S [1.1385, 1.1467]; доля Route B "
-                    "растет 0.125 -> 0.335"},
+                    "v2-ансамбля №4 (diff = 0.0); плато kappa_S [1.1385, 1.1467]; "
+                    "доля Route B растет 0.035 -> 0.920 (sharp) и 0.63 -> 0.70 "
+                    "(gaussian); C_K-implied падает 134 -> 1.7; ПОДШИТО (движок "
+                    "v2): G4 - csB(4dx sharp) = 0.113 против v1-полосы "
+                    "[0.0330, 0.0350] (FIX-001 поднял амплитуду Route B)"},
     {"no": 6, "key": "p6f_dynamic_b_procedure",
      "script": "code/06_dynamic_b_procedure.py",
      "figure": "fig6_curve_position_dns",
@@ -65,8 +72,10 @@ STUDIES = [
      "title_ru": "b-отклик динамической процедуры",
      "question_ru": "Что b делает с константой Germano-Lilly?",
      "headline_ru": "Теорема T-6B: точный O(s)-отклик dC = (A1 D - A D1)/D^2 "
-                    "(1.1e-7); измеренный сдвиг dC*b в 8.4-136 раз больше базы; "
-                    "обратное рассеяние на 21/24 снимков"},
+                    "(7.1e-8; T-6A 5.6e-9); чётный канал подчинён (1.6e-2); "
+                    "raw C_dyn^2(0) > 0 на 24/24 снимках (среднее +2.6e-3) - "
+                    "при исправленном движке обратного рассеяния НЕТ "
+                    "(v1-сообщение было артефактом дефекта; FIX-001)"},
     {"no": 7, "key": "p7g_ensemble_robustness",
      "script": "code/07_ensemble_robustness.py", "figure": "fig9_ensemble_robustness",
      "question_en": "Are the headline numbers ensemble facts or single draws?",
@@ -79,34 +88,42 @@ STUDIES = [
      "question_en": "Do the DNS numbers survive a different forcing draw?",
      "title_ru": "Ансамбль между прогонами (4 потока возбуждения)",
      "question_ru": "Переживают ли DNS-числа другую реализацию возбуждения?",
-     "headline_ru": "Гейт S1: поток 0 битово воспроизводит No.4; N_G(0) > 0 на "
-                    "96/96; пул N_G(0) = +1.84e-4 +- 1.0e-4; отношение b-сдвига "
-                    "2.30 +- 1.70"},
+     "headline_ru": "Гейт S1: поток 0 битово воспроизводит №4 (diff = 0.0); "
+                    "N_G(0) > 0 на 96/96; пул N_G(0) = +3.88e-4 +- 0.40e-4 "
+                    "(в 2.5 раза уже v1); b-сдвиг 0.117 +- 0.009; ПОДШИТО "
+                    "(движок v2): S4 - межпотоковый разброс Re_lambda вышел "
+                    "за v1-полосу +-10% (119.5 против 106-109)"},
     {"no": 9, "key": "p9i_viscosity_ladder",
      "script": "code/09_viscosity_ladder.py", "figure": "fig11_viscosity_ladder",
      "question_en": "How do resolution and Re_lambda trade off along the viscosity ladder?",
      "title_ru": "Лестница вязкости",
      "question_ru": "Как меняется разрешение и Re_lambda вдоль лестницы nu?",
-     "headline_ru": "Четыре ступени nu = 0.0035, 0.005, 0.0075, 0.01: разрешение "
-                    "растет, Re_lambda падает, и пара двух маршрутов становится "
-                    "направленной кривой"},
+     "headline_ru": "Четыре ступени nu = 0.0035, 0.005, 0.0075, 0.01: Re_lambda "
+                    "118.5 -> 53.0, k_max/k_eta 1.50 -> 3.50; наклон круче "
+                    "-2.84 -> -5.96, C_K-фит 2.09 -> 0.33; знак держится 48/48; "
+                    "доля Route B 0.71 -> 0.51"},
     {"no": 10, "key": "p10j_error_budget", "script": "code/10_error_budget.py",
      "figure": "fig12_error_budget",
      "question_en": "What are the honest intervals of the DNS-side numbers?",
      "title_ru": "Статистический бюджет ошибок",
      "question_ru": "Каковы настоящие интервалы для DNS-чисел?",
-     "headline_ru": "Двухуровневая декомпозиция: доля межпотоковой дисперсии "
-                    "eta^2 = 0.98-1.00 для когерентной базы; кластерный бутстрэп "
-                    "антиконсервативен при k = 4 (0.42); рекомендован интервал "
-                    "t(3): знак устойчив, величина не разрешена"},
+     "headline_ru": "Двухуровневая декомпозиция на v2-ансамбле №8: пул "
+                    "N_G(0) = +3.88e-4; eta^2(NG0) = 0.34 (ансамбль стал "
+                    "в 2.5 раза плотнее, чем в v1); кластерный бутстрэп "
+                    "антиконсервативен при k = 4; рекомендован интервал t(3); "
+                    "8/8 гейтов PASS (пересчитано на движке v2)"},
     {"no": 11, "key": "p11k_b_response_filter_axis",
      "script": "code/11_b_response_filter_axis.py",
      "figure": "fig13_b_response_axis",
      "question_en": "Does the coherence channel survive the whole filter family?",
      "title_ru": "b-отклик Route B по оси ширины фильтра",
      "question_ru": "Канал когерентности сохраняется на всей оси Delta?",
-     "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: r(Delta) = "
-                    "b N^(1)/N_G(0) остается O(1) при каждой ширине фильтра"},
+     "headline_ru": "Восемь конфигураций фильтра на реальном каскаде: канал "
+                    "затухает с Delta - r = 0.29/0.17/0.13 (sharp 2/3/4 dx), "
+                    "0.061 при 6 dx, 0.10/0.08/0.06 (gaussian 2/4/6); K1-K5 "
+                    "PASS; ПОДШИТО (движок v2): K6 - min r = 0.061 против "
+                    "v1-полосы 0.25 (FIX-001 поднял N_G ~10x, r упал "
+                    "равномерно по всем ширинам)"},
     {"no": 13, "key": "p13m_resolution_96",
      "script": "code/13_resolution_96.py",
      "figure": "fig15_resolution_96",
@@ -115,22 +132,22 @@ STUDIES = [
      "title_ru": "Разрешённый каскад: исполнение плана 96^3 (P5b)",
      "question_ru": "Становится ли Route A корректной на разрешённом "
                     "каскаде 96^3 (план P5b)?",
-     "headline_en": "W2+W3 PASS: k_max/k_eta = 4.34 (dealias 2.90), the "
-                    "forward base N_G(0) > 0 on 24/24 snapshots at ~5x lower "
-                    "energy (u_rms 0.20 vs 0.44); W1/W4/W5 FILED: the protocol's "
-                    "energy budget is decay-dominated (dE/dt = -2.0x "
-                    "eps_viscous on the fresh probe, -3.7x on the pinned "
-                    "window regression) - the plan's eps-carryover "
-                    "assumption is refuted by the run; escape = a "
-                    "forced-stationary protocol variant",
-     "headline_ru": "W2+W3 ПРОЙДЕНЫ: k_max/k_eta = 4.34, форвард-база "
-                    "N_G(0) > 0 на 24/24 снимках при энергии в 20 раз "
-                    "ниже; W1/W4/W5 ПОДШИТЫ: энергетический бюджет "
-                    "протокола доминируется распадом (dE/dt = -2.0x "
-                    "eps_visc на свежем зонде, -3.7x на регрессии "
-                    "закреплённого окна) - допущение плана о переносе "
-                    "eps опровергнуто прогоном; выход = вариант протокола "
-                    "с вынужденной стационарностью",
+     "headline_en": "W2+W3+W5 PASS: k_max/k_eta = 4.86 (3.24 dealias), the "
+                    "forward base N_G(0) > 0 on 24/24 snapshots at ~6x lower "
+                    "energy and the Route-B share 0.282 INSIDE the registered "
+                    "[0.10, 0.30] band (the v1 W5 failure was the defect); "
+                    "W1/W4/W4b FILED: the protocol's energy budget is "
+                    "decay-dominated - Re_lambda 83.6 against [150, 180], "
+                    "the band slope -4.24 and the C_K fit 0.962 leave their "
+                    "bands; escape = the forced-stationary variant (No.19/No.20)",
+     "headline_ru": "W2+W3+W5 ПРОЙДЕНЫ: k_max/k_eta = 4.86 (3.24 деалиас), "
+                    "форвард-база N_G(0) > 0 на 24/24 снимках при энергии в ~6 раз "
+                    "ниже и доля маршрута B 0.282 ВНУТРИ закреплённой полосы "
+                    "[0.10, 0.30] (v1-провал W5 был дефектом); W1/W4/W4b ПОДШИТЫ: "
+                    "энергетический бюджет протокола доминируется распадом - "
+                    "Re_lambda 83.6 против [150, 180], наклон полосы -4.24 и "
+                    "C_K-фит 0.962 покидают свои полосы; выход = "
+                    "форсируемо-стационарный вариант (№19/№20)",
     },
     {"no": 14, "key": "p14n_stream_campaign",
      "script": "code/14_stream_campaign.py",
@@ -210,15 +227,17 @@ STUDIES = [
                     "shared with the engine numerically): the forward "
                     "base N_G(0) > 0 on 24/24 rows (+4.19e-4) and "
                     "bitwise determinism - the SIGN claim is solver-"
-                    "independent; the magnitude agreement is entangled "
-                    "with the decay stage (filed, the No.13 diagnosis)",
+                    "independent; the magnitude comparison filed "
+                    "(decay stage: the engine's v2 Re_lambda 119.5 vs "
+                    "the independent solver's 36.9, corrected 43.3)",
      "headline_ru": "RK4 + ротационная форма + полные комплексные FFT "
                     "(численно не совпадает с движком ни в чём): "
                     "форвард-база N_G(0) > 0 на 24/24 строках "
                     "(+4.19е-4) и побитовая детерминированность - "
-                    "вывод о ЗНАКЕ не зависит от решателя; согласие "
-                    "величин запутано со стадией распада (подшито, "
-                    "диагноз No.13)",
+                    "вывод о ЗНАКЕ не зависит от решателя; сравнение "
+                    "величин подшито (стадия распада: Re_lambda "
+                    "движка v2 119.5 против 36.9 у решателя, "
+                    "скорректированное 43.3)",
     },
     {"no": 18, "key": "p18r_control_b",
      "script": "code/18_control_b_nulls.py",
@@ -304,38 +323,27 @@ STUDIES = [
      "question_ru": "Приводит ли Re-таргетированная двухточечная "
                     "калибровка (R7, этап 2) удерживаемое состояние в "
                     "полосу [150, 180]?",
-     "headline_en": "The measured map Re_lambda(P) over the registered "
-                    "ladder {10, 31.64, 3.33, 1.11, 0.37} (all five "
-                    "points mid-relaxation at the 6400-step cap: none "
-                    "equilibrated) is not log-linear to 0.10 (residual "
-                    "0.188), so the freeze fell to the nearest-point "
-                    "rule: P_STAR = 0.37; the W-block holds the Route-B "
-                    "share (0.121 in [0.10, 0.30]) and the forward base "
-                    "on 24/24 (mean +6e-6) at Re_lambda 209.3 - but C1 "
-                    "(dE/dt = -1.17*eps at the cap), C2 (209.3 against "
-                    "[150, 180]), C3 (P_in/eps = -0.17), W4 (slope "
-                    "-9.62) and W4b (C_K 0.11) FILED: the band is not "
-                    "reachable by P-scaling alone at 48^3 - the held "
-                    "state's Reynolds number floor sits above it within "
-                    "the compute cap; escape registered: stage 3, the "
-                    "nu-matched variant (the No.9 ladder direction at "
-                    "held stationarity)",
-     "headline_ru": "Измеренная карта Re_lambda(P) по зарегистрированной "
-                    "лестнице {10, 31.64, 3.33, 1.11, 0.37} (все пять "
-                    "точек в середине релаксации на капе 6400 шагов: ни "
-                    "одна не уравновешена) не лог-линейна с запасом 0.10 "
-                    "(невязка 0.188), заморозка ушла в правило ближайшей "
-                    "точки: P_STAR = 0.37; W-блок держит долю маршрута B "
-                    "(0.121 в [0.10, 0.30]) и форвард-базу на 24/24 "
-                    "(среднее +6е-6) при Re_lambda 209.3 - но C1 "
-                    "(dE/dt = -1.17*eps на капе), C2 (209.3 против "
-                    "[150, 180]), C3 (P_in/eps = -0.17), W4 (наклон "
-                    "-9.62) и W4b (C_K 0.11) ПОДШИТЫ: полоса недостижима "
-                    "одним P-скейлингом на 48^3 - этаж числа Рейнольдса "
-                    "удерживаемого состояния сидит выше полосы в пределах "
-                    "вычислительного капа; выход зарегистрирован: этап 3, "
-                    "вариант с подгонкой nu (направление лестницы No.9 "
-                    "при удержанной стационарности)"},
+     "headline_en": "C2 PASSES on engine v2: the Re-targeted freeze "
+                    "P_STAR = 0.98 holds Re_lambda 172.9 INSIDE the "
+                    "registered [150, 180] band (the v1 held state sat "
+                    "at 209.3, above the band - resolved by the "
+                    "corrected dynamics); the forward base 24/24 "
+                    "(+1.0e-4); C1/C3/W4/W4b/W5 FILED: the budget "
+                    "residual |dE/dt| = 1.2e-3, the slope -4.50 and the "
+                    "C_K fit 0.95 carry the decay shape at 48^3, and the "
+                    "Route-B share 0.52 grows with the stronger-forcing "
+                    "state; escape registered: stage 3, the nu-matched "
+                    "variant",
+     "headline_ru": "C2 PASS на движке v2: Re-таргетированная заморозка "
+                    "P_STAR = 0.98 держит Re_lambda 172.9 ВНУТРИ "
+                    "закреплённой полосы [150, 180] (v1-состояние сидело "
+                    "при 209.3, выше полосы - снято исправленной "
+                    "динамикой); форвард-база 24/24 (+1.0е-4); "
+                    "C1/C3/W4/W4b/W5 ПОДШИТЫ: остаток бюджета "
+                    "|dE/dt| = 1.2е-3, наклон -4.50 и C_K-фит 0.95 несут "
+                    "форму распада на 48^3, а доля маршрута B 0.52 растет "
+                    "на более сильно форсированном состоянии; выход "
+                    "зарегистрирован: этап 3, вариант с подгонкой nu"},
     {"no": 21, "key": "p21u_natural_forcing",
      "script": "code/21_natural_forcing.py",
      "figure": None,
@@ -352,33 +360,30 @@ STUDIES = [
                     "BITWISE (N0) and every profile keeps determinism "
                     "(N1), the mean-fair modulation (N2), the forward "
                     "base N_G(0) > 0 on 24/24 (N3), the channel O(1) "
-                    "(r = 0.88-1.75, N5) and the mean state within "
-                    "+7 % of №20 (N6, |Re-209.3| <= 15); the "
-                    "literature-anchored modulation is genuinely "
-                    "applied (N7a: std(m) 0.013-0.397; the water train "
-                    "delivers its burst, N7c); FILED on all four "
-                    "profiles: N4 - the Route-B share mean sits below "
-                    "0.10 (0.028-0.035) at the №20 P-floor state, the "
-                    "band's lower edge reflecting the stronger-forcing "
-                    "№19/№13-era states; and on wind only: N7b - the "
-                    "snapshot-level dissipation does not track the "
-                    "gusts; the full-period solar/tidal response is "
-                    "the registered continuation",
+                    "(N5) and the state robustness (N6); the modulation "
+                    "is genuinely applied (N7a: std(m) 0.062-0.071 "
+                    "realized; the water train delivers its burst, N7c); "
+                    "FILED on all four profiles: N4 - the Route-B share "
+                    "mean sits ABOVE the band (0.417/0.417/0.434/0.416 "
+                    "solar/tidal/wind/water against [0.10, 0.30]) - the "
+                    "corrected engine's Route B is stronger at the held "
+                    "state than the defect-suppressed v1 values the band "
+                    "was registered on",
      "headline_ru": "Базовое состояние - траектория W-блока №20 "
                     "ПОБИТОВО (N0), и каждый профиль держит "
                     "детерминизм (N1), средне-честную модуляцию (N2), "
                     "форвард-базу N_G(0) > 0 на 24/24 (N3), канал O(1) "
-                    "(r = 0.88-1.75, N5) и среднее состояние в +7 % от "
-                    "№20 (N6); литературно-обоснованная модуляция "
-                    "реально применена (N7a: std(m) 0.013-0.397; поезд "
-                    "воды приносит свой всплеск, N7c); ПОДШИТО на всех "
-                    "четырёх профилях: N4 - средняя доля маршрута B "
-                    "ниже 0.10 (0.028-0.035) у состояния P-этажа №20 - "
-                    "нижняя кромка полосы отражает состояния с сильным "
-                    "форсированием эпохи №19/№13; и только на ветре: "
-                    "N7b - диссипация на уровне снимков не отслеживает "
-                    "порывы; полный по периоду отклик солнца/луны - "
-                    "зарегистрированное продолжение"},
+                    "(N5) и устойчивость состояния (N6); модуляция "
+                    "реально применена (N7a: std(m) 0.062-0.071 "
+                    "реализованная; поезд воды приносит свой всплеск, "
+                    "N7c); ПОДШИТО на всех четырёх профилях: N4 - средняя "
+                    "доля маршрута B ВЫШЕ полосы (0.417/0.417/0.434/0.416 "
+                    "солнце/луна/ветер/вода против [0.10, 0.30]) - "
+                    "исправленный движок усиливает маршрут B на "
+                    "удерживаемом состоянии по сравнению с "
+                    "дефектно-подавленными v1-значениями, на которых "
+                    "полоса регистрировалась",
+    },
     {"no": 22, "key": "p22x_inferential_reaudit",
      "script": "code/22_inferential_reaudit.py", "figure": None,
      "question_en": "Which standard error does each pooled interval "
@@ -518,6 +523,37 @@ STUDIES = [
                     "(1.05, 0.99) на каждой кривой; отклик степени 2 "
                     "точен до 2.0e-13 (all_pass = true, 14/14 ворот, "
                     "побитовая воспроизводимость)"},
+    {"no": 27, "key": "p27x_engine_audit_g0",
+     "script": "code/27_engine_audit_g0.py", "figure": None,
+     "question_en": "Is DNS.nl the Navier-Stokes nonlinear term, and what "
+                    "changes when it is fixed?",
+     "title_ru": "Аудит движка G0 и переход на движок v2",
+     "question_ru": "Является ли DNS.nl нелинейным членом Навье-Стокса и "
+                    "что меняет исправление?",
+     "headline_en": "The v1 engine confirmed defective (the padded "
+                    "half-spectrum kept one (kx,ky) quadrant and omitted "
+                    "the (npad/n)^3 normalisation: rel. L2 error 0.989 on "
+                    "a random solenoidal field, machine-zero carrier on "
+                    "Taylor-Green, exactly (2/3)^3 = 0.296296 with the "
+                    "quadrants fixed alone); the fix restores the exact "
+                    "dealiased Leray term to 4.8e-8 (random) and 2.6e-15 "
+                    "(Taylor-Green); the S5 before/after table: N_G "
+                    "-3.67e-5 -> +4.08e-4 (forward fraction 0 -> 1), S3 "
+                    "-0.010 -> -0.465, flux-balance mismatch 42.3% -> "
+                    "7.7%, Betchov 3/4 law restored to 9e-6; 10/10 gates "
+                    "(all_pass = true, protocol of 2026-12-14)",
+     "headline_ru": "Дефект v1 подтверждён: в дополняемой половине спектра "
+                    "держался один квадрант (kx,ky) и отсутствовала "
+                    "нормировка (npad/n)^3 - относительная ошибка 0.989 "
+                    "на случайном соленоидальном поле, машинный ноль на "
+                    "Тейлоре-Грине, ровно (2/3)^3 = 0.296296 при починке "
+                    "одних квадрантов; исправление восстанавливает точный "
+                    "dealiased член Лерая до 4.8e-8 (случайное поле) и "
+                    "2.6e-15 (Тейлор-Грин); таблица S5 до/после: N_G "
+                    "-3.67e-5 -> +4.08e-4 (доля прямых снимков 0 -> 1), "
+                    "S3 -0.010 -> -0.465, небаланс потока 42.3% -> 7.7%, "
+                    "закон 3/4 Бетчова восстановлен до 9e-6; гейты 10/10 "
+                    "(all_pass = true, протокол от 2026-12-14)"},
 ]
 
 REQUIRED_KEYS = ["program", "title", "date"]
@@ -642,6 +678,17 @@ def validate(protocol: dict) -> list[str]:
     return issues
 
 
+
+def _filed_label(filed: dict | None) -> str:
+    """The filed-finding display label: the singular "gate" summary
+    string when present, otherwise the joined "gates" list."""
+    if not filed:
+        return "?"
+    if filed.get("gate"):
+        return str(filed["gate"])
+    gates = filed.get("gates") or []
+    return " + ".join(gates) if gates else "?"
+
 def discover(data_dir: str | None = None) -> list[dict]:
     """The registry: every study with its protocol, gates and validation."""
     data_dir = data_dir or os.path.join(ROOT, "data")
@@ -698,8 +745,8 @@ def state(data_dir: str | None = None) -> dict:
         "n_studies": len(studies),
         "n_studies_pass": sum(1 for s in studies if s["all_pass"]),
         "n_filed": len(filed),
-        "filed": [(s["no"], s["protocol"].get("filed_finding", {})
-                   .get("gate", "?")) for s in filed],
+        "filed": [(s["no"], _filed_label(s["protocol"].get("filed_finding")))
+                   for s in filed],
         "n_gates": n_gates,
         "n_gates_pass": n_pass,
         "issues": issues,

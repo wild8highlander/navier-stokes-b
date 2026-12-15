@@ -20,9 +20,9 @@
   "engine_under_test": "code/p4_dns_les.py (pinned, NOT modified)",
   "independent_solver": "code/17_cross_method_check.py CrossSolver (RK4, rotation form, full-complex FFT, Hermitian IC)",
   "diagnostics": "code/02_b_response_experiment.py (the pinned machinery, applied to the cross-method fields)",
-  "p12l_sha256": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4",
+  "p12l_sha256": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
-  "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
   "environment": {
    "python": "3.12.16",
    "numpy": "2.1.3"
@@ -56,7 +56,7 @@
  "gate_results": {
   "R1_determinism": true,
   "R2_energy_balance": false,
-  "R3_kappa_filt_rel": false,
+  "R3_kappa_filt_rel": true,
   "R4_slope_agreement": false,
   "R5_forward_fraction_min": true,
   "R6_re_lambda_corrected_rel": false
@@ -68,12 +68,11 @@
    "R4_slope_agreement",
    "R6_re_lambda_corrected_rel"
   ],
-  "measured": "budget residual 9.5% of eps (gate 5); kappa_S 1.1652 vs 1.1418 (2.0%, gate 2); slope -2.15 vs -3.31; Re_lambda 36.9 vs 161.6 (corrected 43.3)",
-  "diagnosis": "the magnitudes are entangled with the DECAY STAGE and the injection cadence, exactly as No.13's energy-budget diagnosis predicts: the protocol is decay-dominated, so two solvers at the same protocol time sit at different decay depths (eps ratio 0.39 here against the naive 2x cadence model), and the RK4-weighted truncation sink is not the instantaneous pre-step one (the R2 residual 9.5% is that timing error)",
+  "measured": "budget residual 9.5% of eps (gate 5); kappa_S 1.1652 vs 1.1541 (1.0%, gate 2); slope -2.15 vs -2.77; Re_lambda 36.9 vs 114.9 (corrected 38.0)",
+  "diagnosis": "the magnitudes are entangled with the DECAY STAGE and the injection cadence, exactly as No.13's energy-budget diagnosis predicts: the protocol is decay-dominated, so two solvers at the same protocol time sit at different decay depths (eps ratio 0.85 here against the naive 2x cadence model), and the RK4-weighted truncation sink is not the instantaneous pre-step one (the R2 residual 9.5% is that timing error)",
   "headline_positive": "the STRUCTURAL claims survive the full numerics change: R1 determinism bitwise and the forward base N_G(0) > 0 on 24/24 cross-method rows (%+.3e) - the sign claim is solver-independent",
   "escape": "the magnitude comparison becomes well-posed only under a forced-stationary protocol (the No.13 escape): the shared follow-up design, not a tuning of either solver",
-  "disposition": "filed per the module convention",
-  "gate": "R2_energy_balance + R3_kappa_filt_rel + R4_slope_agreement + R6_re_lambda_corrected_rel"
+  "disposition": "filed per the module convention"
  },
  "cross_method": {
   "kappa_filt_mean": 1.1651708425583662,
@@ -84,18 +83,18 @@
   "forward_fraction": 1.0
  },
  "engine_reference": {
-  "kappa_filt_mean": 1.1417681455330073,
-  "slope_mean": -3.306553749841494,
-  "eps_mean": 0.0055601751325266065,
-  "re_lambda_mean": 161.55994471466195,
+  "kappa_filt_mean": 1.154136249051664,
+  "slope_mean": -2.767377427187094,
+  "eps_mean": 0.0025370751304608133,
+  "re_lambda_mean": 114.93934802981724,
   "source": "data/p12l_stream_extension.json (S1-S10 pooled)"
  },
  "comparison": {
-  "kappa_filt_rel_dev": 0.020496890824041967,
-  "slope_abs_dev": 1.1577483004726692,
-  "eps_ratio": 0.3861654933650251,
-  "re_lambda_corrected": 43.28694599281275,
-  "re_lambda_corrected_rel_dev": 0.732068823932419,
+  "kappa_filt_rel_dev": 0.009560910608057907,
+  "slope_abs_dev": 0.6185719778182692,
+  "eps_ratio": 0.8463083128555561,
+  "re_lambda_corrected": 37.98082748764541,
+  "re_lambda_corrected_rel_dev": 0.6695576568105073,
   "balance_residual_mean": 0.0951551649389498,
   "budget_closure_detail": {
    "dE_dt_streams": [
@@ -2131,7 +2130,7 @@
  "integrity": {
   "sha256_of_code": "22175a367b01ad6ebc9b6d1ae589b8303f26bdc801e3403651760fdbf2f547a1",
   "inputs": {
-   "p12l_stream_extension.json": "7b5e0136826eb9f60fee12a38677e61cefd6e136e411cd5e29cd585116ded6f4"
+   "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771"
   }
  }
 }

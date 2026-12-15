@@ -234,6 +234,27 @@ def main() -> int:
         <= GATES["S4_re_lambda_band_rel"] for sd in STREAM_SEEDS))
     all_pass = all(g.values())
 
+    # filed_finding: the v2 outcome of the pre-registered S4 band
+    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    filed = {
+        "gate": "S4_re_lambda_band",
+        "measured": ("S4: per-stream Re_lambda " + ", ".join(
+            "%d: %.1f" % (sd, summary[str(sd)]["re_lambda_mean"])
+            for sd in STREAM_SEEDS)
+            + " against the +-%.0f%% band around stream 0 (%.1f)"
+            % (100.0 * GATES["S4_re_lambda_band_rel"], re_ref)),
+        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+                      "makes the per-stream trajectories chaos-sensitive "
+                      "(the No.27 pointwise caveat), so the between-run "
+                      "Re_lambda spread grew past the v1 +-%.0f%% "
+                      "consistency band; the eps spread stays inside its "
+                      "band (S3 OK) and the pooled forward base is 96/96 "
+                      "(S2 OK)" % (100.0 * GATES["S4_re_lambda_band_rel"])),
+        "escape": ("filed; re-registering the consistency band for v2 is "
+                   "a new pre-registered protocol, not a tuning of this "
+                   "gate"),
+    }
+
     protocol = {
         "program": "P8H_multistream_ensemble",
         "title": ("The between-run ensemble of the P4 protocol: the "
@@ -261,6 +282,7 @@ def main() -> int:
         "population": population,
         "streams": streams,
         "all_pass": bool(all_pass),
+        "filed_finding": filed,
         "integrity": {"sha256_of_code": sha256_of(os.path.abspath(__file__))},
     }
     out_path = os.path.join(HERE, "p8h_multistream.json")

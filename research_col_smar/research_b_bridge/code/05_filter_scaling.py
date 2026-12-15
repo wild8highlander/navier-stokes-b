@@ -258,6 +258,23 @@ def main() -> int:
     g["G4_csB_at_4dx"] = bool(lo4 <= s4["csB_mean"] <= hi4)
     all_pass = all(g.values())
 
+    # filed_finding: the v2 outcome of the pre-registered G4 band
+    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    filed = {
+        "gates": ["G4_csB_at_4dx"],
+        "measured": ("G4: csB(sharp, 4dx) = %.4f against the registered "
+                     "[0.0330, 0.0350]" % s4["csB_mean"]),
+        "diagnosis": ("engine v2 (FIX-001): the Route-B amplitude rose "
+                      "with the corrected Germano numerator (N_G ~ 10x "
+                      "the v1 value, protocol p27x_engine_audit_g0), so "
+                      "csB at 4dx moved from the v1-era 0.0334-0.0347 to "
+                      "%.3f - the two-route gap narrows from ~5x to "
+                      "~1.4x in C_s; the registered band was calibrated "
+                      "on v1 fields" % s4["csB_mean"]),
+        "escape": ("filed; a v2 band re-registration is a new "
+                   "pre-registered protocol, not a tuning of this gate"),
+    }
+
     # ------------------------------------------------------------------
     # 5. protocol
     # ------------------------------------------------------------------
@@ -287,6 +304,7 @@ def main() -> int:
         "summary": summary,
         "rows": rows,
         "all_pass": bool(all_pass),
+        "filed_finding": filed,
         "integrity": {"sha256_of_code": sha256_of(os.path.abspath(__file__))},
     }
     out_path = os.path.join(HERE, "p5e_filter_scaling.json")

@@ -10,7 +10,7 @@
 
 [![Modules](https://img.shields.io/badge/modules-7_·_1,883_LOC-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-seven-modules)
 [![Selftest](https://img.shields.io/badge/selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](#-self-tests)
-[![Claims](https://img.shields.io/badge/claims-90%2F90_verified-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-claims-registry)
+[![Claims](https://img.shields.io/badge/claims-150%2F150_verified-3FB950?style=flat-square&labelColor=0B0F1A)](#-the-claims-registry)
 [![Deps](https://img.shields.io/badge/deps-stdlib_·_numpy_only-013243?style=flat-square&labelColor=0B0F1A)](#-dependencies)
 
 </div>
@@ -25,7 +25,7 @@ here invents a number — every value it prints comes either from `bb_core.py`
 ```mermaid
 flowchart TD
     DATA["../data/p*.json<br/>the pinned protocols"] --> REG["bb_registry.py<br/>discovery · schema · gates<br/>module-wide state"]
-    DATA --> CLAIMS["bb_claims.py<br/>90 registered numbers<br/>pointer + tolerance"]
+    DATA --> CLAIMS["bb_claims.py<br/>150 registered numbers<br/>pointer + tolerance"]
     DATA --> SELF["selftest.py<br/>18 recomputations"]
     DATA --> EXP["bb_export.py<br/>bundle.json + bundle.js"]
     CORE["bb_core.py<br/>b · master relation · two routes<br/>universality · dynamic insertion<br/>two-stage · bootstrap · ANOVA"] --> SELF
@@ -34,7 +34,7 @@ flowchart TD
     CLAIMS --> CLI
     EXP --> WEB["../web/data/<br/>the web bundle"]
     MAN["bb_manifest.py<br/>build + verify MANIFEST.sha256"] --> CLI
-    CLI --> OUT["stdout: the honest state<br/>15/21 studies · 125/149 gates<br/>125/125 claims · 18/18 selftests"]
+    CLI --> OUT["stdout: the honest state<br/>16/27 studies · 166/196 gates<br/>150/150 claims · 18/18 selftests"]
 ```
 
 ## 🧭 The seven modules
@@ -107,8 +107,8 @@ no schema issues).
 Current state on the committed tree:
 
 ```text
-[PASS] registry: every study passes or is filed   15/21 pass (6 filed)
-[PASS] registry: every gate passes or its failure is filed   125/149 (24 filed)
+[PASS] registry: every study passes or is filed   16/27 pass (11 filed)
+[PASS] registry: every gate passes or its failure is filed   166/196 (30 filed)
 [PASS] registry: no schema issues
 [PASS] Clopper-Pearson dual implementation agrees (No.15)    max dev 1.1e-16
 [PASS] control-b identity r(b) = b/c* (No.15/No.18)          r(b) = 1.2854

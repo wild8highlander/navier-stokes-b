@@ -21,6 +21,7 @@
 | Document | What it is | Read when… | RU twin |
 |---|---|---|---|
 | [`NUMBERS_GUIDE.md`](NUMBERS_GUIDE.md) | how to read, interpret and verify every number in the module | you want to check a headline number yourself | [`NUMBERS_GUIDE_RU.md`](NUMBERS_GUIDE_RU.md) |
+| [`FIXES.md`](FIXES.md) | the engine corrections ledger: FIX-001 (the G0 defect, engine v2, the superseded-data policy) | you want to know what was corrected and why | — |
 | [`AUDIT_2026-12-12.md`](AUDIT_2026-12-12.md) | the maintenance addendum: manifest rebuilt over all files, re-run verification of №10/№15/№18, the №18 input-hash finding | you want to know what changed in the maintenance pass | — |
 | [`CLAIMS.json`](CLAIMS.json) | the claims ledger: the printed numbers, each with protocol, pointer, value, tolerance | you want machine-checkable documentation | — |
 | [`GLOSSARY.md`](GLOSSARY.md) | every symbol, defined once | a term looks unfamiliar | — |

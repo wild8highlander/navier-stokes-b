@@ -7,7 +7,7 @@
 [⬆ родительский README](../README.ru.md) · [English](README.md) · **Русский** · [теория →] · [утверждения →](CLAIMS.json)
 
 [![Files](https://img.shields.io/badge/файлов-14-3776AB?style=flat-square&labelColor=0B0F1A)](#-карта)
-[![Claims](https://img.shields.io/badge/CLAIMS.json-90_записей-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)
+[![Claims](https://img.shields.io/badge/CLAIMS.json-150_записей-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)
 [![Audits](https://img.shields.io/badge/аудиты-2_(12-11_·_12-12)-F7B733?style=flat-square&labelColor=0B0F1A)](#-карта)
 
 </div>
@@ -19,8 +19,9 @@
 | Документ | Что это | Когда читать | RU-двойник |
 |---|---|---|---|
 | [`NUMBERS_GUIDE.md`](NUMBERS_GUIDE.md) | как читать, интерпретировать и проверять каждое число модуля | хотите проверить заголовочное число сами | [`NUMBERS_GUIDE_RU.md`](NUMBERS_GUIDE_RU.md) |
+| [`FIXES.md`](FIXES.md) | журнал исправлений движка: FIX-001 (дефект G0, движок v2, политика замены данных) | хотите знать, что исправлено и почему | — |
 | [`AUDIT_2026-12-12.md`](AUDIT_2026-12-12.md) | сервисный аддендум: манифест пересобран на все файлы, проверка перезапусками №10/№15/№18, находка входного хэша №18 | хотите знать, что изменилось в сервисном проходе | — |
-| [`CLAIMS.json`](CLAIMS.json) | реестр утверждений: 125 напечатанных чисел, каждое с протоколом, указателем, значением, допуском | нужна машино-проверяемая документация | — |
+| [`CLAIMS.json`](CLAIMS.json) | реестр утверждений: 150 напечатанных чисел, каждое с протоколом, указателем, значением, допуском | нужна машино-проверяемая документация | — |
 | [`GLOSSARY.md`](GLOSSARY.md) | каждый символ, определён один раз | термин незнаком | — |
 | [`ROADMAP.md`](ROADMAP.md) | открытые оси, упорядочены по ценность ÷ стоимость | вопрос «что дальше» | — |
 | [`FAQ.md`](FAQ.md) | FAQ модуля | быстрые вопросы | — |
@@ -31,7 +32,7 @@
 
 ```bash
 python3 engine/bb_cli.py claims
-# 125/125 claims verified, 0 drifted, 0 missing
+# 150/150 claims verified, 0 drifted, 0 missing
 ```
 
 Каждое заголовочное число корневого README зарегистрировано здесь с:

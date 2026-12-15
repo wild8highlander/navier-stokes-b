@@ -8,7 +8,7 @@
 
 [![Modules](https://img.shields.io/badge/модулей-7_·_1,883_строк-3776AB?style=flat-square&labelColor=0B0F1A)](#-семь-модулей)
 [![Selftest](https://img.shields.io/badge/самотест-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](#-самотесты)
-[![Claims](https://img.shields.io/badge/утверждений-90%2F90_проверено-3FB950?style=flat-square&labelColor=0B0F1A)](#-реестр-утверждений)
+[![Claims](https://img.shields.io/badge/утверждений-150%2F150_проверено-3FB950?style=flat-square&labelColor=0B0F1A)](#-реестр-утверждений)
 
 </div>
 
@@ -22,7 +22,7 @@
 ```mermaid
 flowchart TD
     DATA["../data/p*.json<br/>закреплённые протоколы"] --> REG["bb_registry.py<br/>обнаружение · схема · ворота<br/>состояние модуля"]
-    DATA --> CLAIMS["bb_claims.py<br/>90 зарегистрированных чисел<br/>указатель + допуск"]
+    DATA --> CLAIMS["bb_claims.py<br/>150 зарегистрированных чисел<br/>указатель + допуск"]
     DATA --> SELF["selftest.py<br/>18 пересчётов"]
     DATA --> EXP["bb_export.py<br/>bundle.json + bundle.js"]
     CORE["bb_core.py<br/>b · мастер-соотношение · два маршрута<br/>универсальность · динамическая вставка<br/>двухступенчатый · бутстреп · ANOVA"] --> SELF
@@ -31,7 +31,7 @@ flowchart TD
     CLAIMS --> CLI
     EXP --> WEB["../web/data/<br/>веб-бандл"]
     MAN["bb_manifest.py<br/>сборка + проверка MANIFEST.sha256"] --> CLI
-    CLI --> OUT["stdout: честное состояние<br/>15/21 исследований · 125/149 ворот<br/>125/125 утверждений · 18/18 самотестов"]
+    CLI --> OUT["stdout: честное состояние<br/>16/27 исследований · 166/196 ворот<br/>150/150 утверждений · 18/18 самотестов"]
 ```
 
 ## 🧭 Семь модулей
@@ -100,8 +100,8 @@ python3 bb_cli.py cache          # состояние кэша DNS-снимко�
 Клоппера–Пирсона №15, контрольное тождество №15/№18 и состояние реестра.
 
 ```text
-[PASS] registry: every study passes or is filed   15/21 pass (6 filed)
-[PASS] registry: every gate passes or its failure is filed   125/149 (24 filed)
+[PASS] registry: every study passes or is filed   16/27 pass (11 filed)
+[PASS] registry: every gate passes or its failure is filed   166/196 (30 filed)
 [PASS] registry: no schema issues
 [PASS] Clopper-Pearson dual implementation agrees (No.15)    max dev 1.1e-16
 [PASS] control-b identity r(b) = b/c* (No.15/No.18)          r(b) = 1.2854

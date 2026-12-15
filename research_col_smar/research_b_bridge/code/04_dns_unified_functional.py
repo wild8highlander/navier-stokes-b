@@ -316,6 +316,29 @@ def main() -> int:
                                  >= GATES["TD4_csB_positive_fraction"])
     all_pass = all(g.values())
 
+    # filed_finding: the v2 outcome of the pre-registered TD1_m31 band
+    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    m31_s8 = next((r["M31"] for r in td2_rows if r["snapshot"] == 8), None)
+    filed = {
+        "gates": ["TD1_m31"],
+        "measured": ("TD1_m31_rel = %.4f against the registered 5e-3 "
+                     "(snapshot 8: M31 = %.1e sits near zero, so the "
+                     "c1/M31 ratio is noise-dominated)"
+                     % (td1_m31_max, m31_s8 if m31_s8 else 0.0)),
+        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+                      "restructures the snapshots - the M3/1 channel of "
+                      "snapshot 8 sits at M31 ~ 1e-6, where the c1/M31 "
+                      "probe-linearity ratio is 0/0-conditioned; the other "
+                      "three swept snapshots hold the ratio at 1.0000 to "
+                      "within 3.3e-4, so the linearity law itself survives "
+                      "and the failure is an ill-conditioned ratio, not a "
+                      "broken law"),
+        "escape": ("keep the pre-registered 5e-3 band and carry the "
+                   "failure as filed; excluding near-zero-M31 snapshots "
+                   "from the ratio is a NEW pre-registered criterion, "
+                   "not a tuning of this gate"),
+    }
+
     # ------------------------------------------------------------------
     # 6. protocol
     # ------------------------------------------------------------------
@@ -357,6 +380,7 @@ def main() -> int:
         "TD4_curve": curve,
         "gates": g,
         "all_pass": bool(all_pass),
+        "filed_finding": filed,
         "integrity": {"sha256_of_code": sha256_of(os.path.abspath(__file__))},
     }
     out_path = os.path.join(HERE, "p4d_dns_functional.json")

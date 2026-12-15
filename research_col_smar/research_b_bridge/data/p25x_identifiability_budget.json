@@ -97,65 +97,65 @@
   },
   "achieved": {
    "k10": {
-    "halfwidth_measured": 0.0001065375738950449,
+    "halfwidth_measured": 2.0730860692684766e-05,
     "halfwidth_planned": 6.4796189136309e-05,
-    "ratio_measured_over_planned": 1.6441950570723585
+    "ratio_measured_over_planned": 0.3199395052242059
    },
    "k16": {
-    "halfwidth_measured": 8.41381953196953e-05,
+    "halfwidth_measured": 2.002538181883047e-05,
     "halfwidth_planned": 6.4796189136309e-05,
-    "ratio_measured_over_planned": 1.298505304728606
+    "ratio_measured_over_planned": 0.3090518452667629
    }
   },
   "corrected_stages": {
    "k4": {
     "k": 4,
     "n": 24,
-    "se_correct": 5.719222645725178e-05,
+    "se_correct": 1.3895460229160266e-05,
     "t_crit": 3.182446305283701,
-    "point": 0.0001840656697244909,
-    "halfwidth_correct": 0.00018201118977982967,
-    "halfwidth_recorded": 0.00036394925736928004,
-    "ratio_recorded_over_correct": 1.9995982544234323,
-    "t_stat_correct": 3.2183686687223205,
-    "t_stat_recorded": 1.6095076406487017,
+    "point": 0.0003883439972296463,
+    "halfwidth_correct": 4.42215560665077e-05,
+    "halfwidth_recorded": 8.645609620261414e-05,
+    "ratio_recorded_over_correct": 1.9550668020950461,
+    "t_stat_correct": 27.94754479701856,
+    "t_stat_recorded": 14.29493087758946,
     "ci_correct": [
-     2.0544799446612207e-06,
-     0.0003660768595043206
+     0.00034412244116313856,
+     0.000432565553296154
     ],
     "excludes_zero_correct": true
    },
    "k10": {
     "k": 10,
     "n": 24,
-    "se_correct": 3.845336931322614e-05,
+    "se_correct": 7.4825379746509e-06,
     "t_crit": 2.2621571627981485,
-    "point": 0.00018643000956429132,
-    "halfwidth_correct": 8.698756482563703e-05,
-    "halfwidth_recorded": 0.00010653757389504489,
-    "ratio_recorded_over_correct": 1.2247448713915892,
-    "t_stat_correct": 4.848209998081188,
-    "t_stat_recorded": 3.9585468870529072,
+    "point": 0.0004019037694190516,
+    "halfwidth_correct": 1.6926676875265683e-05,
+    "halfwidth_recorded": 2.073086069268475e-05,
+    "ratio_recorded_over_correct": 1.224744871391589,
+    "t_stat_correct": 53.712225822389165,
+    "t_stat_recorded": 43.85584873799867,
     "ci_correct": [
-     9.94424447386543e-05,
-     0.00027341757438992834
+     0.0003849770925437859,
+     0.0004188304462943173
     ],
     "excludes_zero_correct": true
    },
    "k16": {
     "k": 16,
     "n": 24,
-    "se_correct": 3.22309054638769e-05,
+    "se_correct": 7.67114371574451e-06,
     "t_crit": 2.1314495455595877,
-    "point": 0.0002233469085821386,
-    "halfwidth_correct": 6.869854880395444e-05,
-    "halfwidth_recorded": 8.413819531969531e-05,
+    "point": 0.000397778592609793,
+    "halfwidth_correct": 1.6350655786845923e-05,
+    "halfwidth_recorded": 2.0025381818830495e-05,
     "ratio_recorded_over_correct": 1.224744871391589,
-    "t_stat_correct": 6.929588398701886,
-    "t_stat_recorded": 5.657985234776526,
+    "t_stat_correct": 51.85388350805878,
+    "t_stat_recorded": 42.33851859215459,
     "ci_correct": [
-     0.00015464835977818415,
-     0.00029204545738609303
+     0.00038142793682294706,
+     0.00041412924839663893
     ],
     "excludes_zero_correct": true
    }

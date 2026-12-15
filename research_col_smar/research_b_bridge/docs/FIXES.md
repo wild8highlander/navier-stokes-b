@@ -74,13 +74,41 @@ and forcing — and produced the before/after diagnostic table
 | band slope (k = 4–9) | `-3.20` | `-2.79` |
 | `Re_lambda` (code/textbook) | `167 / 21.1` | `124 / 11.5` |
 
-Every DNS-based study of the module (No.4, No.6, No.8, No.9, No.11–No.14,
-No.16, No.17, No.19–No.21) is **re-run under engine v2**; the regenerated
-protocols replace the pinned v1 files in `data/` and carry the new
-`integrity.inputs` hash of `p4_dns_les.py`. The v1 protocols remain
-reconstructible from git history. The analytic studies (No.1–No.3, No.5,
-No.7, No.10, No.15, No.18, No.22–No.26) never invoke `DNS.nl`, are
-unaffected by the defect, and stand.
+Every DNS-based study of the module is **re-run under engine v2**
+(2026-12-14); the regenerated protocols replace the pinned v1 files in
+`data/` and carry the new `integrity.inputs` hash of `p4_dns_les.py`.
+The v1 protocols remain reconstructible from git history. The analytic
+studies never invoke `DNS.nl`, are unaffected by the defect, and stand
+(bit-exact re-runs of No.3/№10/№15-style audits reproduce the pinned
+files verbatim; No.15/№18 were re-run because their INPUT protocols
+were replaced). The re-run outcome table:
+
+| study | v2 outcome | filed gates (engine-v2 bands) |
+|---|---|---|
+| №4 unified functional | 7/8 gates PASS | TD1_m31 (snapshot 8's M31 ≈ 10⁻⁶ — ill-conditioned ratio) |
+| №5 filter scaling | 3/4 PASS, G1 bitwise 0.0 | G4 (C_s^B = 0.113 vs the v1 band [0.0330, 0.0350]) |
+| №6 dynamic procedure | 3/3 PASS | — (the v1 backscatter report was the defect: C_dyn² > 0 on 24/24) |
+| №8 multistream | 3/4 PASS, S1 bitwise 0.0 | S4 (the between-stream Re_λ spread vs the v1 ±10 % band) |
+| №9 viscosity ladder | 3/3 PASS | — |
+| №10 error budget | 8/8 PASS | — (the magnitude CLOSES: [+3.02, +4.75]·10⁻⁴, t = 14.3) |
+| №11 filter axis | 5/6 PASS, K1 bitwise 0.0 | K6 (min r = 0.061 vs the v1 0.25) |
+| №12 stream extension | 6/6 PASS | — (all 10/10 streams forward; the v1 S5 backscatter draw was the defect) |
+| №13 resolution 96 | W0×4 + W2/W3/W5 PASS | W1/W4/W4b (the decay-dominated budget, as in v1) |
+| №14 stream campaign | 8/8 PASS | — (16/16 streams forward) |
+| №16 backtransfer | 5/5 PASS | — (the X2 state does not occur under v2) |
+| №17 cross-method | R1/R3/R5 PASS | R2/R4/R6 (the decay-stage magnitude entanglement, as in v1) |
+| №19 forced-stationary 1 | B0/D1 PASS | B1/B2/B4/W4/W4b/W5 (the v2 equilibrium: Re_λ 219.7, share 0.63) |
+| №20 forced-stationary 2 | C0/C2/D1 PASS | C1/C3/W4/W4b/W5 (**C2 now PASSES**: Re_λ 172.9 IN [150, 180]) |
+| №21 natural forcing | N0–N3/N5–N8 PASS ×4 | N4 ×4 (the share 0.42–0.43 ABOVE the band) |
+
+The registry after the rebuild: **27 studies — 16 pass, 11 filed;
+166/196 gates; claims 150/150 verified** (the conditional №20 ladder
+point P = 0.37 was never reached — the v2 descent entered the band at
+P = 1.11 — so its claim is dropped). The preregistered bands that now
+fail were calibrated on v1 data whose Germano numerator was ~10×
+suppressed by the quadrant defect; re-registering them for engine v2
+is a NEW pre-registration, not a tuning — the module keeps the failures
+filed, exactly as its convention demands.
 
 ### Reproducing the defect audit (No.27)
 

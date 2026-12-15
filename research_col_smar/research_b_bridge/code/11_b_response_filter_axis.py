@@ -401,6 +401,26 @@ def main():
     }
     all_pass = all(g.values())
 
+    # filed_finding: the v2 outcome of the pre-registered K6 band
+    # (engine v2 = FIX-001, protocol p27x_engine_audit_g0)
+    filed = {
+        "gate": "K6_b_shift_ratio_min",
+        "measured": ("K6: min over the eight filter configurations of "
+                     "r(Delta) = b*N^(1)/N_G(0) = %.3f against the "
+                     "registered 0.25" % k6_min),
+        "diagnosis": ("engine v2 (FIX-001): the corrected nonlinear term "
+                      "raises N_G(0) ~10x (forward share 24/24, protocol "
+                      "p27x_engine_audit_g0), so the ratio r = b*N1/N_G "
+                      "drops from the v1-era O(1) to O(0.06-0.10) "
+                      "UNIFORMLY across all eight configurations - the "
+                      "channel does not vanish; its relative size vs the "
+                      "base is smaller because the base itself is no "
+                      "longer suppressed by the quadrant defect; the 0.25 "
+                      "threshold was registered on v1 fields"),
+        "escape": ("filed; a v2 re-registration of the K6 band is a new "
+                   "pre-registered protocol, not a tuning of this gate"),
+    }
+
     protocol = {
         "program": "P11K_b_response_filter_axis",
         "title": ("The b-response of Route B along the filter-width axis: the "
@@ -485,6 +505,7 @@ def main():
                     s["b_shift_ratio_mean"] for s in summary},
         },
         "all_pass": bool(all_pass),
+        "filed_finding": filed,
         "integrity": {"sha256_of_code": sha256_of(os.path.abspath(__file__))},
     }
     out_path = os.path.join(HERE, "p11k_b_response_filter_axis.json")
