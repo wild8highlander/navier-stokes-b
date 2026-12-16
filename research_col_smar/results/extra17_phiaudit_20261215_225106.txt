@@ -1104,91 +1104,91 @@ verdicts:
     test = φ-алгебра (прил. Z.1): максимум остатка из 10 тождеств
     value = 4.440892098500626e-16
     verdict = WIN
-    note = 
+    note =
   - [1]
     lab = L17
     test = спектр Фибоначчи (табл. X.6): max |μ − φ| из 10 квадруплетов
     value = 0.0069660112501050975
     verdict = WIN
-    note = 
+    note =
   - [2]
     lab = L17
     test = монотонность Бине: |μ − φ| убывает с ростом индекса (нарушений)
     value = 0.0
     verdict = WIN
-    note = 
+    note =
   - [3]
     lab = L17
     test = RG-отображение μ→1+1/μ: откл. скорости от 1/φ² ≈ 0.382
     value = 1.3712290880406585e-08
     verdict = WIN
-    note = 
+    note =
   - [4]
     lab = L17
     test = нулев. дрейф: редуцированное условие (Кассини) vs прямое (невязка)
     value = 1.1802878748464264e-16
     verdict = WIN
-    note = 
+    note =
   - [5]
     lab = L17
     test = a·b·b·c: квадруплетов без решений нулевого дрейфа (из 6)
     value = 6.0
     verdict = WIN
-    note = 
+    note =
   - [6]
     lab = L17
     test = a·a·b·b: вырожденное семейство, φ-геометрия достижима (невязка)
     value = 1.282386484695645e-16
     verdict = WIN
-    note = 
+    note =
   - [7]
     lab = L17
     test = теорема C_s=0 (нечётность по x): max |C_s²| на симметричных
     value = 2.217780614073195e-18
     verdict = WIN
-    note = 
+    note =
   - [8]
     lab = L17
     test = a·b·b·c: сканов с num < 0 (backscatter → C_s=null), из 42
     value = 42.0
     verdict = WIN
-    note = 
+    note =
   - [9]
     lab = L17
     test = контрольные поля (пара 80/120, случайное): min C_s² > 0
     value = 3.7931886467994374e-05
     verdict = WIN
-    note = 
+    note =
   - [10]
     lab = L17
     test = дыхание ф-аттрактора: |f − 119/24|/(119/24) (бин k=119)
     value = 0.0
     verdict = WIN
-    note = 
+    note =
   - [11]
     lab = L17
     test = золотой барьер (предсказание (i)): зазор φ − max ρ(t) > 0
     value = 9.639538835526373e-05
     verdict = LOSS
-    note = 
+    note =
   - [12]
     lab = L17
     test = цепочка (D.7')–(D.8'): |τ_φ/366 − 1| при Γ₁=1, Γ₂=φ, R₂=1
     value = 0.0005675073985567103
     verdict = WIN
-    note = 
+    note =
   - [13]
     lab = L17
     test = DNS-мост, синтетика: |ρ̂/φ − 1| (восстановление известного ρ)
     value = 0.0009985706218573753
     verdict = WIN
-    note = 
+    note =
   - [14]
     lab = L17
     test = DNS-мост, TG 96³: срезов с квадруплетом 2+/2− (из 5)
     value = 5.0
     verdict = WIN
-    note = 
+    note =
   - [15]
     lab = L17
     test = кросс-язык Julia↔Python (ядро L17): max отн. откл.

@@ -28,8 +28,8 @@ records, never the other way round.
 | [`NSB_LAB_REPORT.txt`](NSB_LAB_REPORT.txt) | the same tables in plain text (the verbatim tool output) | — |
 | [`EXTRA_RESEARCH_REPORT.md`](EXTRA_RESEARCH_REPORT.md) | the extension labs L11–L17: intermittency & gradient statistics (48³ vs 96³), the spectral-flux cascade, the hyperdissipative KdV family, the P5 self-convergence scans, and the φ-monograph verification | L11: 6·0·0, L12: 3·1·0, L13: 4·0·0, L16: 2·4·0, **L17: 15·1·0** |
 | [`EXTRA_RESEARCH_REPORT.txt`](EXTRA_RESEARCH_REPORT.txt) | the same, verbatim tool output | — |
-| [`PHI_MONOGRAPH_VERIFICATION.md`](PHI_MONOGRAPH_VERIFICATION.md) | the computational verification of the corrected φ-attractor monograph: the exact spectrum (D.5′) with the universal constants κ, the breathing cycle f = 119/24 with the golden barrier ρ ≤ φ, the lifetime chain (D.7′)–(D.8′) | WIN 15 · DRAW 1 · LOSS 0 |
-| [`PHI_FORMULA_FIXES.md`] | the ready-to-insert corrections I1-I4 (fixes I1–I4) produced by the audit — the reduced zero-drift condition (5′), the parity theorem and the two-level LES procedure, the exact spectrum (D.5′)–(D.5″) and the breathing cycle f = 119/24, the lifetime chain (D.7′)–(D.8′) | — |
+| [`PHI_MONOGRAPH_VERIFICATION.md`](PHI_MONOGRAPH_VERIFICATION.md) | the computational verification of the corrected φ-attractor monograph: the exact spectrum (D.5′) with the universal constants κ, the breathing cycle √f = √(119/24) ≈ 2.2267, f = 119/24 with the golden barrier ρ ≤ φ, the lifetime chain (D.7′)–(D.8′) | WIN 15 · DRAW 1 · LOSS 0 |
+| [`PHI_FORMULA_FIXES.md`] | the ready-to-insert corrections I1-I4 (fixes I1–I4) produced by the audit — the reduced zero-drift condition (5′), the parity theorem and the two-level LES procedure, the exact spectrum (D.5′)–(D.5″), the breathing cycle f = 119/24 (√f ≈ 2.2267) and the lifetime chain (D.7′)–(D.8′) | — |
 
 ## The aggregate scoreboard
 

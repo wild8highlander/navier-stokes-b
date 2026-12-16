@@ -283,25 +283,25 @@ verdicts:
     test = тождество Σ T(k) = 0 (консервативность нелинейного члена)
     value = 6.67164796175083e-07
     verdict = WIN
-    note = 
+    note =
   - [1]
     lab = L12
     test = тождество Π(0) = ε
     value = 6.671647961300834e-07
     verdict = WIN
-    note = 
+    note =
   - [2]
     lab = L12
     test = Π(0) против −dE/dt из траектории
     value = 0.005832464592206284
     verdict = DRAW
-    note = 
+    note =
   - [3]
     lab = L12
     test = коллапс Π(k)/ε: среднее |Π⁹⁶/ε⁹⁶ − Π⁴⁸/ε⁴⁸| / Π⁴⁸/ε⁴⁸
     value = 0.015731085724838667
     verdict = WIN
-    note = 
+    note =
 tally:
   WIN = 3
   DRAW = 1

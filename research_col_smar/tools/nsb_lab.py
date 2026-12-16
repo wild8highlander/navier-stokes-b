@@ -1653,7 +1653,9 @@ def _obj_to_text(obj: dict) -> str:
             lines.append(f"{pad}{o}")
 
     walk(obj)
-    return "\n".join(lines) + "\n"
+    # хвостовые пробелы не пишем: пустые поля (например, пустая note)
+    # не должны оставлять "key = " со висячим пробелом в артефакте
+    return "\n".join(ln.rstrip() for ln in lines) + "\n"
 
 
 def _sha256(path: str) -> str:

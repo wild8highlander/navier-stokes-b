@@ -57,8 +57,9 @@ model" lives at
 [`research_col_smar/PHI_MONOGRAPH_RU.docx`](research_col_smar/PHI_MONOGRAPH_RU.docx)
 (+ PDF). Its dynamic block is rebuilt around the exact spectrum (D.5′) —
 the cubic with the universal constants κ = (2.612000, 1.672579, 1.060580)
-—, the breathing cycle of the φ-attractor (f = 119/24 ≈ 4.9583, the
-golden barrier ρ ≤ φ) and the lifetime chain (D.7′)–(D.8′)
+—, the breathing cycle of the φ-attractor (√f = √(119/24) ≈ 2.2267,
+f = 119/24 ≈ 4.9583, the golden barrier ρ ≤ φ) and the lifetime chain
+(D.7′)–(D.8′)
 (τ_φ ≈ 366 turnovers). The formulas are published verbatim in
 [`../reports/PHI_FORMULA_FIXES.md`](../reports/PHI_FORMULA_FIXES.md) and
 verified by the L17 laboratory (WIN 15 · DRAW 1 · LOSS 0 — see

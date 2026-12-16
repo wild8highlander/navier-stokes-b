@@ -283,37 +283,37 @@ verdicts:
     test = скос ⟨ζᵢ³⟩/⟨ζᵢ²⟩^3/2 (изотроп.)
     value = 0.006424990915782716
     verdict = WIN
-    note = 
+    note =
   - [1]
     lab = L11
     test = плоскостность ⟨ζᵢ⁴⟩/⟨ζᵢ²⟩² (изотроп.)
     value = 0.0034049488799089904
     verdict = WIN
-    note = 
+    note =
   - [2]
     lab = L11
     test = гиперплоскостность ⟨ζᵢ⁶⟩/⟨ζᵢ²⟩³ (изотроп.)
     value = 0.011565842829357641
     verdict = WIN
-    note = 
+    note =
   - [3]
     lab = L11
     test = ⟨ω²⟩^1/2 (vorticity rms)
     value = 3.328567124138797e-05
     verdict = WIN
-    note = 
+    note =
   - [4]
     lab = L11
     test = ‖ω‖_∞
     value = 0.01875090364519183
     verdict = WIN
-    note = 
+    note =
   - [5]
     lab = L11
     test = коллапс S₄(r): среднее |S₄⁹⁶/S₄⁴⁸ − 1| в полосе
     value = 0.005341251972030762
     verdict = WIN
-    note = 
+    note =
 tally:
   WIN = 6
   DRAW = 0

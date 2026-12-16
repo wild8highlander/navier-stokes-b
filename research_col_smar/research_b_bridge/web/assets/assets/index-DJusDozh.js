@@ -47793,7 +47793,7 @@ same physics*. It is filed, not hidden — that is the module's convention.
 
 ### 3.6 The φ-monograph audit numbers (L17) — how to present them to the author
 
-The companion audit (\`research_col_smar/reports/PHI_MONOGRAPH_AUDIT.md\`)
+The companion audit (\`research_col_smar/reports/PHI_MONOGRAPH_VERIFICATION.md\`)
 checked the advisor's monograph independently. The numbers fall into three
 groups with different rhetorical weight:
 
@@ -48057,7 +48057,7 @@ Re_λ 166.9 → 119.7 → 81.5 → **61.7** (−63 %) покупает k_max/k_�
 
 ### 3.6 Числа φ-аудита монографии (L17) — как подать их автору
 
-Сопутствующий аудит (\`research_col_smar/reports/PHI_MONOGRAPH_AUDIT.md\`)
+Сопутствующий аудит (\`research_col_smar/reports/PHI_MONOGRAPH_VERIFICATION.md\`)
 независимо проверил монографию руководителя. Числа делятся на три группы
 с разным риторическим весом:
 

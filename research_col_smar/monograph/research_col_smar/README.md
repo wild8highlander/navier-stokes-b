@@ -26,7 +26,7 @@ doubled-resolution reproduction program.
 |---|---|---|
 | `MONOGRAPH_RU.docx` | Russian | the full monograph with chapter 15 "Reproduction at doubled resolution: 48³ → 96³, 112³ and the 112×112 matrices" (§15.1–15.5, figures 11–14) |
 | `MONOGRAPH_EN.docx` | English | the identical English edition |
-| `PHI_MONOGRAPH_RU.docx` | Russian | the corrected edition of the companion φ-attractor monograph "Two-layer φ-attractors in the point-vortex model" — the exact spectrum (D.5′)–(D.5″) with the universal constants κ, the breathing cycle f = 119/24 with the golden barrier ρ ≤ φ, the lifetime chain (D.7′)–(D.8′) with τ_φ ≈ 366, the parity lemma in §3.4, the extended appendix Z (15 validation rows) |
+| `PHI_MONOGRAPH_RU.docx` | Russian | the corrected edition of the companion φ-attractor monograph "Two-layer φ-attractors in the point-vortex model" — the exact spectrum (D.5′)–(D.5″) with the universal constants κ, the breathing cycle f = 119/24 with the golden barrier ρ ≤ φ, the lifetime chain (D.7′)–(D.8′) with τ_φ ≈ 366, the parity lemma in §3.4, the breathing-cycle numbers √f, f, 2f, the extended appendix Z (16 validation rows) |
 | `PHI_MONOGRAPH_RU.pdf` | Russian | the typeset PDF of the same corrected edition |
 
 The typeset PDF editions and the deployment targets are documented in the

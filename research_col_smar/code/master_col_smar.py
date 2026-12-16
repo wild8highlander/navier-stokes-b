@@ -4436,7 +4436,7 @@ class EtalonPhi:
         "reference/p5b_resolution_96.json":
             "d880a876d2a5d93eb8a06467ca110534c98f23e4c6eccbd1fc935b34831463d8",
         "reference/phi_monograph_extract.txt":
-            "13ed230826487cc69f48e8e8fce21b5e891ab763b527148fb551d8644e83952a",
+            "d51c0dba3a13af3bba6913b09539c29c0980d190a2653d26972918836ba782d3",
         "tools/nsb_extra_research.py":
             "f5444fc649fac0e0635378f675127316ee1e75eda44e7a2cac42bf7a9a6e36a4",
         "monograph/research_col_smar/MONOGRAPH_RU.pdf":
