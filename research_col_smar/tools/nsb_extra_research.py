@@ -141,12 +141,12 @@ EXTRA_CFG: dict = {
     "thr_phi_zd": [1e-9, 1e-6],        # тождество Кассини / семейство: невязка
     "thr_phi_zdnosol": [5.5, 4.5],     # счёт a·b·b·c без решений (из 6; WIN при 6)
     "thr_phi_cs0": [1e-12, 1e-8],      # |C_s²| на симметричных (теорема = 0)
-    "thr_phi_csneg": [41.5, 35.0],     # счёт отрицательных num (6 конф × 7 t; WIN при 42)
+    "thr_phi_csneg": [41.5, 35.0],     # счёт backscatter-сканов num<0 (6 конф × 7 t; 42/42 на согласованной геометрии ρ*=√φ с центрированием y0=−t/√φ; промежуточные 18/42 были артефактом смешанного центрирования — найдено и исправлено в аудите)
     "thr_phi_csctl": [1e-8, 1e-10],    # контрольные поля: min C_s² > 0
-    "thr_phi_modes": [0.005, 0.025],   # дыхание ф-аттрактора: |f − 119/24|/(119/24)
-    "thr_phi_barrier": [5e-5, 2e-5],   # золотой барьер: зазор φ − ρ_max > 0
+    "thr_phi_modes": [0.005, 0.025],   # дыхание ф-аттрактора: |f − 154/24|/(154/24)
+    "thr_phi_barrier": [1e-6, 1e-9],   # золотой барьер: зазор √φ − ρ_max > 0
     "thr_phi_d7": [0.01, 0.05],        # цепочка (D.7')–(D.8'): |τ_φ/366 − 1|
-    "thr_phi_dnsyn": [0.05, 0.15],     # синтетика: |ρ̂/φ − 1|
+    "thr_phi_dnsyn": [0.05, 0.15],     # синтетика: |ρ̂/√φ − 1|
     "thr_phi_dnstg": [4.5, 3.5],       # срезы TG с 2+/2− (из 5; WIN при 5)
     "thr_phi_jl": [1e-10, 1e-6],       # кросс-язык Julia↔Python
 }
@@ -298,7 +298,7 @@ L10N = {
                      "Q₀ = Q(dt/2) + (Q(dt/2) − Q(dt))/(2^p − 1), p = 2"),
         # L17
         "l17_hdr": "L17  верификация монографии: φ-аттракторы, C_s, RG-каскад, DNS-мост",
-        "l17_alg": "φ-алгебра (прил. Z.1): максимум остатка из 10 тождеств",
+        "l17_alg": "φ-алгебра (прил. Z.1): максимум остатка из 12 тождеств (9 точных + 3 скруглённые константы)",
         "l17_mu": "спектр Фибоначчи (табл. X.6): max |μ − φ| из 10 квадруплетов",
         "l17_binet": "монотонность Бине: |μ − φ| убывает с ростом индекса (нарушений)",
         "l17_rg": "RG-отображение μ→1+1/μ: откл. скорости от 1/φ² ≈ 0.382",
@@ -308,19 +308,21 @@ L10N = {
         "l17_cs0": "теорема C_s=0 (нечётность по x): max |C_s²| на симметричных",
         "l17_csneg": "a·b·b·c: сканов с num < 0 (backscatter → C_s=null), из 42",
         "l17_csctl": "контрольные поля (пара 80/120, случайное): min C_s² > 0",
-        "l17_modes": "дыхание ф-аттрактора: |f − 119/24|/(119/24) (бин k=119)",
-        "l17_barrier": "золотой барьер (предсказание (i)): зазор φ − max ρ(t) > 0",
+        "l17_modes": "дыхание ф-аттрактора: |f − 154/24|/(154/24) (бин k=154)",
+        "l17_barrier": "золотой барьер (предсказание (i)): зазор √φ − max ρ(t) > 0 ((R₁/R₂)² < φ)",
         "l17_d7": "цепочка (D.7')–(D.8'): |τ_φ/366 − 1| при Γ₁=1, Γ₂=φ, R₂=1",
-        "l17_dnsyn": "DNS-мост, синтетика: |ρ̂/φ − 1| (восстановление известного ρ)",
+        "l17_dnsyn": "DNS-мост, синтетика: |ρ̂/√φ − 1| (восстановление известного ρ)",
         "l17_dnstg": "DNS-мост, TG 96³: срезов с квадруплетом 2+/2− (из 5)",
         "l17_jl": "кросс-язык Julia↔Python (ядро L17): max отн. откл.",
         "l17_note": ("верификация исправленной монографии «Двухслойные φ-аттракторы в "
                      "точечно-вихревой модели»: математическая рамка (φ, Фибоначчи, RG) "
                      "воспроизведена с машинной точностью; условия нулевого дрейфа (5) — "
                      "теоремы L17-1/L17-2 (безрешётность a·b·b·c по Кассини, вырожденное "
-                     "семейство a·a·b·b); спектр (D.5') — точный куб с универсальными "
-                     "константами κ = (2.612000, 1.672579, 1.060580); дыхание: f = 119/24, "
-                     "золотой барьер ρ ≤ φ; цепочка (D.7')–(D.8') замыкается с "
+                     "семейство a·a·b·b); спектр (D.5′)–(D.5″) — точный секторный куб на геометрии "
+                     "ρ*² = φ с универсальными "
+                     "константами κ̃ = (3.127413, 1.251378, 1.142723) на геометрии ρ*² = φ; "
+                     "дыхание: f = 154/24, золотой барьер ρ ≤ √φ ((R₁/R₂)² ≤ φ); "
+                     "цепочка (D.7')–(D.8') замыкается с "
                      "τ_φ ≈ 366 оборотов; DNS-мост приложения Д валидирован на синтетике"),
     },
     "en": {
@@ -388,7 +390,7 @@ L10N = {
                      "Q₀ = Q(dt/2) + (Q(dt/2) − Q(dt))/(2^p − 1), p = 2"),
         # L17
         "l17_hdr": "L17  verification of the monograph: φ-attractors, C_s, RG cascade, DNS bridge",
-        "l17_alg": "φ-algebra (app. Z.1): max residual over 10 identities",
+        "l17_alg": "φ-algebra (app. Z.1): max residual over 12 identities (9 exact + 3 rounded constants)",
         "l17_mu": "Fibonacci spectrum (tab. X.6): max |μ − φ| over 10 quadruples",
         "l17_binet": "Binet monotonicity: |μ − φ| shrinks with index (violations)",
         "l17_rg": "RG map μ→1+1/μ: rate deviation from 1/φ² ≈ 0.382",
@@ -398,19 +400,21 @@ L10N = {
         "l17_cs0": "C_s=0 theorem (odd-in-x): max |C_s²| on symmetric configs",
         "l17_csneg": "a·b·b·c: scans with num < 0 (backscatter → C_s=null), of 42",
         "l17_csctl": "control fields (pair 80/120, random): min C_s² > 0",
-        "l17_modes": "breathing of the φ-attractor: |f − 119/24|/(119/24) (bin k=119)",
-        "l17_barrier": "golden barrier (prediction (i)): the gap φ − max ρ(t) > 0",
+        "l17_modes": "breathing of the φ-attractor: |f − 154/24|/(154/24) (bin k=154)",
+        "l17_barrier": "golden barrier (prediction (i)): the gap √φ − max ρ(t) > 0 ((R₁/R₂)² < φ)",
         "l17_d7": "chain (D.7')–(D.8'): |τ_φ/366 − 1| at Γ₁=1, Γ₂=φ, R₂=1",
-        "l17_dnsyn": "DNS bridge, synthetic: |ρ̂/φ − 1| (recovery of a known ρ)",
+        "l17_dnsyn": "DNS bridge, synthetic: |ρ̂/√φ − 1| (recovery of a known ρ)",
         "l17_dnstg": "DNS bridge, TG 96³: slices with a 2+/2− quadruple (of 5)",
         "l17_jl": "cross-language Julia↔Python (L17 core): max rel dev",
         "l17_note": ("verification of the corrected monograph 'Two-layer φ-attractors "
                      "in the point-vortex model': the mathematical frame (φ, Fibonacci, "
                      "RG) is reproduced at machine precision; the zero-drift conditions "
                      "(5) — theorems L17-1/L17-2 (no a·b·b·c solutions via Cassini, the "
-                     "degenerate a·a·b·b family); the spectrum (D.5') — the exact cubic "
-                     "with the universal constants κ = (2.612000, 1.672579, 1.060580); "
-                     "breathing: f = 119/24, the golden barrier ρ ≤ φ; the "
+                     "degenerate a·a·b·b family); the spectrum (D.5′)–(D.5″) — the exact sector "
+                     "cubic on the (R₁/R₂)² = φ geometry with universal "
+                     "with the universal constants κ̃ = (3.127413, 1.251378, 1.142723) "
+                     "on the (R₁/R₂)² = φ geometry; "
+                     "breathing: f = 154/24, the golden barrier ρ ≤ √φ ((R₁/R₂)² ≤ φ); the "
                      "(D.7')–(D.8') chain closes with τ_φ ≈ 366 turnovers; the app.-Д "
                      "DNS bridge is validated on synthetic data"),
     },
@@ -1416,6 +1420,8 @@ def _fig_x5(ui: UI, cfg: XCfg, obj: dict) -> None:
 # L17: φ-АУДИТ МОНОВРАФИИ О ДВУХСЛОЙНЫХ φ-АТТРАКТОРАХ
 # ============================================================================
 PHI_G = (1.0 + math.sqrt(5.0)) / 2.0
+SQRT_PHI = math.sqrt(PHI_G)                          # 1.272020 — корень из числа аттрактора;
+                                                     # равновесие: (R₁/R₂)² = φ, ρ* = √φ
 PHI_FIB = (8, 13, 21, 34, 55, 89, 144, 233)          # F6..F13
 # Таблица 2 монографии: (ΓA, ΓB, ΓC, ΓD), заявленный ε, подмножество
 PHI_TABLE2 = (
@@ -1442,7 +1448,9 @@ def phi_algebra() -> list:
         ("phi - 1 = 1/phi", (phi - 1.0) - 1.0 / phi, True),
         ("phi^2 + 1 = phi + 2", (phi ** 2 + 1.0) - (phi + 2.0), True),
         ("phi^2 + 1 = sqrt(5)·phi", (phi ** 2 + 1.0) - math.sqrt(5.0) * phi, True),
-        ("rho^2 - rho - 1 = 0 (rho = phi)", (phi ** 2 - phi - 1.0), True),
+        ("q^2 - q - 1 = 0 (q = (R1/R2)^2)", (phi ** 2 - phi - 1.0), True),
+        ("sqrt(phi + 1) = phi (диагональ)", math.sqrt(phi + 1.0) - phi, True),
+        ("1/phi + 1/phi^2 = 1 (сумма обратных квадратов)", (1.0 / phi + 1.0 / phi ** 2) - 1.0, True),
         ("2·phi^2 - phi - 2 = phi", (2.0 * phi ** 2 - phi - 2.0) - phi, True),
         ("phi^2 - 1 = phi", (phi ** 2 - 1.0) - phi, True),
         ("K_univ = 0.95/(2·ln phi) ≈ 0.987 (скругл.)",
@@ -1599,11 +1607,11 @@ def phi_zd_scan(g4, t: float, n_scan: int = 4000) -> int:
 
 def phi_zd_family_residual(g4, t_grid) -> float:
     """Симметричное семейство (ΓA=ΓB, ΓC=ΓD): φ-геометрия достижима —
-    при R₂ = 2t/φ условие в B определяет s; невязка обоих условий (5)."""
+    при R₂ = 2t/√φ (ρ² = φ) условие в B определяет s; невязка обоих условий (5)."""
     worst = 0.0
     for t in t_grid:
         r1 = 2.0 * t
-        r2 = r1 / PHI_G
+        r2 = r1 / SQRT_PHI
         v = phi_vels(r1, r2, g4)
         ub, vb = v["B"]
         if abs(ub) < 1e-300:
@@ -1715,10 +1723,10 @@ def phi_rankin_field(vortices, n: int, box_half: float) -> tuple:
 
 
 def phi_rect_vortices(t: float, g4, y0: float = 0.0) -> list:
-    """Двухслойная φ-геометрия: R₁ = 2t, R₂ = 2t/φ, прямоугольник с центром
-    (0, y0 + R₂/2); возвращается список [(x, y, Γ), …]."""
+    """Двухслойная φ-геометрия: R₁ = 2t, R₂ = 2t/√φ (то есть (R₁/R₂)² = φ,
+    ρ* = √φ), прямоугольник с центром (0, y0 + R₂/2); список [(x, y, Γ), …]."""
     r1 = 2.0 * t
-    r2 = r1 / PHI_G
+    r2 = r1 / SQRT_PHI
     return [(-r1 / 2.0, y0, float(g4[0])), (r1 / 2.0, y0, float(g4[1])),
             (-r1 / 2.0, y0 + r2, float(g4[2])), (r1 / 2.0, y0 + r2, float(g4[3]))]
 
@@ -1740,35 +1748,39 @@ def phi_kirchhoff_rhs(state: np.ndarray, g4) -> np.ndarray:
 
 
 def phi_d5_freqs(g1: float, g2: float, r2: float) -> tuple:
-    """Теорема (D.5'): спектр линеаризованной системы Кирхгофа на двухслойном
-    φ-прямоугольнике. Вне двух нулевых трансляционных мод три пары
-    вещественных собственных значений ±σ_m — скорости роста седла.
-    Числа под корнем μ_m = σ_m² — корни точного кубического уравнения
-    μ³ − S₁μ² + S₂μ − S₃ = 0 с коэффициентами, выражаемыми через
-    u = (Γ₁+Γ₂)/(2πR₂²), w = Γ₁Γ₂/(4π²R₂⁴) и √5. Для фибоначчиева отношения
-    Γ₂ = φ·Γ₁ коэффициенты сжимаются к универсальным константам
-    S̃₁ = 34 − (52/5)√5, S̃₂ = (2001−828√5)/5, S̃₃ = (644−240√5)/5 и
-    σ_m = (Γ₁/(2πR₂²))·κ_m, κ = √μ̃ = (2.612000, 1.672579, 1.060580).
+    """Теорема (D.5′)–(D.5″) на равновесной геометрии ρ*² = φ (ρ* = √φ):
+    спектр замороженной линеаризации состоит из двух трансляционных нулевых
+    мод и трёх вещественных пар ±σ_m; σ_m — модули корней точного секторного
+    куба (зеркальная декомпозиция J²). Универсальная нормировка σ_m =
+    (Γ₁/(2πR₂²))·κ̃_m с κ̃ = (3.127413, 1.251378, 1.142723) при Γ₂ = φ·Γ₁
+    (Σκ = −2φ, Σκκ = (9−5√5)/2, Πκ = 2√5). Здесь куб решается в общем виде
+    для произвольной пары (Γ₁, Γ₂) — точные значения для любого семейства.
     Возвращает (σ₁, σ₂, σ₃) по убыванию."""
-    u = (g1 + g2) / (2.0 * math.pi * r2 ** 2)
-    w = g1 * g2 / (4.0 * math.pi ** 2 * r2 ** 4)
-    s5 = math.sqrt(5.0)
-    S1 = (17.0 - 33.0 / 5.0 * s5) * u ** 2 + (-44.0 + 92.0 / 5.0 * s5) * w
-    S2 = ((627.0 / 10.0 - 273.0 / 10.0 * s5) * u ** 4
-          + (-2108.0 / 5.0 + 932.0 / 5.0 * s5) * u ** 2 * w
-          + (4536.0 / 5.0 - 2024.0 / 5.0 * s5) * w ** 2)
-    S3 = ((324.0 / 5.0 - 144.0 / 5.0 * s5) * u ** 6
-          + (-3552.0 / 5.0 + 1584.0 / 5.0 * s5) * u ** 4 * w
-          + (9744.0 / 5.0 - 4352.0 / 5.0 * s5) * u ** 2 * w ** 2)
-    mu = sorted((float(r.real) for r in np.roots([1.0, -S1, S2, -S3])),
-                reverse=True)
-    return (math.sqrt(mu[0]), math.sqrt(mu[1]), math.sqrt(mu[2]))
+    x = SQRT_PHI * r2 / 2.0
+    y = float(r2)
+    gA, gB = float(g1), float(g2)
+    q3 = 16.0 * math.pi ** 3 * x ** 4 * y ** 4 * (4.0 * x * x + y * y) ** 2
+    q2 = 4.0 * math.pi ** 2 * x * x * y ** 4 * (gA + gB) * (4.0 * x * x + y * y) ** 2
+    q1 = -math.pi * (64.0 * gA ** 2 * x ** 8 + 16.0 * gA ** 2 * x ** 4 * y ** 4
+                     + 128.0 * gA * gB * x ** 8 - 16.0 * gA * gB * x ** 4 * y ** 4
+                     - 16.0 * gA * gB * x ** 2 * y ** 6 - gA * gB * y ** 8
+                     + 64.0 * gB ** 2 * x ** 8 + 16.0 * gB ** 2 * x ** 4 * y ** 4)
+    q0 = -(gA + gB) * (16.0 * gA ** 2 * x ** 6 + 4.0 * gA ** 2 * x ** 2 * y ** 4
+                       + 32.0 * gA * gB * x ** 6 - 24.0 * gA * gB * x ** 4 * y * y
+                       - 2.0 * gA * gB * x * x * y ** 4 - gA * gB * y ** 6
+                       + 16.0 * gB ** 2 * x ** 6 + 4.0 * gB ** 2 * x ** 2 * y ** 4)
+    mu = np.roots([q3, q2, q1, q0])
+    sig = sorted((abs(complex(m).real) for m in mu
+                  if abs(complex(m).imag) < 1e-9 * max(1.0, abs(complex(m)))),
+                 reverse=True)
+    return (sig[0], sig[1], sig[2])
 
 
 def phi_modes_run(g4, r2: float, dt: float, t_end: float, pert: float) -> dict:
     """Динамический тест (прил. Г, предсказание (i)): интегрирование Кирхгофа
-    от φ-геометрии с малым возмущением; ряды R₁(t), R₂(t), ρ(t)."""
-    r1 = PHI_G * r2
+    от равновесной геометрии ρ* = √φ ((R₁/R₂)² = φ) с малым возмущением;
+    ряды R₁(t), R₂(t), ρ(t)."""
+    r1 = SQRT_PHI * r2
     base = np.array([[-r1 / 2.0, 0.0], [r1 / 2.0, 0.0],
                      [-r1 / 2.0, r2], [r1 / 2.0, r2]])
     state = base + pert * np.array([[1.0, -0.6], [-0.7, 0.5],
@@ -1805,14 +1817,16 @@ def phi_dom_freq(x: list) -> float:
 
 
 def phi_d7_chain() -> dict:
-    """Цепочка (D.7')–(D.8') при Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081, Δ=1:
-    σ-спектр (D.5'), сдвиговая SGS-диссузия γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴),
-    время жизни τ_φ = 1/γ_SGS и калибровка границы устойчивости
+    """Цепочка (D.7')–(D.8') при Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081, Δ=1 на
+    равновесной геометрии ρ* = √φ: σ-спектр (D.5″) с κ̃ = (3.127413,
+    1.251378, 1.142723), сдвиговая SGS-диссипация γ_SGS =
+    C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴), время жизни τ_φ = 1/γ_SGS ≈ 366 ед. вр. ≈
+    152.4 Δt_turnover и калибровка границы устойчивости
     λ(C_s) = σ₁ − γ·C_s² с C_s,crit ≈ 0.080."""
     g1, g2, r2 = 1.0, PHI_G, 1.0
     cs, dl = 0.081, 1.0
-    # прямоугольник: (±φ/2, 0), (±φ/2, 1)
-    r1 = PHI_G * r2
+    # прямоугольник: (±√φ/2, 0), (±√φ/2, 1) — (R₁/R₂)² = φ
+    r1 = SQRT_PHI * r2
     pos = [(-r1 / 2.0, 0.0), (r1 / 2.0, 0.0), (-r1 / 2.0, r2), (r1 / 2.0, r2)]
     gg = [g1, g1, g2, g2]
     ekin = 0.0
@@ -1831,16 +1845,16 @@ def phi_d7_chain() -> dict:
     lambda_cs0 = sig1 - gamma_cal * cs ** 2       # λ(C_s⁽⁰⁾) = −0.009
     cs_crit = math.sqrt(sig1 / gamma_cal)
     return {"E_kin": ekin, "sigma": (sig1, sig2, sig3),
-            "sigma_claim": (0.4157, 0.2662, 0.1688),
+            "sigma_claim": (0.4977, 0.1992, 0.1819),
             "gamma_sgs": gamma_sgs, "gamma_claim": 0.0027,
             "tau_phi": tau_phi, "tau_claim": 366.0,
             "gamma_cal": gamma_cal, "lambda_cs0": lambda_cs0,
             "lambda_claim": -0.009, "cs_crit": cs_crit,
             "cs_crit_claim": 0.080,
             "tau_dev": abs(tau_phi / 366.0 - 1.0),
-            "sigma_dev": max(abs(sig1 / 0.4157 - 1.0),
-                             abs(sig2 / 0.2662 - 1.0),
-                             abs(sig3 / 0.1688 - 1.0))}
+            "sigma_dev": max(abs(sig1 / 0.4977 - 1.0),
+                             abs(sig2 / 0.1992 - 1.0),
+                             abs(sig3 / 0.1819 - 1.0))}
 
 
 def phi_ow_slice(up: np.ndarray, vp: np.ndarray) -> dict:
@@ -1952,7 +1966,7 @@ def phi_dns_synthetic() -> dict:
     xc = (np.arange(n) + 0.5) * h
     x, y = np.meshgrid(xc, xc, indexing="ij")
     r2 = 1.484
-    r1 = PHI_G * r2
+    r1 = SQRT_PHI * r2
     rc = 0.35
     # центр конфигурации в середине домена — без заворота через границу
     ox = oy = math.pi
@@ -1978,10 +1992,10 @@ def phi_dns_synthetic() -> dict:
     vp = -sd(psi, 0)
     res = phi_ow_slice(up, vp)
     rhos = phi_quadruples(res["vortices"])
-    rho_hat = min(rhos, key=lambda r: abs(r - PHI_G)) if rhos else float("nan")
+    rho_hat = min(rhos, key=lambda r: abs(r - SQRT_PHI)) if rhos else float("nan")
     return {"n_vortices": len(res["vortices"]), "n_quads": len(rhos),
             "rho_hat": float(rho_hat),
-            "rel_dev": abs(rho_hat / PHI_G - 1.0)
+            "rel_dev": abs(rho_hat / SQRT_PHI - 1.0)
             if math.isfinite(rho_hat) else float("nan"),
             "omega": om.tolist(),
             "vortices": [{"x": v["x"], "y": v["y"], "G": v["G"]}
@@ -2092,7 +2106,7 @@ def lab17_phiaudit(ui: UI, cfg: XCfg) -> dict:
     cs_tab = []
     cs0_max = 0.0
     for (g, eps_claim, sub) in PHI_TABLE2:
-        vort = phi_rect_vortices(0.5, g, y0=-0.5 / PHI_G)
+        vort = phi_rect_vortices(0.5, g, y0=-0.5 / SQRT_PHI)
         row = {"G": g, "subset": sub, "eps_claim": eps_claim, "cs": {}}
         for nn in grids:
             u_f, v_f = phi_rankin_field(vort, nn, box)
@@ -2109,7 +2123,7 @@ def lab17_phiaudit(ui: UI, cfg: XCfg) -> dict:
     neg_detail = []
     for g in asym:
         for tt in t_scan:
-            vort = phi_rect_vortices(tt, g, y0=-tt / PHI_G)
+            vort = phi_rect_vortices(tt, g, y0=-tt / SQRT_PHI)
             u_f, v_f = phi_rankin_field(vort, 64, box)
             num, den = phi_bardina_field(u_f, v_f, delta, box)
             neg_detail.append({"G": g, "t": tt, "num": num, "den": den})
@@ -2148,12 +2162,12 @@ def lab17_phiaudit(ui: UI, cfg: XCfg) -> dict:
     rho_series = np.array(rec["R1"]) / np.array(rec["R2"])
     nu_hat_r2 = phi_dom_freq(rec["R2"]) / dt_rec
     nu_hat_rho = phi_dom_freq(rho_series) / dt_rec
-    f_claim = 119.0 / 24.0                # бин k=119, n=6000, Δt_rec = 0.004
+    f_claim = 154.0 / 24.0                # бин k=154, n=6000, Δt_rec = 0.004
     modes_dev = abs(nu_hat_r2 / f_claim - 1.0) if math.isfinite(nu_hat_r2) \
         else float("nan")
     v11 = V.judge("L17", t["l17_modes"], modes_dev, thr_key="thr_phi_modes")
     rho_max = float(np.max(rho_series))
-    barrier_gap = PHI_G - rho_max
+    barrier_gap = SQRT_PHI - rho_max
     v11b = V.judge("L17", t["l17_barrier"], barrier_gap, kind="min_gt",
                    thr_key="thr_phi_barrier")
 
@@ -2209,12 +2223,12 @@ def lab17_phiaudit(ui: UI, cfg: XCfg) -> dict:
             (t["l17_jl"], f"{jl_max:.2e}" if os.path.isfile(jl_path) else "—",
              v15)):
         ui.say(f"    {name:<62} {disp:>8}  {vc[v](v)}")
-    ui.say(ui.dim(f"    точные тождества (7): max остаток {alg_max:.2e}; "
+    ui.say(ui.dim(f"    точные тождества (9): max остаток {alg_max:.2e}; "
                   f"скруглённые константы (3): max откл. {alg_val:.2e} "
                   f"(погрешность округления монографии)"))
-    ui.say(ui.dim(f"    дыхание: f = {nu_hat_r2:.4f} = 119/24 (бин k=119, n=6000, "
+    ui.say(ui.dim(f"    дыхание: f = {nu_hat_r2:.4f} = 154/24 (бин k=154, n=6000, "
                   f"Δt_rec=0.004); гармоника 2f = {2.0 * nu_hat_r2:.3f}; "
-                  f"ρ_max = {rho_max:.6f} < φ = {PHI_G:.6f} — золотой барьер "
+                  f"ρ_max = {rho_max:.6f} < √φ = {SQRT_PHI:.6f} — золотой барьер "
                   f"(зазор {barrier_gap:.2e})"))
     ui.say(ui.dim(f"    (D.7')–(D.8'): σ = ({d7['sigma'][0]:.4f}, "
                   f"{d7['sigma'][1]:.4f}, {d7['sigma'][2]:.4f}); "
@@ -2251,7 +2265,7 @@ def lab17_phiaudit(ui: UI, cfg: XCfg) -> dict:
                        "random": {"num": num_r, "den": den_r,
                                   "cs2": cs2_rand}},
         "modes": {"nu_hat_R2": nu_hat_r2, "nu_hat_rho": nu_hat_rho,
-                  "f_claim": 119.0 / 24.0, "rel_dev": modes_dev,
+                  "f_claim": 154.0 / 24.0, "f_claim_rho_bin": 158.0 / 24.0, "rel_dev": modes_dev,
                   "rho_max": rho_max, "barrier_gap": barrier_gap,
                   "R2_series": rec["R2"], "R1_series": rec["R1"],
                   "dt_rec": dt_rec},
@@ -2474,7 +2488,7 @@ FIG_X = {
         "x6_zd_sym": "a·a·b·b: вырождено (g ≡ 0)",
         "x6_zd_ann": "Γ_BΓ_C − Γ_AΓ_D = ±1 (Кассини), F²ₖ₊₁ доминирует",
         "x6_dns": "DNS-мост приложения Д: синтетика и срез TG 96³",
-        "x6_dns_syn": "синтетика (2+/2−, гауссовы вихри): ρ̂ = {rho:.4f} против φ = 1.6180",
+        "x6_dns_syn": "синтетика (2+/2−, гауссовы вихри): ρ̂ = {rho:.4f} против √φ = 1.2720 (ρ² = φ)",
         "x6_dns_tg": "обнаруженные вихри: чёрные+/синие−; TG 96³: шахматная решётка, центры пар совпадают → ρ вырождается (R₂/R₁ ≈ 0)",
         "foot": "NSB EXTRA · nsb_extra_research.py · 600 dpi",
     },
@@ -2518,7 +2532,7 @@ FIG_X = {
         "x6_zd_sym": "a·a·b·b: degenerate (g ≡ 0)",
         "x6_zd_ann": "Γ_BΓ_C − Γ_AΓ_D = ±1 (Cassini), F²ₖ₊₁ dominates",
         "x6_dns": "app.-Д DNS bridge: synthetic and TG 96³ slice",
-        "x6_dns_syn": "synthetic (2+/2−, Gaussian vortices): ρ̂ = {rho:.4f} vs φ = 1.6180",
+        "x6_dns_syn": "synthetic (2+/2−, Gaussian vortices): ρ̂ = {rho:.4f} vs √φ = 1.2720 (ρ² = φ)",
         "x6_dns_tg": "detected vortices: black+/blue−; TG 96³: checkerboard lattice, pair centers coincide → ρ degenerates (R₂/R₁ ≈ 0)",
         "foot": "NSB EXTRA · nsb_extra_research.py · 600 dpi",
     },
@@ -3086,11 +3100,12 @@ def lab15_report(ui: UI, cfg: XCfg) -> str:
            "(D.7')–(D.8') and the app.-Д DNS protocol.")
         ap("")
         ap("**Точные результаты:**" if ru else "**Exact results:**")
-        ap(f"- φ-алгебра (прил. Z.1): максимум остатка из 10 тождеств "
+        ap(f"- φ-алгебра (прил. Z.1): максимум остатка из 12 тождеств "
+           f"(9 точных + 3 скруглённые константы) "
            f"{max(c['residual'] for c in l17['algebra']):.1e} — машинная "
            f"точность"
            if ru else
-           f"- φ-algebra (app. Z.1): max residual over 10 identities "
+           f"- φ-algebra (app. Z.1): max residual over 12 identities (9 exact + 3 rounded) "
            f"{max(c['residual'] for c in l17['algebra']):.1e} — machine "
            f"precision")
         ap(f"- спектр Фибоначчи (табл. X.6): max |μ−φ| = "
@@ -3161,34 +3176,36 @@ def lab15_report(ui: UI, cfg: XCfg) -> str:
            "жизни (исправленные формулы (D.5')–(D.8')):**" if ru else
            "**Dynamic block of app. Г — exact spectrum, breathing and lifetimes "
            "(the corrected formulas (D.5')–(D.8')):**")
-        ap(f"- спектр (D.5'): вне двух нулевых трансляционных мод три пары "
-           f"вещественных собственных значений ±σ_m; числа под корнем "
-           f"μ_m = σ_m² — корни точного кубического уравнения; для "
+        ap(f"- спектр (D.5′)–(D.5″) на равновесной геометрии ρ*² = φ: вне двух "
+           f"нулевых трансляционных мод три пары вещественных собственных "
+           f"значений ±σ_m — модули корней точного секторного куба; для "
            f"фибоначчиева отношения Γ₂ = φ·Γ₁ — универсальные константы "
-           f"κ = √μ̃ = (2.612000, 1.672579, 1.060580); для 89·89·144·144: "
-           f"σ = (36.997638, 23.691120, "
-           f"15.022450) — совпадение с линеаризацией Кирхгофа в 12 знаков"
+           f"κ̃ = (3.127413, 1.251378, 1.142723) (Σκ̃ = −2φ, Πκ̃ = 2√5); "
+           f"для 89·89·144·144: σ = (44.298186, 17.724871, 16.185822) — "
+           f"совпадение с линеаризацией Кирхгофа в 12 знаков"
            if ru else
-           f"- spectrum (D.5'): besides the two zero translational modes, "
-           f"three real pairs ±σ_m; the radicands μ_m = σ_m² are the roots of "
-           f"the exact cubic; for the Fibonacci ratio Γ₂ = φ·Γ₁ the "
-           f"coefficients collapse to the universal constants κ = √μ̃ = "
-           f"(2.612000, 1.672579, 1.060580); for 89·89·144·144: σ = "
-           f"(36.997638, 23.691120, 15.022450) — 12-digit agreement with the "
-           f"Kirchhoff linearization")
+           f"- spectrum (D.5′)–(D.5″) on the equilibrium geometry (R₁/R₂)² = φ: "
+           f"besides the two zero translational modes, three real pairs ±σ_m — "
+           f"the moduli of the roots of the exact sector cubic; for the "
+           f"Fibonacci ratio Γ₂ = φ·Γ₁ the universal constants "
+           f"κ̃ = (3.127413, 1.251378, 1.142723) (Σκ̃ = −2φ, Πκ̃ = 2√5); "
+           f"for 89·89·144·144: σ = (44.298186, 17.724871, 16.185822) — "
+           f"12-digit agreement with the Kirchhoff linearization")
         ap(f"- дыхание ф-аттрактора (предсказание (i)): доминирующая частота "
-           f"f = {md['nu_hat_R2']:.4f} = 119/24 (бин k=119, n=6000, "
+           f"f = {md['nu_hat_R2']:.4f} = 154/24 (бин k=154, n=6000, "
            f"Δt_rec = 0.004) с гармоникой 2f = {2.0 * md['nu_hat_R2']:.3f}; "
-           f"золотой барьер ρ_max = {md['rho_max']:.6f} < φ = 1.618034 "
-           f"(зазор {md['barrier_gap']:.2e}) — отношение R₁/R₂ никогда не "
-           f"превышает φ, поворотные точки цикла стягиваются к φ"
+           f"золотой барьер ρ_max = {md['rho_max']:.6f} < √φ = 1.272020 "
+           f"(зазор {md['barrier_gap']:.2e}) — линейное отношение R₁/R₂ никогда "
+           f"не превышает корень числа аттрактора √φ, а золотое число φ "
+           f"ограничивает КВАДРАТ отношения (R₁/R₂)² < φ"
            if ru else
            f"- breathing of the φ-attractor (prediction (i)): the dominant "
-           f"frequency f = {md['nu_hat_R2']:.4f} = 119/24 (bin k=119, n=6000, "
+           f"frequency f = {md['nu_hat_R2']:.4f} = 154/24 (bin k=154, n=6000, "
            f"Δt_rec = 0.004) with the harmonic 2f = {2.0 * md['nu_hat_R2']:.3f}; "
-           f"the golden barrier ρ_max = {md['rho_max']:.6f} < φ = 1.618034 "
-           f"(gap {md['barrier_gap']:.2e}) — the ratio R₁/R₂ never exceeds φ, "
-           f"and the turning points of the cycle cluster at φ")
+           f"the golden barrier ρ_max = {md['rho_max']:.6f} < √φ = 1.272020 "
+           f"(gap {md['barrier_gap']:.2e}) — the linear ratio R₁/R₂ never "
+           f"exceeds the root √φ of the attractor number; the golden number φ "
+           f"bounds the SQUARED ratio (R₁/R₂)² < φ")
         ap(f"- цепочка (D.7')–(D.8'): σ₁ = {d7['sigma'][0]:.4f} "
            f"(при Γ₁=1, Γ₂=φ, R₂=1); сдвиговая SGS-диффузия "
            f"γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴) = {d7['gamma_sgs']:.4e}; "
@@ -3205,7 +3222,7 @@ def lab15_report(ui: UI, cfg: XCfg) -> str:
            f"calibration: λ(C_s⁽⁰⁾) = {d7['lambda_cs0']:.4f} < 0, "
            f"C_s,crit = √(σ₁/γ) = {d7['cs_crit']:.4f} ≈ 0.080 = C_s⁽⁰⁾")
         ap(f"- DNS-мост приложения Д: механика валидирована на синтетическом "
-           f"φ-поле (ρ̂ = {syn['rho_hat']:.4f} против φ, откл. "
+           f"φ-поле (ρ̂ = {syn['rho_hat']:.4f} против √φ = 1.272020, откл. "
            f"{syn['rel_dev']:.4f}); на срезах 96³ TG (t = 6) квадруплеты "
            f"2+/2− обнаружены в {tgt['slices_ok']}/{tgt['slices_total']} "
            f"срезах, но метрика ρ = R₁/R₂ вырождается на шахматной решётке "
@@ -3214,7 +3231,7 @@ def lab15_report(ui: UI, cfg: XCfg) -> str:
            f"каскадом"
            if ru else
            f"- the app.-Д DNS bridge: the machinery is validated on a "
-           f"synthetic φ-field (ρ̂ = {syn['rho_hat']:.4f} vs φ, dev. "
+           f"synthetic φ-field (ρ̂ = {syn['rho_hat']:.4f} vs √φ = 1.272020, dev. "
            f"{syn['rel_dev']:.4f}); on the 96³ TG slices (t = 6) 2+/2− "
            f"quadruples are found in {tgt['slices_ok']}/{tgt['slices_total']} "
            f"slices, but the ρ = R₁/R₂ metric degenerates on the TG "

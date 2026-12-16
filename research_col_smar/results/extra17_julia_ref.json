@@ -26,7 +26,7 @@
     1
   ],
   "zd_identity_mismatch": 1.1802878748464264e-16,
-  "zd_sym_family_residual": 1.282386484695645e-16,
+  "zd_sym_family_residual": 0.0,
   "cs_pair_cs2": 3.7931886467994374e-05,
   "zd_scan_case": {
     "G": [

@@ -401,9 +401,12 @@ program is stress-tested by a second, laboratory-style execution layer:
 
 The aggregate scoreboard of the thirteen laboratories is
 **69 WIN · 8 DRAW · 0 LOSS** — the L17 laboratory verifies the corrected
-φ-monograph end to end: the exact spectrum (12 digits), the breathing
-frequency f = 119/24, the golden barrier ρ ≤ φ and the lifetime chain
-τ_φ ≈ 366 turnovers. Reproduce everything with:
+φ-monograph end to end: the exact sector spectrum (D.5″, 12 digits), the
+breathing frequency f = 154/24, the golden barrier ρ ≤ √φ (the golden
+number bounds the SQUARED ratio, (R₁/R₂)² ≤ φ) and the lifetime chain
+τ_φ ≈ 366 time units ≈ 152.4 turnovers. Both engines — Python and Julia
+masters — reproduce the full dual report (φ and √φ) with the 42/42
+backscatter restored on the consistent geometry. Reproduce everything with:
 
 ```bash
 python3 tools/nsb_lab.py --run all                 # L1–L10 (~10 min)

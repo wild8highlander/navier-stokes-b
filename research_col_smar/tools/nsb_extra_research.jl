@@ -201,6 +201,9 @@ end
 # L17: φ-аудит — детерминированное ядро (без RNG и FFT)
 # =============================================================================
 const PHI = (1.0 + sqrt(5.0)) / 2.0
+# √φ ≈ 1.272020 — the linear aspect ratio of the equilibrium: the zero-drift
+# condition selects the SQUARED ratio (R₁/R₂)² = φ (the diagonal is φ·R₂).
+const SQRT_PHI = sqrt(PHI)
 const DELTA2J = 0.05
 const PHI_TABLE2 = ((89, 144, 144, 233), (55, 89, 89, 144), (89, 89, 144, 144),
                     (34, 55, 55, 89), (21, 34, 34, 55), (13, 21, 21, 34),
@@ -380,7 +383,7 @@ function phi17_main()
     worst_f = 0.0
     for g4 in ((89.0, 89.0, 144.0, 144.0), (34.0, 34.0, 55.0, 55.0))
         for t in tgrid
-            r1 = 2.0 * t; r2 = r1 / PHI
+            r1 = 2.0 * t; r2 = r1 / SQRT_PHI   # (R₁/R₂)² = φ
             vA, vB = phi_vels_jl(r1, r2, g4)
             s = vB[2] / vB[1]
             fb = vB[2] - s * vB[1]
