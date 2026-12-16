@@ -145,7 +145,7 @@ same physics*. It is filed, not hidden — that is the module's convention.
 
 ### 3.6 The φ-monograph audit numbers (L17) — how to present them to the author
 
-The companion audit (`research_col_smar/reports/PHI_MONOGRAPH_AUDIT.md`)
+The companion audit (`research_col_smar/reports/PHI_MONOGRAPH_VERIFICATION.md`)
 checked the advisor's monograph independently. The numbers fall into three
 groups with different rhetorical weight:
 

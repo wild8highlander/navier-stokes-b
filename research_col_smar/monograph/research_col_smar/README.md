@@ -26,6 +26,8 @@ doubled-resolution reproduction program.
 |---|---|---|
 | `MONOGRAPH_RU.docx` | Russian | the full monograph with chapter 15 "Reproduction at doubled resolution: 48³ → 96³, 112³ and the 112×112 matrices" (§15.1–15.5, figures 11–14) |
 | `MONOGRAPH_EN.docx` | English | the identical English edition |
+| `PHI_MONOGRAPH_RU.docx` | Russian | the corrected edition of the companion φ-attractor monograph "Two-layer φ-attractors in the point-vortex model" — the exact spectrum (D.5′)–(D.5″) with the universal constants κ, the breathing cycle f = 119/24 with the golden barrier ρ ≤ φ, the lifetime chain (D.7′)–(D.8′) with τ_φ ≈ 366, the parity lemma in §3.4, the extended appendix Z (15 validation rows) |
+| `PHI_MONOGRAPH_RU.pdf` | Russian | the typeset PDF of the same corrected edition |
 
 The typeset PDF editions and the deployment targets are documented in the
 [parent README](../README.md); the PDFs of the same editions live at the
@@ -38,10 +40,13 @@ monograph level.
 | chapter 15 — the doubled-resolution reproduction (§15.1–15.5) | the NSB-96 labs L1–L8 | 96³ headline test: **WIN 8 / DRAW 1 / LOSS 0** (Ω_max 1.299654, I_BKM 17.878641); b-protocol at 96³: `I_BKM(B)/I_BKM(A) − 1 = 2.4×10⁻³`; b-family: `k_max·η_b` doubled, collapse band 10.9–11.1 %; 112×112 matrix checks WIN 8/8; 112³ DNS energy balance `9.9×10⁻⁵` |
 | updated abstract, introduction, chapter 12, conclusion, code map | the NSB-96 narrative | the honest re-attribution of the spatial vs temporal error (L16) |
 
-The KdV chapter's §16.29 and the φ-audit corrections (I1–I4) are
-documented separately — see
+The KdV chapter's §16.29 and the corrected φ-monograph formulas (I1–I4)
+are documented separately — see
 [`papers/kdv/`](../../../papers/kdv/README.md) and
-[`reports/PHI_FORMULA_FIXES.md`].
+[`reports/PHI_FORMULA_FIXES.md`]; the verification scoreboard of the
+corrected edition is
+[`reports/PHI_MONOGRAPH_VERIFICATION.md`](../../reports/PHI_MONOGRAPH_VERIFICATION.md)
+(WIN 15 · DRAW 1 · LOSS 0).
 
 ## Related layers
 

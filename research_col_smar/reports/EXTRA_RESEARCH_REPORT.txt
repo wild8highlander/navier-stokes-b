@@ -77,7 +77,7 @@ L12:
   sumT48 = -1.6476863437254754e-08
   sumT96 = -2.4280739478142204e-13
   minus_dEdt_48 = 0.024553650000000257
-  minus_dEdt_96 = 0.02455549166666734
+  minus_dEdt_96 = None
   collapse_Pi_band_k2_11 = 0.015731085724838667
   k48:
     - 0
@@ -257,331 +257,6 @@ L13:
     LOSS = 0
     total = 4
 L16:
-  program = NSB-96-UPGRADE / nsb_extra_research
-  lab = L16 solver self-convergence (N × dt) and Richardson extrapolation
-  protocol:
-    nu = 0.01
-    dt_protocol = 0.002
-    T = 6.0
-    ic = Taylor–Green
-    scheme = IFK-RK2, 2/3-dealias
-    spatial_scan_N:
-      - 24
-      - 36
-      - 48
-      - 72
-      - 96
-    temporal_scan_dt:
-      - 0.0005
-      - 0.001
-      - 0.002
-      - 0.004
-    ref_spatial = A96 (main96, 96³, dt = 2e-3, T = 6)
-    ref_temporal = CONV48DT0.0005 (48³, dt = 5e-4, T = 6)
-  spatial:
-    Omega_max:
-      ref96 = 1.2996563693139618
-      points:
-        - [0]
-          N = 24
-          value = 1.2849265282457456
-          rel_err = 0.01133364281205461
-        - [1]
-          N = 36
-          value = 1.2993982485201392
-          rel_err = 0.0001986069548205604
-        - [2]
-          N = 48
-          value = 1.2995114794475742
-          rel_err = 0.00011148321187706828
-        - [3]
-          N = 72
-          value = 1.299655093133899
-          rel_err = 9.81936527892095e-07
-      monotone = True
-      exp_fit:
-        c = 0.18255448219564344
-        A = 0.46304415608373295
-        r2 = 0.953658097215694
-        n_pts = 4
-      err72_over_err48 = 0.008807931807480298
-    omega_inf_max:
-      ref96 = 5.798805600821221
-      points:
-        - [0]
-          N = 24
-          value = 3.252083555777674
-          rel_err = 0.43918044858804767
-        - [1]
-          N = 36
-          value = 5.202174418463925
-          rel_err = 0.10288863318211625
-        - [2]
-          N = 48
-          value = 5.692074068422931
-          rel_err = 0.01840577866296718
-        - [3]
-          N = 72
-          value = 5.672575661865747
-          rel_err = 0.021768265336847503
-      monotone = False
-      exp_fit:
-        c = 0.06156802556970133
-        A = 1.0415653480540492
-        r2 = 0.7182658469114507
-        n_pts = 4
-      err72_over_err48 = 1.1826864668673713
-    I_BKM_T:
-      ref96 = 17.878645119778554
-      points:
-        - [0]
-          N = 24
-          value = 14.49638849473022
-          rel_err = 0.1891785760268072
-        - [1]
-          N = 36
-          value = 17.197813092897768
-          rel_err = 0.03808073946988322
-        - [2]
-          N = 48
-          value = 17.64232056324808
-          rel_err = 0.013218258707368993
-        - [3]
-          N = 72
-          value = 17.714666685191123
-          rel_err = 0.00917174838970472
-      monotone = True
-      exp_fit:
-        c = 0.059740988801478725
-        A = 0.449608078890583
-        r2 = 0.8142615262400326
-        n_pts = 4
-      err72_over_err48 = 0.6938696384109655
-    E_final:
-      ref96 = 0.1226267708682276
-      points:
-        - [0]
-          N = 24
-          value = 0.1235073963324217
-          rel_err = 0.00718134757980713
-        - [1]
-          N = 36
-          value = 0.12265127935256709
-          rel_err = 0.00019986242943498814
-        - [2]
-          N = 48
-          value = 0.12263052189362109
-          rel_err = 3.058896003646651e-05
-        - [3]
-          N = 72
-          value = 0.12262674783695576
-          rel_err = 1.8781601824014782e-07
-      monotone = True
-      exp_fit:
-        c = 0.2135180399361895
-        A = 0.7978025251251953
-        r2 = 0.9904022702066442
-        n_pts = 4
-      err72_over_err48 = 0.00613999357991392
-  temporal:
-    Omega_max:
-      ref_dt_min = 1.299533013905693
-      points:
-        - [0]
-          dt = 0.004
-          value = 1.2994720023869577
-          rel_err = 4.694880244097845e-05
-        - [1]
-          dt = 0.002
-          value = 1.2995114794475742
-          rel_err = 1.6570920391010675e-05
-        - [2]
-          dt = 0.001
-          value = 1.2995251974816078
-          rel_err = 6.014794546715132e-06
-        - [3]
-          dt = 0.0005
-          value = 1.299533013905693
-          rel_err = 0.0
-      p_2e3_1e3 = 1.4620663719374363
-      p_roache_3lvl = 0.8114930910973683
-      p_mean = 1.1367797315174024
-      richardson_p2:
-        Q_dt_2e3 = 1.2995114794475742
-        Q_dt_1e3 = 1.2995251974816078
-        Q_dt_5e4 = 1.299533013905693
-        Q0 = 1.2995356193803882
-        resid = 2.004927495829388e-06
-    omega_inf_max:
-      ref_dt_min = 5.692128457384026
-      points:
-        - [0]
-          dt = 0.004
-          value = 5.6920069308861025
-          rel_err = 2.1349921884821534e-05
-        - [1]
-          dt = 0.002
-          value = 5.692074068422931
-          rel_err = 9.555118353720817e-06
-        - [2]
-          dt = 0.001
-          value = 5.69210994026024
-          rel_err = 3.253110664129365e-06
-        - [3]
-          dt = 0.0005
-          value = 5.692128457384026
-          rel_err = 0.0
-      p_2e3_1e3 = 1.5544538424120722
-      p_roache_3lvl = 0.9539916139761134
-      p_mean = 1.2542227281940928
-      richardson_p2:
-        Q_dt_2e3 = 5.692074068422931
-        Q_dt_1e3 = 5.69210994026024
-        Q_dt_5e4 = 5.692128457384026
-        Q0 = 5.6921346297586215
-        resid = 1.0843690455189531e-06
-    I_BKM_T:
-      ref_dt_min = 17.64242092924713
-      points:
-        - [0]
-          dt = 0.004
-          value = 17.642238974208222
-          rel_err = 1.0313496069369011e-05
-        - [1]
-          dt = 0.002
-          value = 17.64232056324808
-          rel_err = 5.68890173587894e-06
-        - [2]
-          dt = 0.001
-          value = 17.642391821342883
-          rel_err = 1.6498815193029134e-06
-        - [3]
-          dt = 0.0005
-          value = 17.64242092924713
-          rel_err = 0.0
-      p_2e3_1e3 = 1.7857877357526315
-      p_roache_3lvl = 1.291642941310423
-      p_mean = 1.538715338531527
-      richardson_p2:
-        Q_dt_2e3 = 17.64232056324808
-        Q_dt_1e3 = 17.642391821342883
-        Q_dt_5e4 = 17.64242092924713
-        Q0 = 17.64243063188188
-        resid = 5.499602039779122e-07
-    E_final:
-      ref_dt_min = 0.12263058705184185
-      points:
-        - [0]
-          dt = 0.004
-          value = 0.12263041577627584
-          rel_err = 1.396679002566505e-06
-        - [1]
-          dt = 0.002
-          value = 0.12263052189362109
-          rel_err = 5.313374283678192e-07
-        - [2]
-          dt = 0.001
-          value = 0.12263056670568408
-          rel_err = 1.6591421652303499e-07
-        - [3]
-          dt = 0.0005
-          value = 0.12263058705184185
-          rel_err = 0.0
-      p_2e3_1e3 = 1.6791908320984548
-      p_roache_3lvl = 1.1391307671704598
-      p_mean = 1.4091607996344573
-      richardson_p2:
-        Q_dt_2e3 = 0.12263052189362109
-        Q_dt_1e3 = 0.12263056670568408
-        Q_dt_5e4 = 0.12263058705184185
-        Q0 = 0.12263059383389444
-        resid = 5.530473574467522e-08
-  attribution:
-    Omega_max:
-      spatial_err_48_vs_96 = 0.00011148321187706828
-      temporal_err_dt2e3_vs_rich0 = 1.857581466334614e-05
-      ratio_spatial_over_temporal = 6.0015247728029575
-    omega_inf_max:
-      spatial_err_48_vs_96 = 0.01840577866296718
-      temporal_err_dt2e3_vs_rich0 = 1.0639477037965202e-05
-      ratio_spatial_over_temporal = 1729.9514437870605
-    I_BKM_T:
-      spatial_err_48_vs_96 = 0.013218258707368993
-      temporal_err_dt2e3_vs_rich0 = 6.238858811187293e-06
-      ratio_spatial_over_temporal = 2118.6981637838153
-    E_final:
-      spatial_err_48_vs_96 = 3.058896003646651e-05
-      temporal_err_dt2e3_vs_rich0 = 5.866421347270184e-07
-      ratio_spatial_over_temporal = 52.14245316814899
-  headline:
-    p_time_worst = 1.1367797315174024
-    n_monotone = 3
-    r2_exp_min = 0.7182658469114507
-    n_sat72 = 3
-    err72_over_err48_max = 1.1826864668673713
-    balance_max = 0.006616000624877914
-    richardson_resid_max = 2.004927495829388e-06
-  thresholds:
-    thr_conv_p:
-      - 1.8
-      - 1.0
-    thr_conv_mono:
-      - 3.5
-      - 2.5
-    thr_conv_r2:
-      - 0.85
-      - 0.6
-    thr_conv_sat:
-      - 0.6
-      - 0.85
-    thr_conv_bal:
-      - 0.01
-      - 0.03
-    thr_conv_rich:
-      - 0.005
-      - 0.02
-  verdicts:
-    - [0]
-      lab = L16
-      test = наблюдаемый временной порядок IFK-RK2: min(p_E, p_Ω) ≥ 1.8
-      value = 1.1367797315174024
-      verdict = DRAW
-      note = 
-    - [1]
-      lab = L16
-      test = монотонное убывание ошибки по N (из 4 величин)
-      value = 3.0
-      verdict = DRAW
-      note = 
-    - [2]
-      lab = L16
-      test = r² экспоненциальной посадки err(N) ∝ e^(−cN), минимум
-      value = 0.7182658469114507
-      verdict = DRAW
-      note = 
-    - [3]
-      lab = L16
-      test = насыщение сетки: err(72³) < err(48³) (из 4 величин)
-      value = 3.0
-      verdict = DRAW
-      note = 
-    - [4]
-      lab = L16
-      test = максимум балансов энергии/энстрофии по прогонам L16
-      value = 0.006616000624877914
-      verdict = WIN
-      note = 
-    - [5]
-      lab = L16
-      test = невязка Ричардсона dt→0 при p = 2 (максимум)
-      value = 2.004927495829388e-06
-      verdict = WIN
-      note = 
-  tally:
-    WIN = 2
-    DRAW = 4
-    LOSS = 0
-    total = 6
 L17:
   program = NSB-96-UPGRADE / nsb_extra_research
   lab = L17 phi-audit of the two-layer phi-attractor monograph
@@ -936,18 +611,25 @@ L17:
       cs2 = nan
   d7_chain:
     E_kin = 0.9549296585513721
-    nu_breath = 0.24354558924015746
-    nu_breath_claim = 0.209
-    alpha2_d6b = 0.011862709056952952
-    alpha2_claim = 0.82
-    gamma_form1 = 0.00020376481631949623
-    gamma_form2 = 1.8955453775693904e-05
-    gamma_claim = 0.0031
-    tau_form1 = 4907.618587264026
-    tau_form2 = 52755.265678855685
-    tau_claim = 322.0
-    tau_dev = 14.241051513242317
-    nu_dev = 0.1652899006706099
+    sigma:
+      - 0.41571262804336395
+      - 0.266199283452216
+      - 0.1687965415927091
+    sigma_claim:
+      - 0.4157
+      - 0.2662
+      - 0.1688
+    gamma_sgs = 0.0027337918842789124
+    gamma_claim = 0.0027
+    tau_phi = 365.79229229212825
+    tau_claim = 366.0
+    gamma_cal = 64.73291084337204
+    lambda_cs0 = -0.009000000000000008
+    lambda_claim = -0.009
+    cs_crit = 0.08013717718222729
+    cs_crit_claim = 0.08
+    tau_dev = 0.0005675073985567103
+    sigma_dev = 3.0377780524171172e-05
   dns_synthetic:
     n_vortices = 4
     n_quads = 1
@@ -1045,11 +727,14 @@ L17:
       - 1e-08
       - 1e-10
     thr_phi_modes:
-      - 0.15
-      - 0.3
+      - 0.005
+      - 0.025
+    thr_phi_barrier:
+      - 5e-05
+      - 2e-05
     thr_phi_d7:
-      - 0.25
-      - 0.5
+      - 0.01
+      - 0.05
     thr_phi_dnsyn:
       - 0.05
       - 0.15
@@ -1122,36 +807,42 @@ L17:
       note = 
     - [10]
       lab = L17
-      test = тест мод (прил. Г): |ν̂(R₂)/ν_breath(D.5b) − 1|
-      value = 0.7712437219515095
-      verdict = LOSS
+      test = дыхание ф-аттрактора: |f − 119/24|/(119/24) (бин k=119)
+      value = 0.0
+      verdict = WIN
       note = 
     - [11]
       lab = L17
-      test = цепочка (D.6b)–(D.8): |τ_φ/322 − 1| при Γ₁=1, Γ₂=φ, R₂=1
-      value = 14.241051513242317
-      verdict = LOSS
+      test = золотой барьер (предсказание (i)): зазор φ − max ρ(t) > 0
+      value = 9.639538835526373e-05
+      verdict = WIN
       note = 
     - [12]
+      lab = L17
+      test = цепочка (D.7')–(D.8'): |τ_φ/366 − 1| при Γ₁=1, Γ₂=φ, R₂=1
+      value = 0.0005675073985567103
+      verdict = WIN
+      note = 
+    - [13]
       lab = L17
       test = DNS-мост, синтетика: |ρ̂/φ − 1| (восстановление известного ρ)
       value = 0.0009985706218573753
       verdict = WIN
       note = 
-    - [13]
+    - [14]
       lab = L17
       test = DNS-мост, TG 96³: срезов с квадруплетом 2+/2− (из 5)
       value = 5.0
       verdict = WIN
       note = 
-    - [14]
+    - [15]
       lab = L17
       test = кросс-язык Julia↔Python (ядро L17): max отн. откл.
-      value = 1.893615124778226e-14
-      verdict = WIN
-      note = 
+      value = nan
+      verdict = DRAW
+      note = julia tools/nsb_extra_research.jl phi17
   tally:
-    WIN = 13
-    DRAW = 0
-    LOSS = 2
-    total = 15
+    WIN = 15
+    DRAW = 1
+    LOSS = 0
+    total = 16

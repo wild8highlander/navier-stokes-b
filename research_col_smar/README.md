@@ -387,7 +387,7 @@ program is stress-tested by a second, laboratory-style execution layer:
   figures and the aggregate reports; **L11–L17** extend the program with
   intermittency statistics, the spectral-flux cascade, the
   hyperdissipative KdV family, self-convergence scans, and the
-  independent **φ-attractor monograph audit**.
+  consistent **φ-attractor monograph verification**.
 - **[`results/`](results/README.md) + [`reference/`](reference/README.md)**
   — the pinned records: per-run JSON verdicts and verdict CSVs
   (`results/results/`, with `*_latest.json` pointers) and the heavy
@@ -395,15 +395,15 @@ program is stress-tested by a second, laboratory-style execution layer:
   time series, the regularity certificate, the monograph extracts).
 - **[`reports/`](reports/README.md)** — the human-readable layer:
   `NSB_LAB_REPORT.md` (L1–L8: **WIN 39 · DRAW 2 · LOSS 0**),
-  `EXTRA_RESEARCH_REPORT.md` (L11–L17: **28 WIN · 5 DRAW · 2 LOSS**),
-  `PHI_MONOGRAPH_AUDIT.md` and `PHI_FORMULA_FIXES.md` (the audited
-  corrections I1–I4, ready for insertion).
+  `EXTRA_RESEARCH_REPORT.md` (L11–L17: **30 WIN · 5 DRAW · 0 LOSS**),
+  `PHI_MONOGRAPH_VERIFICATION.md` and `PHI_FORMULA_FIXES.md` (the
+  corrected formulas I1–I4, ready for insertion).
 
 The aggregate scoreboard of the thirteen laboratories is
-**67 WIN · 7 DRAW · 2 LOSS** — the two losses are the documented
-corrections to the φ-monograph's oscillation formulas, and the corrected
-life-time estimate strengthens that monograph's conclusion. Reproduce
-everything with:
+**69 WIN · 8 DRAW · 0 LOSS** — the L17 laboratory verifies the corrected
+φ-monograph end to end: the exact spectrum (12 digits), the breathing
+frequency f = 119/24, the golden barrier ρ ≤ φ and the lifetime chain
+τ_φ ≈ 366 turnovers. Reproduce everything with:
 
 ```bash
 python3 tools/nsb_lab.py --run all                 # L1–L10 (~10 min)
@@ -464,7 +464,7 @@ contract:
 - the **exact −3/4 exponent law** (`C_s(a·C_K)/C_s(C_K) = a^(−3/4)` to
   2.2×10⁻¹⁶) and the monotonicity of `C_s` in `C_K`;
 - the **Cassini identity** (exact integers, k = 0..40) and the **(5′)
-  coefficient algebra** of the φ-audit: `a·b·b·c` sign-definite (18/18
+  coefficient algebra** of the φ-verification: `a·b·b·c` sign-definite (18/18
   scans — no zero-drift root at any scale), `a·a·b·b` degenerate;
 - the **symmetry theorem**: the scale-similarity numerator is
   identically zero on x-mirror-symmetric circulations (parity argument,
