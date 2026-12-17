@@ -153,14 +153,14 @@ do the headline claims survive that modulation? №21 anchors every
 modulation parameter in the literature (Kopp & Lean 2011; NOAA M2 =
 12.42 h; Munk & Wunsch 1998; Garratt 1977; Wieringa 1977; Yu 2007; the
 Wang 2002 turnover anchor) and bridges the timescales through the №20
-state's own measured T_LO = 21.83 protocol time units. The base state is
+state's own measured T_LO = 22.12 protocol time units. The base state is
 №20's trajectory bitwise. Verdict: the structural block holds on all
 four profiles (N0 bitwise, N1, N2, N3 24/24, N5, N6, N7a, N7c); FILED on
-all four: N4 — the Route-B share mean sits at 0.028–0.035, below the
-№13-era band's lower edge, diagnosed as state-dependence (the four
-modulations agree to 0.006 while the state's own drift is larger), not
-modulation failure; and on wind only: N7b (the snapshot-level gust
-tracking under-samples the response). Registered continuations: the
+all four: N4 — the Route-B share mean sits ABOVE the band (solar 0.4166 ·
+tidal 0.4166 · wind 0.4338 · water 0.4159 against [0.10, 0.30] — the four
+modulations agree to 0.006 while the state's own drift is larger),
+diagnosed as state-dependence, not modulation failure. N7b passes on
+wind (corr(eps, m) = 0.737); N7c passes on water (exactly one burst). Registered continuations: the
 full-period solar/tidal response (T_day/T_LO = 45, T_M2/T_LO = 23.29 —
 a compute axis) and the R7 stage-3 ν-matched protocol, which gives the
 share band its stationary reference.

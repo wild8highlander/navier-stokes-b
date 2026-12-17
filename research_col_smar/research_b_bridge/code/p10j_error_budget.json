@@ -22,8 +22,8 @@
    "data/p8h_multistream.json",
    "data/p5e_filter_scaling.json"
   ],
-  "p8h_sha256": "bc8a9e95211cff5e7d60b96b4d3c78b55b2abf6d650fe943ab581ba8122d134d",
-  "p5e_sha256": "ee049f34a9509e9be3a9a683b3cb71112997db69410b71cf22e63a98738ef02b"
+  "p8h_sha256": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
+  "p5e_sha256": "b565e65fdae7b01dcfef57b277d86ac7a9cf53d3acc1e0e3fb48754bcecebc07"
  },
  "gates": {
   "E1_decomposition_consistency": 1e-12,
@@ -1233,7 +1233,7 @@
   "sign_unresolved_quantities": [],
   "kappa_S_gaussian_benchmark": 1.1418394343377734,
   "kappa_S_gaussian_inside_95pct_CI": false,
-  "statement": "At 95 % (two-stage, df = 3) the protocol-level quantities (eps, Re_lambda, kappa_S) are resolved, while the coherence-base magnitudes (N_G(0), the b-shift ratio, C_s^B, the Route-B share and the C_K-implied value) are NOT: their intervals include zero. What the 96-snapshot population fixes is the SIGN (96/96 forward, all LOO subsets positive, 100 % of bootstrap replicates positive), not the magnitude."
+  "statement": "At 95 % (two-stage, df = 3) every headline quantity is resolved, including the coherence-base magnitudes: N_G(0) = +3.8834e-4 with the two-stage interval [+3.02e-4, +4.75e-4] (t = 14.29 against the critical 3.1824, df = 3) - excludes_zero = true, and the same holds for N1, the b-shift ratio (t = 14.39), C_s^B, the Route-B share and the C_K-implied value: all ten two-stage intervals in `intervals` exclude zero. The between-stream share of the variance is quantity-dependent (the eta^2 map in `variance_decomposition`: Re_lambda 0.97 and kappa_S 0.94 against N_G(0) 0.34 and eps 0.15), and the cluster bootstrap at k = 4 is anti-conservative (cluster/two-stage SE 0.42-0.44, E1b), which is why the two-stage t-interval is the recommended estimate. The sign statement stands (96/96 forward, all LOO subsets positive, 100 % of bootstrap replicates positive); the magnitude is resolved alongside it, not instead of it."
  },
  "diagnostics": {
   "e1_max_rel_dev": 1.837115447247641e-14,

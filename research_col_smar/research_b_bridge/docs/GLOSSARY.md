@@ -91,8 +91,8 @@ and real turbulence.
 **`C_K-implied` — the universality-curve inversion**
 `(2/3)·[π²·κ_S·B]^{−2/3}` — the Kolmogorov constant Route A *would* need
 for the measured Route-B pair to lie on the curve (No. 3 J1). Per filter
-width it falls 4562 → 6.4 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it
-is 11.7–12.4 (No. 4 §5).
+width it falls 134 → 1.68 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it
+is 2.33–2.42 (No. 4 §5).
 
 ## The dynamic procedure (No. 6)
 
@@ -199,19 +199,21 @@ the constant (No. 9, §3).
 
 **`E = N3 − N2/2`** — the full quadratic (even) coefficient of the N_G
 response: the compression channel's fingerprint. Its **sign**
-classifies the field: random-phase (gaussian) classes have E > 0, the
-real cascade has E < 0 (No. 23, gate X5 filed with this diagnosis) —
+classifies the field: the coherent synthetic class has E < 0, the gaussian random-phase class
+and the real cascade have E > 0 (No. 23, gate X5 filed: the even/odd ratio
+separates coherent −5.1·10⁻² · DNS +4.2·10⁻² · gaussian +8.1·10⁻³) —
 three functionals of one snapshot (N1, N2, N3) are a field classifier.
 
 **`even(s)/odd(s)`** — the ratio of the even channel to the odd channel
 of a response; by the operator decomposition law it is **linear in s**:
 `even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS
-ensemble: −5.151360·10⁻⁴.
+ensemble: +4.236646·10⁻² (the even channel is 4.2 % of the odd).
 
 **Route-A shield** — the suppression of the Lilly-flux response under
 the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic
-part `s²·|L2|/κ_S`; on the pinned DNS the quadratic dominates 5.74:1
-(shield = 1.230797·10⁻³, No. 23).
+part `s²·|L2|/κ_S`; on the pinned DNS the two parts are comparable — quadratic 2.686925·10⁻³
+vs linear 2.004761·10⁻³, ratio 1.34 (No. 23; the ×≥5 dominance was filed
+away by gate X3).
 
 **SE conventions** — the three standard-error conventions the campaign
 stages used before the re-audit: the one-stream SE (No. 10), the
@@ -237,11 +239,11 @@ datum.
 **`s*` (the turnover angle)** — where the injected constant
 `C_s^B(s)` turns over: the positive root of
 `3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class:
-0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.4012
+0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.19336
 (No. 24, stage B pending).
 
 **`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau:
-0.30 %. The Route-A shield (1.23·10⁻³) is 2.4× smaller — even exact
+0.30 %. The Route-A shield (2.69·10⁻³, quadratic part) is 1.8× smaller — even exact
 knowledge of b would move C_s less than the field's own intermittency.
 
 **The wave device** — the guided-wave realization of the operator used

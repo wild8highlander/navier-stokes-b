@@ -26,9 +26,9 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "reference_protocol": "data/p4d_dns_functional.json",
-  "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+  "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
   "g1_max_abs_vs_reference": 0.0
  },
  "gates": {
@@ -5053,6 +5053,6 @@
   "escape": "filed; a v2 band re-registration is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {
-  "sha256_of_code": "b9b133d9964514b49a95910d9e6a5248d5db75414f6b210d16569b9a12a47746"
+  "sha256_of_code": "624554de14c662f4ae561eb9a1cdb4f56a830dcbc0aed19c0b7585dfd363fa5e"
  }
 }

@@ -8,8 +8,8 @@
  "provenance": {
   "statistics": "code/10_error_budget.py (machinery unchanged)",
   "t_quantile": "code/12_stream_extension.py",
-  "p12l_sha256": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
-  "p14n_sha256": "308ab2a018e645db8a49d787aaa01003f61ccaf5106a7bbd070964130027e76f"
+  "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+  "p14n_sha256": "1033dae48c28417de57bda5c72e66319856da166651fc07133f21ea1a03bf3d6"
  },
  "gates": {
   "Z1_pool_reproduction": 1e-12,
@@ -313,7 +313,7 @@
  "integrity": {
   "sha256_of_code": "52dd9f5d8afee340845f52ae49fc4401cabbcc4b47ecb3476911e4dfdc8f46f2",
   "inputs": {
-   "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771"
+   "p12l_stream_extension.json": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb"
   }
  }
 }

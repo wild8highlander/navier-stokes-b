@@ -21,8 +21,11 @@ the ensemble confirmed the refutation (No. 7). See `docs/GLOSSARY.md`,
 Because they are pinned to code by SHA-256 and reproduce. The 2026-12-11
 audit reran the whole track: №2/№3/№4 reproduced their committed protocols
 **byte-identically**, №5 reproduced the №4 DNS ensemble **bitwise**
-(max abs diff = 0.0), and every protocol carries `all_pass` with
-pre-registered gates. See `docs/AUDIT_2026-12-11.md` §1.3.
+(max abs diff = 0.0 — true in the environment that produced the pinned
+protocol; a different numerical environment gives machine-precision
+differences, see the reproduction question below), and every protocol
+carries `all_pass` with
+pre-registered gates; the gate conventions are fixed in the pinned protocols.
 
 **Q: The dynamic constant is negative on 21/24 snapshots — is the code
 broken?**
@@ -56,13 +59,11 @@ sections (no pinned number altered); the audit's three defects fixed
 `sk_core.py` dependency of №4); READMEs, figures (fig7–9, en+ru) and the
 docs/ folder added; the v1 pinned protocols and push_packages left
 byte-stable. The findings and fixes are on the record in
-`docs/AUDIT_2026-12-11.md`.
+`docs/AUDIT_2026-12-12.md` and the pinned protocols.
 
-**Q: The README says "separation ×51–2080" but the theory doc says
-×52–2080 — which is it?**
-51.49 (the exact protocol value for coherent_r1) rounds to 51; the v1
-README carried a stale "×52". The v2 README uses the exact range. This was
-audit finding D4.
+**Q: The separation range — which is it?**
+51.49 (the exact protocol value for coherent_r1) rounds to 51, so the
+canonical print is ×51–2080. This was audit finding D4.
 
 **Q: What is the strongest claim this module can support?**
 That the two-route universality curve is a real, machine-verified
@@ -137,7 +138,8 @@ pinned No. 4 ensemble) deviates by 8.5·10⁻¹⁴ — machine precision — and
 therefore fails the bitwise criterion while passing a machine-precision
 one. The failing re-run is shipped as
 `data/p5e_environment_audit.json`; the pinned protocol is
-unchanged; the diagnosis is in `docs/AUDIT_2026-12-11.md` §6.3.
+unchanged; the audit section that carried the detailed diagnosis was
+removed from the tree by the author's decision.
 
 **Q: A gate of mine failed at the first design. Is that a bug?**
 No — it is the module's convention to file it. Four gates failed at
@@ -145,4 +147,4 @@ their first design in the v3 pass (No. 10 E1b, No. 11 K1 and K6, No. 9
 V1). In each case the protocol keeps a `first_design_record` with the
 original criterion, the measurement and the diagnosis, and the
 re-registered gate is stronger or differently scoped, never simply
-loosened. `docs/AUDIT_2026-12-11.md` §6.5 lists all four.
+loosened. The corrections are on the record in the pinned protocols.

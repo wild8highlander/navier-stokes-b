@@ -41,6 +41,13 @@ nothing is fitted:
   cm/yr) plus a deterministic precipitation-burst train (raised-cosine
   pulses, duration 0.3125·T_LO, recurrence 2·T_LO — isolated convective
   cells last tens of minutes and return over hours); amplitude a = 0.3.
+  The profile is anchored to the OCEAN'S SALT-WATER SURFACE, not a fresh-
+  water pan: the mean salinity of the open ocean is S ≈ 35 psu (NOAA),
+  and salt water evaporates ~2–3 % slower than fresh water at the same
+  conditions (Harbeck 1955, USGS Prof. Paper 272-A: ~1 % reduction per
+  0.01 specific-gravity unit; seawater at 35,000 ppm sits ~2–3 units
+  above fresh water). The Yu 2007 flux anchors are measured over the
+  ocean and already carry that reduction; the amplitude is not re-tuned.
 
 The modulation record is **pre-generated** for each profile (residence +
 window), normalized so the record mean is exactly 1 (mean-fair against

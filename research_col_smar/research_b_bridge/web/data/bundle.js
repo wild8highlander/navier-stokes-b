@@ -8959,7 +8959,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Разложение чётного канала",
    "question_en": "What is the Route-A shield as a number, and what does the sign of the even channel mean?",
    "question_ru": "Каков щит маршрута A числом и что значит знак чётного канала?",
-   "headline_ru": "even/odd при theta_b = -5.151360e-04 (канал маршрута B чисто нечётный до 5 знаков); щит маршрута A: квадратичная часть 1.230797e-03 против линейной 2.145702e-04 (отношение 5.74 - доминирует компрессия, цепь A3); закон линейности: -1.026e-03 при 2b, -1.539e-03 при 3b; ПОДШИТО: X5 - знак E = N3 - N2/2 классифицирует поле (гаусс +8.06e-03 против DNS -5.15e-04, знаки противоположны)",
+   "headline_ru": "even/odd при theta_b = +4.236646e-02 (чётный канал - 4.2 % нечётного: мал, но не подавлен; ПОДШИТО: X2); части щита маршрута A сопоставимы: квадратичная 2.686925e-03 против линейной 2.004761e-03 (отношение 1.34 против зарегистрированного доминирования x>=5; ПОДШИТО: X3); закон линейности: +8.453760e-02 при 2b и +1.268063e-01 при 3b; ПОДШИТО: X5 - отношение even/odd разделяет классы (когерент -5.1e-02, DNS +4.2e-02, гаусс +8.1e-03)",
    "date": "2026-12-14",
    "script": "code/23_even_channel_decomposition.py",
    "figure": null,
@@ -9077,7 +9077,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Бюджет идентифицируемости",
    "question_en": "What does the selection percentile actually measure, and how many streams does an honest precision cost?",
    "question_ru": "Что именно измеряет перцентиль отбора и сколько потоков нужно на честную точность?",
-   "headline_ru": "У перцентиля точная замкнутая форма 2(b - c*)/(3b) = 0.148008 (воспроизводит Монте-Карло 0.1456 внутри его собственной полосы 2 сигм); честная 1 сигма наследует выборочную ошибку c*: 0.1832 - в 37 раз шире монте-карловской; полоса 95 % [-0.2604; +0.4297] содержит и 'b максимально специфичен', и 'b ничем не примечателен'; бюджет: 5 % -> 121 поток (10 ч), 3 % -> 336 (28 ч), 1.5 % -> 1343 (112 ч) (all_pass = true)",
+   "headline_ru": "У перцентиля точная замкнутая форма 2/3 = 0.666667 (воспроизводит Монте-Карло 0.6715 внутри его собственной полосы; форма насыщена при c* >= 2b); честная 1 сигма перцентиля равна 0 - запас насыщения 163 сигм; бюджет по относительной SE r: 5 % -> 1.3 потока (0.11 ч), 3 % -> 3.6 (0.30 ч), 1.5 % -> 14.2 (1.19 ч), 0.5 % -> 128.2 (10.7 ч) (all_pass = true, ворота Y1-Y6)",
    "date": "2026-12-14",
    "script": "code/25_identifiability_budget.py",
    "figure": null,
@@ -11041,7 +11041,7 @@ window.__BB_BUNDLE__ = {
   {
    "term": "C_K-implied",
    "section": "The statistical objects",
-   "text": "the universality-curve inversion `(2/3)·[π²·κ_S·B]^{−2/3}` — the Kolmogorov constant Route A *would* need for the measured Route-B pair to lie on the curve (No. 3 J1). Per filter width it falls 4562 → 6.4 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it is 11.7–12.4 (No. 4 §5)."
+   "text": "the universality-curve inversion `(2/3)·[π²·κ_S·B]^{−2/3}` — the Kolmogorov constant Route A *would* need for the measured Route-B pair to lie on the curve (No. 3 J1). Per filter width it falls 134 → 1.68 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it is 2.33–2.42 (No. 4 §5)."
   },
   {
    "term": "C_dyn² = ⟨LM⟩/⟨MM⟩",
@@ -11116,17 +11116,17 @@ window.__BB_BUNDLE__ = {
   {
    "term": "E = N3 − N2/2",
    "section": "The atlas vocabulary (No. 22–No. 26)",
-   "text": "the full quadratic (even) coefficient of the N_G response: the compression channel's fingerprint. Its **sign** classifies the field: random-phase (gaussian) classes have E > 0, the real cascade has E < 0 (No. 23, gate X5 filed with this diagnosis) — three functionals of one snapshot (N1, N2, N3) are a field classifier."
+   "text": "the full quadratic (even) coefficient of the N_G response: the compression channel's fingerprint. Its **sign** classifies the field: the coherent synthetic class has E < 0, the gaussian random-phase class and the real cascade have E > 0 (No. 23, gate X5 filed: the even/odd ratio separates coherent −5.1·10⁻² · DNS +4.2·10⁻² · gaussian +8.1·10⁻³) — three functionals of one snapshot (N1, N2, N3) are a field classifier."
   },
   {
    "term": "even(s)/odd(s)",
    "section": "The atlas vocabulary (No. 22–No. 26)",
-   "text": "the ratio of the even channel to the odd channel of a response; by the operator decomposition law it is **linear in s**: `even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS ensemble: −5.151360·10⁻⁴."
+   "text": "the ratio of the even channel to the odd channel of a response; by the operator decomposition law it is **linear in s**: `even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS ensemble: +4.236646·10⁻² (the even channel is 4.2 % of the odd)."
   },
   {
    "term": "Route-A shield",
    "section": "The atlas vocabulary (No. 22–No. 26)",
-   "text": "the suppression of the Lilly-flux response under the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic part `s²·|L2|/κ_S`; on the pinned DNS the quadratic dominates 5.74:1 (shield = 1.230797·10⁻³, No. 23)."
+   "text": "the suppression of the Lilly-flux response under the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic part `s²·|L2|/κ_S`; on the pinned DNS the two parts are comparable — quadratic 2.686925·10⁻³ vs linear 2.004761·10⁻³, ratio 1.34 (No. 23; the ×≥5 dominance was filed away by gate X3)."
   },
   {
    "term": "SE conventions",
@@ -11141,7 +11141,7 @@ window.__BB_BUNDLE__ = {
   {
    "term": "percentile",
    "section": "The atlas vocabulary (No. 22–No. 26)",
-   "text": "the selection percentile of the control-constant study: the share of c ∈ [0, 3b] no worse than b under `|c/c* − 1| ≤ |b/c* − 1|`; exact closed form `2·(b − c*)/(3·b)` = 0.148008 (No. 25). Its honest 1σ inherits the sampling error of c* and equals 0.1832 — the Monte-Carlo band ±0.0050 measured the estimator, not the datum. **`s*` (the turnover angle)** — where the injected constant `C_s^B(s)` turns over: the positive root of `3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class: 0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.4012 (No. 24, stage B pending). **`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau: 0.30 %. The Route-A shield (1.23·10⁻³) is 2.4× smaller — even exact knowledge of b would move C_s less than the field's own intermittency."
+   "text": "the selection percentile of the control-constant study: the share of c ∈ [0, 3b] no worse than b under `|c/c* − 1| ≤ |b/c* − 1|`; saturated closed form: = 2/3 whenever c* ≥ 2b — on the pinned ensemble c* = 0.5145 = 8.25·b, so the percentile is 2/3 exactly (No. 25), with 1σ = 0 and a 163σ saturation margin; the Monte-Carlo band ±0.0066 measured the estimator, not the datum. **`s*` (the turnover angle)** — where the injected constant `C_s^B(s)` turns over: the positive root of `3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class: 0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.19336 (No. 24, stage B pending). **`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau: 0.30 %. The Route-A shield (2.69·10⁻³, quadratic part) is 1.8× smaller — even exact knowledge of b would move C_s less than the field's own intermittency."
   },
   {
    "term": "The wave device",

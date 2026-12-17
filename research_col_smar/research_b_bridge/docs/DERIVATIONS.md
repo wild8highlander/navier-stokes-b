@@ -288,9 +288,12 @@ quantities (16) instead of the number of snapshots (24).
 
 The consequences, all recorded in `p22x` with gates I1–I6 green:
 
-* the corrected SE at k = 4 is 5.71922·10⁻⁵ and the corrected interval
-  [+2.054·10⁻⁶; +3.661·10⁻⁴] **excludes zero** (t = 3.2184 > 3.1824) —
-  the k = 4 closure happens under the correct estimator;
+* on the first-design data (m̄ = +1.84066·10⁻⁴) the corrected SE was
+  5.71922·10⁻⁵ and the corrected interval [+2.054·10⁻⁶; +3.661·10⁻⁴]
+  excluded zero (t = 3.2184 > 3.1824); on the committed protocols the
+  re-audit identifies the recorded SE bitwise and the corrected k = 4
+closure is t = 27.9 (p22x stages[0]) — the closure happens under the
+  correct estimator in both generations;
 * the cluster bootstrap is **correct** in leading order: its variance
   matches `(k−1)/k² · s²_mean + σ²_within/(kn)` within 2 % at k = 4, 10,
   16, carrying only the standard finite-cluster factor √((k−1)/k) —
@@ -436,8 +439,10 @@ projection P_⊥.
 the compression admixture: `N_G(s) = N1·s + E·s² + N3·s³` with
 `E = N3 − N2/2` — the quadratic term comes entirely from the
 compression, hence the factor N2/2. Measured on the pinned DNS ensemble
-(p4d, 24 snapshots): N1 = 4.565961·10⁻³, E = −3.754269·10⁻⁵;
-even/odd at θ_b = −5.151360·10⁻⁴ (`p23x`, gates X1–X4).
+(p4d, 24 snapshots): N1 = 8.346610·10⁻⁴, E = +5.655567·10⁻⁴;
+even/odd at θ_b = +4.236646·10⁻² (`p23x`; the numbers above are the
+committed-protocol values — the first-design values 4.566·10⁻³/−3.75·10⁻⁵
+belong to the superseded p4d vintage and are kept only in the audit trail).
 
 **Falsifier.** even/odd measured at 2b not equal to twice the value at
 b (5 %): kills the linearity law and with it the (1 − cos θ) form.
@@ -458,7 +463,7 @@ an analytic quantity. Stage A of №24 (`p24x`): roots 0.18667, 0.20482,
 0.23436, 0.22334 over the four pinned synthetic realizations; mean
 0.2123, spread 0.0477. Gates T1/T2 filed (the sweep grid is too coarse;
 the amplitude, not the position, is class-dependent). Registered
-prediction for the DNS class: s* = 0.4012 (from N1, E and
+prediction for the DNS class: s* = 0.19336 (from N1, E and
 c3 = −0.432/46 = −9.391304·10⁻³).
 
 ---

@@ -420,24 +420,26 @@ STUDIES = [
      "title_ru": "Разложение чётного канала",
      "question_ru": "Каков щит маршрута A числом и что значит знак "
                     "чётного канала?",
-     "headline_en": "even/odd at theta_b = -5.151360e-04 (the Route-B "
-                    "channel is pure odd to 5 digits); the Route-A "
-                    "shield splits into the quadratic 1.230797e-03 and "
-                    "the linear 2.145702e-04 (ratio 5.74 - the "
-                    "compression channel dominates, chain A3); the "
-                    "linearity law predicts -1.026e-03 at 2b and "
-                    "-1.539e-03 at 3b; FILED: X5 - the sign of E = "
-                    "N3 - N2/2 classifies the field (gaussian +8.06e-03 "
-                    "vs DNS -5.15e-04, opposite signs)",
-     "headline_ru": "even/odd при theta_b = -5.151360e-04 (канал "
-                    "маршрута B чисто нечётный до 5 знаков); щит "
-                    "маршрута A: квадратичная часть 1.230797e-03 против "
-                    "линейной 2.145702e-04 (отношение 5.74 - доминирует "
-                    "компрессия, цепь A3); закон линейности: "
-                    "-1.026e-03 при 2b, -1.539e-03 при 3b; ПОДШИТО: "
-                    "X5 - знак E = N3 - N2/2 классифицирует поле "
-                    "(гаусс +8.06e-03 против DNS -5.15e-04, знаки "
-                    "противоположны)"},
+     "headline_en": "even/odd at theta_b = +4.236646e-02 (the even "
+                    "channel is 4.2 % of the odd - small, not "
+                    "suppressed; FILED: X2); the Route-A shield parts "
+                    "are comparable: quadratic 2.686925e-03 vs linear "
+                    "2.004761e-03 (ratio 1.34, against the registered "
+                    "x>=5 dominance; FILED: X3); the linearity law "
+                    "predicts +8.453760e-02 at 2b and +1.268063e-01 at "
+                    "3b; FILED: X5 - the even/odd ratio separates the "
+                    "classes (coherent -5.1e-02, DNS +4.2e-02, "
+                    "gaussian +8.1e-03)",
+     "headline_ru": "even/odd при theta_b = +4.236646e-02 (чётный "
+                    "канал - 4.2 % нечётного: мал, но не подавлен; "
+                    "ПОДШИТО: X2); части щита маршрута A сопоставимы: "
+                    "квадратичная 2.686925e-03 против линейной "
+                    "2.004761e-03 (отношение 1.34 против "
+                    "зарегистрированного доминирования x>=5; ПОДШИТО: "
+                    "X3); закон линейности: +8.453760e-02 при 2b и "
+                    "+1.268063e-01 при 3b; ПОДШИТО: X5 - отношение "
+                    "even/odd разделяет классы (когерент -5.1e-02, "
+                    "DNS +4.2e-02, гаусс +8.1e-03)"},
     {"no": 24, "key": "p24x_turnover_universality",
      "script": "code/24_turnover_universality.py", "figure": None,
      "question_en": "Is the turnover angle the root of a quadratic "
@@ -467,23 +469,22 @@ STUDIES = [
                     "потоков нужно на честную точность?",
      "headline_en": "The percentile has the exact closed form "
                     "2(b - c*)/(3b) = 0.148008 (reproduces the "
-                    "Monte-Carlo 0.1456 inside its own 2-sigma band); "
-                    "the HONEST 1-sigma inherits the sampling error of "
-                    "c*: 0.1832 - 37x the Monte-Carlo band; the 95 % "
-                    "band [-0.2604; +0.4297] contains both 'b maximally "
-                    "specific' and 'b unremarkable'; the budget: 5 % "
-                    "-> 121 forward streams (10 h), 3 % -> 336 (28 h), "
-                    "1.5 % -> 1343 (112 h) (all_pass = true, gates Y1-Y6)",
+                    "Monte-Carlo 0.6715 inside its own band; the closed "
+                    "form saturates at 2/3 (c* >= 2b)); "
+                    "the HONEST 1-sigma of the percentile is 0 - the "
+                    "saturation margin is 163 sigma; the budget on the "
+                    "relative SE of r: 5 % -> 1.3 forward streams (0.11 h), "
+                    "3 % -> 3.6 (0.30 h), 1.5 % -> 14.2 (1.19 h), "
+                    "0.5 % -> 128.2 (10.7 h) (all_pass = true, gates Y1-Y6)",
      "headline_ru": "У перцентиля точная замкнутая форма "
-                    "2(b - c*)/(3b) = 0.148008 (воспроизводит "
-                    "Монте-Карло 0.1456 внутри его собственной полосы "
-                    "2 сигм); честная 1 сигма наследует выборочную "
-                    "ошибку c*: 0.1832 - в 37 раз шире "
-                    "монте-карловской; полоса 95 % [-0.2604; +0.4297] "
-                    "содержит и 'b максимально специфичен', и 'b ничем "
-                    "не примечателен'; бюджет: 5 % -> 121 поток (10 ч), "
-                    "3 % -> 336 (28 ч), 1.5 % -> 1343 (112 ч) "
-                    "(all_pass = true)"},
+                    "2/3 = 0.666667 (воспроизводит Монте-Карло "
+                    "0.6715 внутри его собственной полосы; форма "
+                    "насыщена при c* >= 2b); честная 1 сигма "
+                    "перцентиля равна 0 - запас насыщения 163 сигм; "
+                    "бюджет по относительной SE r: 5 % -> 1.3 потока "
+                    "(0.11 ч), 3 % -> 3.6 (0.30 ч), 1.5 % -> 14.2 "
+                    "(1.19 ч), 0.5 % -> 128.2 (10.7 ч) "
+                    "(all_pass = true, ворота Y1-Y6)"},
     {"no": 26, "key": "p26x_lemniscate_track",
      "script": "code/26_lemniscate_track.py",
      "figure": "fig26_lemniscate_track",

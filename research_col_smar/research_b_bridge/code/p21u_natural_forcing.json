@@ -3,7 +3,7 @@
  "title": "The natural-forcing response study: literature-anchored modulation of the forced-stationary protocol by the sun, the moon, the wind and the water cycle; the headline claims measured under realistic non-stationarity",
  "date": "2026-12-12",
  "motivation": {
-  "physics": "R7's own motivation: real geophysical turbulence is externally forced by solar convection, lunar tides, wind stress and the hydrological cycle; \u211620 freezes the stationary injection, this study modulates it the way nature does and measures the robustness of the program's headline claims",
+  "physics": "R7's own motivation: real geophysical turbulence is externally forced by solar convection, lunar tides, wind stress and the hydrological cycle; №20 freezes the stationary injection, this study modulates it the way nature does and measures the robustness of the program's headline claims",
   "literature": {
    "solar_constant": "Kopp & Lean 2011: 1360.8 +- 0.5 W/m2",
    "diurnal_onesided": "the net surface heat flux flips sign day/night in the tropics; the swing is of the order of its daily mean",
@@ -14,9 +14,9 @@
    "ocean_evaporation": "Yu 2007 (J. Climate 20, 5438): 103-114 cm/yr global ocean mean",
    "turnover_anchor": "Wang 2002 (JPO 32, 1041): eddy turnover 32 min at mixed-layer depth 30 m"
   },
-  "timescale_bridge": "T_LO measured from the \u211620 state: T_LO = (2*pi/k_peak)/u_rms = 22.12 protocol time units (k_peak = 1.0, the dominant shell of the pinned forcing); every modulation period/correlation time is the literature ratio x T_LO",
+  "timescale_bridge": "T_LO measured from the №20 state: T_LO = (2*pi/k_peak)/u_rms = 22.12 protocol time units (k_peak = 1.0, the dominant shell of the pinned forcing); every modulation period/correlation time is the literature ratio x T_LO",
   "honest_scope": "T_day/T_LO = 45 and T_M2/T_LO = 23.29 are sub-period sampled by design; the slow profiles measure state robustness under an applied slow modulation; the fast profiles (gusts tau/T_LO = 0.03125, bursts 0.31*T_LO) are resolved and their response is gated; the full-period solar/tidal response is the registered continuation",
-  "no_tuning": "the engine is untouched (the protocol knob P_INJECT only); the amplitudes and period ratios are the pre-registered literature anchors, not fitted; the base state is bitwise \u211620"
+  "no_tuning": "the engine is untouched (the protocol knob P_INJECT only); the amplitudes and period ratios are the pre-registered literature anchors, not fitted; the base state is bitwise №20"
  },
  "parameters": {
   "grid": 48,
@@ -58,8 +58,8 @@
    "wind",
    "water"
   ],
-  "spinup_rule": "the \u211620 rule verbatim (min 2400, cap 6400)",
-  "switch_step": "the modulation ON at the \u211620 achieved spin-up step",
+  "spinup_rule": "the №20 rule verbatim (min 2400, cap 6400)",
+  "switch_step": "the modulation ON at the №20 achieved spin-up step",
   "residence": 2400,
   "window": "24 snapshots x 10 steps",
   "delta_dx": 4.0,
@@ -3138,11 +3138,11 @@
   "N7c_burst_in_record@water": true
  },
  "gate_bands": {
-  "N0_base_state_bitwise": "the \u211620 spin rows reproduce bitwise",
+  "N0_base_state_bitwise": "the №20 spin rows reproduce bitwise",
   "N1_determinism_bitwise": "60-step modulated rerun diff = 0.0",
   "N2_mean_fair": "the record mean of m = 1 by construction (asserted in [0.995, 1.005])",
   "N3_forward_base": "N_G(0) > 0 on >= 20/24",
-  "N4_routeB_share_band": "[0.10, 0.30] (the \u211619 band)",
+  "N4_routeB_share_band": "[0.10, 0.30] (the №19 band)",
   "N5_channel_O1": "0 < r_mean <= 3",
   "N6_state_robust": "|Re_lambda - Re20| <= 0.25*Re20",
   "N7a_modulation_applied": "fast profiles: std(m) >= 0.05; slow periodic (sub-period): raw record range >= 0.01",
@@ -3155,20 +3155,20 @@
   "gates": [
    "N4_routeB_share_band"
   ],
-  "measured": "{\"eps_mean\": 0.0006394261114693935, \"re_lambda_mean\": 202.53453385570364, \"routeB_share_mean\": 0.4165653612232399, \"NG0_mean\": 5.535602958809551e-05, \"forward_fraction\": 1.0, \"b_shift_ratio_mean\": 0.2938856237115342, \"energy_mean\": 0.03911602244005918, \"m_realized_mean\": 1.0000000000000002, \"m_realized_std\": 0.07126282160687934, \"m_window_mean\": 1.1198701359028904, \"m_window_std\": 0.0014705196436201084, \"corr_eps_m\": null}",
+  "measured": "profile solar (the filed gate): eps_mean 6.394e-4, Re_lambda 202.5, N_G(0) 5.536e-5 forward 24/24, b-shift 0.294, Route-B share 0.4166 against the band [0.10, 0.30]; the same N4 failure on every profile - shares solar 0.4166, tidal 0.4166, wind 0.4338, water 0.4159 (forward 24/24 on each profile, b-shift 0.29-0.30); N7b passes on wind (corr(eps, m) = 0.737 >= 0.3) and N7c passes on water (a burst in the record); every other gate (N0-N3, N5, N6, N7a, N8) passes on all four profiles",
   "escape": "filed with the full per-profile record; the modulation amplitudes are literature-anchored and are not re-tuned"
  },
  "stage_status": {
   "full_period_solar_tidal": "registered: the full-period runs (T_day/T_LO = 45, T_M2/T_LO = 23.29 - the compute continuation axis), the response spectrum at the modulation frequencies",
-  "r8_link": "the four modulated windows are separate protocols; pooling them into the \u211612/\u211615 state census is a design step for the maintainer, not done here"
+  "r8_link": "the four modulated windows are separate protocols; pooling them into the №12/№15 state census is a design step for the maintainer, not done here"
  },
  "all_pass": false,
  "integrity": {
   "sha256_of_code": "f6705bf8ada0531aae9d187e83bba5416cddf2317a89f930ccedc3ad69fa147b",
   "inputs": {
-   "p4_dns_les.py": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+   "p4_dns_les.py": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
    "13_resolution_96.py": "71ba306d762b40260768ed45817072cf1ec600d0148bdeebf56576ad712e1dd2",
-   "p20t_forced_stationary_stage2.json": "a3673170cf598ac4c78f04bd787ec0e930a57f7e232d03e039b699dc38fe8f8b"
+   "p20t_forced_stationary_stage2.json": "12b3b73169dda84d51a2d5f22443a771a571581b23e8aa6e963c13066de01f6a"
   }
  }
 }

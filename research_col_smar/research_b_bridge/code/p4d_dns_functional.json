@@ -16,7 +16,7 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "spinup_E_track": {
    "0": 0.9949570772202494,
    "200": 0.4085529745167143,
@@ -1321,6 +1321,6 @@
   "escape": "keep the pre-registered 5e-3 band and carry the failure as filed; excluding near-zero-M31 snapshots from the ratio is a NEW pre-registered criterion, not a tuning of this gate"
  },
  "integrity": {
-  "sha256_of_code": "5d1a7bb0b0ddd167006e69474094e468d56311fc8ad0c6cdda38150bf63ec475"
+  "sha256_of_code": "01760b583cae279b01b2a875dded448ada047d7534672e6d014437ee6d1f2044"
  }
 }

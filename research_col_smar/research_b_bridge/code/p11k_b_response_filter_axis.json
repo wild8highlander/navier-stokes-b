@@ -34,9 +34,9 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "reference_protocol": "data/p4d_dns_functional.json",
-  "reference_sha256": "5003e4fbb6b436d46c2f565b17c2117791a5c557d46c5ff3ee05461c3d9d79cf",
+  "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
   "k1_max_abs_vs_reference": 0.0,
   "dns_cache": {
    "seed": 424242,
@@ -45,7 +45,7 @@
    "n_snaps": 24,
    "spinup": 1600,
    "snap_steps": 10,
-   "p4_sha256": "2eca64ffa0cf5a7af96e075aa0abaf5e2f38d48a895754b90b28dc48b45d908e",
+   "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
    "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
    "scalars": [
     {
@@ -6737,6 +6737,6 @@
   "escape": "filed; a v2 re-registration of the K6 band is a new pre-registered protocol, not a tuning of this gate"
  },
  "integrity": {
-  "sha256_of_code": "7d0c92eb81da497b51b29af17697164c509b106788a288e52380851363a03948"
+  "sha256_of_code": "057b42913ee3b4c9a0b47ce107a698dc96e562a4f59f9b1bc44e8eba300b2a35"
  }
 }

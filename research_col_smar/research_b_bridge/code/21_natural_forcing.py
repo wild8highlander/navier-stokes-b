@@ -39,9 +39,11 @@ literature, the base scale measured from the №20 state itself):
              the neutral drag coefficient ~1.5e-3 sets the stress scale
              tau = rho_a*C_D*U^2);
     water    the hydrological cycle: an evaporation background ramp
-             (+-0.1 over the record - the slow freshwater-flux
+             (+-0.1 over the record - the slow salt-water ocean-flux
              variation; the ocean evaporates ~1.1 m/yr, Yu 2007:
-             103-114 cm/yr) plus precipitation bursts (raised-cosine
+             103-114 cm/yr; seawater S ~ 35 psu evaporates ~2-3 % below
+             fresh water - Harbeck 1955, USGS PP 272-A) plus
+             precipitation bursts (raised-cosine
              pulses, duration 0.31*T_LO, recurrence 2*T_LO, the train
              deterministic (first burst at recurrence/2) - isolated
              convective cells last tens of minutes and return over

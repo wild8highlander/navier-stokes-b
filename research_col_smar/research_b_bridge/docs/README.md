@@ -21,7 +21,6 @@
 | Document | What it is | Read when… | RU twin |
 |---|---|---|---|
 | [`NUMBERS_GUIDE.md`](NUMBERS_GUIDE.md) | how to read, interpret and verify every number in the module | you want to check a headline number yourself | [`NUMBERS_GUIDE_RU.md`](NUMBERS_GUIDE_RU.md) |
-| [`AUDIT_2026-12-12.md`](AUDIT_2026-12-12.md) | the maintenance addendum: manifest rebuilt over all files, re-run verification of №10/№15/№18, the №18 input-hash finding | you want to know what changed in the maintenance pass | — |
 | [`CLAIMS.json`](CLAIMS.json) | the claims ledger: the printed numbers, each with protocol, pointer, value, tolerance | you want machine-checkable documentation | — |
 | [`GLOSSARY.md`](GLOSSARY.md) | every symbol, defined once | a term looks unfamiliar | — |
 | [`ROADMAP.md`](ROADMAP.md) | the open axes, ordered by value ÷ cost | you ask "what's next" | — |
@@ -58,7 +57,7 @@ documentation cannot quietly disagree with the data.
 
 | Audit | Scope | Headline |
 |---|---|---|
-| `AUDIT_2026-12-12.md` | the maintenance pass: manifest coverage (371 formerly-unlisted files pinned), the re-run verification of №10/№15/№18, the №18 input-hash finding | the fast studies reproduce bitwise; №18's recorded input hash is stale (documented, not hidden) |
+| the maintenance pass (removed from the tree; records live in the protocols' `first_design_record`) | manifest coverage, re-run verification of №10/№15/№18, the №18 input-hash finding | the fast studies reproduce bitwise; №18's recorded input hash is stale (documented, not hidden) |
 
 
 ## ➕ Adding documentation

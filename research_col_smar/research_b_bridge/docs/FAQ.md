@@ -61,11 +61,9 @@ docs/ folder added; the v1 pinned protocols and push_packages left
 byte-stable. The findings and fixes are on the record in
 `docs/AUDIT_2026-12-12.md` and the pinned protocols.
 
-**Q: The README says "separation ×51–2080" but the theory doc says
-×52–2080 — which is it?**
-51.49 (the exact protocol value for coherent_r1) rounds to 51; the v1
-README carried a stale "×52". The v2 README uses the exact range. This was
-audit finding D4.
+**Q: The separation range — which is it?**
+51.49 (the exact protocol value for coherent_r1) rounds to 51, so the
+canonical print is ×51–2080. This was audit finding D4.
 
 **Q: What is the strongest claim this module can support?**
 That the two-route universality curve is a real, machine-verified

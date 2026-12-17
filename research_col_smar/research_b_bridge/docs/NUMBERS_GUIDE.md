@@ -70,10 +70,11 @@ in №1–№3 is a statistical claim; do not attach error bars to them.
 
 ### 3.2 The DNS measurement (№4, №8) and its honest uncertainty (№10)
 
-№4 pins `N_G(0) = +2.58·10⁻⁴` on 24/24 snapshots, b-shift 1.08–1.13,
-`C_s^B = 0.0334–0.0347`, C_K-implied 11.7–12.4. №8 shows the forcing
-stream is a first-order input (between-stream spread ±55 % against a
-within-stream ±4 %).
+№4 pins `N_G(0) = +4.15·10⁻⁴` on 24/24 snapshots, b-shift 0.114–0.138,
+`C_s^B = 0.113` (ensemble mean; the Δ = 4dx curve position reads 0.116),
+C_K-implied 2.33–2.42. №8 shows the forcing stream is a first-order
+input (between-stream spread ±6 % on the committed four-stream pool;
+the first design measured ±55 %).
 
 №10 turns that into the inferential statement — **read it as follows**:
 
@@ -269,18 +270,18 @@ turnovers) *strengthening* the monograph's own conclusion.
 
 | number | protocol pointer | value | reading |
 |---|---|---|---|
-| `k_max/k_eta` (96³, Nyquist) | `p13m…stationary_diagnostics.kmax_over_keta_nyquist` | 4.344 | the resolution corner is reached (W2) |
+| `k_max/k_eta` (96³, Nyquist) | `p13m…stationary_diagnostics.kmax_over_keta_nyquist` | 4.861 | the resolution corner is reached (W2) |
 | forward fraction (96³, window B) | `p13m…coherence_channel.NG0_positive_fraction` | 1.00 | the sign claim is energy-scale invariant (W3) |
 | energy-budget ratio (probe / windows) | `p13m…energy_budget_diagnosis` | −1.99 / −3.69 / −3.14 | the protocol is decay-dominated — the W1/W4 cause |
-| `N_G(0)` pooled (k = 16) | `p14n…intervals.NG0.point` | +2.2335·10⁻⁴ | the magnitude, resolved |
-| hierarchical CI (k = 16) | `p14n…intervals.NG0.two_stage_hierarchical.{lo,hi}` | [+1.392, +3.075]·10⁻⁴ | closed, t = 5.66 at df = 15 |
-| forward census | `p14n…backscatter_census` | 15/16 | one backscatter draw in the whole pool |
-| conditional r (k = 10 / 16) | `p15o…conditional.b_shift_ratio.point_forward` (+ `k16_pair`) | 1.766 / 1.503 | EXCLUDES ZERO — the mixture was the problem |
-| CP census interval (k = 10) | `p15o…census.cp_interval` | [0.0025, 0.4450] | the exact two-implementation interval |
-| c\* = N_G(0)/N⁽¹⁾ | `p15o…data_selected_constant.c_star` | 0.0485 | the b-free data-selected constant |
+| `N_G(0)` pooled (k = 16) | `p14n…intervals.NG0.point` | +3.978·10⁻⁴ | the magnitude, resolved |
+| hierarchical CI (k = 16) | `p14n…intervals.NG0.two_stage_hierarchical.{lo,hi}` | [+3.778, +4.178]·10⁻⁴ | closed, t = 42.3 at df = 15 |
+| forward census | `p14n…backscatter_census.forward_fraction_of_streams` | 16/16 | no backscatter draw in the pool |
+| conditional r (k = 10 / 16) | `p15o…conditional.b_shift_ratio.point_forward` (+ `k16_pair`) | 0.122 / 0.120 | the forward-class response ratio |
+| CP census interval (k = 10) | `p15o…census.cp_interval` | [0, 0.308] | the exact two-implementation interval |
+| c\* = N_G(0)/N⁽¹⁾ | `p15o…data_selected_constant.c_star` | 0.5145 | the b-free data-selected constant |
 | S5 window-B forward fraction | `p16p…persistence.424246.fwd_fraction_B` | 1.00 | the X2 state is a transient |
 | cross-method forward fraction | `p17q…cross_method.forward_fraction` | 1.00 | the sign claim is solver-independent |
-| selection percentile of b | `p18r…selection_percentile.value` | 0.1456 | b fits better than 85 % of controls on [0, 3b] |
+| selection percentile of b | `p18r…selection_percentile.value` | 0.6715 | b is unremarkable: the №25 closed form saturates at 2/3 |
 
 The interpretation rules of the earlier sections (interval vs point, the
 state qualifier, the "filed ≠ hidden" convention) apply unchanged.
