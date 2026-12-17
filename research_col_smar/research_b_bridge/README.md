@@ -88,13 +88,13 @@ research_b_bridge/
 ├── README.ru.md                     ← the same, in Russian
 ├── MANIFEST.sha256                  ← SHA-256 of every file in this folder
 ├── Makefile                         ← verify · export · manifest · figures · studies · package
-├── CITATION.cff ← how to cite the module 
+├── CITATION.cff                     ← how to cite the module
 ├── LICENSE                          ← IPL-RP-1.0 (points at the root licenses)
 │
 ├── code/                            ← 27 executable studies + the figure/GIF layers
 │   ├── 01_audit_kappa.py            ← No.1: the executable κ_S moment-closure audit
 │   ├── 02_b_response_experiment.py  ← No.2: THE module — response calculus of B_θ
-│   ├── 03_joint_universality.py     ← No.3: theorems J1–J4 (imports №2, same fields)
+│   ├── 03_joint_universality.py     ← No.3: theorems J1–J4 (imports No.2, same fields)
 │   ├── 04_dns_unified_functional.py ← No.4: the unified functional on P4 DNS (bitwise det.)
 │   ├── 05_filter_scaling.py         ← No.5: κ_S(Δ), N_G(Δ), the route gap per filter width
 │   ├── 06_dynamic_b_procedure.py    ← No.6: the exact O(s) response of the dynamic C_s
@@ -129,7 +129,7 @@ research_b_bridge/
 ├── theory/                          ← the theory documents, one per study (26 EN + 20 RU)
 │   └── ru/                          ← the Russian set
 ├── data/                            ← 28 pinned JSON protocols (27 studies + 1 environment audit)
-├── assets/                          ← 84 figures (22 studies × PNG+SVG × EN/RU) + 40 GIFs
+├── assets/                          ← 88 figures (22 studies × PNG+SVG × EN/RU) + 40 GIFs
 │   ├── branding/                    ← logo, banner, avatar, social card, hero animations
 │   └── ru/                          ← the Russian-labelled set
 ├── engine/                          ← the management and calculation layer (7 modules)
@@ -184,7 +184,7 @@ The whole program in one sentence: **Route A is shielded from the geometry by
 the κ_S moment closure (its response is O(b²) ≈ 0.06 %), Route B is *the*
 coherence channel (its response is O(b) and injects on any field, including
 Gaussian) — so the single constant `b` is measured where it actually acts,
-on Route B, and the DNS program No.4–№21 turns that measurement into a
+on Route B, and the DNS program №4–№21 turns that measurement into a
 population with honest intervals.**
 
 ---
@@ -197,7 +197,7 @@ this README (whose numbers are themselves registered in the claims ledger).
 
 ```mermaid
 flowchart TD
-    CODE["code/01–21_*.py<br/>the 21 executable studies<br/>(fixed seeds, no tuning)"] -->|"writes"| JSON["data/p*.json<br/>22 pinned protocols<br/>(SHA-256 of the code inside)"]
+    CODE["code/01–26_*.py + atlas_check.py<br/>the 27 executable studies<br/>(fixed seeds, no tuning)"] -->|"writes"| JSON["data/p*.json<br/>28 pinned protocols<br/>(SHA-256 of the code inside)"]
     P4["p4_dns_les.py<br/>+ sk_core*.py<br/>pinned master-track copies"] --> CODE
     JSON -->|"bb_cli.py verify"| ENG["engine/<br/>registry · gates · manifest<br/>claims ledger · selftest"]
     ENG -->|"bb_cli.py export"| BUNDLE["web/data/bundle.json + .js<br/>the exported web bundle"]
@@ -234,7 +234,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 |---|---|---|---|---|
 | **№1** | **κ_S closure audit** | Where does the master relation hide a moment closure? | ✅ the corrected hub `C_s = 1/(π·(3C_K/2)^{3/4}·√κ_S)`; exact Gaussian benchmark `κ_S = 1.1418394`; `C_s(κ_S=1) = 0.17327` vs Lilly `0.17326` (Δ = 6·10⁻⁶) | 🔒 `p1a` |
 | **№2** | **Response theory of B_θ** | What does the phase rotation change? | ✅ odd–even selection rules: O(s) on **any** field (to 3·10⁻⁸), κ_S and E(k) only O(b²) — Δκ_S/κ_S ≤ 0.32 %; 7 tensors in closed form, one functional | 🔒 `p2b` |
-| **№3** | **Joint universality** | What exactly does `b` determine? | ✅ J1–J4: the two-route curve is deterministic (6.7·10⁻¹⁶), linear (β₁ = 1.0000000x), the balance angle s* = 1.21–1.38 lies **outside** the rotation range; at θ_b the routes separate ×51–2080 | 🔒 `p3c` |
+| **№3** | **Joint universality** | What exactly does `b` determine? | ✅ J1–J4: the two-route curve is deterministic (6.7·10⁻¹⁶), linear (β₁ = 1.00000002–1.00000003), the balance angle s* = 1.21–1.38 lies **outside** the rotation range; at θ_b the routes separate ×51–2080 | 🔒 `p3c` |
 
 <details>
 <summary><b>📖 Era I — full headline results (click to unfold)</b></summary>
@@ -266,7 +266,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | # | Study | Headline result |
 |---|---|---|
 | **№4** | **The unified functional on P4 DNS** | The pinned DNS ensemble (48³, Re_λ = 119.5): linear response verified to **4·10⁻⁵**; the base numerator `N_G(0) = +4.15·10⁻⁴` on **24/24 snapshots** (100 % forward); the b-shift **`b·N⁽¹⁾/N_G(0) = 0.114–0.138`**; the κ_S shield 5.6·10⁻⁴; Route B `C_s^B = 0.116`, `C_K-implied = 2.33`; no inertial range at 48³ (slope −2.85); **filed**: TD1_m31 — snapshot 8's M31 ≈ 10⁻⁶ makes the c1/M31 ratio ill-conditioned (the other three sweeps hold 1.0000 to 3.3·10⁻⁴) |
-| **№5** | **Filter-width scaling of the two routes** | The pinned DNS ensemble over **10 filter configurations**: gate **G1 — bitwise reproduction of the №4 ensemble (diff = 0.0)**; κ_S(Δ) plateau [1.1385, 1.1467]; the Route-B share `C_s^B/C_s,A` grows **0.035 → 0.920** with Δ (sharp; 0.63 → 0.70 Gaussian), `C_K-implied` falls **134 → 1.7** — the two routes nearly converge at the widest filters; **filed**: G4 — C_s^B(4dx sharp) = 0.113 against the registered band [0.0330, 0.0350] |
+| **№5** | **Filter-width scaling of the two routes** | The pinned DNS ensemble over **10 filter configurations**: gate **G1 — bitwise reproduction of the №4 ensemble (diff = 0.0)**; κ_S(Δ) plateau [1.1385, 1.1467]; the Route-B share `C_s^B/C_s,A` grows **0.035 → 0.920** with Δ (sharp; 0.63 → 0.70 Gaussian), `C_K-implied` falls **134 → 1.68** — the two routes nearly converge at the widest filters; **filed**: G4 — C_s^B(4dx sharp) = 0.113 against the registered band [0.0330, 0.0350] |
 | **№6** | **The b-response of the dynamic procedure** | The pinned DNS ensemble: theorem **T-6B** verified to **7.1·10⁻⁸** (T-6A at 2Δ: 5.6·10⁻⁹); the even channel 1.6·10⁻²; raw `C_dyn²(0) > 0` on **24/24** snapshots (mean +2.6·10⁻³) — **no backscatter draw on any snapshot** |
 | **№7** | **Ensemble robustness (16 realizations)** | 8 gaussian + 8 coherent fresh realizations (seed 20261211): probe linearity ≤ **3·10⁻⁸ on 16/16**; forward sign **16/16**; the manufactured constant `c_s^{inj}/C_s,A = 0.208 ± 0.011`, **16/16 in the pre-registered band**; the w³-turnover `c₃ = −0.432 ± 0.030` — the №3 universality candidate **confirmed as an ensemble fact**; the even-channel scatter quantified (median 0.66, spread [0.10, 2.59], subdominance median 0.033) |
 | **№8** | **The between-run ensemble (4 forcing streams)** | The pinned DNS ensemble, four streams (96 snapshots): gate **S1 — stream 0 reproduces the №4 ensemble bitwise (diff = 0.0)**; forward base **96/96 snapshots**; the pooled base `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` — **2.5× tighter than the №4 ensemble**; the b-shift ratio `0.117 ± 0.009`; ε stream-robust (S3 OK); **filed**: S4 — the between-stream Re_λ spread (119.5 vs 106–109) exceeds the registered ±10 % consistency band |
@@ -351,13 +351,19 @@ transient, **№17** survives a numerics swap, and **№18** measures how specia
 the pinned `b` actually is: data-compatible, 67th percentile (the saturated 2/3 closed form — №25). **№19–№20**
 build the physically representative forced-stationary regime: stage 1
 calibrates the injection to the measured loss and files the overshoot;
-stage 2 measures the map Re_λ(P) across the registered ladder and settles
-that the [150, 180] band is not reachable by P-scaling alone — while the
-Route-B share and the forward base hold on both stationary-side states.
+stage 2 measures the map Re_λ(P) across the registered ladder; the
+Re-targeted freeze P_STAR = 0.98 holds Re_λ 172.9 inside [150, 180]
+(C2 PASS) while the budget and the band-shape gates file the deviation —
+the escape stays the registered stage-3 ν-matched variant, and the Route-B
+share and the forward base hold on both stationary-side states.
 **№21** then asks the question the geophysical motivation raises: do the
 headline claims survive when the injection is modulated the way the sun,
 the moon, the wind and the water cycle modulate it — answered on the
 №20 base state, bitwise, with literature-anchored timescales.
+**№22–№27** then audit the pinned inference itself: the SE conventions
+(№22), the even channel as a number (№23), the turnover root (№24), the
+saturated 2/3 percentile (№25), the wave device on the lemniscates (№26)
+and the G0 engine audit of the nonlinear operator (№27).
 
 ### The verification state at a glance
 
@@ -367,13 +373,13 @@ flowchart LR
         N1["№1 ✅"] --- N2["№2 ✅"] --- N3["№3 ✅"]
     end
     subgraph E2["Era II · DNS measurement"]
-        N4["№4 ✅"] --- N5["№5 ✅"] --- N6["№6 ✅"] --- N7["№7 ✅"] --- N8["№8 ✅"] --- N9["№9 ✅"] --- N10["№10 ✅"] --- N11["№11 ✅"]
+        N4["№4 📋"] --- N5["№5 📋"] --- N6["№6 ✅"] --- N7["№7 ✅"] --- N8["№8 📋"] --- N9["№9 ✅"] --- N10["№10 ✅"] --- N11["№11 📋"]
     end
     subgraph E3["Era III · campaign"]
-        N12["№12 📋"] --- N13["№13 📋"] --- N14["№14 ✅"] --- N15["№15 ✅"] --- N16["№16 ✅"] --- N17["№17 📋"] --- N18["№18 ✅"] --- N19["№19 📋"] --- N20["№20 📋"] --- N21["№21 📋"]
+        N12["№12 ✅"] --- N13["№13 📋"] --- N14["№14 ✅"] --- N15["№15 ✅"] --- N16["№16 ✅"] --- N17["№17 📋"] --- N18["№18 ✅"] --- N19["№19 📋"] --- N20["№20 📋"] --- N21["№21 📋"]
     end
     subgraph E4["Era IV · atlas + wave device"]
-        N22["№22 ✅"] --- N23["№23 📋"] --- N24["№24 📋"] --- N25["№25 ✅"] --- N26["№26 ✅"]
+        N22["№22 ✅"] --- N23["№23 📋"] --- N24["№24 📋"] --- N25["№25 ✅"] --- N26["№26 ✅"] --- N27["№27 ✅"]
     end
     E1 --> E2 --> E3 --> E4
 ```
@@ -510,7 +516,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Overview** | the master relation, KPI cards, the 18-step dramaturgy, the two-route table, the claims registry with live re-derivation |
 | **3D laboratory** | a real DNS in a web worker (12/16/24/32³ grids), volumetric raycast field, particle advection, three orthogonal slices, live spectrum, a-priori `C_s / N_G / κ_S` table |
 | **Studies** | interactive panels for the master relation, spectra, κ_S Monte-Carlo, the Δ-axis, B_θ response, universality, the dynamic procedure, the viscosity ladder, the error budget, streams & interval closure |
-| **Protocols** | all 26 studies with their gates and numbers straight from the pinned JSONs |
+| **Protocols** | all 27 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
 | **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 161 claims |
@@ -615,12 +621,12 @@ formula, a threshold, a source. A gate that cannot be computed fails honestly.
 [PASS] T5  response calculus           all 7 tensors  [PASS] T-D0 determinism             0.0e+00 (bitwise)
 [PASS] T-D1 linear response on DNS     4·10⁻⁵         [PASS] T-D2 b-shift of N_G          0.114–0.138
 [PASS] T-D3 κ_S shield on turbulence   5.6·10⁻⁴       [PASS] T-D4 curve position          C_s^B = 0.116
-[PASS] G1   bitwise №4 reproduction (№5) 0.0e+00        [PASS] G2–G3 filter axis (№5)       fwd 100%, plateau; [FILED] G4 registered band
+[PASS] G1   bitwise №4 reproduction (№5) 0.0e+00\*      [PASS] G2–G3 filter axis (№5)       fwd 100%, plateau; [FILED] G4 registered band
 [PASS] T-6A numerator response at 2Δ   5.6·10⁻⁹       [PASS] T-6B dynamic insertion (№6)  7.1·10⁻⁸
 [PASS] T-6C even channel ≤ odd (№6)    1.6·10⁻²       [PASS] G1–G5 ensemble (№7)          16/16 × {linear, forward, band}
 [PASS] S1–S3 between-run ensemble (№8)  bitwise, 96/96  [PASS] V1–V3 viscosity ladder (№9)  monotone, bitwise rung; [FILED] S4 registered band
 [PASS] E1–E6 error budget (№10)         t(3), closes: +3.88[+3.02,+4.75]e-4  [PASS] K1–K5 b-response axis (№11)  100 % forward; [FILED] K6 registered band
-[PASS] X1–X5 all six gates at k = 10 (№12)  t = 43.9, closes tight  [RESOLVED] the X2 record: the backscatter draw does not occur in the pinned ensemble
+[PASS] X0–X5 all six gates at k = 10 (№12)  t = 43.9, closes tight  [RESOLVED] the X2 record: the backscatter draw does not occur in the pinned ensemble
 [PASS] B0/D1 forced-stationary stage 1 (№19)  bitwise, P frozen  [FILED] B1/B2/B4/W4/W4b/W5 (№19)  the equilibrium: Re_λ 219.7, share 0.63; the escape registered
 [PASS] C0/D1/C2 stage 2 (№20)  Re_λ 172.9 IN BAND  [FILED] C1/C3/W4/W4b/W5 (№20)  the budget and slope/C_K/share bands; the map on record
 [PASS] N0–N3/N5–N8 natural forcing (№21)  4 profiles  [FILED] N4 (№21)  the share band's lower edge meets the P-floor state
@@ -655,11 +661,17 @@ a broken protocol. The evidence is kept as
 | №14 stream campaign | 7/7 gates | ✅ PASS |
 | №15 state-conditional r | 5/5 gates | ✅ PASS |
 | №16 backtransfer anatomy | 5/5 gates | ✅ PASS |
-| №17 cross-method | R1, R5 | ✅ PASS · 📋 R2, R3, R4, R6 filed |
+| №17 cross-method | R1–R6 | ✅ PASS (R1, R3, R5) · 📋 R2, R4, R6 filed |
 | №18 control constants | 4/4 gates | ✅ PASS |
 | №19 forced-stationary (R7 stage 1) | B0, D1 | ✅ PASS · 📋 B1, B2, B4, W4, W4b, W5 filed (the equilibrium: Re_λ 219.7, share 0.63) |
 | №20 forced-stationary stage 2 | C0, C2, D1 | ✅ PASS (Re_λ 172.9 IN BAND) · 📋 C1, C3, W4, W4b, W5 filed |
 | №21 natural-forcing response | N0–N3, N5–N8 per profile | ✅ PASS · 📋 N4 filed (the share band meets the P-floor state) |
+| №22 inferential re-audit | 6/6 gates | ✅ PASS |
+| №23 even-channel decomposition | X1–X6 | 📋 X2, X3, X5 filed (the X5 finding: even/odd separates the classes) |
+| №24 turnover universality | 5 gates | ✅ PASS · 📋 T1, T2 filed |
+| №25 identifiability budget | 6/6 gates | ✅ PASS |
+| №26 lemniscate track audit | 14/14 gates | ✅ PASS |
+| №27 engine audit G0 | 10/10 gates | ✅ PASS |
 
 </details>
 
@@ -684,15 +696,15 @@ Real numbers, counted on the committed tree (not aspirational):
 
 | Layer | Count | Detail |
 |---|---|---|
-| 🐍 Study code (`code/*.py`) | **37 files · 16,486 LOC** | 27 studies + pinned engine copies + 3 figure/GIF layers |
+| 🐍 Study code (`code/*.py`) | **37 files · 16,505 LOC** | 27 studies + pinned engine copies + 3 figure/GIF layers |
 | ⚙️ Engine (`engine/*.py`) | **7 modules · 2,192 LOC** | core, registry, claims, export, manifest, CLI, selftest |
 | 🧮 Lean 4 core (`verification/lean4`) | **352 theorems · 15 modules · 6,855 lines** | kernel-checked against Mathlib; 0 `sorry`, 0 `admit`, 0 project axioms |
-| 🧪 Tests (`tests/`) | **8 test files (+conftest) · 24 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
-| 📜 Theory (`theory/`) | **48 documents** | 26 EN + 20 RU study docs, 8,645 lines |
+| 🧪 Tests (`tests/`) | **9 test files (+conftest) · 24 tests** | registry schema, engine core, claims ledger, manifest integrity, figure determinism, №15 machinery, t-quantile |
+| 📜 Theory (`theory/`) | **49 documents** | 46 study docs (26 EN + 20 RU) + 3 guides, 8,659 lines |
 | 📋 Pinned protocols (`data/`) | **28 JSON** | 27 studies + 1 environment audit |
 | 🖼️ Figures (`assets/`) | **88 files** | the study figures, PNG+SVG × EN+RU |
 | 🎞️ Animations | **42 GIFs** | 20 EN + 20 RU study GIFs + 2 hero loops |
-| 🌐 Web laboratory (`web/`) | **438 files · 67.7 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
+| 🌐 Web laboratory (`web/`) | **498 files · 88.2 MB** | prebuilt React/Vite + KaTeX + figures + TS source |
 | 📚 Docs (`docs/`) | **10 files** | guides, claims ledger, derivations, glossary, roadmap, FAQ |
 | 🔒 Manifest (`MANIFEST.sha256`) | **every file pinned** | `sha256sum -c MANIFEST.sha256` verifies the whole folder |
 
@@ -702,14 +714,14 @@ Real numbers, counted on the committed tree (not aspirational):
 
 ```mermaid
 flowchart TD
-    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>21 studies + figures/GIF layers<br/>27 py · 14.0k LOC"]
-    ROOT --> THEORY["📁 theory/<br/>22 EN + 16 RU documents"]
-    ROOT --> DATA["📁 data/<br/>22 pinned protocols"]
-    ROOT --> ASSETS["📁 assets/<br/>80 figures · 42 GIFs<br/>📁 branding/"]
+    ROOT["research_b_bridge/"] --> CODE["📁 code/<br/>27 studies + figures/GIF layers<br/>37 py · 16.5k LOC"]
+    ROOT --> THEORY["📁 theory/<br/>26 EN + 20 RU documents<br/>+ 3 guides"]
+    ROOT --> DATA["📁 data/<br/>28 pinned protocols"]
+    ROOT --> ASSETS["📁 assets/<br/>88 figures · 42 GIFs<br/>📁 branding/"]
     ROOT --> ENGINE["📁 engine/<br/>7 modules · the checks"]
     ROOT --> WEB["📁 web/<br/>the React/Vite laboratory<br/>+ 📁 source/ (TypeScript)"]
-    ROOT --> DOCS["📁 docs/<br/>15 files: audits, claims,<br/>guides, roadmap, FAQ, snapshot"]
-    ROOT --> TESTS["📁 tests/<br/>8 pytest files"]
+    ROOT --> DOCS["📁 docs/<br/>10 files: guides, claims,<br/>derivations, glossary, roadmap, FAQ"]
+    ROOT --> TESTS["📁 tests/<br/>9 pytest files"]
     ROOT --> TOOLS["📁 tools/<br/>JHTDB comparator"]
     CODE -->|"produces"| DATA
     DATA -->|"feeds"| ENGINE
@@ -729,8 +741,8 @@ pie title 196 verification gates across the 27 studies
 
 | Outcome | Count | Studies involved |
 |---|---|---|
-| ✅ **PASS** | 166 | №1–№12 fully (10/10 streams forward); №13 (W0/W2/W3), №14 (7/7), №15 (5/5), №16 (5/5), №17 (R1/R5), №18 (4/4), №19 (B0/D1), №20 (C0/C2/D1), №21 (N0–N3, N5–N8), №22 (6/6), №25, №26 (14/14) |
-| 📋 **FILED** | 30 | №4 TD1_m31 · №5 G4 · №8 S4 · №11 K6 · №13 W1/W4/W4b/W5 · №17 R2/R3/R4/R6 · №19 B1/B2/B4/W4/W4b/W5 · №20 C1/C3/W4/W4b/W5 · №21 N4 (all four profiles) · №23 X2/X3/X5 · №24 T1/T2 |
+| ✅ **PASS** | 166 | №1–№3, №6, №7, №9, №10, №12, №14–№16, №18, №22, №25–№27 fully (93 gates); №4 (7/8), №5 (3/4), №8 (3/4), №11 (5/6), №13 (W0 bitwise + W2/W3/W5), №17 (R1/R3/R5), №19 (B0/D1), №20 (C0/C2/D1), №21 (N0–N3, N5–N8 × 4 profiles), №23 (X1/X4/X6), №24 (3/5) — 73 more |
+| 📋 **FILED** | 30 | №4 TD1_m31 · №5 G4 · №8 S4 · №11 K6 · №13 W1/W4/W4b · №17 R2/R4/R6 · №19 B1/B2/B4/W4/W4b/W5 · №20 C1/C3/W4/W4b/W5 · №21 N4 (all four profiles) · №23 X2/X3/X5 · №24 T1/T2 |
 
 A filed gate is not a sweep-under-the-rug: it is a **measured deviation with
 a structural diagnosis**, recorded in the protocol's `filed_finding` block,
@@ -770,9 +782,17 @@ gantt
     No.19 forced-stationary s1    :done, n19, 2026-12-12, 1d
     No.20 forced-stationary s2    :done, n20, 2026-12-12, 1d
     No.21 natural forcing         :done, n21, 2026-12-12, 1d
+    section the atlas era
+    No.22 inferential re-audit    :done, n22, 2026-12-14, 1d
+    No.23 even channel            :done, n23, 2026-12-14, 1d
+    No.24 turnover universality   :done, n24, 2026-12-14, 1d
+    No.25 identifiability budget  :done, n25, 2026-12-14, 1d
+    No.26 lemniscate track        :done, n26, 2026-12-14, 1d
+    No.27 engine audit G0         :done, n27, 2026-12-14, 1d
     section audits
     the 2026-12-11 audit          :crit, a1, 2026-12-11, 1d
     the 2026-12-12 addendum       :crit, a2, 2026-12-12, 1d
+    the 2026-12-14 atlas integration :crit, a3, 2026-12-14, 1d
 ```
 
 ---
@@ -805,6 +825,12 @@ pinned protocol and its figure/animation set:
 | №19 forced-stationary (R7 s1) | [`theory/19…`](theory/19_forced_stationary.md) | `p19s` | — | — | Studies → forced-stationary |
 | №20 forced-stationary (R7 s2) | [`theory/20…`](theory/20_forced_stationary_stage2.md) | `p20t` | — | — | Studies → forced-stationary |
 | №21 natural-forcing response | [`theory/21…`](theory/21_natural_forcing.md) | `p21u` | — | — | Studies → natural forcing |
+| №22 inferential re-audit | [`theory/22…`](theory/22_inferential_reaudit.md) | `p22x` | — | — | Studies · Protocols |
+| №23 even-channel decomposition | [`theory/23…`](theory/23_even_channel_decomposition.md) | `p23x` | — | — | Studies · Protocols |
+| №24 turnover universality | [`theory/24…`](theory/24_turnover_universality.md) | `p24x` | — | — | Studies · Protocols |
+| №25 identifiability budget | [`theory/25…`](theory/25_identifiability_budget.md) | `p25x` | — | — | Studies · Protocols |
+| №26 lemniscate track audit | [`theory/26…`](theory/26_lemniscate_track.md) | `p26x` | fig26 | — | Studies · Protocols |
+| №27 engine audit G0 | — | `p27x` | — | — | Protocols |
 
 ---
 
@@ -939,24 +965,27 @@ lives at `research_col_smar/research_b_bridge/` and runs self-contained
 The full open-axis ledger lives in [`docs/ROADMAP.md`](docs/ROADMAP.md),
 ordered by value ÷ cost. R1–R3, R5 and R6 are executed (№8, №11, №13–№15);
 R7 stage 1 (№19) and stage 2 (№20) are executed — the stage-2 verdict: the
-[150, 180] band is not reachable by P-scaling alone at 48³. The top of the
-queue:
+Re-targeted freeze P_STAR = 0.98 holds Re_λ 172.9 inside [150, 180]
+(C2 PASS), while the budget and the band-shape gates are filed; the
+registered escape is the stage-3 ν-matched variant. The top of the queue:
 
 ```mermaid
 flowchart TD
-    R7S3["① the ν-matched forced-stationary variant<br/>(R7 stage 3: move Re by ν at held stationarity)"] --> R8["② the k = 30/50 sampling plan<br/>(№15: half-width → 3.5·10⁻⁵; the driver is parameterized)"]
-    R8 --> R9["③ the full-period solar/tidal response<br/>(№21's registered continuation)"]
-    R9 --> R10["④ the JHTDB cross-validation<br/>(tools/jhtdb_compare.py)"]
+    R7S3["① the ν-matched forced-stationary variant<br/>(R7 stage 3: move Re by ν at held stationarity)"] --> R8["② the r-precision streams<br/>(R8, re-aimed by №25: 5 % SE → 1.3 streams ≈ 0.11 h)"]
+    R8 --> R9A["③ the lemniscate continuations<br/>(R9a: the 3-D torsion channel, the 2b/3b sweep)"]
+    R9A --> R9["④ the JHTDB cross-validation<br/>(tools/jhtdb_compare.py)"]
 ```
 
 | Axis | Study that opened it | The escape |
 |---|---|---|
 | the Re band at held stationarity | №19/№20 (the forced equilibrium floor) | stage 3: the ν-matched variant |
-| the conditional sampling plan | №15 | k = 30/50 → half-width 3.5·10⁻⁵ |
-| the selection percentile | №18 | the campaign narrows 0.67 |
-| the backscatter census | №12/№15 (p̂ = 0.10) | more draws → Clopper–Pearson narrows |
+| the conditional sampling plan | №15 | k = 30/50 → half-width 3.5·10⁻⁵ (re-aimed by №25 at the relative SE of r) |
+| the selection percentile | №18 | saturated at exactly 2/3 (№25) — sharpen the relative SE of r instead |
+| the backscatter census | №12/№15 (p̂ = 0.0) | more draws → Clopper–Pearson narrows |
 | the even-channel scatter | №7 (median 0.66) | the forced-stationary protocol (R4, re-scoped to R7) |
 | the share band at the P-floor state | №21 (N4 filed) | the share band re-scoped per state class |
+| the lemniscate continuations | №26 | the 3-D torsion channel, the 2b/3b sweep (R9a) |
+| the full-period natural-forcing response | №21 | the registered full-period sweep |
 
 ---
 
@@ -967,7 +996,7 @@ flowchart TD
 No. `b = 1/(4π + 2√3)` is a geometric constant fixed before the program
 started; every protocol re-asserts it at startup and locks its value into the
 JSON. №18 is the study that asks the opposite question — *is the pinned `b`
-selected by the data?* — and answers: data-compatible (r(b) = 1.29 inside the
+selected by the data?* — and answers: data-compatible (r(b) = 0.121 inside the
 conditional interval), 67th percentile among uniform controls (p18r: 0.6715; the №25 closed form: 2/3 exactly).
 </details>
 
@@ -1031,19 +1060,21 @@ See the root repository `CITATION.cff`, or the module's own
   year        = {2026},
   version     = {5.0.0},
   url         = {https://github.com/wild8highlander/navier-stokes-b},
-  note        = {Twenty-one pinned studies (No.1--21) from the moment-closure audit
-                 to the forced-stationary calibration and the natural-forcing
-                 response, with a claims ledger re-deriving every printed number
-                 from the pinned protocols}
+  note        = {Twenty-seven pinned studies (No.1--27) from the moment-closure audit
+                 to the forced-stationary calibration, the natural-forcing
+                 response, the analytical atlas and the wave-device audit,
+                 with a claims ledger re-deriving every printed number from
+                 the pinned protocols}
 }
 ```
 
-For the theory, cite the twenty-one documents in [`theory/`]: the κ_S
-closure audit, the B_θ response theory, the joint universality theorem, the
-DNS measurement of the unified functional, the filter-width scaling, the
-dynamic-procedure insertion theorem, the ensemble robustness study, the
-campaign papers №8–№18, the forced-stationary ladder №19–№20 and the
-natural-forcing response №21 (b-bridge Research №1–21), 2026.
+For the theory, cite the study documents in [`theory/`] (one per study,
+26 EN + 20 RU): the κ_S closure audit, the B_θ response theory, the joint
+universality theorem, the DNS measurement of the unified functional, the
+filter-width scaling, the dynamic-procedure insertion theorem, the ensemble
+robustness study, the campaign papers №8–№18, the forced-stationary ladder
+№19–№20, the natural-forcing response №21 and the atlas audits №22–№26
+(b-bridge Research №1–26), 2026.
 
 ---
 
@@ -1084,6 +1115,6 @@ this module changes the license of the parent repository.
 
 
 *Built in the KASKAD-LAB style: one geometric constant, two routes,
-twenty-one studies, zero tuning.*
+twenty-seven studies, zero tuning.*
 
 </div>

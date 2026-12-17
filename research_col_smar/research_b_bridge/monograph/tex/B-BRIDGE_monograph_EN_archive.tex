@@ -55,10 +55,17 @@
 
 \cleardoublepage
 \chapter*{PREFACE}
+This volume collects the b-bridge research programme in one place: a single geometric constant, \$b  =  1/(4\textbackslash{}pi + 2\textbackslash{}sqrt\{3\}) \textbackslash{}approx 0.06238\$, set by the build of the rotation operator, and the attempt to read the two empirical constants of turbulence out of it. The Smagorinsky constant is reached by the amplitude route, the Kolmogorov constant by the sign-bearing route, and the whole derivation is arranged as a ladder of studies, each closed by a pre-registered protocol with machine-checked gates. Nothing in the book is asserted from taste: every printed number is either a theorem with a machine proof or a measurement with a pinned protocol, and the claims ledger of the repository re-derives all of them on demand.
+
+The reading discipline is the same as the working discipline of the module. Theorems and measurements are typographically distinct; every deviation from a registered band is filed and printed, not erased; the state of the flow travels with every number as a passport. Three honest negative outcomes — the viscosity ladder, the resolved \$96\textasciicircum{}3\$ budget and the first-order R7 balance — are kept in the text precisely because they carry the diagnosis forward and define the next designs.
+
+The electronic edition is reproducible end to end: the protocols carry the SHA-256 of the sources that produced them, reruns are bitwise identical, and the repository engine re-verifies every claim in minutes on one machine. The reader who wishes to check a single number of this book may do so without trusting the authors; the web laboratory that ships with the module makes the same machinery usable from a browser.
+
 
 \mainmatter
 
 \chapter*{INTRODUCTION}
+\phantomsection
 \addcontentsline{toc}{chapter}{INTRODUCTION}
 The problem of the empirical constants and the place of geometry in it
 
@@ -71,11 +78,15 @@ The book is built as a proof of this statement, and every link of the proof is c
 The discipline of exposition is the one of the best experimental monographs: every number is either derived algebraically or quoted from a pinned protocol with a tolerance; every protocol is reproduced bitwise by a generating script; every threshold is printed before the data. The computer is verified by an independent implementation of the reference — the nonlinear term of the engine matches the exact dealiased Leray term to machine precision. The formal layer of the repository carries 352 theorems checked by the Lean 4 kernel without a single ad hoc axiom. The reader can move from formula to formula, from number to protocol, or from protocol to bytes of code — all three routes lead to the same text.
 
 
-\part{PART 0.. THE GOAL OF THE BOOK AND THE INSTRUMENT}
+\part*{PART 0. THE GOAL OF THE BOOK AND THE INSTRUMENT}
+\phantomsection
+\addcontentsline{toc}{part}{PART 0. THE GOAL OF THE BOOK AND THE INSTRUMENT}
 What is derived, what is measured and on which computer every number stands
 
 
-\chapter{1. The single goal: constants from geometry}
+\chapter*{Chapter 0.1. The single goal: constants from geometry}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 0.1. The single goal: constants from geometry}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -102,7 +113,7 @@ Such a derivation differs from classical attempts in principle. The constants ar
 
 The two routes mentioned above deserve separate words, because their pair forms the bridge. Route A is what every LES user does: tune the Smagorinsky constant to reproduce the energy flux through the filter; its statistics is amplitude — it looks at $\langle |\bar{S}|3\rangle$ and is therefore insensitive to the sign of the insertion: the parity rules shield it up to quadratic orders. Route B is what the Germano a priori test does: it compares the subgrid stresses at two filter levels and reads their signed third-order correlation; signed third moments respond to the rotation linearly — on any field, even Gaussian. The bridge is the obligation to measure both routes on the same field and to write out how their shares are connected: after that no rhetoric about the «distinctness» of the angle can replace a two-column table.
 
-A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids $48^{3}$–$96^{3}$, $\nu$  =  0.0035–0.028, forcing — solenoidal white noise with |k| $\le$ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.
+A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids $48^{3}$–$96^{3}$, $\nu$  =  0.0035–0.01, forcing — solenoidal white noise with |k| $\le$ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.
 
 THE PRINCIPLE OF THE BOOK $\cdot$ ONE INPUT, ONE GOAL
 
@@ -111,7 +122,9 @@ The only numerical input of the program is the geometric constant b $=$ $\frac{1
 A consequence for reading: every chapter of the book answers the same question — what contribution this geometry makes to the Smagorinsky and Kolmogorov constants at this step of the derivation.
 
 
-\chapter{2. Conventions and notation}
+\chapter*{Chapter 0.2. Conventions and notation}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 0.2. Conventions and notation}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -135,7 +148,9 @@ In the module code u$'$\_code $=$ $\sqrt{\,}$(2$\cdot \Sigma E_{k}$)  =  $\sqrt{
 On the rule of negative results — because it determines the fate of several chapters. A protocol whose gates fail is not rewritten or deleted: it stays a pinned record, and the fix is a new pre-registered design. The book has few such records and each is visible: the viscosity ladder (Chapter 20), the $96^{3}$ gates (Chapter 24), the first-order R7 balance (Chapter 25), the synthetic-field class (Chapter 5), the floor «the channel does not vanish» on the wide sharp axis (Chapter 19). In this system a negative result costs more than a positive one: it reshapes the work plan and leaves no room for retrospective tuning.
 
 
-\chapter{3. The verified computer (No. 27)}
+\chapter*{Chapter 0.3. The verified computer (No. 27)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 0.3. The verified computer (No. 27)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -171,7 +186,9 @@ For reading the constants this means: every measured number below stands on a co
 Why this matters precisely for deriving constants. The Route-A master relation reduces the Smagorinsky constant to the spectrum and the intermittency; Route B reduces it to the third moments of the solved field. Both routes read the solution of the Navier–Stokes equation — and if the solver solved a different equation, the derivation of constants would be reading that one. Check No. 27 excludes this possibility: the flux balance on the verified engine closes within 7.7 \%, and the isotropic third moments hold to 1.094 $\pm $ 0.027. The whole chain «geometry $\to$ constants» below stands on this foundation.
 
 
-\chapter{4. Types of statements and the rhythm of reading}
+\chapter*{Chapter 0.4. Types of statements and the rhythm of reading}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 0.4. Types of statements and the rhythm of reading}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -193,11 +210,15 @@ The single goal is formulated: both empirical constants are functions of the coh
 }}
 \end{center}
 
-\part{PART I.. THE GEOMETRIC INPUT}
+\part*{PART I. THE GEOMETRIC INPUT}
+\phantomsection
+\addcontentsline{toc}{part}{PART I. THE GEOMETRIC INPUT}
 The rotation operator, the constant b and kinematics independent of any solver
 
 
-\chapter{The Rodrigues rotation, the constant b and Beltrami fields}
+\chapter*{Chapter 1. The Rodrigues rotation, the constant b and Beltrami fields}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 1. The Rodrigues rotation, the constant b and Beltrami fields}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -227,7 +248,9 @@ The number b $=$ 0.06238119412102824 is printed with all significant digits of d
 The kinematic check requires not a single step of field evolution: the measurement of $\langle |w|2\rangle$/$\langle |u|2\rangle$ and $\langle cos2ψ\rangle$ is done on any saved snapshots. This chapter is therefore the only one whose numbers can be called «eternal»: they are recomputed on every new ensemble of any program, any grid and any solver. When the computer changes, Chapter 1 needs no edits — and that is not luck but a consequence of its layer: kinematics does not know about the engine.
 
 
-\chapter{Divergence of the generator and the Helmholtz split}
+\chapter*{Chapter 2. Divergence of the generator and the Helmholtz split}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 2. Divergence of the generator and the Helmholtz split}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -253,7 +276,9 @@ On the apparatus side of measuring the split. The directional derivative is meas
 On the connection with the regularity of the axis — a preview of Chapter 24. The divergence of the generator depends on $\nabla\times\omega$, and $\omega$  =  $\omega$/|$\omega$| is not band-limited: the division amplifies small scales, and the derivatives of the axis are the noisiest objects of the construction. The measured rms($\nabla\cdot$w)/rms|$\omega$| $=$ 1.5–1.7 is a symptom of this unboundedness. While the operator is applied in first order to a cubic functional, the axis noise does not break the identities — it gives finite corrections measured in Chapters 3 and 24. Any future protocol that wants to go beyond first order in s must first solve the band question of the axis.
 
 
-\chapter{The Euclidean clocks of the field}
+\chapter*{Chapter 3. The Euclidean clocks of the field}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 3. The Euclidean clocks of the field}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -283,7 +308,9 @@ The verified-engine numbers: $dN_{G}$/dt  =  -1.07$\cdot10^{-4}$, $D_{NL}$  =  +
 What the theorem forbids. It forbids reading r as an independent «strength» of the flow: r $=$ b $\cdot$ N$^{(1)}$/$N_{G}$ contains $dN_{G}$/dt through the clocks, and the decay phase is therefore not «state number two» but a variable inside the formula. The statements about «reversal» and window phases are consequences of the evolution of $dN_{G}$/dt, and the registration rule (the window phase is a mandatory covariate of the protocol) makes them reproducible. For the derivation of constants this means: the stationary branch R7, where $dN_{G}$/dt $\to$ 0, is the clean window in which the response is predicted by the budget and not by the phase.
 
 
-\chapter{Pure geometry: the lemniscate track (No. 26)}
+\chapter*{Chapter 4. Pure geometry: the lemniscate track (No. 26)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 4. Pure geometry: the lemniscate track (No. 26)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -314,11 +341,15 @@ The operator $B_\theta$ is a pointwise Rodrigues rotation with the constant b  =
 }}
 \end{center}
 
-\part{PART II.. THE RESPONSE CALCULUS}
+\part*{PART II. THE RESPONSE CALCULUS}
+\phantomsection
+\addcontentsline{toc}{part}{PART II. THE RESPONSE CALCULUS}
 The series in s, the parity rules, the coefficients — the algebra on which the derivation of the constants stands
 
 
-\chapter{The series in s and the parity rules}
+\chapter*{Chapter 5. The series in s and the parity rules}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 5. The series in s and the parity rules}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -355,7 +386,9 @@ NUMERICAL RESULT $\cdot$ PROTOCOL P2B
 Identity T1 (master expansion): 1.9–3.6$\cdot10^{-16}$ against a $10^{-10}$ bound. Divergence identity T2: 1.3–1.4$\cdot10^{-15}$. Mirror equivariance T4: 0.73–1.6$\cdot10^{-15}$. Linear Germano response: exact to  $\le$  3$\cdot10^{-8}$ relative. Linear triad response M3$^{(1)}$: exact to  $\le$  6$\cdot10^{-8}$. Linear $\kappa _S$ coefficient: matches to  $\le$  0.2 \%. $all_{pass}$ $=$ true.
 
 
-\chapter{The series coefficients and the unified functional}
+\chapter*{Chapter 6. The series coefficients and the unified functional}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 6. The series coefficients and the unified functional}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -394,7 +427,9 @@ Even $N_{G}$ channel (s$^{2}$) & +9.35 / +2.49$\cdot10^{-3}$ (gauss) & 0.35–0.
 \bottomrule
 \end{tabular}\end{center}
 
-\chapter{Galilean non-invariance of the channel}
+\chapter*{Chapter 7. Galilean non-invariance of the channel}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 7. Galilean non-invariance of the channel}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -412,7 +447,9 @@ How the Galilean sensitivity vector q is measured. On each snapshot the field is
 The frame axiom has a reverse side too: it protects the ensemble statements. The mean of q over an isotropic ensemble is zero, so campaigns averaged over flows do not feel boosts at all: the Galilean question is a question of single snapshots and single profiles. This also explains the outcome of stage 3 of campaign R7: the natural forcing profiles introduce a nonzero $\langle u\rangle$, and without the Ц9 caveat the comparison of their responses with the synthetic ones would be a categorical error — protocol No. 21 performed exactly that reduction to the frame $\langle u\rangle$ $=$ 0.
 
 
-\chapter{The inherited budget laws}
+\chapter*{Chapter 8. The inherited budget laws}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 8. The inherited budget laws}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -442,11 +479,15 @@ The series in s and the parity rules are proven and verified to machine zeros: s
 }}
 \end{center}
 
-\part{PART III.. THE SMAGORINSKY CONSTANT — ROUTE A}
+\part*{PART III. THE SMAGORINSKY CONSTANT — ROUTE A}
+\phantomsection
+\addcontentsline{toc}{part}{PART III. THE SMAGORINSKY CONSTANT — ROUTE A}
 Lilly flux matching with explicit strain intermittency: where the constant comes out of the spectrum
 
 
-\chapter{The master relation with explicit $\kappa _S$}
+\chapter*{Chapter 9. The master relation with explicit $\kappa _S$}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 9. The master relation with explicit $\kappa _S$}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -515,11 +556,15 @@ The Lilly master relation is corrected: $C_{s}$  =  1/($\pi$(3C\_K/2$)^{3/4}\sqr
 }}
 \end{center}
 
-\part{PART IV.. THE SMAGORINSKY CONSTANT — ROUTE B}
+\part*{PART IV. THE SMAGORINSKY CONSTANT — ROUTE B}
+\phantomsection
+\addcontentsline{toc}{part}{PART IV. THE SMAGORINSKY CONSTANT — ROUTE B}
 The Leonard numerator, the Clark limit and the closed constant without empirical inputs
 
 
-\chapter{Clark–Betchov: the base $N_{G}$ is enstrophy production}
+\chapter*{Chapter 10. Clark–Betchov: the base $N_{G}$ is enstrophy production}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 10. Clark–Betchov: the base $N_{G}$ is enstrophy production}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -547,7 +592,9 @@ On one frequent misunderstanding — that the theorem «explains the whole signa
 On the Clark check on a fresh flow — a detail that raises trust. The ratio $Π_Gauss$/$Π_Clark$ is measured on two independent flows; the series of values differ by 2–35 \% (different fields), but the slope of the increment — \textasciitilde{}$\Delta^{2}$ — coincides. A form check on independent data is a stronger test than a level match on one field, because it is insensitive to amplitude calibration: not «we reproduced the number» but «we reproduced the law».
 
 
-\chapter{The closed constant of Route B}
+\chapter*{Chapter 11. The closed constant of Route B}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 11. The closed constant of Route B}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -569,7 +616,9 @@ NUMERICAL RESULT $\cdot$ THE Ц7 CLOSURE
 Measured C\_sB$^{2}$ $=$ 9.92$\cdot10^{-3}$; the Clark limit — 9.78$\cdot10^{-3}$ (1.4 \%); the closed formula — 9.47$\cdot10^{-3}$ (4.5 \%). Gate G7  $\le$  10 \% — passed. All three coefficients of the formula (35, $15^{3/2}$, 24) are analytic; no empirical input is used.
 
 
-\chapter{Analyticity of the filter kernel}
+\chapter*{Chapter 12. Analyticity of the filter kernel}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 12. Analyticity of the filter kernel}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -599,11 +648,15 @@ The Route-B base is the enstrophy production of classical turbulence: the positi
 }}
 \end{center}
 
-\part{PART V.. DERIVING THE PAIR ($C_{s}$, $C_{K}$): THE UNIVERSALITY CURVE}
+\part*{PART V. DERIVING THE PAIR ($C_{s}$, $C_{K}$): THE UNIVERSALITY CURVE}
+\phantomsection
+\addcontentsline{toc}{part}{PART V. DERIVING THE PAIR ($C_{s}$, $C_{K}$): THE UNIVERSALITY CURVE}
 The two-route system, the rotation $B_\theta$ and how the pair of constants becomes a function of the coherent state
 
 
-\chapter{Determinism of the curve (J1)}
+\chapter*{Chapter 13. Determinism of the curve (J1)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 13. Determinism of the curve (J1)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -632,7 +685,9 @@ The practice of inversion. The formula $C_{K}$(s)  =  (2/3)[$\pi^{2}\kappa _S$(s
 On the protocol side of the theorem. The sweep of protocol No. 3 is 23 angles on each of the four fields, 92 points in total; 30 of them have B > 0, and on all thirty the inversion identity is verified arithmetically. The curve is defined where Route B produces a constant; on the negative branches (backscatter phases) the system honestly has no solution, and the protocol prints this as part of the curve definition, not as a measurement defect.
 
 
-\chapter{Response of the curve to the rotation (J2)}
+\chapter*{Chapter 14. Response of the curve to the rotation (J2)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 14. Response of the curve to the rotation (J2)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -673,7 +728,9 @@ coherent r1 & -0.088 \% & +0.143 \% \\
 The even shift of the spectrum is pure Leray bookkeeping: the projected shell amplitude at $\theta _b$ gives $c_{k}$(b)/$c_{k}$(0)  =  0.9993–1.0008 at a projected energy of 0.9985–0.9987 — the same -0.13...-0.15 \% of the compressive part as in Chapter 1. Route A and $C_{K}$ are shielded; Route B is not.
 
 
-\chapter{The balance angle and the turnover law (J3)}
+\chapter*{Chapter 15. The balance angle and the turnover law (J3)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 15. The balance angle and the turnover law (J3)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -730,7 +787,9 @@ The turnover angle is the analytic root of the quadratic equation in the series 
 The meaning of the theorem for the derivation of constants is a quantitative bound on the role of geometry. A pure kinematic insertion is a correction channel with a measurable ceiling, not an autonomous closure: it sets the sign, the linearity and the 21–22 \% share at $\theta _b$, and the remainder belongs to the dynamical coherent base of the real cascade $N_{G}$(0) — the one measured by the protocols of Part VI. Such a structure makes the statement «b participates in obtaining the constants» precise: the contribution has a formula, a sign, an order and a measured magnitude.
 
 
-\chapter{The physical angle $\theta _b$: constant injection (J4)}
+\chapter*{Chapter 16. The physical angle $\theta _b$: constant injection (J4)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 16. The physical angle $\theta _b$: constant injection (J4)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -774,7 +833,9 @@ On the choice of the hand — why $\theta _b$ and not -$\theta _b$. The numerato
 The numbers of this verdict transfer to the real cascade without changing the code: the unified functional applied to the DNS ensemble gives b$\cdot$N$^{(1)}$/$N_{G}$(0) $=$ 0.114–0.138 — the geometric channel adds 11–14 \% of the dynamical base (Chapter 18). This is the second, independent series of evidence of the geometry's participation in the constants: on the synthetic class 21–22 \% of Route A, on turbulence a two-digit share of the dynamical base at the same physical angle.
 
 
-\chapter{The dynamic procedure: the T-6B insertion}
+\chapter*{Chapter 17. The dynamic procedure: the T-6B insertion}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 17. The dynamic procedure: the T-6B insertion}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -808,11 +869,15 @@ The pair ($C_{s}$, $C_{K}$) is a unique function of the measured coherent state:
 }}
 \end{center}
 
-\part{PART VI.. MEASUREMENT ON THE REAL CASCADE}
+\part*{PART VI. MEASUREMENT ON THE REAL CASCADE}
+\phantomsection
+\addcontentsline{toc}{part}{PART VI. MEASUREMENT ON THE REAL CASCADE}
 The unified functional on DNS, the filter axis, the ensembles, the campaigns — the numbers on which the geometric contribution stands
 
 
-\chapter{The reference ensemble: the unified functional on DNS (No. 4)}
+\chapter*{Chapter 18. The reference ensemble: the unified functional on DNS (No. 4)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 18. The reference ensemble: the unified functional on DNS (No. 4)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -847,7 +912,9 @@ On the resolution — without euphemisms. At $48^{3}$ there is no inertial range
 Why one functional and not seven scripts. A single pass computes N$^{(1)}$, $N_{G}$(0), the b-shift, $\kappa _S$($\Delta$), $\langle |\bar{S}|3\rangle$ and the triad carrier on one snapshot with one set of normalizations; the boundaries between scripts are where classical pipelines lose consistency. This is exactly why the headline numbers of the chapter are consistent by construction: they are read from one protocol, P4D.
 
 
-\chapter{The filter-width axis (No. 5, No. 11)}
+\chapter*{Chapter 19. The filter-width axis (No. 5, No. 11)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 19. The filter-width axis (No. 5, No. 11)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -895,7 +962,9 @@ The Gaussian family behaves differently from the sharp one — and the differenc
 The curve r($\Delta$) — the central measurement of No. 11 — is read through the analyticity of Ц8 (Chapter 12): the sharp family decays through shell-transfer points, the Gaussian stands nearly flat on the analytic plateau. For the derivation of constants this means: the geometric share in the Smagorinsky constant is a function of ($\Delta$, family, state), and its values at $\Delta$ $=$ 4dx — 11–14 \% of the dynamical base — are consistent with the 21–22 \% Route-A injection on synthetics through their own state passports.
 
 
-\chapter{The viscosity ladder (No. 9)}
+\chapter*{Chapter 20. The viscosity ladder (No. 9)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 20. The viscosity ladder (No. 9)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -923,10 +992,12 @@ The negative result of the ladder defined the strategy for the next two studies.
 
 On the robustness of the sign in dissipation — a side finding of the ladder. The base fell by a factor 18.7, but its sign survived on 48/48 snapshots across all four steps: even in deep dissipation the third-moment structure does not lose its sign. This observation grew into law C1 (sign invariance) and confirms that the coherent base is a structural property of the cascade asymmetry, not of the energy budget scale.
 
-On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table ($\nu$  =  0.01 — a separate world with $Re_\lambda$ $\approx$ 12 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.
+On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table ($\nu$  =  0.01 — a separate world with $Re_\lambda$ $\approx$ 9 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.
 
 
-\chapter{Ensemble and robustness (No. 7, No. 8)}
+\chapter*{Chapter 21. Ensemble and robustness (No. 7, No. 8)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 21. Ensemble and robustness (No. 7, No. 8)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -935,12 +1006,14 @@ Question: is the verdict robust to the ensemble? & Answer: 16/16 realizations in
 \end{tabular}\end{center}
 
 \section*{21.1. The ensemble of realizations (No. 7)}
+\phantomsection
 \addcontentsline{toc}{section}{21.1. The ensemble of realizations (No. 7)}
 The seventh study checks whether the headline numbers of No. 4 are ensemble facts and not the property of one window. Sixteen fresh realizations — eight Gaussian and eight coherent — are run through the same functional. The probe linearity holds on all realizations; the forward base sign 16/16; the manufactured constant 0.214 $\pm $ 0.006 (Gaussian) and 0.202 $\pm $ 0.013 (coherent) of Route A — 16/16 inside the pre-registered band [0.15 ... 0.30]; the cubic coefficient c$_{3}$ $=$ -0.432 $\pm $ 0.030 — the same sign and magnitude on every realization.
 
 \begin{center}\small\itshape Fig. 7. Ensemble robustness (No. 7): the injected constant inside the band on 16/16 realizations — the synthetic classes against the pinned cascade.\end{center}
 
 \section*{21.2. The ensemble of flows (No. 8)}
+\phantomsection
 \addcontentsline{toc}{section}{21.2. The ensemble of flows (No. 8)}
 The eighth study changes the robustness axis: not realizations but forcing flows. Four flows give 96 snapshots; the first flow must reproduce the pinned No. 4 ensemble bitwise — the check that the campaign stands on the same engine. The result: a forward base on 96/96 snapshots; the magnitude is scattered between the flows — the signal of the future cluster statistics.
 
@@ -952,7 +1025,9 @@ The discovery of the dispersion structure — between flows, not between snapsho
 On the classification of realizations — a small plot with a big consequence. The sixteen realizations of No. 7 were divided into two classes by construction: eight Gaussian and eight coherent. The classification proved not decorative: the even channel separated the classes (median 0.66 on the Gaussian class), and No. 23 transferred the classification to the pinned DNS ensemble: E(DNS) $=$ -3.754269$\cdot10^{-5}$ against E(Gaussian)  =  +9.35$\cdot10^{-3}$ — a gap of two and a half orders. Three functionals of one snapshot form a cheap field-class classifier.
 
 
-\chapter{The error budget and closing the interval (No. 10, No. 12, No. 14, No. 22)}
+\chapter*{Chapter 22. The error budget and closing the interval (No. 10, No. 12, No. 14, No. 22)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 22. The error budget and closing the interval (No. 10, No. 12, No. 14, No. 22)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -961,12 +1036,14 @@ Question: which intervals are honest? & Answer: cluster t-intervals; the base cl
 \end{tabular}\end{center}
 
 \section*{22.1. The statistical error budget (No. 10)}
+\phantomsection
 \addcontentsline{toc}{section}{22.1. The statistical error budget (No. 10)}
 The tenth study answers the question «what are the honest intervals?». The population of 96 snapshots of four flows is decomposed by a nested ANOVA: snapshots nested in flows, flows in the population. The between-flow share of the variance is 0.98–1.00 for every coherent quantity — almost all the variability of the base and the responses is between trajectories. The naive «by snapshots» interval at 96 snapshots gives a narrow but false band; the correct two-stage t-interval is \textasciitilde{}5 times wider — and exactly that one is printed in all protocols.
 
 \begin{center}\small\itshape Fig. 9. The error budget (No. 10): the confidence interval \textasciitilde{}5$\times$ wider than naive; at k $=$ 4 the base sign is statistically resolved, the magnitude is not.\end{center}
 
 \section*{22.2. The campaigns k $=$ 10 and k $=$ 16 (No. 12, No. 14)}
+\phantomsection
 \addcontentsline{toc}{section}{22.2. The campaigns k $=$ 10 and k $=$ 16 (No. 12, No. 14)}
 The twelfth study is the first campaign. Six fresh flows S5–S10 joined with the pinned S1–S4: k $=$ 10, 240 snapshots. The hierarchical t(9)-interval of the coherent base closes: $N_{G}$(0)  =  +1.864$\cdot10^{-4}$ [+0.799 ... +2.930]$\cdot10^{-4}$, t  =  3.96 against the critical 2.262. The fourteenth study adds six more fresh flows S11–S16: k  =  16, 384 snapshots, $N_{G}$(0)  =  +2.23$\cdot10^{-4}$ [+1.39 ... +3.07]$\cdot10^{-4}$, t  =  5.66. The intervals compress by the t-quantile of clusters, not by $\sqrt{N}$ over snapshots — four flows could not have closed them in principle.
 
@@ -975,6 +1052,7 @@ The closing cascade — over dependent quantities. When the base closed at k $=$
 
 
 \section*{22.3. The standard-error audit (No. 22)}
+\phantomsection
 \addcontentsline{toc}{section}{22.3. The standard-error audit (No. 22)}
 Audit No. 22 — the program found in itself an error of the error scale and published it. Three standard-error conventions coexisted in the module, and each of the three campaign stages used its own. The identification is bitwise: the recorded SE reproduces exactly when n is substituted as the number of audited quantities (16) and not as the number of snapshots per flow (24) — the factor 1.224745 $=$ $\sqrt{\,}$(24/16); at stage No. 10 the recorded SE is the variance of the mean of one flow, the factor to the correct one 1.99960  =  $\sqrt{k}$. Under the correct SE: t(4)  =  3.2184 > 3.1824 — the interval closes already at k  =  4; the closings of No. 12/No. 14 stay and become tighter (t $=$ 53.7 and 51.9).
 
@@ -988,7 +1066,9 @@ NUMERICAL RESULT $\cdot$ CLOSING THE BASE INTERVAL
 k $=$ 4 under the correct SE: $N_{G}$(0)  =  +3.88$\cdot10^{-4}$ [+3.02 ... +4.75]$\cdot10^{-4}$, t  =  27.9 — closed (No. 22). k  =  10: +4.02$\cdot10^{-4}$ [+3.81 ... +4.23]$\cdot10^{-4}$, t  =  43.9 (No. 12). k  =  16: +3.98$\cdot10^{-4}$ [+3.78 ... +4.18]$\cdot10^{-4}$, t $=$ 42.3 (No. 14). The sign of the coherent base is a statistically resolved ensemble fact; the magnitude of the base under narrow intervals is a measurable state quantity.
 
 
-\chapter{The transport state and the backscatter census (No. 15, No. 16)}
+\chapter*{Chapter 23. The transport state and the backscatter census (No. 15, No. 16)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 23. The transport state and the backscatter census (No. 15, No. 16)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1007,7 +1087,9 @@ The state classifier — the practical outcome of the chapter. Grouping by state
 On the connection with the constants. Backscatter phases are the phases where Route B produces no constant (B < 0), and the universality curve honestly is undefined. The classifier separates these phases from the forward class on which the constants are read; therefore all constant numbers of the book are printed on the forward class with the state passport. This is not a convenient filtering but part of the measurement definition: a constant is a property of a cascade state, and its measurement must fix that state.
 
 
-\chapter{Grid, cross-method and control constants (No. 13, No. 17, No. 18)}
+\chapter*{Chapter 24. Grid, cross-method and control constants (No. 13, No. 17, No. 18)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 24. Grid, cross-method and control constants (No. 13, No. 17, No. 18)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1016,6 +1098,7 @@ Question: does the grid decide the fate of the sign? & Answer: the sign is solve
 \end{tabular}\end{center}
 
 \section*{24.1. The cross-method and the resolved window (No. 17, No. 13)}
+\phantomsection
 \addcontentsline{toc}{section}{24.1. The cross-method and the resolved window (No. 17, No. 13)}
 The Ц12 hypothesis — about the resolution limit. The axis $\omega$  =  $\omega$/|$\omega$| is not band-limited: the division by |$\omega$| generates all wave numbers, so the pointwise operator on a $48^{3}$ grid has no limit as resolution grows without regularization, and the dilatational part N$^{(1)}$\_dil is grid-determined. Gate G12 (pre-registration): «the projective channel is stable between $48^{3}$ and $96^{3}$ to 10 \%» — the permission to compare; if the convergence holds, the numbers of different grids can be pooled into one campaign, if not — each grid is a separate world with its own passport.
 
@@ -1028,6 +1111,7 @@ The physics of the Ц12 hypothesis — in the mechanism of the division by |$\om
 
 
 \section*{24.2. The control constants: the world without b (No. 18)}
+\phantomsection
 \addcontentsline{toc}{section}{24.2. The control constants: the world without b (No. 18)}
 The eighteenth study measures the world without b. The module has exactly one numerical input, and No. 18 asks: does the data select exactly it? The instrument is the b-free relation: the forward class implies c* $=$ $N_{G}$(0)/N$^{(1)}$  =  0.5145, and every candidate constant c maps to the relation r(c)  =  c/c*. The identity is verified to 4.4$\cdot10^{-16}$ on 2001 points; the neighbors are monotone: r(0.5b)  =  0.0606, r(b)  =  0.1212, r(1.5b)  =  0.1819, r(2b)  =  0.2425, r(3b) $=$ 0.3637.
 
@@ -1038,7 +1122,9 @@ The negative space of candidates is measured too. The curve r(c) $=$ c/c* is def
 On the provenance of protocol No. 18 — a detail showing the strength of the infrastructure. The recorded input hash is re-checked against the committed bytes by the provenance-chain test, and No. 18 was re-executed by its generating script against the actual input so that every recorded value reproduces bitwise. The chain reads: identifier $\to$ registry  $\to$  protocol  $\to$  script $\to$ hash; if any link is stale, the suite goes red before any reader could be misled.
 
 
-\chapter{Campaign R7: the forced state (No. 19–No. 21)}
+\chapter*{Chapter 25. Campaign R7: the forced state (No. 19–No. 21)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 25. Campaign R7: the forced state (No. 19–No. 21)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1047,6 +1133,7 @@ Question: what does the forced state change? & Answer: $dN_{G}$/dt $\to$ 0 — a
 \end{tabular}\end{center}
 
 \section*{25.1. Rerunning the measurement program on the verified engine}
+\phantomsection
 \addcontentsline{toc}{section}{25.1. Rerunning the measurement program on the verified engine}
 The engine verification opened the rerun of the whole measurement program — and it is executed. All DNS studies No. 4–No. 21 are rerun on the verified kernel: the pinned protocols carry the current numbers, the study headers are rewritten from the protocols, the statement registry is re-linked. Sorting by cost is the risk-minimization rule: minutes run first, hours after them, days after a positive diagnosis of the previous stage.
 
@@ -1069,6 +1156,7 @@ The economic side is printed, because the price of honesty must be visible: the 
 
 
 \section*{25.2. The three stages of the campaign}
+\phantomsection
 \addcontentsline{toc}{section}{25.2. The three stages of the campaign}
 Campaign R7 is registered as the next step of maximal value: physical turbulence is forced from outside — wind stress, convection, tidal action, evaporation — and the maintained forced state is the system on which the Kolmogorov constant is defined in principle. Stage 1 (No. 19) calibrates the injection, stage 2 (No. 20) builds the power curve P $\to$ $Re_\lambda$, stage 3 (No. 21) replaces the synthetic injection with four natural profiles tied to the literature: a one-sided daily solar cycle, the principal lunar semidiurnal tide M2, Ornstein–Uhlenbeck wind gusts and evaporative bursts.
 
@@ -1079,15 +1167,15 @@ Campaign R7 is registered as the next step of maximal value: physical turbulence
 \toprule
 Quantity & Value & Status \\
 \midrule
-Frozen injection $P_{STAR}$ & $11.18$ & green \\
+Frozen injection $P_{STAR}$ & $13.98$ & green \\
 Rerun determinism & bitwise & green \\
 The $\kappa _S$ plateau & in band & green \\
-Route-B share & 0.028–$0.035$ & diagnosis (outside [0.10 ... 0.30]) \\
+Route-B share & $0.63$ & diagnosis (outside [0.10 ... 0.30]) \\
 First-order balance & a miss & diagnosis (the calibration is not first-order) \\
 State & $Re_\lambda$ 219.7 forced & green \\
 \bottomrule
 \end{tabular}\end{center}
-Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64$\cdot10^{-5}$ per unit time; the linearity of the P series is checked separately. The freeze $P_{STAR}$  =  11.18 fixes the injection before the run, and the state reaches $Re_\lambda$ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.
+Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64$\cdot10^{-5}$ per unit time; the linearity of the P series is checked separately. The freeze $P_{STAR}$  =  13.98 fixes the injection before the run, and the state reaches $Re_\lambda$ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.
 
 Stage 2 builds the Re-targeted calibration. The curve P $\to$ $Re_\lambda$ is obtained at five points of the registered ladder \{10; 31.64; 3.33; 1.11; 0.37\}, monotone but not first-order; the nearest-point rule missed honestly — $Re_\lambda$ 172.9 above the band [172.4 ... 172.5] by 0.4. The diagnosis is printed in the protocol together with the state: a log-log freeze at $P_{STAR}$ $=$ 0.98, five gates filed.
 
@@ -1117,11 +1205,15 @@ On the real cascade the unified functional reproduces all synthetic results: lin
 }}
 \end{center}
 
-\part{PART VII.. IDENTIFIABILITY OF THE GEOMETRY}
+\part*{PART VII. IDENTIFIABILITY OF THE GEOMETRY}
+\phantomsection
+\addcontentsline{toc}{part}{PART VII. IDENTIFIABILITY OF THE GEOMETRY}
 How precisely the data determine the geometric input and what it takes to narrow the answer
 
 
-\chapter{The selection percentile in closed form (No. 25)}
+\chapter*{Chapter 26. The selection percentile in closed form (No. 25)}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 26. The selection percentile in closed form (No. 25)}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1145,7 +1237,9 @@ THE IDENTIFIABILITY LAW (No. 25)
 The selection percentile in closed form saturates at 2/3 at c* $=$ 8.25$\cdot$b; the honesty band $\pm $0.183 contains both outcomes; the narrowing price list: 3 \% — 4 flows, 1.5 \% — 14 flows (1.2 hours), 0.5 \% — 128 flows (10.7 hours).
 
 
-\chapter{The falsifiable form: the theory of c*}
+\chapter*{Chapter 27. The falsifiable form: the theory of c*}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 27. The falsifiable form: the theory of c*}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1165,7 +1259,9 @@ A precedent of the program's own record — an exemplar of discipline. The close
 The connection with the derivation of constants. Chapters III–V derive how the geometry enters the constants; Chapter 26 measures how precisely the data determine the geometric input itself. Together they give the complete picture: the geometric contribution to ($C_{s}$, $C_{K}$) has a formula, a sign, an order and a measured magnitude; the status of the specialness of the angle $\theta _b$ is a falsifiable statement with a price list of verification. Both parts of the picture are printed in the same font.
 
 
-\chapter{The laws of states and the scale law}
+\chapter*{Chapter 28. The laws of states and the scale law}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 28. The laws of states and the scale law}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1183,9 +1279,9 @@ Table I. The state table: four worlds of one module
 State & Grid & $\nu$ & $Re_\lambda$ (textbook) & Base $N_{G}$(0) & Status \\
 \midrule
 Decaying window No. $4$ & $48^{3}$ & $0.0035$ & $\approx$ $20$ & +4.15$\cdot10^{-4}$ & pinned protocol \\
-Resolved window No. $13$ & $96^{3}$ & $0.0035$ & $\approx$ $20$ & forward 24/24 & budget diagnosis \\
-Ladder $\nu$ $=$ 0.01 (No. 9) & $48^{3}$ & $0.01$ & $\approx$ $12$ & -5.3$\cdot10^{-5}$ & sign 48/48 \\
-Forced R7 (No. 19) & $48^{3}$ & $0.0035$ & $\approx$ $41$ & channel 0.028–$0.035$ & outcome registered \\
+Resolved window No. $13$ & $96^{3}$ & $0.0035$ & $\approx$ $14$ & forward 24/24 & budget diagnosis \\
+Ladder $\nu$ $=$ 0.01 (No. 9) & $48^{3}$ & $0.01$ & $\approx$ $9$ & -5.3$\cdot10^{-5}$ & sign 48/48 \\
+Forced R7 (No. 19) & $48^{3}$ & $0.0035$ & $\approx$ $37$ & +1.76$\cdot10^{-3}$ (24/24) & outcome registered \\
 \bottomrule
 \end{tabular}\end{center}
 The exponents between states 1.72 / 1.43 / 3.42 at a close dissipation — four orders of magnitude of the base: the state is not a protocol detail but a load-bearing coordinate of any constant of the book. Therefore the state table is mandatory in every new protocol, and law C3 forbids adding numbers from different worlds.
@@ -1207,11 +1303,15 @@ The selection percentile saturates at 2/3 in closed form; the honesty band $\pm 
 }}
 \end{center}
 
-\part{PART VIII.. THE CATALOG AND REPRODUCIBILITY}
+\part*{PART VIII. THE CATALOG AND REPRODUCIBILITY}
+\phantomsection
+\addcontentsline{toc}{part}{PART VIII. THE CATALOG AND REPRODUCIBILITY}
 The provenance chain of the numbers and the catalog of analytical chains
 
 
-\chapter{The provenance chain and the number registry}
+\chapter*{Chapter 29. The provenance chain and the number registry}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 29. The provenance chain and the number registry}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1232,7 +1332,9 @@ On stop-phrases — a small mechanism with a big role. The list of forbidden for
 On the web layer and its discipline. The numbers on the module web pages are not typed by hand: they are exported from the same JSON bundle as this book, so fixing a protocol requires rebuilding the bundle — the automatic control will not let the editions diverge.
 
 
-\chapter{The catalog of analytical chains}
+\chapter*{Chapter 30. The catalog of analytical chains}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 30. The catalog of analytical chains}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1285,7 +1387,9 @@ W1–W4 (No. 26) & The lemniscate track — the carrier untouched & 14/14 \\
 How to read the catalog together with Parts III–V. Every constant of the book is assembled from several chains: $C_{s}$ — from the master relation (D1), the Clark limit (Ц7) and the injection (J2/J4); $C_{K}$ — from the spectral shielding and the inversion (J1). The catalog gives for each chain its gates, so the reader can reassemble any derivation of the constants — by the chain and protocol numbers.
 
 
-\chapter{Outcome: what geometry gives to the constants}
+\chapter*{Chapter 31. Outcome: what geometry gives to the constants}
+\phantomsection
+\addcontentsline{toc}{chapter}{Chapter 31. Outcome: what geometry gives to the constants}
 \begin{center}\small
 \begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
 \toprule
@@ -1325,12 +1429,14 @@ The provenance chain is closed from the text to the bytes: identifier $\to$ regi
 \end{center}
 
 \chapter*{APPENDICES}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDICES}
 The reference apparatus of the book
 
 
 \clearpage
 \chapter*{APPENDIX A. Notation and exact values}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX A. Notation and exact values}
 \begin{center}\small\bfseries Table 13. The exact values of the program core\end{center}
 \begin{center}\small
@@ -1353,6 +1459,7 @@ On the printing precision. The core numbers are printed with all significant dig
 
 \clearpage
 \chapter*{APPENDIX B. Derivations D1–D8}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX B. Derivations D1–D8}
 The full proofs of the derivations live in the repository (docs/DERIVATIONS.md) and are machine-verified by the corresponding protocol gates. Here are the working formulations in the order of their use in the book.
 
@@ -1375,6 +1482,7 @@ D8 & The viscosity ladder: the resolution fork & No. $9$ \\
 
 \clearpage
 \chapter*{APPENDIX C. The gate registry}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX C. The gate registry}
 Gates are pre-registered thresholds printed before the data. Status values: «green» — the thresholds hold at build time; «see protocol» — the status depends on the ensemble and is printed in the protocol; «pre-registration» — the thresholds are printed before the data, the execution in the roadmap.
 
@@ -1401,6 +1509,7 @@ J1–J4 & the universality curve & green \\
 
 \clearpage
 \chapter*{APPENDIX D. Protocols and machine attributes}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX D. Protocols and machine attributes}
 Every protocol is a JSON with the blocks: constants, conventions and method, theorem checks, response coefficients by realization, the fit family, the full angle sweep, the SHA-256 of the generating script. The attributes below navigate the provenance chain.
 
@@ -1429,6 +1538,7 @@ Reproducing one study: cd research\_col\_smar/research\_b\_bridge \&\& make stud
 
 \clearpage
 \chapter*{APPENDIX E. Glossary}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX E. Glossary}
 \begin{center}\small\bfseries Table 17. The main terms of the book\end{center}
 \begin{center}\small
@@ -1460,46 +1570,65 @@ The state passport & grid, $\nu$, stage, window phase, engine label \\
 
 \clearpage
 \chapter*{BIBLIOGRAPHY}
+\phantomsection
 \addcontentsline{toc}{chapter}{BIBLIOGRAPHY}
-\begin{thebibliography}{99}\small
+\begingroup\small
 
-\bibitem{lilly1967} Lilly, D.~K. The representation of small-scale turbulence in numerical simulation experiments // Proc. IBM Scientific Computing Symposium on Environmental Sciences. — 1967. — P. 195--210.
+\setlength{\parindent}{0pt}
 
-\bibitem{smagorinsky1963} Smagorinsky, J. General circulation experiments with the primitive equations. I. The basic experiment // Mon. Wea. Rev. — 1963. — Vol.~91. — P. 99--164.
+\hangindent=1.8em\hangafter=1 [1] Lilly, D.~K. The representation of small-scale turbulence in numerical simulation experiments // Proc. IBM Scientific Computing Symposium on Environmental Sciences. — 1967. — P. 195--210.
+\par\smallskip
 
-\bibitem{germano1991} Germano, M., Piomelli, U., Moin, P., Cabot, W.~H. A dynamic subgrid-scale eddy viscosity model // Phys. Fluids A. — 1991. — Vol.~3. — P. 1760--1765.
+\hangindent=1.8em\hangafter=1 [2] Smagorinsky, J. General circulation experiments with the primitive equations. I. The basic experiment // Mon. Wea. Rev. — 1963. — Vol.~91. — P. 99--164.
+\par\smallskip
 
-\bibitem{clark1979} Clark, R.~A., Ferziger, J.~H., Reynolds, W.~C. Evaluation of subgrid-scale models using an accurately simulated turbulent flow // J. Fluid Mech. — 1979. — Vol.~91. — P. 1--16.
+\hangindent=1.8em\hangafter=1 [3] Germano, M., Piomelli, U., Moin, P., Cabot, W.~H. A dynamic subgrid-scale eddy viscosity model // Phys. Fluids A. — 1991. — Vol.~3. — P. 1760--1765.
+\par\smallskip
 
-\bibitem{betchov1956} Betchov, R. An inequality concerning the production of vorticity in isotropic turbulence // J. Fluid Mech. — 1956. — Vol.~1. — P. 497--504.
+\hangindent=1.8em\hangafter=1 [4] Clark, R.~A., Ferziger, J.~H., Reynolds, W.~C. Evaluation of subgrid-scale models using an accurately simulated turbulent flow // J. Fluid Mech. — 1979. — Vol.~91. — P. 1--16.
+\par\smallskip
 
-\bibitem{kolmogorov1941} Kolmogorov, A.~N. The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~30. — P. 299--303.
+\hangindent=1.8em\hangafter=1 [5] Betchov, R. An inequality concerning the production of vorticity in isotropic turbulence // J. Fluid Mech. — 1956. — Vol.~1. — P. 497--504.
+\par\smallskip
 
-\bibitem{obukhov1941} Obukhov, A.~M. On the distribution of energy in the spectrum of turbulent flow // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~32. — P. 22--26.
+\hangindent=1.8em\hangafter=1 [6] Kolmogorov, A.~N. The local structure of turbulence in incompressible viscous fluid for very large Reynolds numbers // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~30. — P. 299--303.
+\par\smallskip
 
-\bibitem{millionshchikov1941} Millionshchikov, M.~D. On the theory of homogeneous isotropic turbulence // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~32. — P. 615--618.
+\hangindent=1.8em\hangafter=1 [7] Obukhov, A.~M. On the distribution of energy in the spectrum of turbulent flow // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~32. — P. 22--26.
+\par\smallskip
 
-\bibitem{pope2000} Pope, S.~B. Turbulent Flows. — Cambridge: Cambridge University Press, 2000.
+\hangindent=1.8em\hangafter=1 [8] Millionshchikov, M.~D. On the theory of homogeneous isotropic turbulence // Dokl. Akad. Nauk SSSR. — 1941. — Vol.~32. — P. 615--618.
+\par\smallskip
 
-\bibitem{sagaut2006} Sagaut, P. Large Eddy Simulation for Incompressible Flows. — Berlin: Springer, 2006.
+\hangindent=1.8em\hangafter=1 [9] Pope, S.~B. Turbulent Flows. — Cambridge: Cambridge University Press, 2000.
+\par\smallskip
 
-\bibitem{meneveau2000} Meneveau, C., Katz, J. Scale-invariance and turbulence models for large-eddy simulation // Annu. Rev. Fluid Mech. — 2000. — Vol.~32. — P. 1--32.
+\hangindent=1.8em\hangafter=1 [10] Sagaut, P. Large Eddy Simulation for Incompressible Flows. — Berlin: Springer, 2006.
+\par\smallskip
 
-\bibitem{monin1975} Monin, A.~S., Yaglom, A.~M. Statistical Fluid Mechanics: Mechanics of Turbulence. — Cambridge: MIT Press, 1975.
+\hangindent=1.8em\hangafter=1 [11] Meneveau, C., Katz, J. Scale-invariance and turbulence models for large-eddy simulation // Annu. Rev. Fluid Mech. — 2000. — Vol.~32. — P. 1--32.
+\par\smallskip
 
-\bibitem{landau1987} Landau, L.~D., Lifshitz, E.~M. Fluid Mechanics. — Oxford: Pergamon Press, 1987.
+\hangindent=1.8em\hangafter=1 [12] Monin, A.~S., Yaglom, A.~M. Statistical Fluid Mechanics: Mechanics of Turbulence. — Cambridge: MIT Press, 1975.
+\par\smallskip
 
-\bibitem{frisch1995} Frisch, U. Turbulence: The Legacy of A.~N. Kolmogorov. — Cambridge: Cambridge University Press, 1995.
+\hangindent=1.8em\hangafter=1 [13] Landau, L.~D., Lifshitz, E.~M. Fluid Mechanics. — Oxford: Pergamon Press, 1987.
+\par\smallskip
 
+\hangindent=1.8em\hangafter=1 [14] Frisch, U. Turbulence: The Legacy of A.~N. Kolmogorov. — Cambridge: Cambridge University Press, 1995.
+\par\smallskip
 
-\section*{Repository documents.}
+\medskip
+\textbf{Repository documents.}
+
 
 theory/01--26 — the theoretical documents of the studies; docs/DERIVATIONS.md — the derivations D1--D8; docs/GLOSSARY.md — the glossary; docs/NUMBERSGUIDE.md — the numbers guide; code/ — the pinned engines; data/ — the protocols (JSON).
 
-\end{thebibliography}
+\endgroup
 
 \clearpage
 \chapter*{APPENDIX G. The pre-registered studies}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX G. The pre-registered studies}
 The continuation roadmap is printed by thresholds before the data. The r$_{0}$ plateau of the Gaussian axis (G8): configurations $\Delta$/dx  =  1–8, the form r$_{0}$ + r$_{2}\Delta^{2}$  $\le$  5 \%. The projective channel between grids (G12): a $48^{3} \to 96^{3}$ stability to 10 \%. The quasi-normal integral (G10q): the Wick integral against N$^{(1)}$\_sol to 10 \%. The theory of c*: presenting c*\_th before the comparison with b. The narrowing campaigns (No. 25): 14 flows to a half-width of 1.5 \%, 128 flows to 0.5 \%.
 
@@ -1510,6 +1639,7 @@ Pre-registration — the honesty conveyor of the continuation: the thresholds ar
 
 \clearpage
 \chapter*{APPENDIX H. The first-order response coefficients}
+\phantomsection
 \addcontentsline{toc}{chapter}{APPENDIX H. The first-order response coefficients}
 The seven coefficients of the first-second order series — the complete list of objects from which the geometric contribution to the constants is assembled. All are expressed through the unrotated field and the generator w $=$ $\omega$ $\times$ u$\perp $; the formulas are exact, the checks — in protocol P2B.
 
@@ -1528,6 +1658,6 @@ Here q and $\tilde{q}$, ŵ are the filtered versions; $\kappa$2  =  $\langle |\b
 
 \clearpage
 \begin{center}\rule{0.4\linewidth}{0.4pt}\end{center}
-\begin{center}\small Set by \TeX{} and compiled with XeLaTeX (tectonic) from the pinned protocol environment of the research\_b\_bridge repository. Electronic edition of 2026-12-17.\end{center}
+\begin{center}\small Set by \TeX{} and compiled with XeLaTeX (tectonic) from the pinned protocol environment of the research\_b\_bridge repository. Electronic edition of 2026-12-18.\end{center}
 
 \end{document}
