@@ -83,7 +83,7 @@ RE_PART = re.compile(r"^(PART|ЧАСТЬ)\s+\S")
 RE_MAJOR = re.compile(r"^(INTRODUCTION|CONCLUSION|APPENDICES|EPILOGUE|ВВЕДЕНИЕ|ЗАКЛЮЧЕНИЕ|ПРИЛОЖЕНИЯ|ЭПИЛОГ)$")
 RE_CHAPTER = re.compile(r"^(Chapter|Глава)\s+\d")
 RE_SUBHEAD = re.compile(r"^\d+\.\d+\.")
-RE_APPENDIX = re.compile(r"^[A-H]\.\s")
+RE_APPENDIX = re.compile(r"^(?:[A-H]\.\s|(?:Appendix|Приложение)\s+[A-H]\.)")
 RE_TBL_CAP = re.compile(r"^(Table|Таблица)\s+\d+")
 RE_FIG_CAP = re.compile(r"^(Fig\.|Рис\.)\s*\d+")
 RE_CALLOUT = re.compile(r"^(ESTABLISHED IN|УСТАНОВЛЕНО В|УТВЕРЖДЕНО В)")
@@ -514,6 +514,7 @@ def build(ed):
         else:
             styled_run(par, t, font=SERIF, size=10, color=INK)
 
+    biblio_zone = False
     # ---- body ----
     pending_break = True  # the page break that closed the TOC
     for it in items[toc_end + 1:]:
@@ -591,6 +592,10 @@ def build(ed):
             par.paragraph_format.space_after = Pt(6)
             par.paragraph_format.keep_with_next = True
             continue
+        if RE_APPENDIX.match(t) and ("Literature" in t or "Литератур" in t):
+            biblio_zone = True
+        elif RE_APPENDIX.match(t):
+            biblio_zone = False
         if RE_APPENDIX.match(t) and not RE_TBL_CAP.match(t):
             styled_run(par, t, font=SANS, size=13, bold=True, color=NAVY)
             p_borders(par, bottom=(6, BORDER_BLUE))
@@ -610,6 +615,11 @@ def build(ed):
             styled_run(par, t, font=SERIF, size=9, italic=True, color=GRAY)
             par.paragraph_format.space_after = Pt(12)
             continue
+
+        if biblio_zone and len(t) > 40:
+            par.paragraph_format.left_indent = Cm(0.6)
+            par.paragraph_format.first_line_indent = Cm(-0.6)
+            par.paragraph_format.space_after = Pt(4)
 
         runs = it.get("runs") or [{"t": text, "b": False, "i": False}]
         for r_ in runs:
