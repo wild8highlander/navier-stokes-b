@@ -12,7 +12,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MANIFEST = os.path.join(ROOT, "MANIFEST.sha256")
-EXCLUDE_DIRS = {"__pycache__", ".git", "cache", "node_modules"}
+EXCLUDE_DIRS = {"__pycache__", ".git", "cache", "node_modules", ".pytest_cache"}
 EXCLUDE_FILES = {"MANIFEST.sha256"}
 
 
