@@ -121,16 +121,16 @@ With the normalisation ⟨f⟩ = Σ|f̂|²/N⁶ in 3-D (N⁴ in 2-D):
 
 | quantity | definition |
 |---|---|
-| energy | `E = ½ ⟨|u|²⟩` |
-| enstrophy | `Ω = ½ ⟨|ω|²⟩` |
-| palinstrophy | `P = ½ ⟨|∇ω|²⟩` |
-| dissipation | `ε = ν ⟨|∇u|²⟩` (hyper: `+ ν₄ ⟨|Δu|²⟩`) |
-| sup vorticity | `sup|ω|` collocation max (L∞ proxy) |
-| divergence | `max‖div u‖ = √Σ|i k·û|² / N³` |
-| shell spectrum | `E(k) = mean over shells of ½|û|²/N⁶` |
+| energy | `E = ½ ⟨\|u\|²⟩` |
+| enstrophy | `Ω = ½ ⟨\|ω\|²⟩` |
+| palinstrophy | `P = ½ ⟨\|∇ω\|²⟩` |
+| dissipation | `ε = ν ⟨\|∇u\|²⟩` (hyper: `+ ν₄ ⟨\|Δu\|²⟩`) |
+| sup vorticity | `sup\|ω\|` collocation max (L∞ proxy) |
+| divergence | `max‖div u‖ = √Σ\|i k·û\|² / N³` |
+| shell spectrum | `E(k) = mean over shells of ½\|û\|²/N⁶` |
 | tail level | `max E(k near cutoff) / max E(k)` |
 | K41 slope | OLS of `log E vs log k` for k ∈ [2, 0.75·k_cut] |
-| BKM integral | `∫₀ᵗ sup|ω| dt` (trapezoid per sampling interval) |
+| BKM integral | `∫₀ᵗ sup\|ω\| dt` (trapezoid per sampling interval) |
 
 **K41.** Kolmogorov 1941 predicts `E(k) ∝ k^(−5/3)` (slope −1.666…) in the
 inertial range. The 2-D β-plane runs develop a −3 (enstrophy cascade) and a

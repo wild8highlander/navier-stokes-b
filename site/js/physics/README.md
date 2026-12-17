@@ -21,7 +21,7 @@ page opens.
 | `kdv.js` | pseudo-spectral KdV (Zabusky–Kruskal), RK4, 2/3 rule; exact soliton profile width √c/2 verified against the analytic residual. |
 | `ocean.js` | JONSWAP (Komen peak law) → Gerstner components; FFT capillary–gravity ripple field with the exact dispersion ω² = gk + (σ/ρ)k³; Saint-Venant beach run-up (Rusanov + Audusse hydrostatic reconstruction, wet/dry). |
 | `splash.js` | Cossali K = We·Oh⁻⁰·⁴ vs K_c = 2100 + 5880(h/D)^1.44; crown kinematics (Yarin–Weiss), RT cusps, Worthington jet, capillary rings. |
-| `bridgeflow.js` | the B·Bridge LES: pier penalization + Smagorinsky ν_t = (C_sΔ)²|S̄| with the master-relation C_s(κ_S), and Route B — the per-step b-rotation dt·θ_b with Leray re-projection (protocol l5). |
+| `bridgeflow.js` | the B·Bridge LES: pier penalization + Smagorinsky ν_t = (C_sΔ)²\|S̄\| with the master-relation C_s(κ_S), and Route B — the per-step b-rotation dt·θ_b with Leray re-projection (protocol l5). |
 
 ## The b-rotation
 

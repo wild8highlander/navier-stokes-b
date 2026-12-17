@@ -1369,7 +1369,7 @@ step; the audit chain verify is O(records).
 | **b-cascade** | the generalized (hyperdissipative) cascade family E_b ∝ k^(−5/3)·exp(−β_b(kη_b)^{2b}), b = 1 is classical NSE |
 | **b** | the seed constant 1/(4π+2√3) ≈ 0.062381 |
 | **θ_b** | arcsin(b) ≈ 3.57° — the "master angle" identity |
-| **C_s** | Smagorinsky constant (subgrid closure ν_t = (C_sΔ)²·|S̄|) |
+| **C_s** | Smagorinsky constant (subgrid closure ν_t = (C_sΔ)²·\|S̄\|) |
 | **C_K** | Kolmogorov constant of the inertial-range spectrum |
 | **VERIFICA** | the single threshold registry (44 entries, NORM/HARD) |
 | **gate (V*)** | a numeric self-test with an independent formula and a registry threshold |
@@ -1418,7 +1418,7 @@ families — each writes machine-readable artifacts to
 | **P1** `p1_lilly.py` | the Lilly relation C_s(C_K) for sharp/Gaussian/box filters; numerical quadrature cross-check; resolution-loss table Δ/η vs C_s | `p1_lilly_table.csv` |
 | **P2** `p2_closures.py` | Heisenberg closure α → C_K = 1.4814 at α = 0.4838 (target 1.5); Pao exact normalization; dissipation checks H/Pao ≈ 2e-4 | `p2_spectra.csv` |
 | **P3** `p3_synthetic_apriori.py` | a-priori C_s on synthetic K41-Pao fields (4 filter families × 2 ensembles); the Germano correlation ≈ 0 for Gaussian fields — the null result that motivates P4 | `p3_apriori.csv` |
-| **P4** `p4_dns_les.py` | forced 48³ DNS (Leray-projected, RK2, white-in-time solenoidal forcing |k|≤2.5): ε, u′, Taylor λ, Re_λ; C_K fit band 4–9; a-priori C_s on REAL fields (non-zero ⟨L_ij S̄_ij⟩ — cascade phase coherence); dynamic Germano–Lilly | `p4_dns_les.json`, `p4_dns_spectrum.csv`, `p4_apriori.csv`, `p4_vorticity_slice.npy` |
+| **P4** `p4_dns_les.py` | forced 48³ DNS (Leray-projected, RK2, white-in-time solenoidal forcing \|k\|≤2.5): ε, u′, Taylor λ, Re_λ; C_K fit band 4–9; a-priori C_s on REAL fields (non-zero ⟨L_ij S̄_ij⟩ — cascade phase coherence); dynamic Germano–Lilly | `p4_dns_les.json`, `p4_dns_spectrum.csv`, `p4_apriori.csv`, `p4_vorticity_slice.npy` |
 | **P5** `p5_regularity.py` | run A: 48³ Taylor–Green for b ∈ {1, 1.25, 1.5, 2}; tail fits, k_d·η_b, smoothness certificate; snapshots (u, ω) for cross-language reduce; `--mini` for the 16³ cross-language run | `p5_regularity.json`, `p5_snapshot_{u,w}.f64`, `p5_mini_python.json` |
 | **P5b** `p5b_resolution_96.py` | resolution convergence at 96³ — honest uncertainty bands between grids | `p5b_resolution_96.json` |
 | **P5c** `p5c_stretch_ensemble.py` | vortex-stretching ensembles on synthetic fields; strain-eigenvalue statistics; tensor dumps for C++ reduce | `p5c_*.json`, `p5c_tensors_*.f64` |

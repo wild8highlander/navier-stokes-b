@@ -104,7 +104,7 @@ is fifteen modules over Mathlib v4.14.0:
 | `Bridge3D.lean` (S7) | the decay hypothesis (`HypothesisExpDecay`, an argument — not an axiom) ⇒ uniform vorticity integrability `∫₀ᵀ ω ≤ ω₀/γ`; ★ sourced from the Lagrange screw |
 | `Screw3D.lean` | the screw-coupled Kirchhoff triad (Chaplygin gauge `ż = p·Θ̇`): P/Q/I/H conservation, the screw invariant, axial confinement |
 | `LagrangeScrew.lean` | ★ the exact 3D choreography: the Lagrange triangle lifted to a screw, forced `ω_L = 3Γ/(2πa²)` and `U = p·ω_L`, rigid braid, screw periodicity |
-| `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `|m(t)|² = 12·e^{2√3·t}` |
+| `Stability3D.lean` | the proved Thomson table (translations `±3i`, phase `0`, size → `−6·phase`, shape `±3i`) and the bifurcation detector `(1,1,−1)`: `±√3`, `\|m(t)\|² = 12·e^{2√3·t}` |
 | `Weak3D.lean` (S8) | ★ **the marked gap is closed**: the full pointwise 3D Navier–Stokes system `NSSol3D`; the braked screw wave is a smooth global solution with forced `γ = νk²` and triad-driven drift; weak-formulation machinery |
 
 Static audit (run it yourself: `make audit`): **files 18, theorems 352,

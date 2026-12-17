@@ -61,4 +61,4 @@ manually with `tectonic <name>.tex` or `xelatex <name>.tex`.
 
 ## License
 
-Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE](../../LICENSE)).
+Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE](../../../LICENSE.md)).

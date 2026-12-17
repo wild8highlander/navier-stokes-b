@@ -10,11 +10,11 @@
 | test | value | verdict | note |
 |---|---|---|---|
 | b=1.25: resolved margin k_max/eta_b | 5.670e+00 | WIN | должен расти с N; при 96^3 удваивается против 48^3 |
-| b=1.25: |k_d*eta_b - x*(b)|/x*(b) | 1.113e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
+| b=1.25: \|k_d*eta_b - x*(b)\|/x*(b) | 1.113e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
 | b=1.5: resolved margin k_max/eta_b | 8.158e+00 | WIN | должен расти с N; при 96^3 удваивается против 48^3 |
-| b=1.5: |k_d*eta_b - x*(b)|/x*(b) | 1.097e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
+| b=1.5: \|k_d*eta_b - x*(b)\|/x*(b) | 1.097e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
 | b=2: resolved margin k_max/eta_b | 1.239e+01 | WIN | должен расти с N; при 96^3 удваивается против 48^3 |
-| b=2: |k_d*eta_b - x*(b)|/x*(b) | 1.090e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
+| b=2: \|k_d*eta_b - x*(b)\|/x*(b) | 1.090e-01 | WIN | коллапс универсального пика (сравнение в отчёте) |
 
 | b_pow | k_max/η_b | k_d·η_b | x*(b) | rel.dev |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@
 | test | value | verdict | note |
 |---|---|---|---|
 | I_BKM(B)/I_BKM(A) - 1 | 2.404e-03 | WIN | factor = 0.9976 |
-| max|E_A(t) - E_B(t)| | 6.486e-04 | WIN | изометрия: E совпадают при t=0; расхождение — хаос (чувствит |
+| max\|E_A(t) - E_B(t)\| | 6.486e-04 | WIN | изометрия: E совпадают при t=0; расхождение — хаос (чувствит |
 
 
 ## L5_dns112
@@ -50,12 +50,12 @@
 
 | test | value | verdict | note |
 |---|---|---|---|
-| E1 |u_num − u_exact|∞ (T=20) | 9.813e-08 | WIN |  |
+| E1 \|u_num − u_exact\|∞ (T=20) | 9.813e-08 | WIN |  |
 | b-mech M1_hilbert: worst invariant drift | 2.932e-09 | WIN |  |
 | b-mech M2_rodrigues: worst invariant drift | 2.886e-09 | WIN |  |
 | b-mech M3_nonlin: worst invariant drift | 5.223e-06 | DRAW |  |
 | E5 collision: worst invariant drift | 1.716e-09 | WIN |  |
-| E5 |u_num − u_Hirota|∞ (фазовые сдвиги) | 4.895e-08 | WIN |  |
+| E5 \|u_num − u_Hirota\|∞ (фазовые сдвиги) | 4.895e-08 | WIN |  |
 | E6 theta scan: phase-space norm identity | 1.110e-16 | WIN |  |
 | E7 spectral convergence (err decreases with N) | 0.000e+00 | WIN | 2.9e+00 -> 9.0e+00 -> 1.6e-04 -> 1.2e-08 |
 
@@ -98,7 +98,7 @@
 
 | test | value | verdict | note |
 |---|---|---|---|
-| MATCH1 A vs B: |dI_BKM|/I_A | 1.747e-02 | WIN | dE_final = 4.848e-04; ожидание — НИЧЬЯ (изометрия) |
+| MATCH1 A vs B: \|dI_BKM\|/I_A | 1.747e-02 | WIN | dE_final = 4.848e-04; ожидание — НИЧЬЯ (изометрия) |
 | MATCH2 H2 vs A: resolved margin k_max*eta_b | 3.448e+00 | WIN | k_max*eta_b: H2 5.88 vs A 1.70 (ожидание: H2 выигрывает) |
 | MATCH3 U(32) vs A: energy balance | 1.000e+00 | WIN | balance U 9.90e-05 vs A 9.90e-05 |
 

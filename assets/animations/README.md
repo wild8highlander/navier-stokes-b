@@ -20,7 +20,7 @@ physics can be *watched*, not just asserted.
 
 | Animation | What you see | How it is produced |
 |---|---|---|
-| [`anim_b_rotation.gif`](anim_b_rotation.gif) | a vector field on a sphere rotated **stepwise by `θ_b` = 3.5765013°** about `ω̂ = ẑ`; the counter climbs one θ_b per frame while `max |‖u′‖ − ‖u‖|` stays at machine zero — the energy-neutrality statement made visible | the exact Rodrigues form, 40 steps, deterministic seed 20260916 |
+| [`anim_b_rotation.gif`](anim_b_rotation.gif) | a vector field on a sphere rotated **stepwise by `θ_b` = 3.5765013°** about `ω̂ = ẑ`; the counter climbs one θ_b per frame while `max \|‖u′‖ − ‖u‖\|` stays at machine zero — the energy-neutrality statement made visible | the exact Rodrigues form, 40 steps, deterministic seed 20260916 |
 | [`anim_kdv_collision.gif`](anim_kdv_collision.gif) | the **exact Hirota two-soliton collision** of the KdV equation: the tall and the shallow soliton approach, pass through each other, and separate with unchanged shapes and amplitudes | the closed form `u = 2 ∂²ₓ ln F`, 96 frames |
 | [`anim_taylor_green.gif`](anim_taylor_green.gif) | the **2D Taylor–Green decay** — the symmetric vortex lattice dissolving under viscosity, colored by vorticity, with live `t` and `E` readouts | the repository's own [`code/tg2d_core.py`](../../verification/code/tg2d_core.py) pseudo-spectral solver (N = 96, ν = 10⁻³, RK4, 2/3-dealiasing, Leray projection) |
 | [`anim_spectrum_cascade.gif`](anim_spectrum_cascade.gif) | the **angle-averaged spectrum `E(k, t)`** of the same run: the energy migrating downscale against the k⁻⁵ᐟ³ and k⁻³ reference lines | the shell spectrum of the same solver's frames |

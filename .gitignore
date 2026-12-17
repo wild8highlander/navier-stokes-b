@@ -172,6 +172,8 @@ verification/lean4/.lake/
 
 # ─── Temporary ───
 tmp/
+.cache/
+logs/
 temp/
 *.tmp
 *.bak
@@ -183,6 +185,7 @@ temp/
 #  являются основными артефактами этого репозитория и не должны игнорироваться)
 !papers/**/*.pdf
 !monograph/*.pdf
+!monograph/**/*.pdf
 !docs/**/*.pdf
 
 # ─── Node / webapp dependency trees ───

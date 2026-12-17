@@ -361,7 +361,7 @@ dispersion calibration is already the maintained norm, not a purchase.
 | V48 | the DNS front | $E_1/E_0\ge1000$ | 4346.8 ($t_{\rm cross}$ 0.225) | PASS |
 | V49 | the barrier gate ratio | ≥ 10 | 14.53 | PASS |
 | V50 | the two-register DNS law | $T_{\rm chaos}\ge1.5\,T_{\rm window}$ | 3.95 vs 3.00 | PASS |
-| V51 | the controller converges | $|\alpha_f-1|\le0.3$, $|r_f-1|\le0.3$, 3 steps | 0.054 / 0.002; 0.102 / 0.010 | PASS |
+| V51 | the controller converges | $\|\alpha_f-1\|\le0.3$, $\|r_f-1\|\le0.3$, 3 steps | 0.054 / 0.002; 0.102 / 0.010 | PASS |
 | V52 | the controller off-test | $r_f<0.8$ | 0.443 | PASS |
 | V53 | the sounding axis | identity 1e-12; MC ≤35% at every class | 2.1e-16; 5.6% | PASS |
 | V54 | the second-order drift law | signs; factor [0.3;3]; ratio [1.5;3.5] | true; 1.027/0.891; 1.954 | PASS |

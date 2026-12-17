@@ -74,10 +74,10 @@ The spread 0.137…0.173 (≈ 21 %) is the entire size of the classical
 | link | statement | status |
 |---|---|---|
 | 1 | `E(k) = C_K ε^(2/3) k^(−5/3)` (kinetic convention, `∫E dk = ½⟨u²⟩`) | phenomenology, input |
-| 2 | `⟨|S̄|²⟩ = ⟨∂_ju_i∂_ju_i⟩ = 2∫k²E dk` | **exact** (kinetic convention; the "variance-shell" convention would give a factor 2 — the README §12 factor-2 trap is real and correctly handled) |
+| 2 | `⟨\\|S̄\\|²⟩ = ⟨∂_ju_i∂_ju_i⟩ = 2∫k²E dk` | **exact** (kinetic convention; the "variance-shell" convention would give a factor 2 — the README §12 factor-2 trap is real and correctly handled) |
 | 3 | sharp cutoff: `2∫₀^{k_c}k²·C_K ε^(2/3) k^(−5/3) dk = (3/2)·C_K·ε^(2/3)·k_c^(4/3)` | **exact** (matches `strain_factor_sharp = 1.5·ck`) |
-| 4 | `ε_sgs = (C_sΔ)²⟨|S̄|³⟩` from `τ_ij = −2ν_t S̄_ij`, `ν_t = (C_sΔ)²|S̄|`, `|S̄|²S̄_ij/…` | **exact** algebra (`|S̄|·S̄_ijS̄_ij = |S̄|³/2`; single factor 2 absorbed by `|S̄|² = 2S_ijS_ij`) |
-| 5 | `⟨|S̄|³⟩ = ⟨|S̄|²⟩^(3/2)` | **hidden closure, κ_S = 1 — the only uncontrolled step** |
+| 4 | `ε_sgs = (C_sΔ)²⟨\\|S̄\\|³⟩` from `τ_ij = −2ν_t S̄_ij`, `ν_t = (C_sΔ)²\\|S̄\\|`, `\\|S̄\\|²S̄_ij/…` | **exact** algebra (`\\|S̄\\|·S̄_ijS̄_ij = \\|S̄\\|³/2`; single factor 2 absorbed by `\\|S̄\\|² = 2S_ijS_ij`) |
+| 5 | `⟨\\|S̄\\|³⟩ = ⟨\\|S̄\\|²⟩^(3/2)` | **hidden closure, κ_S = 1 — the only uncontrolled step** |
 | 6 | `C_s = 1/(π(3C_K/2)^(3/4))` | follows from 3+4+5; numerically 0.17327 ✓ |
 
 Every link except 5 is exact arithmetic and was re-verified here. Link 5
@@ -190,7 +190,7 @@ Caveats, stated honestly:
 | P1 master relation at C_K = 1.5 | 0.17327 (κ_S = 1) | 0.16215 at the Gaussian benchmark; 0.17327 survives as the mean-field upper bound |
 | P3 implied C_s, Δ/η = 25, sharp | 0.16994 ("−1.9 % from Lilly") | 0.15929 with the third moment handled exactly — a **−8.1 %** systematic offset that the proxy hid |
 | P3 "convergence to Lilly as Δ/η → ∞" | supported by the proxy | conclusion unchanged in *form*, but the limit value shifts: the chain must state which κ_S is being assumed |
-| P4 a priori C_s | already κ_S-consistent (true ⟨|S̄|³⟩ in the denominator) | additionally report `κ_S(Δ)` per filter width as a first-class diagnostic |
+| P4 a priori C_s | already κ_S-consistent (true ⟨\|S̄\|³⟩ in the denominator) | additionally report `κ_S(Δ)` per filter width as a first-class diagnostic |
 | factor-2 trap (README §12) | 0.29 vs 0.17 | unchanged — the conventions are correct as pinned |
 
 The 6.7 % proxy bias at the Gaussian point

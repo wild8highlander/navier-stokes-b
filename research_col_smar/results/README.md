@@ -23,7 +23,7 @@ source (`integrity.sha256_of_code`).
 | `p4_apriori.csv` | Python P4 | per-snapshot a priori C_s |
 | `p4_spectrum.npy`, `p4_vorticity_slice.npy` | Python P4 | figure data |
 | `p5_regularity.json` | Python P5 | smoothness protocol: runs A/B, self-verification, b-family, b-protocol effect |
-| `p5_bkm.csv` | Python P5 | E, Omega, ||w||_inf, I_BKM time series (runs A and B) |
+| `p5_bkm.csv` | Python P5 | E, Omega, \|\|w\|\|_inf, I_BKM time series (runs A and B) |
 | `p5_certificate.csv` | Python P5 | exponential/power-law tail fits + k_d per save point |
 | `p5_bfamily.csv` | Python P5 | beta_b, eta_b, k_d*eta_b vs x*(b) table |
 | `p5_spectra.npz` | Python P5 | shell spectra at t = 1..5 for fig9/fig10 |

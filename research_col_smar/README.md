@@ -191,8 +191,8 @@ The full logical chain, each link executed as a numbered program:
 | # | Link | Type | Program | Result |
 |---|------|------|---------|--------|
 | 1 | `E(k) = C_K ε^(2/3) k^(−5/3)` in the inertial range | phenomenology (K41, 4/5-law) | — | input |
-| 2 | resolved-strain identity `⟨|S̄|²⟩ = 2∫k²E G²dk` | exact algebra + numerics | P3 | verified to ≤ 3–20 % (binning) |
-| 3 | SGS flux of the closure `ε_sgs = (C_sΔ)²⟨|S̄|³⟩` | exact algebra | — | exact |
+| 2 | resolved-strain identity `⟨\|S̄\|²⟩ = 2∫k²E G²dk` | exact algebra + numerics | P3 | verified to ≤ 3–20 % (binning) |
+| 3 | SGS flux of the closure `ε_sgs = (C_sΔ)²⟨\|S̄\|³⟩` | exact algebra | — | exact |
 | 4 | flux matching `ε_sgs = ε` for `k_c` in the inertial range | physical hypothesis | P3, P4 | consistent |
 | 5 | **master relation** `C_s = 1/(π(3C_K/2)^{3/4})` | closed form | P1 | 0.17327 |
 | 6 | inverse Heisenberg closure `C_K(α) = (8/9α)^{2/3}` | two-point closure | P2 | α = 0.484 |

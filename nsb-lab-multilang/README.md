@@ -256,7 +256,7 @@ settings submenus of the reference edition.
 | 4 | Measured RK4 order from a dt-ladder (0.04, 0.02, 0.01) on Taylor–Green | p ∈ 4 ± 1.2 |
 | 5 | Leray projection: max‖div u‖ of a projected random field | < 1e-12 |
 | 6 | Energy non-increasing under viscous decay | ΔE < 1e-12 |
-| 7 | Pointwise b-rotation is an exact L² isometry | |ΔE|/E < 1e-12 |
+| 7 | Pointwise b-rotation is an exact L² isometry | \|ΔE\|/E < 1e-12 |
 | 8 | Full symmetry rotation is a relabeling (enstrophy match) | < 1e-9 |
 | 9 | PNG writer emits a valid signature | — |
 | 10 | GIF writer emits a valid signature | — |
