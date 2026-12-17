@@ -13,7 +13,7 @@ The P1–P5 chain of `research_col_smar` is **algebraically correct up to one
 silent closure step**: the replacement
 
 ```
-⟨|S̄|³⟩  →  ⟨|S̄|²⟩^(3/2)          (implicit κ_S = 1)
+⟨\|S̄\|³⟩  →  ⟨|S̄|²⟩^(3/2)          (implicit κ_S = 1)
 ```
 
 which is applied in **two places** and never stated as an assumption:
@@ -27,7 +27,7 @@ which is applied in **two places** and never stated as an assumption:
    the closure itself is uncontrolled.
 2. `code/python/p3_synthetic_apriori.py`, the implied-constant estimator
    `cs_implied = eps^(1/2)/(Delta * s2_meas**0.75)` — the second moment is
-   used where the exact flux-matching requires `⟨|S̄|³⟩^(1/2)`. Because the
+   used where the exact flux-matching requires `⟨\|S̄\|³⟩^(1/2)`. Because the
    analytic reference value in P1 uses the same κ_S = 1 closure, **the P3
    "verification" cancels κ_S by construction**: it tests the second-moment
    identity only and is blind to the third-moment step.
@@ -35,7 +35,7 @@ which is applied in **two places** and never stated as an assumption:
 **The corrected base equation** (the deliverable of this audit):
 
 ```
-C_s = 1 / ( π · (3·C_K/2)^(3/4) · √κ_S ),        κ_S ≡ ⟨|S̄|³⟩ / ⟨|S̄|²⟩^(3/2) ≥ 1
+C_s = 1 / ( π · (3·C_K/2)^(3/4) · √κ_S ),        κ_S ≡ ⟨\|S̄\|³⟩ / ⟨|S̄|²⟩^(3/2) ≥ 1
 ```
 
 It reduces exactly to the repo's master relation at κ_S = 1 (deviation
@@ -74,10 +74,10 @@ The spread 0.137…0.173 (≈ 21 %) is the entire size of the classical
 | link | statement | status |
 |---|---|---|
 | 1 | `E(k) = C_K ε^(2/3) k^(−5/3)` (kinetic convention, `∫E dk = ½⟨u²⟩`) | phenomenology, input |
-| 2 | `⟨|S̄|²⟩ = ⟨∂_ju_i∂_ju_i⟩ = 2∫k²E dk` | **exact** (kinetic convention; the "variance-shell" convention would give a factor 2 — the README §12 factor-2 trap is real and correctly handled) |
+| 2 | `⟨\|S̄\|²⟩ = ⟨∂_ju_i∂_ju_i⟩ = 2∫k²E dk` | **exact** (kinetic convention; the "variance-shell" convention would give a factor 2 — the README §12 factor-2 trap is real and correctly handled) |
 | 3 | sharp cutoff: `2∫₀^{k_c}k²·C_K ε^(2/3) k^(−5/3) dk = (3/2)·C_K·ε^(2/3)·k_c^(4/3)` | **exact** (matches `strain_factor_sharp = 1.5·ck`) |
-| 4 | `ε_sgs = (C_sΔ)²⟨|S̄|³⟩` from `τ_ij = −2ν_t S̄_ij`, `ν_t = (C_sΔ)²|S̄|`, `|S̄|²S̄_ij/…` | **exact** algebra (`|S̄|·S̄_ijS̄_ij = |S̄|³/2`; single factor 2 absorbed by `|S̄|² = 2S_ijS_ij`) |
-| 5 | `⟨|S̄|³⟩ = ⟨|S̄|²⟩^(3/2)` | **hidden closure, κ_S = 1 — the only uncontrolled step** |
+| 4 | `ε_sgs = (C_sΔ)²⟨\|S̄\|³⟩` from `τ_ij = −2ν_t S̄_ij`, `ν_t = (C_sΔ)²\|S̄\|`, `\|S̄\|²S̄_ij/…` | **exact** algebra (`\|S̄\|·S̄_ijS̄_ij = \|S̄\|³/2`; single factor 2 absorbed by `\|S̄\|² = 2S_ijS_ij`) |
+| 5 | `⟨\|S̄\|³⟩ = ⟨\|S̄\|²⟩^(3/2)` | **hidden closure, κ_S = 1 — the only uncontrolled step** |
 | 6 | `C_s = 1/(π(3C_K/2)^(3/4))` | follows from 3+4+5; numerically 0.17327 ✓ |
 
 Every link except 5 is exact arithmetic and was re-verified here. Link 5
@@ -89,7 +89,7 @@ is exactly the moment-closure problem flagged in the b-bridge strategy.
 The docstring of the module (line 14) says `eps_sgs = (C_s Delta)^2
 <|Sbar|^3> (quasi-Gaussian mean)`, and the sharp-filter branch returns
 `1/(π(1.5·ck)^0.75)`. The only way to reach this closed form from the
-exact link 4 is to set `⟨|S̄|³⟩ = ⟨|S̄|²⟩^(3/2)`, i.e. κ_S = 1. Two problems:
+exact link 4 is to set `⟨\|S̄\|³⟩ = ⟨|S̄|²⟩^(3/2)`, i.e. κ_S = 1. Two problems:
 (a) the assumption is never stated in the protocol JSON
 (`results/p1_lilly.json` records `sgs_dissipation` but not the closure);
 (b) the name "quasi-Gaussian" is wrong — see §4.
@@ -103,7 +103,7 @@ the identical closure, so any κ_S ≠ 1 cancels. The claimed 1.9 % agreement
 is an agreement of *proxy formulas*, not a test of the third-moment step.
 
 **P4 is already clean:** the a priori estimator
-`C_s² = −⟨L_ij S̄_ij⟩/(Δ²⟨|S̄|³⟩)` (p4_dns_les.py, `a_priori`) uses the true
+`C_s² = −⟨L_ij S̄_ij⟩/(Δ²⟨\|S̄\|³⟩)` (p4_dns_les.py, `a_priori`) uses the true
 third moment in the denominator. No correction needed there — but see §8:
 route A and route B measure *different* things, and only their consistency
 condition is a physical statement.
@@ -113,7 +113,7 @@ condition is a physical statement.
 With the definition
 
 ```
-κ_S ≡ ⟨|S̄|³⟩ / ⟨|S̄|²⟩^(3/2),
+κ_S ≡ ⟨\|S̄\|³⟩ / ⟨|S̄|²⟩^(3/2),
 ```
 
 links 3–4 give `ε = (C_sΔ)² κ_S (3/2)^(3/2) C_K^(3/2) ε k_c²` and, with
@@ -191,8 +191,8 @@ Caveats, stated honestly:
 | P1 master relation at C_K = 1.5 | 0.17327 (κ_S = 1) | 0.16215 at the Gaussian benchmark; 0.17327 survives as the mean-field upper bound |
 | P3 implied C_s, Δ/η = 25, sharp | 0.16994 ("−1.9 % from Lilly") | 0.15929 with the third moment handled exactly — a **−8.1 %** systematic offset that the proxy hid |
 | P3 "convergence to Lilly as Δ/η → ∞" | supported by the proxy | conclusion unchanged in *form*, but the limit value shifts: the chain must state which κ_S is being assumed |
-| P4 a priori C_s | already κ_S-consistent (true ⟨|S̄|³⟩ in the denominator) | additionally report `κ_S(Δ)` per filter width as a first-class diagnostic |
-| factor-2 trap (README §12) | conventions question | unchanged — the protocol pins the kinetic `E(k)` convention and `|S̄| = (2S̄:S̄)^(1/2)` |
+| P4 a priori C_s | already κ_S-consistent (true ⟨\|S̄\|³⟩ in the denominator) | additionally report `κ_S(Δ)` per filter width as a first-class diagnostic |
+| factor-2 trap (README §12) | conventions question | unchanged — the protocol pins the kinetic `E(k)` convention and `\|S̄\| = (2S̄:S̄)^(1/2)` |
 
 The 6.7 % proxy bias at the Gaussian point
 (`√κ_S = 1.0668`) is exactly the size of the unquantified systematic error
@@ -203,7 +203,7 @@ that the P3 protocol did not carry.
 The audit sharpens the structure of the whole constants program into two
 independent estimators of C_s:
 
-* **Route A (flux matching, Lilly):** uses `⟨|S̄|³⟩` — the *absolute third
+* **Route A (flux matching, Lilly):** uses `⟨\|S̄\|³⟩` — the *absolute third
   moment* of the strain amplitude. Sensitive to the amplitude statistics
   (κ_S). Works even on Gaussian fields (κ_S^G = 1.1418). This is where the
   corrected master relation lives.
@@ -219,7 +219,7 @@ independent estimators of C_s:
 correct closure must satisfy
 
 ```
-−⟨L_ij S̄_ij⟩ / (Δ²⟨|S̄|³⟩)  ≈  1 / (π²(3C_K/2)^(3/2)·κ_S(Δ))
+−⟨L_ij S̄_ij⟩ / (Δ²⟨\|S̄\|³⟩)  ≈  1 / (π²(3C_K/2)^(3/2)·κ_S(Δ))
 ```
 
 The left side is carried by phase coherence (b-candidate), the right side
@@ -339,6 +339,6 @@ reporting beside the legacy proxy. Both are executed inside this module:
   exact-Gaussian row (0.16215), exactly the ordering the Lyapunov
   inequality permits for an intermittency slightly above the benchmark.
 * **The third-moment discipline propagated.** Every Route-B object in
-  Research No. 2–7 uses the exact ⟨|S̄|³⟩ in its denominator; the
+  Research No. 2–7 uses the exact ⟨\|S̄\|³⟩ in its denominator; the
   proxy-bias systematic (√κ_S = 1.0668 at the Gaussian point) that the
   P3 protocol carried silently is documented at every consumer.

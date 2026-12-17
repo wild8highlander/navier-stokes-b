@@ -403,6 +403,8 @@ The meaning of the unified functional is its closedness. Every O(s)-coefficient 
 
 The conventions of derivatives are the grammar of the coefficients. All derivatives are spectral and commute with the filters; filtered and differentiated quantities are freely interchangeable, so the $\mathcal{L}$-form is written in terms of filtered fields without correction terms. The Nyquist entry of the frequency grids is zeroed — the 2/3 rule, one and the same grid for derivatives and projections. The axis regularizer $\varepsilon = 10^{-12}\cdot$rms|$\omega$| is odd and equivariant — it touches no theorem but makes the division by |$\omega$| correct at points of near-zero vorticity.
 
+About the measurement side — because machine precision is reached by three conventions. First: independent complex amplitudes per component before the solenoidal projection in every synthetic generator — otherwise the energy spectrum annihilates along the diagonals of the body and the isotropic diagnostics are biased. Second: the Leray projection is performed on the full fftn spectrum — an rfftn projection breaks the reality conditions on the self-adjoint modes. Third: the Nyquist input of the derivative frequency grids is zeroed (the 2/3 rule). With these conventions the mirror equivariance lands on 7.3$\cdot10^{-16}$–1.6$\cdot10^{-15}$, and the linear response on 3$\cdot10^{-8}$.
+
 A practical consequence of the closedness — one pass over the field instead of seven scripts. The classical a priori pipeline assembles constants from different computations: here a filter, there a correlation, there a normalization — and every boundary between scripts risks inconsistent normalizations. The unified functional removes the boundaries: all insertion kernels are computed in one pass over a snapshot, and protocol No. 4 measures on one snapshot simultaneously $N_{G}$(b), M3(b) and $\kappa _S$(b) — the three numbers that plug into the Route-A master relation and the Route-B closure.
 
 THE READING RULE OF PARTS II–V
@@ -684,6 +686,8 @@ The practice of inversion. The formula $C_{K}$(s)  =  (2/3)[$\pi^{2}\kappa _S$(s
 
 On the protocol side of the theorem. The sweep of protocol No. 3 is 23 angles on each of the four fields, 92 points in total; 30 of them have B > 0, and on all thirty the inversion identity is verified arithmetically. The curve is defined where Route B produces a constant; on the negative branches (backscatter phases) the system honestly has no solution, and the protocol prints this as part of the curve definition, not as a measurement defect.
 
+On the verifiability of the theorem. The inversion identity is arithmetic, and it is verified at every point of the sweep: 6.7$\cdot10^{-16}$ relative. This is not a «numerical coincidence» but a check of the algebra: if the inversion contained a sign or exponent error, the discrepancy would be of order one. The curve is defined where B > 0; on the negative branches (the backscatter phases) Route B does not produce a constant, and the system honestly has no solution — which is exactly what the protocol prints.
+
 
 \chapter*{Chapter 14. Response of the curve to the rotation (J2)}
 \phantomsection
@@ -944,7 +948,7 @@ The Leonard numerator is forward at every width (gate G2: the forward-snapshot f
 The eleventh study continues the axis upward and measures the main ratio r($\Delta$)  =  b $\cdot$ N$^{(1)}$($\Delta$)/$N_{G}$($\Delta$) over eight test-filter configurations. The result is a directed curve, not a number: r  =  0.29 / 0.17 / 0.13 on the sharp filter at $\Delta$  =  2/3/4 dx and 0.10 / 0.08 / 0.06 on the Gaussian at 2/4/6 dx; at $\Delta$  =  6 dx the sharp filter gives r  =  0.061. The registered floor «the channel does not vanish» (r  $\ge$  0.25) holds only at $\Delta$ $=$ 2 dx — the decay to zero on the wide sharp axis is a measured fact filed in the protocol with a diagnosis.
 
 \begin{equation*}
-Table D. The curve r(\Delta ) = b\cdot N⁽^1⁾(\Delta )/N\_G(\Delta ) (No. 11)
+Table E. The curve r(\Delta ) = b\cdot N⁽^1⁾(\Delta )/N\_G(\Delta ) (No. 11)
 \end{equation*}
 \begin{center}\small
 \begin{tabular}{p{0.31\linewidth}p{0.31\linewidth}p{0.31\linewidth}}
@@ -1137,7 +1141,7 @@ Question: what does the forced state change? & Answer: $dN_{G}$/dt $\to$ 0 — a
 \addcontentsline{toc}{section}{25.1. Rerunning the measurement program on the verified engine}
 The engine verification opened the rerun of the whole measurement program — and it is executed. All DNS studies No. 4–No. 21 are rerun on the verified kernel: the pinned protocols carry the current numbers, the study headers are rewritten from the protocols, the statement registry is re-linked. Sorting by cost is the risk-minimization rule: minutes run first, hours after them, days after a positive diagnosis of the previous stage.
 
-Table Zh. The program rerun: stages, cost, status
+Table F. The programme restart: stages, cost, status
 
 \begin{center}\small
 \begin{tabular}{p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}}
@@ -1181,7 +1185,7 @@ Stage 2 builds the Re-targeted calibration. The curve P $\to$ $Re_\lambda$ is ob
 
 Stage 3 and its honest outcome. Four natural profiles are applied to bitwise the same state: modulation amplitudes from the literature, the modulation mean equal to one by construction, the state stable ($Re_\lambda$ 190–224), dissipation follows the forcing. The coherence channel does not open on any profile — the registered outcome of R7: the Route-B share 0.63 (No.19) / 0.42–0.43 (No.21) against the band [0.10 ... 0.30], N4 fixed on every profile. In the terms of the flux-balance theorem this is expected: in a stationary state $dN_{G}$/dt  $\to$  0 and the response is predicted by the budget; the Galilean caveat Ц9 is mandatory because the natural profiles introduce a nonzero $\langle u\rangle$.
 
-Table Ye. Four natural forcing profiles (protocol No. 21)
+Table G. Four natural forcing profiles (protocol No. 21)
 
 \begin{center}\small
 \begin{tabular}{p{0.31\linewidth}p{0.31\linewidth}p{0.31\linewidth}}
@@ -1271,7 +1275,7 @@ Question: which passport coordinates matter? & Answer: the sign is invariant; th
 The atlas of analytical laws is collected in the catalog (Chapter 30); here are the four laws on which the reading of the constants depends. The sign-invariance law C1: the sign of the coherent base feels neither the energy scale, nor the viscosity, nor the solver — 96/96 snapshots of four flows, 48/48 on the viscosity ladder, 24/24 of the cross-method solver. The two-variable state law C3: the base $N_{G}$(0) is not a function of dissipation: four states with close $\varepsilon$ give a base spanning four orders of magnitude; the exponents between states 1.72 / 1.43 / 3.42.
 
 \begin{center}\small\itshape Fig. 17. The two-variable state law: the base $N_{G}$(0) is not a function of dissipation; the sign is invariant (C1).\end{center}
-Table I. The state table: four worlds of one module
+Table H. The state table: four worlds of one module
 
 \begin{center}\small
 \begin{tabular}{p{0.15\linewidth}p{0.15\linewidth}p{0.15\linewidth}p{0.15\linewidth}p{0.15\linewidth}p{0.15\linewidth}}
@@ -1398,7 +1402,7 @@ Question: what is printed? & Answer: the geometric contribution to both constant
 \end{tabular}\end{center}
 The single goal of the book is fulfilled by a chain of verifiable steps, and every step carries its protocol number. The geometric input b $=$ $\frac{1}{4\pi + 2\sqrt{3}}$ is fixed by the structure of the rotation operator; the parity rules determine which statistics are sensitive to the insertion; the two routes give two independent expressions of the Smagorinsky constant; the two-route system defines the pair ($C_{s}$, $C_{K}$) as a function of the coherent state; the physical angle $\theta _b$ contributes a first-order signed term into this function; the measurements on the real cascade confirm the form of the contribution. The summary follows.
 
-Table K. The contribution of the b-correction to the empirical constants: the book summary
+Table I. The contribution of the b-correction to the empirical constants: the book summary
 
 \begin{center}\small
 \begin{tabular}{p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}p{0.23\linewidth}}

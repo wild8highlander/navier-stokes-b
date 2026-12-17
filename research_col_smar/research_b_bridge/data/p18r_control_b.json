@@ -11,8 +11,8 @@
  "provenance": {
   "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
   "inputs": {
-   "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
-   "p15o_state_conditional_r.json": "0dd948a667896c210dca5b32624e4174d0e5c7d4fb83eaed07a6ce612bf1867d"
+   "p12l_stream_extension.json": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190",
+   "p15o_state_conditional_r.json": "2ee521af7e147ec69fd10ec74e912189faca9b6edcce49d694fc06a8bde20f85"
   }
  },
  "gates": {
@@ -81,8 +81,8 @@
  "integrity": {
   "sha256_of_code": "db852bcaf2a4acfcf3050430706654e756229578a291cd0fe69e7503b7f61b90",
   "inputs": {
-   "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
-   "p15o_state_conditional_r.json": "0dd948a667896c210dca5b32624e4174d0e5c7d4fb83eaed07a6ce612bf1867d"
+   "p12l_stream_extension.json": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190",
+   "p15o_state_conditional_r.json": "2ee521af7e147ec69fd10ec74e912189faca9b6edcce49d694fc06a8bde20f85"
   }
  }
 }

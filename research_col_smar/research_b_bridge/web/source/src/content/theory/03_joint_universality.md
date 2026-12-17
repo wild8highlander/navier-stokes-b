@@ -271,7 +271,7 @@ At `s = b = 0.0623811941` (`θ_b = 0.0624217236 rad`,
 |---|---|---|---|---|
 | Route A: `C_s,A(b)/C_s,A(0) − 1` | +0.004 % | +0.009 % | +0.018 % | +0.060 % |
 | Route B: `N_G^{odd}(b)` measured / `b·N⁽¹⁾` | 0.9753 | 0.9739 | 0.9702 | 0.9744 |
-| manufactured `c_s^{inj} = √(b·N⁽¹⁾/(Δ²⟨|S̄|³⟩))` | 0.03653 | 0.03428 | 0.03381 | 0.03432 |
+| manufactured `c_s^{inj} = √(b·N⁽¹⁾/(Δ²⟨\|S̄\|³⟩))` | 0.03653 | 0.03428 | 0.03381 | 0.03432 |
 | fraction of Route A (`c_s^{inj}/C_s,A(b)`) | **0.224** | **0.211** | **0.209** | **0.212** |
 | forward sign (`N_G^{odd}(b) > 0`) | yes | yes | yes | yes |
 | separation ratio (Route-B odd shift / Route-A odd shift) | 104 | 105 | 2080 | 52 |

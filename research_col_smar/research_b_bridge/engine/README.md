@@ -41,13 +41,13 @@ flowchart TD
 
 | Module | LOC | Role |
 |---|---|---|
-| `bb_core.py` | the calculation core: `b`, the master relation, the two routes, the universality curve, the dynamic insertion, the inferential apparatus (two-stage interval, cluster bootstrap, ANOVA decomposition) |
-| `bb_registry.py` | the protocol registry: discovery, schema validation, gate normalization (four protocol shapes), the module-wide verification state, the study table |
-| `bb_claims.py` | the claims registry: every number printed in the README, with its protocol, its JSON pointer and its tolerance — the documentation drift check |
-| `bb_export.py` | the web exporter: builds `web/data/bundle.json` (and the `file://`-safe `bundle.js`) and copies the figures |
-| `bb_manifest.py` | the SHA-256 manifest: build and verify |
-| `bb_cli.py` | the command-line face |
-| `selftest.py` | the engine's own verification — formulas recomputed from the pinned JSON |
+| `bb_core.py` | 316 | the calculation core: `b`, the master relation, the two routes, the universality curve, the dynamic insertion, the inferential apparatus (two-stage interval, cluster bootstrap, ANOVA decomposition) |
+| `bb_registry.py` | 763 | the protocol registry: discovery, schema validation, gate normalization (four protocol shapes), the module-wide verification state, the study table |
+| `bb_claims.py` | 74 | the claims registry: every number printed in the README, with its protocol, its JSON pointer and its tolerance — the documentation drift check |
+| `bb_export.py` | 550 | the web exporter: builds `web/data/bundle.json` (and the `file://`-safe `bundle.js`) and copies the figures |
+| `bb_manifest.py` | 75 | the SHA-256 manifest: build and verify |
+| `bb_cli.py` | 261 | the command-line face |
+| `selftest.py` | 161 | the engine's own verification — formulas recomputed from the pinned JSON |
 
 ## ⌨️ The command line
 

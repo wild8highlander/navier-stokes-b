@@ -8,7 +8,7 @@
  "provenance": {
   "statistics": "code/10_error_budget.py (machinery unchanged)",
   "t_quantile": "code/12_stream_extension.py",
-  "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
+  "p12l_sha256": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190",
   "p14n_sha256": "e30ace90e8faa8ae287a7ce9dcd907b166f295e8b32282b16b2d669e1de9a2a6"
  },
  "gates": {
@@ -313,7 +313,7 @@
  "integrity": {
   "sha256_of_code": "52dd9f5d8afee340845f52ae49fc4401cabbcc4b47ecb3476911e4dfdc8f46f2",
   "inputs": {
-   "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67"
+   "p12l_stream_extension.json": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190"
   }
  }
 }

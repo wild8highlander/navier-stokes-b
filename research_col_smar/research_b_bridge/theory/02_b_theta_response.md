@@ -155,7 +155,7 @@ structural fact produces the complete selection-rule table:
 |---|---|---|---|
 | `N_G = −⟨L:S̄⟩`, Germano numerator | sign-odd functional, deg 3 | **odd-dominated in s** → **O(b) injection** (the even s²-channel subdominant: even/odd at θ_b = +8.1·10⁻³ on the Gaussian class) | O(b) shift of an O(1) base |
 | triad density M3, skewness, T(k), Π(k) | sign-odd, deg 3 | **odd-dominated in s** → O(b) injection | O(b) shift |
-| κ_S, `⟨|S|²⟩`, `⟨|S|³⟩`, E(k) | sign-even | **even in s** → O(b²) only | O(b) allowed (small: measured ≤ 0.32 %) |
+| κ_S, `⟨\|S\|²⟩`, `⟨\|S\|³⟩`, E(k) | sign-even | **even in s** → O(b²) only | O(b) allowed (small: measured ≤ 0.32 %) |
 | helicity `H = ⟨u·ω⟩` | parity-**odd** | **≡ 0 at every θ** | ≡ 0 iff ensemble mirror-symmetric |
 
 The parity-odd row is a theorem of its own (T4 below); the sign-parity rows
@@ -308,7 +308,7 @@ writes `p2b_b_response.json` with the full protocol; `all_pass = true`.
 | T1 master expansion (max \|v − v_exp\|/max\|u\|) | 1.9–3.6 ·10⁻¹⁶ | 1e-10 |
 | T1 energy defect of the raw rotation | 0 – 2.2 ·10⁻¹⁶ | 1e-12 |
 | T2 kernel identity (low-pass, band-limited) | 1.3–1.4 ·10⁻¹⁵ | 1e-3 |
-| T2 defect scale `rms div/(b·rms\|ω\|)` | 1.852–1.899 | diagnostic |
+| T2 defect scale `rms div/(b·rms\\|ω\\|)` | 1.852–1.899 | diagnostic |
 | T2 divergence after Leray / rms\|ω\| | 1.2–1.3 ·10⁻¹⁵ | 1e-12 |
 | T4 mirror equivariance | 0.73–1.6 ·10⁻¹⁵ | 1e-8 |
 

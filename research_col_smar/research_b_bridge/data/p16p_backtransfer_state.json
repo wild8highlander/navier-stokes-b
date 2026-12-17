@@ -22,7 +22,7 @@
   "engine": "code/p4_dns_les.py (pinned copy)",
   "row_block": "code/08_multistream_ensemble.py run_stream (formulas unchanged)",
   "pinned_rows": "data/p12l_stream_extension.json (F1 reference)",
-  "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
+  "p12l_sha256": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "environment": {
@@ -8845,7 +8845,7 @@
  "integrity": {
   "sha256_of_code": "85934c9e3bfeff7f757b5f290d187e0cb4d9886d4831e250f67403513b1e403e",
   "inputs": {
-   "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67"
+   "p12l_stream_extension.json": "712eb10214e515387cbcc6241841b43273a055ba976519daf8344440e4462190"
   }
  }
 }

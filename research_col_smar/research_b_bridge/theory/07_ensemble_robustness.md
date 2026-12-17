@@ -39,7 +39,7 @@ adds the ensemble statement the 4-field protocol could not make:
    class (relative std 2.7 % gaussian, 6.2 % coherent).
 2. **The w³-turnover coefficient is universal at the ±7 % level.** The
    odd cubic coefficient of the Route-B curve, measured per realization
-   over the mid window |s| ≤ 0.25, is
+   over the mid window \|s\| ≤ 0.25, is
    `c₃ = −0.432 ± 0.030` pooled (gaussian −0.422 ± 0.033, coherent
    −0.442 ± 0.023; full range [−0.467, −0.355]) — the same sign and
    magnitude on every one of 16 realizations from both field classes.
@@ -125,7 +125,7 @@ ensemble spread), `c_s^{inj} = 0.0367`, fraction 0.226.
 
 ### 3.2 The w³-turnover universality (E2)
 
-| class | c₃ (mid window |s| ≤ 0.25): mean ± std | range |
+| class | c₃ (mid window \|s\| ≤ 0.25): mean ± std | range |
 |---|---|---|
 | gaussian (8) | −0.4219 ± 0.0334 | [−0.4671, −0.3545] |
 | coherent (8) | −0.4420 ± 0.0230 | [−0.476, −0.409] |
@@ -134,7 +134,7 @@ ensemble spread), `c_s^{inj} = 0.0367`, fraction 0.226.
 One negative coefficient of remarkable stability: ±7 % relative spread
 across two field classes with different sign structure. No. 3 pinned
 c₃ = −0.423…−0.461 over the ±b family (−0.453…−0.506 over the wide
-window |s| ≤ 0.9) on the pinned fields; the
+window \|s\| ≤ 0.9) on the pinned fields; the
 mid-window ensemble value (−0.432 ± 0.030) sits inside both and adds
 the population error bar. **Any candidate theory of the Route-B curve
 must now reproduce this number** — it is no longer "a fit coefficient"

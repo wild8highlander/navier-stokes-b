@@ -2690,6 +2690,21 @@
  },
  {
   "k": "p",
+  "text": "About the measurement side — because machine precision is reached by three conventions. First: independent complex amplitudes per component before the solenoidal projection in every synthetic generator — otherwise the energy spectrum annihilates along the diagonals of the body and the isotropic diagnostics are biased. Second: the Leray projection is performed on the full fftn spectrum — an rfftn projection breaks the reality conditions on the self-adjoint modes. Third: the Nyquist input of the derivative frequency grids is zeroed (the 2/3 rule). With these conventions the mirror equivariance lands on 7.3·10⁻¹⁶–1.6·10⁻¹⁵, and the linear response on 3·10⁻⁸.",
+  "runs": [
+   {
+    "t": "About the measurement side — because machine precision is reached by three conventions. First: independent complex amplitudes per component before the solenoidal projection in every synthetic generator — otherwise the energy spectrum annihilates along the diagonals of the body and the isotropic diagnostics are biased. Second: the Leray projection is performed on the full fftn spectrum — an rfftn projection breaks the reality conditions on the self-adjoint modes. Third: the Nyquist input of the derivative frequency grids is zeroed (the 2/3 rule). With these conventions the mirror equivariance lands on 7.3·10⁻¹⁶–1.6·10⁻¹⁵, and the linear response on 3·10⁻⁸.",
+    "b": false,
+    "i": false,
+    "sz": 11.0
+   }
+  ],
+  "img": null,
+  "align": "None",
+  "pb": false
+ },
+ {
+  "k": "p",
   "text": "A practical consequence of the closedness — one pass over the field instead of seven scripts. The classical a priori pipeline assembles constants from different computations: here a filter, there a correlation, there a normalization — and every boundary between scripts risks inconsistent normalizations. The unified functional removes the boundaries: all insertion kernels are computed in one pass over a snapshot, and protocol No. 4 measures on one snapshot simultaneously N_G(b), M3(b) and κ_S(b) — the three numbers that plug into the Route-A master relation and the Route-B closure.",
   "runs": [
    {
@@ -4075,6 +4090,21 @@
  },
  {
   "k": "p",
+  "text": "On the verifiability of the theorem. The inversion identity is arithmetic, and it is verified at every point of the sweep: 6.7·10⁻¹⁶ relative. This is not a «numerical coincidence» but a check of the algebra: if the inversion contained a sign or exponent error, the discrepancy would be of order one. The curve is defined where B > 0; on the negative branches (the backscatter phases) Route B does not produce a constant, and the system honestly has no solution — which is exactly what the protocol prints.",
+  "runs": [
+   {
+    "t": "On the verifiability of the theorem. The inversion identity is arithmetic, and it is verified at every point of the sweep: 6.7·10⁻¹⁶ relative. This is not a «numerical coincidence» but a check of the algebra: if the inversion contained a sign or exponent error, the discrepancy would be of order one. The curve is defined where B > 0; on the negative branches (the backscatter phases) Route B does not produce a constant, and the system honestly has no solution — which is exactly what the protocol prints.",
+    "b": false,
+    "i": false,
+    "sz": 11.0
+   }
+  ],
+  "img": null,
+  "align": "None",
+  "pb": false
+ },
+ {
+  "k": "p",
   "text": "Chapter 14. Response of the curve to the rotation (J2)",
   "runs": [
    {
@@ -5403,10 +5433,10 @@
  },
  {
   "k": "p",
-  "text": "Table D. The curve r(Δ) = b·N⁽¹⁾(Δ)/N_G(Δ) (No. 11)",
+  "text": "Table E. The curve r(Δ) = b·N⁽¹⁾(Δ)/N_G(Δ) (No. 11)",
   "runs": [
    {
-    "t": "Table D. The curve r(Δ) = b·N⁽¹⁾(Δ)/N_G(Δ) (No. 11)",
+    "t": "Table E. The curve r(Δ) = b·N⁽¹⁾(Δ)/N_G(Δ) (No. 11)",
     "b": true,
     "i": false,
     "sz": 10.0
@@ -6497,10 +6527,10 @@
  },
  {
   "k": "p",
-  "text": "Table Zh. The program rerun: stages, cost, status",
+  "text": "Table F. The programme restart: stages, cost, status",
   "runs": [
    {
-    "t": "Table Zh. The program rerun: stages, cost, status",
+    "t": "Table F. The programme restart: stages, cost, status",
     "b": true,
     "i": false,
     "sz": 10.0
@@ -6743,10 +6773,10 @@
  },
  {
   "k": "p",
-  "text": "Table Ye. Four natural forcing profiles (protocol No. 21)",
+  "text": "Table G. Four natural forcing profiles (protocol No. 21)",
   "runs": [
    {
-    "t": "Table Ye. Four natural forcing profiles (protocol No. 21)",
+    "t": "Table G. Four natural forcing profiles (protocol No. 21)",
     "b": true,
     "i": false,
     "sz": 10.0
@@ -7227,10 +7257,10 @@
  },
  {
   "k": "p",
-  "text": "Table I. The state table: four worlds of one module",
+  "text": "Table H. The state table: four worlds of one module",
   "runs": [
    {
-    "t": "Table I. The state table: four worlds of one module",
+    "t": "Table H. The state table: four worlds of one module",
     "b": true,
     "i": false,
     "sz": 10.0
@@ -7863,10 +7893,10 @@
  },
  {
   "k": "p",
-  "text": "Table K. The contribution of the b-correction to the empirical constants: the book summary",
+  "text": "Table I. The contribution of the b-correction to the empirical constants: the book summary",
   "runs": [
    {
-    "t": "Table K. The contribution of the b-correction to the empirical constants: the book summary",
+    "t": "Table I. The contribution of the b-correction to the empirical constants: the book summary",
     "b": true,
     "i": false,
     "sz": 10.0

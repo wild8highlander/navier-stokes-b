@@ -37,7 +37,7 @@ protocol's record).
 | quantity | cross-method | engine reference (№12 S1–S10 pooled) | deviation | gate |
 |---|---|---|---|---|
 | κ_S | 1.1652 | 1.1541 | 0.96 % | R3 ≤ 2 % — **pass** |
-| band slope | −2.149 | −2.767 | |Δ| 0.619 | R4 ≤ 0.6 — **fail, filed** |
+| band slope | −2.149 | −2.767 | \|Δ\| 0.619 | R4 ≤ 0.6 — **fail, filed** |
 | ε | 2.1471·10⁻³ | 2.5371·10⁻³ | ratio 0.846 | — |
 | Re_λ | 36.94 | 114.94 | K41-corrected 37.98 → rel 0.67 | R6 ≤ 0.3 — **fail, filed** |
 | budget closure (with the truncation sink) | dE/dt = P_in − ε − sink, both streams | — | residual 9.52 % of ε | R2 ≤ 0.5 % — **fail, filed** |

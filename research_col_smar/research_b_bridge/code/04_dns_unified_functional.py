@@ -325,7 +325,7 @@ def main() -> int:
                      "(snapshot 8: M31 = %.1e sits near zero, so the "
                      "c1/M31 ratio is noise-dominated)"
                      % (td1_m31_max, m31_s8 if m31_s8 else 0.0)),
-        "diagnosis": ("
+        "diagnosis": (
                       "restructures the snapshots - the M3/1 channel of "
                       "snapshot 8 sits at M31 ~ 1e-6, where the c1/M31 "
                       "probe-linearity ratio is 0/0-conditioned; the other "
