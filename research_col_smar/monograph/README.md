@@ -73,6 +73,16 @@ verified by the L17 laboratory (WIN 15 · DRAW 1 · LOSS 0 — see
 | the KdV chapter 16 | [`../../papers/kdv/`](../../papers/kdv/README.md) | [`../../docs/kdv/{ru,en}/`](../../papers/kdv/README.md) |
 | the root b-correction monograph | [`../../monograph/`](../../monograph/README.md) | — |
 
+## The LaTeX editions and the repair log
+
+The LaTeX («archive») editions of all four monographs live at
+[`latex/`](latex/README.md) with the generator
+(`generate_tex.py`, XeLaTeX/tectonic, `Makefile`); the DOCX masters remain
+the single source of truth. The full list of the defects fixed in the
+December 2026 repair — the stale √φ dynamic block, the reverted verification
+tools, the wrong Leray reference, typos and endings — is documented in
+[`REPAIR_LOG.md`](REPAIR_LOG.md).
+
 ## License
 
 Part of **navier-stokes-b**, license IPL-RP-1.0 ([LICENSE.md](../../LICENSE.md)).

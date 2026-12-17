@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate the B-BRIDGE monographs as LaTeX (EN + RU) — the «Archive» edition.
+r"""Generate the B-BRIDGE monographs as LaTeX (EN + RU) — the «Archive» edition.
 
 Usage (from the research_b_bridge root):
     python3 monograph/generators/generate_tex.py EN      # writes .tex + compiles
@@ -48,7 +48,9 @@ TEX_DIR = os.path.join(MONO, "tex")
 
 RE_PART = re.compile(r"^(PART|ЧАСТЬ)\s+(\S+)")
 RE_MAJOR = re.compile(r"^(INTRODUCTION|CONCLUSION|APPENDICES|EPILOGUE|ВВЕДЕНИЕ|ЗАКЛЮЧЕНИЕ|ПРИЛОЖЕНИЯ|ЭПИЛОГ)$")
-RE_CHAPTER = re.compile(r"^(Chapter|Глава)\s+(\d+)[.:]?\s*(.*)")
+# chapter numbers may be multi-part ("Глава 0.1."); the number is kept VERBATIM in
+# the heading, because the prose cross-references chapters by these source numbers
+RE_CHAPTER = re.compile(r"^(Chapter|Глава)\s+(\d+(?:\.\d+)*).?\s*(.*)")
 RE_SUBHEAD = re.compile(r"^(\d+)\.(\d+)\.?\s+(.*)")
 RE_APPENDIX = re.compile(r"^(Appendix|Приложение)\s+([A-H])\.\s*(.*)")
 RE_TBL_CAP = re.compile(r"^(Table|Таблица)\s+(\d+)")
@@ -74,9 +76,33 @@ S = {
         "repo_docs": "Repository documents.",
         "colophon": ("Set by \\TeX{} and compiled with XeLaTeX (tectonic) from the "
                      "pinned protocol environment of the research\\_b\\_bridge "
-                     "repository. Electronic edition of 2026-12-17."),
+                     "repository. Electronic edition of 2026-12-18."),
         "part": "PART",
         "appx": "APPENDIX",
+        "preface_text": (
+            "This volume collects the b-bridge research programme in one place: "
+            "a single geometric constant, $b = 1/(4\\pi + 2\\sqrt{3}) \\approx 0.06238$, "
+            "set by the build of the rotation operator, and the attempt to read the two "
+            "empirical constants of turbulence out of it. The Smagorinsky constant is "
+            "reached by the amplitude route, the Kolmogorov constant by the sign-bearing "
+            "route, and the whole derivation is arranged as a ladder of studies, each "
+            "closed by a pre-registered protocol with machine-checked gates. Nothing in "
+            "the book is asserted from taste: every printed number is either a theorem "
+            "with a machine proof or a measurement with a pinned protocol, and the "
+            "claims ledger of the repository re-derives all of them on demand.",
+            "The reading discipline is the same as the working discipline of the "
+            "module. Theorems and measurements are typographically distinct; every "
+            "deviation from a registered band is filed and printed, not erased; the "
+            "state of the flow travels with every number as a passport. Three honest "
+            "negative outcomes — the viscosity ladder, the resolved $96^3$ budget and "
+            "the first-order R7 balance — are kept in the text precisely because they "
+            "carry the diagnosis forward and define the next designs.",
+            "The electronic edition is reproducible end to end: the protocols carry "
+            "the SHA-256 of the sources that produced them, reruns are bitwise "
+            "identical, and the repository engine re-verifies every claim in minutes "
+            "on one machine. The reader who wishes to check a single number of this "
+            "book may do so without trusting the authors; the web laboratory that "
+            "ships with the module makes the same machinery usable from a browser."),
     },
     "RU": {
         "lang": "russian",
@@ -92,9 +118,34 @@ S = {
         "repo_docs": "Документы репозитория.",
         "colophon": ("Набрано в \\TeX{} и сверстано XeLaTeX (tectonic) на закреплённой "
                      "протокольной среде репозитория research\\_b\\_bridge. "
-                     "Электронное издание от 17.12.2026."),
+                     "Электронное издание от 18.12.2026."),
         "part": "ЧАСТЬ",
         "appx": "ПРИЛОЖЕНИЕ",
+        "preface_text": (
+            "Этот том собирает исследовательскую программу b-bridge под одной "
+            "обложкой: единственная геометрическая константа "
+            "$b = 1/(4\\pi + 2\\sqrt{3}) \\approx 0{,}06238$, заданная строением "
+            "оператора вращения, и попытка прочесть из неё два эмпирических числа "
+            "турбулентности. Константа Смагоринского достигается амплитудным "
+            "маршрутом, константа Колмогорова — знаковым маршрутом, и весь вывод "
+            "устроен лестницей исследований, каждое из которых закрыто "
+            "предрегистрированным протоколом с машинной проверкой ворот. Ничто в "
+            "книге не утверждается по вкусу: каждое напечатанное число — теорема с "
+            "машинной проверкой или измерение с закреплённым протоколом, и реестр "
+            "утверждений репозитория выводит их заново по требованию.",
+            "Дисциплина чтения здесь совпадает с дисциплиной работы модуля. "
+            "Теоремы и измерения различаются наборно; каждое отклонение от "
+            "зарегистрированной полосы подшивается и печатается, а не стирается; "
+            "состояние потока путешествует вместе с числом как паспорт. Три честных "
+            "отрицательных итога — лестница вязкости, бюджет разрешённой $96^3$ "
+            "сетки и баланс первого порядка R7 — оставлены в тексте именно потому, "
+            "что они несут диагноз вперёд и определяют следующие дизайны.",
+            "Электронное издание воспроизводимо от конца до конца: протоколы несут "
+            "SHA-256 источников, их породивших, перезапуски побитово идентичны, и "
+            "движок репозитория перепроверяет каждое утверждение за минуты на одной "
+            "машине. Читатель, желающий проверить отдельное число этой книги, может "
+            "сделать это, не доверяя авторам; веб-лаборатория, идущая с модулем, "
+            "делает ту же механику доступной из браузера."),
     },
 }
 
@@ -637,6 +688,8 @@ def build(ed):
     tex.append("\n\\frontmatter\n")
     tex.append("\\tableofcontents\n")
     tex.append("\n\\cleardoublepage\n\\chapter*{" + L["preface"] + "}\n")
+    for para in L["preface_text"]:
+        tex.append(textify(para) + "\n\n")
 
     # find the preface/intro paragraphs between TOC marker and first part
     # mainmatter
@@ -655,14 +708,21 @@ def build(ed):
                 first = lines[0] if lines else ""
                 m = RE_PART.match(first)
                 if m:
+                    num = m.group(2).rstrip(".")
                     sub = first[m.end():].strip(" .")
                     sub = sub if len(sub) < 100 else ""
-                    tex.append("\n\\part{" + textify(f"{L['part']} {m.group(2)}. " + sub) + "}\n")
+                    # starred part: the source numbering is kept verbatim, no
+                    # automatic "Part I" counter and no doubled dot
+                    pt = textify(f"{L['part']} {num}. {sub}".rstrip())
+                    tex.append("\n\\part*{" + pt + "}\n"
+                               "\\phantomsection\n"
+                               "\\addcontentsline{toc}{part}{" + pt + "}\n")
                     for ln in lines[1:]:
                         tex.append(textify(ln) + "\n\n")
                     continue
                 if RE_MAJOR.match(first):
                     tex.append("\n\\chapter*{" + textify(first) + "}\n"
+                                "\\phantomsection\n"
                                 "\\addcontentsline{toc}{chapter}{" + textify(first) + "}\n")
                     for ln in lines[1:]:
                         tex.append(textify(ln) + "\n\n")
@@ -698,23 +758,30 @@ def build(ed):
             # appendix F becomes the bibliography chapter
             if "Literature" in t or "Литератур" in t:
                 tex.append("\n\\clearpage\n\\chapter*{" + textify(L["biblio_title"]) + "}\n"
+                           "\\phantomsection\n"
                            "\\addcontentsline{toc}{chapter}{" + textify(L["biblio_title"]) + "}\n")
                 tex.append(bibliography_block(ed, items))
                 biblio_zone = True
                 continue
             biblio_zone = False
             tex.append("\n\\clearpage\n\\chapter*{" + textify(f"{L['appx']} {letter}. {rest}") + "}\n"
+                       "\\phantomsection\n"
                        "\\addcontentsline{toc}{chapter}{" + textify(f"{L['appx']} {letter}. {rest}") + "}\n")
             continue
         if biblio_zone:
             continue  # bibliography printed as a block above
         if m:
-            num, rest = m.group(2), m.group(3)
-            # \chapter auto-numbers; pass only the title text
-            tex.append("\n\\chapter{" + textify(rest) + "}\n")
+            # starred chapter: the source number is kept verbatim ("Глава 0.1.",
+            # "Глава 1.", …) because the prose cross-references chapters by these
+            # numbers; the automatic counter would shift all of them by four
+            ct = textify(t.rstrip())
+            tex.append("\n\\chapter*{" + ct + "}\n"
+                       "\\phantomsection\n"
+                       "\\addcontentsline{toc}{chapter}{" + ct + "}\n")
             continue
         if s2:
             tex.append("\n\\section*{" + textify(t) + "}\n"
+                       "\\phantomsection\n"
                        "\\addcontentsline{toc}{section}{" + textify(t) + "}\n")
             continue
         if RE_TBL_CAP.match(t):
@@ -757,18 +824,21 @@ def build(ed):
 
 
 def bibliography_block(ed, items):
-    """thebibography built from the ordered BIBLIO list + repository docs."""
+    """Manual bibliography list — a single heading comes from the chapter above,
+    so no thebibliography environment (it would print its own second title)."""
     L = S[ed]
-    out = ["\\begin{thebibliography}{99}\\small\n"]
-    for key, entry in BIBLIO:
-        out.append(f"\\bibitem{{{key}}} {entry}\n")
-    out.append("\n\\section*{" + textify(L["repo_docs"]) + "}\n")
+    out = ["\\begingroup\\small\n",
+           "\\setlength{\\parindent}{0pt}\n"]
+    for n, (key, entry) in enumerate(BIBLIO, 1):
+        out.append("\\hangindent=1.8em\\hangafter=1 "
+                   f"[{n}] {entry}\n\\par\\smallskip\n")
+    out.append("\\medskip\n\\textbf{" + textify(L["repo_docs"]).rstrip(".") + ".}\n\n")
     out.append(textify("theory/01--26 — the theoretical documents of the studies; "
                        "docs/DERIVATIONS.md — the derivations D1--D8; "
                        "docs/GLOSSARY.md — the glossary; docs/NUMBERSGUIDE.md — "
                        "the numbers guide; code/ — the pinned engines; data/ — "
                        "the protocols (JSON).") + "\n")
-    out.append("\\end{thebibliography}\n")
+    out.append("\\endgroup\n")
     return "\n".join(out)
 
 

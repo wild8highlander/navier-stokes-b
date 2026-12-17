@@ -30,18 +30,10 @@
 #     log monitor.jsonl, honest RSS (or an honest "n/a").
 #   • ENGINE PROGRESS (§9l) — a real progress bar: percentages, ETA,
 #     speed, sub-stage; TTY — live redraw, pipe — line by line.
-#   • ENGINE PHI (§9m) — independent replication of the φ-attractor monograph:
-#     φ-algebra (9 exact identities, incl. √(φ+1) = φ and 1/φ + 1/φ² = 1),
-#     Fibonacci spectrum, RG-multiplier, theorems L17-1/2/3 (C_s ≡ 0 on the
-#     symmetric ones!), backscatter 42/42 restored on the CONSISTENT geometry
-#     (the intermediate 18/42 was a mixed-centering artifact — documented in
-#     the audit trail), mode test, chain (D.6b)→(D.8). Only stdlib.
-#     DUAL HONEST REPORT — φ and √φ together: the golden number φ lives in the
-#     RG fixed point of mergers, the Fibonacci limit and the SQUARED geometry
-#     q = (R₁/R₂)² = φ (the layer diagonal is exactly φ·R₂); the LINEAR aspect
-#     ratio of the equilibrium is the square root of the attractor number,
-#     R₁/R₂ = √φ ≈ 1.272020 — both are reported, neither is passed off as the
-#     other.
+#   • ENGINE PHI (§9m) — independent replication φ-attractor of the monograph:
+#     φ-algebra, Fibonacci spectrum, RG-multiplier, theorems L17-1/2/3
+#     (C_s ≡ 0 on the symmetric ones!), backscatter 42/42, mode test, chain
+#     (D.6b)→(D.8). Only stdlib.
 #   • FAMILIES DK.PHI + DK.REG in ETALON — formulas against REAL data
 #     repository with fixed SHA-256 (p5_regularity.json,
 #     p5_bfamily.csv, p5b_resolution_96.json, phi_monograph_extract.txt).
@@ -1021,9 +1013,8 @@ class Verifica:
     T: Dict[str, Dict[str, Any]] = {
         # ── φ-attractor: author tolerances (a tool L17, thr_phi_*) ──
         "phi.alg": {"value": 1e-12, "unit": "—", "kind": "max",
-                    "rationale": "residual of the 9 exact identities of the φ-algebra "
-                                 "(app. Z.1, incl. √(φ+1) = φ and 1/φ + 1/φ² = 1) — "
-                                 "machine precision double (≈4.4e-16)",
+                    "rationale": "residual of the identities φ-algebra (app. Z.1) — "
+                                 "machine precision double (≈2.2e-16)",
                     "source": "L17-audit, thr_phi_alg; app. Z.1 monograph",
                     "hard": 0.01},
         "phi.mu": {"value": 0.01, "unit": "—", "kind": "max",
@@ -1054,39 +1045,30 @@ class Verifica:
                                  "stated 2.2e-18",
                     "source": "theorem L17-3; thr_phi_cs0", "hard": 0.01},
         "phi.csneg": {"value": 42, "unit": "scans", "kind": "count_eq",
-                      "rationale": "x-symmetry breaking gives a negative scale-similarity "
-                                   "flux in ALL 42/42 scans (6 configurations × 7 values t) "
-                                   "on the CONSISTENT equilibrium geometry ρ*² = φ with the "
-                                   "centered layout y0 = −t/√φ — the published claim holds "
-                                   "on the corrected geometry. Audit trail: the intermediate "
-                                   "18/42 was an artifact of mixed centering (new R₂ with "
-                                   "the old y0 = −t/φ) and was found and fixed",
+                      "rationale": "symmetry breaking gives a negative flux "
+                                   "scale similarity in all 42/42 scans "
+                                   "(6 configurations × 7 values t)",
                       "source": "finding L17-4; thr_phi_csneg", "hard": 1.0},
         "phi.csctl": {"value": 1e-8, "unit": "C_s²", "kind": "min",
                       "rationale": "control of the asymmetric pair (80,120): "
                                    "the procedure must give C_s² > 0 (6.2e-3)",
                       "source": "L17-audit, thr_phi_csctl", "hard": 100.0},
         "phi.modes": {"value": 0.025, "unit": "—", "kind": "max",
-                      "rationale": "the breathing of the φ-attractor at the equilibrium "
-                                   "geometry ρ* = √φ: |f − 154/24|/(154/24) within half of "
-                                   "the FFT bin of the protocol (1/24·½ ≈ 0.021); "
-                                   "measured f = 6.4167 = 154/24 (bin k=154, n=6000, "
-                                   "Δt_rec=0.004), harmonic 2f = 12.833",
-                      "source": "app. C/D.4; thr_phi_modes (b1 √φ-edition)", "hard": 0.05},
-        "phi.barrier": {"value": 1e-6, "unit": "—", "kind": "min",
+                      "rationale": "the breathing of the φ-attractor: |f − 119/24|/(119/24) "
+                                   "within half of the FFT bin of the protocol (1/24·½ ≈ 0.021)",
+                      "source": "app. C/D.4; thr_phi_modes", "hard": 0.05},
+        "phi.barrier": {"value": 5e-5, "unit": "—", "kind": "min",
                         "rationale": "the golden barrier (prediction (i)): the gap "
-                                     "√φ − max ρ(t) must be positive with a margin "
-                                     "(measured 1.20e-5); equivalently (R₁/R₂)² < φ — "
-                                     "the golden number bounds the SQUARED aspect ratio",
-                        "source": "app. Г, prediction (i); thr_phi_barrier "
-                                  "(b1 √φ-edition)", "hard": 1e-9},
+                                     "φ − max ρ(t) must be positive with a margin "
+                                     "(measured 9.64e-5)",
+                        "source": "app. Г, prediction (i); thr_phi_barrier", "hard": 1e-5},
         "phi.d7": {"value": 0.02, "unit": "—", "kind": "max",
                    "rationale": "chain (D.7')→(D.8'): the deviation of τ_φ from the "
                                 "printed ≈366 revolutions (computed 365.79)",
                    "source": "app. C.6; thr_phi_d7", "hard": 0.06},
         "phi.dnsyn": {"value": 0.05, "unit": "—", "kind": "max",
-                      "rationale": "the synthesis of protocol D.1–D.3: |ρ̂/√φ−1| ≤ 5% "
-                                   "(measured 0.31%: ρ̂ = 1.2681 against √φ = 1.2720)",
+                      "rationale": "the synthesis of protocol D.1–D.3: |ρ̂/φ−1| ≤ 5% "
+                                   "(stated 0.10%)",
                       "source": "app. D; thr_phi_dnsyn", "hard": 0.5},
         "phi.dnstg": {"value": 5, "unit": "cutoffs", "kind": "count_eq",
                       "rationale": "on the sharp cutoffs 96³ Taylor–Green quadruplets 2+/2− "
@@ -4456,7 +4438,7 @@ class EtalonPhi:
         "reference/phi_monograph_extract.txt":
             "d51c0dba3a13af3bba6913b09539c29c0980d190a2653d26972918836ba782d3",
         "tools/nsb_extra_research.py":
-            "4dee5c7304d2c55c55b71c37f26ba899f615d57bb263b141c7606f06b4d925a0",
+            "f5444fc649fac0e0635378f675127316ee1e75eda44e7a2cac42bf7a9a6e36a4",
         "monograph/research_col_smar/MONOGRAPH_RU.pdf":
             "89c1f30b200ca1e416821d8787c6f14c5985c51456742a8b60bc28f07a9d5f61",
     }
@@ -4557,7 +4539,7 @@ class EtalonPhi:
         alg = Phi.algebra()
         alg_max = Phi.algebra_max()
         rows.append(EtalonPhi._vrow(
-            "φ-algebra: residual of the 9 exact identities (app. Z.1)",
+            "φ-algebra: residual of the 7 exact identities (app. Z.1)",
             alg_max, 4.4e-16, "phi.alg", "—",
             f"{mono}; app. Z.1",
             substitution="; ".join(f"{c['name']}: {c['residual']:+.1e}"
@@ -4636,9 +4618,7 @@ class EtalonPhi:
             "theorem L17-2: φ-geometry attainable on the degenerate family",
             fam_res, 1.3e-16, "phi.zd", "—",
             f"{mono}; theorem L17-2; {tool}",
-            substitution=f"R₂ = R₁/√φ — the equilibrium (R₁/R₂)² = φ, the linear "
-                         f"ratio is the root of the attractor number; s from the "
-                         f"condition in B; the residual of both "
+            substitution=f"R₂ = R₁/φ, s from the condition in B; the residual of both "
                          f"conditions (5) ≤ {fam_res:.3e}",
             note="φ-attractors exist, but as a ONE-PARAMETER family "
                  "equilibria, not isolated spectral points",
@@ -4662,7 +4642,7 @@ class EtalonPhi:
                  "identically zero",
             raw=True, mode=mode))
 
-        # 8) finding L17-4: backscatter 42/42 on the consistent ρ*²=φ geometry
+        # 8) finding L17-4: backscatter 42/42
         neg = 0
         total = 0
         for g in asym:
@@ -4673,17 +4653,13 @@ class EtalonPhi:
                 if res["num"] < 0:
                     neg += 1
         rows.append(EtalonPhi._vrow(
-            "finding L17-4: negative scale-similarity flux in all scans",
+            "finding L17-4: negative scale-similarity flux",
             float(neg), 42.0, "phi.csneg", "scans",
             f"{mono}; finding L17-4; {tool}",
-            substitution=f"{neg}/{total} scans (6 configurations × 7 values t) give "
-                         f"num < 0 on the CONSISTENT equilibrium geometry ρ*² = φ with "
-                         f"the centered layout y0 = −t/√φ — the published claim holds "
-                         f"on the corrected geometry",
+            substitution=f"{neg}/{total} scans (6 configurations × 7 values t) "
+                         f"give num < 0 — the published procedure would return null",
             note="under a violation of x-symmetry the flux is directed OUT of the subgrid "
-                 "into the resolved scales; audit trail: the intermediate 18/42 was an "
-                 "artifact of mixed centering (new R₂ with the old y0 = −t/φ), found "
-                 "and fixed — the honest count is 42/42",
+                 "Into the resolved scales",
             raw=True, mode=mode))
 
         # 9) pipeline liveness control
@@ -4703,39 +4679,30 @@ class EtalonPhi:
         # 10) breathing of the φ-attractor and the golden barrier (app. C, prediction (i))
         rec = Phi.modes_run((89.0, 89.0, 144.0, 144.0), 1.0, 0.002, 24.0, 1e-6)
         rho_list = [a / b for a, b in zip(rec["R1"], rec["R2"])]
-        # the tool-L17 protocol: the judged frequency is the dominant frequency
-        # of the layer gap R₂(t); the aspect-ratio series ρ(t) is measured too
-        # and reported honestly next to it (its peak sits two bins higher)
-        nu_hat = Phi.dom_freq(rec["R2"], 0.004)
-        nu_hat_rho = Phi.dom_freq(rho_list, 0.004)
-        f_claim = 154.0 / 24.0
+        nu_hat = Phi.dom_freq(rho_list, 0.004)
+        f_claim = 119.0 / 24.0
         rho_max = max(rho_list)
-        barrier_gap = Phi.SQRT_PHI - rho_max
+        barrier_gap = Phi.G - rho_max
         modes_dev = abs(nu_hat / f_claim - 1.0) if nu_hat == nu_hat else float("nan")
         rows.append(EtalonPhi._vrow(
-            "breathing of the φ-attractor: f = k/(n·Δt_rec) = 154/24 (app. C/D.4, prediction (i))",
+            "breathing of the φ-attractor: f = k/(n·Δt_rec) = 119/24 (app. C/D.4, prediction (i))",
             nu_hat, f_claim, "phi.modes", "—",
             f"{mono}; app. C, D.4; {tool}",
-            substitution=f"f = {nu_hat:.6f} = 154/24 (Hann window over the data, "
-                         f"radix-2 FFT; tool bin k=154 of n=6000, Δt_rec=0.004); "
-                         f"harmonic 2f = {2.0 * nu_hat:.4f} also present; the "
-                         f"aspect-ratio series ρ(t) peaks honestly at "
-                         f"{nu_hat_rho:.4f} (two bins higher — same cycle, "
-                         f"slightly different phase of the gap and the ratio)",
-            note="the dominant frequency of the breathing cycle of the φ-attractor "
-                 "at the equilibrium geometry ρ* = √φ, reproduced bin-exactly by the "
-                 "corrected dom_freq pipeline",
+            substitution=f"f = {nu_hat:.6f} = 119/24 (Hann window over the data, "
+                         f"radix-2 FFT, bin k=119 of n=6000, Δt_rec=0.004); "
+                         f"harmonic 2f = {2.0 * nu_hat:.4f} also present in the spectrum",
+            note="the dominant frequency of the breathing cycle of the φ-attractor, "
+                 "reproduced bin-exactly by the corrected dom_freq pipeline",
             raw=False, mode=mode))
         rows.append(EtalonPhi._vrow(
-            "golden barrier: ρ(t) = R₁/R₂ never exceeds √φ (app. Г, prediction (i))",
-            barrier_gap, 1.20e-5, "phi.barrier", "—",
+            "golden barrier: ρ(t) = R₁/R₂ never exceeds φ (app. Г, prediction (i))",
+            barrier_gap, 9.64e-5, "phi.barrier", "—",
             f"{mono}; app. Г; {tool}",
-            substitution=f"ρ_max = {rho_max:.6f} < √φ = {Phi.SQRT_PHI:.6f}; the gap "
-                         f"√φ − ρ_max = {barrier_gap:.2e} is positive — the turning "
-                         f"points of the cycle cluster at the root of the attractor "
-                         f"number from below, so (R₁/R₂)² < φ everywhere",
-            note="the dynamical φ-attraction: the golden number bounds the SQUARED "
-                 "aspect ratio — the linear ratio tops out at its root √φ",
+            substitution=f"ρ_max = {rho_max:.6f} < φ = {Phi.G:.6f}; the gap "
+                         f"φ − ρ_max = {barrier_gap:.2e} is positive — the turning points "
+                         f"of the cycle cluster at the golden ratio from below",
+            note="the dynamical φ-attraction: the golden ratio is the upper barrier "
+                 "of the breathing cycle",
             raw=True, mode=mode))
 
         # 11) chain (D.7')→(D.8')
@@ -4745,13 +4712,12 @@ class EtalonPhi:
             d7["tau_phi"], d7["tau_claim"], "phi.d7", "—",
             f"{mono}; app. C.6; {tool}",
             substitution=f"σ₁={d7['sigma'][0]:.4f}, σ₂={d7['sigma'][1]:.4f}, "
-                         f"σ₃={d7['sigma'][2]:.4f} by (D.5″) on the ρ*²=φ geometry; "
+                         f"σ₃={d7['sigma'][2]:.4f} by (D.5'); "
                          f"γ_SGS={d7['gamma_sgs']:.4e}; τ_φ={d7['tau_phi']:.1f} "
                          f"≈ 366; λ(C_s⁽⁰⁾)={d7['lambda_cs0']:.4f}; "
                          f"C_s,crit={d7['cs_crit']:.4f} ≈ 0.080",
             note="the (D.7')–(D.8') chain closes: the shear SGS diffusion "
-                 "γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴) does not depend on the aspect "
-                 "ratio and gives τ_φ ≈ 366 time units ≈ 152.4 Δt_turnover — "
+                 "γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴) gives τ_φ ≈ 366 revolutions — "
                  "the long-lived coherent structures (§Г.6)",
             raw=False, mode=mode))
 
@@ -4799,17 +4765,12 @@ class EtalonPhi:
             f"(SHA-256 {EtalonPhi.DATASETS['tools/nsb_extra_research.py'][:16]}…).",
             "methodology: all formulas and algorithms are recomputed per the "
             "corrected monograph (§2–§5, app. B, C, D, Z) — the Kirchhoff kernel with "
-            "the Rankine regularization δ² = 0.05, the exact sector spectrum (D.5″) "
-            "on the equilibrium geometry (R₁/R₂)² = φ, the breathing cycle f = 154/24 "
-            "and the lifetime chain (D.7')–(D.8').",
-            "dual honest report: the golden number φ (the RG fixed point, the Fibonacci "
-            "limit, the squared geometry q = (R₁/R₂)² = φ, the diagonal φ·R₂) and its "
-            "root √φ ≈ 1.272020 (the linear aspect ratio of the equilibrium and the "
-            "golden barrier ρ ≤ √φ) are reported together — neither is passed off as "
-            "the other.",
+            "the Rankine regularization δ² = 0.05, the exact spectrum (D.5') in the "
+            "form of the cubic, the breathing cycle f = 119/24 and the lifetime "
+            "chain (D.7')–(D.8').",
             "consistency: the full DK.PHI family reproduces the corrected monograph — "
             "the exact spectrum (12 digits), the bin-exact breathing frequency, the "
-            "golden barrier ρ ≤ √φ and the τ_φ ≈ 366 chain close with WIN verdicts.",
+            "golden barrier ρ ≤ φ and the τ_φ ≈ 366 chain close with WIN verdicts.",
         ]
         return Etalon._family("DK.PHI", "φ-attractor: replication and verification of the monograph",
                               rows, notes)
@@ -5950,35 +5911,17 @@ class Progress:
 #     Each result here confirms the corrected monograph at machine precision:
 #       • the theorems L17-1/2/3 (no a·b·b·c solutions via Cassini; the
 #         degenerate a·a·b·b family; the parity lemma C_s ≡ 0 static);
-#       • the backscatter finding L17-4 (42/42 negative fluxes on the
-#         CONSISTENT ρ*² = φ geometry with the centered layout y0 = −t/√φ;
-#         the intermediate 18/42 of the b1 package was an artifact of mixed
-#         centering — new R₂ with the old y0 = −t/φ — found and fixed in
-#         this audit);
-#       • the exact spectrum (D.5′)–(D.5″) — the sector cubic (mirror
-#         decomposition J²) on the equilibrium geometry ρ*² = φ with the
-#         universal constants κ̃ = (3.127413, 1.251378, 1.142723),
-#         Σκ̃ = −2φ, Σκ̃κ̃ = (9−5√5)/2, Πκ̃ = 2√5, 12-digit agreement;
-#       • the breathing cycle f = 154/24 and the golden barrier ρ ≤ √φ
-#         (equivalently (R₁/R₂)² ≤ φ — the golden number bounds the SQUARED
-#         aspect ratio; the linear ratio tops out at its root);
-#       • the chain (D.7')→(D.8') with τ_φ ≈ 366 time units ≈ 152.4 turns.
-#
-#     DUAL HONEST REPORT — φ and √φ: G (the golden number) and SQRT_PHI (the
-#     linear equilibrium aspect ratio) are both first-class constants; each
-#     check states explicitly which of the two it measures.
+#       • the backscatter finding L17-4 (42/42 negative fluxes);
+#       • the exact spectrum (D.5') — the cubic with the universal constants
+#         κ = (2.612000, 1.672579, 1.060580), 12-digit agreement;
+#       • the breathing cycle f = 119/24 and the golden barrier ρ ≤ φ;
+#       • the chain (D.7')→(D.8') with τ_φ ≈ 366 revolutions.
 # ════════════════════════════════════════════════════════════════════════
 
 class Phi:
     """φ-attractor: algebra, Fibonacci spectrum, drift, LES-procedure, verification."""
 
-    G = (1.0 + math.sqrt(5.0)) / 2.0            # the golden number φ ≈ 1.618034
-    #: √φ ≈ 1.272020 — the LINEAR aspect ratio of the equilibrium: the zero-drift
-    #: condition selects the SQUARED ratio (R₁/R₂)² = φ, so R₁/R₂ = √φ and the
-    #: layer diagonal is exactly φ·R₂. Both G and SQRT_PHI are reported honestly:
-    #: φ — the RG fixed point, the Fibonacci limit and the squared barrier;
-    #: √φ — the geometric ratio itself (the golden barrier ρ ≤ √φ).
-    SQRT_PHI = math.sqrt(G)
+    G = (1.0 + math.sqrt(5.0)) / 2.0            # the golden ratio
     DELTA2 = 0.05                               # upper δ²
     FIB = (8, 13, 21, 34, 55, 89, 144, 233)     # F6..F13
     #: Table 2 of the monograph: (ΓA, ΓB, ΓC, ΓD), declared ε, subset.
@@ -6009,14 +5952,9 @@ class Phi:
             ("φ − 1 = 1/φ", (phi - 1.0) - 1.0 / phi, True),
             ("φ² + 1 = φ + 2", (phi ** 2 + 1.0) - (phi + 2.0), True),
             ("φ² + 1 = √5·φ", (phi ** 2 + 1.0) - math.sqrt(5.0) * phi, True),
-            ("q² − q − 1 = 0 at q = (R₁/R₂)² = φ",
-             (phi ** 2 - phi - 1.0), True),
+            ("ρ² − ρ − 1 = 0 at ρ = φ", (phi ** 2 - phi - 1.0), True),
             ("2φ² − φ − 2 = φ", (2.0 * phi ** 2 - phi - 2.0) - phi, True),
             ("φ² − 1 = φ", (phi ** 2 - 1.0) - phi, True),
-            ("√(φ + 1) = φ (diagonal of the ρ²=φ rectangle)",
-             math.sqrt(phi + 1.0) - phi, True),
-            ("1/φ + 1/φ² = 1 (sum of inverse squares)",
-             (1.0 / phi + 1.0 / phi ** 2) - 1.0, True),
             ("K_univ = α₁/(2 ln φ) ≈ 0.987", (0.95 / (2.0 * math.log(phi))) - 0.9871, False),
             ("|M′(φ)| = 1/φ² ≈ 0.382", (1.0 / phi ** 2) - 0.3819660112501051, False),
             ("√(1 + ln 600)·0.08 ≈ 0.2176", (math.sqrt(1.0 + math.log(600.0)) * 0.08) - 0.2176, False),
@@ -6025,7 +5963,7 @@ class Phi:
 
     @staticmethod
     def algebra_max() -> float:
-        """Maximum residual over the exact identities (9 of them)."""
+        """Maximum residual over the exact identities (7 of them)."""
         return max(abs(c["residual"]) for c in Phi.algebra() if c["exact"])
 
     # ── §4.1/table X.6: Fibonacci spectrum ────────────────────────────
@@ -6196,15 +6134,14 @@ class Phi:
                            t_grid: Tuple[float, ...] = (0.3, 0.8, 1.5)) -> float:
         """Theorem L17-2: φ-geometry attainable on the degenerate family.
 
-        Protocol (ΓA=ΓB, ΓC=ΓD) at R₂ = R₁/√φ — the equilibrium of the
-        corrected edition: (R₁/R₂)² = φ, the linear ratio is the root of the
-        attractor number. With s from the condition in B both conditions (5)
-        must hold — returns the worst relative residual over the t-grid.
+        Protocol (ΓA=ΓB, ΓC=ΓD) at R₂ = R₁/φ: with s from the condition
+        in B both conditions (5) must hold — returns the worst relative
+        residual over the t-grid.
         """
         worst = 0.0
         for t in t_grid:
             r1 = 2.0 * t
-            r2 = r1 / Phi.SQRT_PHI
+            r2 = r1 / Phi.G
             v = Phi.vels(r1, r2, g4)
             ub, vb = v["B"]
             if abs(ub) < 1e-300:
@@ -6342,19 +6279,17 @@ class Phi:
     @staticmethod
     def rect_vortices(t: float, g4: Tuple[float, float, float, float],
                       y0: Optional[float] = None) -> List[Tuple[float, float, float]]:
-        """Two-layer φ-geometry: R₁ = 2t, R₂ = R₁/√φ — the equilibrium has
-        (R₁/R₂)² = φ, the linear ratio R₁/R₂ = √φ and the layer diagonal is
-        exactly φ·R₂.
+        """Two-layer φ-geometry: R₁ = 2t, R₂ = R₁/φ.
 
-        y0 by default = −t/√φ — configuration is CENTERED in the box. This
+        y0 by default = −t/φ — configuration is CENTERED in the box. This
         matters: the filter is truncated at the boundary without renormalization, so
         the position of the configuration relative to the grid center affects the sign
         of the scale-similarity flux.
         """
         r1 = 2.0 * t
-        r2 = r1 / Phi.SQRT_PHI
+        r2 = r1 / Phi.G
         if y0 is None:
-            y0 = -t / Phi.SQRT_PHI
+            y0 = -t / Phi.G
         return [(-r1 / 2.0, y0, float(g4[0])), (r1 / 2.0, y0, float(g4[1])),
                 (-r1 / 2.0, y0 + r2, float(g4[2])), (r1 / 2.0, y0 + r2, float(g4[3]))]
 
@@ -6380,51 +6315,35 @@ class Phi:
     @staticmethod
     def d5_freqs(g1: float, g2: float, r2: float
                  ) -> Tuple[float, float, float]:
-        """Теорема (D.5′)–(D.5″) на равновесной геометрии ρ*² = φ (ρ* = √φ):
-        спектр замороженной линеаризации двухслойного прямоугольника.
+        """Теорема (D.5'): спектр линеаризованной системы Кирхгофа на
+        двухслойном φ-прямоугольнике.
 
         Вне двух нулевых трансляционных мод — три пары вещественных
-        собственных значений ±σ_m (седло консервативного предела); σ_m —
-        модули корней точного секторного куба (зеркальная декомпозиция J²),
-        решаемого здесь в общем виде для произвольной пары (Γ₁, Γ₂).
-        Универсальная нормировка σ_m = (Γ₁/(2πR₂²))·κ̃_m при фибоначчиевом
-        отношении Γ₂ = φ·Γ₁: κ̃ = (3.127413, 1.251378, 1.142723) — корни
-        универсального куба 2(9+4√5)κ³ + 2(29+13√5)κ² − (19+9√5)κ −
-        4(20+9√5) = 0 с точными виетами Σκ̃ = −2φ, Σκ̃κ̃ = (9−5√5)/2,
-        Πκ̃ = 2√5. Возвращает (σ₁, σ₂, σ₃) по убыванию.
+        собственных значений ±σ_m (седло консервативного предела).
+        Числа под корнем μ_m = σ_m² — корни точного кубического уравнения
+        μ³ − S₁μ² + S₂μ − S₃ = 0 с коэффициентами в u = (Γ₁+Γ₂)/(2πR₂²),
+        w = Γ₁Γ₂/(4π²R₂⁴) и √5. Для фибоначчиева отношения Γ₂ = φ·Γ₁
+        коэффициенты сжимаются к универсальным константам
+        S̃₁ = 34 − (52/5)√5, S̃₂ = (2001−828√5)/5, S̃₃ = (644−240√5)/5,
+        и σ_m = (Γ₁/(2πR₂²))·κ_m, κ = √μ̃ = (2.612000, 1.672579, 1.060580).
+        Возвращает (σ₁, σ₂, σ₃) по убыванию.
         """
-        x = Phi.SQRT_PHI * r2 / 2.0
-        y = float(r2)
-        gA, gB = float(g1), float(g2)
-        q3 = 16.0 * math.pi ** 3 * x ** 4 * y ** 4 * (4.0 * x * x + y * y) ** 2
-        q2 = (4.0 * math.pi ** 2 * x * x * y ** 4 * (gA + gB)
-              * (4.0 * x * x + y * y) ** 2)
-        q1 = -math.pi * (64.0 * gA ** 2 * x ** 8
-                         + 16.0 * gA ** 2 * x ** 4 * y ** 4
-                         + 128.0 * gA * gB * x ** 8
-                         - 16.0 * gA * gB * x ** 4 * y ** 4
-                         - 16.0 * gA * gB * x ** 2 * y ** 6
-                         - gA * gB * y ** 8
-                         + 64.0 * gB ** 2 * x ** 8
-                         + 16.0 * gB ** 2 * x ** 4 * y ** 4)
-        q0 = (-(gA + gB) * (16.0 * gA ** 2 * x ** 6
-                            + 4.0 * gA ** 2 * x ** 2 * y ** 4
-                            + 32.0 * gA * gB * x ** 6
-                            - 24.0 * gA * gB * x ** 4 * y * y
-                            - 2.0 * gA * gB * x * x * y ** 4
-                            - gA * gB * y ** 6
-                            + 16.0 * gB ** 2 * x ** 6
-                            + 4.0 * gB ** 2 * x ** 2 * y ** 4))
-        roots = Phi._cubic3_real(q2 / q3, q1 / q3, q0 / q3)
-        sig = sorted((abs(r) for r in roots), reverse=True)
-        return (sig[0], sig[1], sig[2])
+        u = (g1 + g2) / (2.0 * math.pi * r2 ** 2)
+        w = g1 * g2 / (4.0 * math.pi ** 2 * r2 ** 4)
+        s5 = math.sqrt(5.0)
+        S1 = (17.0 - 33.0 / 5.0 * s5) * u ** 2 + (-44.0 + 92.0 / 5.0 * s5) * w
+        S2 = ((627.0 / 10.0 - 273.0 / 10.0 * s5) * u ** 4
+              + (-2108.0 / 5.0 + 932.0 / 5.0 * s5) * u ** 2 * w
+              + (4536.0 / 5.0 - 2024.0 / 5.0 * s5) * w ** 2)
+        S3 = ((324.0 / 5.0 - 144.0 / 5.0 * s5) * u ** 6
+              + (-3552.0 / 5.0 + 1584.0 / 5.0 * s5) * u ** 4 * w
+              + (9744.0 / 5.0 - 4352.0 / 5.0 * s5) * u ** 2 * w ** 2)
+        return Phi._cubic3_real(-S1, S2, -S3)
 
     @staticmethod
     def _cubic3_real(a: float, b: float, c: float) -> Tuple[float, float, float]:
         """Три вещественных корня x³ + a·x² + b·x + c = 0 (тригонометрическая
-        формула Кардано), по убыванию значения; дискриминант секторного куба
-        (D.5″) отрицателен — корни вещественны и имеют разные знаки, поэтому
-        возвращаются ЗНАКОВЫЕ корни (σ_m = |корень| берётся в d5_freqs)."""
+        формула Кардано), по убыванию; для спектра (D.5') корни положительны."""
         p = b - a * a / 3.0
         q = 2.0 * a * a * a / 27.0 - a * b / 3.0 + c
         m = 2.0 * math.sqrt(max(-p / 3.0, 1e-300))
@@ -6432,7 +6351,7 @@ class Phi:
         ang = math.acos(arg)
         ts = [m * math.cos((ang + 2.0 * math.pi * k) / 3.0) for k in range(3)]
         roots = sorted((t - a / 3.0 for t in ts), reverse=True)
-        return (roots[0], roots[1], roots[2])
+        return (math.sqrt(roots[0]), math.sqrt(roots[1]), math.sqrt(roots[2]))
 
     @staticmethod
     def kirchhoff_rhs(state: List[List[float]],
@@ -6459,10 +6378,8 @@ class Phi:
     def modes_run(g4: Tuple[float, float, float, float], r2: float,
                   dt: float = 0.002, t_end: float = 24.0,
                   pert: float = 1e-6) -> Dict[str, Any]:
-        """Dynamic test (app. C, prediction (i)): RK4 from the equilibrium
-        geometry ρ* = √φ — the golden condition selects the SQUARED ratio,
-        (R₁/R₂)² = φ; the linear aspect ratio starts at the root √φ."""
-        r1 = Phi.SQRT_PHI * r2
+        """Dynamic test (app. C, prediction (i)): RK4 from φ-geometry."""
+        r1 = Phi.G * r2
         state = [[-r1 / 2.0, 0.0], [r1 / 2.0, 0.0],
                  [-r1 / 2.0, r2], [r1 / 2.0, r2]]
         amp = [[1.0, -0.6], [-0.7, 0.5], [0.4, -0.3], [-0.2, 0.1]]
@@ -6535,19 +6452,16 @@ class Phi:
 
     @staticmethod
     def d7_chain() -> Dict[str, Any]:
-        """Цепочка (D.7')–(D.8') при Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081, Δ=1 на
-        равновесной геометрии ρ* = √φ ((R₁/R₂)² = φ).
+        """Цепочка (D.7')–(D.8') при Γ₁=1, Γ₂=φ, R₂=1, C_s=0.081, Δ=1.
 
-        σ-спектр (D.5″) с κ̃ = (3.127413, 1.251378, 1.142723), сдвиговая
-        SGS-диффузия γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴) (от геометрии не зависит),
-        время жизни τ_φ = 1/γ_SGS ≈ 366 ед. вр. ≈ 152.4 Δt_turnover и
-        калибровка границы устойчивости λ(C_s) = σ₁ − γ·C_s² с
-        C_s,crit ≈ 0.080 (стадии 1–3 табл. 5).
+        σ-спектр (D.5'), сдвиговая SGS-диффузия
+        γ_SGS = C_s²Δ²(Γ₁+Γ₂)/(2πR₂⁴), время жизни τ_φ = 1/γ_SGS ≈ 366
+        оборотов и калибровка границы устойчивости λ(C_s) = σ₁ − γ·C_s²
+        с C_s,crit ≈ 0.080 (стадии 1–3 табл. 5).
         """
         g1, g2, r2 = 1.0, Phi.G, 1.0
         cs, dl = 0.081, 1.0
-        # прямоугольник: (±√φ/2, 0), (±√φ/2, 1) — (R₁/R₂)² = φ
-        r1 = Phi.SQRT_PHI * r2
+        r1 = Phi.G * r2
         pos = [(-r1 / 2.0, 0.0), (r1 / 2.0, 0.0),
                (-r1 / 2.0, r2), (r1 / 2.0, r2)]
         gg = [g1, g1, g2, g2]
@@ -6567,16 +6481,16 @@ class Phi:
         lambda_cs0 = sig1 - gamma_cal * cs ** 2    # λ(C_s⁽⁰⁾) = −0.009
         cs_crit = math.sqrt(sig1 / gamma_cal)
         return {"E_kin": ekin, "sigma": (sig1, sig2, sig3),
-                "sigma_claim": (0.4977, 0.1992, 0.1819),
+                "sigma_claim": (0.4157, 0.2662, 0.1688),
                 "gamma_sgs": gamma_sgs, "gamma_claim": 0.0027,
                 "tau_phi": tau_phi, "tau_claim": 366.0,
                 "gamma_cal": gamma_cal, "lambda_cs0": lambda_cs0,
                 "lambda_claim": -0.009, "cs_crit": cs_crit,
                 "cs_crit_claim": 0.080,
                 "tau_dev": abs(tau_phi / 366.0 - 1.0),
-                "sigma_dev": max(abs(sig1 / 0.4977 - 1.0),
-                                 abs(sig2 / 0.1992 - 1.0),
-                                 abs(sig3 / 0.1819 - 1.0))}
+                "sigma_dev": max(abs(sig1 / 0.4157 - 1.0),
+                                 abs(sig2 / 0.2662 - 1.0),
+                                 abs(sig3 / 0.1688 - 1.0))}
 
 # §10 NUMERICAL CORE — Numcore: own radix-2 FFT (as in the Julia track
 #    protocol P5) + heavy tasks: synthetic fields (P3-lite) and

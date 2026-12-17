@@ -1214,10 +1214,10 @@
  },
  {
   "k": "p",
-  "text": "A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids 48³–96³, ν = 0.0035–0.028, forcing — solenoidal white noise with |k| ≤ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.",
+  "text": "A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids 48³–96³, ν = 0.0035–0.01, forcing — solenoidal white noise with |k| ≤ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.",
   "runs": [
    {
-    "t": "A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids 48³–96³, ν = 0.0035–0.028, forcing — solenoidal white noise with |k| ≤ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.",
+    "t": "A stop-word on the boundary of applicability. All measurements of the book are performed on incompressible isotropic turbulence in a periodic box on spectral solvers: grids 48³–96³, ν = 0.0035–0.01, forcing — solenoidal white noise with |k| ≤ 2.5 or the four natural profiles of Chapter 25. Extrapolations to natural flows exist only as registered hypotheses with pre-registered checks; nothing printed here claims statements about natural flows without the reference-frame caveat and the state passport.",
     "b": false,
     "i": false,
     "sz": 11.0
@@ -5658,10 +5658,10 @@
  },
  {
   "k": "p",
-  "text": "On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table (ν = 0.01 — a separate world with Re_λ ≈ 12 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.",
+  "text": "On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table (ν = 0.01 — a separate world with Re_λ ≈ 9 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.",
   "runs": [
    {
-    "t": "On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table (ν = 0.01 — a separate world with Re_λ ≈ 12 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.",
+    "t": "On the fate of the protocol after the negative outcome. The ladder could have become a «failed study» and been forgotten; instead it became four rows of the state table (ν = 0.01 — a separate world with Re_λ ≈ 9 textbook), one law D8 and the fork that produced protocol R7. The negative result triple-shrank the hypothesis space: inertiality on a decaying state is excluded at any grid of the range, and further measurements of the spectral constant moved to the forced state.",
     "b": false,
     "i": false,
     "sz": 11.0
@@ -6658,7 +6658,7 @@
    ],
    [
     "Frozen injection P_STAR",
-    "11.18",
+    "13.98",
     "green"
    ],
    [
@@ -6673,7 +6673,7 @@
    ],
    [
     "Route-B share",
-    "0.028–0.035",
+    "0.63",
     "diagnosis (outside [0.10 … 0.30])"
    ],
    [
@@ -6698,10 +6698,10 @@
  },
  {
   "k": "p",
-  "text": "Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64·10⁻⁵ per unit time; the linearity of the P series is checked separately. The freeze P_STAR = 11.18 fixes the injection before the run, and the state reaches Re_λ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.",
+  "text": "Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64·10⁻⁵ per unit time; the linearity of the P series is checked separately. The freeze P_STAR = 13.98 fixes the injection before the run, and the state reaches Re_λ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.",
   "runs": [
    {
-    "t": "Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64·10⁻⁵ per unit time; the linearity of the P series is checked separately. The freeze P_STAR = 11.18 fixes the injection before the run, and the state reaches Re_λ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.",
+    "t": "Stage 1 — more on the calibration, because it is the anti-tuning exemplar. The «pairs of draws» instrument measures the injection-floor deposit on three hundred pairs at a pinned power 0.1: 6.64·10⁻⁵ per unit time; the linearity of the P series is checked separately. The freeze P_STAR = 13.98 fixes the injection before the run, and the state reaches Re_λ 219.7 — six gates filed with a structural diagnosis: the first-order calibration — a linear extrapolation of losses — does not describe the forced equilibrium.",
     "b": false,
     "i": false,
     "sz": 11.0
@@ -7263,7 +7263,7 @@
     "Resolved window No. 13",
     "96³",
     "0.0035",
-    "≈ 20",
+    "≈ 14",
     "forward 24/24",
     "budget diagnosis"
    ],
@@ -7271,7 +7271,7 @@
     "Ladder ν = 0.01 (No. 9)",
     "48³",
     "0.01",
-    "≈ 12",
+    "≈ 9",
     "−5.3·10⁻⁵",
     "sign 48/48"
    ],
@@ -7279,8 +7279,8 @@
     "Forced R7 (No. 19)",
     "48³",
     "0.0035",
-    "≈ 41",
-    "channel 0.028–0.035",
+    "≈ 37",
+    "+1.76·10⁻³ (24/24)",
     "outcome registered"
    ]
   ]
