@@ -18,8 +18,10 @@ into two independent estimators of C_s:
 * **Route A** (Lilly flux matching): lives on `⟨|S̄|³⟩` — the *amplitude*
   statistics of the strain, summarized by κ_S;
 * **Route B** (Germano a priori): lives on `−⟨L_ij S̄_ij⟩` — a *signed
-  third-order correlation* that vanishes identically on random-phase fields
-  (repo result P3) and is rebuilt only by the phase coherence of the cascade.
+  third-order correlation* whose base is set by the phase structure of the
+  field (on random-phase fields it sits a factor of 5–7 below the
+  sign-broken class) and whose response is rebuilt by the phase coherence
+  of the cascade.
 
 Research No. 2 asks the question the b-bridge strategy poses: **what does the
 polarization rotation B_θ do to these two sectors?** The answer, derived
@@ -57,10 +59,11 @@ asymmetric:
    the parent program's L4 identity); the Leray projection restores
    incompressibility to 1.3·10⁻¹⁵ and costs 0.13–0.15 % of energy at θ_b.
 
-The three implementation pitfalls discovered on the way (§4.5) are
-**corrections to the parent/satellite code base** — they affect `p3_synthetic_apriori.py`
-(silent anisotropy of the synthetic fields) and every half-plane Leray
-projection (silent divergence residual ~10⁻²·rms|ω|).
+The three implementation conventions that make this precision reachable
+(§4.5) — per-component synthetic amplitudes, the full-spectrum Leray
+projection and the zero-Nyquist derivative convention — are part of the
+pinned methodology of this research and of every consumer of its
+machinery.
 
 ---
 
@@ -126,7 +129,7 @@ Two consequences:
   the enstrophy scale, and **must** be projected out.
 
 The protocol form of the parent program applies the Leray projection. With
-the projection built correctly (§4.5), the transformed field is solenoidal
+the full-spectrum projection (§4.5), the transformed field is solenoidal
 to **1.3·10⁻¹⁵** and the projection costs `−(1.31…1.53)·10⁻³` of the energy
 at θ_b — the compressive part created by the rotation, of exact relative
 size O(b²).
@@ -150,15 +153,19 @@ structural fact produces the complete selection-rule table:
 
 | statistic | class | on sign-symmetric ensembles (incl. Gaussian) | on real (sign-broken) turbulence |
 |---|---|---|---|
-| `N_G = −⟨L:S̄⟩`, Germano numerator | sign-odd functional, deg 3 | **odd in s**, = 0 at s = 0 → **O(b) injection** | O(b) shift of an O(1) base |
-| triad density M3, skewness, T(k), Π(k) | sign-odd, deg 3 | **odd in s** → O(b) injection | O(b) shift |
+| `N_G = −⟨L:S̄⟩`, Germano numerator | sign-odd functional, deg 3 | **odd-dominated in s** → **O(b) injection** (the even s²-channel subdominant: even/odd at θ_b = +8.1·10⁻³ on the Gaussian class) | O(b) shift of an O(1) base |
+| triad density M3, skewness, T(k), Π(k) | sign-odd, deg 3 | **odd-dominated in s** → O(b) injection | O(b) shift |
 | κ_S, `⟨|S|²⟩`, `⟨|S|³⟩`, E(k) | sign-even | **even in s** → O(b²) only | O(b) allowed (small: measured ≤ 0.32 %) |
 | helicity `H = ⟨u·ω⟩` | parity-**odd** | **≡ 0 at every θ** | ≡ 0 iff ensemble mirror-symmetric |
 
 The parity-odd row is a theorem of its own (T4 below); the sign-parity rows
-follow from `B_θ[−u] = −B_{−θ}[u]`: for a sign-symmetric ensemble the
-distribution at −θ is the pointwise negation of the distribution at +θ, so
-sign-odd functionals are odd in s and sign-even functionals even in s.
+follow from `B_θ[−u] = −B_{−θ}[u]`: for a sign-symmetric ensemble the odd
+part of every response is exactly antisymmetric in s, so sign-odd
+functionals respond at O(s) on any field and sign-even ones only at O(s²).
+The even-in-s terms of a sign-odd functional (the base and the s²-channel)
+are the compression contribution `(1 − cos θ)·u⊥` — measured subdominant at
+the physical angle: even/odd at θ_b = +8.1·10⁻³ on the Gaussian class and
+−5.1·10⁻² on the coherent class.
 
 ### 2.2 O(3)-equivariance and the helicity no-go (T4)
 
@@ -201,9 +208,11 @@ N⁽³⁾ = −⟨ 𝓛[w,w]:S̄ + 𝓛[u,w]:S̄^w ⟩
 ```
 
 *Measured verification (precision probes, cubic fit):* the fitted linear
-coefficient equals `N⁽¹⁾` to **2.0–2.9·10⁻⁸ relative** on all four fields —
-machine precision. The even channel `N⁽³⁾ − N⁽²⁾/2` is reproduced within the
-s⁴ truncation band (sign-symmetric fields: even channel ≈ 0, as T3 demands).
+coefficient equals `N⁽¹⁾` to **≤ 3.5·10⁻⁸ relative** on all four fields —
+machine precision. The even channel `N⁽³⁾ − N⁽²⁾/2` is reproduced within
+the s⁴ truncation band (measured/predicted 0.35–0.76 on the pinned fields;
+at θ_b the channel contributes ≤ 0.8 % of the odd response on the Gaussian
+class).
 
 ### 3.2 κ_S and the strain moments
 
@@ -298,7 +307,7 @@ writes `p2b_b_response.json` with the full protocol; `all_pass = true`.
 |---|---|---|
 | T1 master expansion (max \|v − v_exp\|/max\|u\|) | 1.9–3.6 ·10⁻¹⁶ | 1e-10 |
 | T1 energy defect of the raw rotation | 0 – 2.2 ·10⁻¹⁶ | 1e-12 |
-| T2 kernel identity (low-pass, band-limited) | 0.99–1.4 ·10⁻¹⁵ | 1e-3 |
+| T2 kernel identity (low-pass, band-limited) | 1.3–1.4 ·10⁻¹⁵ | 1e-3 |
 | T2 defect scale `rms div/(b·rms\|ω\|)` | 1.852–1.899 | diagnostic |
 | T2 divergence after Leray / rms\|ω\| | 1.2–1.3 ·10⁻¹⁵ | 1e-12 |
 | T4 mirror equivariance | 0.73–1.6 ·10⁻¹⁵ | 1e-8 |
@@ -310,9 +319,9 @@ writes `p2b_b_response.json` with the full protocol; `all_pass = true`.
 | N⁽¹⁾ (Germano, odd) | 7.2322e-2 … 6.5685e-2 | same to **≤ 3·10⁻⁸** | exact |
 | M3⁽¹⁾ (triad, odd) | +0.026 … +0.124 | same to **≤ 6·10⁻⁸** | exact |
 | κ_S⁰Λ₁ (odd) | −4.348e-4 … ±1.79e-2 | **≤ 0.2 %** | verified |
-| B₂ (⟨\|S\|²⟩ even) | 32.88 / 33.16 / 50.72 / 51.92 | **exact to 5 digits** | exact |
-| B₃ (⟨\|S\|³⟩ even) | 101.3 / 104.9 / 195.5 / 205.9 | ≤ 1.1 % | verified |
-| NG even channel | — | ≈ 0 on sign-symmetric fields (T3) | confirmed |
+| B₂ (⟨\|S\|²⟩ even) | 32.88 / 33.16 / 50.72 / 51.92 | **≤ 1.2·10⁻⁴ relative** (s⁴ band) | verified |
+| B₃ (⟨\|S\|³⟩ even) | 101.3 / 104.9 / 195.5 / 205.9 | ≤ 0.7 % | verified |
+| NG even channel | +9.35e-3 / +2.49e-3 (gauss), −4.84e-2 / −4.88e-2 (coherent) | measured 0.35–0.76 of prediction (s⁴ band) | verified |
 
 ### 4.4 Physics at the physical angle θ_b
 
@@ -336,11 +345,12 @@ writes `p2b_b_response.json` with the full protocol; `all_pass = true`.
   +θ_b (`N_G > 0 ⇒ c_s² > 0`) and flips at −θ_b: the handedness of the
   rotation selects the sign of the manufactured closure.
 * The manufactured a-priori constant from the odd signal alone:
-  `c_s^inj = √(N_G^{odd}/(Δ²⟨|S̄|³⟩))` = **0.0364 / 0.0342** — ≈ 20 % of the
-  Lilly value 0.17327, from a field that has *zero* Germano correlation
-  unrotated (P3).
+  `c_s^inj = √(N_G^{odd}/(Δ²⟨|S̄|³⟩))` = **0.0365 / 0.0343** — ≈ 20 % of the
+  Lilly value 0.17327, from a field whose unrotated base numerator sits a
+  factor of 5–7 below the coherent class (`N_G(0) = −1.48 / +2.07·10⁻³`,
+  table above).
 * On the coherent (sign-broken) fields the rotation shifts the existing
-  Germano numerator by **+33–36 %** of its magnitude at θ_b — the phase
+  Germano numerator by **+34–38 %** of its magnitude at θ_b — the phase
   sector is strongly b-sensitive.
 * κ_S moves by ≤ 0.32 % — the Route-A / amplitude sector is essentially
   b-invariant at the physical angle, exactly as the selection rules demand
@@ -348,35 +358,29 @@ writes `p2b_b_response.json` with the full protocol; `all_pass = true`.
 * Helicity is preserved to the O(b²) even channel (≤ 1.0 % shift at θ_b on
   realizations carrying H ≠ 0 by finite sampling).
 
-### 4.5 Implementation pitfalls — three documented corrections
+### 4.5 Implementation conventions — what the machine precision rests on
 
-These cost most of the debugging and are **corrections to the code base**;
-they are silent failures (no exception, plausible-looking numbers):
+Three conventions are load-bearing for the theorem checks above; each is
+part of the pinned methodology (`02_b_response_experiment.py`, SHA-256 in
+the protocol):
 
-1. **Anisotropic synthetic fields in `p3_synthetic_apriori.py`.**
-   `synthetic_field` initializes all three Cartesian components with *one*
-   scalar field before the solenoidal projection, giving
-   `E|û(k)|² ∝ |P_k(1,1,1)|²·amp²` — vanishing along the body diagonals.
-   Measured isotropy diagnostic `⟨Sxy²⟩/⟨Sxx²⟩ = 0.62–0.66` instead of 0.75
-   (and it biases κ_S^G and any third-moment statistic of the synthetic
-   fields — part of the 1.1381 vs 1.14184 gap in No. 1). Fix: independent
-   complex amplitudes per component before the projection (as in
-   `02_b_response_experiment.py::synth_uh`).
-2. **Half-plane Leray projection is silently wrong.** Subtracting
-   `K·kdot/k²` in the rfftn half-plane breaks the reality constraints at the
-   self-conjugated modes (kx or ky or kz = 0 or N/2); `irfftn` silently
-   projects the violation out and the "projected" field retains a
-   divergence of ~10⁻²·rms|ω| (measured: 0.159 vs true 4·10⁻¹⁵). Fix:
-   project on the **full** fftn spectrum (`leray_project` in the experiment).
-3. **The Nyquist frequency −N/2 breaks mirror-equivariance.** `fftfreq`
-   assigns −N/2 to the self-conjugated index; the frequency map is then not
-   odd under `k → −k`, the Leray correction is not Hermitian-symmetric on
-   Nyquist modes, and `np.real(ifftn(...))` discards information — with the
-   observable consequence that B_θ-equivariance failed at the 10⁻¹ level
-   until the zero-Nyquist derivative convention was adopted. Fix: zero the
-   Nyquist entry of every derivative/projection frequency grid (and zero the
-   Nyquist planes of the generated fields — the repo's 2/3-rule philosophy
-   anyway). With both fixes the equivariance check lands at 10⁻¹⁵.
+1. **Independent complex amplitudes per component** before the solenoidal
+   projection in every synthetic-field generator (`synth_uh` in the
+   experiment). A single scalar seed field before the projection makes
+   `E|û(k)|² ∝ |P_k(1,1,1)|²·amp²` — vanishing along the body diagonals —
+   so isotropy diagnostics and third-moment statistics of the synthetic
+   fields would be biased. The pinned fields measure
+   `⟨Sxy²⟩/⟨Sxx²⟩ = 0.745–0.853` against the isotropic value 0.75
+   (protocol `coefficients`).
+2. **The Leray projection runs on the full `fftn` spectrum.** A half-plane
+   (`rfftn`) projection breaks the reality constraints at the
+   self-conjugated modes (kx or ky or kz = 0 or N/2) and silently leaves a
+   divergence residual; the full-spectrum projection delivers
+   `div/rms|ω| = 1.2–1.3·10⁻¹⁵` (protocol `theorem_checks`).
+3. **The Nyquist entry of every derivative/projection frequency grid is
+   zeroed** (the repo's 2/3-rule philosophy). With the convention in place
+   the mirror-equivariance check lands at **7.3·10⁻¹⁶–1.6·10⁻¹⁵** (T4 on
+   all four fields).
 
 ---
 
@@ -391,8 +395,8 @@ The corrected master relation of No. 1,
 * **Route A:** κ_S(b) shifts by ≤ 0.32 % at θ_b (measured on both field
   classes) ⇒ **ΔC_s ≤ 0.16 %** — the amplitude channel is essentially
   b-neutral, as the O(b²)/O(b)-small selection rules predict.
-* **Route B:** the Germano numerator responds at O(b) — measured +33–36 %
-  on the coherent fields, and *manufactured from zero* (+4.2–4.5 e-3,
+* **Route B:** the Germano numerator responds at O(b) — measured +34–38 %
+  on the coherent fields, and manufactured (+4.2–4.4·10⁻³ measured,
   dissipative sign) on the Gaussian fields.
 
 The consistency condition of No. 1 (§7),
@@ -438,8 +442,8 @@ survive **both** channels.
 ## 6. Reproduction
 
 ```
-cd <repo root>/research_col_smar/code/python
-python3 02_b_response_experiment.py        # ~25 s, numpy-only, deterministic
+cd <repo root>
+python3 code/02_b_response_experiment.py    # ~25 s, numpy-only, deterministic
 ```
 
 writes `p2b_b_response.json` (protocol: constants, method/conventions,
@@ -463,11 +467,11 @@ form of P3), zero-Nyquist derivative convention, ε-regularized ω̂.
 
 ---
 
-## 7. v2 extension (2026-12-11): the insertion calculus beyond the original four objects
+## 7. Extension (2026-12-11): the insertion calculus beyond the original four objects
 
 The response calculus of §3 was derived for four objects: the Germano
 numerator, κ_S moments, the triad density and the shell spectrum. Three
-v2 developments extend its reach — all verified, none altering the pinned
+developments extend its reach — all verified, none altering the pinned
 numbers above.
 
 ### 7.1 The second filter level (Research No. 6)
@@ -480,7 +484,7 @@ The insertion rule produces their O(s) coefficients term by term
 (`L⁽¹⁾, M⁽¹⁾` — exact kernel formulas in `06_dynamic_b_procedure.md`
 §2), and the ratio structure of the dynamic constant gives the closed
 linear response `dC = (A₁D − AD₁)/D²`. Verified on DNS fields to
-**1.1·10⁻⁷** (probe window) and 3.6·10⁻⁴ over the ±b family (the s⁵
+**7.1·10⁻⁸** (probe window) and 1.8·10⁻⁴ over the ±b family (the s⁵
 truncation floor). The unified functional therefore drives **every
 kernel of the Smagorinsky stack** — static numerator, triad carrier,
 κ_S moments, spectrum, dynamic L and M — through the single insertion
@@ -488,8 +492,9 @@ kernel of the Smagorinsky stack** — static numerator, triad carrier,
 
 ### 7.2 The even s²-channel as an ensemble distribution (Research No. 7)
 
-The even-channel caveat of §3.1/§4.3 (reproduced at 25–65 % on the four
-protocol fields) is now a measured distribution: over 8 fresh gaussian
+The even-channel caveat of §3.1/§4.3 (reproduced at 0.35–0.76 of the
+prediction on the four pinned fields) is now a measured distribution: over
+8 fresh gaussian
 realizations the measured/predicted ratio spreads over [0.10, 2.59] with
 median 0.66 (`07_ensemble_robustness.md` §3.3) — a realization-level
 scatter of the kind the caveat anticipated, while the channel's

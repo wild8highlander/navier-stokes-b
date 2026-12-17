@@ -40,7 +40,7 @@ make test                           # the same via the Makefile
 
 Current state on the committed tree: **16/16 pass** (the manifest test
 passes since the manifest was rebuilt over the full tree — see
-[`docs/AUDIT_2026-12-12.md`](../docs/AUDIT_2026-12-12.md)).
+the protocols and `tests/test_provenance_chain.py`).
 
 ## 🧱 Design rules
 

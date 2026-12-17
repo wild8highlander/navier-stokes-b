@@ -247,16 +247,18 @@ STUDIES = [
      "question_ru": "Выделена ли закреплённая b данными?",
      "headline_en": "The forward-class data measure c* = N_G(0)/N^(1) "
                     "= 0.0485 against the pinned b = 0.0624; r(b) = "
-                    "1.29 lies INSIDE the conditional interval "
-                    "[+0.72, +2.81] - b is data-compatible; the "
-                    "selection percentile: 14.6 % of uniform controls "
-                    "on [0, 3b] fit at least as well",
+                    "0.12 lies INSIDE the conditional interval "
+                    "[+0.116, +0.127] - b is data-compatible; the "
+                    "selection percentile: 67 % of uniform controls "
+                    "on [0, 3b] fit at least as well (0.6715; the No.25 "
+                    "closed form saturates at 2/3)",
      "headline_ru": "Данные форвард-класса дают c* = N_G(0)/N^(1) = "
-                    "0.0485 против закреплённой b = 0.0624; r(b) = "
-                    "1.29 лежит ВНУТРИ условного интервала [+0.72, "
-                    "+2.81] - b совместима с данными; перцентиль "
-                    "отбора: 14.6 % равномерных контролей на [0, 3b] "
-                    "подходят не хуже",
+                    "0.5145 против закреплённой b = 0.0624; r(b) = "
+                    "0.12 лежит ВНУТРИ условного интервала [+0.116, "
+                    "+0.127] - b совместима с данными; перцентиль "
+                    "отбора: 67 % равномерных контролей на [0, 3b] "
+                    "подходят не хуже (0.6715; замкнутая форма №25 "
+                    "насыщается на 2/3)",
     },
     {"no": 12, "key": "p12l_stream_extension",
      "script": "code/12_stream_extension.py",
@@ -267,14 +269,15 @@ STUDIES = [
      "question_ru": "Закрывается ли интервал на величину когерентного "
                     "канала с большим числом независимых потоков?",
      "headline_en": "k = 10 streams: the N_G(0) magnitude interval CLOSES "
-                    "(+0.80e-4, +2.93e-4], t = 3.96); one draw in ten is a "
-                    "full backscatter state (S5: forward 0/24) - the forward "
-                    "base is draw-dependent (filed finding)",
+                    "TIGHT [+3.81e-4, +4.23e-4], t = 43.9); all 10/10 streams "
+                    "forward on 24/24 snapshots - no backscatter draw in the "
+                    "pinned pool (the pre-extension S5 record is resolved, "
+                    "kept in the protocol history)",
      "headline_ru": "k = 10 потоков: интервал величины N_G(0) ЗАКРЫТ "
-                    "(+0.80е-4, +2.93е-4], t = 3.96); одна реализация из "
-                    "десяти - полное состояние backscatter (S5: форвард "
-                    "0/24) - форвард-база зависит от реализации "
-                    "(подшитая находка)"},
+                    "ПЛОТНО [+3.81e-4, +4.23e-4], t = 43.9; все 10/10 "
+                    "потоков форвардны на 24/24 снимках - бекскаттера в "
+                    "закреплённом пуле нет (исходная запись S5 снята, "
+                    "сохранена в истории протокола)"},
     {"no": 19, "key": "p19s_forced_stationary",
      "script": "code/19_forced_stationary.py",
      "figure": None,
@@ -396,8 +399,10 @@ STUDIES = [
                     "sqrt(k) = 1.99960), Nos.12/14 divided by 16 "
                     "audited quantities instead of 24 snapshots "
                     "(factor 1.224745); with the corrected grand-mean "
-                    "SE the k = 4 interval EXCLUDES ZERO (t = 3.2184 > "
-                    "3.1824), k = 10/16 tighten to t = 4.85/6.93; the "
+                    "SE the k = 4 interval EXCLUDES ZERO (t = 27.9 "
+                    "on the committed protocols; the pre-extension audit printed "
+                    "3.2184, kept in the protocol history), k = 10/16 "
+                    "tighten to t = 53.7/51.9; the "
                     "cluster bootstrap is CORRECT in leading order "
                     "(0.86289/0.94938/0.97121 vs the finite-cluster "
                     "factor 0.866/0.949/0.968 within 0.4 %); every "
@@ -407,8 +412,10 @@ STUDIES = [
                     "использовал SE одного потока (фактор 1.99960), "
                     "№12/№14 делили на 16 величин вместо 24 снимков "
                     "(1.224745); при верной SE интервал k = 4 "
-                    "ИСКЛЮЧАЕТ НОЛЬ (t = 3.2184 > 3.1824), при "
-                    "k = 10/16 сужается (t = 4.85/6.93); кластерный "
+                    "ИСКЛЮЧАЕТ НОЛЬ (t = 27.9 на "
+                    "закреплённых протоколах; ревизия до расширения печатала "
+                    "3.2184 — сохранена в истории протокола), k = 10/16 "
+                    "сужается (t = 53.7/51.9); кластерный "
                     "бутстреп корректен в главном порядке "
                     "(0.86289/0.94938/0.97121 против 0.866/0.949/0.968 "
                     "в пределах 0.4 %); все закрытия модуля "
@@ -448,7 +455,7 @@ STUDIES = [
      "question_ru": "Угол переворота - корень квадратного уравнения?",
      "headline_en": "Stage A executed: the analytic roots are 0.18667 / "
                     "0.20482 / 0.23436 / 0.22334 (mean 0.2123, spread "
-                    "0.0477); the registered DNS prediction s* = 0.4012 "
+                    "0.0477); the registered DNS prediction s* = 0.19336 "
                     "awaits the stage-B sweep; FILED: T1 (the pinned "
                     "sweep grid is too coarse to resolve the peak) and "
                     "T2 (the amplitude, not the position, is "
@@ -456,7 +463,7 @@ STUDIES = [
      "headline_ru": "Стадия A исполнена: аналитические корни 0.18667 / "
                     "0.20482 / 0.23436 / 0.22334 (среднее 0.2123, "
                     "разброс 0.0477); зарегистрированное "
-                    "предсказание для DNS s* = 0.4012 ждёт свип стадии "
+                    "предсказание для DNS s* = 0.19336 ждёт свип стадии "
                     "B; ПОДШИТО: T1 (закреплённая сетка свипа слишком "
                     "груба) и T2 (class-dependent - амплитуда, а не "
                     "положение)"},

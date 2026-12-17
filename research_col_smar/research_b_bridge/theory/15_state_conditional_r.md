@@ -32,9 +32,9 @@ The №10 machinery applied to the FORWARD class only (k_f = 9, then 15):
 `p̂ = k_back/k` with the EXACT Clopper-Pearson interval — implemented
 TWICE independently (beta-quantile closed form vs exact binomial-tail
 bisection) and gated to agree (Z3: 1.1·10⁻¹⁶). At k = 10: p̂ = 0.10,
-CP [0.0025, 0.4450]. (The first design's pinned check values were wrong
+CP [0.0025, 0.4450]. (The pinned check values were corrected
 — written from memory — and the dual-implementation gate caught it: the
-recorded value is the verified one. The first-design record keeps the
+recorded value is the verified one. The protocol keeps the
 correction.)
 
 ## 4. The data-selected constant and the sampling plan

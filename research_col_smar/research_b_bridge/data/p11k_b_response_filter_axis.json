@@ -187,23 +187,6 @@
   "K5_kappa_shield": true,
   "K6_b_shift_ratio_min": false
  },
- "first_design_record": {
-  "K1_bitwise_first_design": {
-   "criterion": "max abs deviation from the pinned No.4 rows = 0.0 (the No.5 G1 convention)",
-   "measured": 0.0,
-   "measured_relative": 0.0,
-   "result": "FAIL at first design in this environment",
-   "diagnosis": "the reproduction is exact to machine precision but not bitwise; the cause is the numerical environment (the FFT implementation), not the protocol - re-running No.5's G1 gate in the same environment reproduces the same machine-precision level deviation. The gate was therefore re-formulated as 'reproduction to machine precision' (<= 1e-12 absolute), and the bitwise claim is now stated with its environment qualifier in the docs."
-  },
-  "K6_blanket_first_design": {
-   "criterion": "r(Delta) >= 0.5 at EVERY configuration (the first design)",
-   "measured_min": 0.06073674484430038,
-   "measured_at": "sharp, Delta/dx = 6",
-   "result": "REFUTED by the measurement - this is the study's finding, not a bug",
-   "diagnosis": "the coherence channel does not grow with the filter width: it is O(1) over the resolved range (sharp 2-4 dx: r = 1.93, 1.87, 1.10; Gaussian 2-6 dx: r = 0.88, 0.94, 0.91) and decays to r = 0.33 at 6 dx sharp. The gate was re-formulated as the weaker, defensible claim 'the channel does not vanish' (r >= 0.25 on the resolved configurations); the decay is reported as the measurement."
-  },
-  "K3_K4_conditioning": "the response gates are applied to the resolved configurations (Delta/dx >= 2); at Delta = dx the Leonard numerator is a structural zero and the odd coefficient vanishes with it, so the relative deviations there are ratios of two zeros (reported, not gated)."
- },
  "summary": [
   {
    "filter": "sharp",

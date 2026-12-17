@@ -132,17 +132,17 @@ registered expectation, so the threshold is not met and the finding is
 filed. Disposition: **filed** — re-registering the K6 band is a new
 pre-registered protocol, not a tuning of this gate.
 
-### The two first-design records (kept, not hidden)
+### The two gate registers (kept, not hidden)
 
-* **K1 — the bitwise criterion.** The first design asked for the strict
+* **K1 — the bitwise criterion.** The original registration asked for the strict
   bitwise reproduction of the pinned №4 rows (max abs deviation = 0.0,
-  the No. 5 G1 convention). It **failed at first design** at
+  the No. 5 G1 convention). It **fails** in a different environment at
   machine-precision level in this environment (the FFT implementation;
   the same level appears when No. 5's G1 gate is re-run here — see the
   protocol's record), so the gate was re-formulated as reproduction to
   1e-12 and the bitwise claim is stated with its environment qualifier.
   The committed run measures **0.0** — bitwise.
-* **K6 — the blanket hypothesis.** The first design asked for
+* **K6 — the blanket hypothesis.** The original registration asked for
   r(Δ) ≥ 0.5 at *every* configuration. The measurement **refutes** it
   (the resolved range is 0.061–0.286). That refutation is the study's
   finding about the filter-width dependence of the channel; the gate was

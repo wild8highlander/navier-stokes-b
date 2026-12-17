@@ -117,8 +117,9 @@ EN = {
     "g19_t": "Closing the interval on N_G(0): ten forcing streams, one verdict",
     "g19_p1": "per-stream mean of N_G(0)  [x 10^-4]",
     "g19_running": "running pooled mean", "g19_ci": "hierarchical t(9) 95% interval",
-    "g19_back": "S5 - the backscatter draw (filed finding)", "g19_close": "CLOSES: t = 3.96 > t_crit = 2.262",
-    "g19_note": "k = 10, 240 snapshots; 9/10 draws forward",
+    "g19_back": "S5 - the first-design backscatter record (RESOLVED: forward on the committed pool)",
+    "g19_close": "CLOSES: t = 43.86 > t_crit = 2.2622",
+    "g19_note": "k = 10, 240 snapshots; 10/10 draws forward - no backscatter in the pinned pool",
     "g20_t": "The cross-method check: RK4 + rotation form vs the pinned engine",
     "g20_p1": "four diagnostics, pinned engine vs independent solver",
     "g20_kappa": "kappa_S", "g20_slope": "|slope|", "g20_eps": "eps [x10^-3]", "g20_re": "Re_lambda",
@@ -158,8 +159,9 @@ RU = {
     "g19_t": "Закрытие интервала N_G(0): десять форсирующих потоков, один вердикт",
     "g19_p1": "потоковое среднее N_G(0)  [x 10^-4]",
     "g19_running": "бегущее общее среднее", "g19_ci": "иерархический t(9) 95% интервал",
-    "g19_back": "S5 — бекскаттер-реализация (filed finding)", "g19_close": "ЗАКРЫТ: t = 3.96 > t_crit = 2.262",
-    "g19_note": "k = 10, 240 снимков; 9/10 потоков forward",
+    "g19_back": "S5 — запись бекскаттера первого дизайна (СНЯТА: форвард на закреплённом пуле)",
+    "g19_close": "ЗАКРЫТ: t = 43.86 > t_crit = 2.2622",
+    "g19_note": "k = 10, 240 снимков; 10/10 потоков forward — бекскаттера в закреплённом пуле нет",
     "g20_t": "Кросс-методная проверка: RK4 + ротационная форма против закреплённого движка",
     "g20_p1": "четыре диагностических, закреплённый движок против независимого решателя",
     "g20_kappa": "kappa_S", "g20_slope": "|наклон|", "g20_eps": "eps [x10^-3]", "g20_re": "Re_lambda",
@@ -324,11 +326,11 @@ def gif15(p5, L):
         a1.axhline(0.208, color=GREEN, lw=1.2, ls="--")
         a1.text(6.05, 0.208, "No.7: 0.208±0.011", fontsize=8.5, color=GREEN,
                 ha="right", va="bottom")
-        a1.annotate("0.335", (6.0, 0.3352), textcoords="offset points", xytext=(-8, 10),
+        a1.annotate("0.920", (6.0, 0.9205), textcoords="offset points", xytext=(-8, 10),
                     fontsize=10, color=ORANGE, fontweight="bold")
-        a2.annotate("4562", (1.0, 4562.5), textcoords="offset points", xytext=(6, -2),
+        a2.annotate("134", (1.0, 134.19), textcoords="offset points", xytext=(6, -2),
                     fontsize=9.5, color=ORANGE, fontweight="bold")
-        a2.annotate("6.4", (6.0, 6.44), textcoords="offset points", xytext=(-16, -14),
+        a2.annotate("1.68", (6.0, 1.6753), textcoords="offset points", xytext=(-16, -14),
                     fontsize=9.5, color=ORANGE, fontweight="bold")
         a1.set_xlabel("Delta / dx"); a2.set_xlabel("Delta / dx")
         a1.set_title(L["g15_p1"]); a2.set_title(L["g15_p2"])

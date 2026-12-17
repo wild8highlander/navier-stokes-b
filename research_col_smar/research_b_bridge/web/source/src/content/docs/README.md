@@ -1,17 +1,61 @@
-# Reference Documents
+<div align="center">
 
-The module's auxiliary documents, shipped verbatim into the Docs view:
+# 📚 `docs/` — the module's own documentation
 
-- `AUDIT_2026-12-11.md` — the full audit of the `research_b_bridge` module:
-  manifest verification, byte-identity checks, an in-place rerun of Research
-  No.1-No.4, and the verdict.
-- `CLAIMS.json` — the claims registry: every number printed in the module
-  README registered as protocol + JSON pointer + tolerance; resolved by the
-  Provenance view.
-- `DERIVATIONS.md` — the worked derivations of the load-bearing results.
-- `FAQ.md` / `GLOSSARY.md` — the honest Q&A and the one-page vocabulary.
-- `NUMBERS_GUIDE.md` / `NUMBERS_GUIDE_RU.md` — how to read, interpret and
-  verify every number of the module (EN/RU).
-- `P5B_PLAN_96.md` / `P5B_PLAN_96_RU.md` — the pre-registered 96^3 resolution
-  plan (EN/RU).
-- `ROADMAP.md` — open axes and the next experiments.
+**Russian version:** [README.ru.md](README.ru.md)
+
+### **13 files: guides, the claims ledger, the glossary, the roadmap — the module explains itself**
+
+[⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [theory →] · [claims →](CLAIMS.json)
+
+[![Files](https://img.shields.io/badge/files-13-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-map)
+[![Claims](https://img.shields.io/badge/CLAIMS.json-161_entries-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)
+
+</div>
+
+---
+
+## 🧭 The map
+
+| Document | What it is | Read when… | RU twin |
+|---|---|---|---|
+| [`NUMBERS_GUIDE.md`](NUMBERS_GUIDE.md) | how to read, interpret and verify every number in the module | you want to check a headline number yourself | [`NUMBERS_GUIDE_RU.md`](NUMBERS_GUIDE_RU.md) |
+| [`CLAIMS.json`](CLAIMS.json) | the claims ledger: the printed numbers, each with protocol, pointer, value, tolerance | you want machine-checkable documentation | — |
+| [`GLOSSARY.md`](GLOSSARY.md) | every symbol, defined once | a term looks unfamiliar | — |
+| [`ROADMAP.md`](ROADMAP.md) | the open axes, ordered by value ÷ cost | you ask "what's next" | — |
+| [`FAQ.md`](FAQ.md) | the module FAQ | quick questions | — |
+| [`DERIVATIONS.md`](DERIVATIONS.md) | the derivations behind the theorems | you want the math, not the summary | — |
+| [`ENVIRONMENT_PINNING.md`](ENVIRONMENT_PINNING.md) | how the producing environment is pinned and qualified | you re-run in another environment | — |
+
+## 🧾 The claims ledger in 30 seconds
+
+```bash
+python3 engine/bb_cli.py claims
+# N/N claims verified (see bb claims), 0 drifted, 0 missing
+```
+
+Every headline number printed in the root README is registered here with:
+
+```json
+{
+  "id": "n12_ng0_point",
+  "doc": "README.md",
+  "label": "No.12 N_G(0) hierarchical t(9) point",
+  "protocol": "p12l_stream_extension",
+  "pointer": "intervals.NG0.two_stage_hierarchical.point",
+  "expected": 0.00018643,
+  "tol": 0.05
+}
+```
+
+`bb claims` re-resolves the pointer inside the pinned protocol, recomputes
+the relative deviation against the expected value and reports drift. The
+documentation cannot quietly disagree with the data.
+
+
+
+## ➕ Adding documentation
+
+New docs land here with: a row in the map above, a claims entry if they
+print numbers, and (for anything that must survive re-runs) a determinism
+note. Keep the RU twins synchronized: `_RU.md` suffix, same structure.

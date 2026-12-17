@@ -4,13 +4,12 @@
 
 **Russian version:** [README.ru.md](README.ru.md)
 
-### **14 files: guides, audits, the claims ledger, the glossary, the roadmap — the module explains itself**
+### **13 files: guides, the claims ledger, the glossary, the roadmap — the module explains itself**
 
 [⬆ parent README](../README.md) · **English** · [Russian](README.ru.md) · [theory →] · [claims →](CLAIMS.json)
 
-[![Files](https://img.shields.io/badge/files-14-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-map)
-[![Claims](https://img.shields.io/badge/CLAIMS.json-90_entries-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)
-[![Audits](https://img.shields.io/badge/audits-2_(12-11_·_12-12)-F7B733?style=flat-square&labelColor=0B0F1A)](#-the-map)
+[![Files](https://img.shields.io/badge/files-13-3776AB?style=flat-square&labelColor=0B0F1A)](#-the-map)
+[![Claims](https://img.shields.io/badge/CLAIMS.json-161_entries-3FB950?style=flat-square&labelColor=0B0F1A)](CLAIMS.json)
 
 </div>
 
@@ -53,11 +52,6 @@ Every headline number printed in the root README is registered here with:
 the relative deviation against the expected value and reports drift. The
 documentation cannot quietly disagree with the data.
 
-## 🔬 The two audits
-
-| Audit | Scope | Headline |
-|---|---|---|
-| the maintenance pass (removed from the tree; records live in the protocols' `first_design_record`) | manifest coverage, re-run verification of №10/№15/№18, the №18 input-hash finding | the fast studies reproduce bitwise; №18's recorded input hash is stale (documented, not hidden) |
 
 
 ## ➕ Adding documentation

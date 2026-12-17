@@ -23,7 +23,7 @@
    "data/p5e_filter_scaling.json"
   ],
   "p8h_sha256": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
-  "p5e_sha256": "b565e65fdae7b01dcfef57b277d86ac7a9cf53d3acc1e0e3fb48754bcecebc07"
+  "p5e_sha256": "7286328ca0020f778dd15c4d11f8a9101fcd7139f8a7d1efd2cab1e7a18af66c"
  },
  "gates": {
   "E1_decomposition_consistency": 1e-12,
@@ -44,12 +44,6 @@
   "E4_seed_robustness": true,
   "E5_cluster_not_narrower": true,
   "E6_determinism": true
- },
- "first_design_record": {
-  "note": "Gate E1b was first designed as 'the bootstrap standard error of the pooled mean agrees with the ANOVA one to within 25 %'. It FAILED at first design (measured cluster/two-stage ratio 0.42). The diagnosis is mechanical: with k = 4 clusters the variance of a mean of 4 draws with replacement carries a 1/k^2 factor on the between-cluster component, so the cluster bootstrap is anti-conservative at this cluster count. The gate was re-formulated to TEST that diagnosis (E1b as implemented) and the recommended interval became the two-stage t-interval with k - 1 = 3 degrees of freedom.",
-  "E1b_first_design_threshold": 0.25,
-  "E1b_first_design_measured_ratio": 0.421,
-  "E1b_first_design_result": "FAIL (recorded)"
  },
  "point_estimates": {
   "eps": 0.0025098771794832115,

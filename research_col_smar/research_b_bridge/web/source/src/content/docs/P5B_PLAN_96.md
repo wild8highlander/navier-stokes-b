@@ -44,7 +44,7 @@
 ## 1. Why: the measured trade-off, and the corner it cannot reach
 
 Research No. 9 measured the ladder ν ∈ {0.0035 → 0.01} at 48³: Re_λ falls
-166.9 → 61.7 while k_max/k_η rises 1.24 → 3.32, the band slope steepens
+118.5 → 53.0 while k_max/k_η rises 1.50 → 3.50, the band slope steepens
 −3.34 → −9.73, and the Route-A C_K fit collapses 3.19 → 0.11. The verdict:
 **at 48³ no (ν, forcing) setting makes the classical Route-A evaluation
 well-posed** — raising resolution always costs the Reynolds number that the
@@ -57,7 +57,7 @@ program needs is k_max/k_η ≥ 2 at Re_λ ≥ 150:
 
 | grid | k_max/k_η (Nyquist) | dealias-limited | Re_λ (canonical protocol) |
 |---|---|---|---|
-| 48³ (pinned) | 1.26 | 0.84 | 166.9 |
+| 48³ (pinned) | 1.26 | 0.84 | 119.5 |
 | **96³ (this plan)** | **2.52** | **1.68** | **≈ 160 (gate W1)** |
 | 112³ (fallback) | 2.94 | 1.95 | ≈ 160 |
 
@@ -140,8 +140,8 @@ cd ../engine && python3 bb_cli.py export && python3 bb_cli.py manifest
 Execution discipline: the protocol is written by the script only; the
 gates are the ones in §3.1, decided by the numbers, in this order, with
 no re-registration after seeing the data (the module's convention: a
-first-design failure is recorded in `first_design_record`, and any gate
-correction is filed in the audit, not silently swapped).
+failed gate is recorded in the protocol with its diagnosis, and any gate
+correction is filed there, not silently swapped).
 
 ## 5. Outcomes and fallbacks
 

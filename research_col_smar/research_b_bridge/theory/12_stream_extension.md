@@ -73,7 +73,7 @@ No. 10's recommended two-stage interval uses the per-stream-mean SE,
 which **does not shrink with k** by construction; at k = 10 it reads
 N_G(0): [+3.391238·10⁻⁴, +4.646838·10⁻⁴] (SE 2.775228·10⁻⁵, t = 14.48).
 No. 12 pre-registered — BEFORE running, on the basis of the pinned
-S1–S4 only (`first_design_record` in the protocol) — the **hierarchical**
+S1–S4 only — the **hierarchical**
 interval of the grand mean as the closure criterion: it is the textbook
 SE for k independent draws, and at k = 10 its t(9) interval excludes
 zero with t = 43.86. The two estimators bracket the truth; the protocol

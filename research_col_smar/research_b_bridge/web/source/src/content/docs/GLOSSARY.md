@@ -91,8 +91,8 @@ and real turbulence.
 **`C_K-implied` — the universality-curve inversion**
 `(2/3)·[π²·κ_S·B]^{−2/3}` — the Kolmogorov constant Route A *would* need
 for the measured Route-B pair to lie on the curve (No. 3 J1). Per filter
-width it falls 4562 → 6.4 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it
-is 11.7–12.4 (No. 4 §5).
+width it falls 134 → 1.68 across Δ = 1…6 dx (No. 5 §3.3); at Δ = 4 dx it
+is 2.33–2.42 (No. 4 §5).
 
 ## The dynamic procedure (No. 6)
 
@@ -144,19 +144,25 @@ No. 10.
 **`η²` (between-stream share)** — `SS_between/SS_total`: the fraction of
 the total sum of squares that lives *between* the forcing streams. It is
 the module's measure of "how much of this number is a property of the
-realization rather than of the protocol": η² = 0.98–1.00 for every
-coherence-side quantity, 0.056 for ε (No. 10).
+realization rather than of the protocol": η² = 0.34 on the coherence
+base `N_G(0)` (0.87 on `N⁽¹⁾`), 0.15 for ε, 0.97 for `Re_λ` (No. 10).
 
 **Two-stage interval** — the recommended interval of the module: the
 pooled mean ± `t(0.975, k−1)·SE` with the two-stage standard error and
 `k−1` degrees of freedom (3 for the committed four-stream ensemble).
 Conservative by construction, unlike the cluster bootstrap at k = 4.
+**(Revised by No. 22, see D6R: the recorded two-stage SEs of the pooled
+stages were √k- and √(24/16)-too-large; against the corrected SE the
+bootstrap is consistent, and the k = 4 interval closes.)**
 
 **Cluster (hierarchical) bootstrap** — resample the `k` forcing streams
 with replacement, then the snapshots inside each drawn stream. Correct in
 the limit `k → ∞`; at k = 4 it underestimates the error by a factor
 ≈ 1/√(k−1)/k — measured 0.43 relative to the two-stage estimator
-(No. 10, gate E1b).
+(No. 10, gate E1b). **(Revised by No. 22: the 0.43 was the ratio to the
+wrongly scaled recorded SE; against the corrected grand-mean SE the
+measured factor is 0.86289 = the finite-cluster factor √((k−1)/k) within
+0.4 % — the bootstrap is correct in leading order.)**
 
 **Leave-one-stream-out (LOO) jackknife** — recompute the pooled estimate
 with each stream removed in turn: the cheapest honest test of whether a
@@ -166,8 +172,8 @@ result is carried by a single realization (No. 10, gate E3).
 coherence insertion (the odd channel, `b·N⁽¹⁾`) relative to the
 dynamical base it has to compete with at the same test filter. It is the
 axis of No. 11: the channel stays O(1) at every *resolved* width
-(sharp 2/3/4 dx: 1.93 / 1.87 / 1.10; Gaussian 2/4/6 dx: 0.88 / 0.94 /
-0.91) and **decays** as the filter is coarsened (0.334 at 6 dx sharp).
+(sharp 2/3/4 dx: 0.29 / 0.17 / 0.13; Gaussian 2/4/6 dx: 0.10 / 0.08 /
+0.06) and **decays** as the filter is coarsened (0.061 at 6 dx sharp).
 At Δ = dx it is a ratio of two structural zeros (the Leonard zero of
 No. 5) and is reported, never gated.
 
@@ -175,7 +181,7 @@ No. 5) and is reported, never gated.
 sequence of viscosities ν, trading the Reynolds number for the
 resolution: `k_η = (ε/ν³)^{1/4}` moves down, so `k_max/k_η` moves up.
 No. 9 walks ν = 0.0035 → 0.01 and finds the trade-off monotone and
-steep (Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32).
+steep (Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50).
 
 **`k_max/k_η`** — the number of grid points per Kolmogorov length: the
 resolution indicator of the module. `k_max/k_η ≥ 1` means the
@@ -189,6 +195,74 @@ rung of the ladder (slope −3.34 → −9.73, always steeper than −5/3), so
 the `C_K` of the fit is a diagnostic of the band, not a measurement of
 the constant (No. 9, §3).
 
+## The atlas vocabulary (No. 22–No. 26)
+
+**`E = N3 − N2/2`** — the full quadratic (even) coefficient of the N_G
+response: the compression channel's fingerprint. Its **sign**
+classifies the field: the coherent synthetic class has E < 0, the gaussian random-phase class
+and the real cascade have E > 0 (No. 23, gate X5 filed: the even/odd ratio
+separates coherent −5.1·10⁻² · DNS +4.2·10⁻² · gaussian +8.1·10⁻³) —
+three functionals of one snapshot (N1, N2, N3) are a field classifier.
+
+**`even(s)/odd(s)`** — the ratio of the even channel to the odd channel
+of a response; by the operator decomposition law it is **linear in s**:
+`even/odd = s·(N3 − N2/2)/N1` (derivation D9). At θ_b on the DNS
+ensemble: +4.236646·10⁻² (the even channel is 4.2 % of the odd).
+
+**Route-A shield** — the suppression of the Lilly-flux response under
+the rotation, split into the linear part `s·|L1|/κ_S` and the quadratic
+part `s²·|L2|/κ_S`; on the pinned DNS the two parts are comparable — quadratic 2.686925·10⁻³
+vs linear 2.004761·10⁻³, ratio 1.34 (No. 23; the ×≥5 dominance was filed
+away by gate X3).
+
+**SE conventions** — the three standard-error conventions the campaign
+stages used before the re-audit: the one-stream SE (No. 10), the
+grand-mean SE with n = number of audited quantities (Nos. 12, 14), and
+the correct grand-mean SE `sqrt((s²_between/24 + s²_within/24)/k)` (the
+№15 plan formula; No. 22). All corrections were conservative — the
+pinned closures survive and strengthen.
+
+**Finite-cluster factor** — `√((k−1)/k)`: the exact factor by which the
+cluster-bootstrap variance of a mean of k cluster means falls short of
+the grand-mean variance. Measured 0.86289 / 0.94938 / 0.97121 against
+theory 0.86603 / 0.94868 / 0.96825 at k = 4/10/16 (No. 22) — the
+bootstrap is correct in leading order.
+
+**`percentile`** — the selection percentile of the control-constant
+study: the share of c ∈ [0, 3b] no worse than b under
+`|c/c* − 1| ≤ |b/c* − 1|`; saturated closed form: = 2/3 whenever
+c* ≥ 2b — on the pinned ensemble c* = 0.5145 = 8.25·b, so the
+percentile is 2/3 exactly (No. 25), with 1σ = 0 and a 163σ saturation
+margin; the Monte-Carlo band ±0.0066 measured the estimator, not the
+datum.
+
+**`s*` (the turnover angle)** — where the injected constant
+`C_s^B(s)` turns over: the positive root of
+`3·c3·s² + 2·c2·s + c1 = 0` (derivation D10). Synthetic class:
+0.18667/0.20482/0.23436/0.22334; registered DNS prediction 0.19336
+(No. 24, stage B pending).
+
+**`δ` (intermittency excess)** — `κ_S/κ_S^G − 1` on the DNS plateau:
+0.30 %. The Route-A shield (2.69·10⁻³, quadratic part) is 1.8× smaller — even exact
+knowledge of b would move C_s less than the field's own intermittency.
+
+**The wave device** — the guided-wave realization of the operator used
+by the lemniscate track audit (No. 26): carrier `C·cos φ·T` along the
+track tangent + transverse circular polarization `a·p(φ + χ₀)` in the
+normal/binormal cross-section of a tube around the curve. The operator
+acts as a **pure phase advance** of the helix: `B_θ[u] = C·cos φ·T +
+a·p(φ + θ + χ₀)` — track, amplitude and speed invariant in θ (laws
+W1–W2, `p26x`).
+
+**Axis-tilt channel** — the only way the correction leaves the track:
+with the axis tilted by ε off the tangent, the cross-track drift is
+bilinear `∝ sin θ·sin ε`, vanishing at s = 0 and at ε = 0 (law W3).
+
+**`s²_mean` / `σ²_within`** — the variance components of the nested
+ANOVA as used by the corrected grand-mean estimator: the sample
+variance of the k stream means, and the within-stream snapshot variance
+(No. 22; the `η²` entry above is their ANOVA share).
+
 ## The studies (one line each)
 
 | № | file | question | headline |
@@ -198,9 +272,9 @@ the constant (No. 9, §3).
 | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b |
 | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit |
 | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) |
-| 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² |
+| 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 7.1·10⁻⁸; −2.5…−3.1 % shift of C_dyn² |
 | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 |
-| 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) |
-| 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like |
-| 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** |
-| 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |
+| 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base carries η² = 0.34 between streams |
+| 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50; the band gets *steeper*, not Kolmogorov-like |
+| 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; on the committed pool **sign and magnitude are both resolved** (t = 14.3) |
+| 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.061 at 6 dx sharp |

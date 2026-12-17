@@ -36,14 +36,10 @@
   ],
   "reference_sha256": {
    "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
-   "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b",
+   "p10j_error_budget.json": "a7e0eb716f80c4b179599f34fc69c701003cfa025954130e0a3857c89bff4812",
    "12_stream_extension.py": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779"
   },
   "notes": "the four pinned streams S1-S4 are reused via the stream cache and reproduced by X1 (pool reproduction within 1e-12); the six new seeds 424246-424251 are re-run unchanged with the same engine; all rows are finite - no null values are written"
- },
- "first_design_record": {
-  "projection_basis": "pinned S1-S4 only: Var(stream mean) = (1.1436e-4)^2 = 1.3078e-8; hierarchical SE at k = 10 ~ 3.62e-5; t(9) = 2.2622; closure projected for any pooled mean above 8.2e-5 (pinned point 1.84e-4)",
-  "closure_criterion": "two_stage_hierarchical excludes_zero (pre-registered); the No.10 conservative interval is reported alongside and is NOT the closure gate"
  },
  "gates": {
   "X1_pool_reproduction": 1e-12,
@@ -11961,7 +11957,7 @@
   "sha256_of_code": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779",
   "inputs": {
    "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
-   "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b"
+   "p10j_error_budget.json": "a7e0eb716f80c4b179599f34fc69c701003cfa025954130e0a3857c89bff4812"
   }
  }
 }

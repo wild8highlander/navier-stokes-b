@@ -514,9 +514,9 @@ EN = {
     "fig12.y1": "95 % interval width (log scale)",
     "fig12.y2": "t-statistic  (point / SE)",
     "fig12.l1": "two-stage t(3) — recommended",
-    "fig12.l2": "cluster bootstrap (anti-conservative at $k=4$)",
+    "fig12.l2": "cluster bootstrap (correct in leading order — No.22)",
     "fig12.l3": "naive i.i.d.-snapshot",
-    "fig12.t1": "(a) the honest interval is ~5× wider than the naive one",
+    "fig12.t1": "(a) the honest interval is ~{ratio:.0f}× wider than the naive one",
     "fig12.t2": "(b) which quantities are statistically resolved?",
     "fig12.t3": "$t(0.975,3)=\\pm3.18$",
     "fig12.t4": "$t(0.975,\\infty)=\\pm1.96$",
@@ -574,7 +574,7 @@ EN = {
     "f19_title": "The cross-method check (No.17): same protocol, different numerics",
     "f20_interval": "the conditional interval of r (excludes zero)",
     "f20_title": "The control-constant study (No.18): ",
-    "f20_note": "r(b) = 1.29 inside the interval; 14.6% of controls fit as well",
+    "f20_note": "r(b) = {r:.2f} inside the interval; {pct:.2f} of controls fit as well",
 }
 
 RU = {
@@ -697,9 +697,9 @@ RU = {
     "fig12.y1": "ширина 95 % интервала (лог. шкала)",
     "fig12.y2": "t-статистика  (точка / SE)",
     "fig12.l1": "двухуровневый t(3) — рекомендованный",
-    "fig12.l2": "кластерный бутстрэп (антиконсервативен при $k=4$)",
+    "fig12.l2": "кластерный бутстрэп (корректен в главном порядке — №22)",
     "fig12.l3": "наивный i.i.d.-по-снимкам",
-    "fig12.t1": "(а) честный интервал в ~5 раз шире наивного",
+    "fig12.t1": "(а) честный интервал в ~{ratio:.0f} раз шире наивного",
     "fig12.t2": "(б) какие величины статистически разрешены?",
     "fig12.t3": "$t(0.975,3)=\\pm3.18$",
     "fig12.t4": "$t(0.975,\\infty)=\\pm1.96$",
@@ -758,7 +758,7 @@ RU = {
     "f19_title": "Кросс-методная проверка (№17): тот же протокол, другая численность",
     "f20_interval": "условный интервал r (исключает ноль)",
     "f20_title": "Исследование контрольных констант (№18): ",
-    "f20_note": "r(b) = 1.29 внутри интервала; 14.6% контролей подходят не хуже",
+    "f20_note": "r(b) = {r:.2f} внутри интервала; {pct:.2f} контролей подходят не хуже",
 }
 
 
@@ -1050,7 +1050,9 @@ def fig12(p10, L):
     ax.set_xticklabels(labels, fontsize=10)
     ax.set_xlabel(L["fig12.x"])
     ax.set_ylabel(L["fig12.y1"])
-    ax.set_title(L["fig12.t1"])
+    ratio = p10["intervals"]["NG0"]["two_stage"]["width"] / \
+        p10["intervals"]["NG0"]["naive_iid"]["width"]
+    ax.set_title(L["fig12.t1"].format(ratio=ratio))
     ax.legend(loc="upper center", fontsize=8.5, ncol=1)
 
     ax = axes[1]
@@ -1433,15 +1435,25 @@ def fig19(p17, p12, L):
 
 # ================================================================ FIGURE 20
 def fig20(p18, L):
-    """The control-constant study: r(c) on [0, 3b] and the null cloud."""
-    c_star = 0.04853182843549414
-    bb = 0.06238119412102824
+    """The control-constant study: r(c) on [0, 3b] and the null cloud.
+
+    Every constant is read from the pinned protocol p18r (the committed
+    figure of the first design hardcoded c* = 0.0485 / r(b) = 1.29 from
+    the superseded data vintage; the committed protocol carries
+    c* = 0.5145, r(b) = 0.1212 and the conditional interval below).
+    """
+    c_star = float(p18["b_free_ratio"]["c_star_forward"])
+    bb = float(p18["constants"]["b"])
+    iv = p18["verdict"]["forward_class_r_interval"]
+    iv_lo, iv_hi = float(iv["lo"]), float(iv["hi"])
+    r_at_b = float(p18["response_grid"]["r_at_b"])
+    percentile = float(p18["selection_percentile"]["value"])
     c = np.linspace(0, 3 * bb, 400)
     r = c / c_star
     fig, ax = plt.subplots(figsize=(10.5, 6.0), constrained_layout=True)
     ax.plot(c / bb, r, color=BLUE, lw=2.2, label="r(c) = c/c*")
     ax.axhline(1, color=INK, lw=1.0, ls="--")
-    ax.axhspan(0.7191, 2.8132, color=GREEN, alpha=0.13,
+    ax.axhspan(iv_lo, iv_hi, color=GREEN, alpha=0.13,
                label=L["f20_interval"])
     for mult, col in ((0.5, SKY), (1.0, ORANGE), (1.5, SKY), (2.0, SKY),
                       (3.0, SKY)):
@@ -1457,9 +1469,9 @@ def fig20(p18, L):
     ax.axvline(3.0, color=GRAY, lw=1.0, ls=":")
     ax.set_xlabel("c / b")
     ax.set_ylabel("r(c)")
-    ax.set_title(L["f20_title"] + L["f20_note"])
+    ax.set_title(L["f20_title"] + L["f20_note"].format(r=r_at_b, pct=percentile))
     ax.legend(loc="upper left")
-    ax.set_ylim(0, 4.6)
+    ax.set_ylim(0, max(r) * 1.35)
     save(fig, "fig20_control_b", L["dir"])
 
 

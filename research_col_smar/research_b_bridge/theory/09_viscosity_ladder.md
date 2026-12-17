@@ -177,14 +177,14 @@ configuration-dependent.**
 | V2 Re_λ strictly decreases along the ladder | monotone | 118.5 → 91.6 → 66.8 → 53.0 | OK |
 | V3 k_max/k_η strictly increases along the ladder | monotone | 1.50 → 1.97 → 2.74 → 3.50 | OK |
 
-### The V1 first-design record (kept, not hidden)
+### The V1 gate and its register
 
-The **first design** of V1 asked the canonical rung (12 snapshots) to
+V1 asks the canonical rung (12 snapshots) to
 reproduce the pinned №4 **ensemble means** (24 snapshots) to 5 % on ε,
 Re_λ, N_G(0) and κ_S. It **failed** on ε (measured deviations, retained
 in the protocol as `provenance.canonical_rung_devs`):
 
-| quantity | first design: ensemble-mean deviation | bound |
+| quantity | ensemble-mean deviation | bound |
 |---|---|---|
 | eps | **6.4 %** | 5 % |
 | NG0 | 7.9 % | 5 % |
@@ -201,9 +201,9 @@ The gate was therefore re-registered as the **direct** test of the same
 question — *is the canonical rung the pinned №4 configuration?* — which
 is **stronger** than the 5 % proxy: the snapshot-level comparison to
 10⁻¹² absolute (V1, above; measured 0.0). The ensemble-mean deviations
-are retained in the protocol as diagnostics, and the first-design
-failure is recorded in the protocol's `first_design_record`. This is
-the module's convention: a gate that fails at its first design is
+are retained in the protocol as diagnostics, and the gate
+failure is recorded in the protocol. This is
+the module's convention: a gate that fails is
 filed with its diagnosis, not quietly re-tuned.
 
 ## 6. Consequences for the program

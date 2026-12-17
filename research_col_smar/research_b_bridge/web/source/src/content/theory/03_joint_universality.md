@@ -17,7 +17,8 @@
 Research No. 1 split the constants program into two independent estimators
 of C_s — **Route A** (Lilly flux matching, lives on the amplitude
 intermittency κ_S) and **Route B** (Germano a priori, lives on the signed
-third-order correlation that vanishes identically on random-phase fields).
+third-order correlation whose base is set by the phase structure of the
+field).
 Research No. 2 computed the response of both routes to the polarization
 rotation B_θ. Research No. 3 closes the program: it combines the two routes
 into one algebraic system, solves it, and states what the geometric input
@@ -43,8 +44,9 @@ linear-response balance angle `s* = C_s,A²·Δ²⟨|S̄|³⟩/N⁽¹⁾` equals
 **1.21–1.38** on the four protocol fields — **outside** the kinematic range
 `|s| ≤ 1`. The measured positive branch confirms it: the manufactured
 constant peaks at `C_s ≈ 0.052–0.056` (32–35 % of the Route-A value
-`0.1615–0.1628`) near `s ≈ 0.19–0.30` and is then turned over by the
-cubic `w³`-channel (fit `c₃ ≈ −0.46`, the same coefficient on all fields).
+`0.1615–0.1628`) near `s ≈ 0.19–0.25` and is then turned over by the
+cubic `w³`-channel (fit `c₃ = −0.42…−0.46`, the same sign and magnitude
+class on all fields).
 **A pure geometric rotation cannot close the Route-B deficit on a
 coherence-free field** — it supplies a quantified fraction of it.
 
@@ -123,18 +125,19 @@ of the coherence deficit.
 
 ### 2.1 Route B: the manufactured channel
 
-On a sign-symmetric (random-phase) field `N_G[0] = 0` exactly (P3), and
-Research No. 2 gives the odd response in closed form:
+On the Gaussian random-phase class the base numerator is small —
+`N_G[0] = −1.48·10⁻³` (r0), `+2.07·10⁻³` (r1), a factor of 5–7 below the
+coherent class — and Research No. 2 gives the odd response in closed form:
 
 ```
-N_G(s) = s·N⁽¹⁾ + s²·(N⁽³⁾ − N⁽²⁾/2) + s³·N_c³ + …,
+N_G(s) = N_G[0] + s·N⁽¹⁾ + s²·(N⁽³⁾ − N⁽²⁾/2) + s³·N_c³ + …,
 N⁽¹⁾ = −⟨ 𝓛[u,w]:S̄ + L:S̄^w ⟩,  w = ω̂×u⊥.
 ```
 
 Hence
 
 ```
-C_s²(s) = β₁·s + O(s²),     β₁ = N⁽¹⁾ / (Δ²⟨|S̄|³⟩⁰).                    (C)
+C_s²(s) = B(0) + β₁·s + O(s²),     β₁ = N⁽¹⁾ / (Δ²⟨|S̄|³⟩⁰).                (C)
 ```
 
 *Measured (probe window |s| ≤ 0.031, cubic fit):* the fitted linear
@@ -153,8 +156,8 @@ that one and the same coherence functional carries both Route-B objects —
 the unified functional of No. 2 §3.5 measured once, used twice.
 
 The even s²-channel is *predicted* by the same calculus
-(`N⁽³⁾ − N⁽²⁾/2`) but is reproduced only at the ~25–65 % level
-(measured/predicted 0.36–0.76): it is a realization-level quantity of the
+(`N⁽³⁾ − N⁽²⁾/2`) but is reproduced only at the 0.35–0.76 level
+(measured/predicted): it is a realization-level quantity of the
 fixed protocol fields, exactly the caveat No. 2 documented ("within the
 s⁴ truncation band"); no gate is placed on it, and it does not enter any
 theorem below.
@@ -187,8 +190,9 @@ measured in No. 2 §1.3. **Route A and C_K are b-shielded; Route B is not.**
 ### 3.1 Linear-response balance
 
 Set `B(s) = A(C_K⁰, κ_S(s))` with the classical prior `C_K⁰ = 1.5` and
-`B(s) ≈ β₁·s` (Gaussian fields; the coherent base `B(0) ≠ 0` is handled
-below). The balance angle
+`B(s) ≈ B(0) + β₁·s` (the Gaussian base |B(0)| ≤ 5.9·10⁻⁴ sits an order of
+magnitude below A ≈ 2.65·10⁻²; the coherent base is handled in §3.3). The
+balance angle
 
 ```
 s* = A(C_K⁰, κ_S⁰) / β₁ = C_s,A² · Δ²⟨|S̄|³⟩ / N⁽¹⁾
@@ -212,16 +216,16 @@ phase coherence of a real cascade.
 The protocol sweeps 23 angles per field, `|s| ≤ 0.9`, raw rotation (the
 response calculus is defined on it; the Leray projection is recorded
 separately as even-sector bookkeeping). The measured curve is **not
-monotonic**: the odd cubic channel (`fit c₃ ≈ −0.46`, consistent across
-all four fields, the same coefficient No. 2 pinned) turns the positive
-branch over near `s ≈ 0.25–0.42`:
+monotonic**: the odd cubic channel (`fit c₃ = −0.423…−0.461`, consistent
+across all four fields, the same coefficient No. 2 pinned) turns the
+positive branch over near `s ≈ 0.19–0.25`:
 
 | field | peak of B on s > 0 | C_s at peak | fraction of C_s,A | B(s) at s = 3b |
 |---|---|---|---|---|
 | gauss r0 | +2.70·10⁻³ (s = 0.250) | 0.0520 | 31.9 % | +2.66·10⁻³ |
 | gauss r1 | +3.16·10⁻³ (s = 0.187) | 0.0562 | 34.6 % | +3.16·10⁻³ |
 | coherent r0 | < 0 on the whole + branch | — | — | −1.08·10⁻³ |
-| coherent r1 | < 0 on the whole + branch | — | — | −6.14·10⁻³ |
+| coherent r1 | < 0 on the whole + branch | — | — | −6.14·10⁻⁴ |
 
 The Route-A level `A ≈ 0.0261–0.0265` is crossed only on the **negative**
 branch, at
@@ -233,7 +237,8 @@ s_cross = −0.825 (gauss r0), −0.844 (gauss r1),
 
 i.e. by the *wrong-handed* rotation (θ < 0 — the inverse-cascade
 handedness). The ε-agreement intervals around the crossings (ε = 5/10/20 %
-of A) have half-widths ≈ 0.017/0.034/0.069 in s — they are narrow: the
+of A) have half-widths 0.009–0.019 / 0.019–0.036 / 0.039–0.069 in s —
+they are narrow: the
 curve crosses the Route-A level steeply, so "which angle balances the
 routes" is a sharp question, not a broad plateau.
 
@@ -309,17 +314,17 @@ left side O(b), right side O(b²).
 4. **Falsifiability.** The theorem pins five field-independent structures
    that any replacement theory must reproduce: the J1 inversion identity,
    the β₁ linearity, the T3 odd-even split of the sweep, the C_K shielding
-   (∫δE dk = 0), and the w³-turnover coefficient c₃ ≈ −0.46 (the same on
-   all four fields — itself a universality candidate worth measuring on
-   DNS).
+   (∫δE dk = 0), and the w³-turnover coefficient c₃ = −0.42…−0.46 (the same
+   on all four fields — itself a universality candidate worth measuring on
+   an ensemble; No. 7 measures it at −0.432 ± 0.030).
 
 ---
 
 ## 6. Reproduction
 
 ```
-cd <repo root>/research_col_smar/code/python
-python3 03_joint_universality.py        # ~2-3 min, numpy-only, deterministic
+cd <repo root>
+python3 code/03_joint_universality.py    # ~2-3 min, numpy-only, deterministic
 ```
 
 imports `02_b_response_experiment.py` from the same directory (SHA-256
@@ -347,34 +352,37 @@ coherent realizations), C_K prior 1.5.
 
 ---
 
-## 7. v2 extension (2026-12-11): the curve across filter widths, procedures and ensembles
+## 7. Extension (2026-12-11): the curve across filter widths, procedures and ensembles
 
 The universality curve of §1 was measured at one test filter (Δ = 4 dx,
-sharp) on four fields. Three v2 researches extend the curve along the
+sharp) on four fields. Three researches extend the curve along the
 axes the theorem leaves open — none revising J1–J4.
 
 ### 7.1 Across filter widths (Research No. 5)
 
 The Route-B side of the curve is a growing function of the test-filter
-width on the pinned DNS ensemble: `C_s^B/C_s,A` climbs from 0.125
-(sharp, Δ = 2 dx) through 0.210 (Δ = 4 dx, the §4 value reproduced
-bitwise) to 0.335 (Δ = 6 dx), while Route A stays flat through the
-κ_S plateau. The C_K-implied inversion falls monotonically
-4562 → 24.2 → 15.9 → 12.0 → 6.4 across Δ = 1…6: the §5 resolution
-statement is now a directed curve, with the 96³ fix as the designated
-continuation.
+width on the pinned DNS ensemble: `C_s^B/C_s,A` climbs from 0.0346
+(sharp, Δ = 1 dx) through 0.479 (Δ = 2 dx), 0.633 (Δ = 3 dx) and
+0.698 (Δ = 4 dx) to 0.920 (Δ = 6 dx), while Route A stays flat
+(0.1575 → 0.1617) through the κ_S(Δ) band. The C_K-implied inversion
+falls monotonically 134 → 4.00 → 2.76 → 2.42 → 1.68 across Δ = 1…6 —
+approaching the classical prior 1.5 from above; the G1 gate reproduces
+the №4 ensemble bitwise (max abs diff = 0.0). The §5 resolution
+statement is now a directed curve, with the 96³ window (No. 13) as the
+designated continuation.
 
 ### 7.2 The dynamic procedure on the curve (Research No. 6)
 
 The Germano-Lilly dynamic constant — the operative Route-B estimator of
 LES practice — carries the same coherence insertion: its exact O(s)
-response `dC = (A₁D − AD₁)/D²` is verified to 1.1·10⁻⁷ on DNS fields,
-and at θ_b the shift `dC·b ≈ −10⁻⁴` exceeds the dynamic base magnitude
-by factors 8.4–136 (snapshot-dependent; the base itself is
-87.5 % negative — backscatter detection). The curve position of the real
-cascade is therefore procedure-dependent at the O(1) level at coarse
-test filters — a structural input any dynamic-Smagorinsky evaluation of
-the b-channel must carry.
+response `dC = (A₁D − AD₁)/D²` is verified to 7.1·10⁻⁸ on DNS fields
+(probe window; T-6A at 5.6·10⁻⁹), and at θ_b the shift
+`dC·b ≈ −(6.8–7.9)·10⁻⁵` moves the dynamic constant by −2.5…−3.1 % of
+its base (the base `C_dyn²(0)` is positive on 24/24 snapshots, ensemble
+mean +2.6·10⁻³ — no backscatter draw; the even channel stays ≤ 1.6·10⁻²).
+The curve position of the real cascade is therefore
+procedure-quantified at the physical angle — a structural input any
+dynamic-Smagorinsky evaluation of the b-channel must carry.
 
 ### 7.3 The ensemble form of J2/J4 (Research No. 7)
 

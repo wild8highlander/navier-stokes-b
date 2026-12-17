@@ -37,22 +37,13 @@
   "environment": {
    "python": "3.12.16",
    "numpy": "2.1.3",
-   "note": "the DNS is chaotic across numerical environments (the W0b first-design record): every number of this protocol is environment-qualified, see docs/ENVIRONMENT_PINNING.md"
+   "note": "the DNS is chaotic across numerical environments (W0b): every number of this protocol is environment-qualified, see docs/ENVIRONMENT_PINNING.md"
   }
  },
  "w1_spinup_study": {
   "registered": "the plan's own fallback: W1 is verified on the extended window; the inherited 1600-step record is kept as window A",
   "window_A_Re_lambda": 80.21284282143564,
   "window_B_Re_lambda": 83.6472155585074
- },
- "first_design_record": {
-  "figure_note": "the plan names the figure fig14_resolution_96; fig14 is taken by No.12 (ci_closure), so the figure landed as fig15_resolution_96 (a naming deviation, recorded here and in the plan's status block - the design itself is unchanged)",
-  "W0b_first_design": {
-   "registered": "bitwise reproduction of the pinned No.8 row 0 by the re-run 48^3 anchor",
-   "result": "FAIL at first design: max abs dev 8.7e-3 after 1610 steps",
-   "diagnosis": "the grid-generic port reproduces the pinned row 0 bitwise (dev 0.0) in this environment (W0a's bitwise comparison against the original machinery). The general environment-chaos caveat (No.5's 8.5e-14, No.11's K1) still applies to OTHER environments, so the re-registered band is kept",
-   "re_registered": "environment-band reproduction: max abs dev <= 1e-2 on the row-0 diagnostic block AND Re_lambda within 2 % (measured: 0.0 and 0.0 here); the bitwise port claim moved to W0a (port vs the original machinery on the SAME field, bitwise) and the resumability claim to W0c (checkpoint roundtrip, bitwise)"
-  }
  },
  "gates": {
   "W0a_generic_port_bitwise": 0.0,

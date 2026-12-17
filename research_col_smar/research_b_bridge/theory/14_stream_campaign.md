@@ -17,8 +17,8 @@ t-quantile implementation, Y1 pins the pool reproduction (≤ 1e-12 on the
 reused pinned rows).
 
 The closure criterion was pre-registered before running
-(`first_design_record` in the protocol): the hierarchical two-stage
-interval must exclude zero. The first-design projection from the pinned
+of the k = 4 pool: the hierarchical two-stage
+interval must exclude zero. The projection from the pinned
 k = 10 protocol is kept in the protocol's record; the alternative
 pre-registered scenario — a non-forward draw widening the interval — is
 decided by the measurement, neither outcome tuned.

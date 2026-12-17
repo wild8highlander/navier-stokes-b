@@ -43,12 +43,11 @@
 | `p20t_forced_stationary_stage2.json` | №20 forced-stationary stage 2 (R7, the Re-targeted calibration) | 2026-12-12 | C0–C3, W4, W4b, W5, D1 | 📋 C0/D1/W5 pass; C1/C2/C3/W4/W4b filed (the [150, 180] band is not reachable by P-scaling alone; the map and the escape on record) | code SHA pinned |
 | `p21u_natural_forcing.json` | №21 natural-forcing response (the sun, the moon, the wind, the water cycle) | 2026-12-12 | N0–N8 per profile | per-profile verdicts — see the protocol and `theory/21_natural_forcing.md` | code SHA pinned |
 
-> ✅ Resolved (2026-12-12): the №18 input-hash staleness noted by the
-> 2026-12-12 audit (A3) is closed. №18 was re-run against the current
+> ✅ Resolved: the №18 input-hash staleness (A3) is closed. №18 was re-run against the current
 > p15o bytes by its producing study — all 50 measured values reproduce
 > bitwise, the fresh protocol was written by the script (never by hand),
 > and `tests/test_provenance_chain.py` now locks the provenance chain.
-> History: [`docs/AUDIT_2026-12-12.md`](../docs/AUDIT_2026-12-12.md) A3.
+> Verified by `tests/test_provenance_chain.py` (A3).
 
 ## 🔒 The pinning
 

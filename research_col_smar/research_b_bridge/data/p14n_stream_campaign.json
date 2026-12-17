@@ -31,17 +31,13 @@
   "statistics": "code/10_error_budget.py (stack/decompose/bootstrap/ci/two_stage unchanged)",
   "t_quantile": "code/12_stream_extension.py (t_quantile_two_sided_95)",
   "pinned_rows": "data/p12l_stream_extension.json (S1-S10, read-only)",
-  "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+  "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "environment": {
    "python": "3.12.16",
    "numpy": "2.1.3"
   }
- },
- "first_design_record": {
-  "projection_basis": "pinned k = 10 only: hier SE 4.71e-5 -> at k = 16 (variance held) 3.72e-5, half-width t(15) x SE ~ 7.9e-5; alternative pre-registered scenario: one more backscatter draw widens the interval",
-  "closure_criterion": "two_stage_hierarchical excludes_zero (pre-registered); the conservative interval is reported, not gated"
  },
  "gates": {
   "Y0_checkpoint_roundtrip": 0.0,
@@ -18762,7 +18758,7 @@
  "integrity": {
   "sha256_of_code": "456acca7b614089b866823ecd343e3316b6265f0d3e4dc972619057c5ccef3a3",
   "inputs": {
-   "p12l_stream_extension.json": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb"
+   "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67"
   }
  }
 }

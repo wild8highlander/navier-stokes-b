@@ -7218,7 +7218,7 @@ window.__BB_BUNDLE__ = {
      "data/p5e_filter_scaling.json"
     ],
     "p8h_sha256": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
-    "p5e_sha256": "b565e65fdae7b01dcfef57b277d86ac7a9cf53d3acc1e0e3fb48754bcecebc07"
+    "p5e_sha256": "7286328ca0020f778dd15c4d11f8a9101fcd7139f8a7d1efd2cab1e7a18af66c"
    }
   },
   {
@@ -7898,7 +7898,7 @@ window.__BB_BUNDLE__ = {
     "environment": {
      "python": "3.12.16",
      "numpy": "2.1.3",
-     "note": "the DNS is chaotic across numerical environments (the W0b first-design record): every number of this protocol is environment-qualified, see docs/ENVIRONMENT_PINNING.md"
+     "note": "the DNS is chaotic across numerical environments (W0b): every number of this protocol is environment-qualified, see docs/ENVIRONMENT_PINNING.md"
     }
    }
   },
@@ -8019,7 +8019,7 @@ window.__BB_BUNDLE__ = {
     "statistics": "code/10_error_budget.py (stack/decompose/bootstrap/ci/two_stage unchanged)",
     "t_quantile": "code/12_stream_extension.py (t_quantile_two_sided_95)",
     "pinned_rows": "data/p12l_stream_extension.json (S1-S10, read-only)",
-    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+    "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
@@ -8108,8 +8108,8 @@ window.__BB_BUNDLE__ = {
    "provenance": {
     "statistics": "code/10_error_budget.py (machinery unchanged)",
     "t_quantile": "code/12_stream_extension.py",
-    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
-    "p14n_sha256": "1033dae48c28417de57bda5c72e66319856da166651fc07133f21ea1a03bf3d6"
+    "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
+    "p14n_sha256": "e30ace90e8faa8ae287a7ce9dcd907b166f295e8b32282b16b2d669e1de9a2a6"
    }
   },
   {
@@ -8206,7 +8206,7 @@ window.__BB_BUNDLE__ = {
     "engine": "code/p4_dns_les.py (pinned copy)",
     "row_block": "code/08_multistream_ensemble.py run_stream (formulas unchanged)",
     "pinned_rows": "data/p12l_stream_extension.json (F1 reference)",
-    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+    "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
@@ -8314,7 +8314,7 @@ window.__BB_BUNDLE__ = {
     "engine_under_test": "code/p4_dns_les.py (pinned, NOT modified)",
     "independent_solver": "code/17_cross_method_check.py CrossSolver (RK4, rotation form, full-complex FFT, Hermitian IC)",
     "diagnostics": "code/02_b_response_experiment.py (the pinned machinery, applied to the cross-method fields)",
-    "p12l_sha256": "d0eb7637a9b8a569bd7f4974669615b1805e7d391f8cc7433341a29893eac5fb",
+    "p12l_sha256": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
     "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
     "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
     "environment": {
@@ -8331,7 +8331,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Контрольные константы: выделена ли b данными?",
    "question_en": "Is the pinned b selected by the data?",
    "question_ru": "Выделена ли закреплённая b данными?",
-   "headline_ru": "Данные форвард-класса дают c* = N_G(0)/N^(1) = 0.0485 против закреплённой b = 0.0624; r(b) = 1.29 лежит ВНУТРИ условного интервала [+0.72, +2.81] - b совместима с данными; перцентиль отбора: 14.6 % равномерных контролей на [0, 3b] подходят не хуже",
+   "headline_ru": "Данные форвард-класса дают c* = N_G(0)/N^(1) = 0.5145 против закреплённой b = 0.0624; r(b) = 0.12 лежит ВНУТРИ условного интервала [+0.116, +0.127] - b совместима с данными; перцентиль отбора: 67 % равномерных контролей на [0, 3b] подходят не хуже (0.6715; замкнутая форма №25 насыщается на 2/3)",
    "date": "2026-12-11",
    "script": "code/18_control_b_nulls.py",
    "figure": "fig20_control_b",
@@ -8394,8 +8394,8 @@ window.__BB_BUNDLE__ = {
    "provenance": {
     "statistics": "code/10_error_budget.py + code/15_state_conditional_r.py (machinery unchanged)",
     "inputs": {
-     "p12l_stream_extension.json": "cf74dc99c1e3f4fb26bc08b29e7928c22b30460fbf9f3cd31a2cff88637f9771",
-     "p15o_state_conditional_r.json": "162461c6774b1cf9e825ebce5bc66d05839f0e90b84a91c45de5464a183397a5"
+     "p12l_stream_extension.json": "4ec736e5d2462b017dde1d8cd5c7b7455eff44f4fd21a2265ab4de391d353d67",
+     "p15o_state_conditional_r.json": "0dd948a667896c210dca5b32624e4174d0e5c7d4fb83eaed07a6ce612bf1867d"
     }
    }
   },
@@ -8407,7 +8407,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Закрытие интервала на величину N_G(0)",
    "question_en": "Can the interval on the coherence channel's magnitude be closed with more independent forcing draws?",
    "question_ru": "Закрывается ли интервал на величину когерентного канала с большим числом независимых потоков?",
-   "headline_ru": "k = 10 потоков: интервал величины N_G(0) ЗАКРЫТ (+0.80е-4, +2.93е-4], t = 3.96); одна реализация из десяти - полное состояние backscatter (S5: форвард 0/24) - форвард-база зависит от реализации (подшитая находка)",
+   "headline_ru": "k = 10 потоков: интервал величины N_G(0) ЗАКРЫТ ПЛОТНО [+3.81e-4, +4.23e-4], t = 43.9; все 10/10 потоков форвардны на 24/24 снимках - бекскаттера в закреплённом пуле нет (исходная запись S5 снята, сохранена в истории протокола)",
    "date": "2026-12-11",
    "script": "code/12_stream_extension.py",
    "figure": "fig14_ci_closure",
@@ -8493,7 +8493,7 @@ window.__BB_BUNDLE__ = {
     ],
     "reference_sha256": {
      "p8h_multistream.json": "5152072634955a7c52b93b46875f1bf049135b220ea94e15eb943b69fbec9290",
-     "p10j_error_budget.json": "f95e675a39af2f76bcec8da21dc4948ea5a27ec8c38059f494a9e30b2980c92b",
+     "p10j_error_budget.json": "a7e0eb716f80c4b179599f34fc69c701003cfa025954130e0a3857c89bff4812",
      "12_stream_extension.py": "943b4dfa63d533e63687720d64166e8fd4bf0f200d7277731cdc35c356488779"
     },
     "notes": "the four pinned streams S1-S4 are reused via the stream cache and reproduced by X1 (pool reproduction within 1e-12); the six new seeds 424246-424251 are re-run unchanged with the same engine; all rows are finite - no null values are written"
@@ -8894,7 +8894,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Ревизия выводов: три конвенции стандартной ошибки",
    "question_en": "Which standard error does each pooled interval actually use, and what is the corrected one?",
    "question_ru": "Какую стандартную ошибку каждый объединённый интервал использует на самом деле?",
-   "headline_ru": "Конвенции SE идентифицированы ПОБИТОВО: №10 использовал SE одного потока (фактор 1.99960), №12/№14 делили на 16 величин вместо 24 снимков (1.224745); при верной SE интервал k = 4 ИСКЛЮЧАЕТ НОЛЬ (t = 3.2184 > 3.1824), при k = 10/16 сужается (t = 4.85/6.93); кластерный бутстреп корректен в главном порядке (0.86289/0.94938/0.97121 против 0.866/0.949/0.968 в пределах 0.4 %); все закрытия модуля сохраняются и усиливаются (all_pass = true)",
+   "headline_ru": "Конвенции SE идентифицированы ПОБИТОВО: №10 использовал SE одного потока (фактор 1.99960), №12/№14 делили на 16 величин вместо 24 снимков (1.224745); при верной SE интервал k = 4 ИСКЛЮЧАЕТ НОЛЬ (t = 27.9 на закреплённых протоколах; ревизия до расширения печатала 3.2184 — сохранена в истории протокола), k = 10/16 сужается (t = 53.7/51.9); кластерный бутстреп корректен в главном порядке (0.86289/0.94938/0.97121 против 0.866/0.949/0.968 в пределах 0.4 %); все закрытия модуля сохраняются и усиливаются (all_pass = true)",
    "date": "2026-12-14",
    "script": "code/22_inferential_reaudit.py",
    "figure": null,
@@ -9021,7 +9021,7 @@ window.__BB_BUNDLE__ = {
    "title_ru": "Универсальность переворота",
    "question_en": "Is the turnover angle the root of a quadratic equation, and is it universal?",
    "question_ru": "Угол переворота - корень квадратного уравнения?",
-   "headline_ru": "Стадия A исполнена: аналитические корни 0.18667 / 0.20482 / 0.23436 / 0.22334 (среднее 0.2123, разброс 0.0477); зарегистрированное предсказание для DNS s* = 0.4012 ждёт свип стадии B; ПОДШИТО: T1 (закреплённая сетка свипа слишком груба) и T2 (class-dependent - амплитуда, а не положение)",
+   "headline_ru": "Стадия A исполнена: аналитические корни 0.18667 / 0.20482 / 0.23436 / 0.22334 (среднее 0.2123, разброс 0.0477); зарегистрированное предсказание для DNS s* = 0.19336 ждёт свип стадии B; ПОДШИТО: T1 (закреплённая сетка свипа слишком груба) и T2 (class-dependent - амплитуда, а не положение)",
    "date": "2026-12-14",
    "script": "code/24_turnover_universality.py",
    "figure": null,
@@ -9325,8 +9325,8 @@ window.__BB_BUNDLE__ = {
   }
  ],
  "claims": {
-  "n_claims": 150,
-  "n_ok": 150,
+  "n_claims": 161,
+  "n_ok": 161,
   "n_drift": 0,
   "n_missing": 0,
   "results": [
@@ -10979,6 +10979,127 @@ window.__BB_BUNDLE__ = {
     "actual": 2.0166053035317562e-13,
     "rel_dev": 0.0,
     "status": "OK"
+   },
+   {
+    "id": "n12_ng0_point",
+    "doc": "README.md",
+    "label": "No.12 pooled N_G(0) point (k=10)",
+    "pointer": "intervals.NG0.point",
+    "expected": 0.0004019037694190516,
+    "tol": 1e-09,
+    "actual": 0.0004019037694190516,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n12_hier_t",
+    "doc": "README.md",
+    "label": "No.12 hierarchical t(9) t-stat",
+    "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
+    "expected": 43.85584873799867,
+    "tol": 1e-06,
+    "actual": 43.85584873799867,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n14_ng0_point",
+    "doc": "README.md",
+    "label": "No.14 pooled N_G(0) point (k=16)",
+    "pointer": "intervals.NG0.point",
+    "expected": 0.000397778592609793,
+    "tol": 1e-09,
+    "actual": 0.000397778592609793,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n14_hier_t",
+    "doc": "README.md",
+    "label": "No.14 hierarchical t(15) t-stat",
+    "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
+    "expected": 42.33851859215459,
+    "tol": 1e-06,
+    "actual": 42.33851859215459,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n18_c_star",
+    "doc": "README.md",
+    "label": "No.18 c* = N_G(0)/N^(1) (forward class)",
+    "pointer": "b_free_ratio.c_star_forward",
+    "expected": 0.5145218877510497,
+    "tol": 1e-09,
+    "actual": 0.5145218877510497,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n18_r_at_b",
+    "doc": "README.md",
+    "label": "No.18 r(b) = b/c*",
+    "pointer": "response_grid.r_at_b",
+    "expected": 0.1212410892638473,
+    "tol": 1e-09,
+    "actual": 0.1212410892638473,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n18_percentile",
+    "doc": "README.md",
+    "label": "No.18 selection percentile of b among uniform controls",
+    "pointer": "selection_percentile.value",
+    "expected": 0.6715,
+    "tol": 0.0001,
+    "actual": 0.6715,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_k4_true_t",
+    "doc": "README.md",
+    "label": "No.22 corrected k=4 t-stat (committed protocols)",
+    "pointer": "stages.0.corrected_t_stat",
+    "expected": 27.94754479701856,
+    "tol": 1e-06,
+    "actual": 27.94754479701856,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n22_k10_true_t",
+    "doc": "README.md",
+    "label": "No.22 corrected k=10 t-stat",
+    "pointer": "stages.1.corrected_t_stat",
+    "expected": 53.712225822389165,
+    "tol": 1e-06,
+    "actual": 53.712225822389165,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n9_re_high",
+    "doc": "README.md",
+    "label": "No.9 ladder Re_lambda at the canonical rung",
+    "pointer": "rungs.0.summary.re_lambda_mean",
+    "expected": 118.45023239068365,
+    "tol": 1e-06,
+    "actual": 118.45023239068365,
+    "rel_dev": 0.0,
+    "status": "OK"
+   },
+   {
+    "id": "n9_re_low",
+    "doc": "README.md",
+    "label": "No.9 ladder Re_lambda at the highest-viscosity rung",
+    "pointer": "rungs.3.summary.re_lambda_mean",
+    "expected": 52.985977434343,
+    "tol": 1e-06,
+    "actual": 52.985977434343,
+    "rel_dev": 0.0,
+    "status": "OK"
    }
   ]
  },
@@ -11076,7 +11197,7 @@ window.__BB_BUNDLE__ = {
   {
    "term": "Nested (two-level) ANOVA",
    "section": "The inferential vocabulary (No. 10)",
-   "text": "the decomposition of a balanced design of `k` forcing streams × `n` snapshots: `SS_total = SS_between + SS_within` exactly, with the variance components `σ²_between = SS_between/(k−1)` and `σ²_within = SS_within/(k(n−1))`. The variance of the pooled mean is `σ²_between/n + σ²_within/(kn)` — the analytic standard error of §1 of No. 10. **`η²` (between-stream share)** — `SS_between/SS_total`: the fraction of the total sum of squares that lives *between* the forcing streams. It is the module's measure of \"how much of this number is a property of the realization rather than of the protocol\": η² = 0.98–1.00 for every coherence-side quantity, 0.056 for ε (No. 10)."
+   "text": "the decomposition of a balanced design of `k` forcing streams × `n` snapshots: `SS_total = SS_between + SS_within` exactly, with the variance components `σ²_between = SS_between/(k−1)` and `σ²_within = SS_within/(k(n−1))`. The variance of the pooled mean is `σ²_between/n + σ²_within/(kn)` — the analytic standard error of §1 of No. 10. **`η²` (between-stream share)** — `SS_between/SS_total`: the fraction of the total sum of squares that lives *between* the forcing streams. It is the module's measure of \"how much of this number is a property of the realization rather than of the protocol\": η² = 0.34 on the coherence base `N_G(0)` (0.87 on `N⁽¹⁾`), 0.15 for ε, 0.97 for `Re_λ` (No. 10)."
   },
   {
    "term": "Two-stage interval",
@@ -11096,12 +11217,12 @@ window.__BB_BUNDLE__ = {
   {
    "term": "r(Δ) = b·N⁽¹⁾/N_G(0)",
    "section": "The inferential vocabulary (No. 10)",
-   "text": "the b-shift ratio: the size of the coherence insertion (the odd channel, `b·N⁽¹⁾`) relative to the dynamical base it has to compete with at the same test filter. It is the axis of No. 11: the channel stays O(1) at every *resolved* width (sharp 2/3/4 dx: 1.93 / 1.87 / 1.10; Gaussian 2/4/6 dx: 0.88 / 0.94 / 0.91) and **decays** as the filter is coarsened (0.334 at 6 dx sharp). At Δ = dx it is a ratio of two structural zeros (the Leonard zero of No. 5) and is reported, never gated."
+   "text": "the b-shift ratio: the size of the coherence insertion (the odd channel, `b·N⁽¹⁾`) relative to the dynamical base it has to compete with at the same test filter. It is the axis of No. 11: the channel stays O(1) at every *resolved* width (sharp 2/3/4 dx: 0.29 / 0.17 / 0.13; Gaussian 2/4/6 dx: 0.10 / 0.08 / 0.06) and **decays** as the filter is coarsened (0.061 at 6 dx sharp). At Δ = dx it is a ratio of two structural zeros (the Leonard zero of No. 5) and is reported, never gated."
   },
   {
    "term": "Viscosity ladder",
    "section": "The inferential vocabulary (No. 10)",
-   "text": "the re-measurement of the whole protocol at a sequence of viscosities ν, trading the Reynolds number for the resolution: `k_η = (ε/ν³)^{1/4}` moves down, so `k_max/k_η` moves up. No. 9 walks ν = 0.0035 → 0.01 and finds the trade-off monotone and steep (Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32)."
+   "text": "the re-measurement of the whole protocol at a sequence of viscosities ν, trading the Reynolds number for the resolution: `k_η = (ε/ν³)^{1/4}` moves down, so `k_max/k_η` moves up. No. 9 walks ν = 0.0035 → 0.01 and finds the trade-off monotone and steep (Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50)."
   },
   {
    "term": "k_max/k_η",
@@ -11151,7 +11272,7 @@ window.__BB_BUNDLE__ = {
   {
    "term": "Axis-tilt channel",
    "section": "The atlas vocabulary (No. 22–No. 26)",
-   "text": "the only way the correction leaves the track: with the axis tilted by ε off the tangent, the cross-track drift is bilinear `∝ sin θ·sin ε`, vanishing at s = 0 and at ε = 0 (law W3). **`s²_mean` / `σ²_within`** — the variance components of the nested ANOVA as used by the corrected grand-mean estimator: the sample variance of the k stream means, and the within-stream snapshot variance (No. 22; the `η²` entry above is their ANOVA share). | № | file | question | headline | |---|---|---|---| | 1 | `01_audit_kappa.py` | where is the hidden moment closure? | corrected master relation; κ_S^G = 1.1418394 | | 2 | `02_b_response_experiment.py` | what does B_θ change? | odd–even selection rules; unified coherence functional | | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b | | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit | | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) | | 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² | | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 | | 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) | | 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like | | 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** | | 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |"
+   "text": "the only way the correction leaves the track: with the axis tilted by ε off the tangent, the cross-track drift is bilinear `∝ sin θ·sin ε`, vanishing at s = 0 and at ε = 0 (law W3). **`s²_mean` / `σ²_within`** — the variance components of the nested ANOVA as used by the corrected grand-mean estimator: the sample variance of the k stream means, and the within-stream snapshot variance (No. 22; the `η²` entry above is their ANOVA share). | № | file | question | headline | |---|---|---|---| | 1 | `01_audit_kappa.py` | where is the hidden moment closure? | corrected master relation; κ_S^G = 1.1418394 | | 2 | `02_b_response_experiment.py` | what does B_θ change? | odd–even selection rules; unified coherence functional | | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b | | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit | | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) | | 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 7.1·10⁻⁸; −2.5…−3.1 % shift of C_dyn² | | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 | | 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base carries η² = 0.34 between streams | | 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50; the band gets *steeper*, not Kolmogorov-like | | 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; on the committed pool **sign and magnitude are both resolved** (t = 14.3) | | 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.061 at 6 dx sharp |"
   }
  ],
  "figures": [

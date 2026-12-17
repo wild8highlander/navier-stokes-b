@@ -260,10 +260,12 @@ Var*(m̄) = (k−1)σ²_b/k² + σ²_w/(kn)      vs   Var(m̄) = σ²_b/n + σ²
 
 i.e. the between-cluster component enters with the factor
 `(k−1)/k² = 3/16` instead of `1/k = 1/4` — a factor 4/3 too small.
-Measured over the six audited quantities: the bootstrap standard error
-is **0.430×** the two-stage one (gate E1b), which is why the module
-recommends the two-stage interval and reports the bootstrap only as a
-diagnostic.
+Measured over the six audited quantities of the original registration:
+the bootstrap standard error was **0.430×** the recorded two-stage one
+(gate E1b as originally registered). D6R below revises this reading: the recorded SE
+was wrongly scaled, and under the correct estimator the bootstrap is
+correct in leading order. The two-stage interval stays the recommended
+one.
 
 ### D6R — revision (Research No. 22, 2026-12-14; the atlas audit)
 
@@ -288,7 +290,7 @@ quantities (16) instead of the number of snapshots (24).
 
 The consequences, all recorded in `p22x` with gates I1–I6 green:
 
-* on the first-design data (m̄ = +1.84066·10⁻⁴) the corrected SE was
+* on the k = 4 pool (m̄ = +1.84066·10⁻⁴) the corrected SE was
   5.71922·10⁻⁵ and the corrected interval [+2.054·10⁻⁶; +3.661·10⁻⁴]
   excluded zero (t = 3.2184 > 3.1824); on the committed protocols the
   re-audit identifies the recorded SE bitwise and the corrected k = 4
@@ -297,7 +299,7 @@ closure is t = 27.9 (p22x stages[0]) — the closure happens under the
 * the cluster bootstrap is **correct** in leading order: its variance
   matches `(k−1)/k² · s²_mean + σ²_within/(kn)` within 2 % at k = 4, 10,
   16, carrying only the standard finite-cluster factor √((k−1)/k) —
-  the "0.430× anti-conservative" reading compared the bootstrap with the
+  the "0.430× anti-conservative" reading compared the bootstrap with a
   wrongly scaled SE;
 * every pinned closure survives and strengthens (the errors were
   conservative); the №15 sampling plan used the correct formula and
@@ -441,8 +443,8 @@ the compression admixture: `N_G(s) = N1·s + E·s² + N3·s³` with
 compression, hence the factor N2/2. Measured on the pinned DNS ensemble
 (p4d, 24 snapshots): N1 = 8.346610·10⁻⁴, E = +5.655567·10⁻⁴;
 even/odd at θ_b = +4.236646·10⁻² (`p23x`; the numbers above are the
-committed-protocol values — the first-design values 4.566·10⁻³/−3.75·10⁻⁵
-belong to the superseded p4d vintage and are kept only in the audit trail).
+committed-protocol values; the superseded p4d vintage printed
+4.566·10⁻³/−3.75·10⁻⁵ and is not used anywhere).
 
 **Falsifier.** even/odd measured at 2b not equal to twice the value at
 b (5 %): kills the linearity law and with it the (1 − cos θ) form.

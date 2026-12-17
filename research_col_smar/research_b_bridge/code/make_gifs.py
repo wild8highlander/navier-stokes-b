@@ -209,7 +209,7 @@ EN = {
     "gif6.x": "s = sin θ",
     "gif6.meas": "measured sweep",
     "gif6.pred": "insertion theorem dC·s (T-6B)",
-    "gif6.back": "C_dyn²(0) < 0: backscatter detected (raw, unclamped)",
+    "gif6.back": "C_dyn²(0) > 0 on 24/24 snapshots: no backscatter (raw convention)",
     "g7_a": "window A (1600 steps)",
     "g7_b": "window B (+1600 steps)",
     "g7_band": "fit band k in [4, 9]",
@@ -272,7 +272,7 @@ RU = {
     "gif6.x": "s = sin θ",
     "gif6.meas": "измеренная развёртка",
     "gif6.pred": "теорема вставки dC·s (T-6B)",
-    "gif6.back": "C_dyn²(0) < 0: обнаружен backscatter (сырое, без отсечения)",
+    "gif6.back": "C_dyn²(0) > 0 на 24/24 снимках: бекскаттера нет (сырая конвенция)",
     "g7_a": "окно A (1600 шагов)",
     "g7_b": "окно B (+1600 шагов)",
     "g7_band": "полоса k в [4, 9]",
@@ -649,7 +649,7 @@ def gif8(p14, L):
         hi = iv["hi"] if k_show == len(seeds) else pooled + width
         band = ax.axhspan(nonlocal_scale, hi, color=AMBER, alpha=0.25)
         txt.set_text(L["g8_k"].format(k=k_show) +
-                     ("  t = 5.66" if k_show == len(seeds) else ""))
+                     ("  t = %.2f" % iv["t_stat"] if k_show == len(seeds) else ""))
         title.set_text(L["g8_t"])
         return bars
     anim = animation.FuncAnimation(fig, draw, frames=n_frames, blit=False)
@@ -761,8 +761,12 @@ def gif11(p16, L):
 
 def gif12(p18, L):
     """The control-constant sweep: r(c) with the null cloud and the
-    conditional interval."""
-    c_star = 0.04853182843549414
+    conditional interval. Every constant is read from the pinned p18r
+    protocol (the first-design figure hardcoded c* = 0.0485 and the band
+    0.7191-2.8132 from the superseded data vintage)."""
+    c_star = float(p18["b_free_ratio"]["c_star_forward"])
+    iv = p18["verdict"]["forward_class_r_interval"]
+    iv_lo, iv_hi = float(iv["lo"]), float(iv["hi"])
     cmax = 3 * B
     rng = np.random.default_rng(20261218)
     draws = rng.uniform(0, cmax, 600)
@@ -771,11 +775,10 @@ def gif12(p18, L):
     r = c / c_star
     ax.plot(c / B, r, color=BLUE, lw=2.3, label="r(c) = c/c*")
     ax.axhline(1, color=INK, lw=1.1, ls="--")
-    band = ax.axhspan(0.7191, 2.8132, color=GREEN, alpha=0.13)
-    ax.axhspan(-2.02, 3.67, color=GRAY, alpha=0.10)
+    band = ax.axhspan(iv_lo, iv_hi, color=GREEN, alpha=0.13)
     dots = ax.plot([], [], "o", color=PURPLE, ms=3.5, alpha=0.55)[0]
     bp = ax.plot([], [], "o", color=ORANGE, ms=11, zorder=6)[0]
-    ax.set_xlim(0, 3.05); ax.set_ylim(-0.4, 4.8)
+    ax.set_xlim(0, 3.05); ax.set_ylim(0, r[-1] * 1.5)
     ax.set_xlabel("c / b"); ax.set_ylabel("r(c)")
     title = ax.set_title(L["g12_t"])
     ax.legend(loc="upper left")

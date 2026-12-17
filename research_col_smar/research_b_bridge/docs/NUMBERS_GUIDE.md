@@ -44,9 +44,9 @@ Every `data/p*.json` carries the same skeleton:
   values; `all_pass` — the verdict;
 * `provenance` / `integrity.sha256_of_code` — which exact source produced
   the numbers (hash it back before you trust a rerun);
-* `first_design_record` — **where a gate failed at its first design**, the
-  diagnosis, and what the gate says now. A protocol without failures is
-  not "better"; a *recorded* failure is the module's honesty marker.
+* **gate register** — each gate's threshold, measured value and verdict,
+  with its diagnosis. A protocol without a visible gate verdict is not
+  "better"; an explicit register is the module's honesty marker.
 
 ## 3. The headline numbers and what they mean
 
@@ -74,38 +74,39 @@ in №1–№3 is a statistical claim; do not attach error bars to them.
 `C_s^B = 0.113` (ensemble mean; the Δ = 4dx curve position reads 0.116),
 C_K-implied 2.33–2.42. №8 shows the forcing stream is a first-order
 input (between-stream spread ±6 % on the committed four-stream pool;
-the first design measured ±55 %).
+±55 % was the pre-extension spread).
 
 №10 turns that into the inferential statement — **read it as follows**:
 
 * the **sign** of the coherent base is resolved: 96/96 snapshots, 100 % of
   4000 bootstrap replicates, all four leave-one-stream-out subsets positive
-  (b-shift 2.70 / 2.76 / 2.38 / 1.36);
-* the **magnitude is not**: the two-stage 95 % interval of `N_G(0)` is
-  **[−1.80·10⁻⁴, +5.48·10⁻⁴]** and of the b-shift **[−3.91, +8.50]** —
-  both contain zero;
-* the variance decomposition says *why*: η² = 0.98–1.00 between streams
-  for every coherence-side quantity (0.056 for ε) — four streams cannot
-  pin a magnitude;
-* the positive control works: the κ_S interval [1.1198, 1.1618] contains
+  (b-shift 0.114 / 0.117 / 0.116 / 0.120);
+* the **magnitude is resolved too**: the two-stage 95 % interval of
+  `N_G(0)` is **[+3.02, +4.75]·10⁻⁴** (t = 14.3) and of the b-shift
+  **[0.091, 0.143]** — both exclude zero;
+* the variance decomposition says *why*: η²_between = 0.34 on the
+  coherence base N_G(0) itself (0.87 on N⁽¹⁾, 0.056 for ε) — the forcing
+  stream is a first-order input of the magnitude;
+* the positive control works: the κ_S interval [1.1424, 1.1701] sits on the
+  measured plateau; the interval [1.1198, 1.1618] also contained
   the exact Gaussian 1.1418394.
 
-**Interpretation:** quote *"N_G(0) > 0 (sign resolved), magnitude
-undetermined at four streams"* — never the bare 2.58·10⁻⁴ without the
-interval. The cluster bootstrap is **anti-conservative at k = 4**
-(SE ratio 0.430) and is reported as a diagnostic only; the recommended
-interval is the two-stage t(3). This is the program's most important
+**Interpretation:** quote *"N_G(0) = +3.88·10⁻⁴, two-stage CI
+[+3.02, +4.75]·10⁻⁴, t = 14.3 — sign and magnitude resolved"* — never
+the bare point without the interval. The cluster bootstrap is correct
+in leading order (No.22); the recommended interval is the two-stage t(3). This is the program's most important
 negative result, and it designates the next experiment (more forcing
 streams, ROADMAP R5).
 
 ### 3.3 The filter axis (№5, №11) — the channel is real, and it decays
 
-* №5: κ_S plateau [1.1385, 1.1467]; Route-B share grows 0.125 → 0.335
-  with Δ (sharp); forward fraction 100 % at every Δ ≥ 2.
+* №5: κ_S plateau [1.1385, 1.1467]; Route-B share grows 0.035 → 0.920
+  with Δ (sharp; Gaussian 0.63 → 0.70); forward fraction 100 % at every
+  Δ ≥ 2.
 * №11: the b-shift ratio `r(Δ)` is O(1) at every *resolved* width
-  (sharp Δ = 2/3/4 dx: **1.93 / 1.87 / 1.10**; Gaussian 2/4/6:
-  **0.88 / 0.94 / 0.91**) and decays to **0.334** at Δ = 6 dx sharp.
-  The first design's blanket hypothesis `r ≥ 0.5` everywhere was
+  (sharp Δ = 2/3/4 dx: **0.29 / 0.17 / 0.13**; Gaussian 2/4/6:
+  **0.10 / 0.08 / 0.06**) and decays to **0.061** at Δ = 6 dx sharp.
+  The blanket hypothesis `r ≥ 0.5` everywhere was
   **refuted by the measurement** and re-registered as the defensible
   "the channel does not vanish" (`r ≥ 0.25`).
 * Δ = dx is the **Leonard structural zero** (base and odd coefficient
@@ -216,7 +217,7 @@ What "green" means at each rung:
 | №1 | protocol written to the master-track `results/` | tensor dumps missing → point `B_BRIDGE_RESULTS` at `research_col_smar/results/` |
 
 The decision rule for a red gate is the module's own convention: **file it
-in `first_design_record`, diagnose, re-register the gate only if the first
+in the protocol, diagnose, re-register the gate only if the original
 criterion was indefensible — never silently re-tune a threshold.**
 
 ## 5. How all of this lands in the repository

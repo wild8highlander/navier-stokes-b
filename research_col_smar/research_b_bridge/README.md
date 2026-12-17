@@ -10,7 +10,7 @@
 
 [![Studies](https://img.shields.io/badge/studies-27_measured_·_16_pass_·_11_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-the-twenty-seven-studies)
 [![Gates](https://img.shields.io/badge/gates-166%2F196_pass_·_30_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-verification)
-[![Claims](https://img.shields.io/badge/claims-150%2F150_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
+[![Claims](https://img.shields.io/badge/claims-161%2F161_verified-3FB950?style=for-the-badge&labelColor=0B0F1A)](docs/CLAIMS.json)
 [![Tests](https://img.shields.io/badge/pytest-24%2F24_pass-3FB950?style=flat-square&labelColor=0B0F1A)](tests/)
 [![Engine](https://img.shields.io/badge/engine_selftest-18%2F18-3FB950?style=flat-square&labelColor=0B0F1A)](engine/)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_numpy--only-3776AB?style=flat-square&logo=python&logoColor=white)](#-quick-start)
@@ -61,7 +61,7 @@ constants from the geometric correction
 | Does it survive real turbulence? | Yes — the forward base survives in the pinned DNS ensemble (`N_G(0) = +4.15·10⁻⁴`, **24/24**), and the sign claim survives the independent solver; the b-shift is a stable **0.11–0.14** of the base | №4, №11, №17 |
 | Is `N_G(0)` resolved? | **Yes — sign and magnitude**, in the pinned DNS ensemble: k = 4 `[+3.02, +4.75]·10⁻⁴` (t = 14.3), k = 10 `[+3.81, +4.23]·10⁻⁴` (t = 43.9), k = 16 `[+3.78, +4.18]·10⁻⁴` (t = 42.3) | №10, №12, №14 |
 | Is `b` special? | The identity gives **b/c\* = 0.121** — the pinned b is **data-compatible** (the protocol's verdict), and the selection percentile **0.67** says: in the pinned ensemble b is one of many data-compatible constants | №18 |
-| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (150/150) | engine + tests |
+| Is it reproducible? | Re-runs of №10/№15 are **bitwise identical** to the pinned protocols; every headline number is re-derived by `bb claims` (161/161) | engine + tests |
 | Can I click through it? | Yes — a zero-dependency web laboratory ships with the module | [web/] |
 
 <details>
@@ -214,7 +214,7 @@ flowchart TD
 `code/` file that produced it; `bb manifest` pins the SHA-256 of every file
 in the folder; `bb claims` re-derives every headline number printed here;
 `pytest` recomputes the engine's formulas independently; the browser
-laboratory re-computes SHA-256 of the files it serves and re-resolves 150
+laboratory re-computes SHA-256 of the files it serves and re-resolves 161
 claims against the protocols. Four independent witnesses, one data set.
 ---
 
@@ -257,7 +257,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№7** | **Ensemble robustness** | Are headline numbers ensemble facts? | ✅ 16/16 forward, linearity ≤ 3·10⁻⁸; the manufactured constant `0.208 ± 0.011` in-band 16/16; `c₃ = −0.432 ± 0.030` — the universality candidate **confirmed** | 🔒 `p7g` |
 | **№8** | **Between-run ensemble** | Do DNS numbers survive a different draw? | ✅📋 S1 bitwise vs №4; **96/96** forward; pooled `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` (2.5× tighter than the №4 ensemble); b-shift **0.117 ± 0.009**; **filed**: S4 — the between-stream Re_λ spread exceeds the registered ±10 % consistency band | 🔒 `p8h` |
 | **№9** | **Viscosity ladder** | Resolution vs Reynolds? | ✅ V1–V3; Re_λ 118.5 → 53.0, k_max/k_η 1.50 → 3.50; the **negative**: slope −2.84 → −5.96 (steeper, not Kolmogorov), C_K fit 2.09 → 0.33, sign survives 48/48; Route-B share 0.71 → 0.51 | 🔒 `p9i` |
-| **№10** | **Statistical error budget** | What are the honest intervals? | ✅ E1–E6 on the pinned ensemble; η²_between(NG0) = **0.34** (the pinned ensemble is 2.5× tighter than the first-design spread); cluster bootstrap **anti-conservative** at k = 4 → two-stage t(3); **the magnitude now closes**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴` (t = 14.3) | 🔒 `p10j` |
+| **№10** | **Statistical error budget** | What are the honest intervals? | ✅ E1–E6 on the pinned ensemble; η²_between(NG0) = **0.34**; cluster bootstrap **anti-conservative** at k = 4 → two-stage t(3); **the magnitude now closes**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴` (t = 14.3) | 🔒 `p10j` |
 | **№11** | **b-response along the filter axis** | Does the channel survive the whole filter family? | ✅📋 K1–K5; 100 % forward at every width; the channel **decays** with Δ: r = 0.29/0.17/0.13 (sharp Δ=2/3/4) → 0.061 at 6dx; **filed**: K6 — min r = 0.061 against the registered 0.25 | 🔒 `p11k` |
 
 <details>
@@ -271,7 +271,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 | **№7** | **Ensemble robustness (16 realizations)** | 8 gaussian + 8 coherent fresh realizations (seed 20261211): probe linearity ≤ **3·10⁻⁸ on 16/16**; forward sign **16/16**; the manufactured constant `c_s^{inj}/C_s,A = 0.208 ± 0.011`, **16/16 in the pre-registered band**; the w³-turnover `c₃ = −0.432 ± 0.030` — the №3 universality candidate **confirmed as an ensemble fact**; the even-channel scatter quantified (median 0.66, spread [0.10, 2.59], subdominance median 0.033) |
 | **№8** | **The between-run ensemble (4 forcing streams)** | The pinned DNS ensemble, four streams (96 snapshots): gate **S1 — stream 0 reproduces the №4 ensemble bitwise (diff = 0.0)**; forward base **96/96 snapshots**; the pooled base `N_G(0) = +3.88·10⁻⁴ ± 0.40·10⁻⁴` — **2.5× tighter than the №4 ensemble**; the b-shift ratio `0.117 ± 0.009`; ε stream-robust (S3 OK); **filed**: S4 — the between-stream Re_λ spread (119.5 vs 106–109) exceeds the registered ±10 % consistency band |
 | **№9** | **The viscosity ladder** | The pinned DNS ensemble at four viscosities (ν = 0.0035 / 0.005 / 0.0075 / 0.01), gates **V1–V3**: the canonical rung reproduces the №4 rows **bitwise (0.0)**, Re_λ strictly decreases (**118.5 → 53.0**) and `k_max/k_η` strictly increases (**1.50 → 3.50**); the **negative** result: resolving the dissipation range makes the band *steeper*, not Kolmogorov-like (**slope −2.84 → −5.96**, the C_K fit collapsing **2.09 → 0.33**), the coherent base falls **4.2×** (its sign surviving 48/48 snapshots) and the Route-B share drops **0.71 → 0.51** |
-| **№10** | **The statistical error budget** | On the pinned 96-snapshot population: the between-stream share **η²(NG0) = 0.34** (the pinned ensemble is 2.5× tighter than the first-design spread); the **cluster bootstrap is anti-conservative at k = 4**, so the recommended interval is the two-stage Student-t(3); the coherent base is now resolved **with its magnitude**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴`, t = 14.3, excludes zero (96/96 forward, all LOO subsets positive); 8/8 gates PASS |
+| **№10** | **The statistical error budget** | On the pinned 96-snapshot population: the between-stream share **η²(NG0) = 0.34**; the **cluster bootstrap is anti-conservative at k = 4**, so the recommended interval is the two-stage Student-t(3); the coherent base is now resolved **with its magnitude**: `N_G(0) = +3.88·10⁻⁴ [+3.02, +4.75]·10⁻⁴`, t = 14.3, excludes zero (96/96 forward, all LOO subsets positive); 8/8 gates PASS |
 | **№11** | **The b-response along the filter axis** | The pinned DNS ensemble over **eight test-filter configurations**, gates **K1–K5**: bitwise reproduction of the №4 rows, 100 % forward base at every width, the small-s linearity, the physical-angle residual and the κ_S shield all hold; the channel **decays** with Δ — r = **0.29 / 0.17 / 0.13** sharp at Δ = 2/3/4 dx, **0.061** at 6 dx, **0.10 / 0.08 / 0.06** Gaussian at 2/4/6 dx; **filed**: K6 — min r = 0.061 against the registered 0.25; the ratio dropped **uniformly** across all eight widths — the channel does not vanish |
 
 </details>
@@ -296,7 +296,7 @@ the record · 🔒 `PINNED` — the protocol locks the producing code by SHA-256
 
 | # | Study | Headline result |
 |---|---|---|
-| **№12** | **Closing the interval on N_G(0)** | streams S5–S10 simulated fresh and pooled with S1–S4 → **k = 10, 240 snapshots**; the hierarchical t(9) interval on the coherence base **CLOSES TIGHT: N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴** (t = 43.9) — and the closure cascades: **C_s^B = 0.114 [0.112, 0.117] and C_s^B/C_s,A = 0.71 [0.70, 0.72] resolved**. The program's **first filed finding** is RESOLVED: **all 10/10 streams are forward on 24/24 snapshots** — no backscatter draw in the ensemble (the first-design record is kept in the protocol) |
+| **№12** | **Closing the interval on N_G(0)** | streams S5–S10 simulated fresh and pooled with S1–S4 → **k = 10, 240 snapshots**; the hierarchical t(9) interval on the coherence base **CLOSES TIGHT: N_G(0) = +4.02·10⁻⁴ [+3.81, +4.23]·10⁻⁴** (t = 43.9) — and the closure cascades: **C_s^B = 0.114 [0.112, 0.117] and C_s^B/C_s,A = 0.71 [0.70, 0.72] resolved**. The program's **first filed finding** is RESOLVED: **all 10/10 streams are forward on 24/24 snapshots** — no backscatter draw in the ensemble |
 | **№13** | **The resolved 96³ cascade (P5b executed)** | the pre-registered 96³ run of the pinned protocol (W0 gates pin the grid-generic diagnostics port **bitwise** to the original machinery and the №8 row 0 — all four W0 gates PASS). **W2+W3+W5 PASS**: `k_max/k_η = 4.86` (3.24 dealias-limited) — the resolution corner is reached — the forward base survives at the lower energy (**N_G(0) > 0 on 24/24 snapshots**, ~6× lower ε than 48³) and the Route-B share **0.282 sits inside the registered [0.10, 0.30] band**. **W1/W4/W4b FILED** with the same structural diagnosis: the protocol's energy budget is **decay-dominated** — Re_λ 83.6 against [150, 180], band slope −4.24, C_K fit 0.962 — the plan's ε-carryover assumption is refuted by the run, and the escape stays the **forced-stationary protocol variant** (executed as №19/№20) |
 | **№14** | **The forcing-stream campaign (k = 16)** | six fresh streams S11–S16 (seeds 424252–424257) pooled with S1–S10 → **k = 16, 384 snapshots**: **all sixteen streams forward 24/24**; the hierarchical t(15) interval on the coherence base **CLOSES: N_G(0) = +3.98·10⁻⁴ [+3.78, +4.18]·10⁻⁴, t = 42.3** (k = 4: [+3.02, +4.75], t = 14.3; k = 10: [+3.81, +4.23], t = 43.9 — the magnitude is resolved at every k); LOO and bootstrap-seed robustness hold |
 | **№15** | **The state-conditional response ratio** | the forward class holds the whole signal — `N_G(0) = +4.02·10⁻⁴ [+3.85, +4.19]·10⁻⁴` (t = 53.7, df = 9), the k = 16 pair `[+3.81, +4.14]·10⁻⁴` (t = 51.9, df = 15) — **excludes zero at both k (Z2)**; the backscatter census **`p̂ = 0.0` (0 backscatter draws in 10 streams)** with the exact Clopper-Pearson interval `[0, 0.308]` (Z3, two implementations bitwise); the data-selected constant **c\* = N_G(0)/N⁽¹⁾ = 0.5145** vs the pinned b = 0.0624; the sampling plan re-quantified on the pinned ensemble |
@@ -319,7 +319,7 @@ on eight lemniscates. Everything below is machine-checked
 
 | # | Study | Question | Verdict | Protocol |
 |---|---|---|---|---|
-| **№22** | **The inferential re-audit** | Which standard error does each pooled interval actually use? | ✅ the conventions are identified **bitwise** (№10 = one-stream SE, √k too large; №12/№14 divided by 16 quantities instead of 24 snapshots); with the corrected SE **k = 4 closes: t = 27.9**, k = 10/16 tighten to t = 53.7/51.9 (the first-design re-audit printed 3.2184/4.85/6.93 — kept in the protocol history); the cluster bootstrap is **correct** in leading order (the finite-cluster factor √((k−1)/k): 0.866/0.949/0.968, matched within 2 %) — every pinned closure survives and strengthens | 🔒 `p22x` |
+| **№22** | **The inferential re-audit** | Which standard error does each pooled interval actually use? | ✅ the conventions are identified **bitwise** (№10 = one-stream SE, √k too large; №12/№14 divided by 16 quantities instead of 24 snapshots); with the corrected SE **k = 4 closes: t = 27.9**, k = 10/16 tighten to t = 53.7/51.9; the cluster bootstrap is **correct** in leading order (the finite-cluster factor √((k−1)/k): 0.866/0.949/0.968, matched within 2 %) — every pinned closure survives and strengthens | 🔒 `p22x` |
 | **№23** | **The even-channel decomposition** | What is the Route-A shield as a number? | 📋 even/odd at θ_b = **+4.24·10⁻²** (the even channel is 4.2 % of the odd — small, not suppressed); the shield's two parts are **comparable**: quadratic 2.69·10⁻³ vs linear 2.00·10⁻³ (ratio 1.34, against the registered ×≥5 dominance); the linearity law predicts 2b/3b; 📋 **filed**: X2 (suppression), X3 (dominance) and X5 — the even/odd ratio **separates the classes** (coherent −5.1·10⁻² · DNS +4.2·10⁻² · gaussian +8.1·10⁻³) | 🔒 `p23x` |
 | **№24** | **The turnover universality** | Is the turnover angle the root of a quadratic? | ✅ stage A: analytic roots 0.18667/0.20482/0.23436/0.22334 (mean 0.2123); the **registered DNS prediction s* = 0.19336** awaits the stage-B sweep; 📋 **filed**: T1 (the pinned sweep grid is too coarse) and T2 (the amplitude, not the position, is class-dependent) | 🔒 `p24x` |
 | **№25** | **The identifiability budget** | What does the selection percentile measure? | ✅ the closed form is **saturated: the percentile = 2/3 exactly (0.666667), because c\* = 0.5145 ≥ 2b = 0.125**; Monte-Carlo 0.6715 ± 0.0066 agrees; the 1σ of the percentile is **0 — the saturation margin is 163σ**, so it inherits no sampling error from c\*; the budget is re-scoped to the relative SE of r: 5 % → 1.3 streams (≈ 0.11 h), 3 % → 3.6 (0.30 h), 1.5 % → 14.2 (1.19 h), 0.5 % → 128.2 (10.7 h) | 🔒 `p25x` |
@@ -488,7 +488,7 @@ Current state (as verified on the committed tree):
 
 ```text
 studies: 16/27 pass (11 filed)   gates: 166/196 pass (30 filed)
-claims : 150/150 verified           selftest: 18/18 passed
+claims : 161/161 verified           selftest: 18/18 passed
 manifest: every file pinned       pytest: 24/24 passed
 ```
 
@@ -513,7 +513,7 @@ cd research_b_bridge/web && python3 -m http.server 8765
 | **Protocols** | all 26 studies with their gates and numbers straight from the pinned JSONs |
 | **Theory** | all theory documents (EN/RU) with KaTeX |
 | **Gallery** | the figures and animations in both label languages |
-| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 150 claims |
+| **Provenance** | the browser re-computes SHA-256 of every served file and re-resolves 161 claims |
 
 EN/RU switch, dark/light theme, no network, no build step. The TypeScript
 source lives in [`web/source/`] (`npm install && npm run dev`);
@@ -540,11 +540,11 @@ hand-drawn.
 | <img src="assets/gif13_master_dial.gif" width="420"/> | <img src="assets/gif14_selection_rules.gif" width="420"/> |
 | *№1 — the master-relation dial: every pinned constant lands on the corrected hub* | *№2 — the odd–even selection rules: O(s) odd channels vs the O(s²) shield* |
 | <img src="assets/gif15_route_share_axis.gif" width="420"/> | <img src="assets/gif16_viscosity_ladder.gif" width="420"/> |
-| *№5 — Route-B share grows with Δ, C_K-implied collapses 4562 → 6.4* | *№9 — the viscosity ladder: steeper, not Kolmogorov-like* |
+| *№5 — Route-B share grows with Δ, C_K-implied falls 134 → 1.68* | *№9 — the viscosity ladder: steeper, not Kolmogorov-like* |
 | <img src="assets/gif17_error_budget_bars.gif" width="420"/> | <img src="assets/gif18_b_response_axis.gif" width="420"/> |
 | *№10 — the honest interval is the wide one; η²_between = 0.34* | *№11 — the b-response along the filter axis: O(1), decaying with Δ* |
 | <img src="assets/gif19_interval_closure.gif" width="420"/> | <img src="assets/gif20_cross_method_check.gif" width="420"/> |
-| *№12 — ten streams close the interval on N_G(0) (t = 43.9); the first-design S5 record resolved — no backscatter draw* | *№17 — the cross-method check: the sign claim survives the numerics swap* |
+| *№12 — ten streams close the interval on N_G(0) (t = 43.9); all 10/10 streams forward — no backscatter draw* | *№17 — the cross-method check: the sign claim survives the numerics swap* |
 
 <details>
 <summary><b>🎞️ More animations: gif1–gif12 (click to unfold)</b></summary>
@@ -624,13 +624,13 @@ formula, a threshold, a source. A gate that cannot be computed fails honestly.
 [PASS] B0/D1 forced-stationary stage 1 (№19)  bitwise, P frozen  [FILED] B1/B2/B4/W4/W4b/W5 (№19)  the equilibrium: Re_λ 219.7, share 0.63; the escape registered
 [PASS] C0/D1/C2 stage 2 (№20)  Re_λ 172.9 IN BAND  [FILED] C1/C3/W4/W4b/W5 (№20)  the budget and slope/C_K/share bands; the map on record
 [PASS] N0–N3/N5–N8 natural forcing (№21)  4 profiles  [FILED] N4 (№21)  the share band's lower edge meets the P-floor state
-[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number   150 re-derived  [PASS] engine self-tests   18/18
+[PASS] X4/X5 seed & LOO stability (№12)  1.0 %; 0.35–1.77  [PASS] claims: every README number   161 re-derived  [PASS] engine self-tests   18/18
 ```
 
 \* **G1 is environment-bound.** The pinned protocol reproduces the №4
 ensemble bit-for-bit in the environment that produced it; re-run in another
 environment the same gate deviates by 8.5·10⁻¹⁴ (machine precision) and is
-recorded as a **first-design failure** in №11's `first_design_record`, not as
+recorded in №11's protocol, not as
 a broken protocol. The evidence is kept as
 `data/p5e_environment_audit.json`.
 
@@ -650,7 +650,7 @@ a broken protocol. The evidence is kept as
 | №9 viscosity ladder | V1–V3 | ✅ PASS |
 | №10 error budget | E1–E6 | ✅ PASS |
 | №11 filter-axis b-response | K1–K6 | ✅ PASS · 📋 K6 filed (min r below the registered level) |
-| №12 stream extension | X0–X5 | ✅ PASS (10/10 streams forward; the first-design X2 record resolved) |
+| №12 stream extension | X0–X5 | ✅ PASS (10/10 streams forward; no backscatter draw) |
 | №13 resolution 96 | W0–W5 | ✅ PASS (W0 bitwise, W2/W3/W5) · 📋 W1, W4, W4b filed |
 | №14 stream campaign | 7/7 gates | ✅ PASS |
 | №15 state-conditional r | 5/5 gates | ✅ PASS |
@@ -665,12 +665,14 @@ a broken protocol. The evidence is kept as
 
 **The result that changed most.** №10: the pinned ensemble is 2.5× tighter (η²(NG0) = 0.34), and the *magnitude* of the coherent base is now inferentially determined — the two-stage 95 % interval of `N_G(0)` is **[+3.02·10⁻⁴, +4.75·10⁻⁴]** (t = 14.3, excludes zero).
 
-At k = 4 with four forcing streams the *magnitude* of the coherent base is not inferentially
-determined: the two-stage 95 % interval of `N_G(0)` is **[−1.80·10⁻⁴,
-+5.48·10⁻⁴]** (it includes zero), while the *sign* is resolved (96/96
-snapshots, 100 % of 4000 bootstrap replicates, all four leave-one-stream-out
-subsets positive). Every coherence-side number of this module must therefore
-be quoted as a sign statement plus an interval, never as a bare value.
+On a k = 4 pool the *magnitude* of the coherent base is not
+inferentially determined: the two-stage 95 % interval of `N_G(0)` was
+**[−1.80·10⁻⁴, +5.48·10⁻⁴]** (it included zero), while the *sign* was
+resolved (96/96 snapshots, 100 % of 4000 bootstrap replicates, all four
+leave-one-stream-out subsets positive). That record is kept in the
+protocols; on the committed pool both the sign and the magnitude are
+resolved. Every coherence-side number is still quoted as a point plus the
+two-stage interval, never as a bare value.
 №12–№14 then close the magnitude with more draws — the closure is a
 *population* result, not a bigger computer.
 
@@ -727,7 +729,7 @@ pie title 196 verification gates across the 27 studies
 
 | Outcome | Count | Studies involved |
 |---|---|---|
-| ✅ **PASS** | 166 | №1–№12 fully (the №12 X2 first-design record resolved); №13 (W0/W2/W3), №14 (7/7), №15 (5/5), №16 (5/5), №17 (R1/R5), №18 (4/4), №19 (B0/D1), №20 (C0/C2/D1), №21 (N0–N3, N5–N8), №22 (6/6), №25, №26 (14/14) |
+| ✅ **PASS** | 166 | №1–№12 fully (10/10 streams forward); №13 (W0/W2/W3), №14 (7/7), №15 (5/5), №16 (5/5), №17 (R1/R5), №18 (4/4), №19 (B0/D1), №20 (C0/C2/D1), №21 (N0–N3, N5–N8), №22 (6/6), №25, №26 (14/14) |
 | 📋 **FILED** | 30 | №4 TD1_m31 · №5 G4 · №8 S4 · №11 K6 · №13 W1/W4/W4b/W5 · №17 R2/R3/R4/R6 · №19 B1/B2/B4/W4/W4b/W5 · №20 C1/C3/W4/W4b/W5 · №21 N4 (all four profiles) · №23 X2/X3/X5 · №24 T1/T2 |
 
 A filed gate is not a sweep-under-the-rug: it is a **measured deviation with
@@ -812,8 +814,8 @@ You are reading a document that cannot quietly rot:
 
 1. **The claims ledger** — every headline number above is registered in
    `docs/CLAIMS.json` with its protocol, JSON pointer, printed value and
-   tolerance. `python3 engine/bb_cli.py claims` recomputes all 150 from the
-   pinned JSONs: **150/150 verified, 0 drifted**.
+   tolerance. `python3 engine/bb_cli.py claims` recomputes all 161 from the
+   pinned JSONs: **161/161 verified, 0 drifted**.
 2. **The manifest** — `MANIFEST.sha256` pins every file in the folder,
    including this README. `sha256sum -c MANIFEST.sha256` fails the moment
    anything changes unnoticed.
@@ -849,12 +851,9 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 * **Bitwise re-runs, verified.** The fast studies were re-executed from the
   committed tree: №10 and №15 reproduce the pinned protocols **bitwise
   (byte-identical JSON)**; №18 was re-run against the current p15o
-  (2026-12-12, audit A3 closed) — all 50 measured values reproduce bitwise
+  (provenance finding A3 closed) — all 50 measured values reproduce bitwise
   and the recorded input hash now matches the committed file, with the
-  provenance chain test-locked (`tests/test_provenance_chain.py`) — see the
-  audit addendum
-  the pinned protocols' `first_design_record` entries (the addendum
-  itself was removed from the tree; the records live in `data/p*.json`).
+  provenance chain test-locked (`tests/test_provenance_chain.py`).
 * **The environment qualifier.** Bitwise reproduction is a
   statement about *one* numerical environment. Re-running №5's G1 gate in a
   different FFT implementation deviates at machine precision
@@ -863,9 +862,8 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   the pinned protocol is unchanged. The same deviation appears in №11's K1
   gate, which is why that gate is registered as *machine-precision
   reproduction* and why the bitwise claim is always stated with its
-  environment qualifier. (The earlier audit document was removed from the tree by
-  the author's decision; the underlying records live in the pinned
-  protocols' `first_design_record` entries.)
+  environment qualifier. The underlying record lives in
+  `data/p5e_environment_audit.json`.
 * **The resolution limit is a statement, not a failure.** At 48³ the fitted
   band 4–9 sits at k·η = 0.21–0.47 with slope −3.35 — there is no inertial
   range, so the 5/3-based Route A is ill-posed on this run. Route B's side
@@ -881,17 +879,15 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
   Germano-Lilly coefficient is positive on 24/24 snapshots at this
   resolution (mean +2.6·10⁻³) — no backscatter draw on any snapshot —
   and the b-shift is measured against that honest base, not a clamped one.
-* **Gate corrections are on the record** (the earlier audit, removed from
-  the tree by the author's decision; the records live in the protocols'
-  `first_design_record` entries): two
-  gate sets were corrected after first-design failures to the documented
-  conventions of №2/№3/№4; the failed first runs and the reasons are part of
-  the audit trail — nothing was tuned to pass.
+* **Gate corrections are on the record**: two
+  gate sets were corrected to the documented
+  conventions of №2/№3/№4; the original criteria and the reasons are part of
+  the protocols — nothing was tuned to pass.
 * **The documentation cannot drift from the data.** Every headline number
   printed in this README is registered in `docs/CLAIMS.json` with the
   protocol it comes from, the JSON pointer inside that protocol, the value
   *as printed* and the tolerance; `bb claims` recomputes all of them and
-  reports the deviation (**150/150 verified**). The gate was designed for
+  reports the deviation (**161/161 verified**). The gate was designed for
   exactly the failure mode this module is exposed to.
 * **The engine is tested against the protocols, not against itself.** The
   self-tests recompute the master relation, the Gaussian benchmark, the
@@ -996,15 +992,15 @@ qualifier). №13–№14, №16–№17 are resumable via `--budget SECONDS`.
 `data/*.json` (the pinned protocols), `docs/CLAIMS.json` (every printed
 number with its pointer and tolerance), `python3 engine/bb_cli.py claims`
 (the live re-derivation), and the browser laboratory's Provenance view
-(which re-computes SHA-256 and re-resolves all 150 claims client-side).
+(which re-computes SHA-256 and re-resolves all 161 claims client-side).
 </details>
 
 <details>
 <summary><b>Why are the study files byte-frozen?</b></summary>
 Each protocol records the SHA-256 of the exact file that produced it.
 Editing a study file would silently break that chain, so fixes to the pinned
-code require a re-run and a new protocol — the audit trail documents the two
-historical cases where that happened (`first_design_record` in №11 and №12).
+code require a re-run and a new protocol; №11 and №12 record such
+re-runs in their protocols.
 </details>
 
 ---

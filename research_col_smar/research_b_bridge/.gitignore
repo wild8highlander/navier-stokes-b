@@ -1,6 +1,0 @@
-# the module's local runtime artifacts (not part of the pinned tree;
-# MANIFEST.sha256 excludes the same set - see engine/bb_manifest.py)
-cache/
-__pycache__/
-*.pyc
-.pytest_cache/

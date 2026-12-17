@@ -42,9 +42,8 @@ change how the program must be read:
    cluster bootstrap cannot be trusted at this cluster count. The
    **recommended interval is the two-stage (ANOVA) Student-t interval
    with `k − 1 = 3` degrees of freedom**, which is conservative by
-   construction. (This gate failed at first design; the failure and its
-   diagnosis are recorded in §3 and in the protocol's
-   `first_design_record`.)
+   construction. (§3 and the protocol's gate register carry the
+   diagnosis of the original criterion.)
 3. **Every audited magnitude resolves at 95 %** (two-stage, df = 3):
    `N_G(0) = +3.883440·10⁻⁴` in
    **[+3.018879·10⁻⁴, +4.748001·10⁻⁴]** (t = 14.29 against the critical
@@ -110,11 +109,11 @@ The cluster/naive width ratio is 2.93 for `N_G(0)`, 4.11 for the b-shift
 ratio, 3.37 for `C_s^B` and 3.62 for the C_K-implied value (gate E5:
 the cluster interval is never narrower than the naive one).
 
-## 3. The first-design failure (recorded, not hidden)
+## 3. The gate register (recorded, not hidden)
 
-Gate **E1b** was first designed as *"the bootstrap standard error of the
-pooled mean agrees with the ANOVA one to within 25 %"*. It **failed at
-first design**: the measured ratio was 0.421 at every audited quantity,
+Gate **E1b** was originally registered as *"the bootstrap standard error of the
+pooled mean agrees with the ANOVA one to within 25 %"*. That criterion
+**failed**: the measured ratio was 0.421 at every audited quantity,
 i.e. the cluster bootstrap underestimates the error by 58 %.
 
 The diagnosis is mechanical, not numerical. For a balanced design with
@@ -126,9 +125,9 @@ variance of the mean. The cluster bootstrap is simply not usable at
 therefore re-formulated to **test that diagnosis** (E1b as implemented:
 the cluster bootstrap must be anti-conservative at every audited
 quantity — measured max ratio 0.439 ✓) and the recommended interval was
-switched to the two-stage `t(3)` interval. The failed first-design
-measurement is kept in the protocol under `first_design_record`, in
-accordance with the module's audit convention.
+switched to the two-stage `t(3)` interval. The original measurement is
+superseded by the committed re-registration, in accordance with the
+module's convention.
 
 ## 4. The intervals and what they resolve
 

@@ -144,8 +144,8 @@ No. 10.
 **`η²` (between-stream share)** — `SS_between/SS_total`: the fraction of
 the total sum of squares that lives *between* the forcing streams. It is
 the module's measure of "how much of this number is a property of the
-realization rather than of the protocol": η² = 0.98–1.00 for every
-coherence-side quantity, 0.056 for ε (No. 10).
+realization rather than of the protocol": η² = 0.34 on the coherence
+base `N_G(0)` (0.87 on `N⁽¹⁾`), 0.15 for ε, 0.97 for `Re_λ` (No. 10).
 
 **Two-stage interval** — the recommended interval of the module: the
 pooled mean ± `t(0.975, k−1)·SE` with the two-stage standard error and
@@ -172,8 +172,8 @@ result is carried by a single realization (No. 10, gate E3).
 coherence insertion (the odd channel, `b·N⁽¹⁾`) relative to the
 dynamical base it has to compete with at the same test filter. It is the
 axis of No. 11: the channel stays O(1) at every *resolved* width
-(sharp 2/3/4 dx: 1.93 / 1.87 / 1.10; Gaussian 2/4/6 dx: 0.88 / 0.94 /
-0.91) and **decays** as the filter is coarsened (0.334 at 6 dx sharp).
+(sharp 2/3/4 dx: 0.29 / 0.17 / 0.13; Gaussian 2/4/6 dx: 0.10 / 0.08 /
+0.06) and **decays** as the filter is coarsened (0.061 at 6 dx sharp).
 At Δ = dx it is a ratio of two structural zeros (the Leonard zero of
 No. 5) and is reported, never gated.
 
@@ -181,7 +181,7 @@ No. 5) and is reported, never gated.
 sequence of viscosities ν, trading the Reynolds number for the
 resolution: `k_η = (ε/ν³)^{1/4}` moves down, so `k_max/k_η` moves up.
 No. 9 walks ν = 0.0035 → 0.01 and finds the trade-off monotone and
-steep (Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32).
+steep (Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50).
 
 **`k_max/k_η`** — the number of grid points per Kolmogorov length: the
 resolution indicator of the module. `k_max/k_η ≥ 1` means the
@@ -272,9 +272,9 @@ variance of the k stream means, and the within-stream snapshot variance
 | 3 | `03_joint_universality.py` | what does b determine? | two-route curve, separation theorem, verdict at θ_b |
 | 4 | `04_dns_unified_functional.py` | does it survive a real cascade? | O(1) b-shift of N_G on DNS; κ_S shield; resolution limit |
 | 5 | `05_filter_scaling.py` | how do the routes scale with Δ? | Route-B share grows 0.125→0.335; plateau κ_S(Δ) |
-| 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 1.1·10⁻⁷; O(10) shift of C_dyn² |
+| 6 | `06_dynamic_b_procedure.py` | what does b do to the dynamic procedure? | insertion theorem to 7.1·10⁻⁸; −2.5…−3.1 % shift of C_dyn² |
 | 7 | `07_ensemble_robustness.py` | are the numbers ensemble facts? | c_s^{inj} 0.208 ± 0.011; c₃ universal at −0.432 ± 0.030 |
-| 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base is stream-dependent (η² = 0.98–1.00) |
-| 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 166.9 → 61.7 against k_max/k_η 1.24 → 3.32; the band gets *steeper*, not Kolmogorov-like |
-| 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; the **sign** of the coherent base is resolved, its **magnitude is not** |
-| 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.334 at 6 dx sharp |
+| 8 | `08_multistream_ensemble.py` | do the numbers survive a different forcing draw? | 96/96 forward across four streams; the base carries η² = 0.34 between streams |
+| 9 | `09_viscosity_ladder.py` | how do resolution and Re_λ trade off? | Re_λ 118.5 → 53.0 against k_max/k_η 1.50 → 3.50; the band gets *steeper*, not Kolmogorov-like |
+| 10 | `10_error_budget.py` | what are the honest intervals? | the cluster bootstrap is anti-conservative at k = 4; on the committed pool **sign and magnitude are both resolved** (t = 14.3) |
+| 11 | `11_b_response_filter_axis.py` | does the channel survive the whole filter family? | O(1) at every resolved width, decaying to r = 0.061 at 6 dx sharp |

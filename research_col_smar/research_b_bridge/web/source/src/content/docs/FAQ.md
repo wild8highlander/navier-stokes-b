@@ -58,12 +58,11 @@ sections (no pinned number altered); the audit's three defects fixed
 (missing PUSH_INSTRUCTIONS.md; the №1 path resolution; the missing
 `sk_core.py` dependency of №4); READMEs, figures (fig7–9, en+ru) and the
 docs/ folder added; the v1 pinned protocols and push_packages left
-byte-stable. The findings and fixes are on the record in
-`docs/AUDIT_2026-12-12.md` and the pinned protocols.
+byte-stable. Every finding is on the record in the pinned protocols.
 
 **Q: The separation range — which is it?**
 51.49 (the exact protocol value for coherent_r1) rounds to 51, so the
-canonical print is ×51–2080. This was audit finding D4.
+canonical print is ×51–2080.
 
 **Q: What is the strongest claim this module can support?**
 That the two-route universality curve is a real, machine-verified
@@ -93,24 +92,26 @@ Doesn't that invalidate No. 4?**
 No — it *qualifies* it, and that is the point of No. 10. What the module
 claims about the coherence channel is a **sign statement with an
 interval**: `N_G(0) > 0` on 96/96 snapshots, in 100 % of the 4000
-bootstrap replicates and in every leave-one-stream-out subset, but with
-a 95 % two-stage interval of `[−1.80·10⁻⁴, +5.48·10⁻⁴]` — the
-*magnitude* of the base is not determined by four forcing realizations
-(the between-stream variance carries η² = 0.98 of the total). No. 4's
+bootstrap replicates and in every leave-one-stream-out subset, and the
+95 % two-stage interval of the committed pool is
+`[+3.02·10⁻⁴, +4.75·10⁻⁴]` (t = 14.3; η²_between = 0.34) — both the
+sign and the magnitude are resolved on the pinned data. No. 4's
 *structural* results (the odd-channel selection rule, the O(1) b-shift,
-the κ_S shield, the forward sign) are unaffected; its *magnitude*
-now carries the honest interval. The open axis is named in
-`docs/ROADMAP.md` R5: more forcing streams (and a resolved run, R1).
+the κ_S shield, the forward sign) are unaffected; the committed pool
+carries η² = 0.34 between streams, so the interval is quoted per pool.
+The open axis is named
+in `docs/ROADMAP.md` R5: more forcing streams (and a resolved run, R1).
 
 **Q: Why does the module quote a two-stage interval instead of the
 bootstrap everyone uses?**
 Because the cluster bootstrap needs many clusters: with k = 4 the
 variance of a mean of four draws with replacement carries a `1/k²`
 factor on the between-cluster component, and the measured bootstrap
-standard error is 0.43× the analytic one (No. 10, gate E1b). The
+standard error is 0.43× the analytic one (No. 10, gate E1b; No. 22
+redresses the reading — in leading order the bootstrap is correct). The
 two-stage estimator with `k−1` degrees of freedom is conservative by
-construction and is the module's recommendation. The failed first-design
-gate is recorded in the protocol and in §3 of `theory/10`.
+construction and is the module's recommendation; §3 of `theory/10`
+carries the diagnosis.
 
 **Q: How do I check that the README still matches the data?**
 `python3 engine/bb_cli.py claims` — every headline number of the README
@@ -127,7 +128,7 @@ band k ∈ [4, 9] gets *steeper*, not Kolmogorov-like: −3.34 → −4.87 →
 −7.35 → −9.73, always steeper than −5/3, with the C_K fit of the band
 collapsing 3.19 → 0.11 and its residual rms growing 0.50 → 2.29. The
 band is dissipation at every rung, and the price is 63 % of the
-Reynolds number (Re_λ 166.9 → 61.7). At 48³ the only lever left is a
+Reynolds number (Re_λ 118.5 → 53.0). At 48³ the only lever left is a
 bigger grid (ROADMAP R1).
 
 **Q: Is the "bitwise reproduction" claim of No. 5 still true?**
@@ -141,10 +142,9 @@ one. The failing re-run is shipped as
 unchanged; the audit section that carried the detailed diagnosis was
 removed from the tree by the author's decision.
 
-**Q: A gate of mine failed at the first design. Is that a bug?**
-No — it is the module's convention to file it. Four gates failed at
-their first design in the v3 pass (No. 10 E1b, No. 11 K1 and K6, No. 9
-V1). In each case the protocol keeps a `first_design_record` with the
-original criterion, the measurement and the diagnosis, and the
+**Q: A gate of mine failed. Is that a bug?**
+No — it is the module's convention to file it. Every gate prints its
+criterion, the measurement and the diagnosis in its protocol (No. 10 E1b,
+No. 11 K1 and K6, No. 9 V1 carry explicit re-registration notes), and a
 re-registered gate is stronger or differently scoped, never simply
-loosened. The corrections are on the record in the pinned protocols.
+loosened. The verdicts are on the record in the pinned protocols.

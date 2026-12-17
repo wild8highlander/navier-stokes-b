@@ -1351,7 +1351,106 @@
    "pointer": "gate_summary.fourier_worst",
    "expected": 2.0166053035317562e-13,
    "tol": 1e-06
+  },
+  {
+   "id": "n12_ng0_point",
+   "doc": "README.md",
+   "label": "No.12 pooled N_G(0) point (k=10)",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.point",
+   "expected": 0.0004019037694190516,
+   "tol": 1e-09
+  },
+  {
+   "id": "n12_hier_t",
+   "doc": "README.md",
+   "label": "No.12 hierarchical t(9) t-stat",
+   "protocol": "p12l_stream_extension",
+   "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
+   "expected": 43.85584873799867,
+   "tol": 1e-06
+  },
+  {
+   "id": "n14_ng0_point",
+   "doc": "README.md",
+   "label": "No.14 pooled N_G(0) point (k=16)",
+   "protocol": "p14n_stream_campaign",
+   "pointer": "intervals.NG0.point",
+   "expected": 0.000397778592609793,
+   "tol": 1e-09
+  },
+  {
+   "id": "n14_hier_t",
+   "doc": "README.md",
+   "label": "No.14 hierarchical t(15) t-stat",
+   "protocol": "p14n_stream_campaign",
+   "pointer": "intervals.NG0.two_stage_hierarchical.t_stat",
+   "expected": 42.33851859215459,
+   "tol": 1e-06
+  },
+  {
+   "id": "n18_c_star",
+   "doc": "README.md",
+   "label": "No.18 c* = N_G(0)/N^(1) (forward class)",
+   "protocol": "p18r_control_b",
+   "pointer": "b_free_ratio.c_star_forward",
+   "expected": 0.5145218877510497,
+   "tol": 1e-09
+  },
+  {
+   "id": "n18_r_at_b",
+   "doc": "README.md",
+   "label": "No.18 r(b) = b/c*",
+   "protocol": "p18r_control_b",
+   "pointer": "response_grid.r_at_b",
+   "expected": 0.1212410892638473,
+   "tol": 1e-09
+  },
+  {
+   "id": "n18_percentile",
+   "doc": "README.md",
+   "label": "No.18 selection percentile of b among uniform controls",
+   "protocol": "p18r_control_b",
+   "pointer": "selection_percentile.value",
+   "expected": 0.6715,
+   "tol": 0.0001
+  },
+  {
+   "id": "n22_k4_true_t",
+   "doc": "README.md",
+   "label": "No.22 corrected k=4 t-stat (committed protocols)",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.0.corrected_t_stat",
+   "expected": 27.94754479701856,
+   "tol": 1e-06
+  },
+  {
+   "id": "n22_k10_true_t",
+   "doc": "README.md",
+   "label": "No.22 corrected k=10 t-stat",
+   "protocol": "p22x_inferential_reaudit",
+   "pointer": "stages.1.corrected_t_stat",
+   "expected": 53.712225822389165,
+   "tol": 1e-06
+  },
+  {
+   "id": "n9_re_high",
+   "doc": "README.md",
+   "label": "No.9 ladder Re_lambda at the canonical rung",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.0.summary.re_lambda_mean",
+   "expected": 118.45023239068365,
+   "tol": 1e-06
+  },
+  {
+   "id": "n9_re_low",
+   "doc": "README.md",
+   "label": "No.9 ladder Re_lambda at the highest-viscosity rung",
+   "protocol": "p9i_viscosity_ladder",
+   "pointer": "rungs.3.summary.re_lambda_mean",
+   "expected": 52.985977434343,
+   "tol": 1e-06
   }
  ],
- "n_claims": null
+ "n_claims": 161
 }

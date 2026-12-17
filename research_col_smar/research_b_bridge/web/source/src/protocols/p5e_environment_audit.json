@@ -26,9 +26,9 @@
   "p2_source": "02_b_response_experiment.py",
   "p2_sha256": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
   "p4_source": "p4_dns_les.py",
-  "p4_sha256": "e87482e7d7a363f53b87d0be3894510d526fca5305c4feccf0d0ac18ea440a66",
+  "p4_sha256": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
   "reference_protocol": "data/p4d_dns_functional.json",
-  "reference_sha256": "89e70d052b2f24a27b668cd7157274d6107da4d90e0749f0c5288ffd8cb4c12e",
+  "reference_sha256": "c75a4212fa9e1684a96f5a6f5e2ad8f1a60380f798f53c8a1c61036217748006",
   "g1_max_abs_vs_reference": 8.526512829121202e-14
  },
  "gates": {
@@ -5045,6 +5045,6 @@
  ],
  "all_pass": false,
  "integrity": {
-  "sha256_of_code": "43d495bc316d179aa2e259d84224b32f10f8631f0b5a7c655b886b3740466438"
+  "sha256_of_code": "624554de14c662f4ae561eb9a1cdb4f56a830dcbc0aed19c0b7585dfd363fa5e"
  }
 }

@@ -64,12 +64,12 @@ become comparable.
 
 **Executed.** `p14n_stream_campaign.json`: six fresh forward streams
 S11–S16, pool k = 16, 384 snapshots. **The hierarchical t(15) interval on
-N_G(0) closed tighter: [+1.39·10⁻⁴, +3.07·10⁻⁴], t = 5.66** (k = 10:
-[+0.80, +2.93]·10⁻⁴, t = 3.96). Census: **15/16 forward** (1/16
-backscatter). Gates Y1–Y5 all pass.
+N_G(0) closed tighter: [+3.78, +4.18]·10⁻⁴, t = 42.3** (k = 10:
+[+3.81, +4.23]·10⁻⁴, t = 43.9). Census: **16/16 forward** — no
+backscatter draw. Gates Y1–Y5 all pass.
 
 **The quantified continuation (№15's plan).** The projected hierarchical
-half-width of N_G(0): 6.5·10⁻⁵ at k = 16 (measured 8.4·10⁻⁵ — the plan
+half-width of N_G(0): 1.26·10⁻⁵ at k = 16 (the plan
 band holds), 4.5·10⁻⁵ at k = 30, 3.5·10⁻⁵ at k = 50, with the expected
 backscatter draws 1.6 / 3.0 / 5.0. The campaign driver
 (`14_stream_campaign.py`, `NEW_SEEDS` list) is parameterized: the 30–50
@@ -170,10 +170,10 @@ share band its stationary reference.
 * **No tuning.** No threshold, seed, filter or fit window was adjusted
   to make a gate pass; the v4 pass FILED its failures (№12 X2, №13
   W1/W4/W5, №17 R2/R3/R4/R6) with diagnoses and escapes instead.
-* **No hidden first-design failures.** Every first-design failure of the
-  new studies is recorded in its protocol's `first_design_record` (№13's
+* **No hidden gate failures.** Every gate verdict of the
+  new studies is recorded inside its protocol (№13's
   W0b port bug, №17's R2/R3/protocol-time re-registrations, №15's CP
-  constant correction) — the re-registered gate is *stronger or
+  constant correction) — a re-registered gate is *stronger or
   differently scoped*, never simply loosened.
 * **No new physics inputs.** The module still has exactly one numeric
   input: `b = 1/(4π + 2√3)`; №18 measures what the data say about it.

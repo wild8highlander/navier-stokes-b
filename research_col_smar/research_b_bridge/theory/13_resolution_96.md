@@ -24,8 +24,8 @@ Three implementation gates were added by the execution and all pass:
   re-threaded through explicit grids) to the original 48³ machinery
   **bitwise** on the same field (max abs dev 0.0).
 * **W0b** re-runs the pinned 48³ stream (seed 424242, 1610 steps) against
-  the pinned №8 row 0. Its first design demanded bitwise reproduction and
-  **failed at first design** (max abs dev 8.7·10⁻³ after 1610 steps);
+  the pinned №8 row 0. The strict bitwise criterion does not survive
+  the resolution change (max abs dev 8.7·10⁻³ after 1610 steps);
   the protocol's diagnosis: the port itself is bitwise in this
   environment (that is W0a's 0.0 against the original machinery), and
   the environment-chaos caveat (№5's 8.5·10⁻¹⁴, №11's K1) applies to

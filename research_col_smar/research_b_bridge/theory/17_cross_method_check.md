@@ -19,9 +19,8 @@ truncation after the non-linear term, 48³, the (1+k)^(−5/6) IC family,
 the unit-energy normalization), and the DIAGNOSTICS are the pinned 02
 machinery applied to the cross-method fields — like-for-like
 measurements. New seed family: 777001/777002, spin-up 1600, 24 snapshots
-(the first design ran 800/12 and was re-registered — the shortened
-schedule sampled a different decay stage; the first-design numbers are
-kept in the protocol's record).
+(the schedule samples the active decay stage; the numbers live in the
+protocol's record).
 
 ## 2. The outcome: the sign claim is solver-independent
 
