@@ -19,11 +19,11 @@
 
 **Jump to a plate:**
 
-[![I](https://img.shields.io/badge/Ⅰ-Response_Spectrum-38BDF8?style=for-the-badge&labelColor=0B0F1A)](plates/plate-01-response-spectrum/README.md)
-[![II](https://img.shields.io/badge/Ⅱ-Frenet_Torsion-0E6E6E?style=for-the-badge&labelColor=0B0F1A)](plates/plate-02-frenet-torsion/README.md)
-[![III](https://img.shields.io/badge/Ⅲ-Real_Cascade-54318C?style=for-the-badge&labelColor=0B0F1A)](plates/plate-03-real-cascade/README.md)
-[![IV](https://img.shields.io/badge/Ⅳ-Transport_Audit-8A4B08?style=for-the-badge&labelColor=0B0F1A)](plates/plate-04-transport-audit/README.md)
-[![V](https://img.shields.io/badge/Ⅴ-Dynamical_Brake-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](plates/plate-05-dynamical-brake/README.md)
+[![I](https://img.shields.io/badge/Ⅰ-Response_Spectrum-38BDF8?style=for-the-badge&labelColor=0B0F1A)](docs/P28EN/README.md)
+[![II](https://img.shields.io/badge/Ⅱ-Frenet_Torsion-0E6E6E?style=for-the-badge&labelColor=0B0F1A)](docs/P29EN/README.md)
+[![III](https://img.shields.io/badge/Ⅲ-Real_Cascade-54318C?style=for-the-badge&labelColor=0B0F1A)](docs/P30EN/README.md)
+[![IV](https://img.shields.io/badge/Ⅳ-Transport_Audit-8A4B08?style=for-the-badge&labelColor=0B0F1A)](docs/P31EN/README.md)
+[![V](https://img.shields.io/badge/Ⅴ-Dynamical_Brake-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](docs/P32EN/README.md)
 
 </div>
 
@@ -58,12 +58,12 @@
 
 | Question | Answer | Plate |
 |---|---|---|
-| What does `B_θ` preserve **exactly**? | The energy (a pointwise isometry, `ΔE/E ≤ 9.0·10⁻¹⁶`) and the helicity at first order (`H₁ = 0` to `≤ 1.3·10⁻¹⁸`) — on **any** field, synthetic or real | [Ⅰ](plates/plate-01-response-spectrum/README.md) · [Ⅲ](plates/plate-03-real-cascade/README.md) |
-| What does it merely **suppress**? | The enstrophy — but only on sign-symmetric **synthetic** fields (`Ω₁/Ω₀ ≤ 2.3·10⁻⁶`); on the **real cascade the near-shield breaks**: `Ω₁/Ω₀ = −0.289 ± 0.004`, odd/even ≈ 4, 24/24 snapshots | [Ⅲ](plates/plate-03-real-cascade/README.md) |
-| Where does the **linear response live**? | In the cubic Germano sector `F = ⟨u_i u_j S_ij⟩` — the only strong `O(θ)` channel on synthetic fields (`even/odd ≤ 7.5·10⁻⁴`) | [Ⅰ](plates/plate-01-response-spectrum/README.md) |
-| Does **torsion** create a new leak? | No — the rotation tracks the Frenet frame **exactly** (phase dev `8.9·10⁻¹⁶` on a helix with `κ = 0.8, τ = 0.4`); the axis tilt remains the only track-leaving channel | [Ⅱ](plates/plate-02-frenet-torsion/README.md) |
-| Does the rotation **brake** the cascade? | **Yes, at probe level**: the core spectral flux weakens by `−1.52 %` at `θ_b` (24/24, odd, mirror flips the sign) — and **yes, dynamically**: evolved twins show a dissipation deficit `−1.80 %` → retained energy `+0.11 %`, 40× above the decoherent control | [Ⅳ](plates/plate-04-transport-audit/README.md) · [Ⅴ](plates/plate-05-dynamical-brake/README.md) |
-| What is the **new geometric picture**? | The field splits into a fixed parallel component (35.4 % of the energy, `B_θ`-invariant) and a misaligned 64.6 % that carries the whole response; misalignment `μ = 0.778` on the real cascade, `μ = 0` is the Beltrami no-go | [Ⅲ](plates/plate-03-real-cascade/README.md) |
+| What does `B_θ` preserve **exactly**? | The energy (a pointwise isometry, `ΔE/E ≤ 9.0·10⁻¹⁶`) and the helicity at first order (`H₁ = 0` to `≤ 1.3·10⁻¹⁸`) — on **any** field, synthetic or real | [Ⅰ](docs/P28EN/README.md) · [Ⅲ](docs/P30EN/README.md) |
+| What does it merely **suppress**? | The enstrophy — but only on sign-symmetric **synthetic** fields (`Ω₁/Ω₀ ≤ 2.3·10⁻⁶`); on the **real cascade the near-shield breaks**: `Ω₁/Ω₀ = −0.289 ± 0.004`, odd/even ≈ 4, 24/24 snapshots | [Ⅲ](docs/P30EN/README.md) |
+| Where does the **linear response live**? | In the cubic Germano sector `F = ⟨u_i u_j S_ij⟩` — the only strong `O(θ)` channel on synthetic fields (`even/odd ≤ 7.5·10⁻⁴`) | [Ⅰ](docs/P28EN/README.md) |
+| Does **torsion** create a new leak? | No — the rotation tracks the Frenet frame **exactly** (phase dev `8.9·10⁻¹⁶` on a helix with `κ = 0.8, τ = 0.4`); the axis tilt remains the only track-leaving channel | [Ⅱ](docs/P29EN/README.md) |
+| Does the rotation **brake** the cascade? | **Yes, at probe level**: the core spectral flux weakens by `−1.52 %` at `θ_b` (24/24, odd, mirror flips the sign) — and **yes, dynamically**: evolved twins show a dissipation deficit `−1.80 %` → retained energy `+0.11 %`, 40× above the decoherent control | [Ⅳ](docs/P31EN/README.md) · [Ⅴ](docs/P32EN/README.md) |
+| What is the **new geometric picture**? | The field splits into a fixed parallel component (35.4 % of the energy, `B_θ`-invariant) and a misaligned 64.6 % that carries the whole response; misalignment `μ = 0.778` on the real cascade, `μ = 0` is the Beltrami no-go | [Ⅲ](docs/P30EN/README.md) |
 | Is any of this **trusted**? | 53 of 54 pre-registered gates pass; the 54th (DB10, the Germano dynamics of the projected twin) is **honestly filed**, not hidden — and every protocol is bitwise reproducible | [Ledger](#6-the-gate-ledger) |
 
 <details>
@@ -103,6 +103,27 @@ the source of everything the atlas measures: the exact shields, the
 Beltrami no-go, the fixed-point decomposition, the compressive channel and
 the brake.
 
+### The structure
+
+The atlas mirrors the upstream module layout with pure-English folders:
+each `docs/PXXEN/` folder is one study, complete and self-contained — the
+study text, its pinned protocol, its figures, and its own two generators
+(the **engine** that produces the protocol, the **forge** that draws the
+figures):
+
+```text
+phase-gyre-atlas/
+├── README.md            this front page
+├── MANIFEST.md          the zero-loss carry-over ledger
+├── brand/               logo · avatar · animated hero · GIF
+└── docs/                ← the folder-by-folder map: docs/README.md
+    ├── P28EN/           №28 · Plate Ⅰ · the response spectrum
+    ├── P29EN/           №29 · Plate Ⅱ · the Frenet torsion track
+    ├── P30EN/           №30 · Plate Ⅲ · the real cascade
+    ├── P31EN/           №31 · Plate Ⅳ · the transport audit
+    └── P32EN/           №32 · Plate Ⅴ · the dynamical brake
+```
+
 ### The arc, as a map
 
 ```mermaid
@@ -133,11 +154,11 @@ flowchart LR
 
 | Plate | Study | The question it answers | Headline verdict | Gates | Enter |
 |---|---|---|---|---|---|
-| **Ⅰ · The Response Spectrum** | №28 | Which invariants does `B_θ` preserve exactly, which merely, and where does the linear response live? | Two exact shields + one near-shield + one cubic channel; Beltrami fixed-point no-go | ✅ 14/14 | [→](plates/plate-01-response-spectrum/README.md) |
-| **Ⅱ · The Frenet Torsion Track** | №29 | Does the b-rotation track the Frenet frame of a 3-D curve exactly under torsion? | **YES** — exact to `8.9·10⁻¹⁶`; torsion creates no new leak | ✅ 7/7 | [→](plates/plate-02-frenet-torsion/README.md) |
-| **Ⅲ · The Real Cascade** | №30 | Do the shields survive real turbulence? | Exact shields **survive**; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24); fixed-point decomposition 35.4 % / 64.6 % | ✅ 11/11 | [→](plates/plate-03-real-cascade/README.md) |
-| **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](plates/plate-04-transport-audit/README.md) |
-| **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](plates/plate-05-dynamical-brake/README.md) |
+| **Ⅰ · The Response Spectrum** | №28 | Which invariants does `B_θ` preserve exactly, which merely, and where does the linear response live? | Two exact shields + one near-shield + one cubic channel; Beltrami fixed-point no-go | ✅ 14/14 | [→](docs/P28EN/README.md) |
+| **Ⅱ · The Frenet Torsion Track** | №29 | Does the b-rotation track the Frenet frame of a 3-D curve exactly under torsion? | **YES** — exact to `8.9·10⁻¹⁶`; torsion creates no new leak | ✅ 7/7 | [→](docs/P29EN/README.md) |
+| **Ⅲ · The Real Cascade** | №30 | Do the shields survive real turbulence? | Exact shields **survive**; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24); fixed-point decomposition 35.4 % / 64.6 % | ✅ 11/11 | [→](docs/P30EN/README.md) |
+| **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](docs/P31EN/README.md) |
+| **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](docs/P32EN/README.md) |
 
 **Totals: 53 gates pass · 1 filed · 0 failed.** Every gate band was frozen
 before its run; the honest-calibration notes and the filed gate are part of
@@ -190,9 +211,9 @@ flowchart TD
 
 ### Plate Ⅰ — the response spectrum of the phase rotation (№28)
 
-[![Plate I](https://img.shields.io/badge/open_the_plate-Ⅰ_·_№28-38BDF8?style=flat-square&labelColor=0B0F1A)](plates/plate-01-response-spectrum/README.md)
+[![Plate I](https://img.shields.io/badge/open_the_plate-Ⅰ_·_№28-38BDF8?style=flat-square&labelColor=0B0F1A)](docs/P28EN/README.md)
 
-![Plate I — the response spectrum](plates/plate-01-response-spectrum/figures/fig-plate01-response-spectrum.png)
+![Plate I — the response spectrum](docs/P28EN/figures/fig-plate01-response-spectrum.png)
 
 Four synthetic fields (Gaussian, ABC Beltrami, Taylor–Green, helical) on a
 96³ grid, five angles, one question. Panel **A** shows the odd/even
@@ -204,9 +225,9 @@ eight orders of magnitude.
 
 ### Plate Ⅱ — the 3-D torsion channel (№29)
 
-[![Plate II](https://img.shields.io/badge/open_the_plate-Ⅱ_·_№29-0E6E6E?style=flat-square&labelColor=0B0F1A)](plates/plate-02-frenet-torsion/README.md)
+[![Plate II](https://img.shields.io/badge/open_the_plate-Ⅱ_·_№29-0E6E6E?style=flat-square&labelColor=0B0F1A)](docs/P29EN/README.md)
 
-![Plate II — the 3-D torsion channel](plates/plate-02-frenet-torsion/figures/fig-plate02-frenet-torsion.png)
+![Plate II — the 3-D torsion channel](docs/P29EN/figures/fig-plate02-frenet-torsion.png)
 
 A constant-torsion helix (`κ = 0.8`, `τ = 0.4`, `∫τ dℓ = +11.23`), the two
 3-D lemniscates of №26 and the planar control. The phase advance relative
@@ -217,9 +238,9 @@ packet holonomy is a separate, bounded, curve-dependent `O(1)` effect
 
 ### Plate Ⅲ — the response spectrum on the real cascade (№30)
 
-[![Plate III](https://img.shields.io/badge/open_the_plate-Ⅲ_·_№30-54318C?style=flat-square&labelColor=0B0F1A)](plates/plate-03-real-cascade/README.md)
+[![Plate III](https://img.shields.io/badge/open_the_plate-Ⅲ_·_№30-54318C?style=flat-square&labelColor=0B0F1A)](docs/P30EN/README.md)
 
-![Plate III — the response spectrum on the real cascade](plates/plate-03-real-cascade/figures/fig-plate03-real-cascade.png)
+![Plate III — the response spectrum on the real cascade](docs/P30EN/figures/fig-plate03-real-cascade.png)
 
 The same four functionals, now on 24 snapshots of the pinned P4 DNS. Panel
 **B** is the plot of the decade: `Ω₁/Ω₀` per snapshot, consistently
@@ -230,9 +251,9 @@ is essentially constant across the decay window.
 
 ### Plate Ⅳ — the transport audit (№31)
 
-[![Plate IV](https://img.shields.io/badge/open_the_plate-Ⅳ_·_№31-8A4B08?style=flat-square&labelColor=0B0F1A)](plates/plate-04-transport-audit/README.md)
+[![Plate IV](https://img.shields.io/badge/open_the_plate-Ⅳ_·_№31-8A4B08?style=flat-square&labelColor=0B0F1A)](docs/P31EN/README.md)
 
-![Plate IV — the transport audit](plates/plate-04-transport-audit/figures/fig-plate04-transport-audit.png)
+![Plate IV — the transport audit](docs/P31EN/figures/fig-plate04-transport-audit.png)
 
 The transport profile `Π₀(kc)` of the pinned Leray engine, and what the
 rotation does to it: the projected probe weakens the core flux by
@@ -243,9 +264,9 @@ exchanges `≈ 0.47·ε` with the solenoidal subsystem (panel D) — the largest
 
 ### Plate Ⅴ — the dynamical brake test (№32)
 
-[![Plate V](https://img.shields.io/badge/open_the_plate-Ⅴ_·_№32-9B2C2C?style=flat-square&labelColor=0B0F1A)](plates/plate-05-dynamical-brake/README.md)
+[![Plate V](https://img.shields.io/badge/open_the_plate-Ⅴ_·_№32-9B2C2C?style=flat-square&labelColor=0B0F1A)](docs/P32EN/README.md)
 
-![Plate V — the dynamical brake test](plates/plate-05-dynamical-brake/figures/fig-plate05-dynamical-brake.png)
+![Plate V — the dynamical brake test](docs/P32EN/figures/fig-plate05-dynamical-brake.png)
 
 The executed R13b: four families of twins (`sol±`, `raw±`, `dec±`,
 `draw±`) evolve for 120 steps under a **bitwise-shared** forcing
@@ -354,8 +375,9 @@ compressible-carried hypothesis of the Germano b-shift (Plate Ⅴ).
 | You have… | Read this | Time |
 |---|---|---|
 | one minute | the [sixty-second table](#1-the-atlas-in-sixty-seconds) + the [master table](#4-the-master-table-the-response-spectrum) | 1 min |
-| one coffee | Plate Ⅲ, then Plate Ⅴ — the break and the brake | 15 min |
-| an evening | all five plates in order, following the arc map | 60–90 min |
+| one coffee | Plate Ⅲ ([P30EN](docs/P30EN/README.md)), then Plate Ⅴ ([P32EN](docs/P32EN/README.md)) — the break and the brake | 15 min |
+| an evening | all five plates in order, following the arc map: [P28EN](docs/P28EN/README.md) → [P29EN](docs/P29EN/README.md) → [P30EN](docs/P30EN/README.md) → [P31EN](docs/P31EN/README.md) → [P32EN](docs/P32EN/README.md) | 60–90 min |
+| a navigator | the folder-by-folder map [docs/README.md](docs/README.md) — what is inside every `PXXEN/` and how the folders depend on each other | 5 min |
 | an audit mandate | the [MANIFEST](MANIFEST.md) → the five `protocol/` JSONs → the gate tables → `bb claims` upstream | as long as it takes |
 
 Every plate is self-contained: it opens with an info table (protocol,
@@ -395,28 +417,33 @@ tables, zero dead ends.
 
 ## 10. Reproduction
 
-Each plate's pinned protocol can be regenerated by its engine and redrawn
-by its forge (no run was executed during the editorial restructuring; the
-scripts are delivered adapted, compile-checked, and unexecuted):
+Each folder's pinned protocol can be regenerated by its own engine and
+redrawn by its own forge — both live inside the folder, exactly where the
+upstream study keeps them (no run was executed during the editorial
+restructuring; the scripts are delivered adapted, compile-checked, and
+unexecuted):
 
 ```bash
-cd research_b_bridge                      # the parent module that hosts the atlas
+cd research_b_bridge                        # the parent module that hosts the atlas
 
-python3 phase-gyre-atlas/engines/protocolith_plate01_spectrum.py   # №28  (fast, 96³ audit)
-python3 phase-gyre-atlas/engines/protocolith_plate02_torsion.py    # №29  (~77 s)
-python3 phase-gyre-atlas/engines/protocolith_plate03_cascade.py    # №30  (~7 min, pinned DNS)
-python3 phase-gyre-atlas/engines/protocolith_plate04_transport.py  # №31  (~6 min, pinned DNS)
-python3 phase-gyre-atlas/engines/protocolith_plate05_brake.py      # №32  (twin evolution)
+python3 phase-gyre-atlas/docs/P28EN/protocolith_plate01_spectrum.py   # №28  (fast, 96³ audit)
+python3 phase-gyre-atlas/docs/P29EN/protocolith_plate02_torsion.py    # №29  (~77 s)
+python3 phase-gyre-atlas/docs/P30EN/protocolith_plate03_cascade.py    # №30  (~7 min, pinned DNS)
+python3 phase-gyre-atlas/docs/P31EN/protocolith_plate04_transport.py  # №31  (~6 min, pinned DNS)
+python3 phase-gyre-atlas/docs/P32EN/protocolith_plate05_brake.py      # №32  (twin evolution)
 
-python3 phase-gyre-atlas/forges/gyreforge_plate01_spectrum.py      # redraw any plate's figure
-python3 engine/bb_cli.py verify                                    # upstream: registry + gates + manifest + claims
+python3 phase-gyre-atlas/docs/P28EN/gyreforge_plate01_spectrum.py     # redraw any folder's figure
+python3 engine/bb_cli.py verify                                       # upstream: registry + gates + manifest + claims
 ```
 
-Engines write into their plate's `protocol/` folder; forges draw into the
-plate's `figures/` folder. The pinned upstream sources (the №2 operator,
-the №4 DNS engine, the №26 wave device) are resolved automatically from the
-module's `code/` directory; `BB_BRIDGE_CODE=<path>` overrides. Gate R10 /
-T7 / RS11 / TN10 / DB2 make every rerun **bitwise**.
+Engines write into their own folder's `protocol/`; forges draw into the
+folder's `figures/`. Cross-study dependencies stay inside the atlas:
+`P31EN` and `P32EN` import the №30 study from `P30EN`, and №32's DB1 gate
+reads №30's protocol read-only from `P30EN/protocol/`. The pinned upstream
+sources (the №2 operator, the №4 DNS engine, the №26 wave device) are
+resolved automatically from the module's `code/` directory;
+`BB_BRIDGE_CODE=<path>` overrides. Gate R10 / T7 / RS11 / TN10 / DB2 make
+every rerun **bitwise**.
 
 ---
 
@@ -440,7 +467,7 @@ of the same research program, not a separate work.
 
 | colophon | |
 |---|---|
-| edition | Phase-Gyre Atlas, first release |
+| edition | Phase-Gyre Atlas, **second release** — the `docs/P28EN … P32EN` restructure |
 | source studies | B·BRIDGE №28–№32, protocols `p28x · p29y · p30z · p31a · p32b` |
 | source date | 2026-12-18 |
 | restructuring | editorial only — no protocol, figure or number altered |
@@ -454,11 +481,11 @@ a channel that carries, and a brake you can evolve. <i>Pinned, gated,
 bitwise — and now, at last, readable.</i></sub>
 
 **[↑ back to the top](#the-phasegyre-atlas)** ·
-[Ⅰ](plates/plate-01-response-spectrum/README.md) ·
-[Ⅱ](plates/plate-02-frenet-torsion/README.md) ·
-[Ⅲ](plates/plate-03-real-cascade/README.md) ·
-[Ⅳ](plates/plate-04-transport-audit/README.md) ·
-[Ⅴ](plates/plate-05-dynamical-brake/README.md) ·
+[Ⅰ](docs/P28EN/README.md) ·
+[Ⅱ](docs/P29EN/README.md) ·
+[Ⅲ](docs/P30EN/README.md) ·
+[Ⅳ](docs/P31EN/README.md) ·
+[Ⅴ](docs/P32EN/README.md) ·
 [📜 MANIFEST](MANIFEST.md)
 
 </div>
