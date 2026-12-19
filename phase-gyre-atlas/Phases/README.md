@@ -2,7 +2,7 @@
 
 # 📚 `Phases/` — the atlas's plate documentation
 
-### **Two language trees, one layout everywhere: `RU/` (the upstream twins, restructured) and `EN/` (the pure-English edition) — each folder self-contained: study · pinned protocol · figures · its own generators · the atlas's visual suite**
+### **Two language trees, one layout everywhere: `RU/` (the upstream twins, restructured) and `EN/` (the pure-English collection) — each folder self-contained: study · pinned protocol · figures · its own generators · the atlas's visual suite**
 
 [⬆ Atlas README](../README.md) · [📜 MANIFEST](../MANIFEST.md)
 
@@ -36,7 +36,7 @@ DOCX/PDF at the root), the EN side keeps the study text as the folder's
 ```text
 Phases/
 ├── README.md                      this map
-├── EN/P28EN … P34EN/              the English edition
+├── EN/P28EN … P34EN/              the English collection
 │   ├── README.md                  the study (front door: TL;DR, badges, TOC, visual suite)
 │   ├── code/                      protocolith engine · visual pack · animator (Ⅵ–Ⅶ: no forge)
 │   ├── graphics/                  the study figure · pack-*.png/svg · animations/*.gif · renders/*.png
@@ -59,7 +59,7 @@ mindmap
       P32 the dynamical brake
       P33 the tomography twin
       P34 the creative-atlas twin
-    EN tree · the English edition
+    EN tree · the English collection
       P28EN Plate Ⅰ
       P29EN Plate Ⅱ
       P30EN Plate Ⅲ
@@ -116,7 +116,9 @@ the №30 isosurfaces are the **real pinned P4 cascade**, 48³, seed 424242):
 | `EN/P31EN/graphics/animations/` | `response-surface_en.gif` (+ `_ru`) | the measured response surface ΔΠ_core(θ, t) |
 | `EN/P32EN/graphics/animations/` | `brake-twins_en.gif` (+ `_ru`) | the twins' dissipation ledger diverging |
 | `EN/P33EN/graphics/animations/` | `proj-tomography_en.gif` · `delta-scan_en.gif` · `twins-evolution_en.gif` | the α-tomography building the linear shift · the δ-marker sweep · the twins diverging |
+| Ⅵ · №33 | ![the gate gauge scoring PL1–PL10](EN/P33EN/graphics/animations/gates-gauge.gif) |
 | `EN/P34EN/graphics/animations/` | `bandpass-les_en.gif` · `tg-taming_en.gif` · `holonomy-rescaling_en.gif` | the band sweeping the spectrum · the four TG arms · the two power laws in log–log |
+| Ⅶ · №34 | ![the adaptive brake taming the Taylor–Green peak](EN/P34EN/graphics/animations/adaptive-brake.gif) |
 | `RU/P28…P34/graphics/animations/` | the language twins of the above (RU-labelled for Ⅵ–Ⅶ) | the RU tree carries the same renders + RU-label charts |
 
 Every EN folder also carries `graphics/pack-*_{A,B}.{png,svg}` (the

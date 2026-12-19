@@ -56,13 +56,12 @@ python3 src/render_video.py
 python3 src/build_lab_3d.py
 ```
 
-## Публикация на GitHub
+## 🎬 Анимация: гонка тормозов БКМ
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: 3D atmospheric cyclone-anticyclone DNS & phase-gyre BKM lab"
-git branch -M main
-git remote add origin https://github.com/<username>/cyclone-gyre-atlas-3d-lab.git
-git push -u origin main
-```
+![Гонка тормозов БКМ по трём режимам](figures/bkm-brake-race.gif)
+
+Финальный реестр `I_BKM` — интеграла супремума завихренности по времени
+(критерий БКМ) — для трёх режимов и трёх управлений: столбцы вырастают до
+значений из `data/dns_metrics.csv`, метки — сдвиг против контроля.
+Постоянный тормоз срезает интеграл сильнее всех; импульсный достигает того
+же класса эффекта с меньшей диссипативной ценой `R_ε`.

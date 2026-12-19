@@ -116,7 +116,7 @@ the brake.
 Two language trees, one layout everywhere. The `Phases/RU/` tree carries the
 upstream studies and the RU twins of Plates Ⅵ–Ⅶ (the module's own folder
 pattern: `code/` · `graphics/` · `results/` + the formatted DOCX/PDF); the
-`Phases/EN/` tree is the English edition, where each `PXXEN/` folder is one
+`Phases/EN/` tree is the English collection, where each `PXXEN/` folder is one
 study, complete and self-contained — the study text as the front-door
 `README.md`, its pinned protocol in `results/`, its figures in `graphics/`,
 and its own generators in `code/` (the **engine** that produces the
@@ -370,7 +370,7 @@ wedge sweeping `θ`. One dot per plate, phase-locked.
 ### 🎬 The visual suite — animations and 3-D renders
 
 The atlas's own visual suite (new editorial artifacts, marked ✨ in the
-[MANIFEST](MANIFEST.md)): twenty-four animated GIFs, eighteen static 3-D
+[MANIFEST](MANIFEST.md)): thirty-four animated GIFs, eighteen static 3-D
 renders and the visual-pack charts — now with full Plate Ⅵ/Ⅶ parity and the
 RU twins. Every number drawn is the pinned protocol's; the 3-D fields are
 the studies' own objects — and the №30 isosurfaces below are the **real
@@ -384,7 +384,9 @@ pinned P4 cascade** (48³, seed 424242), not an illustration.
 | Ⅳ · №31 | ![the measured response surface ΔΠ(θ, t) orbiting](Phases/EN/P31EN/graphics/animations/response-surface_en.gif) |
 | Ⅴ · №32 | ![the twins' dissipation ledger diverging](Phases/EN/P32EN/graphics/animations/brake-twins_en.gif) |
 | Ⅵ · №33 | ![the α-tomography building the linear Germano-shift line](Phases/EN/P33EN/graphics/animations/proj-tomography_en.gif) |
+| Ⅵ · №33 | ![the gate gauge scoring PL1–PL10](Phases/EN/P33EN/graphics/animations/gates-gauge.gif) |
 | Ⅶ · №34 | ![the band k > k_c sweeping the spectrum](Phases/EN/P34EN/graphics/animations/bandpass-les_en.gif) |
+| Ⅶ · №34 | ![the adaptive brake taming the Taylor–Green peak](Phases/EN/P34EN/graphics/animations/adaptive-brake.gif) |
 
 Each plate folder carries its full suite — the second №28 animation
 (Taylor–Green), the static renders (`graphics/renders/`), and the
@@ -581,7 +583,7 @@ ledgers, zero dead ends — and every plate has a RU twin.
   deterministic runs; Plates Ⅵ–Ⅶ (№33–№34) carry the same date and the same
   determinism discipline, and Plate Ⅷ (№35) the same date on 100 % measured
   field data.
-* **What this edition changed.** Structure, names, navigation, language
+* **The editing contract.** Structure, names, navigation, language
   hygiene — nothing else. The five JSON protocols are carried
   **byte-identical** (SHA-256 pinned in the [MANIFEST](MANIFEST.md)); the
   figures are the upstream English figures; the scripts differ only by the
@@ -668,11 +670,11 @@ of the same research program, not a separate work.
 
 | colophon | |
 |---|---|
-| edition | Phase-Gyre Atlas, **fourth release** — the RU twins of Plates Ⅵ–Ⅶ, the full visual-suite parity, the sensor decks and the bilingual catalog |
+| atlas state | Plates Ⅰ–Ⅷ complete — the RU twins of Plates Ⅵ–Ⅶ, the full visual-suite parity, the sensor decks and the bilingual catalog |
 | source studies | B·BRIDGE №28–№35, protocols `p28x · p29y · p30z · p31a · p32b · p33c · p34d · real-gyre` |
 | source date | 2026-12-18 |
 | restructuring | editorial only — no protocol, figure or number altered |
-| visual suite | 24 GIFs · 18 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
+| visual suite | 34 GIFs · 18 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
 | loss policy | zero — full ledger in [MANIFEST.md](MANIFEST.md) |
 | language | EN edition in `Phases/EN/`, RU twins in `Phases/RU/` — bilingual front doors on every folder |
 

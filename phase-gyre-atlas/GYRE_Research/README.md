@@ -231,20 +231,23 @@ python3 src/build_protocol.py      # pinned protocol + gates + SHA-256 ledger
 package also ships the flagship raw input (`data/raw_subset/hurdat2_atlantic.txt`)
 so Track A2 reproduces with zero network.
 
-## Publish — you push, the expedition never does
+## 🎬 The ledger, animated
+
+![the 175-season storm ledger accumulating](graphics/animations/bkm-ledger-accumulation.gif)
+
+The 175-season ledger (1851–2025) accumulates season by season: the growing
+area is the running Σ I_W of every storm of the database, the lower bars are
+storms per season. Every season drawn is a row of `data/ledger_175y.csv` —
+nothing smoothed, nothing invented.
+
+## The 3-D lab offline
 
 ```bash
-unzip phase-gyre-atlas-real-gyre.zip
-cd phase-gyre-atlas-real-gyre
-git init && git add . && git commit -m "P35 · Plate VIII · THE REAL GYRE — the field expedition (10/10 gates, 100% measured data)"
-git branch -M main
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
+python3 -m http.server --directory lab_3d    # → http://localhost:8000
 ```
 
-The lab opens straight from GitHub Pages or `python3 -m http.server --directory lab_3d`.
-The `.gitignore` keeps the ~150 MB raw bulk out of the repository; the pinned
-protocol and `data/raw_subset/` keep every number reproducible.
+The pinned protocol and `data/raw_subset/` keep every number reproducible
+without the raw bulk.
 
 ## Honesty
 

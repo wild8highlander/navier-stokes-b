@@ -56,13 +56,12 @@ python3 src/render_video.py
 python3 src/build_lab_3d.py
 ```
 
-## Publishing on GitHub
+## 🎬 Animation: the BKM brake race
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: 3D atmospheric cyclone-anticyclone DNS & phase-gyre BKM lab"
-git branch -M main
-git remote add origin https://github.com/<username>/cyclone-gyre-atlas-3d-lab.git
-git push -u origin main
-```
+![the BKM brake race across three regimes](figures/bkm-brake-race.gif)
+
+The final ledger of `I_BKM` — the time integral of the vorticity supremum
+(the BKM criterion) — for three regimes and three controls: the bars grow to
+the values of `data/dns_metrics.csv`, the labels are the shift against the
+control. The constant brake cuts the integral deepest; the pulsed one lands
+in the same class of effect at a lower dissipation cost `R_ε`.

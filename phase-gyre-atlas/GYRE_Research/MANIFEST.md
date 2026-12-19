@@ -2,7 +2,7 @@
 
 ### Every input accounted for. Nothing invented, nothing silently edited, no synthetic field.
 
-**Edition 1** — the field expedition package: four real-data tracks (A · A2 · B · C)
+**The package** — the field expedition: four real-data tracks (A · A2 · B · C)
 + the bridge (D) + the pinned protocol + the bilingual 3-D lab. Built on top of the
 [Phase-Gyre Atlas](https://github.com/wild8highlander/navier-stokes-b/tree/main/research_col_smar/research_b_bridge/phase-gyre-atlas)
 (plates Ⅰ–Ⅶ, studies №28–№34).
@@ -86,8 +86,12 @@ phase-gyre-atlas-real-gyre/
 | archive anchors | byte-identical copies (compare with the upstream zips) |
 | processed tables | re-generated deterministically by `src/run_all.py` from the pinned raws |
 
-## 6 · Edition history
+## 6 · The package in numbers
 
-| edition | change |
+| quantity | value |
 |---|---|
-| 1 (this) | the field expedition: 4 tracks + bridge + protocol p35x (10/10 gates) + 14 figures + bilingual lab; 323 storms, 1689-storm ledger, 10 buoy encounters, 938-month field ledger |
+| storms in the atlas (Track A) | 323 |
+| the 175-season ledger (Track A2) | 1 689 storms, 1851–2025 |
+| buoy encounters (Track B) | 10 |
+| the field SLP ledger (Track C) | 938 months, 1948–2025 |
+| gates | `p35x` — 10/10 PASS, 100 % measured data |

@@ -24,6 +24,10 @@ python3 code/animator_plate07_creative_atlas.py         # 3 GIF animations + the
 
 ## The visual suite (all drawn from the pinned protocol only)
 
+![the adaptive brake taming the Taylor–Green peak](graphics/animations/adaptive-brake.gif)
+
+*27 weak kicks, fired only while dΩ/dt > 0: the peak enstrophy 3.076 → 2.959 (−3.78%).*
+
 | artifact | what it shows |
 |---|---|
 | `animations/bandpass-les_en.gif` | the band k > k_c sweeping the spectrum; the chronic 120-step ledger building |

@@ -226,21 +226,23 @@ python3 src/build_protocol.py      # pinned-протокол + ворота + SH
 несёт флагманский сырой вход (`data/raw_subset/hurdat2_atlantic.txt`), так что
 трек A2 воспроизводится без сети.
 
-## Публикация — пушит экспедитор, а не экспедиция
+## 🎬 Летопись в движении
+
+![Летопись 175 сезонов накапливается](graphics/animations/bkm-ledger-accumulation.gif)
+
+Летопись 175 сезонов (1851–2025) копится сезон за сезоном: растущая площадь —
+текущая Σ I_W всех штормов базы, нижние столбцы — штормов за сезон. Каждый
+нарисованный сезон — строка `data/ledger_175y.csv`: без сглаживания, без
+выдумок.
+
+## 3D-лаборатория офлайн
 
 ```bash
-unzip phase-gyre-atlas-real-gyre.zip
-cd phase-gyre-atlas-real-gyre
-git init && git add . && git commit -m "P35 · Планша VIII · НАТУРНЫЙ ВИХРЬ — полевая экспедиция (10/10 ворот, 100% измеренных данных)"
-git branch -M main
-git remote add origin https://github.com/<вы>/<репозиторий>.git
-git push -u origin main
+python3 -m http.server --directory lab_3d    # → http://localhost:8000
 ```
 
-Лаборатория открывается прямо с GitHub Pages или через
-`python3 -m http.server --directory lab_3d`. `.gitignore` держит ~150 МБ сырого
-булка вне репозитория; pinned-протокол и `data/raw_subset/` сохраняют
-воспроизводимость каждого числа.
+Закреплённый протокол и `data/raw_subset/` воспроизводят каждое число и без
+сырого массива.
 
 ## Честность
 

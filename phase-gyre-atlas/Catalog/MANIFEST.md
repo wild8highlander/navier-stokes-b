@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**403 files / 403 файла · ~108 MB · bilingual RU/EN · edition 4 / издание 4.**
+**405 files / 405 файлов · ~113 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
@@ -45,7 +45,6 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 | `lab_3d/index.html` | 53 KB | ✔ | `lab_3d/index_EN.html` ✔ |
 | `reports/bkm-phase-gyre-report.html` | 27 KB | ✔ | `reports/bkm-phase-gyre-report_EN.html` ✔ |
 | `video/vortex_gyre_dns_3d.mp4` | 1.6 MB | video | — |
-| `archive_original/` | — | P33EN/P34EN readmes (RU+EN) + 2 protocol JSONs | — |
 
 ## 03_PHASES_P33EN_P34EN — from / из `phase-gyre-atlas-P33EN-P34EN.zip` (15 files, byte-exact / байт-в-байт)
 
@@ -101,7 +100,7 @@ The RU twins of Plates Ⅵ–Ⅶ, the visual-suite parity, the sensor decks and 
 | `../brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks (control-room gauges drawn only from the pinned data) | ✔ | ✔ |
 | `../README_RU.md` — the RU twin of the root README (all 11 sections) | ✔ | — |
 | `../Catalog/README.md` · `../brand/README.md` · `../media/README.md` — bilingual front doors for the folders that had none | ✔ | ✔ |
-| Root `README.md` + `MANIFEST.md` + `../Phases/README.md` refreshed to edition 4: Plates Ⅵ–Ⅷ, the 74-gate ledger, the `Phases/` path repair (all cross-references now resolve on GitHub) | ✔ | ✔ |
+| Root `README.md` + `MANIFEST.md` + `../Phases/README.md` cover Plates Ⅵ–Ⅷ, the 74-gate ledger and the unified `Phases/` layout (cross-references resolve) | ✔ | ✔ |
 
 Honesty note / Примечание о честности: no pinned protocol, figure or number was altered.
 The two new protocols appear byte-identically in four places (EN + RU twins + the archive anchors in

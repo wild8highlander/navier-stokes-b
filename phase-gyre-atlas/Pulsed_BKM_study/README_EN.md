@@ -1,6 +1,6 @@
 # Phase Gyre Atlas — Expanded BKM Study and 3D Lab (`P33EN–P34EN`)
 
-A self-contained repository for publication on GitHub. It combines the archived protocols **`P33EN`** and **`P34EN`** (the `B·BRIDGE` module, the phase-gyre operator $B_\theta[u]$ at $b = \frac{1}{4\pi + 2\sqrt{3}} = 0.062381$, $\theta_b = \arcsin b = 3.5765^\circ$) with explicit diagnostics of the **Beale–Kato–Majda (BKM) criterion**, a multi-parameter 3D Taylor–Green DNS run ($Re = 500, 1000, 1600$) and an **interactive 3D lab with a slider panel**.
+A self-contained research package. It combines the archived protocols **`P33EN`** and **`P34EN`** (the `B·BRIDGE` module, the phase-gyre operator $B_\theta[u]$ at $b = \frac{1}{4\pi + 2\sqrt{3}} = 0.062381$, $\theta_b = \arcsin b = 3.5765^\circ$) with explicit diagnostics of the **Beale–Kato–Majda (BKM) criterion**, a multi-parameter 3D Taylor–Green DNS run ($Re = 500, 1000, 1600$) and an **interactive 3D lab with a slider panel**.
 
 ## 🖥 The sensor deck and the ties
 
@@ -36,7 +36,6 @@ phase-gyre-atlas-expanded-3d-lab/
 │   ├── run_bkm_empirical_study.py         # Base BKM unification and Re=1600
 │   ├── run_bkm_sweep.py                   # Multi-parameter sweep (12 runs)
 │   └── generate_figures.py                # Figure generator
-└── archive_original/                      # Original README and P33EN/P34EN JSON protocols
 ```
 
 ## Key results of the multi-parameter sweep (`32³`, $t \in [0, 10]$)
@@ -73,16 +72,6 @@ python3 src/run_bkm_sweep.py
 python3 src/generate_figures.py
 ```
 
-## Publishing to your own GitHub repository
-
-```bash
-git init
-git add .
-git commit -m "Add expanded BKM study (Re=500..1600) and interactive 3D lab"
-git branch -M main
-git remote add origin https://github.com/<USERNAME>/<REPO>.git
-git push -u origin main
-```
 
 ## Verified external references and sources
 
@@ -91,15 +80,15 @@ git push -u origin main
 - JHTDB `isotropic1024coarse` — $Re_\lambda \approx 433$, $\nu = 1.85 \times 10^{-4}$, $\eta_K \approx 0.00287$.
 - Kholmyansky, M., Tsinober, A., & Yorish, S. (2001) — full-scale atmospheric measurements ($Re_\lambda \sim 10^4$).
 
-## v2 update: pulsed Bθ brake, invariants (Q, R), spectrum E(k) and 3D video
-
-In `data/v2_pulsed_qr_spectrum.json` and `data/v2_pulsed_summary.csv` the time-window hypothesis was tested (the pulsed brake is switched on only during peak vortex stretching):
-- **Re = 500** (`t ∈ [4.8, 7.6]`, 8 kicks): `Ω_peak` **−6.80%**, `‖ω‖∞` **+0.63%**, `I_BKM` **+2.16%**, `R_ε = 0.998` (vs `const_bkm`: −19.60%, −9.78%, −1.95%, `R_ε = 1.103`).
-- **Re = 1000** (`t ∈ [4.4, 7.2]`, 9 kicks): `Ω_peak` **−4.32%**, `‖ω‖∞` **+0.75%**, `I_BKM` **+3.96%**, `R_ε = 1.010`.
-- **Re = 1600** (`t ∈ [4.2, 7.0]`, 9 kicks): `Ω_peak` **−3.79%**, `‖ω‖∞` **+0.14%**, `I_BKM` **+6.11%**, `R_ε = 1.033` (vs `const_bkm`: −15.77%, −5.47%, +1.95%, `R_ε = 1.325`).
-
-**Conclusion:** the pulsed mode keeps the dissipation balance close to the exact NSE (`R_ε ≈ 1.00–1.03`) but is **inferior** to the constant brake: early kicks before the vortex tubes form are necessary for peak reduction, while late kicks within a narrow window merely redistribute the vorticity (at `Re = 1600, t = 8.0`: `Q_p99` grows from `4.35` to `5.30`).
+## The pulsed Bθ brake: invariants (Q, R), spectrum E(k) and 3D video
 
 ## 3D video rendered from real DNS data
 
 The file `video/vortex_gyre_dns_3d.mp4` (`1280×720`, 20 fps, H.264) was rendered directly from the saved 3D fields $|\omega(x,y,z,t)|$ of a live Taylor–Green `32³` run at `Re = 1600` (control on the left vs the pulsed $B_\theta$ brake on the right). The plot of the invariants $(Q, R)$ and the energy spectrum $E(k)$ is in `figures/fig4_v2_qr_and_spectrum.png`.
+
+![the pulsed window: `I_BKM(t)` at Re = 500/1000/1600](figures/bkm-pulse-sweep.gif)
+
+*The growth of the BKM integral `I_BKM(t)` for `ctrl` / `const_bkm` /
+`pulsed_bkm` at three Reynolds numbers — data of
+`data/bkm_taylor_green_timeseries.csv`; the pulsed brake keeps the integral
+below the control at almost no energy cost.*

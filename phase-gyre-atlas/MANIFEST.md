@@ -4,11 +4,11 @@
 
 ### **Every upstream file accounted for. Nothing dropped, nothing invented, nothing silently edited.**
 
-**Edition 4** — two language trees, one layout: `Phases/RU/` (the upstream
+**The atlas** — two language trees, one layout: `Phases/RU/` (the upstream
 twins **plus the full RU twins of Plates Ⅵ–Ⅶ**, the module's own
 `code/ · graphics/ · results/` pattern) and `Phases/EN/` (the English
-edition, self-contained study folders), the atlas's **visual suite** at
-full plate parity (24 animated GIFs, 18 static 3-D renders, 28 visual-pack
+tree, self-contained study folders), the atlas's **visual suite** at
+full plate parity (34 animated GIFs, 18 static 3-D renders, 28 visual-pack
 charts — all new editorial artifacts, marked ✨ below), the **sensor decks**
 (8 control-room panels, RU/EN), and the **bilingual front doors** on every
 folder — with the pinned protocols and study figures untouched.
@@ -31,7 +31,7 @@ byte-identically (`p33c` / `p34d`).
 
 The restructuring contract:
 
-1. **Language** — the `Phases/EN/` tree is the pure-English edition; the
+1. **Language** — the `Phases/EN/` tree is the pure-English collection; the
    studies' English sources are carried over in full and edited only for
    structure, navigation and cross-linking. The `Phases/RU/` tree carries the
    upstream originals (byte-identical moves, plus the formatted DOCX/PDF).
@@ -51,7 +51,7 @@ The restructuring contract:
 4. **Rename map** — every atlas object has its upstream provenance printed
    on its folder's README (header table), in the script banners, and in §3.
 
-## 2 · Directory map (edition 3)
+## 2 · Directory map
 
 ```text
 phase-gyre-atlas/
@@ -81,7 +81,7 @@ phase-gyre-atlas/
 
 ## 3 · The carry-over table
 
-| upstream object (`docs/PXX/` upstream) | atlas destination (edition 3) | status |
+| upstream object (`docs/PXX/` upstream) | atlas destination | status |
 |---|---|---|
 | `P28/28_response_spectrum.md` | `Phases/EN/P28EN/README.md` | ✅ carried, edited English (all 8 sections, all numbers) |
 | `P28/28_response_spectrum_ru.md` | `Phases/RU/P28/results/28_response_spectrum_ru.md` | ✅ byte-identical move |
@@ -94,20 +94,20 @@ phase-gyre-atlas/
 | `P30/30_dns_response_spectrum.*` | `Phases/EN/P30EN/…` **and** `Phases/RU/P30/{code,graphics,results}/…` | ✅ same pattern |
 | `P31/31_transport_audit.*` | `Phases/EN/P31EN/…` **and** `Phases/RU/P31/{code,graphics,results}/…` | ✅ same pattern |
 | `P32/32_dynamic_brake.*` | `Phases/EN/P32EN/…` **and** `Phases/RU/P32/{code,graphics,results}/…` | ✅ same pattern |
-| `P33EN/` (README, protocol `proj-lamb-delta`, figure, engine) | `Phases/EN/P33EN/` | ✅ carried (Plate Ⅵ edition) |
-| `P34EN/` (README, protocol `creative-atlas`, figure, engine) | `Phases/EN/P34EN/` | ✅ carried (Plate Ⅶ edition) |
-| — | `Phases/RU/P33/` — the **RU twin of Plate Ⅵ**: `README_ru.md` · RU study texts (RU+EN) · `p33c` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no33_…_ru.docx/.pdf` | ✨ new (edition 4) |
-| — | `Phases/RU/P34/` — the **RU twin of Plate Ⅶ**: `README_ru.md` · RU study texts (RU+EN) · `p34d` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no34_…_ru.docx/.pdf` | ✨ new (edition 4) |
-| — | the visual-suite parity additions to `P33EN/P34EN`: pack charts, animations, renders + the `visualpack_*` / `animator_*` generators | ✨ new (edition 4) |
-| — | `brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks | ✨ new (edition 4) |
-| — | `README_RU.md` (the RU front-door twin), `Catalog/README.md`, `brand/README.md`, `media/README.md` | ✨ new (edition 4) |
+| `P33EN/` (README, protocol `proj-lamb-delta`, figure, engine) | `Phases/EN/P33EN/` | ✅ carried (Plate Ⅵ) |
+| `P34EN/` (README, protocol `creative-atlas`, figure, engine) | `Phases/EN/P34EN/` | ✅ carried (Plate Ⅶ) |
+| — | `Phases/RU/P33/` — the **RU twin of Plate Ⅵ**: `README_ru.md` · RU study texts (RU+EN) · `p33c` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no33_…_ru.docx/.pdf` | ✨ added by the atlas |
+| — | `Phases/RU/P34/` — the **RU twin of Plate Ⅶ**: `README_ru.md` · RU study texts (RU+EN) · `p34d` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no34_…_ru.docx/.pdf` | ✨ added by the atlas |
+| — | the visual-suite parity additions to `P33EN/P34EN`: pack charts, animations, renders + the `visualpack_*` / `animator_*` generators | ✨ added by the atlas |
+| — | `brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks | ✨ added by the atlas |
+| — | `README_RU.md` (the RU front-door twin), `Catalog/README.md`, `brand/README.md`, `media/README.md` | ✨ added by the atlas |
 | — | `README.md`, `MANIFEST.md`, `Phases/README.md`, `brand/*` | ✨ editorial artifacts (3→4 refreshed) |
 | — | the visual suite: `Phases/*/graphics/animations/*.gif`, `renders/*.png`, `pack-*.{png,svg}` | ✨ new (§5) |
 | — | the visual-suite generators: `Phases/EN/PXXEN/code/animator_*.py`, `visualpack_*.py` | ✨ new (§5) |
 
 **Legend:** ✅ carried · 🔧 carried with explicitly listed edits · ✨ new.
-The RU folders P29–P32 were restructured into the P28 pattern in this
-edition (the user's own `Phases/RU/P28` layout, applied uniformly); the RU
+The RU folders P29–P32 were restructured into the P28 pattern by the
+atlas (the user's own `Phases/RU/P28` layout, applied uniformly); the RU
 `code/` scripts are the **upstream originals, byte-identical** — the
 adapted bridges live only in the EN tree.
 
@@ -125,7 +125,7 @@ import the №30 study from `P30EN`). №32's DB1 gate reads №30's protocol
 read-only from `Phases/EN/P30EN/results/real-cascade.protocol.json`. No
 scientific line differs; a re-run reproduces the same numbers and gates
 (the fresh `integrity.sha256_of_code` refers to the atlas script — the
-atlas edition's own fingerprint).
+atlas's own fingerprint).
 
 ## 5 · The visual suite (new editorial artifacts)
 

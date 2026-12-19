@@ -65,6 +65,10 @@ and the formatted DOCX/PDF.
 
 ## The visual suite (all drawn from the pinned protocol only)
 
+![the gate gauge sweeping PL1–PL10](graphics/animations/gates-gauge.gif)
+
+*The gate ledger as it is scored, gate by gate: 8 PASS · 2 FILED.*
+
 | artifact | what it shows |
 |---|---|
 | `animations/proj-tomography_en.gif` | the α-decomposition P + α·Q building the \|ΔF_odd\| line |

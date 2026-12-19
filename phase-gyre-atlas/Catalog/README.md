@@ -2,9 +2,9 @@
 
 # 🗂 `Catalog/` — каталог супер-архива Phase-Gyre Atlas
 
-### **Двуязычный визуальный каталог всего архива: 403 файла · ~108 MB · шесть разделов · SHA-256 на каждый файл**
+### **Двуязычный визуальный каталог всего архива: 405 файла · ~113 MB · шесть разделов · SHA-256 на каждый файл**
 
-[![Files](https://img.shields.io/badge/файлов-403-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-инвентарь-архива)
+[![Files](https://img.shields.io/badge/файлов-405-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-инвентарь-архива)
 [![Integrity](https://img.shields.io/badge/SHA--256-100%25_файлов-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-english)
 [![Interactive](https://img.shields.io/badge/index.html-визуальный_каталог-38BDF8?style=for-the-badge&labelColor=0B0F1A)](index.html)
 [![Bilingual](https://img.shields.io/badge/языки-RU_·_EN-3776AB?style=for-the-badge&labelColor=0B0F1A)](#-english)
@@ -16,7 +16,7 @@
 ## 🧭 Что это
 
 Эта папка — учётный центр атласа: интерактивный каталог, полный манифест и
-контрольные суммы всех 403 файлов. Открыть [`index.html`](index.html) —
+контрольные суммы всех 405 файлов. Открыть [`index.html`](index.html) —
 двуязычный визуальный каталог с переключателем RU/EN: обложка, видео,
 разделы, статистика.
 
@@ -37,14 +37,14 @@ flowchart TD
     C --> P["Phases/ · 14 папок пластин (EN+RU)"]
     C --> L["Cyclone_3D_lab · Pulsed_BKM_study · GYRE_Research"]
     C --> M["media/ · brand/"]
-    R & P & L & M --> S["SHA256SUMS.txt<br/>403 файла"]
+    R & P & L & M --> S["SHA256SUMS.txt<br/>405 файла"]
 ```
 
 ## ✅ Проверка целостности
 
 ```bash
 cd phase-gyre-atlas/Catalog
-sha256sum -c SHA256SUMS.txt        # все 403 файла (пути от корня атласа)
+sha256sum -c SHA256SUMS.txt        # все 405 файла (пути от корня атласа)
 ```
 
 Особые закреплённые протоколы (проверяются дважды — EN и RU-копии):
@@ -62,7 +62,7 @@ sha256sum -c SHA256SUMS.txt        # все 403 файла (пути от кор
 
 # 🗂 `Catalog/` — the super-archive catalog of the Phase-Gyre Atlas
 
-### **The bilingual visual catalog of the whole archive: 403 files · ~108 MB · six sections · SHA-256 for every file**
+### **The bilingual visual catalog of the whole archive: 405 files · ~113 MB · six sections · SHA-256 for every file**
 
 </div>
 
@@ -75,7 +75,7 @@ and the per-file checksums.
 
 ```bash
 cd phase-gyre-atlas/Catalog
-sha256sum -c SHA256SUMS.txt        # all 403 files (paths relative to the atlas root)
+sha256sum -c SHA256SUMS.txt        # all 405 files (paths relative to the atlas root)
 ```
 
 The two new pinned protocols appear byte-identically in their EN folders and

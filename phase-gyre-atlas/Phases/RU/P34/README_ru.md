@@ -59,6 +59,11 @@ flowchart LR
 
 ## 🎬 Визуальный комплект пластины
 
+![27 слабых киков строго при dΩ/dt > 0: пик энстрофии 3.076 → 2.959 (−3.78%).](graphics/animations/adaptive-brake.gif)
+
+*27 слабых киков строго при dΩ/dt > 0: пик энстрофии 3.076 → 2.959 (−3.78%).*
+
+
 | Артефакт | Файл | Что показывает |
 |---|---|---|
 | Фигура (RU) | [`graphics/fig34_creative_atlas_ru.png`](graphics/fig34_creative_atlas_ru.png) | 6 панелей: LES-полоса · Taylor–Green · Reλ · Ашурст · голономия · хронический LES |
