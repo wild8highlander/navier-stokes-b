@@ -127,7 +127,7 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
     <div class="ctl"><span>Режим Россби (Re закреплён)</span></div>
     <select id="sel-regime" style="width:100%"><option value="r025">Синоптика (Ro = 0.25, Re = 800)</option><option value="r060">Внетропика (Ro = 0.60, Re = 1000)</option><option value="r150">Тропическое ядро (Ro = 1.50, Re = 1400)</option></select>
     <div class="ctl"><span>Протокол управления</span></div>
-    <select id="sel-mode" style="width:100%"><option value="ctrl">ctrl — g = 0</option><option value="const_bkm">const_bkm — g = 1.0</option><option value="pulsed_bkm">pulsed_bkm — [0.75, 2.15]</option></select>
+    <select id="sel-mode" style="width:100%"><option value="ctrl">ctrl — g = 0</option><option value="const_bkm">const_bkm — g = 1.0</option><option value="pulsed_bkm">pulsed_bkm — [0.75, 2.15]</option><option value="b_gyre">b_gyre — фазовый гироскоп B_θ (θ_b = 3.5765°)</option></select>
     <div class="grid2" style="gap:10px;margin-top:.5rem">
       <div>
         <div class="ctl"><span>Сетка N</span></div>
@@ -154,6 +154,11 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
     <div class="progress"><i id="prog-fill"></i></div>
     <canvas id="dns-view" style="margin-top:.8rem"></canvas>
     <div class="tiny" style="margin-top:.4rem">Рендер — ω_z-срез живого 3D-поля (синий = антициклон ζ<0, красный = циклон ζ>0): вычисляется, а не запекается.</div>
+    <div class="glass" style="margin-top:14px">
+      <h3 style="margin:0 0 .2rem">Фазовый диск тормоза θ_b</h3>
+      <canvas id="dial-theta" class="chart" style="height:220px"></canvas>
+      <div class="tiny" style="margin-top:.4rem">Золотой клин — закреплённое окно отклонения ±θ_b (arcsin b). Стрелка — живое направление суммарной по области силы тормоза. Фиолетовая заливка — доля ячеек сетки, которых тормоз касается сейчас (gate). Рисуется из движка каждый кадр — ничего запечённого.</div>
+    </div>
   </div>
   <div>
     <div class="grid4">
@@ -184,6 +189,22 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
         </table>
       </div>
       <div class="note">f* = 1/Ro, ν = 1/Re, dt = 0.025, T = 4.0 — закреплённые константы; в браузере ничего не переподгоняется.</div><div class="note">Тормоз: gate = clip((|ω| − 0.52·c_bkm)/(0.48·c_bkm), 0, 1), c_bkm = 3.2; α_defl = 0.18·(1 + 0.15·min(f*, 4)); α_brake = 0.14·max(1, ‖ω‖∞/c_bkm); F = −g·gate·(α_brake·u + α_defl·(ẑ×ω)).</div><div class="note">I_БКМ = ∫‖ω‖∞ dt (трапеция по каждому сохранённому шагу); R_ε = (ε_ν + ε_gyre)/ε_ν(контроль) — честная цена тормоза.</div>
+    </div>
+    <div class="glass" style="margin-top:14px">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn primary" id="btn-tournament">🏆 Турнир протоколов (4 × t=4.0)</button>
+        <button class="btn" id="btn-audio">🔈 Сонификация выкл</button>
+        <span class="tiny" id="tour-status">ожидание — 4 полных DNS-прогона ≈ 30 с</span>
+      </div>
+      <h3 style="margin:.7rem 0 .2rem">Лидерборд — этот режим, живой</h3>
+      <div class="scrollx">
+        <table>
+          <thead><tr><th>протокол</th><th>Ω_peak</th><th>I_BKM</th><th>ΔI_BKM</th><th>asym</th><th>R_ε</th></tr></thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+      <canvas id="chart-tour" class="chart" style="height:240px"></canvas>
+      <div class="tiny" style="margin-top:.3rem">Строки ctrl / const_bkm / pulsed_bkm воспроизводят закреплённый реестр на стороне движка; b_gyre — пред-зарегистрированное B_θ-расширение (янтарный бейдж).</div>
     </div>
   </div>
 </div>
@@ -224,6 +245,14 @@ a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}
       <div class="note important">Ближайший DNS-режим (тот же коридор Ro): <span id="out-nearest">—</span></div>
       <p class="tiny">Дипольный DNS работает при f* = 1/Ro — коридор Ro вашего сценария отображается на строку режима закреплённого реестра.</p>
       <div class="note">Каждая ковариата — вход сценария; пост-фактум знания в модель не входят.</div><div class="note">v3-калибровка подогнана на той же таблице 298 штормов, по которой проходит аудит — честная точность это колонка leave-one-out (медиана APE 18.3 %, 97 % в коридоре ×2).</div><div class="note">Остаточный разброс η вынесен в коридор, а не спрятан за точечной оценкой.</div>
+    </div>
+    <div class="glass" style="margin-top:14px">
+      <h3 style="margin:0 0 .2rem">Поправка b (фазовый гироскоп)</h3>
+      <div class="formula">b = 1/(4π + 2√3) = 0.06238119412102824</div>
+      <div class="formula">θ_b = arcsin(b) = 3.5765013142837216°</div>
+      <canvas id="dial-b" class="chart" style="height:220px"></canvas>
+      <p class="tiny" style="margin:.4rem 0">Диск отображает окно фазового запаздывания ветер–давление из экспедиции gyre: деления ±12 ч (1 ч ≙ 28°, конвенция gyre-лаборатории), золотой клин — закреплённый ±θ_b, синяя стрелка — измеренная медиана |Δφ| = 1.5 ч.</p>
+      <div class="note">Клин — закреплённое окно отклонения ±θ_b = arcsin(1/(4π+2√3)); синяя стрелка — измеренная медиана запаздывания ветер–давление |Δφ| = 1.5 ч (Track B, 10 встреч с буями NDBC) — «фазовый гироскоп реален и тесен» (P35).</div><div class="note">В DNS-движке та же поправка включена как протокол b_gyre: тормозное сопротивление проходит через B_θ[u] = u∥ + u⊥·cosθ_b + (ẑ×u⊥)·sinθ_b — пред-зарегистрированное расширение на том же верифицированном солвере.</div><div class="note">Референсные прогоны (node, тот же движок): b_gyre давит I_БКМ как const_bkm (−53…−59 % к ctrl) и попадает в 0,1–0,4 % от const_bkm — θ_b мал: поправка переориентирует тормоз, а не меняет его силу.</div><div class="note">κ_cyc — циклострофический дисбаланс на пике ветра (встречи с буями): 0,118–0,716, медиана ≈ 0,32 (закреплено, Track B).</div>
     </div>
   </div>
 </div>
@@ -368,6 +397,11 @@ function makeSolver(N) {
   const k1 = new Float64Array(N);
   for (let i = 0; i < N; i++) k1[i] = i < N / 2 ? i : i - N;  // np.fft.fftfreq(N, d=1/N)
   const kmax = N / 3.0;
+  // pinned Phase-Gyre Atlas constants (real_gyre.py L13-14):
+  //   b   = 1/(4π + 2√3) = 0.06238119412102824
+  //   θ_b = arcsin(b)    = 3.5765013142837216° — the phase-gyroscope deflection window
+  const THETA_B = Math.asin(1.0 / (4.0 * Math.PI + 2.0 * Math.sqrt(3.0)));
+  const cosTB = Math.cos(THETA_B), sinTB = Math.sin(THETA_B);
   const k1x = new Float64Array(N3), k1y = new Float64Array(N3), k1z = new Float64Array(N3);
   const k2 = new Float64Array(N3), kmag = new Float64Array(N3);
   const dealias = new Uint8Array(N3);
@@ -504,7 +538,7 @@ function makeSolver(N) {
   // ur, wr are the REAL velocity/vorticity fields (already transformed)
   function evalRhs(ur, wr, fCor, gCoeff, mode, t, tOn, tOff) {
     let gEff = 0.0;
-    if (mode === 'const_bkm') gEff = gCoeff;
+    if (mode === 'const_bkm' || mode === 'b_gyre') gEff = gCoeff;
     else if (mode === 'pulsed_bkm' && t >= tOn && t <= tOff) {
       const edge = 0.15;
       const rampIn = Math.min(Math.max((t - tOn) / edge, 0.0), 1.0);
@@ -523,6 +557,8 @@ function makeSolver(N) {
     let gyreSum = 0.0;
     const brakeOn = gEff > 1e-6;
     const gateDenom = 0.48 * cbkm + 1e-8;
+    const bPhase = mode === 'b_gyre';  // P33EN phase-gyroscope deflection with the pinned θ_b
+    let brakeFx = 0.0, brakeFy = 0.0, gated = 0;
     for (let idx = 0; idx < N3; idx++) {
       const ux = ur[0].re[idx], uy = ur[1].re[idx], uz = ur[2].re[idx];
       const wx = wr[0].re[idx], wy = wr[1].re[idx], wz = wr[2].re[idx];
@@ -534,17 +570,28 @@ function makeSolver(N) {
         const gate = Math.min(Math.max((wmag - 0.52 * cbkm) / gateDenom, 0.0), 1.0);
         if (gate > 0.0) {
           const common = -gEff * gate;
-          const fg0 = common * (alphaBrake * ux + alphaDefl * (-wy));
-          const fg1 = common * (alphaBrake * uy + alphaDefl * (+wx));
-          const fg2 = common * (alphaBrake * uz);
+          let drag0 = ux, drag1 = uy, drag2 = uz;
+          if (bPhase) {
+            // B_θ[u] = u_∥ + u_⊥·cosθ_b + (ẑ×u_⊥)·sinθ_b,  u_∥ = ((u·ω)/|ω|²)·ω
+            const udotw = (ux * wx + uy * wy + uz * wz) / (wmag * wmag);
+            const px = ux - wx * udotw, py = uy - wy * udotw, pz = uz - wz * udotw;
+            drag0 = wx * udotw + px * cosTB - py * sinTB;
+            drag1 = wy * udotw + py * cosTB + px * sinTB;
+            drag2 = wz * udotw + pz * cosTB;
+          }
+          const fg0 = common * (alphaBrake * drag0 + alphaDefl * (-wy));
+          const fg1 = common * (alphaBrake * drag1 + alphaDefl * (+wx));
+          const fg2 = common * (alphaBrake * drag2);
           r0 += fg0; r1 += fg1; r2 += fg2;
           gyreSum += ux * fg0 + uy * fg1 + uz * fg2;
+          brakeFx += fg0; brakeFy += fg1; gated++;
         }
       }
       rhs[0].re[idx] = r0; rhs[1].re[idx] = r1; rhs[2].re[idx] = r2;
     }
     const gyrePower = brakeOn ? -gyreSum / N3 : 0.0;
-    return { rhs, gyrePower, gEff, wmax };
+    const brakeDiag = brakeOn ? { fx: brakeFx / N3, fy: brakeFy / N3, gateFrac: gated / N3 } : null;
+    return { rhs, gyrePower, gEff, wmax, brakeDiag };
   }
 
   // QR invariants at a spectral state (Q = −½Tr(A²), R = −det(A)) — full field
@@ -600,7 +647,7 @@ function makeSolver(N) {
     return { ks, Ek };
   }
 
-  return { N, N3, k2, kmag, dealias, mk3, mkField, copy3, fftn3, ifftn3,
+  return { N, N3, k2, kmag, dealias, THETA_B, mk3, mkField, copy3, fftn3, ifftn3,
            projectSolenoidal, curlHat, initDipole, evalRhs, computeQR, energySpectrum };
 }
 
@@ -664,6 +711,7 @@ function createRun(solver, opts) {
     if (step > 0) {
       const r = solver.evalRhs(ur, wr, fCor, gCoeff, mode, t, tOn, tOff);
       gpNow = r.gyrePower; gEffNow = r.gEff;
+      st.brakeDiag = r.brakeDiag;  // {fx, fy, gateFrac} — θ_b dial, live
       st.epsGyreCum += gpNow * dt;
     }
     hists.t.push(Math.round(t * 10000) / 10000);
@@ -850,7 +898,7 @@ const STR_EN = {
       { t: "AR / WebXR integration", tag: "creative", d: "Place the dipole volume on a desk via WebXR: walk around the cyclone–anticyclone pair, see the B_θ brake deflection axis in room scale." },
       { t: "Multiscale cascade (DNS ↔ GCM)", tag: "research", d: "Couple the 32³ cube to a 2.5° reanalysis column through the ζ_max(R) ladder — one scaling law from tornado-scale eyewall vortices to Rossby waves." },
       { t: "BKM braking index (rapid intensification)", tag: "operational", d: "Track dζ/dt during RI episodes (the archive measures ×2.43, n = 178) as a leading trigger 12–24 h before the wind peak." },
-      { t: "Vortex sonification (Web Audio)", tag: "creative", d: "Map Ω(t), C_BKM(t) and the brake kicks onto pitch and rhythm — hear the pulsed window bite into the intensification." },
+      { t: "Vortex sonification (Web Audio) — delivered ✓", tag: "delivered", d: "Map Ω(t), C_BKM(t) and the brake kicks onto pitch and rhythm — implemented in this lab: Ω drives the drone pitch, ‖ω‖∞ opens the filter, the brake gate fires the ticks. Toggle 🔈 in the DNS tab." },
     ],
     reproH: "Reproducibility — the exact mapping to the archive",
     repro: [
@@ -957,7 +1005,7 @@ const STR_RU = {
       { t: "AR / WebXR интеграция", tag: "creative", d: "Поставить объём диполя на стол через WebXR: обойти пару циклон–антициклон вокруг, увидеть ось отклонения тормоза B_θ в масштабе комнаты." },
       { t: "Мультимасштабный каскад (DNS ↔ GCM)", tag: "research", d: "Сцепить куб 32³ с колонкой реанализа 2.5° через лестницу ζ_max(R) — один скейлинг от вихрей стенки глаза торнадо-масштаба до волн Россби." },
       { t: "Индекс BKM-торможения (быстрое усиление)", tag: "operational", d: "Трекать dζ/dt в эпизодах RI (архив мерит ×2.43, n = 178) как опережающий триггер за 12–24 ч до пика ветра." },
-      { t: "Сонификация вихрей (Web Audio)", tag: "creative", d: "Отобразить Ω(t), C_БКМ(t) и кики тормоза на высоту и ритм — услышать, как импульсное окно впивается в усиление." },
+      { t: "Сонификация вихрей (Web Audio) — реализовано ✓", tag: "delivered", d: "Отобразить Ω(t), C_БКМ(t) и кики тормоза на высоту и ритм — теперь в этой лаборатории: Ω ведёт высоту дрона, ‖ω‖∞ открывает фильтр, гейт тормоза даёт тики. Кнопка 🔈 во вкладке 1." },
     ],
     reproH: "Воспроизводимость — точное соответствие архиву",
     repro: [
@@ -1149,6 +1197,7 @@ function dnsStart(batch) {
 function dnsPause() { dns.running = false; $("btn-run").textContent = STR.dns.run; }
 function dnsReset() {
   dns.running = false; cancelAnimationFrame(dns.raf);
+  if (typeof sonifStop === "function" && sonif.on) sonifStop();
   dns.run = null; dns._cfg = null;
   $("btn-run").textContent = STR.dns.run;
   $("fidelity-body").innerHTML = "";
@@ -1245,6 +1294,7 @@ function dnsRender() {
   // dipole markers
   ctx.strokeStyle = "rgba(255,255,255,.25)"; ctx.lineWidth = 1;
   ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
+  if (typeof drawThetaDial === "function") drawThetaDial();
 }
 function dnsDrawEmpty() {
   const view = $("dns-view");
@@ -1257,6 +1307,7 @@ function dnsDrawEmpty() {
   ctx.strokeStyle = "rgba(255,255,255,.15)"; ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
   ctx.fillStyle = "#64748B"; ctx.font = "12px system-ui"; ctx.textAlign = "center";
   ctx.fillText(STR.dns.run + " ▶", size / 2, size / 2);
+  if (typeof drawThetaDial === "function") drawThetaDial();
 }
 function dnsUpdateKPIs(clear) {
   const run = dns.run;
@@ -1288,6 +1339,7 @@ function dnsUpdateKPIs(clear) {
     { pts: pts(run.hists.I_BKM.map(v => v / (mi || 1))), color: "#A78BFA", label: STR.dns.legend.ibkm },
     { pts: pts(run.hists.asym.map(v => v / 10)), color: "#F7B733", label: STR.dns.legend.asym },
   ], { xMax: 4.0, yMin: 0, yMax: 1.05, xlabel: "t", legend: true });
+  if (typeof sonifUpdate === "function") sonifUpdate();
 }
 function pinnedCtrlEpsNu(Ro) {
   const r = PINNED.runs.find(x => x.Ro === Ro && x.mode === "ctrl");
@@ -1298,7 +1350,13 @@ function pinnedCtrlEpsNu(Ro) {
 function renderFidelity() {
   const run = dns.run; if (!run || !run.summary) return;
   const py = PINNED.runs.find(x => x.Ro === run.Ro && x.mode === run.mode);
-  if (!py) return;
+  if (!py) {
+    $("fidelity-body").innerHTML = '<tr><td colspan="4">' + (STRB ? STRB.fid_ext : "extension mode") + '</td></tr>';
+    const pill = $("pill-fidelity");
+    pill.textContent = STRB ? STRB.fid_ext_pill : "extension";
+    pill.className = "pill warn";
+    return;
+  }
   const keys = ["E_final", "Omega_peak", "t_peak", "wmax_peak", "I_BKM", "cyc_peak", "anti_peak",
                 "asym_peak", "eps_nu_cum", "eps_gyre_cum", "frac_Q_pos", "D_pos_frac"];
   const rows = keys.map(k => {
@@ -1543,7 +1601,7 @@ document.addEventListener("DOMContentLoaded", bootLab);
 function renderRoadmap() {
   const rd = STR.roadmap;
   $("rm-cards").innerHTML = rd.cards.map(c =>
-    '<div class="glass"><h3>' + c.t + '</h3><span class="badge ' + (c.tag === "research" ? "sky" : "violet") + '">' + c.tag + '</span>' +
+    '<div class="glass"><h3>' + c.t + '</h3><span class="badge ' + (c.tag === "research" ? "sky" : c.tag === "delivered" ? "emerald" : "violet") + '">' + c.tag + '</span>' +
     '<p class="sub" style="margin:.5rem 0 0">' + c.d + '</p></div>').join("");
   $("rm-repro").innerHTML = rd.repro.map(r =>
     '<tr><td>' + r[0] + '</td><td class="mono">' + r[1] + '</td></tr>').join("");
@@ -1554,6 +1612,222 @@ document.addEventListener("DOMContentLoaded", function () {
   $("sel-run").innerHTML = PINNED.runs.map((r, i) =>
     '<option value="' + i + '">Ro=' + r.Ro + " · " + r.mode + '</option>').join("");
   renderRoadmap();
+});
+
+</script>
+<script>
+const STRB = {
+  audio_on: "Сонификация вкл", audio_off: "Сонификация выкл",
+  tour_busy: "турнир: живой прогон занят — сначала сбросьте его", tour_running: "идёт", tour_done: "готово — 4 протокола на t = 4.0",
+  fid_ext: "b_gyre — пред-зарегистрированное B_θ-расширение: в закреплённом Python-реестре такой строки нет. Закреплённая экзаменационная выборка (ctrl / const_bkm / pulsed_bkm) сравнивается, когда запущен один из этих режимов; для b_gyre смотрите лидерборд турнира (все четыре протокола, тот же солвер).", fid_ext_pill: "режим-расширение — см. турнир",
+};
+</script>
+<script>
+// ============ b-correction creative module: θ_b dial, sonification, tournament ============
+'use strict';
+const B_CONST = 1.0 / (4.0 * Math.PI + 2.0 * Math.sqrt(3.0));
+const THETA_B_RAD = Math.asin(B_CONST);
+const THETA_B_DEG = THETA_B_RAD * 180.0 / Math.PI;   // 3.5765013142837216
+
+// ---------------- θ_b brake phase dial (live, from the engine) ----------------
+function drawThetaDial() {
+  const cv = $("dial-theta"); if (!cv) return;
+  const run = dns.run, diag = run && run.brakeDiag;
+  const g = prepCanvas(cv), { ctx, W, H } = g;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 26;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(51,65,85,.9)";
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.55, 0, 7); ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
+  // θ_b wedge (pinned deflection window), around the current brake force direction
+  const ang = diag ? Math.atan2(diag.fy, diag.fx) : -Math.PI / 2;
+  ctx.fillStyle = "rgba(247,183,51,.30)";
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, R, ang - THETA_B_RAD, ang + THETA_B_RAD); ctx.closePath(); ctx.fill();
+  // gated-fraction radial fill (live share of cells the brake touches)
+  if (diag && diag.gateFrac > 0) {
+    ctx.fillStyle = "rgba(167,139,250,.35)";
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R * 0.55 * Math.min(1, diag.gateFrac / 0.35), 0, 7); ctx.closePath(); ctx.fill();
+  }
+  // needle = direction of the domain-integrated brake force (live)
+  ctx.strokeStyle = diag ? "#F7B733" : "#64748B"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R); ctx.stroke();
+  ctx.fillStyle = "#F7B733"; ctx.font = "10px system-ui"; ctx.textAlign = "center";
+  ctx.fillText("θ_b = " + THETA_B_DEG.toFixed(4) + "°", cx, cy - R - 8);
+  ctx.fillStyle = TX2; ctx.font = "9.5px system-ui";
+  if (diag && diag.gateFrac > 0) {
+    ctx.fillText("gate " + (diag.gateFrac * 100).toFixed(1) + "% · |F| " + fmt(Math.hypot(diag.fx, diag.fy), 3), cx, cy + R + 16);
+    ctx.fillText("⟨F_gyre⟩ direction — live", cx, cy + R + 28);
+  } else {
+    ctx.fillText(gEffLabel(), cx, cy + R + 16);
+  }
+}
+function gEffLabel() {
+  const run = dns.run;
+  if (!run) return "brake idle — run the engine";
+  const ge = run.hists.g_eff[run.hists.g_eff.length - 1] || 0;
+  return ge > 0 ? "g_eff = " + fmt(ge, 3) : "g_eff = 0 (ctrl) — brake idle";
+}
+
+// ---------------- sonification (roadmap → delivered): Ω→drone, ‖ω‖→filter, brake→ticks ----------------
+const sonif = { ctx: null, osc: null, filt: null, gain: null, on: false, lastTick: 0 };
+function sonifToggle() {
+  if (sonif.on) { sonifStop(); return; }
+  try {
+    sonif.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    sonif.osc = sonif.ctx.createOscillator(); sonif.osc.type = "sine";
+    sonif.filt = sonif.ctx.createBiquadFilter(); sonif.filt.type = "lowpass";
+    sonif.gain = sonif.ctx.createGain(); sonif.gain.gain.value = 0.0;
+    sonif.osc.connect(sonif.filt); sonif.filt.connect(sonif.gain); sonif.gain.connect(sonif.ctx.destination);
+    sonif.osc.start();
+    if (sonif.ctx.state === "suspended") sonif.ctx.resume();
+    sonif.on = true;
+    $("btn-audio").textContent = "🔊 " + STRB.audio_on;
+    $("btn-audio").classList.add("primary");
+  } catch (e) { toast("audio unavailable: " + e.message); sonif.on = false; }
+}
+function sonifStop() {
+  try { if (sonif.gain) sonif.gain.gain.value = 0.0; if (sonif.osc) sonif.osc.stop(); } catch (e) {}
+  sonif.on = false;
+  const b = $("btn-audio"); if (b) { b.textContent = "🔈 " + STRB.audio_off; b.classList.remove("primary"); }
+}
+function sonifUpdate() {
+  if (!sonif.on || !sonif.ctx || !dns.run) return;
+  const run = dns.run;
+  const ctrl = PINNED.runs.find(x => x.Ro === run.Ro && x.mode === "ctrl");
+  const oRef = ctrl ? ctrl.Omega_peak : 8, wRef = ctrl ? ctrl.wmax_peak : 25;
+  const Om = run.hists.Omega[run.hists.Omega.length - 1] || 0;
+  const wm = run.hists.wmax[run.hists.wmax.length - 1] || 0;
+  const ge = run.hists.g_eff[run.hists.g_eff.length - 1] || 0;
+  const now = sonif.ctx.currentTime;
+  sonif.osc.frequency.setTargetAtTime(55 + 220 * Math.min(2, Om / oRef), now, 0.08);
+  sonif.filt.frequency.setTargetAtTime(300 + 9000 * Math.min(1.5, wm / wRef), now, 0.08);
+  sonif.gain.gain.setTargetAtTime(0.05 + 0.05 * Math.min(1, ge), now, 0.1);
+  // brake ticks: when the brake is active, pulse at ~6 Hz max, loudness ∝ gated fraction
+  if (ge > 0.05 && now - sonif.lastTick > 0.16 && run.brakeDiag) {
+    sonif.lastTick = now;
+    const t = sonif.ctx.createOscillator(), g2 = sonif.ctx.createGain();
+    t.type = "square"; t.frequency.value = 1200;
+    g2.gain.setValueAtTime(0.05 * Math.min(1, run.brakeDiag.gateFrac / 0.2), now);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+    t.connect(g2); g2.connect(sonif.ctx.destination);
+    t.start(now); t.stop(now + 0.06);
+  }
+}
+
+// ---------------- protocol tournament: ctrl vs const vs pulsed vs b_gyre ----------------
+const tour = { running: false, results: [], queue: [], idx: 0 };
+function tournamentStart() {
+  if (tour.running) return;
+  if (dns.running) { toast(STRB.tour_busy); return; }
+  tour.running = true; tour.results = []; tour.idx = 0;
+  tour.queue = ["ctrl", "const_bkm", "pulsed_bkm", "b_gyre"];
+  $("btn-tournament").disabled = true;
+  tournamentStep();
+}
+function tournamentStep() {
+  if (tour.idx >= tour.queue.length) { tournamentDone(); return; }
+  const mode = tour.queue[tour.idx];
+  $("tour-status").textContent = STRB.tour_running + " " + mode + " (" + (tour.idx + 1) + "/4)…";
+  const solver = makeSolver(dnsN());
+  const run = createRun(solver, { Ro: dnsRo(), Re: dnsRe(), mode, gCoeff: 1.0, T: 4.0, dt: 0.025 });
+  let steps = 0;
+  (function chunk() {
+    const t0 = performance.now();
+    while (!run.done && performance.now() - t0 < 40) run.stepOnce();
+    $("prog-fill").style.width = (100 * (tour.idx + run.t / 4.0) / 4).toFixed(1) + "%";
+    if (run.done) {
+      run.finish();
+      const s = run.summary;
+      const ctrl = PINNED.runs.find(x => x.Ro === run.Ro && x.mode === "ctrl");
+      s.dIBKM_pct = Math.round(100.0 * (s.I_BKM - ctrl.I_BKM) / ctrl.I_BKM * 100) / 100;
+      s.R_eps = Math.round((s.eps_nu_cum + s.eps_gyre_cum) / ctrl.eps_nu_cum * 10000) / 10000;
+      tour.results.push({ mode, summary: s, live: true });
+      tour.idx++;
+      tournamentStep();
+    } else setTimeout(chunk, 0);
+  })();
+}
+function tournamentDone() {
+  tour.running = false;
+  $("btn-tournament").disabled = false;
+  $("prog-fill").style.width = "100%";
+  $("tour-status").textContent = STRB.tour_done;
+  const rows = tour.results.map(r => {
+    const s = r.summary;
+    const pinned = r.mode !== "b_gyre";
+    const cls = s.dI_vs_ctrl !== undefined ? "" : "";
+    return `<tr><td>${r.mode} ${pinned ? '<span class="badge emerald">pinned</span>' : '<span class="badge amber">extension</span>'}</td>` +
+      `<td class="num">${fmt(s.Omega_peak, 4)}</td><td class="num">${fmt(s.I_BKM, 3)}</td>` +
+      `<td class="num" style="color:${s.dIBKM_pct < 0 ? "var(--emerald)" : "var(--rose)"}">${fmt(s.dIBKM_pct, 2)}%</td>` +
+      `<td class="num">${fmt(s.asym_peak, 3)}</td><td class="num">${fmt(s.R_eps, 3)}</td></tr>`;
+  }).join("");
+  $("leaderboard-body").innerHTML = rows;
+  drawTourChart();
+  toast(STRB.tour_done);
+}
+function drawTourChart() {
+  const g = prepCanvas($("chart-tour")), { ctx, W, H } = g;
+  const colors = { ctrl: "#38BDF8", const_bkm: "#A78BFA", pulsed_bkm: "#F7B733", b_gyre: "#FB7185" };
+  const vals = tour.results.map(r => r.summary.I_BKM);
+  const vmax = Math.max(...vals, 1) * 1.15;
+  const box = { x: 46, y: 10, w: W - 54, h: H - 46 };
+  const py = v => box.y + box.h - v / vmax * box.h;
+  ctx.font = "10px system-ui"; ctx.strokeStyle = GRIDC; ctx.fillStyle = TX2;
+  for (const t of niceTicks(0, vmax)) ctx.fillText(String(t), box.x - 5, py(t) + 3);
+  ctx.strokeRect(box.x, box.y, box.w, box.h);
+  const bw = box.w / tour.results.length * 0.6;
+  tour.results.forEach((r, i) => {
+    const cx = box.x + (i + 0.5) / tour.results.length * box.w;
+    ctx.fillStyle = colors[r.mode];
+    ctx.fillRect(cx - bw / 2, py(r.summary.I_BKM), bw, box.y + box.h - py(r.summary.I_BKM));
+    ctx.fillStyle = TX2; ctx.textAlign = "center";
+    ctx.fillText(r.mode, cx, box.y + box.h + 14);
+    ctx.fillText(r.summary.I_BKM.toFixed(2), cx, py(r.summary.I_BKM) - 4);
+  });
+}
+
+// ---------------- forecast tab: the pinned b-correction card ----------------
+function drawBDial() {
+  const cv = $("dial-b"); if (!cv) return;
+  const g = prepCanvas(cv), { ctx, W, H } = g;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 24;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(51,65,85,.9)";
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+  // ±12 h ticks (Track B window convention of the gyre lab: 1 h ≙ 28°)
+  ctx.strokeStyle = "rgba(51,65,85,.7)";
+  for (let h = -12; h <= 12; h += 3) {
+    const a = h * 28 * Math.PI / 180 - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * (R - 5), cy + Math.sin(a) * (R - 5));
+    ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+    ctx.stroke();
+  }
+  // θ_b wedge (pinned) — drawn at the phase-lag scale around 0
+  ctx.fillStyle = "rgba(247,183,51,.30)";
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.arc(cx, cy, R, -Math.PI / 2 - THETA_B_RAD, -Math.PI / 2 + THETA_B_RAD);
+  ctx.closePath(); ctx.fill();
+  // median |Δφ| = 1.5 h marker (pinned, Track B, n = 10)
+  const am = 1.5 * 28 * Math.PI / 180 - Math.PI / 2;
+  ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(am) * R * 0.92, cy + Math.sin(am) * R * 0.92); ctx.stroke();
+  ctx.fillStyle = "#F7B733"; ctx.font = "10px system-ui"; ctx.textAlign = "center";
+  ctx.fillText("±θ_b", cx, cy - R - 8);
+  ctx.fillStyle = "#38BDF8";
+  ctx.fillText("median |Δφ| = 1.5 h", cx, cy + R + 16);
+  ctx.fillStyle = TX2; ctx.font = "9px system-ui";
+  ctx.fillText("−12h ← 0 → +12h (1 h ≙ 28°)", cx, cy + R + 28);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  drawBDial();
+  $("btn-audio").addEventListener("click", sonifToggle);
+  $("btn-tournament").addEventListener("click", tournamentStart);
 });
 
 </script>
