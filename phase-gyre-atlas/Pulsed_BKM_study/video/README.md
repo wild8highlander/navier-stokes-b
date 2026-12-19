@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.1 KB |  |
+| [`README.md`](README.md) | 990 B |  |
 | [`vortex_gyre_dns_3d.mp4`](vortex_gyre_dns_3d.mp4) | 1.6 MB | control vs pulsed brake, Re = 1600, TG 32³ |
 
 ## Place in the atlas

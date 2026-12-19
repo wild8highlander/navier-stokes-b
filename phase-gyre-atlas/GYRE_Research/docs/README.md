@@ -4,7 +4,7 @@
 
 ### **the expedition methodology + the Plate Ⅷ pages (EN/RU)**
 
-<kbd>6 files</kbd> <kbd>33 KB</kbd> <kbd>2 languages</kbd>
+<kbd>7 files</kbd> <kbd>34 KB</kbd> <kbd>2 languages</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -23,6 +23,7 @@
 | [`METHODOLOGY_RU.md`](METHODOLOGY_RU.md) | 8.1 KB | the expedition methodology (RU) |
 | [`PREDICTABILITY_EN.md`](PREDICTABILITY_EN.md) | 7.6 KB | the Track-E predictive formula sheet (EN, canonical) |
 | [`PREDICTABILITY_RU.md`](PREDICTABILITY_RU.md) | 11.4 KB | the predictive formula sheet (RU twin) |
+| [`README.md`](README.md) | 1.4 KB |  |
 | [`RU/`](RU/) | 📁 |  |
 
 ## Place in the atlas

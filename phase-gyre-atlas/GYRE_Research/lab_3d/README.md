@@ -4,7 +4,7 @@
 
 ### **the offline 3-D labs of the field expedition**
 
-<kbd>2 files</kbd> <kbd>3007 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
+<kbd>4 files</kbd> <kbd>5702 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -18,8 +18,10 @@
 
 | file | size | role |
 |---|---:|---|
+| [`README.md`](README.md) | 1.1 KB |  |
 | [`index.html`](index.html) | 309.5 KB | the offline 3-D lab of Plate Ⅷ |
 | [`predictor.html`](predictor.html) | 2.6 MB | the predictive lab (RU twin) |
+| [`predictor_EN.html`](predictor_EN.html) | 2.6 MB | the predictive lab (EN, canonical) |
 
 ```bash
 python3 -m http.server 8000 --directory lab_3d   # or just open index.html

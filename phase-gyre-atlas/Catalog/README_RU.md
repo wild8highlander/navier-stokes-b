@@ -2,9 +2,9 @@
 
 # 🗂 `Catalog/` — каталог супер-архива Phase-Gyre Atlas
 
-### **Двуязычный визуальный каталог всего архива: 512 файлов · ~119 MB · шесть разделов · SHA-256 на каждый файл**
+### **Двуязычный визуальный каталог всего архива: 514 файлов · ~120 MB · шесть разделов · SHA-256 на каждый файл**
 
-[![Files](https://img.shields.io/badge/файлов-512-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-инвентарь-архива)
+[![Files](https://img.shields.io/badge/файлов-514-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-инвентарь-архива)
 [![Integrity](https://img.shields.io/badge/SHA--256-100%25_файлов-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-english)
 [![Interactive](https://img.shields.io/badge/index.html-визуальный_каталог-38BDF8?style=for-the-badge&labelColor=0B0F1A)](index.html)
 [![Bilingual](https://img.shields.io/badge/языки-RU_·_EN-3776AB?style=for-the-badge&labelColor=0B0F1A)](#-english)
@@ -16,7 +16,7 @@
 ## 🧭 Что это
 
 Эта папка — учётный центр атласа: интерактивный каталог, полный манифест и
-контрольные суммы всех 512 файлов. Открыть [`index.html`](index.html) —
+контрольные суммы всех 514 файлов. Открыть [`index.html`](index.html) —
 двуязычный визуальный каталог с переключателем RU/EN: обложка, видео,
 разделы, статистика.
 

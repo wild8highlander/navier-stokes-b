@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**512 files / 512 файлов · ~119 MB · bilingual RU/EN.**
+**514 files / 514 файлов · ~120 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 

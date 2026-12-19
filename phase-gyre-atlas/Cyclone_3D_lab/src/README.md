@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.7 KB |  |
+| [`README.md`](README.md) | 1.4 KB |  |
 | [`build_lab_3d.py`](build_lab_3d.py) | 22.8 KB | generator of the offline 3-D lab (RU/EN) |
 | [`make_figures.py`](make_figures.py) | 8.7 KB | the diagnostics / asymmetry / QR-spectrum figures |
 | [`render_video.py`](render_video.py) | 8.8 KB | 1280×720 · 20 fps render from the 3-D |ω| fields |

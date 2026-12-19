@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.9 KB |  |
+| [`README.md`](README.md) | 1.7 KB |  |
 | [`generate_figures.py`](generate_figures.py) | 6.1 KB | generates the figures/ |
 | [`protocolith_plate07_creative_atlas.py`](protocolith_plate07_creative_atlas.py) | 24.3 KB | spectral solver + the B_θ operator (the P34EN engine) |
 | [`render_v2_video_and_fig.py`](render_v2_video_and_fig.py) | 7.7 KB | renders video/vortex_gyre_dns_3d.mp4 from the 3-D |ω| fields |

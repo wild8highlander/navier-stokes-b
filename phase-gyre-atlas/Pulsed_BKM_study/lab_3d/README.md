@@ -4,7 +4,7 @@
 
 ### **the offline 3-D lab with a slider panel (RU + EN)**
 
-<kbd>3 files</kbd> <kbd>104 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd> <kbd>no CDN</kbd>
+<kbd>3 files</kbd> <kbd>103 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd> <kbd>no CDN</kbd>
 
 [⬆ Pulsed_BKM_study](../README.md)
 
@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.4 KB |  |
+| [`README.md`](README.md) | 1.1 KB |  |
 | [`index.html`](index.html) | 51.4 KB | the offline 3-D lab (RU UI) |
 | [`index_EN.html`](index_EN.html) | 50.9 KB | the offline 3-D lab (EN UI) |
 

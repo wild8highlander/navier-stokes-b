@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.8 KB |  |
+| [`README.md`](README.md) | 1.5 KB |  |
 | [`deck_bkm_en.png`](deck_bkm_en.png) | 130.6 KB | the BKM sweep gauges (EN) |
 | [`deck_bkm_ru.png`](deck_bkm_ru.png) | 132.0 KB | the BKM sweep gauges: I_BKM, Ω_peak, kicks (RU) |
 | [`deck_cyclone_en.png`](deck_cyclone_en.png) | 195.1 KB | the cyclone brake gauges (EN) |

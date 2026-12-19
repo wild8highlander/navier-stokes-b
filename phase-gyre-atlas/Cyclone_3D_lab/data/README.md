@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.5 KB |  |
+| [`README.md`](README.md) | 1.3 KB |  |
 | [`dns_metrics.csv`](dns_metrics.csv) | 1.7 KB | time-resolved metrics of the 9 runs — the brake-race raw material |
 | [`dns_summary.json`](dns_summary.json) | 1.2 MB | final summary: Ω_peak, ‖ω‖∞, I_BKM, asymmetry, R_ε |
 | [`snapshots_ro06.npz`](snapshots_ro06.npz) | 37.0 MB | 3-D snapshots of the Ro = 0.60 regime for the video render |

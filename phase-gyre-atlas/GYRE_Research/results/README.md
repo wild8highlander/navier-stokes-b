@@ -4,7 +4,7 @@
 
 ### **the pinned Plate Ⅷ protocol + the checksum ledger**
 
-<kbd>2 files</kbd> <kbd>33 KB</kbd> <kbd>JSON</kbd> <kbd>SHA-256</kbd>
+<kbd>3 files</kbd> <kbd>34 KB</kbd> <kbd>JSON</kbd> <kbd>SHA-256</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -18,7 +18,8 @@
 
 | file | size | role |
 |---|---:|---|
-| [`SHA256SUMS.txt`](SHA256SUMS.txt) | 6.9 KB | checksums of all shipped artifacts |
+| [`README.md`](README.md) | 930 B |  |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | 7.7 KB | checksums of all shipped artifacts |
 | [`real-gyre.protocol.json`](real-gyre.protocol.json) | 25.7 KB | the pinned protocol: 10/10 gates, tracks A/A2/B/C |
 
 ## Place in the atlas

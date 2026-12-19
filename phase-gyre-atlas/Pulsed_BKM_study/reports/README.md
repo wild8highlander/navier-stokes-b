@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.0 KB |  |
+| [`README.md`](README.md) | 899 B |  |
 | [`bkm-phase-gyre-report.html`](bkm-phase-gyre-report.html) | 26.3 KB | static report on the sweep (RU) |
 | [`bkm-phase-gyre-report_EN.html`](bkm-phase-gyre-report_EN.html) | 24.5 KB | the EN translation |
 

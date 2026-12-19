@@ -4,7 +4,7 @@
 
 ### **the expedition engines: data fetch, protocol, figures, lab, predictor**
 
-<kbd>8 files</kbd> <kbd>118 KB</kbd> <kbd>Python 3</kbd>
+<kbd>9 files</kbd> <kbd>120 KB</kbd> <kbd>Python 3</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -18,6 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
+| [`README.md`](README.md) | 1.7 KB |  |
 | [`build_lab_3d.py`](build_lab_3d.py) | 25.2 KB | builds the lab_3d/ HTML labs |
 | [`build_protocol.py`](build_protocol.py) | 12.8 KB | builds the pinned real-gyre.protocol.json |
 | [`fetch_realdata.py`](fetch_realdata.py) | 8.4 KB | downloads the measured data: storm tracks, NDBC buoys, SLP |

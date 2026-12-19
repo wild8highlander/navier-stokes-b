@@ -4,7 +4,7 @@
 
 ### **the Plate Ⅷ figures × RU/EN + the BKM ledger GIF + 3-D renders**
 
-<kbd>16 files</kbd> <kbd>2626 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd> <kbd>JPG</kbd>
+<kbd>17 files</kbd> <kbd>2629 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd> <kbd>JPG</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -18,6 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
+| [`README.md`](README.md) | 2.6 KB |  |
 | [`animations/`](animations/) | 📁 |  |
 | [`fig_p35_A2_ledger_175y_en.png`](fig_p35_A2_ledger_175y_en.png) | 219.9 KB | the 175-year ledger (Track A2, EN) |
 | [`fig_p35_A2_ledger_175y_ru.png`](fig_p35_A2_ledger_175y_ru.png) | 219.6 KB | the same figures with RU labels |

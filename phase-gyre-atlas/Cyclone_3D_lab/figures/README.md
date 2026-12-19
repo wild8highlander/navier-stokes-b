@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.9 KB |  |
+| [`README.md`](README.md) | 1.5 KB |  |
 | [`bkm-brake-race.gif`](bkm-brake-race.gif) | 357.6 KB | the BKM brake race: I_BKM bars growing to the 9-run values |
 | [`fig1_diagnostics_sweep.png`](fig1_diagnostics_sweep.png) | 247.6 KB | the diagnostic sweep of Ω, ‖ω‖∞, I_BKM across the controls |
 | [`fig2_asymmetry_coriolis.png`](fig2_asymmetry_coriolis.png) | 178.3 KB | cyclone/anticyclone asymmetry vs the Coriolis parameter |

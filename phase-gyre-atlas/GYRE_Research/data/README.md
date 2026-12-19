@@ -4,7 +4,7 @@
 
 ### **100 % measured data: 175 years of tracks, NDBC buoys, 78 years of SLP**
 
-<kbd>17 files</kbd> <kbd>266 KB</kbd> <kbd>CSV</kbd> <kbd>JSON</kbd> <kbd>NOAA/NDBC</kbd>
+<kbd>18 files</kbd> <kbd>268 KB</kbd> <kbd>CSV</kbd> <kbd>JSON</kbd> <kbd>NOAA/NDBC</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -18,6 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
+| [`README.md`](README.md) | 2.6 KB |  |
 | [`archive_anchor/`](archive_anchor/) | 📁 |  |
 | [`buoy_encounters.csv`](buoy_encounters.csv) | 4.4 KB | 19 NDBC buoy encounters (Track B) |
 | [`buoy_series/`](buoy_series/) | 📁 |  |

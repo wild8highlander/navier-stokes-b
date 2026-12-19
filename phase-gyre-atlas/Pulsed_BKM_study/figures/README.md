@@ -4,7 +4,7 @@
 
 ### **4 pinned figures + the pulsed-sweep GIF**
 
-<kbd>6 files</kbd> <kbd>1814 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd>
+<kbd>6 files</kbd> <kbd>1813 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd>
 
 [⬆ Pulsed_BKM_study](../README.md)
 
@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.7 KB |  |
+| [`README.md`](README.md) | 1.5 KB |  |
 | [`bkm-pulse-sweep.gif`](bkm-pulse-sweep.gif) | 1.1 MB | I_BKM(t) growth for ctrl / const / pulsed at three Re |
 | [`fig1_bkm_sweep_comparison.png`](fig1_bkm_sweep_comparison.png) | 162.5 KB | the integral I_BKM(t) at Re = 500, 1000, 1600 |
 | [`fig2_enstrophy_and_peak_reduction.png`](fig2_enstrophy_and_peak_reduction.png) | 154.4 KB | enstrophy Ω(t) and the peak reduction |

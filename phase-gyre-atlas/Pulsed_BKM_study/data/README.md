@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.9 KB |  |
+| [`README.md`](README.md) | 1.7 KB |  |
 | [`bkm_multiparam_sweep.csv`](bkm_multiparam_sweep.csv) | 1.7 KB | the sweep summary table |
 | [`bkm_multiparam_sweep.json`](bkm_multiparam_sweep.json) | 75.0 KB | full trajectories of the 12 DNS runs (32³) |
 | [`bkm_re_scaling_unified.csv`](bkm_re_scaling_unified.csv) | 530 B | the Re_λ scaling (16³ → 48³) |

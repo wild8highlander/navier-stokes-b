@@ -18,7 +18,7 @@
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 1.1 KB |  |
+| [`README.md`](README.md) | 890 B |  |
 | [`cyclone_report.html`](cyclone_report.html) | 15.8 KB | static report on the 9 runs (RU) |
 | [`cyclone_report_EN.html`](cyclone_report_EN.html) | 14.5 KB | the EN translation |
 
