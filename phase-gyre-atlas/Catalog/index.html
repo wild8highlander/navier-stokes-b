@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHASE GYRE ATLAS — Super Archive Catalog / Каталог супер-архива</title>
+<style>
+  :root {
+    --bg: #070d1a; --panel: #0e172a; --panel2: #111e36; --border: #1f3050;
+    --text: #e6eefc; --muted: #8fa5c8; --cyclone: #ff6b4a; --anti: #38bdf8;
+    --pulse: #34d399; --amber: #fbbf24; --maxw: 980px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+  main { max-width: var(--maxw); margin: 0 auto; padding: clamp(16px, 4vw, 40px); }
+  a { color: var(--anti); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { text-align: center; padding: clamp(24px, 5vw, 56px) 16px 8px; }
+  h1 { font-size: clamp(1.6rem, 6vw, 3rem); margin: 0 0 8px; letter-spacing: 0.04em;
+       background: linear-gradient(90deg, var(--cyclone), var(--amber), var(--anti));
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { color: var(--muted); font-size: clamp(0.9rem, 3vw, 1.05rem); max-width: 720px; margin: 0 auto; }
+  .langbar { display: flex; gap: 10px; justify-content: center; margin: 18px 0 6px; }
+  .langbar button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9999px; padding: 8px 22px; font-size: 0.95rem; cursor: pointer;
+  }
+  .langbar button.on { background: var(--anti); color: #04121f; border-color: var(--anti); font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+           margin: 26px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+          padding: 14px 10px; text-align: center; }
+  .stat b { display: block; font-size: clamp(1.2rem, 4vw, 1.7rem); color: var(--amber); }
+  .stat span { color: var(--muted); font-size: 0.8rem; }
+  .hero { background: var(--panel); border: 1px solid var(--border); border-radius: 24px;
+          overflow: hidden; margin: 22px 0; }
+  .hero img, .hero video { display: block; width: 100%; max-width: 100%; height: auto; background: #000; }
+  .hero .cap { padding: 14px 18px; color: var(--muted); font-size: 0.92rem; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 24px;
+                 padding: clamp(16px, 3.5vw, 28px); margin: 22px 0; }
+  section.card h2 { margin: 0 0 4px; font-size: clamp(1.15rem, 4vw, 1.5rem); }
+  section.card h2 .num { color: var(--cyclone); margin-right: 8px; }
+  .src { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+  .desc { margin: 0 0 14px; font-size: 0.95rem; }
+  ul.files { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+  ul.files li { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+                padding: 8px 12px; font-size: 0.88rem; overflow-wrap: anywhere; }
+  ul.files li a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pill { display: inline-block; border-radius: 9999px; padding: 2px 10px; font-size: 0.72rem;
+          border: 1px solid var(--border); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+  .pill.en { color: var(--pulse); border-color: var(--pulse); }
+  .pill.ru { color: var(--cyclone); border-color: var(--cyclone); }
+  .media2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+  .media2 video { width: 100%; max-width: 100%; height: auto; border-radius: 12px; background: #000; }
+  .mcaption { color: var(--muted); font-size: 0.8rem; margin-top: 4px; text-align: center; }
+  .bkm { background: var(--panel2); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+         border-radius: 12px; padding: 14px 16px; margin: 20px 0; font-size: 0.95rem; }
+  .bkm code { color: var(--amber); font-size: 1rem; }
+  footer { color: var(--muted); text-align: center; font-size: 0.82rem; padding: 30px 16px 46px; }
+  body[data-lang="en"] .ru, body[data-lang="ru"] .en { display: none; }
+  @media (max-width: 640px) {
+    .media2 { grid-template-columns: 1fr; }
+    ul.files li { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body data-lang="en">
+<main>
+  <header>
+    <h1>PHASE&nbsp;GYRE&nbsp;ATLAS</h1>
+    <p class="tagline en">Super-archive catalog — every submitted file, expanded, described and translated. One BKM story: cyclone vs anticyclone, DNS vs real ocean-atmosphere data.</p>
+    <p class="tagline ru">Каталог супер-архива — каждый присланный файл, развёрнутый, описанный и переведённый. Одна история на BKM: циклон против антициклона, DNS против реальных океано-атмосферных данных.</p>
+    <div class="langbar">
+      <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button id="btn-ru" onclick="setLang('ru')">RU</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>148</b><span class="en">files</span><span class="ru">файлов</span></div>
+    <div class="stat"><b>67&nbsp;MB</b><span class="en">total size</span><span class="ru">общий объём</span></div>
+    <div class="stat"><b>8</b><span class="en">uploaded artifacts</span><span class="ru">присланных артефактов</span></div>
+    <div class="stat"><b>2</b><span class="en">languages: RU + EN</span><span class="ru">языка: RU + EN</span></div>
+    <div class="stat"><b>175&nbsp;y</b><span class="en">real-data ledger (HURDAT2)</span><span class="ru">летопись реальных данных (HURDAT2)</span></div>
+  </div>
+
+  <div class="bkm">
+    <span class="en"><b>The physical spine of the archive — the BKM (Beale–Kato–Majda) criterion:</b> a 3D incompressible flow can only blow up if <code>I_BKM = ∫‖ω(·,t)‖∞ dt</code> diverges. Every section below measures, brakes or bridges that integral.</span>
+    <span class="ru"><b>Физический хребет архива — критерий БКМ (Била–Като–Мажды):</b> 3D-поток несжимаемой жидкости может взорваться, только если расходится <code>I_BKM = ∫‖ω(·,t)‖∞ dt</code>. Каждая секция ниже измеряет, тормозит или связывает этот интеграл.</span>
+  </div>
+
+  <div class="hero">
+    <img src="../04_STANDALONE_MEDIA/1797653831827.gif" alt="Cyclone and anticyclone vortices">
+    <div class="cap">
+      <span class="en">Cover art — two counter-rotating helical vortices in a glass tank: cyclone (blue, ζ&gt;0) vs anticyclone (amber, ζ&lt;0). The emblem of the whole atlas.</span>
+      <span class="ru">Обложка — два противовращающихся спиральных вихря в стеклянном баке: циклон (синий, ζ&gt;0) против антициклона (янтарный, ζ&lt;0). Эмблема всего атласа.</span>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">01</span><span class="en">Cyclone — Anticyclone 3D DNS Lab</span><span class="ru">3D DNS-лаборатория «Циклон — Антициклон»</span></h2>
+    <p class="src en">from uploaded <code>cyclone-gyre-atlas-3d-lab.zip</code> — 17 files, byte-exact</p>
+    <p class="src ru">из присланного <code>cyclone-gyre-atlas-3d-lab.zip</code> — 17 файлов, байт-в-байт</p>
+    <p class="desc">
+      <span class="en">Pseudospectral Navier–Stokes on an f-plane, grid 32³, RK2-Heun: a rotating cyclone–anticyclone dipole under a BKM phase-gyroscope brake — constant vs pulsed. <code>const_bkm</code> cuts <code>I_BKM</code> by 53–59% at a dissipation cost of 10.8–12.5×; <code>pulsed_bkm</code> saves ~30% of the energy budget (7.5–8.6×) for −30…−38% of the integral.</span>
+      <span class="ru">Псевдоспектральные уравнения Навье–Стокса на f-плоскости, сетка 32³, RK2-Heun: вращающийся диполь циклон–антициклон под тормозом фазового гироскопа БКМ — постоянным или импульсным. <code>const_bkm</code> срезает <code>I_BKM</code> на 53–59% ценой диссипации 10.8–12.5×; <code>pulsed_bkm</code> экономит ~30% энергобюджета (7.5–8.6×) за −30…−38% интеграла.</span>
+    </p>
+    <ul class="files">
+      <li><a href="../01_CYCLONE_3D_LAB/README.md">01_CYCLONE_3D_LAB/README.md</a><span class="pill ru">RU</span> · <a href="../01_CYCLONE_3D_LAB/README_EN.md">README_EN.md</a><span class="pill en">EN</span></li>
+      <li><a href="../01_CYCLONE_3D_LAB/lab_3d/index.html">lab_3d/index.html</a><span class="pill ru">RU</span> · <a href="../01_CYCLONE_3D_LAB/lab_3d/index_EN.html">index_EN.html</a><span class="pill en">EN</span> <span class="en">— interactive 3D lab, offline</span><span class="ru">— интерактивная 3D-лаборатория, офлайн</span></li>
+      <li><a href="../01_CYCLONE_3D_LAB/reports/cyclone_report.html">reports/cyclone_report.html</a><span class="pill ru">RU</span> · <a href="../01_CYCLONE_3D_LAB/reports/cyclone_report_EN.html">cyclone_report_EN.html</a><span class="pill en">EN</span></li>
+      <li><a href="../01_CYCLONE_3D_LAB/data/dns_metrics.csv">data/dns_metrics.csv</a> · <a href="../01_CYCLONE_3D_LAB/data/dns_summary.json">dns_summary.json</a> · <a href="../01_CYCLONE_3D_LAB/data/snapshots_ro06.npz">snapshots_ro06.npz</a> (37 MB)</li>
+      <li><a href="../01_CYCLONE_3D_LAB/src/simulate_dns.py">src/simulate_dns.py</a> · <a href="../01_CYCLONE_3D_LAB/src/make_figures.py">make_figures.py</a> · <a href="../01_CYCLONE_3D_LAB/src/render_video.py">render_video.py</a> · <a href="../01_CYCLONE_3D_LAB/src/build_lab_3d.py">build_lab_3d.py</a></li>
+    </ul>
+    <div class="media2">
+      <div><video controls src="../04_STANDALONE_MEDIA/cyclone_anticyclone_dns_3d.mp4"></video>
+        <div class="mcaption en">cyclone_anticyclone_dns_3d.mp4 — 1280×720, 20 fps</div>
+        <div class="mcaption ru">cyclone_anticyclone_dns_3d.mp4 — 1280×720, 20 fps</div></div>
+      <div><video controls src="../04_STANDALONE_MEDIA/vortex_gyre_dns_3d.mp4"></video>
+        <div class="mcaption en">vortex_gyre_dns_3d.mp4 — vortex-gyre DNS render</div>
+        <div class="mcaption ru">vortex_gyre_dns_3d.mp4 — рендер DNS вихревой гиры</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">02</span><span class="en">V2 Pulsed BKM Study — Taylor–Green</span><span class="ru">Исследование V2 — импульсный BKM, Тейлор–Грин</span></h2>
+    <p class="src en">from uploaded <code>phase-gyre-atlas-v2-pulsed-3d.zip</code> — 29 files, byte-exact</p>
+    <p class="src ru">из присланного <code>phase-gyre-atlas-v2-pulsed-3d.zip</code> — 29 файлов, байт-в-байт</p>
+    <p class="desc">
+      <span class="en">The phase-gyre operator <code>B_θ[u]</code> with <code>b = 1/(4π+2√3) = 0.062381</code>, <code>θ_b = 3.5765°</code>, applied to Taylor–Green DNS at Re = 500 / 1000 / 1600: multiparameter BKM sweep, enstrophy trajectories, Ashurst alignment, QR-spectrum, and a pulsed brake window <code>t* ∈ [0.75, 2.15]</code>.</span>
+      <span class="ru">Оператор фазовой гиры <code>B_θ[u]</code> с <code>b = 1/(4π+2√3) = 0.062381</code>, <code>θ_b = 3.5765°</code>, приложенный к DNS Тейлора–Грина при Re = 500 / 1000 / 1600: многопараметрический BKM-прогон, траектории энстрофии, выравнивание Ашурста, QR-спектр и импульсное окно тормоза <code>t* ∈ [0.75, 2.15]</code>.</span>
+    </p>
+    <ul class="files">
+      <li><a href="../02_V2_PULSED_BKM_STUDY/README.md">02…/README.md</a><span class="pill ru">RU</span> · <a href="../02_V2_PULSED_BKM_STUDY/README_EN.md">README_EN.md</a><span class="pill en">EN</span></li>
+      <li><a href="../02_V2_PULSED_BKM_STUDY/lab_3d/index.html">lab_3d/index.html</a><span class="pill ru">RU</span> · <a href="../02_V2_PULSED_BKM_STUDY/lab_3d/index_EN.html">index_EN.html</a><span class="pill en">EN</span> <span class="en">— 3D lab with slider panel</span><span class="ru">— 3D-лаборатория с панелью ползунков</span></li>
+      <li><a href="../02_V2_PULSED_BKM_STUDY/reports/bkm-phase-gyre-report.html">reports/bkm-phase-gyre-report.html</a><span class="pill ru">RU</span> · <a href="../02_V2_PULSED_BKM_STUDY/reports/bkm-phase-gyre-report_EN.html">…_EN.html</a><span class="pill en">EN</span></li>
+      <li><a href="../02_V2_PULSED_BKM_STUDY/data/bkm_unified_results.json">data/bkm_unified_results.json</a> · <a href="../02_V2_PULSED_BKM_STUDY/data/bkm_multiparam_sweep.csv">bkm_multiparam_sweep.csv</a> · <a href="../02_V2_PULSED_BKM_STUDY/data/v2_pulsed_qr_spectrum.json">v2_pulsed_qr_spectrum.json</a></li>
+      <li><a href="../02_V2_PULSED_BKM_STUDY/src/run_bkm_empirical_study.py">src/run_bkm_empirical_study.py</a> · <a href="../02_V2_PULSED_BKM_STUDY/src/run_v2_pulsed_qr_spectrum.py">run_v2_pulsed_qr_spectrum.py</a> · <a href="../02_V2_PULSED_BKM_STUDY/archive_original/">archive_original/</a></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">03</span><span class="en">Phases P33EN — P34EN (protocol plates)</span><span class="ru">Фазы P33EN — P34EN (протокол-платы)</span></h2>
+    <p class="src en">from uploaded <code>phase-gyre-atlas-P33EN-P34EN.zip</code> — 15 files, byte-exact, already bilingual</p>
+    <p class="src ru">из присланного <code>phase-gyre-atlas-P33EN-P34EN.zip</code> — 15 файлов, байт-в-байт, уже двуязычные</p>
+    <p class="desc">
+      <span class="en">Two archived protocol plates of the B·BRIDGE module: P33EN “proj-lamb-delta” (Lamb–Oseen projection deltas) and P34EN “creative-atlas”, with plate generators, summary graphics and pinned protocol JSONs.</span>
+      <span class="ru">Две архивные протокол-платы модуля B·BRIDGE: P33EN «proj-lamb-delta» (дельты проекции Лэмба–Озеена) и P34EN «creative-atlas», с генераторами плат, сводной графикой и закреплёнными JSON-протоколами.</span>
+    </p>
+    <ul class="files">
+      <li><a href="../03_PHASES_P33EN_P34EN/P33EN/README_RU.md">P33EN/README_RU.md</a><span class="pill ru">RU</span> · <a href="../03_PHASES_P33EN_P34EN/P33EN/README.md">README.md</a><span class="pill en">EN</span></li>
+      <li><a href="../03_PHASES_P33EN_P34EN/P34EN/README_RU.md">P34EN/README_RU.md</a><span class="pill ru">RU</span> · <a href="../03_PHASES_P33EN_P34EN/P34EN/README.md">README.md</a><span class="pill en">EN</span></li>
+      <li><a href="../03_PHASES_P33EN_P34EN/P33EN/results/proj-lamb-delta.protocol.json">P33EN/results/proj-lamb-delta.protocol.json</a> · <a href="../03_PHASES_P33EN_P34EN/P34EN/results/creative-atlas-p34en.protocol.json">P34EN/results/creative-atlas-p34en.protocol.json</a></li>
+      <li><a href="../03_PHASES_P33EN_P34EN/phase-gyre-atlas-P33-P34-3D-trailer.mp4">phase-gyre-atlas-P33-P34-3D-trailer.mp4</a> (4.5 MB)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">04</span><span class="en">Standalone Media — the 8 uploaded files</span><span class="ru">Автономные медиа — 8 присланных файлов</span></h2>
+    <p class="src en">byte-exact copies; the two Russian HTML originals now have English twins</p>
+    <p class="src ru">копии байт-в-байт; у двух русских HTML-оригиналов теперь есть английские близнецы</p>
+    <ul class="files">
+      <li><a href="../04_STANDALONE_MEDIA/1797653831827.gif">1797653831827.gif</a> <span class="en">— cover art, 30 frames</span><span class="ru">— обложка, 30 кадров</span></li>
+      <li><a href="../04_STANDALONE_MEDIA/cyclone_anticyclone_dns_3d.mp4">cyclone_anticyclone_dns_3d.mp4</a> · <a href="../04_STANDALONE_MEDIA/vortex_gyre_dns_3d.mp4">vortex_gyre_dns_3d.mp4</a></li>
+      <li><a href="../04_STANDALONE_MEDIA/lab3d_cyclone_anticyclone_BKM_RU.html">lab3d_cyclone_anticyclone_BKM_RU.html</a><span class="pill ru">RU</span> · <a href="../04_STANDALONE_MEDIA/lab3d_cyclone_anticyclone_BKM_EN.html">…_EN.html</a><span class="pill en">EN</span></li>
+      <li><a href="../04_STANDALONE_MEDIA/report_cyclone_dns_BKM_RU.html">report_cyclone_dns_BKM_RU.html</a><span class="pill ru">RU</span> · <a href="../04_STANDALONE_MEDIA/report_cyclone_dns_BKM_EN.html">…_EN.html</a><span class="pill en">EN</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">05</span><span class="en">Real-Gyre BKM Research — empirical data</span><span class="ru">Исследование BKM на реальных данных</span></h2>
+    <p class="src en">built in this workspace from real datasets — the empirical heart of the atlas</p>
+    <p class="src ru">создано в этой рабочей области на реальных наборах данных — эмпирическое сердце атласа</p>
+    <p class="desc">
+      <span class="en">Four real-data tracks measured through the BKM lens: (A) IBTrACS storm atlas 2024–2026; (A2) HURDAT2 ledger 1851–2025, 175 years; (B) NDBC buoy encounters — wind, waves, pressure; (C) NCEP/NCAR SLP gyre field 1948–2025, 78-year ledger; plus (D) the DNS↔REALITY bridge that maps dimensionless DNS regimes onto real storms (BERYL 2024, IDA 2021, HELENE 2024 field peaks).</span>
+      <span class="ru">Четыре трека реальных данных сквозь призму BKM: (A) атлас штормов IBTrACS 2024–2026; (A2) летопись HURDAT2 1851–2025, 175 лет; (B) встречи с буями NDBC — ветер, волны, давление; (C) поле SLP NCEP/NCAR 1948–2025, летопись 78 лет; плюс (D) мост DNS↔РЕАЛЬНОСТЬ, отображающий безразмерные режимы DNS на реальные шторма (пики полей BERYL 2024, IDA 2021, HELENE 2024).</span>
+    </p>
+    <ul class="files">
+      <li><a href="../05_REAL_GYRE_RESEARCH/README_RU.md">05…/README_RU.md</a><span class="pill ru">RU</span> · <a href="../05_REAL_GYRE_RESEARCH/README.md">README.md</a><span class="pill en">EN</span></li>
+      <li><a href="../05_REAL_GYRE_RESEARCH/docs/METHODOLOGY_RU.md">docs/METHODOLOGY_RU.md</a><span class="pill ru">RU</span> · <a href="../05_REAL_GYRE_RESEARCH/docs/METHODOLOGY_EN.md">METHODOLOGY_EN.md</a><span class="pill en">EN</span></li>
+      <li><a href="../05_REAL_GYRE_RESEARCH/DATA_SOURCES.md">DATA_SOURCES.md</a> <span class="en">— all source URLs</span><span class="ru">— все ссылки на источники</span></li>
+      <li><a href="../05_REAL_GYRE_RESEARCH/results/real-gyre.protocol.json">results/real-gyre.protocol.json</a> <span class="en">— pinned protocol + gates</span><span class="ru">— закреплённый протокол + гейты</span></li>
+      <li><a href="../05_REAL_GYRE_RESEARCH/graphics/">graphics/</a> <span class="en">— 14 plates (7 scenes × RU/EN)</span><span class="ru">— 14 плат (7 сцен × RU/EN)</span> · <a href="../05_REAL_GYRE_RESEARCH/data/">data/</a> · <a href="../05_REAL_GYRE_RESEARCH/lab_3d/index.html">lab_3d/index.html</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="en">Every file pinned by <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> · manifest: <a href="MANIFEST.md">MANIFEST.md</a> · License: MIT · Push as-is — the tree is git-ready.</span>
+    <span class="ru">Каждый файл закреплён в <a href="SHA256SUMS.txt">SHA256SUMS.txt</a> · манифест: <a href="MANIFEST.md">MANIFEST.md</a> · Лицензия: MIT · Пушьте как есть — дерево готово к git.</span>
+  </footer>
+</main>
+<script>
+  function setLang(l) {
+    document.body.setAttribute('data-lang', l);
+    document.getElementById('btn-en').className = l === 'en' ? 'on' : '';
+    document.getElementById('btn-ru').className = l === 'ru' ? 'on' : '';
+    document.documentElement.lang = l;
+  }
+</script>
+</body>
+</html>

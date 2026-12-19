@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Циклон и антициклон: 3D DNS с фазовым гироскопом БКМ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+ color-scheme: light dark;
+ --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+ --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+ --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+ --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+ --ease: cubic-bezier(0.2, 0, 0, 1);
+ --surface: #faf9f9; --surface-bright: #ffffff; --surface-dim: #f2f0f0; --surface-high: #e6e6e6;
+ --on-surface: #000000; --on-surface-variant: rgba(0,0,0,0.55); --on-surface-low: rgba(0,0,0,0.08); --stroke: rgba(0,0,0,0.12);
+ --accent: #3186ff; --accent-bg: #f0f5fa;
+ --positive: #008052; --positive-bg: #eef6f0;
+ --warning: #7a5200; --warning-bg: #f8f5ec;
+ --error: #c52824; --error-bg: #faf1f1;
+ --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased; }
+main.lumi-root {
+ --page-px: 16px; width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+ display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+ container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) { main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; } }
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: currentColor; text-decoration-thickness: 0.08em; text-decoration-skip-ink: none; text-underline-offset: 0.23em; }
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@container lumi (min-width: 520px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 22px; line-height: 28px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+.lumi-card { width: 100%; margin: 0; background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl); display: flex; flex-direction: column; gap: var(--sp-l); }
+@container lumi (max-width: 420px) { .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; } }
+.pan-container { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px)); width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px)); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) { th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); } }
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 18px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--accent { background: var(--data-3); }
+.bar-fill--pos { background: var(--positive); }
+.callout { width: 100%; margin: 0; background: var(--warning-bg); border-radius: var(--r-well); padding: 14px 16px; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px; }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--warning); }
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; }
+.tag { display: inline-flex; align-items: center; width: fit-content; font-size: 13px; line-height: 17px; font-weight: 540; padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); margin-bottom: 8px; margin-inline-start: -10px; }
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 4px; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+  <header>
+    <h1>Циклон и антициклон: 3D DNS с фазовым гироскопом</h1>
+    <p class="intro">Результаты трёхмерного расчёта вращающегося атмосферного диполя на f-плоскости (сетка 32³) и честное сравнение постоянного и импульсного торможения по критерию БКМ.</p>
+  </header>
+
+  <section class="facts" aria-label="Ключевые показатели">
+    <div class="fact"><b>−59,2%</b><span>снижение I_BKM, const_bkm (Ro=1.5)</span></div>
+    <div class="fact"><b>−38,5%</b><span>снижение I_BKM, pulsed_bkm (Ro=1.5)</span></div>
+    <div class="fact"><b>1,52–1,85</b><span>асимметрия пиков ζ+/|ζ−|</span></div>
+    <div class="fact"><b>−30%</b><span>экономия цены R_ε при импульсе</span></div>
+  </section>
+
+  <section>
+    <h2>Сравнение режимов при трёх числах Россби</h2>
+    <p>При ослаблении вращения Земли (рост числа Россби от синоптического Ro = 0.25 до тропического Ro = 1.50) трёхмерное растяжение вихревых нитей в базовом потоке (ctrl) усиливается, и пик энстрофии Ω<sub>peak</sub> вырастает с 3,09 до 12,69.</p>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr><th>Режим</th><th>Управление</th><th>Ω<sub>peak</sub> (Δ%)</th><th>I_BKM / R_ε</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ro = 0.25 (f* = 4.0)</td><td>ctrl</td><td class="num">3,09 (0%)</td><td class="num">65,3 / 1,0×</td></tr>
+          <tr><td>Ro = 0.25</td><td>const_bkm</td><td class="num">1,83 (−40,7%)</td><td class="num">30,7 / 11,6×</td></tr>
+          <tr><td>Ro = 0.25</td><td>pulsed_bkm</td><td class="num">2,04 (−34,2%)</td><td class="num">45,6 / 8,2×</td></tr>
+          <tr><td>Ro = 0.60 (f* = 1.67)</td><td>ctrl</td><td class="num">7,93 (0%)</td><td class="num">79,3 / 1,0×</td></tr>
+          <tr><td>Ro = 0.60</td><td>const_bkm</td><td class="num">1,83 (−76,9%)</td><td class="num">34,8 / 10,8×</td></tr>
+          <tr><td>Ro = 0.60</td><td>pulsed_bkm</td><td class="num">2,70 (−66,0%)</td><td class="num">53,0 / 7,5×</td></tr>
+          <tr><td>Ro = 1.50 (f* = 0.67)</td><td>ctrl</td><td class="num">12,69 (0%)</td><td class="num">86,3 / 1,0×</td></tr>
+          <tr><td>Ro = 1.50</td><td>const_bkm</td><td class="num">1,83 (−85,6%)</td><td class="num">35,2 / 12,5×</td></tr>
+          <tr><td>Ro = 1.50</td><td>pulsed_bkm</td><td class="num">3,96 (−68,8%)</td><td class="num">53,1 / 8,6×</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Снижение интеграла БКМ по стратегиям</h2>
+    <figure class="lumi-card">
+      <div class="bars">
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 1.50 · const_bkm</span><span class="tnum">−59,2%</span></div>
+          <div class="bar-fill bar-fill--accent" style="width: 100%"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 0.60 · const_bkm</span><span class="tnum">−56,1%</span></div>
+          <div class="bar-fill bar-fill--accent" style="width: 94.8%"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 0.25 · const_bkm</span><span class="tnum">−53,0%</span></div>
+          <div class="bar-fill bar-fill--accent" style="width: 89.5%"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 1.50 · pulsed_bkm</span><span class="tnum">−38,5%</span></div>
+          <div class="bar-fill bar-fill--pos" style="width: 65.0%"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 0.60 · pulsed_bkm</span><span class="tnum">−33,2%</span></div>
+          <div class="bar-fill bar-fill--pos" style="width: 56.1%"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>Ro = 0.25 · pulsed_bkm</span><span class="tnum">−30,3%</span></div>
+          <div class="bar-fill bar-fill--pos" style="width: 51.2%"></div>
+        </div>
+      </div>
+      <figcaption>Относительное сокращение кумулятивного интеграла БКМ I<sub>BKM</sub> = ∫ ‖ω‖<sub>∞</sub> dt к базовому потоку ctrl за t* ∈ [0, 4].</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Постоянный против импульсного тормоза</h2>
+    <div class="dual">
+      <div>
+        <span class="tag">const_bkm</span>
+        <p>Максимальное подавление пиковой завихренности (‖ω‖<sub>∞</sub> падает на 36–63%). Однако ядро гасится сразу с t* = 0, поэтому суммарная цена диссипации достигает 10,8–12,5× базовой вязкости.</p>
+      </div>
+      <div>
+        <span class="tag tag--pos">pulsed_bkm</span>
+        <p>Активен только в окне интенсификации t* ∈ [0.75, 2.15]. Сокращает I<sub>BKM</sub> на 30–38%, снижая затраты энергии на 29–32% (R<sub>ε</sub> = 7,5–8,6×). До открытия шлюза циклон успевает обогнать антициклон (асимметрия до 1,85).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Эмпирические ориентиры атмосферы</h2>
+    <p>Для привязки безразмерного расчёта использованы опубликованные параметры реальной атмосферы: на 45° с. ш. параметр Кориолиса составляет f ≈ 1,03 × 10<sup>−4</sup> с<sup>−1</sup>, на 15° с. ш. — 3,76 × 10<sup>−5</sup> с<sup>−1</sup>. Относительная завихренность внетропических циклонов на уровне 850 гПа обычно равна (1–3) × 10<sup>−4</sup> с<sup>−1</sup> (пики до 8,6 × 10<sup>−4</sup> с<sup>−1</sup>), а ветер в зрелых тропических циклонах превышает 50 м/с.</p>
+    <p>В полугеострофических моделях (sQG+1, Ro = 0.1) циклоны стабильно компактнее и сильнее антициклонов (+3,27 против −1,50 по амплитуде, отношение ~2,18). В нашем 3D DNS это соотношение пиков держится на уровне 1,52–1,85.</p>
+  </section>
+
+  <section>
+    <div class="callout">
+      <div class="callout-title">Честные ограничения модели</div>
+      <div>Эмпирические числа взяты из литературы, а 3D поля получены на периодическом кубе [0, 2π]³ без влажной конвекции, орографии и пограничного слоя. Сетка 32³ воспроизводит крупномасштабный каскад, но не заменяет мезомасштабный прогноз погоды.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li>Hakim, G. J., Snyder, C., &amp; Muraki, D. J. (2002). <a href="https://journals.ametsoc.org/view/journals/atsc/59/16/1520-0469_2002_059_2405_ansmfc_2.0.co_2.xml" target="_blank" rel="noopener noreferrer">A New Surface Model for Cyclone–Anticyclone Asymmetry</a>. Journal of the Atmospheric Sciences.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Coriolis_frequency" target="_blank" rel="noopener noreferrer">Coriolis frequency</a> — mid-latitude and tropical parameter values (f = 2Ω sin φ).</li>
+      <li><a href="https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch13-Cyclones-v102.pdf" target="_blank" rel="noopener noreferrer">Practical Meteorology, Ch. 13: Extratropical Cyclones</a> — UBC EOAS.</li>
+      <li><a href="https://www.mdpi.com/2073-4433/15/2/230" target="_blank" rel="noopener noreferrer">Objective Algorithm for Detection and Tracking of Extratropical Cyclones</a>. Atmosphere (2024).</li>
+      <li><a href="https://cyclone.wmo.int/pdf/Chapter-Four.pdf" target="_blank" rel="noopener noreferrer">Global Guide to Tropical Cyclone Forecasting, Ch. 4</a> — WMO.</li>
+      <li>Wu, L. et al. (2018). <a href="https://www.pnas.org/doi/10.1073/pnas.1807217115" target="_blank" rel="noopener noreferrer">Prevalence of tornado-scale vortices in the tropical cyclone eyewall</a>. PNAS.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

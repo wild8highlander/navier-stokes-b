@@ -1,0 +1,897 @@
+{
+ "protocol": "p35x · real-gyre",
+ "title": "P35EN · Plate Ⅷ · THE REAL GYRE — the field expedition",
+ "module": "B·BRIDGE / Phase-Gyre Atlas continuation (studies №28–№34 upstream)",
+ "generated_utc": "2026-12-19T05:57:16.652580+00:00",
+ "language": "EN (this protocol); RU twin in docs/RU/P35",
+ "constants": {
+  "b": 0.06238119412102824,
+  "theta_b_rad": 0.062421723636155446,
+  "theta_b_deg": 3.5765013142837216
+ },
+ "scope": "Every number below is computed from measured / archived physical data (NOAA IBTrACS v04r01 best tracks, NOAA HURDAT2 1851–2025, NDBC buoy instruments, NCEP/NCAR Reanalysis-1 SLP fields). No synthetic field, no DNS field, no random seed enters any measured value.",
+ "definitions": {
+  "zeta_max": "2·V/RMW — Rankine solid-body angular velocity of the TC core (s⁻¹)",
+  "I_BKM_storm": "∫ ζ_max dt over the storm's best-track fixes (s⁻¹·h)",
+  "C_BKM_storm": "max(ζ_max)/rms(ζ_max) — crest factor (mirror of P34EN ‖ω‖∞/ω_rms)",
+  "dphi_phase": "t(P_min) − t(V_max) within a storm / buoy window (h)",
+  "omega_proxy_buoy": "V_buoy/r(t) — angular velocity of the flow at the instrument (s⁻¹)",
+  "I_BKM_buoy": "∫ ω_proxy dt, gaps linearly interpolated (s⁻¹·h)",
+  "C_BKM_buoy": "max(GST/WSPD) — instrument gust crest factor",
+  "kappa_cyclostrophic": "ρV²/r ÷ (Δp/r) at peak wind (gradient/friction diagnostics)",
+  "zeta_g_field": "(1/(ρf))·∇²p on the 2.5° NCEP/NCAR R1 grid (s⁻¹)",
+  "A_field": "mean(ζ|ζ>0)/|mean(ζ|ζ<0)| — cyclone-vs-anticyclone asymmetry",
+  "I_BKM_field": "Σ_t max|ζ_g|·Δt over an event window (s⁻¹·h)",
+  "PDI": "∫ V³ dt (kt³·h, HURDAT2 convention), Emanuel's Power Dissipation Index analog"
+ },
+ "tracks": {
+  "A_storm_atlas": {
+   "data": "IBTrACS v04r01 last3years (seasons 2024–2026, global)",
+   "n_storms": 323,
+   "n_with_wind": 320,
+   "n_with_zeta": 298,
+   "zeta_max_record_s1": 0.018333317494600432,
+   "zeta_max_record_storm": "MELISSA",
+   "I_BKM_top15": [
+    {
+     "name": "DOLPHIN",
+     "season": 2026,
+     "basin": "WP",
+     "wind_max_kt": 144.0,
+     "zeta_max_s1": 0.014222209935205184,
+     "C_BKM_storm": 2.09210998368226,
+     "I_BKM_storm_s1h": 1.9353075319286872,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "SIMON",
+     "season": 2026,
+     "basin": "EP",
+     "wind_max_kt": 135.0,
+     "zeta_max_s1": 0.014999987041036717,
+     "C_BKM_storm": 1.8701652744157868,
+     "I_BKM_storm_s1h": 1.6442644321337987,
+     "hemisphere": "NH",
+     "dphi_phase_h": 6.0
+    },
+    {
+     "name": "GRANT",
+     "season": 2026,
+     "basin": "SI",
+     "wind_max_kt": 119.0,
+     "zeta_max_s1": 0.01322221079913607,
+     "C_BKM_storm": 2.8147590536189804,
+     "I_BKM_storm_s1h": 1.2662337195121394,
+     "hemisphere": "SH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "DUDZAI",
+     "season": 2026,
+     "basin": "SI",
+     "wind_max_kt": 124.0,
+     "zeta_max_s1": 0.013777765874730022,
+     "C_BKM_storm": 2.0822695467631376,
+     "I_BKM_storm_s1h": 1.25672609488382,
+     "hemisphere": "SH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "POLO",
+     "season": 2026,
+     "basin": "EP",
+     "wind_max_kt": 155.0,
+     "zeta_max_s1": 0.008611103671706264,
+     "C_BKM_storm": 1.7883150988911465,
+     "I_BKM_storm_s1h": 1.122539000856178,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "KIKO",
+     "season": 2025,
+     "basin": "EP",
+     "wind_max_kt": 125.0,
+     "zeta_max_s1": 0.01333332181425486,
+     "C_BKM_storm": 2.5450475744095464,
+     "I_BKM_storm_s1h": 1.086096825838709,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "CHIDO",
+     "season": 2025,
+     "basin": "SI",
+     "wind_max_kt": 140.0,
+     "zeta_max_s1": 0.015555542116630669,
+     "C_BKM_storm": 2.4002383502706994,
+     "I_BKM_storm_s1h": 1.048786580533764,
+     "hemisphere": "SH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "MELISSA",
+     "season": 2025,
+     "basin": "NA",
+     "wind_max_kt": 165.0,
+     "zeta_max_s1": 0.018333317494600432,
+     "C_BKM_storm": 2.76221061203479,
+     "I_BKM_storm_s1h": 1.0187152422616956,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "CHAMPI",
+     "season": 2026,
+     "basin": "WP",
+     "wind_max_kt": 159.0,
+     "zeta_max_s1": 0.014222209935205184,
+     "C_BKM_storm": 2.844739397621857,
+     "I_BKM_storm_s1h": 1.0168678865356178,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "VINCE",
+     "season": 2025,
+     "basin": "SI",
+     "wind_max_kt": 145.0,
+     "zeta_max_s1": 0.008055548596112311,
+     "C_BKM_storm": 1.9398194687374581,
+     "I_BKM_storm_s1h": 1.0160197475561206,
+     "hemisphere": "SH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "BERYL",
+     "season": 2024,
+     "basin": "NA",
+     "wind_max_kt": 145.0,
+     "zeta_max_s1": 0.015555542116630669,
+     "C_BKM_storm": 3.4102632289669694,
+     "I_BKM_storm_s1h": 1.0083029765921596,
+     "hemisphere": "NH",
+     "dphi_phase_h": 3.75
+    },
+    {
+     "name": "NOLO",
+     "season": 2026,
+     "basin": "EP",
+     "wind_max_kt": 135.0,
+     "zeta_max_s1": 0.011666656587473003,
+     "C_BKM_storm": 5.623196078340614,
+     "I_BKM_storm_s1h": 0.9835801876505506,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "LOWELL",
+     "season": 2026,
+     "basin": "EP",
+     "wind_max_kt": 140.0,
+     "zeta_max_s1": 0.0077777710583153345,
+     "C_BKM_storm": 2.3102388238049536,
+     "I_BKM_storm_s1h": 0.9154957369091045,
+     "hemisphere": "NH",
+     "dphi_phase_h": 60.0
+    },
+    {
+     "name": "RAGASA",
+     "season": 2025,
+     "basin": "WP",
+     "wind_max_kt": 150.0,
+     "zeta_max_s1": 0.016666652267818573,
+     "C_BKM_storm": 2.597718149715193,
+     "I_BKM_storm_s1h": 0.899440491190055,
+     "hemisphere": "NH",
+     "dphi_phase_h": 0.0
+    },
+    {
+     "name": "ANGGREK",
+     "season": 2024,
+     "basin": "SI",
+     "wind_max_kt": 115.0,
+     "zeta_max_s1": 0.006111105831533478,
+     "C_BKM_storm": 2.3116912168887414,
+     "I_BKM_storm_s1h": 0.8960321171186594,
+     "hemisphere": "SH",
+     "dphi_phase_h": 18.0
+    }
+   ],
+   "hemisphere_ratio_NH_over_absSH": 0.9065726088154366,
+   "hemisphere_ratio_absSH_over_NH": 1.1030556077649858,
+   "phase_abs_lag_median_h": 0.0,
+   "phase_abs_lag_iqr_h": [
+    0.0,
+    6.0
+   ],
+   "ri_slope_ratio_median": 2.43037315523084,
+   "n_ri_storms": 178
+  },
+  "A2_ledger_175y": {
+   "data": "NOAA HURDAT2 Atlantic 1851–2025",
+   "n_storms": 1689,
+   "PDI_mean_1950_1975": 467405085.33653843,
+   "PDI_mean_2000_2025": 648028976.8429487,
+   "PDI_ratio_late_over_early": 1.386439722572463,
+   "peak_season": [
+    2020,
+    {
+     "n_storms": 27,
+     "PDI_kt3h": 831949875.0,
+     "I_W_kth": 165510.0,
+     "n_maj_fixes": 36,
+     "wind_max_kt": 135.0
+    }
+   ],
+   "top_PDI_storms": [
+    {
+     "name": "IVAN",
+     "season": 2004,
+     "PDI_kt3h": 526657193.0
+    },
+    {
+     "name": "IRMA",
+     "season": 2017,
+     "PDI_kt3h": 488400031.0
+    },
+    {
+     "name": "ISABEL",
+     "season": 2003,
+     "PDI_kt3h": 451264062.0
+    },
+    {
+     "name": "UNNAMED",
+     "season": 1899,
+     "PDI_kt3h": 434057062.0
+    },
+    {
+     "name": "UNNAMED",
+     "season": 1932,
+     "PDI_kt3h": 432290625.0
+    }
+   ]
+  },
+  "B_buoy_encounters": {
+   "data": "NDBC stdmet instruments × IBTrACS track geometry",
+   "n_encounters_total": 19,
+   "n_encounters_ok": 10,
+   "n_no_met_archive": 8,
+   "phase_abs_lag_median_h": 1.5,
+   "crest_gust_max": 2.693548387096774,
+   "crest_gust_min": 1.3990086741016108,
+   "crest_quiet_median": 2.4,
+   "omega_proxy_peak_max_s1": 0.0010224099451692753,
+   "kappa_cyclostrophic_values": [
+    0.525,
+    0.177,
+    0.464,
+    0.207,
+    0.355,
+    0.118,
+    0.197,
+    0.467,
+    0.286,
+    0.716
+   ],
+   "events": [
+    {
+     "storm": "IDA",
+     "season": 2021,
+     "buoy": "42084",
+     "min_dist_nm": 14.2,
+     "status": "wind_missing",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "ARLENE",
+     "season": 2023,
+     "buoy": "42003",
+     "min_dist_nm": 4.8,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "HAROLD",
+     "season": 2023,
+     "buoy": "42020",
+     "min_dist_nm": 18.1,
+     "status": "ok",
+     "W_peak_ms": 16.071428571428573,
+     "P_min_hpa": 1001.6571428571427,
+     "omega_proxy_peak_s1": 0.000479590291575977,
+     "I_BKM_buoy_s1h": 0.003134293752295505,
+     "C_BKM_buoy_gust": 1.9344262295081962,
+     "C_BKM_quiet_control": 2.5,
+     "dphi_phase_h": 0.0,
+     "kappa_cyclostrophic": 0.5250608766233864,
+     "r_min_km": 33.510746263475035
+    },
+    {
+     "storm": "IDALIA",
+     "season": 2023,
+     "buoy": "42036",
+     "min_dist_nm": 12.0,
+     "status": "ok",
+     "W_peak_ms": 22.742857142857144,
+     "P_min_hpa": 976.4142857142858,
+     "omega_proxy_peak_s1": 0.0010224099451692753,
+     "I_BKM_buoy_s1h": 0.005488747079114275,
+     "C_BKM_buoy_gust": 2.1538461538461537,
+     "C_BKM_quiet_control": 3.3333333333333335,
+     "dphi_phase_h": 1.0,
+     "kappa_cyclostrophic": 0.1769554732560261,
+     "r_min_km": 22.24436220550625
+    },
+    {
+     "storm": "OPHELIA",
+     "season": 2023,
+     "buoy": "41006",
+     "min_dist_nm": 87.9,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "ALBERTO",
+     "season": 2024,
+     "buoy": "42055",
+     "min_dist_nm": 5.5,
+     "status": "ok",
+     "W_peak_ms": 15.214285714285714,
+     "P_min_hpa": 997.0428571428572,
+     "omega_proxy_peak_s1": 0.0003367227722908273,
+     "I_BKM_buoy_s1h": 0.005067101596292749,
+     "C_BKM_buoy_gust": 2.693548387096774,
+     "C_BKM_quiet_control": 1.5350877192982455,
+     "dphi_phase_h": -1.0,
+     "kappa_cyclostrophic": 0.46429476150925864,
+     "r_min_km": 10.097327177692103
+    },
+    {
+     "storm": "BERYL",
+     "season": 2024,
+     "buoy": "42056",
+     "min_dist_nm": 27.2,
+     "status": "ok",
+     "W_peak_ms": 25.014285714285712,
+     "P_min_hpa": 996.7428571428571,
+     "omega_proxy_peak_s1": 0.0004966689463229329,
+     "I_BKM_buoy_s1h": 0.004756709625438347,
+     "C_BKM_buoy_gust": 1.3990086741016108,
+     "C_BKM_quiet_control": 1.912280701754386,
+     "dphi_phase_h": 0.0,
+     "kappa_cyclostrophic": 0.20711355439379722,
+     "r_min_km": 50.36410248612864
+    },
+    {
+     "storm": "DEBBY",
+     "season": 2024,
+     "buoy": "42036",
+     "min_dist_nm": 24.5,
+     "status": "ok",
+     "W_peak_ms": 19.342857142857145,
+     "P_min_hpa": 998.0571428571428,
+     "omega_proxy_peak_s1": 0.0004257773422805844,
+     "I_BKM_buoy_s1h": 0.005960302617416968,
+     "C_BKM_buoy_gust": 2.388888888888889,
+     "C_BKM_quiet_control": 2.909090909090909,
+     "dphi_phase_h": 1.0,
+     "kappa_cyclostrophic": 0.35517409029649777,
+     "r_min_km": 45.42951261626865
+    },
+    {
+     "storm": "FRANCINE",
+     "season": 2024,
+     "buoy": "42055",
+     "min_dist_nm": 39.2,
+     "status": "ok",
+     "W_peak_ms": 11.485714285714284,
+     "P_min_hpa": 1003.0857142857142,
+     "omega_proxy_peak_s1": 0.00012202380623594857,
+     "I_BKM_buoy_s1h": 0.005053167221914845,
+     "C_BKM_buoy_gust": 2.0566037735849054,
+     "C_BKM_quiet_control": 4.166666666666667,
+     "dphi_phase_h": -10.0,
+     "kappa_cyclostrophic": 0.11839120879120797,
+     "r_min_km": 72.58536780942929
+    },
+    {
+     "storm": "UNNAMED",
+     "season": 2024,
+     "buoy": "41006",
+     "min_dist_nm": 97.1,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "HELENE",
+     "season": 2024,
+     "buoy": "42056",
+     "min_dist_nm": 14.4,
+     "status": "ok",
+     "W_peak_ms": 15.428571428571429,
+     "P_min_hpa": 992.7714285714285,
+     "omega_proxy_peak_s1": 0.0004466677901664307,
+     "I_BKM_buoy_s1h": 0.006413535727899069,
+     "C_BKM_buoy_gust": 1.5018315018315018,
+     "C_BKM_quiet_control": 2.0,
+     "dphi_phase_h": -11.0,
+     "kappa_cyclostrophic": 0.19734588789171517,
+     "r_min_km": 26.60974117091722
+    },
+    {
+     "storm": "MILTON",
+     "season": 2024,
+     "buoy": "41009",
+     "min_dist_nm": 12.6,
+     "status": "ok",
+     "W_peak_ms": 19.928571428571427,
+     "P_min_hpa": 980.5428571428573,
+     "omega_proxy_peak_s1": 0.000785893243081556,
+     "I_BKM_buoy_s1h": 0.004971793597329547,
+     "C_BKM_buoy_gust": 1.9320388349514566,
+     "C_BKM_quiet_control": 2.3,
+     "dphi_phase_h": 2.0,
+     "kappa_cyclostrophic": 0.4674036654135348,
+     "r_min_km": 23.35831618193191
+    },
+    {
+     "storm": "RAFAEL",
+     "season": 2024,
+     "buoy": "42001",
+     "min_dist_nm": 73.4,
+     "status": "ok",
+     "W_peak_ms": 16.685714285714287,
+     "P_min_hpa": 1001.6285714285715,
+     "omega_proxy_peak_s1": 0.00011460673365749239,
+     "I_BKM_buoy_s1h": 0.005780171134064352,
+     "C_BKM_buoy_gust": 1.530534351145038,
+     "C_BKM_quiet_control": 2.0307692307692307,
+     "dphi_phase_h": -9.0,
+     "kappa_cyclostrophic": 0.28623565042875604,
+     "r_min_km": 136.02304000096566
+    },
+    {
+     "storm": "CHANTAL",
+     "season": 2025,
+     "buoy": "41010",
+     "min_dist_nm": 90.2,
+     "status": "ok",
+     "W_peak_ms": 12.657142857142857,
+     "P_min_hpa": 1011.4999999999999,
+     "omega_proxy_peak_s1": 6.648368767010588e-05,
+     "I_BKM_buoy_s1h": 0.005051643626321337,
+     "C_BKM_buoy_gust": 1.4702258726899384,
+     "C_BKM_quiet_control": 3.0000000000000004,
+     "dphi_phase_h": 20.0,
+     "kappa_cyclostrophic": 0.7164646031745683,
+     "r_min_km": 166.9582477897216
+    },
+    {
+     "storm": "IMELDA",
+     "season": 2025,
+     "buoy": "41006",
+     "min_dist_nm": 33.9,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "ARTHUR",
+     "season": 2026,
+     "buoy": "42035",
+     "min_dist_nm": 22.7,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "BERTHA",
+     "season": 2026,
+     "buoy": "42097",
+     "min_dist_nm": 2.9,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "EDOUARD",
+     "season": 2026,
+     "buoy": "42040",
+     "min_dist_nm": 30.8,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    },
+    {
+     "storm": "ISAIAS",
+     "season": 2026,
+     "buoy": "42055",
+     "min_dist_nm": 12.0,
+     "status": "no_met_archive",
+     "W_peak_ms": null,
+     "P_min_hpa": null,
+     "omega_proxy_peak_s1": null,
+     "I_BKM_buoy_s1h": null,
+     "C_BKM_buoy_gust": null,
+     "C_BKM_quiet_control": null,
+     "dphi_phase_h": null,
+     "kappa_cyclostrophic": null,
+     "r_min_km": null
+    }
+   ]
+  },
+  "C_field": {
+   "data": "NCEP/NCAR Reanalysis-1 SLP, 2.5°, 4×daily + monthly means 1948–2026",
+   "events": [
+    {
+     "tag": "IDA_2021",
+     "storm": "IDA",
+     "year": 2021,
+     "n_fields": 24,
+     "A_field_mean": 1.755635574115928,
+     "A_field_peak": 2.1829583195465196,
+     "zeta_g_max_s1": 4.863211081614826e-06,
+     "zeta_g_min_s1": -1.5332823579324025e-06,
+     "skew_mean": 1.4908307105055014,
+     "I_BKM_field_s1h": 0.00029561670850774104,
+     "peak_time": "2021-08-29T18:00:00+00:00"
+    },
+    {
+     "tag": "BERYL_2024",
+     "storm": "BERYL",
+     "year": 2024,
+     "n_fields": 28,
+     "A_field_mean": 1.7349875954124498,
+     "A_field_peak": 1.5428883809093252,
+     "zeta_g_max_s1": 3.9951469554177595e-06,
+     "zeta_g_min_s1": -1.2471600662194805e-06,
+     "skew_mean": 1.8467897407931468,
+     "I_BKM_field_s1h": 0.0003582666504506732,
+     "peak_time": "2024-07-08T06:00:00+00:00"
+    },
+    {
+     "tag": "HELENE_2024",
+     "storm": "HELENE",
+     "year": 2024,
+     "n_fields": 16,
+     "A_field_mean": 1.8860839521073904,
+     "A_field_peak": 1.7321908577597436,
+     "zeta_g_max_s1": 5.978723061839078e-06,
+     "zeta_g_min_s1": -1.7731870978021911e-06,
+     "skew_mean": 1.8439869031495832,
+     "I_BKM_field_s1h": 0.00034525215151816406,
+     "peak_time": "2024-09-26T00:00:00+00:00"
+    },
+    {
+     "tag": "MILTON_2024",
+     "storm": "MILTON",
+     "year": 2024,
+     "n_fields": 16,
+     "A_field_mean": 1.8098150412214211,
+     "A_field_peak": 1.754288663594822,
+     "zeta_g_max_s1": 5.938485187365562e-06,
+     "zeta_g_min_s1": -2.711084123136587e-06,
+     "skew_mean": 1.4637219865854123,
+     "I_BKM_field_s1h": 0.0002875539689478859,
+     "peak_time": "2024-10-10T00:00:00+00:00"
+    },
+    {
+     "tag": "WINTER_ANTICYCLONE_2026",
+     "storm": "",
+     "year": 2026,
+     "n_fields": 20,
+     "A_field_mean": 1.0457381318604364,
+     "A_field_peak": 1.312764370047704,
+     "zeta_g_max_s1": 1.229106181785407e-06,
+     "zeta_g_min_s1": -1.0438748920305062e-06,
+     "skew_mean": 0.2548104401979726,
+     "I_BKM_field_s1h": 0.00010165334704555733,
+     "peak_time": "2026-01-18T06:00:00+00:00"
+    },
+    {
+     "tag": "QUIET_CONTROL_2025",
+     "storm": "",
+     "year": 2025,
+     "n_fields": 20,
+     "A_field_mean": 1.1864259143640545,
+     "A_field_peak": 1.7558355505119563,
+     "zeta_g_max_s1": 1.6074999850274391e-06,
+     "zeta_g_min_s1": -1.232944608897117e-06,
+     "skew_mean": 0.6033083095083968,
+     "I_BKM_field_s1h": 0.0001200317700753862,
+     "peak_time": "2025-05-14T12:00:00+00:00"
+    }
+   ],
+   "ledger_GULF": {
+    "n_months": 938,
+    "A_mean": 1.5144734753164284,
+    "A_annual_frac_above_1": 0.908315565031983,
+    "A_annual_1960s": 1.5478580265097701,
+    "A_annual_2000s": 1.4709462478470743,
+    "A_annual_2015_2026": 1.4797446243738779
+   },
+   "ledger_NATL": {
+    "n_months": 938,
+    "A_mean": 1.274609463262632,
+    "A_annual_frac_above_1": 0.9221748400852878,
+    "A_annual_1960s": 1.2685428285087024,
+    "A_annual_2000s": 1.2688849587150388,
+    "A_annual_2015_2026": 1.2258614045120055
+   }
+  }
+ },
+ "gates": [
+  {
+   "gate": "RG1",
+   "claim": "storm atlas coverage: ≥250 IBTrACS storms with usable ζ fixes (2024–2026, global)",
+   "band": "n_storms_with_zeta ≥ 250",
+   "measured": 298,
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG2",
+   "claim": "buoy encounters with usable instrument records: ≥6",
+   "band": "n_encounters_ok ≥ 6",
+   "measured": 10,
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG3",
+   "claim": "wind–pressure phase lag ≤ 6 h (median, both real-data layers)",
+   "band": "median|Δφ| ≤ 6 h",
+   "measured": {
+    "buoy_median_h": 1.5,
+    "storm_median_h": 0.0
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG4",
+   "claim": "gust crest factor bounded: 1.0 ≤ C_BKM^buoy ≤ 3.0 for every usable encounter",
+   "band": "all C ∈ [1.0, 3.0]",
+   "measured": {
+    "min": 1.3990086741016108,
+    "max": 2.693548387096774,
+    "n": 10
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG5",
+   "claim": "rapid intensification coherence: median ζ-slope ratio during RI ≥ 1.5×",
+   "band": "median ratio ≥ 1.5 (n_storms ≥ 50)",
+   "measured": {
+    "ratio": 2.43037315523084,
+    "n_storms": 178
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG6",
+   "claim": "cyclonic dominance of the real SLP field in every storm window: A_field > 1.2",
+   "band": "A_field_mean > 1.2 in all storm events",
+   "measured": {
+    "IDA_2021": 1.756,
+    "BERYL_2024": 1.735,
+    "HELENE_2024": 1.886,
+    "MILTON_2024": 1.81
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG7",
+   "claim": "78-year ledger: cyclonic dominance (A > 1) in ≥ 60 % of months, both boxes",
+   "band": "frac_months A>1 ≥ 0.60 (GULF and NATL)",
+   "measured": {
+    "GULF": 0.908,
+    "NATL": 0.922
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG8",
+   "claim": "hemisphere coverage: every storm with ζ gets a defined handedness",
+   "band": "coverage = 100 %",
+   "measured": {
+    "n_NH": 210,
+    "n_SH": 88,
+    "n_zeta": 298
+   },
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG9",
+   "claim": "175-year ledger: PDI(2000–2025) > PDI(1950–1975) (pre-registered direction)",
+   "band": "ratio > 1.0",
+   "measured": 1.386,
+   "verdict": "pass"
+  },
+  {
+   "gate": "RG10",
+   "claim": "cyclostrophic coherence of buoy encounters: 0 < κ ≤ 1.5 for ≥ 8/10",
+   "band": "count(0 < κ ≤ 1.5) ≥ 8",
+   "measured": {
+    "values": [
+     0.525,
+     0.177,
+     0.464,
+     0.207,
+     0.355,
+     0.118,
+     0.197,
+     0.467,
+     0.286,
+     0.716
+    ],
+    "count_ok": 10
+   },
+   "verdict": "pass"
+  }
+ ],
+ "gates_summary": {
+  "pass": 10,
+  "fail": 0,
+  "total": 10
+ },
+ "honesty": [
+  "Gate bands RG1–RG10 were frozen in src/build_protocol.py before the run; nothing was tuned after seeing a result.",
+  "ζ_max = 2V/RMW is a Rankine-core magnitude; the cyclonic handedness comes from the hemisphere, not from the sign of this magnitude (see METHODOLOGY §2.1).",
+  "Wind–pressure phase lags are resolution-limited: best tracks are 6-hourly, buoy windows are hourly; the buoy median |Δφ| = 1.5 h is the sharper of the two.",
+  "The quiet-control gust crest (median 2.40) exceeds the storm-window crest — the gust factor is a relative instrument statistic, not a storm-only property; reported, not gated.",
+  "κ_cyclostrophic < 1 everywhere: the instruments sit outside the RMW core and the boundary layer breaks pure cyclostrophy; the ratio is reported as a diagnostic, not a validation.",
+  "IDA×42084 is carried as an encounter with waves-only data (wind/pressure missing at the buoy during landfall approach) — kept, not dropped.",
+  "This study does NOT claim that the B_θ brake operates in the real atmosphere. It claims: (i) the BKM-family indicators transfer to real measured vortices; (ii) the DNS asymmetry/phase numbers of the atlas have measurable real-data counterparts with the same ordering. See the bridge table in docs/EN/P35EN."
+ ],
+ "data_integrity": {
+  "hurdat2_atlantic.txt": {
+   "bytes": 7071568,
+   "sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+  },
+  "ibtracs_last3years.csv": {
+   "bytes": 12070390,
+   "sha256": "638d827011f342e718f47d23904f15f081c016188fa5020b70b1e6383a3baba2"
+  },
+  "ibtracs_na_all.csv": {
+   "bytes": 57593315,
+   "sha256": "9a859f31c619fe5a089c947754f998a6f4e6d7ba59c4949de7495f93e4f45fb9"
+  },
+  "ndbc_station_table.txt": {
+   "bytes": 366454,
+   "sha256": "264d017b6f21e3c5793fb1185b35b03d4e5b366fc7013e4455f102807362ca9b"
+  },
+  "encounters.json": {
+   "bytes": 3481,
+   "sha256": "99bba8a4821a8abd599dda5d348fc873f8f5c2a7d0c39da16e35ceb33d69b559"
+  },
+  "buoy_candidates.json": {
+   "bytes": 669,
+   "sha256": "6488c778c9a12827c2eac676d3c8081bbb1d06e832e0b840c2524a0a3b851204"
+  },
+  "slp.2021.nc": {
+   "bytes": 19393235,
+   "sha256": "8c8a6adcde52e191498385a7cf7ad246f92bf9e4f762c8251254a0a4297214e6"
+  },
+  "slp.2024.nc": {
+   "bytes": 19457035,
+   "sha256": "ea0a82840fb6491801ea98369725915fdf05a2b3dce7f02c32e993db2f4be814"
+  },
+  "slp.2025.nc": {
+   "bytes": 19410403,
+   "sha256": "3539d31afd518ad619ef8684249a1a3051f95b4d8819d3627392f8bb2246d91a"
+  },
+  "slp.2026.nc": {
+   "bytes": 4060355,
+   "sha256": "d0d9da5a70bdb92cd1eb324ca9bbc555f5398de8844b957ce5ccf6dbeed75c14"
+  },
+  "slp.mon.mean.nc": {
+   "bytes": 21519805,
+   "sha256": "27bb132ffcab71edeb7fe2eaef2219737379c6b5a51bb74b5cc0b308416a27c9"
+  },
+  "42020h2023.txt.gz": {
+   "bytes": 566821,
+   "sha256": "3b202ff0c77f380d490a44a422c7e7449b9834e88b7ebffd7d6dd7c87c8666d6"
+  },
+  "42036h2023.txt.gz": {
+   "bytes": 748904,
+   "sha256": "5545009cbc99ba7b5cbb76c55b91a087277d5b8d9b639b0add4e46b384163357"
+  },
+  "42055h2024.txt.gz": {
+   "bytes": 609734,
+   "sha256": "b135614f3620eef42a6bcca317b6c84433abee6e0d2bc4d2b84d53ebe529d760"
+  },
+  "42056h2024.txt.gz": {
+   "bytes": 722348,
+   "sha256": "8e0d3a45c51f039f60b285f87e56f5c5e4942a7adea72ac0b50b82082bf941bf"
+  },
+  "42036h2024.txt.gz": {
+   "bytes": 745731,
+   "sha256": "6a52165309810a12bb74cef96cd87a0f8adb092e8b018513cb18ecd422f42fd9"
+  },
+  "42001h2024.txt.gz": {
+   "bytes": 675088,
+   "sha256": "afe5a26d45e5ff3345820be8272e10948f9c24571ee29f83827dc9ce70cfe98b"
+  },
+  "41009h2024.txt.gz": {
+   "bytes": 780113,
+   "sha256": "89d5b3b2343fa0e0419f0ff4b493fdb01096df3dc8127e790970fa43afebeaf1"
+  },
+  "41010h2025.txt.gz": {
+   "bytes": 437211,
+   "sha256": "fc9842b54b116605d664e0cd9fb4d4f6bc25656e42493d74f36266ec449aebaa"
+  },
+  "42001h2021.txt.gz": {
+   "bytes": 172786,
+   "sha256": "2c8181a378a939b4bf7505e7c8581693109d6a99b0c98070eef855950d6a4a38"
+  },
+  "42001h2025.txt.gz": {
+   "bytes": 627508,
+   "sha256": "5fe3926add891af32df063702dac6864cb4d83a57b66915c9be200a06f0ee1b3"
+  },
+  "42084h2021.txt.gz": {
+   "bytes": 127275,
+   "sha256": "89fe823820712fb81fac64f7f88db71c691edcc555200b2ca668e182093f3c4e"
+  }
+ }
+}

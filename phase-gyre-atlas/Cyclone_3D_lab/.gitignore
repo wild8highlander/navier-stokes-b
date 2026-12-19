@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+tmp_frames/
+.DS_Store
+*.log
+.venv/

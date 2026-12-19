@@ -1,0 +1,173 @@
+[
+ {
+  "storm": "IDA",
+  "sid": "2021239N17281",
+  "season": 2021,
+  "buoy": "42084",
+  "min_dist_nm": 14.2,
+  "closest_fix": "2021-08-29 15:00:00",
+  "wind_kt_at_closest": 130.0
+ },
+ {
+  "storm": "ARLENE",
+  "sid": "2023152N26274",
+  "season": 2023,
+  "buoy": "42003",
+  "min_dist_nm": 4.8,
+  "closest_fix": "2023-06-03 00:00:00",
+  "wind_kt_at_closest": 35.0
+ },
+ {
+  "storm": "HAROLD",
+  "sid": "2023234N25271",
+  "season": 2023,
+  "buoy": "42020",
+  "min_dist_nm": 18.1,
+  "closest_fix": "2023-08-22 12:00:00",
+  "wind_kt_at_closest": 50.0
+ },
+ {
+  "storm": "IDALIA",
+  "sid": "2023239N21274",
+  "season": 2023,
+  "buoy": "42036",
+  "min_dist_nm": 12.0,
+  "closest_fix": "2023-08-30 06:00:00",
+  "wind_kt_at_closest": 105.0
+ },
+ {
+  "storm": "OPHELIA",
+  "sid": "2023265N29284",
+  "season": 2023,
+  "buoy": "41006",
+  "min_dist_nm": 87.9,
+  "closest_fix": "2023-09-21 12:00:00",
+  "wind_kt_at_closest": 30.0
+ },
+ {
+  "storm": "ALBERTO",
+  "sid": "2024170N20267",
+  "season": 2024,
+  "buoy": "42055",
+  "min_dist_nm": 5.5,
+  "closest_fix": "2024-06-19 12:00:00",
+  "wind_kt_at_closest": 35.0
+ },
+ {
+  "storm": "BERYL",
+  "sid": "2024181N09320",
+  "season": 2024,
+  "buoy": "42056",
+  "min_dist_nm": 27.2,
+  "closest_fix": "2024-07-05 00:00:00",
+  "wind_kt_at_closest": 100.0
+ },
+ {
+  "storm": "DEBBY",
+  "sid": "2024216N20284",
+  "season": 2024,
+  "buoy": "42036",
+  "min_dist_nm": 24.5,
+  "closest_fix": "2024-08-05 00:00:00",
+  "wind_kt_at_closest": 70.0
+ },
+ {
+  "storm": "FRANCINE",
+  "sid": "2024253N21266",
+  "season": 2024,
+  "buoy": "42055",
+  "min_dist_nm": 39.2,
+  "closest_fix": "2024-09-09 00:00:00",
+  "wind_kt_at_closest": 45.0
+ },
+ {
+  "storm": "UNNAMED",
+  "sid": "2024259N31284",
+  "season": 2024,
+  "buoy": "41006",
+  "min_dist_nm": 97.1,
+  "closest_fix": "2024-09-15 06:00:00",
+  "wind_kt_at_closest": 35.0
+ },
+ {
+  "storm": "HELENE",
+  "sid": "2024268N17278",
+  "season": 2024,
+  "buoy": "42056",
+  "min_dist_nm": 14.4,
+  "closest_fix": "2024-09-25 00:00:00",
+  "wind_kt_at_closest": 50.0
+ },
+ {
+  "storm": "MILTON",
+  "sid": "2024279N21265",
+  "season": 2024,
+  "buoy": "41009",
+  "min_dist_nm": 12.6,
+  "closest_fix": "2024-10-10 09:00:00",
+  "wind_kt_at_closest": 68.0
+ },
+ {
+  "storm": "RAFAEL",
+  "sid": "2024309N13283",
+  "season": 2024,
+  "buoy": "42001",
+  "min_dist_nm": 73.4,
+  "closest_fix": "2024-11-09 00:00:00",
+  "wind_kt_at_closest": 65.0
+ },
+ {
+  "storm": "CHANTAL",
+  "sid": "2025185N30280",
+  "season": 2025,
+  "buoy": "41010",
+  "min_dist_nm": 90.2,
+  "closest_fix": "2025-07-04 06:00:00",
+  "wind_kt_at_closest": 25.0
+ },
+ {
+  "storm": "IMELDA",
+  "sid": "2025270N21285",
+  "season": 2025,
+  "buoy": "41006",
+  "min_dist_nm": 33.9,
+  "closest_fix": "2025-09-30 09:00:00",
+  "wind_kt_at_closest": 60.0
+ },
+ {
+  "storm": "ARTHUR",
+  "sid": "2026166N24260",
+  "season": 2026,
+  "buoy": "42035",
+  "min_dist_nm": 22.7,
+  "closest_fix": "2026-06-18 00:00:00",
+  "wind_kt_at_closest": 35.0
+ },
+ {
+  "storm": "BERTHA",
+  "sid": "2026199N26277",
+  "season": 2026,
+  "buoy": "42097",
+  "min_dist_nm": 2.9,
+  "closest_fix": "2026-07-17 15:00:00",
+  "wind_kt_at_closest": 20.0
+ },
+ {
+  "storm": "EDOUARD",
+  "sid": "2026241N30273",
+  "season": 2026,
+  "buoy": "42040",
+  "min_dist_nm": 30.8,
+  "closest_fix": "2026-08-29 06:00:00",
+  "wind_kt_at_closest": 20.0
+ },
+ {
+  "storm": "ISAIAS",
+  "sid": "2026278N22264",
+  "season": 2026,
+  "buoy": "42055",
+  "min_dist_nm": 12.0,
+  "closest_fix": "2026-10-07 12:00:00",
+  "wind_kt_at_closest": 40.0
+ }
+]

@@ -1,0 +1,15 @@
+# raw bulk data is fetched, not committed (~150 MB)
+data/raw/*.gz
+data/raw/*.nc
+data/raw/ibtracs*.csv
+data/raw/ndbc_station_table.txt
+data/raw/4*_realtime2.txt
+data/raw/4*2?.txt.gz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# allow the flagship raw subset
+!data/raw_subset/hurdat2_atlantic.txt
+!data/raw_subset/encounters.json
+!data/raw_subset/buoy_candidates.json

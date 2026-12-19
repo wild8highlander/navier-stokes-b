@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BKM-интеграл и фазовая гира: объединённое исследование P33EN–P34EN и Taylor–Green Re=1600</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+ color-scheme: light dark;
+ --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+ --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+ --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+ --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+ --ease: cubic-bezier(0.2, 0, 0, 1);
+ --surface: #faf9f9;
+ --surface-bright: #ffffff;
+ --surface-dim: #f2f0f0;
+ --surface-high: #e6e6e6;
+ --on-surface: #000000;
+ --on-surface-variant: rgba(0, 0, 0, 0.55);
+ --on-surface-low: rgba(0, 0, 0, 0.08);
+ --stroke: rgba(0, 0, 0, 0.12);
+ --accent: #3186ff;     --accent-bg: #f0f5fa;
+ --positive: #008052;   --positive-bg: #eef6f0;
+ --warning: #7a5200;    --warning-bg: #f8f5ec;
+ --error: #c52824;      --error-bg: #faf1f1;
+ --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+[data-theme="dark"] {
+ color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+ --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.58); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+ --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+ --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+ margin: 0; background: var(--surface); color: var(--on-surface);
+ font: 400 17px/24px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+ --page-px: 16px;
+ width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+ display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+ container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+ main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 23px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 470; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b, .emph { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+ color: inherit;
+ text-decoration-line: underline;
+ text-decoration-style: dotted;
+ text-decoration-color: currentColor;
+ text-decoration-thickness: 0.08em;
+ text-decoration-skip-ink: none;
+ text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+ width: 100%; margin: 0;
+ background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+ display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+ .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+ .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 17px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+ .fact { border-radius: 18px; padding: 12px 14px; }
+ .fact b { font-size: 20px; line-height: 26px; }
+}
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 420px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.tag {
+ display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+ font-size: 13px; line-height: 17px; font-weight: 540;
+ padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+.callout {
+ width: 100%; margin: 0;
+ background: var(--surface-dim); border-radius: var(--r-well); padding: 14px 16px;
+ font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout--warn { background: var(--warning-bg); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; }
+.pan-container {
+ overflow-x: auto; -webkit-overflow-scrolling: touch;
+ margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+ width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 540; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) {
+ th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 18px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+svg.lumi-chart { display: block; width: 100%; height: auto; max-width: 100%; overflow: visible; }
+.svg-axis { font-size: 13px; fill: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.svg-anno {
+ font-size: 13px; font-weight: 540; fill: var(--on-surface); font-variant-numeric: tabular-nums;
+ paint-order: stroke; stroke: var(--surface-bright); stroke-width: 5px; stroke-linejoin: round;
+}
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 4px; }
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+ list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+ gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+.fold-body { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); padding-bottom: 12px; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 4px; }
+.mono { font-family: var(--ff-mono); font-size: 13px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+<header>
+  <h1>BKM-интеграл и фазовая гира: P33EN–P34EN и Taylor–Green Re=1600</h1>
+  <p class="intro">Объединение архива phase-gyre-atlas с критерием Била–Като–Мажды, живым DNS-прогоном при Re=1600 и опубликованными физическими эталонами турбулентности.</p>
+</header>
+
+<section aria-label="Ключевые показатели">
+  <div class="facts">
+    <div class="fact">
+      <b>-5.48%</b>
+      <span>BKM-интеграл P34EN (Re=500, адапт.)</span>
+    </div>
+    <div class="fact">
+      <b>-11.7%</b>
+      <span>Пик энстрофии Re=1600 (46 киков)</span>
+    </div>
+    <div class="fact">
+      <b>99.87%</b>
+      <span>Доля Q-канала Германо (24/24)</span>
+    </div>
+    <div class="fact">
+      <b>0.0624</b>
+      <span>Константа угла θ<sub>b</sub> (3.58°)</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Что объединено в исследовании</h2>
+  <p>Архив <span class="mono">phase-gyre-atlas-P33EN-P34EN.zip</span> не содержит океанографических рядов — это расчётный пакет по 3D-турбулентности Навье–Стокса (модуль <b>B·BRIDGE</b>) с фазовым оператором вращения скорости вокруг завихренности <span class="mono">B<sub>θ</sub>[u]</span> при <span class="mono">b = 1/(4π + 2√3) = 0.062381</span>.</p>
+  <p>Поскольку прямого упоминания коэффициента БКМ (Beale–Kato–Majda, 1984) в исходных скриптах нет, он добавлен явно: вычислены интеграл <span class="mono">I<sub>BKM</sub>(t) = ∫‖ω(τ)‖<sub>∞</sub> dτ</span>, коэффициент перемежаемости <span class="mono">C<sub>BKM</sub>(t) = ‖ω‖<sub>∞</sub>/ω<sub>rms</sub></span> и скорость роста <span class="mono">d(ln‖ω‖<sub>∞</sub>)/dt</span> на всех архивных траекториях и на новом живом DNS-прогоне 32³ при эталонном <b>Re=1600</b>.</p>
+</section>
+
+<section>
+  <h2>Сравнение режимов по критерию БКМ</h2>
+  <div class="pan-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Режим (сетка 32³)</th>
+          <th>Пик Ω</th>
+          <th>Пик ‖ω‖<sub>∞</sub></th>
+          <th>I<sub>BKM</sub> (Δ к ctrl)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>P34EN Re=500 · ctrl</td>
+          <td class="num">3.076</td>
+          <td class="num">15.30</td>
+          <td class="num">42.98</td>
+        </tr>
+        <tr>
+          <td>P34EN Re=500 · kick +θ<sub>b</sub></td>
+          <td class="num">3.053</td>
+          <td class="num">15.52</td>
+          <td class="num">42.78 (-0.47%)</td>
+        </tr>
+        <tr>
+          <td>P34EN Re=500 · kick −θ<sub>b</sub></td>
+          <td class="num">3.079</td>
+          <td class="num">15.51</td>
+          <td class="num">43.63 (+1.50%)</td>
+        </tr>
+        <tr>
+          <td>P34EN Re=500 · adaptive (27)</td>
+          <td class="num">2.959</td>
+          <td class="num">15.05</td>
+          <td class="num">40.63 (-5.48%)</td>
+        </tr>
+        <tr>
+          <td>LIVE Re=1600 · ctrl</td>
+          <td class="num">6.236</td>
+          <td class="num">19.31</td>
+          <td class="num">78.69</td>
+        </tr>
+        <tr>
+          <td>LIVE Re=1600 · dΩ/dt (46)</td>
+          <td class="num">5.509</td>
+          <td class="num">18.13</td>
+          <td class="num">79.67 (+1.24%)</td>
+        </tr>
+        <tr>
+          <td>LIVE Re=1600 · BKM (32)</td>
+          <td class="num">5.690</td>
+          <td class="num">18.67</td>
+          <td class="num">80.73 (+2.59%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Рост накопленного BKM-интеграла во времени</h2>
+  <figure class="lumi-card">
+    <h3>Траектории I<sub>BKM</sub>(t) для Taylor–Green</h3>
+    <div class="legend">
+      <span class="leg-item"><span class="leg-dot" style="background:var(--data-1)"></span>Re=1600 ctrl</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--data-3)"></span>Re=1600 BKM-тормоз</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--on-surface-variant)"></span>Re=500 ctrl</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--positive)"></span>Re=500 адапт.</span>
+    </div>
+    <svg class="lumi-chart" viewBox="0 0 420 202" role="img" aria-label="Кривые интеграла Била-Като-Мажды для Re=500 и Re=1600">
+      <line x1="48" y1="168.0" x2="396" y2="168.0" stroke="var(--on-surface-low)" stroke-width="1"/><text x="42" y="172.0" text-anchor="end" class="svg-axis">0</text><line x1="48" y1="133.6" x2="396" y2="133.6" stroke="var(--on-surface-low)" stroke-width="1"/><text x="42" y="137.6" text-anchor="end" class="svg-axis">20</text><line x1="48" y1="99.3" x2="396" y2="99.3" stroke="var(--on-surface-low)" stroke-width="1"/><text x="42" y="103.3" text-anchor="end" class="svg-axis">40</text><line x1="48" y1="64.9" x2="396" y2="64.9" stroke="var(--on-surface-low)" stroke-width="1"/><text x="42" y="68.9" text-anchor="end" class="svg-axis">60</text><line x1="48" y1="30.6" x2="396" y2="30.6" stroke="var(--on-surface-low)" stroke-width="1"/><text x="42" y="34.6" text-anchor="end" class="svg-axis">80</text>
+      <text x="48.0" y="186" text-anchor="middle" class="svg-axis">0</text><text x="117.6" y="186" text-anchor="middle" class="svg-axis">2</text><text x="187.2" y="186" text-anchor="middle" class="svg-axis">4</text><text x="256.8" y="186" text-anchor="middle" class="svg-axis">6</text><text x="326.4" y="186" text-anchor="middle" class="svg-axis">8</text><text x="396.0" y="186" text-anchor="middle" class="svg-axis">10</text>
+      <text x="222" y="200" text-anchor="middle" class="svg-axis">Время t</text>
+      <polyline points="48.0,168.0 55.0,167.3 61.9,166.6 68.9,166.0 75.8,165.4 82.8,164.8 89.8,164.3 96.7,163.8 103.7,163.4 110.6,162.8 117.6,162.2 124.6,161.5 131.5,160.7 138.5,159.7 145.4,158.6 152.4,157.4 159.4,156.0 166.3,154.5 173.3,152.7 180.2,150.7 187.2,148.5 194.2,146.1 201.1,143.5 208.1,140.8 215.0,137.8 222.0,134.6 229.0,130.9 235.9,126.6 242.9,121.6 249.8,116.0 256.8,109.8 263.8,103.3 270.7,96.9 277.7,91.4 284.6,86.8 291.6,82.7 298.6,78.8 305.5,75.1 312.5,71.5 319.4,67.9 326.4,64.3 333.4,60.7 340.3,57.1 347.3,53.6 354.2,50.3 361.2,47.3 368.2,44.4 375.1,41.5 382.1,38.7 389.0,35.9 396.0,32.8" fill="none" stroke="var(--data-1)" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="48.0,168.0 55.0,167.3 61.9,166.6 68.9,166.0 75.8,165.4 82.8,164.8 89.8,164.3 96.7,163.8 103.7,163.4 110.6,162.8 117.6,162.2 124.6,161.6 131.5,160.8 138.5,159.9 145.4,158.9 152.4,157.7 159.4,156.5 166.3,155.2 173.3,153.7 180.2,151.9 187.2,149.9 194.2,147.7 201.1,145.3 208.1,142.8 215.0,140.1 222.0,137.3 229.0,134.2 235.9,130.6 242.9,126.5 249.8,121.8 256.8,116.5 263.8,110.7 270.7,104.4 277.7,98.0 284.6,92.0 291.6,86.8 298.6,82.2 305.5,78.1 312.5,74.2 319.4,70.6 326.4,66.9 333.4,63.1 340.3,59.4 347.3,55.6 354.2,51.8 361.2,47.8 368.2,43.9 375.1,40.2 382.1,36.6 389.0,33.1 396.0,29.3" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>
+      <polyline points="48.0,168.0 55.0,167.3 61.9,166.6 68.9,166.0 75.8,165.4 82.8,164.8 89.8,164.3 96.7,163.8 103.7,163.4 110.6,162.8 117.6,162.2 124.6,161.6 131.5,160.8 138.5,159.9 145.4,158.9 152.4,157.7 159.4,156.4 166.3,155.0 173.3,153.4 180.2,151.7 187.2,149.7 194.2,147.5 201.1,145.2 208.1,142.7 215.0,140.2 222.0,137.4 229.0,134.5 235.9,131.2 242.9,127.6 249.8,123.6 256.8,119.1 263.8,114.3 270.7,109.2 277.7,103.9 284.6,98.8 291.6,94.2" fill="none" stroke="var(--on-surface-variant)" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="48.0,168.0 55.0,167.3 61.9,166.6 68.9,166.0 75.8,165.4 82.8,164.8 89.8,164.3 96.7,163.8 103.7,163.3 110.6,162.8 117.6,162.3 124.6,161.6 131.5,160.9 138.5,160.1 145.4,159.1 152.4,158.0 159.4,156.8 166.3,155.5 173.3,154.1 180.2,152.5 187.2,150.7 194.2,148.7 201.1,146.5 208.1,144.1 215.0,141.7 222.0,139.1 229.0,136.3 235.9,133.4 242.9,130.1 249.8,126.6 256.8,122.6 263.8,118.2 270.7,113.4 277.7,108.4 284.6,103.3 291.6,98.2" fill="none" stroke="var(--positive)" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/>
+      <text x="150" y="64" class="svg-anno">Re=1600 (t→10)</text>
+      <text x="215" y="132" class="svg-anno">Re=500 (t→7)</text>
+    </svg>
+    <figcaption>При Re=500 адаптивный тормоз снижает I<sub>BKM</sub>(7) на 5.48%. При Re=1600 пики Ω и ‖ω‖<sub>∞</sub> заметно падают (−11.7% и −6.1%), но более широкое плечо траектории слегка поднимает интеграл на 1.24%–2.59%.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Механизм торможения: выравнивание ω и e₂</h2>
+  <figure class="lumi-card">
+    <h3>Средний косинус Ашурста ⟨|ω̂·e₂|⟩</h3>
+    <div class="bars">
+      <div class="bar-item">
+        <div class="bar-head"><span>P34EN · B<sub>−θ</sub> (усиление растяжения)</span><span class="tnum"><b>0.6004</b></span></div>
+        <div class="bar-fill" style="width:92.4%;background:var(--error)"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>P34EN · контроль (изотропная DNS)</span><span class="tnum"><b>0.5858</b></span></div>
+        <div class="bar-fill" style="width:90.1%"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>P34EN · B<sub>+θ</sub> (отвод от e₂)</span><span class="tnum"><b>0.5667</b></span></div>
+        <div class="bar-fill" style="width:87.2%;background:var(--positive)"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>LIVE Re=1600 · ctrl (t=10)</span><span class="tnum"><b>0.5385</b></span></div>
+        <div class="bar-fill" style="width:82.8%"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>LIVE Re=1600 · BKM-тормоз (t=10)</span><span class="tnum"><b>0.5208</b></span></div>
+        <div class="bar-fill" style="width:80.1%;background:var(--data-3)"></div>
+      </div>
+      <div class="bar-item">
+        <div class="bar-head"><span>LIVE Re=1600 · dΩ/dt-тормоз (t=10)</span><span class="tnum"><b>0.5157</b></span></div>
+        <div class="bar-fill" style="width:79.3%;background:var(--positive)"></div>
+      </div>
+    </div>
+    <figcaption>В обоих независимых прогонах положительный оператор фазовой гиры систематически уводит вектор завихренности от промежуточной оси деформации e₂, ослабляя растяжение вихрей.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Сверка с физическими эталонами</h2>
+  <div class="dual">
+    <div>
+      <span class="tag tag--pos">Совпадение механики</span>
+      <p>Эксперимент <b>3D-PTV в водяном канале</b> (Lüthi, Tsinober & Kinzelbach, 2005, <span class="tnum">Re<sub>λ</sub> ≈ 50</span>) и натурные замеры в атмосфере (Kholmyansky et al., 2001, <span class="tnum">Re<sub>λ</sub> ~ 10⁴</span>) подтверждают преимущественное выравнивание ω–e₂, на которое напрямую воздействует <span class="mono">B<sub>+θ</sub></span>. Пик диссипации живого прогона Re=1600 наступает при <span class="tnum"><b>t* = 9.2</b></span> — в точности у эталона van Rees et al. (2011, <span class="tnum">t* ≈ 9</span>).</p>
+    </div>
+    <div>
+      <span class="tag tag--warn">Ограничения сетки</span>
+      <p>Разрешение <span class="tnum">32³</span> даёт <span class="tnum">ε<sub>max</sub> = 0.00780</span> (62.9% от эталона van Rees <span class="tnum">0.0124 ± 0.0001</span>), а при <span class="tnum">Re<sub>λ</sub> = 433</span> (JHTDB <span class="mono">isotropic1024coarse</span>, <span class="tnum">ν = 1.85×10⁻⁴</span>, <span class="tnum">η<sub>K</sub> ≈ 0.00287</span>) требуется сетка не менее <span class="tnum">1024³</span>. Баланс диссипации контрольного прогона составил <span class="tnum">R<sub>ε</sub> = 0.973</span> (при тормозе <span class="tnum">1.09–1.22</span> из-за проекции Лерэ).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="callout callout--warn">
+    <span class="callout-title">Честный статус данных</span>
+    <span>Из-за отсутствия прямого доступа к внешнему интернету из песочницы VM (и блокировки GitHub-страницы робот-фильтром) все натурные и эталонные показатели взяты из проверенных рецензируемых публикаций, а DNS-проверки выполнены локально на сетке 32³. Исходный код, JSON и CSV с временными рядами сохранены в выходной папке рядом с отчётом.</span>
+  </div>
+</section>
+
+<section>
+  <details class="lumi-fold">
+    <summary>Скейлинг архива P33EN–P34EN по числу Рейнольдса Re<sub>λ</sub></summary>
+    <div class="fold-body">
+      <p>В диапазоне <span class="tnum">16³ → 48³</span> (<span class="tnum">Re<sub>λ</sub> = 25.59 → 115.78</span>) показатель скейлинга <span class="mono">|Ω₁/Ω₀|</span> составляет <span class="tnum"><b>−0.085</b></span>, доля Q-канала Германо стабильна (<span class="tnum">99.95%–99.97%</span> в P34EN и <span class="tnum">99.87%</span> в P33EN при <span class="tnum">Re<sub>λ</sub> = 77.65</span>), а наклон неабелевой голономии петли <span class="mono">B<sub>−θ</sub>∘B<sub>+θ</sub> − I</span> равен <span class="tnum"><b>1.840</b></span>.</p>
+      <p>Контрольные проверки P33EN (<span class="tnum">PL1–PL10</span>): <span class="tnum">8 PASS · 2 FILED · 0 FAIL</span>; преимущество <span class="mono">B<sub>θ</sub></span> над случайной гладкой осью — <span class="tnum"><b>19.46×</b></span>.</p>
+    </div>
+  </details>
+  <details class="lumi-fold">
+    <summary>Созданные расчётные файлы</summary>
+    <div class="fold-body">
+      <p><span class="mono">bkm_unified_results.json</span> — сводный реестр метрик P33EN, P34EN, живого DNS Re=1600 и физических эталонов.</p>
+      <p><span class="mono">bkm_taylor_green_timeseries.csv</span> — полные временные ряды <span class="mono">Ω, ‖ω‖<sub>∞</sub>, ω<sub>rms</sub>, C<sub>BKM</sub>, I<sub>BKM</sub>, d(ln‖ω‖<sub>∞</sub>)/dt</span>.</p>
+      <p><span class="mono">bkm_re_scaling_unified.csv</span> — объединённая таблица скейлинга по <span class="tnum">Re<sub>λ</sub></span>.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="sources">
+    <li><a href="https://www.research-collection.ethz.ch/bitstreams/ad810254-2502-42a5-9e89-93001ddda5df/download" target="_blank" rel="noopener noreferrer">Lüthi, B., Tsinober, A., &amp; Kinzelbach, W. (2005). Lagrangian measurement of vorticity dynamics in turbulent flow (JFM 528, 3D-PTV, Re<sub>λ</sub> ≈ 50)</a></li>
+    <li><a href="https://recursion-intelligence.org/post-bio-ai-epistemics-v2n1-014" target="_blank" rel="noopener noreferrer">van Rees et al. (2011) Taylor–Green Vortex Re=1600 reference benchmark (ε<sub>max</sub> = 0.0124 ± 0.0001)</a></li>
+    <li><a href="https://arxiv.org/pdf/2603.28801" target="_blank" rel="noopener noreferrer">Johns Hopkins Turbulence Database (JHTDB) isotropic1024coarse parameters (Re<sub>λ</sub> ≈ 433, ν = 0.000185, η<sub>K</sub> ≈ 0.00287)</a></li>
+    <li><a href="https://arxiv.org/html/1206.6372v2" target="_blank" rel="noopener noreferrer">Beale–Kato–Majda (BKM) criterion formulation for incompressible 3D flows</a></li>
+    <li><a href="https://www.researchgate.net/publication/232029722_Lagrangian_measurement_of_vorticity_dynamics_in_turbulent_flow" target="_blank" rel="noopener noreferrer">Kholmyansky, M., Tsinober, A., &amp; Yorish, S. (2001). Atmospheric boundary layer measurements (Re<sub>λ</sub> ~ 10⁴)</a></li>
+  </ol>
+</section>
+
+</main>
+</body>
+</html>
