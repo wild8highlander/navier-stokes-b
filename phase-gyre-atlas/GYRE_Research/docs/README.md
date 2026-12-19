@@ -2,9 +2,9 @@
 
 # 📚 `GYRE_Research/docs/`
 
-### **методология полевой экспедиции + страницы пластины Ⅷ (RU/EN)**
+### **the expedition methodology + the Plate Ⅷ pages (EN/RU)**
 
-<kbd>4 файлов</kbd> <kbd>14 KB</kbd> <kbd>2 языка</kbd>
+<kbd>6 files</kbd> <kbd>33 KB</kbd> <kbd>2 languages</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -12,29 +12,31 @@
 
 ---
 
-> Методология в двух зеркалах (`METHODOLOGY_RU.md` / `METHODOLOGY_EN.md`): как измеренные данные превращаются в BKM-индикаторы, какие допущения декларированы, как устроены три трека (A — атлас бури, B — встречи с буями, C — леджер SLP). Подпапки `RU/P35/` и `EN/P35EN/` — постраничные документы пластины Ⅷ.
+> The methodology in two mirrors (`METHODOLOGY_EN.md` / `METHODOLOGY_RU.md`): how measured data become BKM indicators, which assumptions are declared, how the three tracks work (A — the storm atlas, B — the buoy encounters, C — the SLP ledger). `PREDICTABILITY_EN.md` / `PREDICTABILITY_RU.md` — the predictive formula sheet of Track E. The `RU/P35/` and `EN/P35EN/` subfolders hold the per-page Plate Ⅷ documents.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
 | [`EN/`](EN/) | 📁 |  |
-| [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) | 5.7 KB | методология экспедиции (EN) |
-| [`METHODOLOGY_RU.md`](METHODOLOGY_RU.md) | 8.1 KB | методология экспедиции (RU) |
+| [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) | 5.7 KB | the expedition methodology (EN) |
+| [`METHODOLOGY_RU.md`](METHODOLOGY_RU.md) | 8.1 KB | the expedition methodology (RU) |
+| [`PREDICTABILITY_EN.md`](PREDICTABILITY_EN.md) | 7.6 KB | the Track-E predictive formula sheet (EN, canonical) |
+| [`PREDICTABILITY_RU.md`](PREDICTABILITY_RU.md) | 11.4 KB | the predictive formula sheet (RU twin) |
 | [`RU/`](RU/) | 📁 |  |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["docs/"] --> B["GYRE_Research · Plate Ⅷ"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

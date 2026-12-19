@@ -49,9 +49,10 @@ Every number on the deck comes from the pinned `data/real_gyre_summary.json`; th
 4. [Track B — natural measurements](#track-b--natural-measurements)
 5. [Track C — the real gyre field](#track-c--the-real-gyre-field)
 6. [Track D — the bridge](#track-d--the-bridge)
-7. [The gate ledger](#the-gate-ledger)
-8. [Reproduction](#reproduction)
-9. [Honesty](#honesty)
+7. [Track E — the predictive lab](#track-e--the-predictive-lab)
+8. [The gate ledger](#the-gate-ledger)
+9. [Reproduction](#reproduction)
+10. [Honesty](#honesty)
 
 ---
 
@@ -64,6 +65,7 @@ Every number on the deck comes from the pinned `data/real_gyre_summary.json`; th
 | **B · Natural measurements** | NDBC buoy instruments × IBTrACS geometry | 10 usable encounters | An anemometer+barometer watch the whole Rankine life-cycle: wind peak and pressure minimum within **median 1.5 h** of each other; instrument crest factors `C_BKM` 1.40–2.69; cyclostrophic coherence κ = 0.12–0.72 |
 | **C · Real gyre field** | NCEP/NCAR Reanalysis-1 SLP, 2.5°, 4×daily + monthly 1948–2026 | 6 event windows + 938 months | In storm windows the real atmosphere is cyclone-dominant: `A = ⟨ζ⟩₊/|⟨ζ⟩₋| = 1.74–1.89` vs 1.05 in the winter anticyclone window; the 78-year ledger keeps `A ≈ 1.51` (Gulf) with **90.8 %** of months above parity |
 | **D · The bridge** | the archive's own pinned DNS protocols | №28–№34 | DNS asymmetries (1.52–1.83) and the published sQG+1 asymmetry (2.18) bracket the real values (1.51–1.89) — the ordering survives the transfer from the cube to the planet |
+| **E · Predictive lab** | 298 IBTrACS storms as the grading set | formula → 298 real storms | The v3-calibrated shape factor `η(V, T, R)` predicts the real BKM integral with a **median error of 18.3 %** (leave-one-out; the v2 3-bin baseline: 22.2 %); **97 %** of storms inside ×2 — the residual scatter is carried as honest bands, the RMW-cadence systematic is disclosed and not used |
 
 **The verdict of the expedition:** the BKM-family indicators do not break outside
 the sandbox — they scale, they rank, and they phase-lock on the real atmosphere,
@@ -194,6 +196,55 @@ synoptic Ro would predict. Same sign, same ordering, no retuning.
 
 ![bridge](graphics/fig_p35_D_bridge_en.png)
 
+## Track E — the predictive lab
+
+The same archive doubles as a **predictability testbed**: a formula takes the
+*type and size* of a natural vortex (radius `R`, wind `V`, latitude `φ`,
+duration `T`) and predicts its BKM integral before any data are opened; the
+298 measured storms then grade it. Every formula is the archive's own
+(`src/real_gyre.py`): the Rankine core `ζ_max = 2V/R`, the Coriolis frequency
+`f = 2Ω|sin φ|`, and the temporal shape factor `η = I_BKM / (ζ_max · T)`.
+
+**v3 continuous calibration** — the v2 three-bin `η` of the first release is
+kept as the disclosed baseline:
+
+```text
+log₁₀ η = −0.150029 − 0.012793·log₁₀ V_kt − 0.309665·log₁₀ T_h + 0.282106·log₁₀ R_km
+```
+
+fitted once by OLS in log space on the pinned 298-storm table; every covariate
+is a scenario input, no post-hoc knowledge (fix counts, pressure, the RI
+ledger) enters the model.
+
+| model | median APE | mean APE | within ×2 | within ×1.5 | R²(log₁₀ I) |
+|---|---:|---:|---:|---:|---:|
+| v2 3-bin η (LOO) | 22.2 % | 34.2 % | 92.6 % | 74.8 % | 0.907 |
+| v3 in-sample | 17.9 % | 25.7 % | 97.0 % | 83.9 % | 0.940 |
+| **v3 leave-one-out (headline)** | **18.3 %** | **26.1 %** | **97.0 %** | **83.9 %** | **0.938** |
+
+Every storm is scored against a calibration fitted **without it** (exact
+leave-one-out), so the headline number is out-of-sample, not a self-graded fit.
+The residual scatter becomes an honest prediction band: **50 % ×0.85–1.22**,
+**90 % ×0.60–1.56** around the point estimate. The one known systematic —
+storms with incomplete RMW reporting integrate over a truncated window (η
+biased low, `r = −0.57` with fix cadence) — is **measured and disclosed, never
+used**: a real forecast cannot know the fix cadence in advance.
+
+* Interactive lab: [`lab_3d/predictor_EN.html`](lab_3d/predictor_EN.html) (EN) ·
+  [`lab_3d/predictor.html`](lab_3d/predictor.html) (RU) — sliders → live
+  `ζ_max`, `I_BKM` with its band, `A_pred(Ro)`, regime recognition, the nearest
+  real analogues among the 298 storms, RG1–RG10 verification and the
+  RG11–RG16 idea map.
+* Reproducible engine: [`src/predict_gyre.py`](src/predict_gyre.py) →
+  `data/predictability_audit.json`.
+* Formula sheet: [`docs/PREDICTABILITY_EN.md`](docs/PREDICTABILITY_EN.md)
+  (RU twin: [`docs/PREDICTABILITY_RU.md`](docs/PREDICTABILITY_RU.md)).
+
+**Verdict:** a three-covariate formula built only from the archive's own
+anchors predicts the real BKM integral of 298 storms with a median factor of
+1.18 and 97 % of storms inside a factor 2 — and states its own error bars
+instead of hiding them.
+
 ## The gate ledger
 
 Ten gates were **frozen in `src/build_protocol.py` before the run** and measured
@@ -224,7 +275,9 @@ python3 src/fetch_realdata.py      # ~150 MB of real NOAA data (.ibtracs, hurdat
 python3 src/run_all.py             # all four tracks -> data/*.csv + summary
 python3 src/make_figures.py        # 7 figures × 2 languages
 python3 src/build_protocol.py      # pinned protocol + gates + SHA-256 ledger
+python3 src/predict_gyre.py        # the predictive audit -> data/predictability_audit.json
 # open lab_3d/index.html            the bilingual real-data 3-D lab (no CDN, offline)
+# open lab_3d/predictor_EN.html     the EN predictive lab (RU: predictor.html)
 ```
 
 `src/fetch_realdata.py` re-downloads everything from NOAA (public domain); the
@@ -263,6 +316,11 @@ without the raw bulk.
   waves-only IDA encounter and the 6-hourly resolution of the storm phase clock
   are all **kept and printed**, not tuned away.
 * Gate bands were written into the build script **before** any measurement was run.
+* The predictive calibration (Track E) is fitted on the same 298-storm table it
+  is audited against; the honest accuracy is the **leave-one-out** column
+  (median APE 18.3 %), reported next to the in-sample fit (17.9 %) — never
+  instead of it — and the η scatter is carried as prediction bands, not hidden
+  behind a bare point estimate.
 
 ---
 

@@ -2,9 +2,9 @@
 
 # 📄 `Cyclone_3D_lab/reports/`
 
-### **автономные статические отчёты (RU + EN, mobile-first, без JS)**
+### **offline static reports (RU + EN, mobile-first, no JS)**
 
-<kbd>2 файлов</kbd> <kbd>30 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
+<kbd>3 files</kbd> <kbd>31 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
 
 [⬆ Cyclone_3D_lab](../README.md)
 
@@ -12,27 +12,28 @@
 
 ---
 
-> Отчёт по всем девяти прогонам лаборатории: таблицы реестров, графики, честные оговорки. Полностью автономен — открывается двойным кликом, ни одного внешнего запроса.
+> The report on all nine lab runs: ledger tables, figures, the honest caveats. Fully self-contained — opens with a double click, zero external requests.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`cyclone_report.html`](cyclone_report.html) | 15.8 KB | статический отчёт по 9 прогонам (RU) |
-| [`cyclone_report_EN.html`](cyclone_report_EN.html) | 14.5 KB | перевод отчёта (EN) |
+| [`README.md`](README.md) | 1.1 KB |  |
+| [`cyclone_report.html`](cyclone_report.html) | 15.8 KB | static report on the 9 runs (RU) |
+| [`cyclone_report_EN.html`](cyclone_report_EN.html) | 14.5 KB | the EN translation |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["reports/"] --> B["Cyclone_3D_lab"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ Cyclone_3D_lab](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ Cyclone_3D_lab](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

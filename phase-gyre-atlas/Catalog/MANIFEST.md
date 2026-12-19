@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**493 files / 493 файла · ~111 MB · bilingual RU/EN.**
+**512 files / 512 файлов · ~119 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
@@ -23,7 +23,7 @@ Key numbers / Ключевые числа: `I_BKM` suppressed −53…−59% by 
 
 | File | Size | RU | EN |
 |---|---:|---|---|
-| `README.md` | 5 KB | ✔ | `README_EN.md` ✔ |
+| `README.md` | 5 KB | `README_RU.md` ✔ | ✔ |
 | `src/simulate_dns.py` · `make_figures.py` · `render_video.py` · `build_lab_3d.py` | — | code / код | — |
 | `data/dns_metrics.csv` · `dns_summary.json` · `snapshots_ro06.npz` | 1.8 KB · 1.3 MB · 37.0 MB | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.16–0.25 MB | 4 figures / 4 графика | — |
@@ -38,7 +38,7 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 
 | File | Size | RU | EN |
 |---|---:|---|---|
-| `README.md` | 9 KB | ✔ | `README_EN.md` ✔ |
+| `README.md` | 9 KB | `README_RU.md` ✔ | ✔ |
 | `src/run_bkm_empirical_study.py` · `run_bkm_sweep.py` · `run_v2_pulsed_qr_spectrum.py` · `generate_figures.py` · `render_v2_video_and_fig.py` · `protocolith_plate07_creative_atlas.py` | — | code / код | — |
 | `data/bkm_taylor_green_timeseries.csv` · `bkm_multiparam_sweep.*` · `bkm_unified_results.json` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `bkm_re_scaling_unified.csv` | — | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.12–0.29 MB | 4 figures / 4 графика | — |

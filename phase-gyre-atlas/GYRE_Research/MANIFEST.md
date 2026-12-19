@@ -3,7 +3,8 @@
 ### Every input accounted for. Nothing invented, nothing silently edited, no synthetic field.
 
 **The package** — the field expedition: four real-data tracks (A · A2 · B · C)
-+ the bridge (D) + the pinned protocol + the bilingual 3-D lab. Built on top of the
++ the bridge (D) + the predictive lab (E) + the pinned protocol + the bilingual
+3-D lab. Built on top of the
 [Phase-Gyre Atlas](https://github.com/wild8highlander/navier-stokes-b/tree/main/research_col_smar/research_b_bridge/phase-gyre-atlas)
 (plates Ⅰ–Ⅶ, studies №28–№34).
 
@@ -27,16 +28,19 @@ phase-gyre-atlas-real-gyre/
 ├── requirements.txt · .gitignore
 ├── docs/
 │   ├── METHODOLOGY_EN.md / METHODOLOGY_RU.md   the pinned formula sheets
+│   ├── PREDICTABILITY_EN.md / PREDICTABILITY_RU.md   the predictive formula sheet (EN canonical)
 │   ├── EN/P35EN/README.md             the study (EN)
 │   └── RU/P35/README_ru.md            the study (RU twin)
 ├── src/
 │   ├── fetch_realdata.py              raw-data fetcher (NOAA, deterministic URLs)
 │   ├── real_gyre.py                   the core library (all definitions)
 │   ├── run_all.py                     tracks A · A2 · B · C · D
+│   ├── predict_gyre.py                the predictive engine (v3 calibrated η, LOO audit)
 │   ├── make_figures.py                7 figures × {en, ru}
 │   └── build_protocol.py              p35x protocol + gates + SHA-256 ledger
 ├── data/
 │   ├── storms_bkm_table.csv           298 storms × BKM indicators
+│   ├── predictability_audit.json      the pinned v3 calibration + LOO ledger
 │   ├── ledger_175y.csv / ledger_seasons.csv    HURDAT2 1851–2025
 │   ├── buoy_encounters.csv            19 encounters, statuses + indicators
 │   ├── buoy_series/*.csv              hourly instrument series, 10 encounters
@@ -48,8 +52,11 @@ phase-gyre-atlas-real-gyre/
 ├── results/
 │   ├── real-gyre.protocol.json        the pinned protocol p35x
 │   └── SHA256SUMS.txt                 integrity of everything shipped
-├── graphics/                          7 figures × {en, ru} = 14 PNG
-└── lab_3d/index.html                  the bilingual offline 3-D lab (real data)
+├── graphics/                          7 figures × {en, ru} = 14 PNG + ledger GIF + 3 3-D renders
+└── lab_3d/
+    ├── index.html                     the bilingual offline 3-D lab (real data)
+    ├── predictor_EN.html              the predictive lab (EN, canonical)
+    └── predictor.html                 the predictive lab (RU twin)
 ```
 
 ## 3 · Provenance table
@@ -63,6 +70,8 @@ phase-gyre-atlas-real-gyre/
 | cyclone-lab DNS numbers quoted in Track D | archive `dns_summary.json` | ✅ quoted verbatim |
 | published anchors (Hakim 2002, WMO, PNAS) | archive `empirical_anchors` | ✅ quoted verbatim with citation |
 | all Track A/A2/B/C numbers | this package's pipelines on NOAA data | ✨ new, computed |
+| v3 η-calibration coefficients | OLS on this package's pinned 298-storm table (`storms_bkm_table.csv`), validated by leave-one-out | ✨ new, deterministic, re-derived at every run |
+| v2 3-bin η baseline | first release of the predictive module | ✅ kept as the disclosed baseline |
 | figures, lab, protocol | this package | ✨ new |
 | RU/EN twins | this package | ✨ new, one layout |
 
@@ -95,3 +104,4 @@ phase-gyre-atlas-real-gyre/
 | buoy encounters (Track B) | 10 |
 | the field SLP ledger (Track C) | 938 months, 1948–2025 |
 | gates | `p35x` — 10/10 PASS, 100 % measured data |
+| predictive lab (Track E, v3 LOO) | median APE 18.3 % · mean 26.1 % · within ×2 97.0 % · R²(log₁₀ I) 0.938 (v2 bins baseline: 22.2 % / 34.2 % / 92.6 % / 0.907) |

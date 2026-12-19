@@ -2,9 +2,9 @@
 
 # 🧬 `GYRE_Research/src/`
 
-### **движки полевой экспедиции: закачка данных, протокол, фигуры, лаборатория**
+### **the expedition engines: data fetch, protocol, figures, lab, predictor**
 
-<kbd>7 файлов</kbd> <kbd>101 KB</kbd> <kbd>Python 3</kbd>
+<kbd>8 files</kbd> <kbd>118 KB</kbd> <kbd>Python 3</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -12,32 +12,33 @@
 
 ---
 
-> Пайплайн пластины Ⅷ: `fetch_realdata.py` — закачка измеренных данных NOAA/IBTrACS/NDBC; `real_gyre.py` — расчёт BKM-индикаторов на реальных полях; `build_protocol.py` — сборка закреплённого протокола; `make_figures.py` — фигуры A/A2/B/C/D × RU/EN; `build_lab_3d.py` — 3D-лаборатория; `run_all.py` — весь конвейер одной командой.
+> The Plate Ⅷ pipeline: `fetch_realdata.py` — the download of the measured NOAA/IBTrACS/NDBC data; `real_gyre.py` — the BKM indicators on the real fields; `build_protocol.py` — the pinned protocol build; `make_figures.py` — the A/A2/B/C/D figures × RU/EN; `build_lab_3d.py` — the 3-D lab; `predict_gyre.py` — the v3 predictive engine (continuous η calibration, leave-one-out audit); `run_all.py` — the whole pipeline in one command.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`build_lab_3d.py`](build_lab_3d.py) | 25.2 KB | сборка 3D-лаборатории lab_3d/ |
-| [`build_protocol.py`](build_protocol.py) | 12.8 KB | сборка закреплённого протокола real-gyre.protocol.json |
-| [`fetch_realdata.py`](fetch_realdata.py) | 8.4 KB | закачка измеренных данных: треки бури, буи NDBC, SLP |
-| [`make_figures.py`](make_figures.py) | 15.1 KB | фигуры A/A2/B/C/D × RU/EN |
-| [`pack_zip.py`](pack_zip.py) | 1.0 KB | упаковка артефактов |
-| [`real_gyre.py`](real_gyre.py) | 22.8 KB | расчёт BKM-индикаторов на измеренных полях |
-| [`run_all.py`](run_all.py) | 15.1 KB | весь конвейер одной командой |
+| [`build_lab_3d.py`](build_lab_3d.py) | 25.2 KB | builds the lab_3d/ HTML labs |
+| [`build_protocol.py`](build_protocol.py) | 12.8 KB | builds the pinned real-gyre.protocol.json |
+| [`fetch_realdata.py`](fetch_realdata.py) | 8.4 KB | downloads the measured data: storm tracks, NDBC buoys, SLP |
+| [`make_figures.py`](make_figures.py) | 15.1 KB | the A/A2/B/C/D figures × RU/EN |
+| [`pack_zip.py`](pack_zip.py) | 1.0 KB | artifact packaging |
+| [`predict_gyre.py`](predict_gyre.py) | 17.9 KB | the v3 predictive engine → data/predictability_audit.json |
+| [`real_gyre.py`](real_gyre.py) | 22.8 KB | the BKM indicators on the measured fields |
+| [`run_all.py`](run_all.py) | 15.1 KB | the whole pipeline in one command |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["src/"] --> B["GYRE_Research · Plate Ⅷ"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

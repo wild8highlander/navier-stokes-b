@@ -2,9 +2,9 @@
 
 # 📺 `Pulsed_BKM_study/video/`
 
-### **3D-видео прогона Taylor–Green из полей |ω|**
+### **the Taylor–Green 3-D video rendered from the |ω| fields**
 
-<kbd>1 файлов</kbd> <kbd>1603 KB</kbd> <kbd>MP4</kbd> <kbd>1280×720</kbd> <kbd>20 fps</kbd>
+<kbd>2 files</kbd> <kbd>1604 KB</kbd> <kbd>MP4</kbd> <kbd>1280×720</kbd> <kbd>20 fps</kbd>
 
 [⬆ Pulsed_BKM_study](../README.md)
 
@@ -12,26 +12,27 @@
 
 ---
 
-> `vortex_gyre_dns_3d.mp4` — контроль слева против импульсного `B_θ`-тормоза справа, рендер напрямую из сохранённых 3D-полей |ω(x,y,z,t)| живого прогона Taylor–Green `32³` при `Re = 1600` (H.264). Копия — в [медиатеке атласа](../../media/vortex_gyre_dns_3d.mp4).
+> `vortex_gyre_dns_3d.mp4` — the control on the left vs the pulsed `B_θ` brake on the right, rendered directly from the saved 3-D fields |ω(x,y,z,t)| of the live Taylor–Green run `32³` at `Re = 1600` (H.264). A copy lives in the [atlas media library](../../media/vortex_gyre_dns_3d.mp4).
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`vortex_gyre_dns_3d.mp4`](vortex_gyre_dns_3d.mp4) | 1.6 MB | контроль vs импульсный тормоз, Re = 1600, TG 32³ |
+| [`README.md`](README.md) | 1.1 KB |  |
+| [`vortex_gyre_dns_3d.mp4`](vortex_gyre_dns_3d.mp4) | 1.6 MB | control vs pulsed brake, Re = 1600, TG 32³ |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["video/"] --> B["Pulsed_BKM_study"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

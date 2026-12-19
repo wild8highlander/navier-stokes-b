@@ -2,9 +2,9 @@
 
 # 🖥 `brand/sensors/`
 
-### **8 сенсорных панелей: 4 deck'а × RU/EN**
+### **8 sensor decks: 4 decks × RU/EN**
 
-<kbd>8 файлов</kbd> <kbd>1289 KB</kbd> <kbd>PNG</kbd> <kbd>4 deck'а</kbd>
+<kbd>9 files</kbd> <kbd>1291 KB</kbd> <kbd>PNG</kbd> <kbd>4 decks</kbd>
 
 [⬆ brand/](../README.md)
 
@@ -12,33 +12,34 @@
 
 ---
 
-> Сенсорные панели атласа — «приборные доски» каждой ветки исследования, отрисованные из закреплённых протоколов: реестр 74 ворот пластин, датчики BKM-тормоза циклона, датчики свипа интеграла БКМ, датчики полевой экспедиции.
+> The atlas sensor decks — the control-room panels of every research branch, drawn from the pinned protocols: the 74-gate ledger of the plates, the cyclone BKM-brake gauges, the BKM-sweep gauges, the field-expedition gauges.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`deck_bkm_en.png`](deck_bkm_en.png) | 130.6 KB | датчики свипа БКМ (EN) |
-| [`deck_bkm_ru.png`](deck_bkm_ru.png) | 132.0 KB | датчики свипа БКМ: I_BKM, Ω_peak, кики (RU) |
-| [`deck_cyclone_en.png`](deck_cyclone_en.png) | 195.1 KB | датчики тормоза циклона (EN) |
-| [`deck_cyclone_ru.png`](deck_cyclone_ru.png) | 207.8 KB | датчики тормоза циклона: I_BKM, R_ε (RU) |
-| [`deck_gyre_en.png`](deck_gyre_en.png) | 151.1 KB | датчики полевой экспедиции (EN) |
-| [`deck_gyre_ru.png`](deck_gyre_ru.png) | 151.8 KB | датчики полевой экспедиции: штормы, буи, 175 лет (RU) |
-| [`deck_phases_en.png`](deck_phases_en.png) | 157.0 KB | панель пластин (EN) |
-| [`deck_phases_ru.png`](deck_phases_ru.png) | 163.6 KB | панель пластин Ⅰ–Ⅶ: реестр 74 ворот (RU) |
+| [`README.md`](README.md) | 1.8 KB |  |
+| [`deck_bkm_en.png`](deck_bkm_en.png) | 130.6 KB | the BKM sweep gauges (EN) |
+| [`deck_bkm_ru.png`](deck_bkm_ru.png) | 132.0 KB | the BKM sweep gauges: I_BKM, Ω_peak, kicks (RU) |
+| [`deck_cyclone_en.png`](deck_cyclone_en.png) | 195.1 KB | the cyclone brake gauges (EN) |
+| [`deck_cyclone_ru.png`](deck_cyclone_ru.png) | 207.8 KB | the cyclone brake gauges: I_BKM, R_ε (RU) |
+| [`deck_gyre_en.png`](deck_gyre_en.png) | 151.1 KB | the field-expedition gauges (EN) |
+| [`deck_gyre_ru.png`](deck_gyre_ru.png) | 151.8 KB | the field-expedition gauges: storms, buoys, 175 years (RU) |
+| [`deck_phases_en.png`](deck_phases_en.png) | 157.0 KB | the plates deck (EN) |
+| [`deck_phases_ru.png`](deck_phases_ru.png) | 163.6 KB | the plates Ⅰ–Ⅶ deck: the 74-gate ledger (RU) |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["sensors/"] --> B["brand/"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ brand/](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ brand/](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

@@ -2,9 +2,9 @@
 
 # 📄 `Pulsed_BKM_study/reports/`
 
-### **автономный статический отчёт (RU + EN, без JS)**
+### **the offline static report (RU + EN, no JS)**
 
-<kbd>2 файлов</kbd> <kbd>51 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
+<kbd>3 files</kbd> <kbd>52 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
 
 [⬆ Pulsed_BKM_study](../README.md)
 
@@ -12,27 +12,28 @@
 
 ---
 
-> Компактный отчёт по свипу: сводная таблица 12 прогонов, графики, выводы. Открывается двойным кликом, полностью автономен.
+> The compact report on the sweep: the 12-run summary table, the figures, the conclusions. Opens with a double click, fully self-contained.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`bkm-phase-gyre-report.html`](bkm-phase-gyre-report.html) | 26.3 KB | статический отчёт по свипу (RU) |
-| [`bkm-phase-gyre-report_EN.html`](bkm-phase-gyre-report_EN.html) | 24.5 KB | перевод отчёта (EN) |
+| [`README.md`](README.md) | 1.0 KB |  |
+| [`bkm-phase-gyre-report.html`](bkm-phase-gyre-report.html) | 26.3 KB | static report on the sweep (RU) |
+| [`bkm-phase-gyre-report_EN.html`](bkm-phase-gyre-report_EN.html) | 24.5 KB | the EN translation |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["reports/"] --> B["Pulsed_BKM_study"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

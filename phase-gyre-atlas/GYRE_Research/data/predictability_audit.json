@@ -1,0 +1,366 @@
+{
+  "version": "v3-calibrated",
+  "constants": {
+    "b": 0.06238119412102824,
+    "theta_b_rad": 0.062421723636155446,
+    "theta_b_deg": 3.5765013142837216,
+    "rho_air_kg_m3": 1.15,
+    "omega_earth_s1": 7.292115e-05
+  },
+  "eta_calibration": {
+    "model": "log10 eta = c0 + c1*log10(V_kt) + c2*log10(T_h) + c3*log10(R_km)",
+    "coefficients": {
+      "c0": -0.150029,
+      "c1": -0.012793,
+      "c2": -0.309665,
+      "c3": 0.282106
+    },
+    "fitted_on": "data/storms_bkm_table.csv (298 storms, IBTrACS Track A)",
+    "resid_band_log10": {
+      "p5": -0.2209,
+      "p25": -0.0686,
+      "p50": 0.0133,
+      "p75": 0.0865,
+      "p95": 0.1935
+    },
+    "note": "All covariates are scenario inputs (wind, duration, core radius). The archive-resolution systematic (RMW-fix cadence) is measured and disclosed, never used as a predictor."
+  },
+  "model_validation_ibtracs": {
+    "v2_bins_baseline_loo": {
+      "tag": "v2 3-bin η baseline [LOO]",
+      "median_ape_pct": 22.2,
+      "mean_ape_pct": 34.2,
+      "median_abs_log10_err": 0.1005,
+      "within_2x_pct": 92.6,
+      "within_1_5x_pct": 74.8
+    },
+    "v3_in_sample": {
+      "tag": "v3 calibrated η(V,T,R)",
+      "n_storms": 298,
+      "median_ape_pct": 17.9,
+      "mean_ape_pct": 25.7,
+      "median_abs_log10_err": 0.0802,
+      "within_2x_pct": 97.0,
+      "within_1_5x_pct": 83.9,
+      "r2_log10": 0.9399
+    },
+    "v3_loo": {
+      "tag": "v3 calibrated η(V,T,R) [leave-one-out]",
+      "n_storms": 298,
+      "median_ape_pct": 18.3,
+      "mean_ape_pct": 26.1,
+      "median_abs_log10_err": 0.0813,
+      "within_2x_pct": 97.0,
+      "within_1_5x_pct": 83.9,
+      "r2_log10": 0.938
+    },
+    "resid_corr_with_rmw_cadence": -0.566
+  },
+  "wind_bins": [
+    {
+      "label": "TD/TS (<64 kt)",
+      "n": 155,
+      "rmw_eff_median_km": 55.56,
+      "zeta_median_s1": 0.0008888881209503241,
+      "I_BKM_median_s1h": 0.050365037691553295,
+      "C_BKM_median": 1.637,
+      "duration_median_h": 102.0,
+      "shape_factor_median": 0.519,
+      "mape_v3_pct": 19.6,
+      "mape_v2_pct": 22.0
+    },
+    {
+      "label": "Cat 1-2 (64-95 kt)",
+      "n": 60,
+      "rmw_eff_median_km": 27.78,
+      "zeta_median_s1": 0.003333330453563715,
+      "I_BKM_median_s1h": 0.19803238502006465,
+      "C_BKM_median": 2.14,
+      "duration_median_h": 192.0,
+      "shape_factor_median": 0.35,
+      "mape_v3_pct": 16.5,
+      "mape_v2_pct": 22.4
+    },
+    {
+      "label": "Major Cat 3-5 (>=96 kt)",
+      "n": 83,
+      "rmw_eff_median_km": 18.52,
+      "zeta_median_s1": 0.0077777710583153345,
+      "I_BKM_median_s1h": 0.5070082234408767,
+      "C_BKM_median": 2.312,
+      "duration_median_h": 252.0,
+      "shape_factor_median": 0.278,
+      "mape_v3_pct": 18.1,
+      "mape_v2_pct": 24.9
+    }
+  ],
+  "asymmetry_anchors": [
+    {
+      "Ro": 0.1,
+      "A": 2.18,
+      "source": "sQG+1 theory (Hakim et al. 2002)"
+    },
+    {
+      "Ro": 0.25,
+      "A": 1.83,
+      "source": "DNS 32^3 ctrl (synoptic Ro=0.25)"
+    },
+    {
+      "Ro": 0.6,
+      "A": 1.52,
+      "source": "DNS 32^3 ctrl (extratropical Ro=0.60)"
+    },
+    {
+      "Ro": 1.5,
+      "A": 1.55,
+      "source": "DNS 32^3 ctrl (tropical core Ro=1.50)"
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "tornado_ew",
+      "label": "Eyewall vortex / tornado",
+      "radius_km": 0.15,
+      "wind_ms": 36.0,
+      "lat_deg": 25.0,
+      "duration_h": 0.5,
+      "empirical_ref": "Wu et al. (2018) PNAS: ζ up to 0.48 s⁻¹ at 300 m",
+      "prediction": {
+        "radius_km": 0.15,
+        "wind_ms": 36.0,
+        "lat_deg": 25.0,
+        "duration_h": 0.5,
+        "f_coriolis_s1": 6.16356193142656e-05,
+        "Ro": 3893.852331981872,
+        "zeta_rankine_s1": 0.48,
+        "eta_shape_factor": 0.4866,
+        "eta_shape_factor_v2_bins": 0.35,
+        "I_BKM_pred_s1h": 0.11677990202887344,
+        "I_BKM_pred_v2_bins_s1h": 0.08399999999999999,
+        "I_BKM_band_p25_p75_s1h": [
+          0.09972294816584386,
+          0.14250417873865237
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.07022135823466999,
+          0.18232276600747535
+        ],
+        "C_mean_pred": 2.055,
+        "A_pred": 1.55,
+        "delta_p_est_hpa": 14.9,
+        "kappa_ideal": 0.999743250856576,
+        "regime": "micro_eyewall_tornado"
+      }
+    },
+    {
+      "id": "tc_major",
+      "label": "Major hurricane Cat 4–5 (core)",
+      "radius_km": 18.5,
+      "wind_ms": 72.0,
+      "lat_deg": 18.0,
+      "duration_h": 252.0,
+      "empirical_ref": "MELISSA 2025: ζ=0.01833 s⁻¹, I=1.019; Cat 3–5 median: I=0.507",
+      "prediction": {
+        "radius_km": 18.5,
+        "wind_ms": 72.0,
+        "lat_deg": 18.0,
+        "duration_h": 252.0,
+        "f_coriolis_s1": 4.506774919872939e-05,
+        "Ro": 86.35647355563115,
+        "zeta_rankine_s1": 0.007783783783783783,
+        "eta_shape_factor": 0.2731,
+        "eta_shape_factor_v2_bins": 0.278,
+        "I_BKM_pred_s1h": 0.5357422076704239,
+        "I_BKM_pred_v2_bins_s1h": 0.5453007567567567,
+        "I_BKM_band_p25_p75_s1h": [
+          0.4574913275108168,
+          0.6537555006753657
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.32214914409635526,
+          0.8364281821821739
+        ],
+        "C_mean_pred": 3.661,
+        "A_pred": 1.55,
+        "delta_p_est_hpa": 60.3,
+        "kappa_ideal": 0.9885526514601901,
+        "regime": "tropical_cyclone_core"
+      }
+    },
+    {
+      "id": "tc_cat12",
+      "label": "Tropical cyclone Cat 1–2",
+      "radius_km": 27.8,
+      "wind_ms": 40.0,
+      "lat_deg": 22.0,
+      "duration_h": 192.0,
+      "empirical_ref": "IBTrACS Cat 1–2 (n=60): median ζ=0.00333 s⁻¹, I=0.198, C=2.14",
+      "prediction": {
+        "radius_km": 27.8,
+        "wind_ms": 40.0,
+        "lat_deg": 22.0,
+        "duration_h": 192.0,
+        "f_coriolis_s1": 5.4633487178941466e-05,
+        "Ro": 26.336391747256346,
+        "zeta_rankine_s1": 0.0028776978417266188,
+        "eta_shape_factor": 0.3358,
+        "eta_shape_factor_v2_bins": 0.35,
+        "I_BKM_pred_s1h": 0.18554316292950757,
+        "I_BKM_pred_v2_bins_s1h": 0.19338129496402875,
+        "I_BKM_band_p25_p75_s1h": [
+          0.15844259926482232,
+          0.22641461068621277
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.11156965099050427,
+          0.2896794918591338
+        ],
+        "C_mean_pred": 2.978,
+        "A_pred": 1.55,
+        "delta_p_est_hpa": 19.1,
+        "kappa_ideal": 0.9634187273417179,
+        "regime": "tropical_cyclone_core"
+      }
+    },
+    {
+      "id": "ts",
+      "label": "Tropical storm / depression",
+      "radius_km": 55.6,
+      "wind_ms": 22.0,
+      "lat_deg": 18.0,
+      "duration_h": 102.0,
+      "empirical_ref": "IBTrACS TD/TS (n=155): median ζ=0.00089 s⁻¹, I=0.050, C=1.64",
+      "prediction": {
+        "radius_km": 55.6,
+        "wind_ms": 22.0,
+        "lat_deg": 18.0,
+        "duration_h": 102.0,
+        "f_coriolis_s1": 4.506774919872939e-05,
+        "Ro": 8.77974738637637,
+        "zeta_rankine_s1": 0.0007913669064748202,
+        "eta_shape_factor": 0.5005,
+        "eta_shape_factor_v2_bins": 0.519,
+        "I_BKM_pred_s1h": 0.040400427641113935,
+        "I_BKM_pred_v2_bins_s1h": 0.04189338129496403,
+        "I_BKM_band_p25_p75_s1h": [
+          0.03449951302867689,
+          0.049299833804140686
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.024293331754286735,
+          0.06307521745986358
+        ],
+        "C_mean_pred": 1.998,
+        "A_pred": 1.55,
+        "delta_p_est_hpa": 6.2,
+        "kappa_ideal": 0.8977478701144116,
+        "regime": "tropical_cyclone_core"
+      }
+    },
+    {
+      "id": "buoy_shell",
+      "label": "Outer shell at a buoy (20–50 km)",
+      "radius_km": 30.0,
+      "wind_ms": 20.0,
+      "lat_deg": 26.0,
+      "duration_h": 72.0,
+      "empirical_ref": "NDBC (n=10): ω=0.00007–0.00102 s⁻¹, |Δφ|=1.5 h, κ=0.12–0.72",
+      "prediction": {
+        "radius_km": 30.0,
+        "wind_ms": 20.0,
+        "lat_deg": 26.0,
+        "duration_h": 72.0,
+        "f_coriolis_s1": 6.393305630135666e-05,
+        "Ro": 10.427573859823749,
+        "zeta_rankine_s1": 0.0013333333333333333,
+        "eta_shape_factor": 0.469,
+        "eta_shape_factor_v2_bins": 0.519,
+        "I_BKM_pred_s1h": 0.045025608568756585,
+        "I_BKM_pred_v2_bins_s1h": 0.049824,
+        "I_BKM_band_p25_p75_s1h": [
+          0.038449136807183905,
+          0.05494384958220182
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.027074516540174426,
+          0.07029628688501459
+        ],
+        "C_mean_pred": 2.132,
+        "A_pred": 1.55,
+        "delta_p_est_hpa": 5.0,
+        "kappa_ideal": 0.9124923616975491,
+        "regime": "tropical_cyclone_core"
+      }
+    },
+    {
+      "id": "synoptic_storm",
+      "label": "Synoptic cyclone (2.5° field)",
+      "radius_km": 500.0,
+      "wind_ms": 18.0,
+      "lat_deg": 35.0,
+      "duration_h": 144.0,
+      "empirical_ref": "NCEP/NCAR (4 storm windows): ζ_g=4–6×10⁻⁶ s⁻¹, A=1.74–1.89",
+      "prediction": {
+        "radius_km": 500.0,
+        "wind_ms": 18.0,
+        "lat_deg": 35.0,
+        "duration_h": 144.0,
+        "f_coriolis_s1": 8.365170670324016e-05,
+        "Ro": 0.43035583395461763,
+        "zeta_rankine_s1": 7.2e-05,
+        "eta_shape_factor": 0.838,
+        "eta_shape_factor_v2_bins": 0.519,
+        "I_BKM_pred_s1h": 0.008688435523640837,
+        "I_BKM_pred_v2_bins_s1h": 0.005380992,
+        "I_BKM_band_p25_p75_s1h": [
+          0.007419396576922013,
+          0.010602324092668317
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.005224475554479975,
+          0.0135648306722859
+        ],
+        "C_mean_pred": 1.193,
+        "A_pred": 1.6376722236405667,
+        "delta_p_est_hpa": 12.4,
+        "kappa_ideal": 0.30087326785306207,
+        "regime": "synoptic_gyre"
+      }
+    },
+    {
+      "id": "winter_anti",
+      "label": "Winter anticyclone / control",
+      "radius_km": 800.0,
+      "wind_ms": 8.0,
+      "lat_deg": 40.0,
+      "duration_h": 120.0,
+      "empirical_ref": "NCEP/NCAR: A=1.046 (anticyclone), 1.186 (quiet control)",
+      "prediction": {
+        "radius_km": 800.0,
+        "wind_ms": 8.0,
+        "lat_deg": 40.0,
+        "duration_h": 120.0,
+        "f_coriolis_s1": 9.374562340818716e-05,
+        "Ro": 0.10667164648804993,
+        "zeta_rankine_s1": 2e-05,
+        "eta_shape_factor": 1.023,
+        "eta_shape_factor_v2_bins": 0.519,
+        "I_BKM_pred_s1h": 0.002455085122132091,
+        "I_BKM_pred_v2_bins_s1h": 0.0012456000000000001,
+        "I_BKM_band_p25_p75_s1h": [
+          0.0020964936784805656,
+          0.0029958912705408507
+        ],
+        "I_BKM_band_p5_p95_s1h": [
+          0.001476276387140836,
+          0.003833004673528937
+        ],
+        "C_mean_pred": 0.978,
+        "A_pred": 2.155330076722029,
+        "delta_p_est_hpa": 4.4,
+        "kappa_ideal": 0.16666666666666666,
+        "regime": "synoptic_gyre"
+      }
+    }
+  ]
+}

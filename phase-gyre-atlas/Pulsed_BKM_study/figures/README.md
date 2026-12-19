@@ -2,9 +2,9 @@
 
 # 🎨 `Pulsed_BKM_study/figures/`
 
-### **4 закреплённых графика + GIF импульсного свипа**
+### **4 pinned figures + the pulsed-sweep GIF**
 
-<kbd>5 файлов</kbd> <kbd>1812 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd>
+<kbd>6 files</kbd> <kbd>1814 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd>
 
 [⬆ Pulsed_BKM_study](../README.md)
 
@@ -12,34 +12,35 @@
 
 ---
 
-> Фигуры построены из `data/` без ручной правки: сравнение I_BKM(t) на трёх Re, энстрофия и пики, выравнивание Ашурста + скейлинг Re_λ, инварианты (Q, R) и спектр E(k).
+> The figures are drawn from `data/` with no hand editing: the I_BKM(t) comparison at three Re, the enstrophy and the peaks, the Ashurst alignment + the Re_λ scaling, the (Q, R) invariants and the E(k) spectrum.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`bkm-pulse-sweep.gif`](bkm-pulse-sweep.gif) | 1.1 MB | рост I_BKM(t) для ctrl / const / pulsed на трёх Re |
-| [`fig1_bkm_sweep_comparison.png`](fig1_bkm_sweep_comparison.png) | 162.5 KB | интеграл I_BKM(t) при Re = 500, 1000, 1600 |
-| [`fig2_enstrophy_and_peak_reduction.png`](fig2_enstrophy_and_peak_reduction.png) | 154.4 KB | энстрофия Ω(t) и снижение пиков |
-| [`fig3_ashurst_alignment_and_re_scaling.png`](fig3_ashurst_alignment_and_re_scaling.png) | 121.4 KB | выравнивание Ашурста и скейлинг Re_λ |
-| [`fig4_v2_qr_and_spectrum.png`](fig4_v2_qr_and_spectrum.png) | 282.9 KB | инварианты (Q, R) и энергетический спектр E(k) |
+| [`README.md`](README.md) | 1.7 KB |  |
+| [`bkm-pulse-sweep.gif`](bkm-pulse-sweep.gif) | 1.1 MB | I_BKM(t) growth for ctrl / const / pulsed at three Re |
+| [`fig1_bkm_sweep_comparison.png`](fig1_bkm_sweep_comparison.png) | 162.5 KB | the integral I_BKM(t) at Re = 500, 1000, 1600 |
+| [`fig2_enstrophy_and_peak_reduction.png`](fig2_enstrophy_and_peak_reduction.png) | 154.4 KB | enstrophy Ω(t) and the peak reduction |
+| [`fig3_ashurst_alignment_and_re_scaling.png`](fig3_ashurst_alignment_and_re_scaling.png) | 121.4 KB | Ashurst alignment and the Re_λ scaling |
+| [`fig4_v2_qr_and_spectrum.png`](fig4_v2_qr_and_spectrum.png) | 282.9 KB | (Q, R) invariants and the energy spectrum E(k) |
 
-![Импульсный свип I_BKM(t)](bkm-pulse-sweep.gif)
+![The pulsed sweep of I_BKM(t)](bkm-pulse-sweep.gif)
 
-*Рост интеграла БКМ на трёх числах Рейнольдса.*
+*The BKM integral growing at three Reynolds numbers.*
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["figures/"] --> B["Pulsed_BKM_study"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ Pulsed_BKM_study](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

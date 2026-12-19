@@ -2,9 +2,9 @@
 
 # 📄 `GYRE_Research/results/`
 
-### **закреплённый протокол пластины Ⅷ + леджер контрольных сумм**
+### **the pinned Plate Ⅷ protocol + the checksum ledger**
 
-<kbd>2 файлов</kbd> <kbd>30 KB</kbd> <kbd>JSON</kbd> <kbd>SHA-256</kbd>
+<kbd>2 files</kbd> <kbd>33 KB</kbd> <kbd>JSON</kbd> <kbd>SHA-256</kbd>
 
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
@@ -12,27 +12,27 @@
 
 ---
 
-> `real-gyre.protocol.json` — закреплённый протокол полевого исследования: 10/10 ворот, все числа треков A/A2/B/C; `SHA256SUMS.txt` — контрольные суммы артефактов.
+> `real-gyre.protocol.json` — the pinned protocol of the field study: 10/10 gates, every number of tracks A/A2/B/C; `SHA256SUMS.txt` — the checksums of the shipped artifacts.
 
-## Инвентарь
+## Inventory
 
-| файл | размер | роль |
+| file | size | role |
 |---|---:|---|
-| [`SHA256SUMS.txt`](SHA256SUMS.txt) | 4.3 KB | контрольные суммы всех артефактов |
-| [`real-gyre.protocol.json`](real-gyre.protocol.json) | 25.7 KB | закреплённый протокол: 10/10 ворот, треки A/A2/B/C |
+| [`SHA256SUMS.txt`](SHA256SUMS.txt) | 6.9 KB | checksums of all shipped artifacts |
+| [`real-gyre.protocol.json`](real-gyre.protocol.json) | 25.7 KB | the pinned protocol: 10/10 gates, tracks A/A2/B/C |
 
-## Место в атласе
+## Place in the atlas
 
 ```mermaid
 flowchart TD
     A["results/"] --> B["GYRE_Research · Plate Ⅷ"]
-    B --> C["Атлас"]
+    B --> C["Atlas"]
 ```
 
 ---
 
 <div align="center">
 
-[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Атлас](../../README.md)
+[⬆ GYRE_Research · Plate Ⅷ](../README.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>
