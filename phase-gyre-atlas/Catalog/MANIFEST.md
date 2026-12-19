@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**405 files / 405 файлов · ~113 MB · bilingual RU/EN.**
+**493 files / 493 файла · ~111 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
@@ -87,10 +87,14 @@ Built from real empirical datasets / Построено на реальных э
 
 ---
 
-## 06_EDITION_4_ADDITIONS / ИЗДАНИЕ 4 — ДОБАВЛЕНИЯ
+## 6 · ДОПОЛНЕНИЯ АТЛАСА / ATLAS ADDITIONS
 
-The RU twins of Plates Ⅵ–Ⅶ, the visual-suite parity, the sensor decks and the bilingual front doors.
-Русские тезки пластин Ⅵ–Ⅶ, паритет визуального комплекта, сенсорные панели и двуязычные front-door.
+The RU twins of Plates Ⅵ–Ⅶ, the visual-suite parity, the sensor decks, the bilingual front doors
+and the per-folder README network (every `code/ · graphics/ · results/ · animations/ · renders/`
+folder of all 14 plates carries its own illustrated README with a file inventory).
+
+Русские тезки пластин Ⅵ–Ⅶ, паритет визуального комплекта, сенсорные панели, двуязычные front-door
+и сеть README: каждая вложенная папка всех 14 пластин несёт собственный README с инвентарём файлов.
 
 | Addition / Добавление | RU | EN |
 |---|---|---|

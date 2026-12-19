@@ -179,12 +179,3 @@ RU-labelled charts.
   claimed" block (P32EN).
 * Nothing was "improved away"; no threshold was moved after seeing a
   result.
-
-## 8 · Edition history
-
-| edition | change |
-|---|---|
-| 1 | `plates/plate-01…05/` + top-level `engines/` + `forges/`; the epochal README, MANIFEST, brand assets |
-| 2 | `docs/P28EN … P32EN` English folders; engines and forges moved inside each folder; the `docs/README.md` map |
-| 3 | the user's two-tree restructure completed: **`Phases/RU/P28 … P32`** in the module's own `code/ · graphics/ · results/` pattern (P29–P32 applied to match P28) and **`Phases/EN/P28EN … P32EN`** in the same pattern with the study README as the front door; the **visual suite** (12 GIFs, 14 renders, 40 pack files) and its 10 generators; TL;DR/badges/TOC/mermaid in every plate; the edition-1 orphan folders removed. No protocol, figure, number or scientific line changed. |
-| 4 (this) | the atlas renamed to its pushed layout **`Phases/`** (all cross-references fixed); **`Phases/RU/P33/` and `Phases/RU/P34/` created** — the full RU twins of Plates Ⅵ–Ⅶ (RU front doors, RU/EN study texts, byte-identical `p33c`/`p34d` protocols, RU-labelled figures/packs/animations, 3-D renders, the formatted DOCX/PDF research documents); the **visual-suite parity additions** to P33EN/P34EN (pack charts, animations, renders + their generators); the **sensor decks** (8, RU/EN); the **bilingual front doors** (root README_RU.md, Catalog/, brand/, media/); every cross-link repaired. No pinned protocol, figure or number altered — the two new protocols are byte-identical everywhere they appear. |
