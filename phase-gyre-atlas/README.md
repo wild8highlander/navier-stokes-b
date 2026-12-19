@@ -1,29 +1,34 @@
 <div align="center">
 
-<img src="brand/phase-gyre-atlas-hero.svg" alt="The Phase-Gyre Atlas — five plates on the rotation response of the universal b-correction" width="100%"/>
+<img src="brand/phase-gyre-atlas-hero.svg" alt="The Phase-Gyre Atlas — eight plates on the rotation response of the universal b-correction" width="100%"/>
 
 # ⬢ THE PHASE·GYRE ATLAS
 
-### **Five plates on the rotation response of the universal b-correction `B_θ` — from exact geometry to the dynamical brake on a real turbulent cascade**
+### **Eight plates on the rotation response of the universal b-correction `B_θ` — from exact geometry to the dynamical brake, its LES mode and its field test on the real atmosphere**
 
-**An editorial restructuring of B·BRIDGE studies №28–№32: pure English, zero data loss, every number still pinned to its byte-identical protocol.**
+**B·BRIDGE studies №28–№35 as one atlas: bilingual RU/EN, zero data loss, every number still pinned to its byte-identical protocol.**
 
-[![Plates](https://img.shields.io/badge/plates-5_studies_·_№28–№32-38BDF8?style=for-the-badge&labelColor=0B0F1A)](#3-the-five-plates-at-a-glance)
-[![Gates](https://img.shields.io/badge/gates-53_pass_·_1_filed_·_0_failed-2EA043?style=for-the-badge&labelColor=0B0F1A)](#6-the-gate-ledger)
-[![Protocols](https://img.shields.io/badge/protocols-5_pinned_·_SHA--256_byte--identical-013243?style=for-the-badge&labelColor=0B0F1A)](MANIFEST.md)
+[![Plates](https://img.shields.io/badge/plates-8_studies_·_№28–№35-38BDF8?style=for-the-badge&labelColor=0B0F1A)](#3-the-eight-plates-at-a-glance)
+[![Gates](https://img.shields.io/badge/gates-71_pass_·_3_filed_·_0_failed-2EA043?style=for-the-badge&labelColor=0B0F1A)](#6-the-gate-ledger)
+[![Protocols](https://img.shields.io/badge/protocols-7_pinned_·_SHA--256_byte--identical-013243?style=for-the-badge&labelColor=0B0F1A)](MANIFEST.md)
 [![Determinism](https://img.shields.io/badge/determinism-bitwise_reruns-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#9-provenance--honesty)
-[![DNS](https://img.shields.io/badge/DNS-pinned_P4_48³_·_seed_424242-F7B733?style=for-the-badge&labelColor=0B0F1A)](#3-the-five-plates-at-a-glance)
-[![Data loss](https://img.shields.io/badge/data_loss-zero_·_full_manifest-E4572E?style=for-the-badge&labelColor=0B0F1A)](MANIFEST.md)
-[![Language](https://img.shields.io/badge/language-English_·_pure_edition-3776AB?style=for-the-badge&labelColor=0B0F1A)](MANIFEST.md)
+[![DNS](https://img.shields.io/badge/DNS-pinned_P4_48³_·_seed_424242-F7B733?style=for-the-badge&labelColor=0B0F1A)](#3-the-eight-plates-at-a-glance)
+[![Field data](https://img.shields.io/badge/Plate_Ⅷ-100%25_measured_field_data-E4572E?style=for-the-badge&labelColor=0B0F1A)](GYRE_Research/README.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twins-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
 [![Upstream](https://img.shields.io/badge/upstream-B·BRIDGE_module-8A87A6?style=for-the-badge&labelColor=0B0F1A)](https://github.com/wild8highlander/navier-stokes-b/tree/main/research_col_smar/research_b_bridge)
 
 **Jump to a plate:**
 
-[![I](https://img.shields.io/badge/Ⅰ-Response_Spectrum-38BDF8?style=for-the-badge&labelColor=0B0F1A)](docs/EN/P28EN/README.md)
-[![II](https://img.shields.io/badge/Ⅱ-Frenet_Torsion-0E6E6E?style=for-the-badge&labelColor=0B0F1A)](docs/EN/P29EN/README.md)
-[![III](https://img.shields.io/badge/Ⅲ-Real_Cascade-54318C?style=for-the-badge&labelColor=0B0F1A)](docs/EN/P30EN/README.md)
-[![IV](https://img.shields.io/badge/Ⅳ-Transport_Audit-8A4B08?style=for-the-badge&labelColor=0B0F1A)](docs/EN/P31EN/README.md)
-[![V](https://img.shields.io/badge/Ⅴ-Dynamical_Brake-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](docs/EN/P32EN/README.md)
+[![I](https://img.shields.io/badge/Ⅰ-Response_Spectrum-38BDF8?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P28EN/README.md)
+[![II](https://img.shields.io/badge/Ⅱ-Frenet_Torsion-0E6E6E?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P29EN/README.md)
+[![III](https://img.shields.io/badge/Ⅲ-Real_Cascade-54318C?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P30EN/README.md)
+[![IV](https://img.shields.io/badge/Ⅳ-Transport_Audit-8A4B08?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P31EN/README.md)
+[![V](https://img.shields.io/badge/Ⅴ-Dynamical_Brake-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P32EN/README.md)
+[![VI](https://img.shields.io/badge/Ⅵ-Projection_Tomography-0B7285?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P33EN/README.md)
+[![VII](https://img.shields.io/badge/Ⅶ-Creative_Atlas-862E9C?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P34EN/README.md)
+[![VIII](https://img.shields.io/badge/Ⅷ-Real_Field_Data-B7791F?style=for-the-badge&labelColor=0B0F1A)](GYRE_Research/README.md)
+
+**Read this in Russian: [README_RU.md](README_RU.md)**
 
 </div>
 
@@ -34,7 +39,7 @@
 > **`b = 1/(4π + 2√3) = 0.06238119412102824`** — the universal polarization correction
 > **`θ_b = arcsin b = 0.062421723636155446 rad ≈ 3.5765°`** — the phase angle of the rotation
 >
-> Everything below is what the rotation `B_θ` — the pointwise Rodrigues rotation of the velocity field about the **local vorticity axis** by `θ` — does to the invariants of turbulence, measured with pre-registered gates and pinned, byte-identical JSON protocols.
+> Everything below is what the rotation `B_θ` — the pointwise Rodrigues rotation of the velocity field about the **local vorticity axis** by `θ` — does to the invariants of turbulence, measured with pre-registered gates and pinned, byte-identical JSON protocols — and, on Plate Ⅷ, whether the same indicators mean anything in the one turbulent cascade we are all immersed in: **the measured atmosphere**.
 
 ---
 
@@ -42,7 +47,7 @@
 
 1. [The atlas in sixty seconds](#1-the-atlas-in-sixty-seconds)
 2. [What is this place](#2-what-is-this-place)
-3. [The five plates at a glance](#3-the-five-plates-at-a-glance)
+3. [The eight plates at a glance](#3-the-eight-plates-at-a-glance)
 4. [The master table: the response spectrum](#4-the-master-table-the-response-spectrum)
 5. [The gallery](#5-the-gallery)
 6. [The gate ledger](#6-the-gate-ledger)
@@ -58,18 +63,21 @@
 
 | Question | Answer | Plate |
 |---|---|---|
-| What does `B_θ` preserve **exactly**? | The energy (a pointwise isometry, `ΔE/E ≤ 9.0·10⁻¹⁶`) and the helicity at first order (`H₁ = 0` to `≤ 1.3·10⁻¹⁸`) — on **any** field, synthetic or real | [Ⅰ](docs/EN/P28EN/README.md) · [Ⅲ](docs/EN/P30EN/README.md) |
-| What does it merely **suppress**? | The enstrophy — but only on sign-symmetric **synthetic** fields (`Ω₁/Ω₀ ≤ 2.3·10⁻⁶`); on the **real cascade the near-shield breaks**: `Ω₁/Ω₀ = −0.289 ± 0.004`, odd/even ≈ 4, 24/24 snapshots | [Ⅲ](docs/EN/P30EN/README.md) |
-| Where does the **linear response live**? | In the cubic Germano sector `F = ⟨u_i u_j S_ij⟩` — the only strong `O(θ)` channel on synthetic fields (`even/odd ≤ 7.5·10⁻⁴`) | [Ⅰ](docs/EN/P28EN/README.md) |
-| Does **torsion** create a new leak? | No — the rotation tracks the Frenet frame **exactly** (phase dev `8.9·10⁻¹⁶` on a helix with `κ = 0.8, τ = 0.4`); the axis tilt remains the only track-leaving channel | [Ⅱ](docs/EN/P29EN/README.md) |
-| Does the rotation **brake** the cascade? | **Yes, at probe level**: the core spectral flux weakens by `−1.52 %` at `θ_b` (24/24, odd, mirror flips the sign) — and **yes, dynamically**: evolved twins show a dissipation deficit `−1.80 %` → retained energy `+0.11 %`, 40× above the decoherent control | [Ⅳ](docs/EN/P31EN/README.md) · [Ⅴ](docs/EN/P32EN/README.md) |
-| What is the **new geometric picture**? | The field splits into a fixed parallel component (35.4 % of the energy, `B_θ`-invariant) and a misaligned 64.6 % that carries the whole response; misalignment `μ = 0.778` on the real cascade, `μ = 0` is the Beltrami no-go | [Ⅲ](docs/EN/P30EN/README.md) |
-| Is any of this **trusted**? | 53 of 54 pre-registered gates pass; the 54th (DB10, the Germano dynamics of the projected twin) is **honestly filed**, not hidden — and every protocol is bitwise reproducible | [Ledger](#6-the-gate-ledger) |
+| What does `B_θ` preserve **exactly**? | The energy (a pointwise isometry, `ΔE/E ≤ 9.0·10⁻¹⁶`) and the helicity at first order (`H₁ = 0` to `≤ 1.3·10⁻¹⁸`) — on **any** field, synthetic or real | [Ⅰ](Phases/EN/P28EN/README.md) · [Ⅲ](Phases/EN/P30EN/README.md) |
+| What does it merely **suppress**? | The enstrophy — but only on sign-symmetric **synthetic** fields (`Ω₁/Ω₀ ≤ 2.3·10⁻⁶`); on the **real cascade the near-shield breaks**: `Ω₁/Ω₀ = −0.289 ± 0.004`, odd/even ≈ 4, 24/24 snapshots | [Ⅲ](Phases/EN/P30EN/README.md) |
+| Where does the **linear response live**? | In the cubic Germano sector `F = ⟨u_i u_j S_ij⟩` — the only strong `O(θ)` channel on synthetic fields (`even/odd ≤ 7.5·10⁻⁴`) | [Ⅰ](Phases/EN/P28EN/README.md) |
+| Does **torsion** create a new leak? | No — the rotation tracks the Frenet frame **exactly** (phase dev `8.9·10⁻¹⁶` on a helix with `κ = 0.8, τ = 0.4`); the axis tilt remains the only track-leaving channel | [Ⅱ](Phases/EN/P29EN/README.md) |
+| Does the rotation **brake** the cascade? | **Yes, at probe level**: the core spectral flux weakens by `−1.52 %` at `θ_b` (24/24, odd, mirror flips the sign) — and **yes, dynamically**: evolved twins show a dissipation deficit `−1.80 %` → retained energy `+0.11 %`, 40× above the decoherent control | [Ⅳ](Phases/EN/P31EN/README.md) · [Ⅴ](Phases/EN/P32EN/README.md) |
+| **Who carries the Germano shift** the projection loses? | The potential component `Q` — **99.87 %** (24/24): the filed gate DB10's registered continuation `R14d` is **closed** by Plate Ⅵ; the brake gets an exact address (the ω̂-axis coherence, **19.46×** over a matched random axis) and an everywhere-defined operator (δ-regularization, energy exact to `2.7·10⁻¹⁶`) | [Ⅵ](Phases/EN/P33EN/README.md) |
+| **How far does the brake reach?** | A band-pass **LES mode** (`k > k_c`, energy `99.953 %` kept over 120 steps); the Taylor–Green BKM peak tamed **−3.78 %** (adaptive brake, 27 kicks); the signature survives `16³→48³` (`|Ω₁/Ω₀| ∝ Reλ^(−0.085)`); the mechanism resolved at the Ashurst-alignment level; the holonomy loop `∝ θ^1.840` | [Ⅶ](Phases/EN/P34EN/README.md) |
+| Does any of this survive **outside the sandbox**? | Plate Ⅷ carries the same indicators into **100 % measured data** — 175 years of best tracks, 19 instrumented buoy encounters, 78 years of gridded SLP — `10/10` gates pass | [Ⅷ](GYRE_Research/README.md) |
+| What is the **new geometric picture**? | The field splits into a fixed parallel component (35.4 % of the energy, `B_θ`-invariant) and a misaligned 64.6 % that carries the whole response; misalignment `μ = 0.778` on the real cascade, `μ = 0` is the Beltrami no-go | [Ⅲ](Phases/EN/P30EN/README.md) |
+| Is any of this **trusted**? | 71 of 74 pre-registered gates pass; the 3 filed ones (DB10, PL7, PL8) are **honestly filed with registered continuations**, not hidden — and every protocol is bitwise reproducible | [Ledger](#6-the-gate-ledger) |
 
 <details>
 <summary><b>📖 The five-line abstract</b> (click to unfold)</summary>
 
-> The universal polarization correction `b = 1/(4π + 2√3)` enters the program as a strictly geometric act: a pointwise rotation of the resolved velocity field about the local vorticity by the fixed angle `θ_b = arcsin b`. Five studies audit what that rotation does. On the operator's own geometry it is an exact energy symmetry, an exact first-order helicity symmetry, a near-shield for enstrophy, and a strong linear injector of the cubic Germano channel (№28); it tracks the Frenet frame of any vortex filament exactly under torsion (№29). On a real turbulent cascade the two exact shields survive unchanged, the enstrophy near-shield breaks (`Ω₁/Ω₀ = −0.289`, 24/24), and the field decomposes into a fixed parallel part (35.4 %) and the misaligned part that carries all the response (№30). The transport audit finds the core spectral flux brake-signed at probe level (`−1.52 %` at `θ_b`, odd) and discovers a compressive exchange channel worth `≈ 0.47·ε` (№31). The twin evolution closes the arc: under bitwise-shared forcing the rotated initial condition brakes the cascade — less dissipation, weaker core flux, retained energy — with the mirror rotation flipping every sign, 40× above the decoherent floor (№32).
+> The universal polarization correction `b = 1/(4π + 2√3)` enters the program as a strictly geometric act: a pointwise rotation of the resolved velocity field about the local vorticity by the fixed angle `θ_b = arcsin b`. Eight studies audit what that rotation does. On the operator's own geometry it is an exact energy symmetry, an exact first-order helicity symmetry, a near-shield for enstrophy, and a strong linear injector of the cubic Germano channel (№28); it tracks the Frenet frame of any vortex filament exactly under torsion (№29). On a real turbulent cascade the two exact shields survive unchanged, the enstrophy near-shield breaks (`Ω₁/Ω₀ = −0.289`, 24/24), and the field decomposes into a fixed parallel part (35.4 %) and the misaligned part that carries all the response (№30). The transport audit finds the core spectral flux brake-signed at probe level (`−1.52 %` at `θ_b`, odd) and discovers a compressive exchange channel worth `≈ 0.47·ε` (№31). The twin evolution closes the arc: under bitwise-shared forcing the rotated initial condition brakes the cascade — less dissipation, weaker core flux, retained energy — with the mirror rotation flipping every sign, 40× above the decoherent floor (№32). Plate Ⅵ closes the filed DB10/R14d thread (the Germano shift is 99.87 % potential-carried), gives the brake its exact address and an everywhere-defined operator. Plate Ⅶ pushes the brake into a band-pass LES mode, tames the Taylor–Green BKM peak (−3.78 %), spans `16³→48³`, resolves the microscopic mechanism and measures the holonomy. Plate Ⅷ takes the whole indicator set out of the sandbox and into 100 % measured field data — and it passes there too (№35, 10/10 gates).
 
 </details>
 
@@ -77,8 +85,8 @@
 
 ## 2. What is this place
 
-This folder is a **curated, pure-English edition** of five research studies —
-**№28 – №32** — of the
+This folder is the **curated, bilingual (EN/RU) atlas** of eight research
+studies — **№28 – №35** — of the
 [`B·BRIDGE`](https://github.com/wild8highlander/navier-stokes-b/tree/main/research_col_smar/research_b_bridge)
 phase-coherence module, itself a self-verifying layer of the
 [**navier-stokes-b**](https://github.com/wild8highlander/navier-stokes-b)
@@ -86,7 +94,7 @@ research program: the analytical route to global regularity of the 3D
 Navier–Stokes equations built around the universal correction
 `b = 1/(4π + 2√3)`.
 
-The five studies form one continuous inquiry — **the rotation response
+The eight studies form one continuous inquiry — **the rotation response
 program** — and this atlas gives them, for the first time, one name, one
 structure, one visual language and one front door, without touching a
 single number:
@@ -105,31 +113,39 @@ the brake.
 
 ### The structure
 
-Two language trees, one layout everywhere. The `docs/RU/` tree carries the
-upstream studies (the module's own folder pattern: `code/` · `graphics/` ·
-`results/` + the formatted DOCX/PDF); the `docs/EN/` tree is the
-pure-English edition, where each `PXXEN/` folder is one study, complete
-and self-contained — the study text as the front-door `README.md`, its
-pinned protocol in `results/`, its figures in `graphics/`, and its own
-four generators in `code/` (the **engine** that produces the protocol, the
-**forge** that draws the study figure, the **animator** and the **visual
-pack** of the atlas's visual suite):
+Two language trees, one layout everywhere. The `Phases/RU/` tree carries the
+upstream studies and the RU twins of Plates Ⅵ–Ⅶ (the module's own folder
+pattern: `code/` · `graphics/` · `results/` + the formatted DOCX/PDF); the
+`Phases/EN/` tree is the English edition, where each `PXXEN/` folder is one
+study, complete and self-contained — the study text as the front-door
+`README.md`, its pinned protocol in `results/`, its figures in `graphics/`,
+and its own generators in `code/` (the **engine** that produces the
+protocol, the **visual pack** and the **animator** of the atlas's visual
+suite):
 
 ```text
 phase-gyre-atlas/
-├── README.md            this front page
+├── README.md            this front page (+ README_RU.md — the RU twin)
 ├── MANIFEST.md          the zero-loss carry-over ledger
-├── brand/               logo · avatar · animated hero · GIF
-└── docs/                ← the folder-by-folder map: docs/README.md
+├── Catalog/             the bilingual super-archive catalog + SHA-256 sums
+├── Cyclone_3D_lab/      the cyclone–anticyclone f-plane DNS lab (RU+EN)
+├── GYRE_Research/       Plate Ⅷ — the BKM indicators meet measured field data
+├── Pulsed_BKM_study/    the extended BKM study + the interactive 3-D lab
+├── media/               the DNS videos · the cover art · the RU/EN HTML labs
+├── brand/               logo · hero · spinner + the 8 sensor decks (RU/EN)
+└── Phases/              ← the folder-by-folder map: Phases/README.md
     ├── EN/
     │   ├── P28EN/       №28 · Plate Ⅰ · the response spectrum
     │   ├── P29EN/       №29 · Plate Ⅱ · the Frenet torsion track
     │   ├── P30EN/       №30 · Plate Ⅲ · the real cascade
     │   ├── P31EN/       №31 · Plate Ⅳ · the transport audit
-    │   └── P32EN/       №32 · Plate Ⅴ · the dynamical brake
-    └── RU/              the upstream twins, the same pattern
+    │   ├── P32EN/       №32 · Plate Ⅴ · the dynamical brake
+    │   ├── P33EN/       №33 · Plate Ⅵ · projection tomography & the gyre flow
+    │   └── P34EN/       №34 · Plate Ⅶ · the creative atlas (LES · TG · Reλ · holonomy)
+    └── RU/              the upstream twins + the RU twins of Ⅵ–Ⅶ
         ├── P28 … P32/   code/ · graphics/ · results/ · DOCX/PDF
-        └── (the atlas's visual suite is mirrored into graphics/)
+        ├── P33/         the RU twin of Plate Ⅵ (README_ru.md · protocol · GIFs)
+        └── P34/         the RU twin of Plate Ⅶ (README_ru.md · protocol · GIFs)
 ```
 
 ### The arc, as a map
@@ -149,33 +165,47 @@ flowchart LR
     subgraph D["❖ DYNAMICS — the evolution"]
         P5["Plate Ⅴ · №32<br>the dynamical brake twins<br>120-step window · bitwise forcing<br>11/12 gates · DB10 filed"]
     end
+    subgraph M["❖ MECHANISM — the address and the reach"]
+        P6["Plate Ⅵ · №33<br>projection tomography · δ-scan<br>the gyre flow · 120-step twins<br>8/10 pass · 2 filed · R14d CLOSED"]
+        P7["Plate Ⅶ · №34<br>band-pass LES · Taylor–Green taming<br>Reλ scaling · alignment · holonomy<br>5/5 experiments measured"]
+    end
+    subgraph W["❖ WEATHER — the measured atmosphere"]
+        P8["Plate Ⅷ · №35<br>the real gyre — field data only<br>175 y tracks · buoys · 78 y SLP<br>10/10 gates"]
+    end
     P1 -- "is the near-shield universal?" --> P3
     P2 -- "exact-tracking language" --> P3
     P3 -- "sensitivity is not braking" --> P4
     P4 -- "probe brake-sign −1.52 %" --> P5
-    P5 -- "R13b executed" --> V["the brake is real, odd,<br>mirror-symmetric and 40× specific"]
+    P5 -- "R14d: who carries the Germano shift?" --> P6
+    P6 -- "the brake's address + an everywhere-defined operator" --> P7
+    P7 -- "the indicators hold in the sandbox" --> P8
+    P6 -- "R14d CLOSED (99.87 % Q-carried)" --> V["the brake is real, odd, mirror-symmetric,<br>40× specific — and now field-tested"]
 ```
 
 ---
 
-## 3. The five plates at a glance
+## 3. The eight plates at a glance
 
 | Plate | Study | The question it answers | Headline verdict | Gates | Enter |
 |---|---|---|---|---|---|
-| **Ⅰ · The Response Spectrum** | №28 | Which invariants does `B_θ` preserve exactly, which merely, and where does the linear response live? | Two exact shields + one near-shield + one cubic channel; Beltrami fixed-point no-go | ✅ 14/14 | [→](docs/EN/P28EN/README.md) |
-| **Ⅱ · The Frenet Torsion Track** | №29 | Does the b-rotation track the Frenet frame of a 3-D curve exactly under torsion? | **YES** — exact to `8.9·10⁻¹⁶`; torsion creates no new leak | ✅ 7/7 | [→](docs/EN/P29EN/README.md) |
-| **Ⅲ · The Real Cascade** | №30 | Do the shields survive real turbulence? | Exact shields **survive**; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24); fixed-point decomposition 35.4 % / 64.6 % | ✅ 11/11 | [→](docs/EN/P30EN/README.md) |
-| **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](docs/EN/P31EN/README.md) |
-| **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](docs/EN/P32EN/README.md) |
+| **Ⅰ · The Response Spectrum** | №28 | Which invariants does `B_θ` preserve exactly, which merely, and where does the linear response live? | Two exact shields + one near-shield + one cubic channel; Beltrami fixed-point no-go | ✅ 14/14 | [→](Phases/EN/P28EN/README.md) |
+| **Ⅱ · The Frenet Torsion Track** | №29 | Does the b-rotation track the Frenet frame of a 3-D curve exactly under torsion? | **YES** — exact to `8.9·10⁻¹⁶`; torsion creates no new leak | ✅ 7/7 | [→](Phases/EN/P29EN/README.md) |
+| **Ⅲ · The Real Cascade** | №30 | Do the shields survive real turbulence? | Exact shields **survive**; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24); fixed-point decomposition 35.4 % / 64.6 % | ✅ 11/11 | [→](Phases/EN/P30EN/README.md) |
+| **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](Phases/EN/P31EN/README.md) |
+| **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](Phases/EN/P32EN/README.md) |
+| **Ⅵ · Projection Tomography & the Gyre Flow** | №33 | Who carries the Germano shift the projection loses — and what happens at the `ω = 0` nulls? | **R14d CLOSED**: Q-share **99.87 %**; energy exact to `2.7·10⁻¹⁶` at every δ; retention `99.99 %` at `δ = 10⁻²ω_rms`; coherence **19.46×**; the twins verdict `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 filed | [→](Phases/EN/P33EN/README.md) · [RU](Phases/RU/P33/README_ru.md) |
+| **Ⅶ · The Creative Atlas** | №34 | How far does the brake reach — LES band, BKM peak, Reynolds ladder, micro-mechanism, holonomy? | Band-pass LES: energy `99.953 %` kept; Taylor–Green peak **−3.78 %**; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; alignment tilts `0.5858→0.5667/0.6004`; loop `∝ θ^1.840` | ✅ 5/5 measured | [→](Phases/EN/P34EN/README.md) · [RU](Phases/RU/P34/README_ru.md) |
+| **Ⅷ · The Real Gyre (field data)** | №35 | Do the BKM indicators mean anything in the **measured atmosphere**? | 323 storms · 1689-storm 175-year ledger · 19 buoy encounters · 78-year SLP gyre: the indicators **hold in the field** | ✅ 10/10 | [→](GYRE_Research/README.md) |
 
-**Totals: 53 gates pass · 1 filed · 0 failed.** Every gate band was frozen
-before its run; the honest-calibration notes and the filed gate are part of
+**Totals: 71 gates pass · 3 filed · 0 failed** (74 pre-registered; Plate Ⅶ's five
+verdicts are measured results, not gate calls). Every gate band was frozen
+before its run; the honest-calibration notes and the filed gates are part of
 the record (see [Provenance](#9-provenance--honesty)).
 
 ```mermaid
-pie showData title The gate ledger of the atlas (54 pre-registered gates)
-    "passed" : 53
-    "filed, not failed (DB10)" : 1
+pie showData title The gate ledger of the atlas (74 pre-registered gates)
+    "passed" : 71
+    "filed, not failed" : 3
     "failed" : 0
 ```
 
@@ -226,9 +256,9 @@ flowchart TD
 
 ### Plate Ⅰ — the response spectrum of the phase rotation (№28)
 
-[![Plate I](https://img.shields.io/badge/open_the_plate-Ⅰ_·_№28-38BDF8?style=flat-square&labelColor=0B0F1A)](docs/EN/P28EN/README.md)
+[![Plate I](https://img.shields.io/badge/open_the_plate-Ⅰ_·_№28-38BDF8?style=flat-square&labelColor=0B0F1A)](Phases/EN/P28EN/README.md)
 
-![Plate I — the response spectrum](docs/EN/P28EN/graphics/fig-plate01-response-spectrum.png)
+![Plate I — the response spectrum](Phases/EN/P28EN/graphics/fig-plate01-response-spectrum.png)
 
 Four synthetic fields (Gaussian, ABC Beltrami, Taylor–Green, helical) on a
 96³ grid, five angles, one question. Panel **A** shows the odd/even
@@ -240,9 +270,9 @@ eight orders of magnitude.
 
 ### Plate Ⅱ — the 3-D torsion channel (№29)
 
-[![Plate II](https://img.shields.io/badge/open_the_plate-Ⅱ_·_№29-0E6E6E?style=flat-square&labelColor=0B0F1A)](docs/EN/P29EN/README.md)
+[![Plate II](https://img.shields.io/badge/open_the_plate-Ⅱ_·_№29-0E6E6E?style=flat-square&labelColor=0B0F1A)](Phases/EN/P29EN/README.md)
 
-![Plate II — the 3-D torsion channel](docs/EN/P29EN/graphics/fig-plate02-frenet-torsion.png)
+![Plate II — the 3-D torsion channel](Phases/EN/P29EN/graphics/fig-plate02-frenet-torsion.png)
 
 A constant-torsion helix (`κ = 0.8`, `τ = 0.4`, `∫τ dℓ = +11.23`), the two
 3-D lemniscates of №26 and the planar control. The phase advance relative
@@ -253,9 +283,9 @@ packet holonomy is a separate, bounded, curve-dependent `O(1)` effect
 
 ### Plate Ⅲ — the response spectrum on the real cascade (№30)
 
-[![Plate III](https://img.shields.io/badge/open_the_plate-Ⅲ_·_№30-54318C?style=flat-square&labelColor=0B0F1A)](docs/EN/P30EN/README.md)
+[![Plate III](https://img.shields.io/badge/open_the_plate-Ⅲ_·_№30-54318C?style=flat-square&labelColor=0B0F1A)](Phases/EN/P30EN/README.md)
 
-![Plate III — the response spectrum on the real cascade](docs/EN/P30EN/graphics/fig-plate03-real-cascade.png)
+![Plate III — the response spectrum on the real cascade](Phases/EN/P30EN/graphics/fig-plate03-real-cascade.png)
 
 The same four functionals, now on 24 snapshots of the pinned P4 DNS. Panel
 **B** is the plot of the decade: `Ω₁/Ω₀` per snapshot, consistently
@@ -266,9 +296,9 @@ is essentially constant across the decay window.
 
 ### Plate Ⅳ — the transport audit (№31)
 
-[![Plate IV](https://img.shields.io/badge/open_the_plate-Ⅳ_·_№31-8A4B08?style=flat-square&labelColor=0B0F1A)](docs/EN/P31EN/README.md)
+[![Plate IV](https://img.shields.io/badge/open_the_plate-Ⅳ_·_№31-8A4B08?style=flat-square&labelColor=0B0F1A)](Phases/EN/P31EN/README.md)
 
-![Plate IV — the transport audit](docs/EN/P31EN/graphics/fig-plate04-transport-audit.png)
+![Plate IV — the transport audit](Phases/EN/P31EN/graphics/fig-plate04-transport-audit.png)
 
 The transport profile `Π₀(kc)` of the pinned Leray engine, and what the
 rotation does to it: the projected probe weakens the core flux by
@@ -279,9 +309,9 @@ exchanges `≈ 0.47·ε` with the solenoidal subsystem (panel D) — the largest
 
 ### Plate Ⅴ — the dynamical brake test (№32)
 
-[![Plate V](https://img.shields.io/badge/open_the_plate-Ⅴ_·_№32-9B2C2C?style=flat-square&labelColor=0B0F1A)](docs/EN/P32EN/README.md)
+[![Plate V](https://img.shields.io/badge/open_the_plate-Ⅴ_·_№32-9B2C2C?style=flat-square&labelColor=0B0F1A)](Phases/EN/P32EN/README.md)
 
-![Plate V — the dynamical brake test](docs/EN/P32EN/graphics/fig-plate05-dynamical-brake.png)
+![Plate V — the dynamical brake test](Phases/EN/P32EN/graphics/fig-plate05-dynamical-brake.png)
 
 The executed R13b: four families of twins (`sol±`, `raw±`, `dec±`,
 `draw±`) evolve for 120 steps under a **bitwise-shared** forcing
@@ -289,6 +319,46 @@ realization. The dissipation ledger starts at exactly №30's prediction
 (`−1.80 %`), the energy ledger climbs from the shield level to `+0.11 %`
 (the forward twin retains energy), the decoherent control sits ~40× lower
 — the brake is the phase coherence with `ω̂`, not the perturbation size.
+
+### Plate Ⅵ — projection tomography & the continuous gyre flow (№33)
+
+[![Plate VI](https://img.shields.io/badge/open_the_plate-Ⅵ_·_№33-0B7285?style=flat-square&labelColor=0B0F1A)](Phases/EN/P33EN/README.md)
+
+![Plate VI — projection tomography and the gyre flow](Phases/EN/P33EN/graphics/fig33_proj_lamb_delta.png)
+
+The α-tomography: the odd Germano shift grows strictly linearly in the
+projection mix (`R² = 1.0000`) and is **99.87 % potential-carried** — the
+filed DB10/R14d thread closes. The δ-regularized null-scan keeps the
+operator exact (`2.7·10⁻¹⁶`) while preserving 99.99 % of the enstrophy
+shift at the working smoothing; the matched random axis loses by **19.46×**;
+the compositions (B_{θb/N})ᴺ converge to the continuous gyre flow with a
+machine-zero energy drift.
+
+### Plate Ⅶ — the creative atlas: the brake at its limits (№34)
+
+[![Plate VII](https://img.shields.io/badge/open_the_plate-Ⅶ_·_№34-862E9C?style=flat-square&labelColor=0B0F1A)](Phases/EN/P34EN/README.md)
+
+![Plate VII — the creative atlas](Phases/EN/P34EN/graphics/fig34_creative_atlas.png)
+
+Five boundary probes in one run: the band-pass **LES brake** (energy
+`99.953 %` kept over 120 chronic steps at `k_c = 4`), the Taylor–Green
+**peak taming** (`−3.78 %` via the adaptive 27-kick brake — the first
+direct strike at the BKM counter), the **Reynolds ladder**
+(`16³→48³`, exponent `−0.085`), the **Ashurst alignment mechanism**
+(the rotation tilts ω̂ away from the stretching axis) and the **non-Abelian
+holonomy** (`θ^1.840`).
+
+### Plate Ⅷ — the real gyre: the field expedition (№35)
+
+[![Plate VIII](https://img.shields.io/badge/open_the_plate-Ⅷ_·_№35-B7791F?style=flat-square&labelColor=0B0F1A)](GYRE_Research/README.md)
+
+![Plate VIII — the storm atlas](GYRE_Research/graphics/fig_p35_A_storm_atlas_en.png)
+
+The indicators leave the sandbox: 175 years of best tracks (1689 storms),
+19 instrumented buoy encounters, 78 years of gridded sea-level pressure —
+**no synthetic fields, no DNS grids** — and the BKM ledger, the crest
+factor, the wind–pressure phase and the cyclone/anticyclone asymmetry all
+mean something in the measured atmosphere. `10/10` gates pass.
 
 ### 🌀 The gyre spinner
 
@@ -300,19 +370,21 @@ wedge sweeping `θ`. One dot per plate, phase-locked.
 ### 🎬 The visual suite — animations and 3-D renders
 
 The atlas's own visual suite (new editorial artifacts, marked ✨ in the
-[MANIFEST](MANIFEST.md)): twelve animated GIFs, fourteen static 3-D
-renders and twenty visual-pack charts. Every number drawn is the pinned
-protocol's; the 3-D fields are the studies' own objects — and the №30
-isosurfaces below are the **real pinned P4 cascade** (48³, seed 424242),
-not an illustration.
+[MANIFEST](MANIFEST.md)): twenty-four animated GIFs, eighteen static 3-D
+renders and the visual-pack charts — now with full Plate Ⅵ/Ⅶ parity and the
+RU twins. Every number drawn is the pinned protocol's; the 3-D fields are
+the studies' own objects — and the №30 isosurfaces below are the **real
+pinned P4 cascade** (48³, seed 424242), not an illustration.
 
 | the plate | the animation (open the folder for the rest) |
 |---|---|
-| Ⅰ · №28 | ![the ABC Beltrami field rotating](docs/EN/P28EN/graphics/animations/field-abc-beltrami.gif) |
-| Ⅱ · №29 | ![the Frenet trihedron T·N·B sweeping the pinned helix](docs/EN/P29EN/graphics/animations/frenet-trihedron.gif) |
-| Ⅲ · №30 | ![the real cascade — vorticity isosurfaces of the pinned window](docs/EN/P30EN/graphics/animations/real-cascade-turbulence.gif) |
-| Ⅳ · №31 | ![the measured response surface ΔΠ(θ, t) orbiting](docs/EN/P31EN/graphics/animations/response-surface_en.gif) |
-| Ⅴ · №32 | ![the twins' dissipation ledger diverging](docs/EN/P32EN/graphics/animations/brake-twins_en.gif) |
+| Ⅰ · №28 | ![the ABC Beltrami field rotating](Phases/EN/P28EN/graphics/animations/field-abc-beltrami.gif) |
+| Ⅱ · №29 | ![the Frenet trihedron T·N·B sweeping the pinned helix](Phases/EN/P29EN/graphics/animations/frenet-trihedron.gif) |
+| Ⅲ · №30 | ![the real cascade — vorticity isosurfaces of the pinned window](Phases/EN/P30EN/graphics/animations/real-cascade-turbulence.gif) |
+| Ⅳ · №31 | ![the measured response surface ΔΠ(θ, t) orbiting](Phases/EN/P31EN/graphics/animations/response-surface_en.gif) |
+| Ⅴ · №32 | ![the twins' dissipation ledger diverging](Phases/EN/P32EN/graphics/animations/brake-twins_en.gif) |
+| Ⅵ · №33 | ![the α-tomography building the linear Germano-shift line](Phases/EN/P33EN/graphics/animations/proj-tomography_en.gif) |
+| Ⅶ · №34 | ![the band k > k_c sweeping the spectrum](Phases/EN/P34EN/graphics/animations/bandpass-les_en.gif) |
 
 Each plate folder carries its full suite — the second №28 animation
 (Taylor–Green), the static renders (`graphics/renders/`), and the
@@ -321,8 +393,10 @@ the same, language-neutral renders plus the RU-labelled charts. The whole
 suite regenerates from `code/` in every folder:
 
 ```bash
-python3 phase-gyre-atlas/docs/EN/P30EN/code/animator_plate03_cascade.py    # the real-cascade GIF
-python3 phase-gyre-atlas/docs/EN/P30EN/code/visualpack_plate03_cascade.py # the pack charts (EN + RU)
+python3 phase-gyre-atlas/Phases/EN/P33EN/code/animator_plate06_proj_delta.py     # the Plate Ⅵ GIFs + renders
+python3 phase-gyre-atlas/Phases/EN/P34EN/code/animator_plate07_creative_atlas.py # the Plate Ⅶ GIFs + renders
+python3 phase-gyre-atlas/Phases/EN/P30EN/code/animator_plate03_cascade.py        # the real-cascade GIF
+python3 phase-gyre-atlas/Phases/EN/P30EN/code/visualpack_plate03_cascade.py      # the pack charts (EN + RU)
 ```
 
 ---
@@ -339,15 +413,25 @@ and prints the measured verdicts into its pinned protocol. The atlas total:
 | Ⅲ Real Cascade | `real-cascade.protocol.json` (upstream `p30z`) | 11 | ✅ **11/11 pass** |
 | Ⅳ Transport Audit | `transport-audit.protocol.json` (upstream `p31a`) | 10 | ✅ **10/10 pass** |
 | Ⅴ Dynamical Brake | `dynamical-brake.protocol.json` (upstream `p32b`) | 12 | ✅ **11/12 pass** · 🗂 **DB10 filed** |
-| **atlas total** | — | **54** | **53 pass · 1 filed · 0 failed** |
+| Ⅵ Projection Tomography | `proj-lamb-delta.protocol.json` (RU twin `p33c`) | 10 | ✅ **8/10 pass** · 🗂 **PL7 · PL8 filed** · **R14d closed** |
+| Ⅶ Creative Atlas | `creative-atlas-p34en.protocol.json` (RU twin `p34d`) | — | ✅ **5/5 measured** (no pre-registered gates) |
+| Ⅷ The Real Gyre | `real-gyre.protocol.json` (GYRE_Research) | 10 | ✅ **10/10 pass** |
+| **atlas total** | — | **74** | **71 pass · 3 filed · 0 failed** |
 
-What "filed" means: gate DB10 asked whether the clean solenoidal twin
-reproduces №30's forward Germano b-shift. It does not (ratio `0.993`, no
-dynamical drift at `t = 60/120`) — the honest outcome is recorded as a
-**finding with a registered continuation** (R14d: is the shift carried by
-the compressive component the projection removes?), not as a pass, not as
-a failure, and not swept under the rug. The brake sign claims themselves
-hold **24/24**.
+What "filed" means — three honest findings, each with a registered
+continuation, none swept under the rug:
+
+* **DB10** (Plate Ⅴ) asked whether the clean solenoidal twin reproduces
+№30's forward Germano b-shift. It does not (ratio `0.993`) — and **Plate Ⅵ
+closed the registered continuation R14d**: the shift is 99.87 % carried by
+the compressive component the projection removes.
+* **PL7** (Plate Ⅵ) fixed the strong-smoothing boundary: at `δ = ω_rms` only
+63.66 % of the enstrophy shift survives — the predictable degradation of
+the δ-regularized operator, recorded as a boundary, not a failure.
+* **PL8** (Plate Ⅵ) fixed the tube-selectivity boundary: 1.478× per unit
+volume — real, moderate, and honestly short of "only inside the tubes".
+
+The brake sign claims themselves hold **24/24**.
 
 ---
 
@@ -366,15 +450,43 @@ field class; the claims ledger now registers both rows (`n28_o1` synthetic,
 `n30_o1_over_o0` real).
 
 **The brake question went from philosophy to measurement, in three
-steps.** №30 proved only that `Ω₁/Ω₀` is a sensitivity coefficient — it
-explicitly forbade reading it as braking. №31 measured the actual transport
-diagnostics and found the forward rotation brake-signed at probe level
-(`−1.52 %` core flux, odd, mirror-symmetric). №32 evolved the field and
-converted the probe signature into a dynamical ledger: less dissipation,
-weaker core flux, retained energy — under identical forcing, verified
-bitwise by an identity twin, 40× above the decoherent control. The
-operational definition of "brake" (three odd ledgers, mirror-flipped) was
-fixed **before** the run.
+steps — and then got an address, a range and a field test.** №30 proved only
+that `Ω₁/Ω₀` is a sensitivity coefficient — it explicitly forbade reading it
+as braking. №31 measured the actual transport diagnostics and found the
+forward rotation brake-signed at probe level (`−1.52 %` core flux, odd,
+mirror-symmetric). №32 evolved the field and converted the probe signature
+into a dynamical ledger: less dissipation, weaker core flux, retained energy
+— under identical forcing, verified bitwise by an identity twin, 40× above
+the decoherent control. The operational definition of "brake" (three odd
+ledgers, mirror-flipped) was fixed **before** the run.
+
+**Plate Ⅵ gave the brake an exact address and closed the filed thread.** The
+α-tomography is strictly linear (`R² = 1.0000`) and the Germano shift is
+**99.87 % potential-carried** — the DB10 → R14d chain is complete, and the
+compressive channel of №31 is confirmed as the carrier of the cubic sector's
+linear response. The δ-regularization makes the operator everywhere defined
+while keeping the energy isometry exact (`2.7·10⁻¹⁶`) and 99.99 % of the
+signature at the working smoothing; the coherence advantage over a matched
+random axis is **19.46×**; the continuous gyre flow is a correct limit with
+machine-zero drift; and the 120-step twins show the solenoidal arm holding
+the deficit (`−0.52 %`) while any potential admixture flips the sign
+(`mid +3.83 %`, `raw +8.23 %`).
+
+**Plate Ⅶ mapped the brake's reach.** A band-pass LES mode exists (energy
+`99.953 %` retained over 120 chronic steps at `k_c = 4`); the Taylor–Green
+BKM peak is tamed by an adaptive 27-kick brake (`−3.78 %`, `‖ω‖∞` peak
+`15.30 → 15.05`) — the first direct strike at a blow-up counter; the
+signature spans the Reynolds ladder (`|Ω₁/Ω₀| ∝ Reλ^(−0.085)`, Q-share
+99.95–99.97 %); the micro-mechanism is resolved at the Ashurst-alignment
+level (the rotation statistically tilts ω̂ away from the stretching axis);
+and the non-Abelian holonomy `θ^1.840` measures the curvature of the
+phase-gyre flow itself.
+
+**Plate Ⅷ took the indicators into the weather.** The same BKM ledger, crest
+factor, wind–pressure phase and cyclone/anticyclone asymmetry were computed
+from 100 % measured data — HURDAT2 (1851–2025), IBTrACS, NDBC buoys,
+NCEP/NCAR Reanalysis-2 SLP — and the field suite passes **10/10** gates.
+The atlas no longer ends at the sandbox wall.
 
 **The compressive channel is a genuinely new object.** The rotated field is
 not incompressible: `div(B_θu) = θ·[u·(∇×n) − |ω|] + O(θ²)`, an exact
@@ -385,7 +497,8 @@ compression on the first step — the compression **cannot be touched** by
 the cascade at all (exact mode-by-mode law, verified to `3·10⁻¹⁴`) and
 decays only viscously while feeding the solenoidal budget through
 advection. Any future DNS continuation must carry this channel as a
-diagnostic.
+diagnostic — and Plate Ⅵ now shows it is also the **carrier** of the cubic
+sector's linear response (99.87 % of the Germano shift).
 
 **The fixed-point decomposition gives the coherence channel a geometric
 address.** 35.4 % of the real cascade's energy sits in the vorticity-parallel
@@ -407,15 +520,19 @@ future implementation of the rotation can be tested against.
 **What stays open** (the registered continuations, carried forward from the
 plates): R9a(b)/R9a(c) — the even-channel sweep and the wave-device image
 in the module's functionals (Plate Ⅱ); the Beltrami-controlled DNS class
-(Plate Ⅲ); R14a the dose ladder, R14b the chronic protocol, R14c the
-long-term decorrelation beyond 0.48 turnover times, R14d the
-compressible-carried hypothesis of the Germano b-shift (Plate Ⅴ).
+(Plate Ⅲ); R14a the dose ladder, R14b the chronic protocol beyond the
+`k_c = 4` band, R14c the long-term decorrelation beyond 0.48 turnover
+times (Plate Ⅴ). **Closed by Plate Ⅵ:** R14d, the compressible-carried
+hypothesis of the Germano b-shift (99.87 % Q-share, 24/24). **Registered
+next steps from Plates Ⅵ–Ⅶ:** the transfer of the tomography and the
+creative-atlas experiments onto the pinned `48³` P4 snapshots (`--snapshots`
+is ready), and the LES band-pass module against a real subgrid closure.
 
 ### The program arc, as a timeline
 
-The five plates stand on the module's pinned foundations — the operator of
+The eight plates stand on the module's pinned foundations — the operator of
 №2, the DNS protocol of №4, the wave device of №26, the audited engine of
-№27 — and walk from pure geometry to dynamics:
+№27 — and walk from pure geometry to dynamics to the measured weather:
 
 ```mermaid
 timeline
@@ -425,6 +542,8 @@ timeline
     Reality : №30 the real cascade — the near-shield breaks (−0.289, 24/24)
     Transport : №31 the audit — brake-signed at probe level (−1.52%)
     Dynamics : №32 the dynamical brake — the twins verdict (−1.80%, 40× over floor)
+    Mechanism : №33 the tomography — R14d closed, the address found (99.87% Q-carried) : №34 the creative atlas — LES band, TG taming, Reλ, holonomy
+    Weather : №35 the real gyre — the indicators hold in 100% measured data (10/10)
 ```
 
 ---
@@ -434,10 +553,11 @@ timeline
 | You have… | Read this | Time |
 |---|---|---|
 | one minute | the [sixty-second table](#1-the-atlas-in-sixty-seconds) + the [master table](#4-the-master-table-the-response-spectrum) | 1 min |
-| one coffee | Plate Ⅲ ([P30EN](docs/EN/P30EN/README.md)), then Plate Ⅴ ([P32EN](docs/EN/P32EN/README.md)) — the break and the brake | 15 min |
-| an evening | all five plates in order, following the arc map: [P28EN](docs/EN/P28EN/README.md) → [P29EN](docs/EN/P29EN/README.md) → [P30EN](docs/EN/P30EN/README.md) → [P31EN](docs/EN/P31EN/README.md) → [P32EN](docs/EN/P32EN/README.md) | 60–90 min |
-| a navigator | the folder-by-folder map [docs/README.md](docs/README.md) — what is inside every `PXXEN/` and how the folders depend on each other | 5 min |
-| an audit mandate | the [MANIFEST](MANIFEST.md) → the five `protocol/` JSONs → the gate tables → `bb claims` upstream | as long as it takes |
+| one coffee | Plate Ⅲ ([P30EN](Phases/EN/P30EN/README.md)), then Plate Ⅴ ([P32EN](Phases/EN/P32EN/README.md)) — the break and the brake | 15 min |
+| an evening | all eight plates in order, following the arc map: [P28EN](Phases/EN/P28EN/README.md) → [P29EN](Phases/EN/P29EN/README.md) → [P30EN](Phases/EN/P30EN/README.md) → [P31EN](Phases/EN/P31EN/README.md) → [P32EN](Phases/EN/P32EN/README.md) → [P33EN](Phases/EN/P33EN/README.md) → [P34EN](Phases/EN/P34EN/README.md) → [P35 · GYRE_Research](GYRE_Research/README.md) | 90–120 min |
+| a Russian reader | the RU twins: [README_RU.md](README_RU.md) and the [Phases/RU/](Phases/README.md) tree — every plate mirrored, Plates Ⅵ–Ⅶ with full RU front doors | — |
+| a navigator | the folder-by-folder map [Phases/README.md](Phases/README.md) — what is inside every `PXXEN/` and how the folders depend on each other | 5 min |
+| an audit mandate | the [MANIFEST](MANIFEST.md) → the seven `protocol/` JSONs → the gate tables → `bb claims` upstream | as long as it takes |
 
 Every plate is self-contained: it opens with an info table (protocol,
 engine, forge, scope), shows its figure, then walks the question, the
@@ -445,8 +565,8 @@ setup, the laws (all measured numbers), the headline table, the gate table,
 the honest-calibration notes, the consequences and the reproduction
 commands. Breadcrumbs on every plate return here or step to the next plate.
 
-The atlas is scrollable end-to-end: five plates, five figures, five gate
-tables, zero dead ends.
+The atlas is scrollable end-to-end: eight plates, eight figures, three gate
+ledgers, zero dead ends — and every plate has a RU twin.
 
 ---
 
@@ -454,10 +574,13 @@ tables, zero dead ends.
 
 * **Where everything came from.** Upstream studies №28–№32 of the B·BRIDGE
   module (authored upstream at `research_col_smar/research_b_bridge/docs/P28 … P32`
-  and now carried, restructured, in this atlas's `docs/RU/P28 … P32`),
+  and now carried, restructured, in this atlas's `Phases/RU/P28 … P32`),
   authored within the pinned DNS protocol of №4 (48³, `ν = 0.0035`,
-  seed 424242) and the audited v2-g0fix engine (№27). All five protocols
-  are dated **2026-12-18** and were produced in single deterministic runs.
+  seed 424242) and the audited v2-g0fix engine (№27). The upstream five
+  protocols are dated **2026-12-18** and were produced in single
+  deterministic runs; Plates Ⅵ–Ⅶ (№33–№34) carry the same date and the same
+  determinism discipline, and Plate Ⅷ (№35) the same date on 100 % measured
+  field data.
 * **What this edition changed.** Structure, names, navigation, language
   hygiene — nothing else. The five JSON protocols are carried
   **byte-identical** (SHA-256 pinned in the [MANIFEST](MANIFEST.md)); the
@@ -486,14 +609,16 @@ unexecuted):
 ```bash
 cd research_b_bridge                        # the parent module that hosts the atlas
 
-python3 phase-gyre-atlas/docs/EN/P28EN/code/protocolith_plate01_spectrum.py   # №28  (fast, 96³ audit)
-python3 phase-gyre-atlas/docs/EN/P29EN/code/protocolith_plate02_torsion.py    # №29  (~77 s)
-python3 phase-gyre-atlas/docs/EN/P30EN/code/protocolith_plate03_cascade.py    # №30  (~7 min, pinned DNS)
-python3 phase-gyre-atlas/docs/EN/P31EN/code/protocolith_plate04_transport.py  # №31  (~6 min, pinned DNS)
-python3 phase-gyre-atlas/docs/EN/P32EN/code/protocolith_plate05_brake.py      # №32  (twin evolution)
+python3 phase-gyre-atlas/Phases/EN/P28EN/code/protocolith_plate01_spectrum.py   # №28  (fast, 96³ audit)
+python3 phase-gyre-atlas/Phases/EN/P29EN/code/protocolith_plate02_torsion.py    # №29  (~77 s)
+python3 phase-gyre-atlas/Phases/EN/P30EN/code/protocolith_plate03_cascade.py    # №30  (~7 min, pinned DNS)
+python3 phase-gyre-atlas/Phases/EN/P31EN/code/protocolith_plate04_transport.py  # №31  (~6 min, pinned DNS)
+python3 phase-gyre-atlas/Phases/EN/P32EN/code/protocolith_plate05_brake.py      # №32  (twin evolution)
+python3 phase-gyre-atlas/Phases/EN/P33EN/code/protocolith_plate06_proj_delta.py # №33  (~33 s, sandbox 32³ · --snapshots for 48³)
+python3 phase-gyre-atlas/Phases/EN/P34EN/code/protocolith_plate07_creative_atlas.py # №34 (~39 s, five experiments)
 
-python3 phase-gyre-atlas/docs/EN/P28EN/code/gyreforge_plate01_spectrum.py     # redraw any folder's figure
-python3 phase-gyre-atlas/docs/EN/P28EN/code/animator_plate01_spectrum.py      # redraw the visual suite
+python3 phase-gyre-atlas/Phases/EN/P28EN/code/gyreforge_plate01_spectrum.py     # redraw any folder's figure
+python3 phase-gyre-atlas/Phases/EN/P28EN/code/animator_plate01_spectrum.py      # redraw the visual suite
 python3 engine/bb_cli.py verify                                           # upstream: registry + gates + manifest + claims
 ```
 
@@ -527,7 +652,7 @@ sequenceDiagram
 
 **Why "Phase-Gyre"?** *Phase* — the correction acts as a phase advance
 `θ_b = arcsin b`; *gyre* — the rotation is bound to the vorticity, the
-whirl of the field itself; *atlas* — five studies bound as five plates of
+whirl of the field itself; *atlas* — eight studies bound as eight plates of
 one map. The emblem draws it: five plate arcs around a golden gyre, the
 phase wedge sweeping through.
 
@@ -543,13 +668,13 @@ of the same research program, not a separate work.
 
 | colophon | |
 |---|---|
-| edition | Phase-Gyre Atlas, **third release** — the `docs/RU + docs/EN` two-tree layout and the visual suite |
-| source studies | B·BRIDGE №28–№32, protocols `p28x · p29y · p30z · p31a · p32b` |
+| edition | Phase-Gyre Atlas, **fourth release** — the RU twins of Plates Ⅵ–Ⅶ, the full visual-suite parity, the sensor decks and the bilingual catalog |
+| source studies | B·BRIDGE №28–№35, protocols `p28x · p29y · p30z · p31a · p32b · p33c · p34d · real-gyre` |
 | source date | 2026-12-18 |
 | restructuring | editorial only — no protocol, figure or number altered |
-| visual suite | 12 GIFs · 14 static 3-D renders · 20 pack charts — new editorial artifacts, protocols untouched |
+| visual suite | 24 GIFs · 18 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
 | loss policy | zero — full ledger in [MANIFEST.md](MANIFEST.md) |
-| language | English edition in `docs/EN/`, the upstream RU twins in `docs/RU/` |
+| language | EN edition in `Phases/EN/`, RU twins in `Phases/RU/` — bilingual front doors on every folder |
 
 <div align="center">
 
@@ -558,11 +683,11 @@ a channel that carries, and a brake you can evolve. <i>Pinned, gated,
 bitwise — and now, at last, readable.</i></sub>
 
 **[↑ back to the top](#the-phasegyre-atlas)** ·
-[Ⅰ](docs/EN/P28EN/README.md) ·
-[Ⅱ](docs/EN/P29EN/README.md) ·
-[Ⅲ](docs/EN/P30EN/README.md) ·
-[Ⅳ](docs/EN/P31EN/README.md) ·
-[Ⅴ](docs/EN/P32EN/README.md) ·
+[Ⅰ](Phases/EN/P28EN/README.md) ·
+[Ⅱ](Phases/EN/P29EN/README.md) ·
+[Ⅲ](Phases/EN/P30EN/README.md) ·
+[Ⅳ](Phases/EN/P31EN/README.md) ·
+[Ⅴ](Phases/EN/P32EN/README.md) ·
 [📜 MANIFEST](MANIFEST.md)
 
 </div>

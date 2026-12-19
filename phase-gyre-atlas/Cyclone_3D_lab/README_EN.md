@@ -21,6 +21,20 @@ A research package for 3D direct numerical simulation (DNS) of a rotating atmosp
 2. `pulsed_bkm` (window `t* ∈ [0.75, 2.15]`) saves ~30% of the energy expenditure (`R_ε = 7.5–8.6×`) while reducing `I_BKM` by 30–38%; however, at `Ro = 0.25` and `0.60` it slightly increases the peak cyclone-to-anticyclone asymmetry (`1.85` and `1.82`), because the cyclone manages to intensify before the gate switches on.
 3. Reference empirical scales (Coriolis parameters, vortex asymmetry, wind speeds) are taken from published studies; the 3D fields are obtained by numerical simulation on a dimensionless periodic cube `[0, 2π]³`.
 
+## 🖥 The sensor deck and the place in the program
+
+This laboratory's gauges ([full deck](../brand/sensors/deck_cyclone_en.png)) and its ties to the atlas arc:
+
+![Cyclone_3D_lab sensor deck](../brand/sensors/deck_cyclone_en.png)
+
+```mermaid
+flowchart LR
+    A["Cyclone_3D_lab<br/>cyclone–anticyclone, f-plane<br/>I_BKM −53…−59 % (const) · −30…−38 % (pulsed)"] --> B["Pulsed_BKM_study<br/>the Re = 500/1000/1600 sweep"]
+    B --> C["Plates Ⅵ–Ⅶ<br/>the brake's address (№33) and its reach (№34)"]
+    C --> D["Plate Ⅷ<br/>the 100 % measured-data field test"]
+    D --> A
+```
+
 ## Repository structure
 
 - `src/simulate_dns.py` — 3D pseudospectral Navier–Stokes solver with the Coriolis force and the phase gyroscope.

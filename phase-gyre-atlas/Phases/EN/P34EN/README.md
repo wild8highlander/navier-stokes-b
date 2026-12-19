@@ -1,6 +1,7 @@
 # Plate VII · Creative Atlas: Band-Pass LES, Taylor–Green Taming, `Reλ` Scaling, Alignment & Holonomy (`P34EN`)
 
-**Module:** `B·BRIDGE` · **Atlas Target:** `docs/EN/P34EN/`  
+**Module:** `B·BRIDGE` · **Atlas Target:** `Phases/EN/P34EN/`  
+**RU twin:** [`Phases/RU/P34/README_ru.md`](../../RU/P34/README_ru.md)  
 **Protocol:** `results/creative-atlas-p34en.protocol.json` · **Runtime:** `38.69 s`
 
 ## Five Creative Extensions
@@ -14,9 +15,29 @@
 | **E. Non-Abelian Holonomy** | How irreversible is $B_{-\theta}\circ B_{+\theta}$? | Loop error $\|B_{-\theta}B_{+\theta}u - u\|_2 / \|u\|_2 \propto \theta^{1.840}$ (signature of non-commuting local axis curvature). |
 
 ## Reproduction
+
 ```bash
-python3 code/protocolith_plate07_creative_atlas.py
+python3 code/protocolith_plate07_creative_atlas.py      # the protocol (~39 s)
+python3 code/visualpack_plate07_creative_atlas.py       # the figure + the pack charts (EN)
+python3 code/animator_plate07_creative_atlas.py         # 3 GIF animations + the 3-D renders
 ```
+
+## The visual suite (all drawn from the pinned protocol only)
+
+| artifact | what it shows |
+|---|---|
+| `animations/bandpass-les_en.gif` | the band k > k_c sweeping the spectrum; the chronic 120-step ledger building |
+| `animations/tg-taming_en.gif` | the four Taylor–Green arms growing, the kick markers at t = 3 |
+| `animations/holonomy-rescaling_en.gif` | θ^1.840 and Reλ^(−0.085) building in log–log |
+| `renders/render-tg-taming.png` | the four TG arms in 3-D with their measured peaks |
+| `renders/render-alignment-triad.png` | the ê₁ê₂ê₃ triad with the mean \|cos(ω̂, êᵢ)\| of the three arms |
+| `pack-creative-atlas_enA.png` | the plate at a glance (A · B · C · E) |
+| `pack-creative-atlas_enB.png` | the five-experiment ledger |
+
+The RU twin lives at [`Phases/RU/P34/`](../../RU/P34/README_ru.md): the same
+pinned protocol byte-identical (`p34d_creative_atlas.json`), the full RU
+study text (`34_creative_atlas_ru.md`), the RU-labelled figure/packs/animations,
+and the formatted DOCX/PDF.
 
 ## SHA-256 Checksums
 - `results/creative-atlas-p34en.protocol.json` — `b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837`

@@ -1,6 +1,7 @@
 # Plate VI · Projection Tomography, Regularized Null-Scan & Continuous Gyre Flow (`P33EN`)
 
-**Module:** `B·BRIDGE` · **Atlas Target:** `docs/EN/P33EN/`  
+**Module:** `B·BRIDGE` · **Atlas Target:** `Phases/EN/P33EN/`  
+**RU twin:** [`Phases/RU/P33/README_ru.md`](../../RU/P33/README_ru.md)  
 **Protocol:** `results/proj-lamb-delta.protocol.json`  
 **Constants:**
 - $b = \dfrac{1}{4\pi + 2\sqrt{3}} = 0.06238119412102824$
@@ -43,14 +44,36 @@ P33EN/
 ├── README.md
 ├── README_RU.md
 ├── code/
-│   └── protocolith_plate06_proj_delta.py
+│   ├── protocolith_plate06_proj_delta.py      the engine (produces the protocol)
+│   ├── visualpack_plate06_proj_delta.py       the study figure + the pack charts (EN)
+│   └── animator_plate06_proj_delta.py         3 GIF animations + the 3-D renders
 ├── graphics/
-│   ├── plate06_proj_delta_summary.png
-│   └── plate06_proj_delta_summary.svg
+│   ├── plate06_proj_delta_summary.png/.svg    the pinned study figure
+│   ├── fig33_proj_lamb_delta.png/.svg         the RU-parity figure (EN labels)
+│   ├── pack-proj-delta_enA/B.{png,svg}        the at-a-glance chart + the gate ledger
+│   ├── animations/                            proj-tomography · delta-scan · twins-evolution (_en.gif)
+│   └── renders/                               render-proj-geometry · render-gyre-flow
 └── results/
     ├── proj-lamb-delta.protocol.json
     └── SHA256SUMS.txt
 ```
+
+The RU twin lives at [`Phases/RU/P33/`](../../RU/P33/README_ru.md): the same
+pinned protocol byte-identical (`p33c_proj_lamb_delta.json`), the full RU
+study text (`33_proj_lamb_delta_ru.md`), the RU-labelled figure/packs/animations,
+and the formatted DOCX/PDF.
+
+## The visual suite (all drawn from the pinned protocol only)
+
+| artifact | what it shows |
+|---|---|
+| `animations/proj-tomography_en.gif` | the α-decomposition P + α·Q building the \|ΔF_odd\| line |
+| `animations/delta-scan_en.gif` | the marker sweeping the δ-scan; the H₁ shield pinned at 7.7·10⁻¹² |
+| `animations/twins-evolution_en.gif` | sol −0.5% · mid +3.8% · raw +8.2% diverging live |
+| `renders/render-proj-geometry.png` | the Rodrigues rotation geometry: u∥ fixed, the whole response in u⊥ |
+| `renders/render-gyre-flow.png` | (B_{θb/N})ᴺ converging to the continuous gyre flow |
+| `pack-proj-delta_enA.png` | the plate at a glance (α · δ · twins · evolution) |
+| `pack-proj-delta_enB.png` | the ten-gate ledger (8 PASS · 2 FILED · 0 FAIL) |
 
 ## Reproduction & Running on Pinned `48³` P4 DNS Snapshots
 

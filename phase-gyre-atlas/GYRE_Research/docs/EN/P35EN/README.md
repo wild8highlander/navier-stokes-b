@@ -51,7 +51,7 @@ sign and ordering, the result is about the planet, not about one pipeline.
 ## 2 · Definitions (pinned)
 
 The full formula sheet with units and conventions lives in
-[METHODOLOGY_EN.md](../METHODOLOGY_EN.md). The five core objects:
+[METHODOLOGY_EN.md](../../METHODOLOGY_EN.md). The five core objects:
 
 | object | definition | units |
 |---|---|---|

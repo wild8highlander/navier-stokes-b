@@ -35,6 +35,12 @@ criterion (Beale–Kato–Majda) carried out of the sandbox and into the weather
 > factor, the wind–pressure phase, the cyclone/anticyclone asymmetry — mean anything
 > in the one turbulent cascade we are all actually immersed in?**
 
+## 🖥 The expedition sensor deck
+
+![GYRE_Research sensor deck](../brand/sensors/deck_gyre_en.png)
+
+Every number on the deck comes from the pinned `data/real_gyre_summary.json`; the full deck set lives in [`../brand/sensors/`](../brand/sensors/).
+
 ## Table of contents
 
 1. [The expedition in ninety seconds](#1-the-expedition-in-ninety-seconds)

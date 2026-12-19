@@ -2,6 +2,14 @@
 
 A self-contained repository for publication on GitHub. It combines the archived protocols **`P33EN`** and **`P34EN`** (the `B·BRIDGE` module, the phase-gyre operator $B_\theta[u]$ at $b = \frac{1}{4\pi + 2\sqrt{3}} = 0.062381$, $\theta_b = \arcsin b = 3.5765^\circ$) with explicit diagnostics of the **Beale–Kato–Majda (BKM) criterion**, a multi-parameter 3D Taylor–Green DNS run ($Re = 500, 1000, 1600$) and an **interactive 3D lab with a slider panel**.
 
+## 🖥 The sensor deck and the ties
+
+![Pulsed_BKM_study sensor deck](../brand/sensors/deck_bkm_en.png)
+
+Every number on the deck comes from the pinned `data/v2_pulsed_summary.csv`; the full deck set lives in [`../brand/sensors/`](../brand/sensors/).
+The extended study builds on the `P33EN/P34EN` archive and hands the baton to the RU twins of the plates
+[`../Phases/RU/P33/README_ru.md`](../Phases/RU/P33/README_ru.md) and [`../Phases/RU/P34/README_ru.md`](../Phases/RU/P34/README_ru.md).
+
 ## Repository structure
 
 ```text

@@ -1,7 +1,8 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**148 files / 148 файлов · 67 MB · bilingual RU/EN.**
-Per-file SHA-256: `SHA256SUMS.txt` in this folder. / Хеши каждого файла: `SHA256SUMS.txt` в этой папке.
+**403 files / 403 файла · ~108 MB · bilingual RU/EN · edition 4 / издание 4.**
+Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
+Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
 ---
 
@@ -84,3 +85,25 @@ Built from real empirical datasets / Построено на реальных э
 | `results/real-gyre.protocol.json` + `SHA256SUMS.txt` | pinned protocol / закреплённый протокол | |
 | `src/` — `fetch_realdata.py`, `real_gyre.py`, `run_all.py`, `make_figures.py`, `build_lab_3d.py`, `build_protocol.py`, `pack_zip.py` | code / код | |
 | `lab_3d/index.html` | bilingual 3D lab / двуязычная 3D-лаборатория | |
+
+---
+
+## 06_EDITION_4_ADDITIONS / ИЗДАНИЕ 4 — ДОБАВЛЕНИЯ
+
+The RU twins of Plates Ⅵ–Ⅶ, the visual-suite parity, the sensor decks and the bilingual front doors.
+Русские тезки пластин Ⅵ–Ⅶ, паритет визуального комплекта, сенсорные панели и двуязычные front-door.
+
+| Addition / Добавление | RU | EN |
+|---|---|---|
+| `../Phases/RU/P33/` — the RU twin of Plate Ⅵ: `README_ru.md` (front door), `results/33_proj_lamb_delta_ru.md` + EN mirror, `p33c` protocol (byte-identical to EN), RU figure/packs/3 GIF animations, 2 renders, `research_no33_proj_lamb_delta_ru.docx/.pdf` | ✔ | ✔ |
+| `../Phases/RU/P34/` — the RU twin of Plate Ⅶ: `README_ru.md`, `results/34_creative_atlas_ru.md` + EN mirror, `p34d` protocol (byte-identical), RU figure/packs/3 GIF animations, 2 renders, `research_no34_creative_atlas_ru.docx/.pdf` | ✔ | ✔ |
+| `../Phases/EN/P33EN/` + `P34EN/` parity additions: `pack-*_en{A,B}.{png,svg}`, `animations/*_en.gif` (3+3), `renders/*.png` (2+2), `visualpack_*` + `animator_*` generators | — | ✔ |
+| `../brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks (control-room gauges drawn only from the pinned data) | ✔ | ✔ |
+| `../README_RU.md` — the RU twin of the root README (all 11 sections) | ✔ | — |
+| `../Catalog/README.md` · `../brand/README.md` · `../media/README.md` — bilingual front doors for the folders that had none | ✔ | ✔ |
+| Root `README.md` + `MANIFEST.md` + `../Phases/README.md` refreshed to edition 4: Plates Ⅵ–Ⅷ, the 74-gate ledger, the `Phases/` path repair (all cross-references now resolve on GitHub) | ✔ | ✔ |
+
+Honesty note / Примечание о честности: no pinned protocol, figure or number was altered.
+The two new protocols appear byte-identically in four places (EN + RU twins + the archive anchors in
+`../GYRE_Research/data/archive_anchor/`). Ни один закреплённый протокол, график или число не изменены;
+оба новых протокола байт-идентичны во всех четырёх местах появления.
