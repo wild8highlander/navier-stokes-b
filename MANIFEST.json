@@ -4080,8 +4080,8 @@
       "bytes": 1641328
     },
     "phase-gyre-atlas/phase-gyre-py-julia/BENCHMARKS.md": {
-      "sha256": "46f23c76ee4e73728892f62afd2201bd17b10198019f30b4014b0961b7576054",
-      "bytes": 9054
+      "sha256": "4c3324c1f08293f784b8a4e327acdf79d1ebd016339c178fc65344cd1f36d5bd",
+      "bytes": 5935
     },
     "phase-gyre-atlas/phase-gyre-py-julia/README.md": {
       "sha256": "32c4ca91f899740e998a8b17b0c353703c8e39d576c36b073bfb4c5c23b6ee99",
@@ -4092,16 +4092,16 @@
       "bytes": 20075
     },
     "phase-gyre-atlas/phase-gyre-py-julia/data/README.md": {
-      "sha256": "72f849975be92d8825bf6fc9c69b39af7ddfc523852f699303a40c1e84a60462",
-      "bytes": 741
+      "sha256": "d3ea51e3da862e4dd4f9ad3a9a0bfd9f9e6451bc4e1295efe04cdb91afa185d6",
+      "bytes": 1474
     },
     "phase-gyre-atlas/phase-gyre-py-julia/data/forecast_dataset.json": {
       "sha256": "65614b377590a661dd7c64e24ab6e4c5b9eb1e3048eac1f1b7f852bee5e86881",
       "bytes": 196216
     },
     "phase-gyre-atlas/phase-gyre-py-julia/data/js_reference/README.md": {
-      "sha256": "a9b3783cf7de1325d4c363e03d3c633308a36e0ee5c63781450aa661c4de84b1",
-      "bytes": 455
+      "sha256": "e4b1aa239ac188256b575201e4981e6890672b9823a422d7b4d1e7013864e850",
+      "bytes": 1276
     },
     "phase-gyre-atlas/phase-gyre-py-julia/data/js_reference/dns_solver.js": {
       "sha256": "a0b01bd866da4bbcd1a405ce1079ca19dc85b2dae36491c9d8b4eca52a200e81",
@@ -4180,12 +4180,12 @@
       "bytes": 6550
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/README.md": {
-      "sha256": "9e7c2590d761013d1c322d564e1df2bd76c139b42414718bc8d6a0365e7ed569",
-      "bytes": 864
+      "sha256": "a44e74f3bedbf02b842fb059782ad549e9b786e0d67c0abd7b906ced6f002690",
+      "bytes": 1901
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/dipole_ro0.6_pulsed_N32/README.md": {
-      "sha256": "f0a044a1c50ad1f4acfee4671685cba26268a13d248d7f45f98d9f84c2506ff0",
-      "bytes": 524
+      "sha256": "e70f3420fe8894644766760cbea01360e4ba43e007dc26108c000d4198dd7f46",
+      "bytes": 1346
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/dipole_ro0.6_pulsed_N32/lab3d.html": {
       "sha256": "2e496910a9c146106d494a398e7b01797fc1bacc06b6de64bf5f356abfce62ee",
@@ -4220,8 +4220,8 @@
       "bytes": 262838
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/dipole_ro0.6_pulsed_N64_rk4/README.md": {
-      "sha256": "7d03d9f9aa7de70567299c25363ba92f8b0de57712a30fbd58d15cb86db1f378",
-      "bytes": 391
+      "sha256": "dc77a339b25ac68e7e05f4805d6ded6a894011b51c6354fa3274076eb7a0f0a5",
+      "bytes": 1320
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/dipole_ro0.6_pulsed_N64_rk4/lab3d.html": {
       "sha256": "f30b0df42b779e8f280eefd47c672b57d70317eab61e8da3f8b0422db47c807d",
@@ -4252,8 +4252,8 @@
       "bytes": 2097850
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/forced_brake_N64/README.md": {
-      "sha256": "f1fe4d7f1b8a9f8e5596655650f95f5785e5fa6f0cfbd38736ad97dc187ca6c3",
-      "bytes": 272
+      "sha256": "80665be2e9338b958a1caae2e2a2c63c9896811c21681f7557f55e416b9c4f6c",
+      "bytes": 1342
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/forced_brake_N64/lab3d.html": {
       "sha256": "868749c910cc7aa8afabb35bf286b9d31a548333b688b8f6c1cb5deb5ed31ad8",
@@ -4272,8 +4272,8 @@
       "bytes": 2097850
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/forced_stratified_N64/README.md": {
-      "sha256": "741b1ef1fec0c03a10cd12932d3d972eaf8c746f6e85871279f7fc7b95c097a7",
-      "bytes": 278
+      "sha256": "150d7c90d6248a492a5d3a84c1c8c53e3ecb99143bd7871ed4da23013ad56ccf",
+      "bytes": 1361
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/forced_stratified_N64/lab3d.html": {
       "sha256": "1f0b64b98ad1616bfda964f2a40cf03e95b557a973c67effc29951cd983562cf",
@@ -4300,8 +4300,8 @@
       "bytes": 2097850
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/tg_re1000_bkm_g05_N32/README.md": {
-      "sha256": "bac963cc9e3b9cf2913364569b489fbd3f9dc873220370aab9e17db89c96e94b",
-      "bytes": 320
+      "sha256": "7e83f1811f3878a316c7e6cecac7df2fcb85f85b097e69f50009303c37160137",
+      "bytes": 1198
     },
     "phase-gyre-atlas/phase-gyre-py-julia/examples/tg_re1000_bkm_g05_N32/lab3d.html": {
       "sha256": "387ef30681523bb6d51794813f8ff18926acb1c6b6fbc2e1588388dd8e14858d",
@@ -4336,12 +4336,12 @@
       "bytes": 74154
     },
     "phase-gyre-atlas/phase-gyre-py-julia/jl/src/README.md": {
-      "sha256": "b6de305c4e735dd4349263f6bfd4fd4922e6f09592bbaeadb61a75056e4113d0",
-      "bytes": 489
+      "sha256": "6a00d29e234e074e563ebd2b1c4edd55532903a93d7bb4d19a191afb88028ecf",
+      "bytes": 1264
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/README.md": {
-      "sha256": "f5790b59b9d3aa1b30ec222a1d5f84c233ad6b8640276552a62f2f4b8142fe5d",
-      "bytes": 611
+      "sha256": "bab6c226a9a46b7c8eb0af634794d326d5b3b341a617299dd98c2b5b0e164453",
+      "bytes": 2570
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/__init__.py": {
       "sha256": "d86b206d7d3a44c90b1e570d552b2e54c7cbbe374d25529eaccf460f0b4cbab3",
@@ -4356,16 +4356,16 @@
       "bytes": 3686
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/diagnostics.py": {
-      "sha256": "b96f224a3569a4108fe6cde027f2d45a0a5f25996c465e5c86fe0909b8ba46f8",
-      "bytes": 5151
+      "sha256": "d67d5bd80e66d8495633f0f577c4af919de3bb2ce7b7a04fbf1be8bb2ff6c0cc",
+      "bytes": 5286
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/figures.py": {
       "sha256": "e5615e2778e4fa3a57ef9726758133abafd59781579f84a65a2ecab173551181",
       "bytes": 2944
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/forecast.py": {
-      "sha256": "ae31beb269a86adb533cd10afe7024e77fafe3d969d4588306ffee3e8bcc3e04",
-      "bytes": 19856
+      "sha256": "72a053b17b3920fe7521e9f18a1309b6c0b4bbb18a850f773178e6558fb42d92",
+      "bytes": 19894
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/initfields.py": {
       "sha256": "5fe0a83b4a2c513f7869c4061a3b68cbf3b70ccbab0185c43769dc0dd8c81a82",
@@ -4412,8 +4412,8 @@
       "bytes": 2971
     },
     "phase-gyre-atlas/phase-gyre-py-julia/pygyre/vti.py": {
-      "sha256": "88d885fbd2357da3a755ce863371ecb92bc5bfd5c701e53ffb460b14749057c6",
-      "bytes": 2535
+      "sha256": "08d7e9c88e58e3cb4964b2957ec9552ee43e7504133e84ff82f43a9d7a2aa553",
+      "bytes": 2531
     },
     "phase-gyre-atlas/phase-gyre-py-julia/run_lab.py": {
       "sha256": "cab4d1c05fd92ee612e8f3520f1eacdef2368458bce8c926fbec29d0199b2e68",
@@ -12964,8 +12964,8 @@
       "bytes": 5019
     },
     "verification/pipeline/steps/research_julia.py": {
-      "sha256": "86171f87c0cca7870f9ef32046719c032a15d1a1b208d9aa42261629eb9c7cec",
-      "bytes": 3621
+      "sha256": "f104688c607ae0d2950bac928597db86a718ffb788abaef3be867b6d26ad63a1",
+      "bytes": 4174
     },
     "verification/scripts/README.md": {
       "sha256": "ca5acd76b4d6153b25bbd49447bbd3b51fb52a8194fb88c2e444690743a04a09",

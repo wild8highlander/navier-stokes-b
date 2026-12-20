@@ -190,7 +190,6 @@ def random_velocity_hat(grid, seed: int, ksq_hi: int = 9, amp: float = 1.0):
     velocity on k² <= ksq_hi, unit-normalised to ⟨|u|²⟩ = amp². The draw is
     the same portable splitmix64 stream as ShellForcing, so random ICs are
     identical across engines (no transcendentals)."""
-    xp = grid.xp
     N = grid.N
     u = grid.spectral_zeros()
     kh = grid.spectral_shape()[3]

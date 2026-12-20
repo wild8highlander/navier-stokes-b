@@ -32,17 +32,16 @@ def write_vti(path, fields, spacing=None, origin=(0.0, 0.0, 0.0)):
         f'  <ImageData WholeExtent="0 {n[0]-1} 0 {n[1]-1} 0 {n[2]-1}" '
         f'Origin="{origin[0]} {origin[1]} {origin[2]}" '
         f'Spacing="{spacing[0]:.10g} {spacing[1]:.10g} {spacing[2]:.10g}">\n'
-        '    <Piece Extent="0 %d 0 %d 0 %d">\n' % (n[0] - 1, n[1] - 1, n[2] - 1)
-        + '      <PointData Scalars="%s">\n' % names[0]
+        f'    <Piece Extent="0 {n[0]-1} 0 {n[1]-1} 0 {n[2]-1}">\n'
+        + f'      <PointData Scalars="{names[0]}">\n'
     )
     for name, off in zip(names, offsets):
-        nbytes = arr0.size * 4
         header += (
             f'        <DataArray type="Float32" Name="{name}" NumberOfComponents="1" '
             f'format="appended" offset="{off}"/>\n'
         )
     header += "      </PointData>\n      <CellData>\n      </CellData>\n    </Piece>\n  </ImageData>\n"
-    appended = "  <AppendedData encoding=\"raw\">\n   _" 
+    appended = "  <AppendedData encoding=\"raw\">\n   _"
     footer = "\n  </AppendedData>\n</VTKFile>\n"
 
     with open(path, "wb") as fh:

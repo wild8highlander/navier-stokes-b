@@ -7,10 +7,10 @@
 
 __version__ = "1.2.0"
 
-from .spectral import GyreGrid, THETA_B, C_BKM
+from .forecast import GyreForecaster
 from .initfields import init_dipole, init_taylor_green
 from .runs import DipoleRun, TaylorGreenRun, make_run
-from .forecast import GyreForecaster
+from .spectral import C_BKM, THETA_B, GyreGrid
 
 __all__ = [
     "GyreGrid", "THETA_B", "C_BKM",

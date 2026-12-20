@@ -136,7 +136,8 @@ def align_e2(grid, u_hat):
     unit = cands / xp.maximum(norms, 1e-30)
     norm0 = xp.sqrt(xp.sum(unit[0] ** 2, axis=0))
     norm1 = xp.sqrt(xp.sum(unit[1] ** 2, axis=0))
-    norm2 = xp.sqrt(xp.sum(unit[2] ** 2, axis=0))
+    # unit[2] is the unconditional fallback branch of the where below, so a
+    # separate norm2 diagnostic would never be consulted.
     evec = xp.where((norm0 > 1e-12)[None], unit[0], xp.where((norm1 > 1e-12)[None], unit[1], unit[2]))
 
     wm = xp.sqrt(w2)

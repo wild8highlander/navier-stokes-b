@@ -7,7 +7,9 @@ julia-actions/setup-julia); an HONEST SKIP (executed:false) when no Julia
 is on PATH, mirroring the S07b pattern. Nothing is claimed without a run.
 
 The mirror reproduces: the Taylor–Green b-charge B = 118.638640, the
-monitor Q/(θ_b·B) = 0.999688, the ring analytics — matching Python to 1e-6.
+monitor Q/(θ_b·B) = 1.000337 (the v1.3 gyre-x10 constants, b = 1/(4π+2√3);
+the pre-v1.3 value at θ_b = 15° was 0.999688), the ring analytics —
+matching Python to 1e-6.
 
 Output: runstate/artifacts/research_julia.json; exit 0 iff executed and
 within tolerance (or an honest skip).
@@ -27,7 +29,10 @@ TOL = 5e-4          # the mirror matches Python to ~1e-6; the bound is loose
 
 PINS = {            # (label, pinned value) — from B_VOLUME_RESEARCH.md §5
     "B_taylor_green": 118.638640,
-    "monitor_taylor_green": 0.999688,
+    # 2026-12-19 (gyre-x10 v1.3): the b-constant changed to 1/(4π+2√3)
+    # (θ_b = 3.5765°), so the TG monitor moved from 0.999688 to 1.000337;
+    # the value below is the one B_VOLUME_RESEARCH.md §5 now pins.
+    "monitor_taylor_green": 1.000337,
 }
 
 
@@ -57,8 +62,11 @@ def main() -> int:
         m = re.search(r"B\s*=\s*([0-9]+\.[0-9]+)", text)
         if m:
             out["measured"]["B_taylor_green"] = float(m.group(1))
-        m = re.search(r"(?:monitor|Q/\(θ_b·B\)|Q/\(th_b\*B\)|Q/\(theta_b\*B\))[^\d]*"
-                      r"([0-9]+\.[0-9]+)", text)
+        # 2026-12-13 (commit a2dafc3): the Julia mirror renamed the monitor
+        # label from "Q/(theta_b*B)" to "Q/(b*B)" (sin(th_b) = b exactly);
+        # keep accepting every historical label so the parser stays honest.
+        m = re.search(r"(?:monitor|Q/\(θ_b·B\)|Q/\(th_b\*B\)|Q/\(theta_b\*B\)"
+                      r"|Q/\(b\*B\))[^\d]*([0-9]+\.[0-9]+)", text)
         if m:
             out["measured"]["monitor_taylor_green"] = float(m.group(1))
         for label, pin in PINS.items():

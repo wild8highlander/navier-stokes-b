@@ -16,8 +16,6 @@ from __future__ import annotations
 
 import math
 
-import numpy as np
-
 from .spectral import C_BKM, THETA_B
 
 try:  # optional JIT fast path for the pointwise brake (CPU, --fast-rhs)

@@ -10,7 +10,6 @@
 
 from __future__ import annotations
 
-import json
 import numpy as np
 
 from .render_font import configure_matplotlib

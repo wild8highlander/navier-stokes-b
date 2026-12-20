@@ -19,7 +19,6 @@
 
 from __future__ import annotations
 
-import copy
 import json
 import math
 import os
@@ -52,7 +51,7 @@ def _fmt_gain(g):
 class GyreForecaster:
     def __init__(self, dataset_path):
         self.dataset_path = dataset_path
-        with open(dataset_path, "r", encoding="utf-8") as fh:
+        with open(dataset_path, encoding="utf-8") as fh:
             self.dataset = json.load(fh)
         self._index_families()
 
@@ -106,7 +105,7 @@ class GyreForecaster:
                 t = 1.0 if x_clamped >= ax[-1] else 0.0
         t = min(1.0, max(0.0, t))
 
-        tl, th = lo["trajectory"]["t"], hi["trajectory"]["t"]
+        tl = lo["trajectory"]["t"]  # both runs share the same time grid
         n = len(tl)
         out = {"t": [], "Omega": [], "I_BKM": [], "w_inf": [], "band_lo": [], "band_hi": []}
         for i in range(n):
