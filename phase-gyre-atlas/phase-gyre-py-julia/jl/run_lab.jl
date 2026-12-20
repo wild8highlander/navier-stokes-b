@@ -65,6 +65,7 @@ function cmd_run(o)
                                   mu0=_getf(o, "mu0", 0.0), ke=Int(_getf(o, "ke", 2)),
                                   Nbsq=_getf(o, "nbsq", 0.0),
                                   kappa=_getf(o, "kappa", 0.0),
+                                  beta=_getf(o, "beta", 0.0),
                                   T=_getf(o, "T", 4.0), dt=_getf(o, "dt", 0.025))
         run_all!(run)
         s = finish_summary(run)
@@ -179,6 +180,7 @@ function cmd_verify(o)
                                   kappa=entry["kappa"],
                                   force_amp=entry["force_amp"],
                                   force_seed=entry["force_seed"],
+                                  beta=get(entry, "beta", 0.0),
                                   label=case_id, kw...)
         run_all!(run)
         s = finish_summary(run)
@@ -191,6 +193,39 @@ function cmd_verify(o)
             ok || (global failures += 1)
             @printf("  [%s] %-24s %-16s jl=%.5f atlas=%.5f rel=%.1e (tol %.0e)\n",
                     ok ? "ok " : "FAIL", case_id, key, mine, tgt, rel, tol)
+        end
+    end
+    # --- the ×10 ladder (v1.3): 3 brake modes × 10 Ro + 2 beta-plane cases
+    x10_path = joinpath(here, "..", "data", "physics_regimes_x10.json")
+    if isfile(x10_path)
+        x10 = JSON.parsefile(x10_path)
+        for entry in get(x10, "regimes", [])
+            case_id = entry["id"]
+            g_ph = N == 32 ? GyreGrid(N; fft=:rfft) : GyreGrid(N)
+            kw = (mode=entry["mode"], g_coeff=entry["g_coeff"])
+            if entry["t_on"] !== nothing
+                kw = (kw..., t_on=entry["t_on"], t_off=entry["t_off"])
+            end
+            run = ForcedBoussinesqRun(g_ph; Ro=entry["Ro"], Re=entry["Re"],
+                                      T=entry["T"], dt=entry["dt"],
+                                      scheme=entry["scheme"], Nbsq=entry["Nbsq"],
+                                      kappa=entry["kappa"],
+                                      force_amp=entry["force_amp"],
+                                      force_seed=entry["force_seed"],
+                                      beta=get(entry, "beta", 0.0),
+                                      label=case_id, kw...)
+            run_all!(run)
+            s = finish_summary(run)
+            tol = N == 32 ? 2e-5 : 0.15
+            for (key, tgt) in entry["targets"]
+                skey = key == "I_BKM_final" ? "I_BKM" : key
+                mine = s[skey]
+                rel = abs(mine - tgt) / max(abs(tgt), 1e-12)
+                ok = rel <= tol
+                ok || (global failures += 1)
+                @printf("  [%s] %-24s %-16s jl=%.5f x10=%.5f rel=%.1e (tol %.0e)\n",
+                        ok ? "ok " : "FAIL", case_id, key, mine, tgt, rel, tol)
+            end
         end
     end
     println("$failures failing checks over dipole + physics pinned cases (grid $N)")
@@ -213,6 +248,7 @@ function cmd_verify_physics(o)
         ("forced+ekman", (Nbsq=0.0, kappa=0.0, mu0=0.05, ke=2), "rk4", "budget_ke_rms", 2e-2),
         ("forced+passive", (Nbsq=0.0, kappa=0.08), "rk4", "budget_tot_rms", 2e-2),
         ("forced+stratified", (Nbsq=0.25, kappa=0.08), "rk4", "budget_tot_rms", 4e-2),
+        ("forced+stratified+beta", (Nbsq=0.25, kappa=0.08, beta=0.15), "rk4", "budget_tot_rms", 4e-2),
     ]
     jl = Dict{String,Any}()
     for (label, kw, scheme, key, tol) in cases
