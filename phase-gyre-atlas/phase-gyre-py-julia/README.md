@@ -9,7 +9,7 @@
 [![parity](https://img.shields.io/badge/verification-13_cases_·_0_failures-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-verification)
 [![speed](https://img.shields.io/badge/speed-5.8×_JS_at_32³-38BDF8?style=for-the-badge&labelColor=0B0F1A)](BENCHMARKS.md)
 [![grid](https://img.shields.io/badge/grid-32³_→_256³+-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#what-was-fixed)
-[![RU](https://img.shields.io/badge/Русская-версия-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![RU](https://img.shields.io/badge/Русская-версия-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 </div>
 
@@ -157,6 +157,47 @@ A new `physics_regimes` section in the **lab atlas**
 pulsed_bkm, rk2_if, T=2) with frozen targets. Both engines pass them via
 `run_lab.py verify` / `run_lab.jl verify` at rel = 0.0 — Julia reproduces
 the frozen targets digit-for-digit, including the brake work ε_gyre.
+
+## 🗺️ The ×10 atlas ladder + the β-plane (v1.3)
+
+Two upgrades of the geophysical DNS family — **the pinned-protocol atlas
+grows ×10 and the f-plane becomes a β-plane**:
+
+* **The ×10 ladder** — `data/physics_regimes_x10.json`: 30 new pinned
+  regimes (3 brake modes × 10 Rossby numbers Ro = 0.15 … 1.50 on the
+  archived 32³ protocol: rk2_if, T=2, N²=0.25, κ=0.08, amp=0.3) plus 2
+  β-plane cases — 32 frozen targets in total, **0 failures in both engines,
+  every metric rel = 0.0**. The ladder reads as a real regime map: ctrl
+  E_mean climbs 0.271 → 0.460 as rotation weakens, const_bkm strips 8–12%
+  of the energy at every Ro (ε_gyre 0.014 → 0.114), pulsed tracks const
+  from above. Regenerate the reference with
+  `python3 run_lab.py verify --freeze-x10 data/physics_regimes_x10.json`;
+  both `verify` batteries consume the same file.
+* **β-plane Coriolis** — `--beta` (forced_boussinesq): f(y) = f₀ + β·y with
+  y = j·(2π/N), enabling Rossby-wave dynamics on the same periodic box. The
+  construction is one correctly-rounded product of exact values (2π/N is a
+  power-of-two division), so the f profile — and therefore the trajectory —
+  is bit-identical across engines: the pinned β cases reproduce
+  E_mean = 0.42726 (β=0.05 ctrl) and 0.34373 (β=0.15 const_bkm) in Python
+  and Julia, **rel = 0.0**. The Coriolis force does no work
+  (⟨u·(f(y) ẑ×u)⟩ = 0 pointwise), so every budget closes unchanged with β
+  active — `forced+stratified+beta` closes at 1.6e-2, the same residual as
+  the f-plane stratified case. The brake alphas keep reading f₀ (the
+  planetary constant), not the local f.
+* **64³ β scale-step** — the ladder's physics at ×8 volume (rk4, amp=0.5,
+  T=3, β=0.15, N²=0.25): budgets close at 7.0e-3 (KE) / 1.2e-2 (total),
+  inertial-band slope α ≈ 3.07 over k ∈ [4, 16], wall 45 s on this sandbox.
+
+```bash
+# freeze / verify the ×10 ladder (both engines)
+python3 run_lab.py verify --freeze-x10 data/physics_regimes_x10.json
+python3 run_lab.py verify            # 48 pinned cases: 13 ledger + 3 atlas + 32 ladder
+julia --project=. run_lab.jl verify  # cross-engine: all 48 at rel = 0.0
+# β-plane run
+python3 run_lab.py run --family forced_boussinesq --N 64 --Ro 0.6 --Re 1000 \
+  --T 3 --scheme rk4 --nbsq 0.25 --kappa 0.08 --force-amp 0.5 --beta 0.15 \
+  --out out/forced_beta64
+```
 
 ## 📈 Forecast layer (as in the lab, but it learns)
 
