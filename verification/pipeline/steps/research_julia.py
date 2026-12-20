@@ -7,8 +7,8 @@ julia-actions/setup-julia); an HONEST SKIP (executed:false) when no Julia
 is on PATH, mirroring the S07b pattern. Nothing is claimed without a run.
 
 The mirror reproduces: the Taylor–Green b-charge B = 118.638640, the
-monitor Q/(θ_b·B) = 1.000337 (the v1.3 gyre-x10 constants, b = 1/(4π+2√3);
-the pre-v1.3 value at θ_b = 15° was 0.999688), the ring analytics —
+monitor Q/(θ_b·B) = 1.000337 (at the b = 1/(4π+2√3) constants, θ_b = 3.5765°;
+an older 15° configuration measured 0.999688), the ring analytics —
 matching Python to 1e-6.
 
 Output: runstate/artifacts/research_julia.json; exit 0 iff executed and
@@ -29,9 +29,8 @@ TOL = 5e-4          # the mirror matches Python to ~1e-6; the bound is loose
 
 PINS = {            # (label, pinned value) — from B_VOLUME_RESEARCH.md §5
     "B_taylor_green": 118.638640,
-    # 2026-12-19 (gyre-x10 v1.3): the b-constant changed to 1/(4π+2√3)
-    # (θ_b = 3.5765°), so the TG monitor moved from 0.999688 to 1.000337;
-    # the value below is the one B_VOLUME_RESEARCH.md §5 now pins.
+    # 2026-12-19: the b-constant is 1/(4π+2√3) (θ_b = 3.5765°), so the TG
+    # monitor is 1.000337 — the value B_VOLUME_RESEARCH.md §5 pins.
     "monitor_taylor_green": 1.000337,
 }
 

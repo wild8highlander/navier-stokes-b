@@ -4,21 +4,19 @@ All numbers measured on the **same sandbox machine** (2 cores, 4 GiB RAM,
 Linux x64). The reference case is the pinned dipole
 `Ro = 0.60, Re = 1000, ctrl, T = 4.0, dt = 0.025` (160 steps), and the pinned
 Taylor–Green `Re = 500, ctrl, T = 10` (400 RK4 steps) at 32³.
-"v1.0" = the first packaged release (full complex FFTN); "v1.1" = this
-release (rFFT path, preallocated operators, optional numba RHS).
 
 ## 32³ — parity baseline
 
 | engine | dipole 32³ T=4 | TG re500 T=10 | notes |
 |---|---:|---:|---|
 | `dns_solver.js` (Node, the archived engine) | **12.7 s** | **67–90 s** | the lab runs this in a browser Web Worker (slower still) |
-| pygyre v1.0 (full FFTN) | 3.4 s | 10.5 s | strict bit-parity path |
-| **pygyre v1.1 (`--fft rfft`)** | **1.9 s** | — | **×1.8 vs full, ×6.7 vs Node**, digit-identical ledgers |
+| pygyre (full complex FFTN) | 3.4 s | 10.5 s | strict bit-parity path |
+| **pygyre (`--fft rfft`)** | **1.9 s** | — | **×1.8 vs full, ×6.7 vs Node**, digit-identical ledgers |
 | **GyreLab** (Julia, FFTW) | **≈9 s** (rk2_if) / **6 s** (rk4) | — | full path; rfft available via `fft=:rfft` |
 
-## Scaling with N (pygyre v1.1 rfft, dipole ctrl, this sandbox)
+## Scaling with N (pygyre rfft, dipole ctrl, this sandbox)
 
-| N | wall (T=4) | ms/step | v1.0 wall | speed-up | working set |
+| N | wall (T=4) | ms/step | full-FFT wall | speed-up | working set |
 |---:|---:|---:|---:|---:|---:|
 | 32³ | 1.9 s | 12 | 2.2–3.4 s | ×1.2–1.8 | ~6 MiB |
 | 64³ | **16.0 s** | 100 | 31.6–33.6 s | **×2.0** | ~1.5 GiB |
@@ -41,10 +39,9 @@ numba-parallel brake kernel for the pointwise RHS.
 | `rk4` | 7.65370 | 3.7e-4 | O(dt⁴) |
 | `rk2_if`, dt=0.0125 | ≈ converging to the rk4 value | 6.7e-4 (64³) | halving dt helps |
 
-The archived rk2_if at dt=0.025 **over-estimates Ω_peak by ≈3.4%** relative to
-the time-converged (rk4) solution — visible for the first time because the
-budget residual makes the discretisation error measurable. Both rk3 and rk4
-agree with each other to ≈0.5%.
+The archived rk2_if at dt=0.025 **over-estimates Ω_peak by ≈3.4%** relative
+to the time-converged (rk4) solution — a discrepancy the budget residual
+makes directly measurable. Both rk3 and rk4 agree with each other to ≈0.5%.
 
 **Stability recipe:** the archived rk2_if @ dt=0.025 violates the CFL bound
 (dt·‖u‖∞·k_max ≫ 1) as soon as N ≥ 64³ and the field blows up (Ω → ∞).
@@ -58,22 +55,22 @@ A run keeps ~8 field-sized spectra: at 128³ float64 **full** ≈ 25 GiB,
 use float32 or the GPU backend. `GyreGrid`/CLI print the estimate before
 every run (`estimate_memory`).
 
-## What actually changed for "strong hardware"
+## What this buys on strong hardware
 
 1. **Resolution is a parameter** — 64³/128³/256³ are the same code path with
    checkpoint/resume, and the stable scheme for large N (`rk4`) is one flag.
-2. **Throughput** — ×1.8–4.8 from rFFT (v1.1) on top of the ×5.8 vs the JS
-   engine (v1.0) at the parity point; GPU backend for another order.
-3. **Sweeps in parallel** — the archived 3×3 protocol grid across processes.
+2. **Throughput** — ×1.8–4.8 from rFFT, on top of ×3.7–6.7 vs the JS engine
+   at the parity point (full-FFT → rfft); GPU backend for another order.
+3. **Sweeps in parallel** — the 3×3 protocol grid across processes.
 4. **The archive learns** — every high-resolution run appends to
    `forecast_dataset.json` with refit power laws.
 5. **Measurable accuracy** — budget residual + `convergence` subcommand turn
    "looks right" into numbers (scheme order, N→2N drift).
 
-## Realistic physics (v1.2) — forced/stratified family
+## Forced/stratified family budgets
 
-The new `forced_boussinesq` family (rotating + shell-forced + Boussinesq
-scalar, Ekman drag) closes its exact budgets on the sampled cadence at 32³:
+The `forced_boussinesq` family (rotating + shell-forced + Boussinesq scalar,
+Ekman drag) closes its exact budgets on the sampled cadence at 32³:
 
 | case | budget | residual (rms) |
 |---|---|---:|

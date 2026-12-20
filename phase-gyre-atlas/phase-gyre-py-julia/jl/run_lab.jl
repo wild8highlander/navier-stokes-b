@@ -195,11 +195,11 @@ function cmd_verify(o)
                     ok ? "ok " : "FAIL", case_id, key, mine, tgt, rel, tol)
         end
     end
-    # --- the ×10 ladder (v1.3): 3 brake modes × 10 Ro + 2 beta-plane cases
-    x10_path = joinpath(here, "..", "data", "physics_regimes_x10.json")
-    if isfile(x10_path)
-        x10 = JSON.parsefile(x10_path)
-        for entry in get(x10, "regimes", [])
+    # --- the regime atlas: 3 brake modes × 10 Ro + 2 beta-plane cases
+    atlas_path = joinpath(here, "..", "data", "physics_regimes_atlas.json")
+    if isfile(atlas_path)
+        atlas_ref = JSON.parsefile(atlas_path)
+        for entry in get(atlas_ref, "regimes", [])
             case_id = entry["id"]
             g_ph = N == 32 ? GyreGrid(N; fft=:rfft) : GyreGrid(N)
             kw = (mode=entry["mode"], g_coeff=entry["g_coeff"])
@@ -223,7 +223,7 @@ function cmd_verify(o)
                 rel = abs(mine - tgt) / max(abs(tgt), 1e-12)
                 ok = rel <= tol
                 ok || (global failures += 1)
-                @printf("  [%s] %-24s %-16s jl=%.5f x10=%.5f rel=%.1e (tol %.0e)\n",
+                @printf("  [%s] %-24s %-16s jl=%.5f atlas=%.5f rel=%.1e (tol %.0e)\n",
                         ok ? "ok " : "FAIL", case_id, key, mine, tgt, rel, tol)
             end
         end

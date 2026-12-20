@@ -16,9 +16,9 @@ the [package README](../README.md) and [BENCHMARKS.md](../BENCHMARKS.md).
 | `initfields.py` | Initial conditions: `init_dipole`, `init_taylor_green` (deterministic, no transcendentals). |
 | `physics.py` | The realistic-physics core: forcing, stratification, beta-plane, deterministic random ICs (`random_velocity_hat`), shared splitmix64 stream. |
 | `rhs.py` | Right-hand sides shared by the steppers (imports `C_BKM`, `THETA_B` from `spectral`). |
-| `runs.py` | Incremental steppers — exact ports of the JS `createRun` (dipole) and `createRunTG` (Taylor–Green); `DipoleRun`, `TaylorGreenRun`, `make_run`. |
+| `runs.py` | Incremental steppers — exact ports of the JS `createRun` (dipole) and `createRunTG` (Taylor–Green) plus `ForcedBoussinesqRun`; `DipoleRun`, `TaylorGreenRun`, `make_run`. |
 | `diagnostics.py` | Enstrophy / Ω / I_BKM / w_inf metric extraction used by every ledger. |
-| `verify.py` | The 13-case parity gate against the pinned ledgers + the x10-ladder `verify()`. |
+| `verify.py` | The 48-case parity battery: the JS + archive ledgers, the 3-case forced-physics atlas and the 32-regime regime atlas (`freeze_atlas` regenerates the atlas reference). |
 | `verify_physics.py` | Verification of the realistic-physics family (budgets, cross-engine checks). |
 | `convergence.py` | Resolution / time-step convergence studies. |
 | `forecast.py` | `GyreForecaster` — the self-updating forecast archive (family interpolation, QR envelope, backtests). |
@@ -28,7 +28,7 @@ the [package README](../README.md) and [BENCHMARKS.md](../BENCHMARKS.md).
 | `render_font.py` | CJK/Cyrillic-safe matplotlib defaults for the figures. |
 | `vti.py` | Float32 ImageData `.vti` writer for ParaView. |
 | `video.py` | Frame sequence + optional MP4 assembly (ffmpeg if present). |
-| `cli.py` | The `pygyre` command-line interface (`run`, `verify`, `sweep`, `forecast`, `--beta`, `--freeze-x10`, …). |
+| `cli.py` | The `pygyre` command-line interface (`run`, `verify`, `verify-physics`, `convergence`, `sweep`, `forecast`, `--beta`, `--freeze-atlas`, …). |
 
 Public surface: `from pygyre import GyreGrid, DipoleRun, TaylorGreenRun,
 make_run, GyreForecaster, init_dipole, init_taylor_green, THETA_B, C_BKM`.

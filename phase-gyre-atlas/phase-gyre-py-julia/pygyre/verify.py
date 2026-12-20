@@ -48,22 +48,24 @@ def _targets_from_dataset(dataset_path):
     return {k: v["targets"] for k, v in by_id.items()}, by_id
 
 
-# ----------------------------------------------------------------- x10 ladder
-X10_ROS = (0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.20, 1.35, 1.50)
-X10_TARGET_KEYS = ("E_mean_last_q", "Omega_mean_last_q", "wmax_peak",
-                   "I_BKM_final", "eps_gyre_cum", "eps_for_mean",
-                   "var_b_final")
+# ------------------------------------------------- regime atlas (32 pinned
+# forced_boussinesq regimes: 3 brake modes × 10 Rossby numbers + 2 β-plane
+# cases, all on one 32³ protocol)
+ATLAS_ROS = (0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.20, 1.35, 1.50)
+ATLAS_TARGET_KEYS = ("E_mean_last_q", "Omega_mean_last_q", "wmax_peak",
+                     "I_BKM_final", "eps_gyre_cum", "eps_for_mean",
+                     "var_b_final")
 
 
-def _x10_entries():
-    """The ×10 atlas ladder: the three phase-gyre brake modes × 10 Rossby
+def _atlas_entries():
+    """The regime atlas: the three phase-gyre brake modes × 10 Rossby
     numbers on the archived 32³ forced_boussinesq protocol (rk2_if, T=2,
     N²=0.25, κ=0.08, amp=0.3 — the physics_regimes convention), plus two
-    beta-plane cases so the ladder pins the new realism term too."""
+    beta-plane cases so the atlas pins the realism term too."""
     regimes = []
-    for Ro in X10_ROS:
+    for Ro in ATLAS_ROS:
         for mode in ("ctrl", "const_bkm", "pulsed_bkm"):
-            e = dict(id=f"ph_x10_ro{Ro:g}_{mode}", family="forced_boussinesq",
+            e = dict(id=f"ph_atlas_ro{Ro:g}_{mode}", family="forced_boussinesq",
                      Ro=Ro, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
                      force_seed=20260101, mode=mode,
                      g_coeff=0.0 if mode == "ctrl" else 1.0,
@@ -71,11 +73,11 @@ def _x10_entries():
             if mode == "pulsed_bkm":
                 e["t_on"], e["t_off"] = 0.75, 2.15
             regimes.append(e)
-    regimes.append(dict(id="ph_x10_beta005_ctrl", family="forced_boussinesq",
+    regimes.append(dict(id="ph_atlas_beta005_ctrl", family="forced_boussinesq",
                         Ro=0.6, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
                         force_seed=20260101, mode="ctrl", g_coeff=0.0,
                         scheme="rk2_if", T=2.0, dt=0.025, fft="rfft", beta=0.05))
-    regimes.append(dict(id="ph_x10_beta015_const_bkm", family="forced_boussinesq",
+    regimes.append(dict(id="ph_atlas_beta015_const_bkm", family="forced_boussinesq",
                         Ro=0.6, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
                         force_seed=20260101, mode="const_bkm", g_coeff=1.0,
                         scheme="rk2_if", T=2.0, dt=0.025, fft="rfft", beta=0.15))
@@ -99,16 +101,16 @@ def _run_physics_entry(entry, N=32):
     return run.finish()
 
 
-def freeze_x10(path, verbose=True):
-    """Generate the ×10 ladder reference: run every _x10_entries() regime on
-    the pinned protocol and freeze the rounded engine metrics as targets.
+def freeze_atlas(path, verbose=True):
+    """Generate the regime-atlas reference: run every _atlas_entries() regime
+    on the pinned protocol and freeze the rounded engine metrics as targets.
     The Julia engine verifies against the same file (cross-engine parity).
     """
     regimes = []
-    for entry in _x10_entries():
+    for entry in _atlas_entries():
         s = _run_physics_entry(entry)
         targets = {}
-        for key in X10_TARGET_KEYS:
+        for key in ATLAS_TARGET_KEYS:
             skey = "I_BKM" if key == "I_BKM_final" else key
             targets[key] = s.get(skey)
         rec = {k: entry[k] for k in
@@ -125,9 +127,9 @@ def freeze_x10(path, verbose=True):
                   f"eps_gyre={targets['eps_gyre_cum']}")
     out = {
         "_meta": {
-            "what": "the ×10 atlas ladder — 3 brake modes × 10 Ro + 2 beta-plane "
+            "what": "the regime atlas - 3 brake modes × 10 Ro + 2 beta-plane "
                     "cases, pinned forced_boussinesq protocol (32³ rfft, rk2_if)",
-            "generator": "run_lab.py verify --freeze-x10 data/physics_regimes_x10.json",
+            "generator": "run_lab.py verify --freeze-atlas data/physics_regimes_atlas.json",
             "engine": "pygyre (Python)",
             "n_regimes": len(regimes),
         },
@@ -137,7 +139,7 @@ def freeze_x10(path, verbose=True):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     if verbose:
-        print(f"x10 ladder reference written: {path} ({len(regimes)} regimes)")
+        print(f"regime-atlas reference written: {path} ({len(regimes)} regimes)")
     return len(regimes)
 
 
@@ -251,12 +253,12 @@ def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
             report(case_id, key, s.get(skey, 0.0), tgt, tol, "atlas")
         results.append(s)
 
-    # --- the ×10 ladder (v1.3): 3 brake modes × 10 Ro + 2 beta-plane cases
-    x10_path = os.path.join(data_dir, "physics_regimes_x10.json")
-    if os.path.exists(x10_path):
-        with open(x10_path, encoding="utf-8") as fh:
-            x10 = json.load(fh)
-        for entry in x10.get("regimes", []):
+    # --- the regime atlas (3 brake modes × 10 Ro + 2 beta-plane cases)
+    atlas_path = os.path.join(data_dir, "physics_regimes_atlas.json")
+    if os.path.exists(atlas_path):
+        with open(atlas_path, encoding="utf-8") as fh:
+            atlas = json.load(fh)
+        for entry in atlas.get("regimes", []):
             case_id = entry["id"]
             s = _run_physics_entry(entry, N)
             if verbose:
@@ -264,7 +266,7 @@ def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
             tol = 2e-5 if N == 32 else 0.15
             for key, tgt in entry["targets"].items():
                 skey = "I_BKM" if key == "I_BKM_final" else key
-                report(case_id, key, s.get(skey, 0.0), tgt, tol, "x10")
+                report(case_id, key, s.get(skey, 0.0), tgt, tol, "atlas")
             results.append(s)
 
     n_cases = len(results)

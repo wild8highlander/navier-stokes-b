@@ -108,8 +108,8 @@ select = ["E", "F", "W", "I", "N", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 # The phase-gyre engine (pygyre) is actively maintained, so the mechanical
-# rules (F/I/UP/W) stay enforced on it — the gyre-x10 lint batch cleaned it
-# byte-for-byte. Its remaining style is intentional, exactly like the legacy
+# rules (F/I/UP/W) stay enforced on it and it is lint-clean byte-for-byte.
+# Its remaining style is intentional, exactly like the legacy
 # excludes above: single-letter physics symbols (N802/N803/N806),
 # semicolon-packed derivation lines (E702), long formulas (E501) — renaming
 # physics symbols or re-wrapping derivation lines risks changing published

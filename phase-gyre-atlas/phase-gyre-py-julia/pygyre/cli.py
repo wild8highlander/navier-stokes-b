@@ -143,10 +143,10 @@ def cmd_run(args):
 def cmd_verify(args):
     from .verify import verify
 
-    if getattr(args, "freeze_x10", None):
-        from .verify import freeze_x10
+    if getattr(args, "freeze_atlas", None):
+        from .verify import freeze_atlas
 
-        freeze_x10(args.freeze_x10)
+        freeze_atlas(args.freeze_atlas)
         return 0
     res = verify(N=args.N, verbose=True, fft=args.fft)
     return 0 if res["failures"] == 0 else 1
@@ -260,9 +260,9 @@ def build_parser():
     v.add_argument("--N", type=int, default=32)
     v.add_argument("--fft", default="full", choices=("rfft", "full"),
                    help="full = strict bit-parity ledger; rfft = fast path within tolerance")
-    v.add_argument("--freeze-x10", metavar="PATH", default=None,
-                   dest="freeze_x10",
-                   help="run the ×10 ladder and freeze its targets as the "
+    v.add_argument("--freeze-atlas", metavar="PATH", default=None,
+                   dest="freeze_atlas",
+                   help="run the regime atlas and freeze its targets as the "
                         "reference JSON here (then both engines verify it)")
     v.set_defaults(func=cmd_verify)
 

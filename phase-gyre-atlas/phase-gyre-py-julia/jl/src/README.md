@@ -16,7 +16,7 @@ What the module implements:
 * the archived `Math.round` bookkeeping (`jsround`) so ledgers match the JS
   engine digit-for-digit (9/9 dipole runs, 27/27 checks at rel = 0.0);
 * grid N as a parameter (any power of two), FFTW MEASURE plans + threads,
-  checkpoints, sweeps and the `verify()` x10-ladder gate.
+  checkpoints, sweeps and the pinned regime-atlas gate of `verify()`.
 
 Driver entry points live one level up: [run_lab.jl](../run_lab.jl) with the
 `run` / `verify` / `sweep` / `convergence` / `forecast` / `verify-physics`

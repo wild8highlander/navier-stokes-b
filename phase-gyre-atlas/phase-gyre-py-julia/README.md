@@ -1,57 +1,128 @@
 <div align="center">
 
-# ⚙️ phase-gyre-py-julia — Python & Julia engines of the Phase Gyre Atlas lab
+# ⚙️ phase-gyre-py-julia — Python &amp; Julia DNS engines of the Phase Gyre Atlas lab
 
-### **Exact ports of `dns_solver.js` to NumPy/SciPy and FFTW.jl: grid N³ — any power of two (not 32³), checkpoints, parallel sweeps, a self-updating forecast archive, a self-contained 3D HTML (Plotly) and VTI for ParaView**
+### **The archived browser solver `dns_solver.js` ported exactly to NumPy/SciPy and FFTW.jl: grid N³ (any power of two), checkpoints, parallel sweeps, a self-updating forecast archive, a self-contained 3D HTML (Plotly) and VTI for ParaView**
 
-**Verification: 13 pinned cases, 0 failures — scalars and metric series match the reference digit-for-digit (rel = 0.0)**
+**Verification: 48 pinned cases in Python, 44 cases / 272 checks in Julia, 0 failures — scalars and metric series match the references digit-for-digit (rel = 0.0)**
 
-[![parity](https://img.shields.io/badge/verification-13_cases_·_0_failures-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-verification)
-[![speed](https://img.shields.io/badge/speed-5.8×_JS_at_32³-38BDF8?style=for-the-badge&labelColor=0B0F1A)](BENCHMARKS.md)
-[![grid](https://img.shields.io/badge/grid-32³_→_256³+-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#what-was-fixed)
+[![parity](https://img.shields.io/badge/verification-48_cases_·_0_failures-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-verification)
+[![speed](https://img.shields.io/badge/speed-×6.7_vs_Node_32³-38BDF8?style=for-the-badge&labelColor=0B0F1A)](BENCHMARKS.md)
+[![grid](https://img.shields.io/badge/grid-32³_→_256³+-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-performance--scaling)
 [![RU](https://img.shields.io/badge/Русская-версия-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 </div>
 
 ---
 
-## Why this package
+## What this is
 
-The browser engine (`Cyclone_3D_lab/src/dns_solver.js`) is pinned to a `32³`
-grid: a naive line-by-line FFT, a Web Worker and a one-step-per-frame loop
-cannot give more resolution or throughput on strong hardware. This package is
-the same solver (same physics, same phase-gyre BKM constants) on
-**Python (NumPy/SciPy)** and **Julia (FFTW.jl)**, where everything that blocked
-scaling became a parameter:
+One solver, three engines. The interactive laboratory
+(`Cyclone_3D_lab/lab_3d`) runs `dns_solver.js` in a browser: an archived
+`32³` pseudo-spectral DNS of rotating stratified flow with the phase-gyre
+BKM brake. This package is that same solver — same physics, same constants,
+same `Math.round` bookkeeping of the metric series — on
+**Python (`pygyre`, NumPy/SciPy)** and **Julia (`GyreLab.jl`, FFTW)**, where
+everything the browser pinned down became a parameter:
 
-| Before (JS engine) | After (pygyre / GyreLab) |
+| Archived browser engine | These engines |
 |---|---|
 | `N = 32` hard-coded | `--N` any power of two: 64³, 128³, 256³… |
 | naive per-line FFT | `scipy.fft` (workers = all cores) / `FFTW` MEASURE plans + threads |
-| JS `float64` only | `--dtype float32` (≈2× speed, half memory) |
-| interactive realtime, step = frame | `run_all()` render-free + `--checkpoint-every` / `checkpoint!` |
-| one browser process | parallel 3×3 protocol sweeps (`ProcessPoolExecutor`) |
+| JS `float64` only | `--dtype float32` (≈2× speed, half memory), GPU via `backend='cupy'` |
+| interactive realtime, step = frame | `run_all()` render-free + `--checkpoint-every` / `--resume` |
+| one browser process | parallel protocol sweeps (`sweep`, `ProcessPoolExecutor`) |
 | fixed forecast archive | `--update-dataset`: a fresh run appends to `forecast_dataset.json`, power laws are refit |
 | WebGL raymarcher in-browser | self-contained `lab3d.html` (Plotly isosurface + slices + forecast band) and `.vti` for ParaView |
 
-The physics is untouched: f-plane, sharp 2/3 cube dealiasing, RK2-Heun with
-the exact viscous integrating factor (dipole) and classical RK4
-(Taylor–Green), the BKM brake `ctrl / const_bkm / pulsed_bkm`, the `B_θ`
-deflection kick with `θ_b = arcsin(1/(4π+2√3))`, the gate
-`clip((‖ω‖−0.52·c_bkm)/(0.48·c_bkm+1e-8), 0, 1)`, `α_defl`, `α_brake` — all
-carried over from `dns_solver.js` verbatim, including the archived
-`Math.round` bookkeeping of the metric series.
+Both engines are cross-verified against the same frozen references: the
+archived ledgers, a Node re-run of the JS solver, and the regime atlas —
+see [Verification](#-verification).
+
+## 🌊 Physics
+
+Three run families share one spectral core:
+
+| Family | What it solves |
+|---|---|
+| `dipole` | a rotating dipole under the phase-gyre brake — the lab's main test flow (RK2-Heun with the exact viscous integrating factor) |
+| `taylor_green` | Taylor–Green decay with optional `B_θ` kicks (classical RK4) |
+| `forced_boussinesq` | continuously forced rotating stratified turbulence (standard geophysical DNS): |
+
+    ∂u/∂t + (u·∇)u + f ẑ×u = −∇p + b ẑ + F + ν∇²u − μ(k) u
+    ∂b/∂t + u·∇b + N² w = κ∇²b
+
+* **F** — white-in-time divergence-free shell forcing in the integer band
+  4 ≤ k² ≤ 18; the randomness is splitmix64 over pure integer arithmetic
+  (no transcendentals), so **Python and Julia draw the very same numbers
+  bit-for-bit** — `verify-physics` shows the cross-engine E_mean match with
+  rel = 0.0.
+* **μ(k)** — Ekman bottom drag (|k| ≤ ke), inside the exact integrating
+  factor. **N² = 0** is the strictly passive tracer; linear terms
+  (νk²+μ, κk²) are integrated exactly; rk3/rk4 run in integrating-factor
+  form.
+* **β-plane** — `--beta 0.15` turns the f-plane into f(y) = f₀ + β·y with
+  y = j·(2π/N): Rossby-wave dynamics in the same periodic box. The
+  construction is one correctly-rounded product of exact values, so the
+  trajectory is bit-identical across engines. The Coriolis force does no
+  work (⟨u·(f(y) ẑ×u)⟩ = 0 pointwise), so every budget closes unchanged
+  with β active. The brake alphas keep reading f₀, the planetary constant.
+
+**The phase-gyre brake** (dipole, Taylor–Green, and `--mode const_bkm|pulsed_bkm`
+on the forced family) is the signature device of the lab:
+
+* the `B_θ` deflection kick with `θ_b = arcsin(1/(4π+2√3))`;
+* the gate `clip((‖ω‖−0.52·c_bkm)/(0.48·c_bkm+1e-8), 0, 1)`;
+* `α_defl = 0.18·(1+0.15·min(f*,4))`, `α_brake = 0.14·max(1, ‖ω‖∞/c_bkm)`;
+* `ctrl / const_bkm / pulsed_bkm` modes; the pulsed window `[t_on, t_off]`
+  with 0.15 ramps;
+* the forced-family budgets close including the brake work:
+  dE/dt = B − ε_ν + ε_f − ε_gyre. At 64³ the pulsed brake (gain 2, window
+  1.2–2.8) strips ~60% of the energy from the forced stratified turbulence
+  (E_mean 0.47 → 0.18).
+
+**Exact budgets in every forced run** (exact closure = a measurable accuracy
+read-out, not a slogan): dE/dt = B − ε_ν + ε_f; d⟨b²⟩/dt = −2N²B − 2χ;
+d(E+⟨b²⟩/2N²)/dt = −ε_ν+ε_f−χ/N², with B = ⟨w·b⟩. At 32³ the residuals are
+1e-3–2e-2 (`run_lab.py verify-physics`). At 64³, amp = 0.5–1.0, T = 3 the
+E(k) slope over k ∈ [4, 16] reaches α ≈ 2.4–2.9 (developing inverse cascade;
+clean 5/3 needs larger Re and time).
 
 ## 🧪 Verification
 
-The reference `dns_solver.js` was executed under Node on this very machine
-(`data/js_reference/`); the archive ledger comes from `forecast_dataset.json`.
-`python3 run_lab.py verify` (or `julia --project=jl jl/run_lab.jl verify`):
+Everything below runs from the package root with **no network, no
+credentials, no GPUs** — the references are frozen JSON files under `data/`.
 
-- **9 dipole runs** (Ro 0.25/0.60/1.50 × ctrl/const_bkm/pulsed_bkm, Re 800/1000/1400): Ω_peak, ‖ω‖∞_peak, I_BKM — **rel = 0.0** against the archive **and** Node;
-- **Taylor–Green Re=500, ctrl**: digit-for-digit;
-- **Taylor–Green with kicks** (bkm ×0.5/×1.0, enstrophy ×0.5): agreement within chaotic sensitivity — a 1e-14 perturbation moves Ω_peak by ~0.2% and the kick count by ±2 (the archive's own JS-vs-archive comparison in `tg_lab_verification.json` documents deviations up to 6.3e-2 and a ±1 kick tolerance). Kick counts: 22/22, 23±2/23, 28/28;
-- total: **0 failures over 13 cases** in both ports (verified separately; Julia — 27/27 checks at rel = 0.0).
+| Battery | Cases | Reference |
+|---|---|---|
+| dipole ledger | 9 runs: Ro 0.25/0.60/1.50 × ctrl/const_bkm/pulsed_bkm, Re 800/1000/1400 | archive ledgers **and** the Node re-run of `dns_solver.js` (`data/js_reference/results/`) |
+| Taylor–Green ledger | 4 runs: Re=500 × ctrl / bkm ×0.5 / bkm ×1.0 / enstrophy ×0.5 | archive + Node (see the chaos note below) |
+| forced-physics atlas | 3 cases: ctrl / const_bkm / pulsed_bkm at 32³, rk2_if, T=2, N²=0.25, κ=0.08, amp=0.3 | `forecast_dataset.json → physics_regimes` |
+| regime atlas | 32 regimes: 3 brake modes × 10 Rossby numbers (Ro 0.15 … 1.50) + 2 β-plane cases on the same 32³ protocol | `data/physics_regimes_atlas.json` |
+
+`python3 run_lab.py verify` — **48 pinned cases, 0 failures**: Ω_peak,
+‖ω‖∞_peak, I_BKM, kick counts, E_mean, ε_gyre, ε_for, var_b — deterministic
+runs match **rel = 0.0** against the archive **and** Node;
+`julia --project=jl jl/run_lab.jl verify` — 44 cases / 272 individual checks,
+0 failures, every metric rel = 0.0.
+
+Tolerances are honest, not decorative:
+
+* deterministic runs (all dipoles + TG ctrl): rel ≤ 2e-5 against the archive,
+  ≤ 5e-5–1e-4 against Node — in practice exact;
+* kicked runs are chaotic: a 1e-14 float perturbation moves Ω_peak by ~0.2%
+  and the kick count by ±2, and the archive's own JS-vs-archive comparison
+  (`data/tg_lab_verification.json`) documents deviations up to 6.3e-2 with a
+  ±1 kick tolerance. These runs therefore carry a ±2-kick / ~2% tolerance;
+* `verify --fft rfft` is the fast path (deterministic cases still match the
+  ledger after the archived rounding); `verify --N 64` re-runs the same
+  physics at higher resolution as a convergence cross-check (tolerances
+  widen, since the archive was computed at 32³);
+* the regime atlas is a **cross-engine** reference: both engines read the
+  same frozen file, so a Python-vs-Julia drift fails one of the batteries.
+
+Regenerate the atlas reference after an intentional physics change:
+`python3 run_lab.py verify --freeze-atlas data/physics_regimes_atlas.json`.
 
 ## 🚀 Quick start
 
@@ -67,141 +138,88 @@ python3 run_lab.py run --family dipole --N 128 --Ro 0.6 --Re 1000 \
 python3 run_lab.py run --family taylor_green --N 64 --Re 1600 \
     --mode bkm --gain 0.5 --out out/tg64 --html
 
+# forced stratified run with the β-plane
+python3 run_lab.py run --family forced_boussinesq --N 64 --Ro 0.6 --Re 1000 \
+    --T 3 --scheme rk4 --fft rfft --nbsq 0.25 --kappa 0.08 --force-amp 0.5 \
+    --beta 0.15 --out out/forced_beta64 --html
+
 # 3×3 archived protocol sweep in parallel + archive refresh
 python3 run_lab.py sweep --family dipole --N 64 --out out/sweep --update-dataset
 
 # forecast without a run: surrogate + power laws
 python3 run_lab.py forecast --family dipole --Ro 0.9 --mode const_bkm
 
-# pinned-ledger verification (strict, full-FFT)
+# pinned verification (48 cases, strict full-FFT)
 python3 run_lab.py verify
 python3 run_lab.py verify --fft rfft   # fast path, chaotic tolerances
+
 # convergence study: N→2N plus the rk2_if/rk3/rk4 dt-ladder with budget residual
 python3 run_lab.py convergence --N 32 --N-hi 64 --T 2 --dt 0.05
+
+# budget-closure verification of the forced family + cross-engine reference
+python3 run_lab.py verify-physics --out data/physics_reference_py.json
 ```
 
-Julia:
+Julia (`cd jl`):
 
 ```bash
-cd jl
 julia --project=. -e 'using Pkg; Pkg.instantiate()'
 julia --project=. run_lab.jl run --family dipole --N 128 --Ro 0.6 --Re 1000 \
       --mode pulsed_bkm --out out/dip128 --csv --summary --vti
-julia --project=. run_lab.jl verify
+julia --project=. run_lab.jl run --family forced_boussinesq --N 64 --Ro 0.6 \
+      --Re 1000 --T 3 --scheme rk4 --nbsq 0.25 --kappa 0.08 --beta 0.15 \
+      --out out/forced_beta64
+julia --project=. run_lab.jl verify            # 44 cases / 272 checks
+julia --project=. run_lab.jl verify-physics    # cross-engine check vs Python
 julia --project=. run_lab.jl convergence --N 32 --T 1 --dt 0.05 --study dt
 ```
 
-## ⚡ Speed & accuracy (v1.1)
+## CLI reference
 
-- **`--fft rfft` (the `run` default)** — real-to-complex transforms: ~×2
-  speed, half the spectral memory; deterministic runs still match the archive
-  digit-for-digit (the kz=0 and Nyquist planes of E(k) are weighted exactly).
-  `--fft full` keeps the archived strict path.
-- **`--scheme rk2_if|rk3|rk4`** — time-integration order. The archived
-  `rk2_if` stays the default (bit-exact ledgers); `rk3`/`rk4` cut the energy
-  budget residual dE/dt = −⟨u·F⟩ − 2νΩ by 4–10× (1.5e-3 → 3.7e-4 at dt=0.025;
-  see `run_lab.py convergence`).
-- **Recipe for N ≥ 64³**: the archived rk2_if @ dt=0.025 violates the CFL
-  bound (dt·‖u‖∞·k_max ≫ 1) and blows up at 64³ and above — use
-  `--scheme rk4` (verified: 64³, T=4, budget 4.4e-4) or `--dt 0.0125`.
-- **`--dealias hou_li`** — the exponential Hou–Li filter
-  σ(k)=exp(−36(|k|/k_N)³⁶) instead of the cube mask: isotropic cutoff
-  (default stays the archived `cube`).
-- **`--fast-rhs`** — a numba-parallel brake kernel (CPU, same math).
-- **Memory**: the CLI prints the working-set estimate before every run;
-  128³ float64 rfft ≈ 12 GiB, 256³ → use `--dtype float32` or the GPU backend.
+| Command | Purpose |
+|---|---|
+| `run` | one DNS run of the chosen family; writes metrics, figures, `lab3d.html`, `.vti`, checkpoints |
+| `verify` | the 48-case pinned battery (dipole + TG ledgers, atlas physics, regime atlas) |
+| `verify --freeze-atlas PATH` | re-run the 32-regime atlas and freeze its targets as a new reference JSON |
+| `verify-physics` | budget-closure battery of the forced family; `--out` writes the Python reference for the Julia cross-check |
+| `convergence` | N → 2N resolution drift plus the rk2_if/rk3/rk4 dt-ladder, budget residual as the read-out |
+| `sweep` | the archived 3×3 protocol grid across parallel processes |
+| `forecast` | surrogate + power laws + Q–R guard from the archive, no run needed |
 
-## 🌊 Realistic physics (v1.2): the forced_boussinesq family
+Key `run` flags — numerics: `--N --T --dt --scheme rk2_if\|rk3\|rk4 --fft
+rfft\|full --dealias cube\|hou_li --dtype float64\|float32 --fast-rhs`;
+physics: `--family --Ro --Re --mode --gain --beta --nbsq --kappa --mu0 --ke
+--force-amp --force-seed --t-on --t-off --ic tg\|random`; output and
+bookkeeping: `--out --html --slices --figures --video --save-field
+--checkpoint-every --resume --progress --update-dataset --dataset`.
 
-A new family — rotating, forced, stratified turbulence (the standard
-geophysical DNS, no phase-gyre brake):
+## ⚡ Performance & scaling
 
-    ∂u/∂t + (u·∇)u + f ẑ×u = −∇p + b ẑ + F + ν∇²u − μ(k) u
-    ∂b/∂t + u·∇b + N² w = κ∇²b
+Same-machine measurements (2 cores, 4 GiB) — full tables and the accuracy
+ladder in [BENCHMARKS.md](BENCHMARKS.md):
 
-* **F** — white-in-time divergence-free shell forcing in the integer band
-  4 ≤ k² ≤ 18; the randomness is splitmix64 over pure integer arithmetic
-  (no transcendentals), so **Python and Julia draw the very same numbers
-  bit-for-bit**: `verify-physics` shows the cross-engine E_mean match with
-  rel = 0.0.
-* **μ(k)** — Ekman bottom drag (|k| ≤ ke), inside the exact integrating
-  factor.
-* **Boussinesq**: +b ẑ in the momentum, −N² w in the scalar; N² = 0 is the
-  strictly passive tracer. Linear terms (νk²+μ, κk²) are integrated exactly;
-  rk3/rk4 run in integrating-factor form.
-* **Budgets in every run** (exact closure = accuracy read-out):
-  dE/dt = B − ε_ν + ε_f;  d⟨b²⟩/dt = −2N²B − 2χ;  d(E+⟨b²⟩/2N²)/dt = −ε_ν+ε_f−χ/N²,
-  with B = ⟨w·b⟩. At 32³ the residuals are 1e-3–2e-2 (`run_lab.py verify-physics`).
-* 64³, amp = 0.5–1.0, T = 3: the E(k) slope over k ∈ [4, 16] reaches
-  α ≈ 2.4–2.9 (developing inverse cascade; clean 5/3 needs larger Re and time).
+| engine | dipole 32³ T=4 | TG re500 T=10 |
+|---|---:|---:|
+| `dns_solver.js` (Node) | 12.7 s | 67–90 s |
+| pygyre (`--fft rfft`) | **1.9 s** (×6.7 vs Node, digit-identical ledgers) | 10.5 s |
+| GyreLab (Julia, FFTW) | ≈9 s rk2_if / 6 s rk4 | — |
 
-```bash
-python3 run_lab.py run --family forced_boussinesq --N 64 --Ro 0.6 --Re 1000 \
-    --T 3 --scheme rk4 --fft rfft --nbsq 0.25 --kappa 0.08 --force-amp 0.5 \
-    --out out/forced64 --html
-python3 run_lab.py verify-physics --out data/physics_reference_py.json
-julia --project=. run_lab.jl verify-physics   # cross-engine check vs Python
-```
+* scaling on this machine: 64³ 16 s, 128³ ≈111 s (rfft, dipole ctrl, T=4);
+  on an 8–16-core desktop `scipy.fft workers=-1` scales the transforms
+  near-linearly;
+* memory: the CLI prints the working-set estimate before every run —
+  128³ float64 rfft ≈ 12 GiB, 256³ → use `--dtype float32` or the GPU
+  backend (`backend='cupy'`, the code is `xp`-agnostic);
+* accuracy: `rk3`/`rk4` cut the budget residual by 4–10× versus the
+  archived `rk2_if` (1.5e-3 → 3.7e-4 at dt=0.025); **stability recipe** —
+  at N ≥ 64³ use `--scheme rk4` or `--dt 0.0125` (the archived rk2_if at
+  dt=0.025 violates the CFL bound and blows up);
+* `--fast-rhs` adds a numba-parallel brake kernel (CPU, same math).
 
-### Phase-gyre brake on the forced family + the lab atlas
+## 📈 Forecast layer
 
-The family is wired to the signature device: `--mode const_bkm|pulsed_bkm`
-(the same |ω| gate against C_BKM, α_brake/α_defl, the [t_on, t_off] pulse
-window with 0.15 ramps — formulas bit-identical to the dipole). The budgets
-close including the brake work: dE/dt = B − ε_ν + ε_f − ε_gyre. At 64³ the
-pulsed brake (gain 2, window 1.2–2.8) strips ~60% of the energy from the
-forced stratified turbulence (E_mean 0.47 → 0.18).
-
-A new `physics_regimes` section in the **lab atlas**
-(`data/forecast_dataset.json`): three 32³ cases (ctrl / const_bkm /
-pulsed_bkm, rk2_if, T=2) with frozen targets. Both engines pass them via
-`run_lab.py verify` / `run_lab.jl verify` at rel = 0.0 — Julia reproduces
-the frozen targets digit-for-digit, including the brake work ε_gyre.
-
-## 🗺️ The ×10 atlas ladder + the β-plane (v1.3)
-
-Two upgrades of the geophysical DNS family — **the pinned-protocol atlas
-grows ×10 and the f-plane becomes a β-plane**:
-
-* **The ×10 ladder** — `data/physics_regimes_x10.json`: 30 new pinned
-  regimes (3 brake modes × 10 Rossby numbers Ro = 0.15 … 1.50 on the
-  archived 32³ protocol: rk2_if, T=2, N²=0.25, κ=0.08, amp=0.3) plus 2
-  β-plane cases — 32 frozen targets in total, **0 failures in both engines,
-  every metric rel = 0.0**. The ladder reads as a real regime map: ctrl
-  E_mean climbs 0.271 → 0.460 as rotation weakens, const_bkm strips 8–12%
-  of the energy at every Ro (ε_gyre 0.014 → 0.114), pulsed tracks const
-  from above. Regenerate the reference with
-  `python3 run_lab.py verify --freeze-x10 data/physics_regimes_x10.json`;
-  both `verify` batteries consume the same file.
-* **β-plane Coriolis** — `--beta` (forced_boussinesq): f(y) = f₀ + β·y with
-  y = j·(2π/N), enabling Rossby-wave dynamics on the same periodic box. The
-  construction is one correctly-rounded product of exact values (2π/N is a
-  power-of-two division), so the f profile — and therefore the trajectory —
-  is bit-identical across engines: the pinned β cases reproduce
-  E_mean = 0.42726 (β=0.05 ctrl) and 0.34373 (β=0.15 const_bkm) in Python
-  and Julia, **rel = 0.0**. The Coriolis force does no work
-  (⟨u·(f(y) ẑ×u)⟩ = 0 pointwise), so every budget closes unchanged with β
-  active — `forced+stratified+beta` closes at 1.6e-2, the same residual as
-  the f-plane stratified case. The brake alphas keep reading f₀ (the
-  planetary constant), not the local f.
-* **64³ β scale-step** — the ladder's physics at ×8 volume (rk4, amp=0.5,
-  T=3, β=0.15, N²=0.25): budgets close at 7.0e-3 (KE) / 1.2e-2 (total),
-  inertial-band slope α ≈ 3.07 over k ∈ [4, 16], wall 45 s on this sandbox.
-
-```bash
-# freeze / verify the ×10 ladder (both engines)
-python3 run_lab.py verify --freeze-x10 data/physics_regimes_x10.json
-python3 run_lab.py verify            # 48 pinned cases: 13 ledger + 3 atlas + 32 ladder
-julia --project=. run_lab.jl verify  # cross-engine: all 48 at rel = 0.0
-# β-plane run
-python3 run_lab.py run --family forced_boussinesq --N 64 --Ro 0.6 --Re 1000 \
-  --T 3 --scheme rk4 --nbsq 0.25 --kappa 0.08 --force-amp 0.5 --beta 0.15 \
-  --out out/forced_beta64
-```
-
-## 📈 Forecast layer (as in the lab, but it learns)
-
-`pygyre/forecast.py` — a port of `forecast.js` with three honest predictions:
+`pygyre/forecast.py` (and its Julia port in `GyreLab.jl`) turns the archive
+into three honest predictions:
 
 1. **Surrogate** — interpolation between the two bracketing archived runs of
    the same protocol family (Ro axis for the dipole, Re for Taylor–Green,
@@ -217,41 +235,61 @@ reproduce byte-for-byte (trajectory cadence, `R_eps_mean`) are kept from the
 archived entry with explicit markers — the forecast never silently mixes
 conventions.
 
+## Data
+
+Everything under `data/` is frozen reference material — the ground truth the
+verification batteries diff against (details in [data/README.md](data/README.md)):
+
+| Path | Content |
+|---|---|
+| `forecast_dataset.json` | the lab atlas: pinned dipole/TG ledgers, the 3 forced-physics cases, bounds/scaling/backtests for the forecaster; `--update-dataset` appends |
+| `physics_regimes_atlas.json` | the frozen 32-regime atlas (3 brake modes × 10 Ro + 2 β-plane cases) — the cross-engine verify target |
+| `physics_reference_py.json` | the forced/stratified regime ladder produced by `verify-physics` (read by the Julia cross-check) |
+| `tg_lab_verification.json` | the archived JS-vs-archive TG comparison — the source of the chaotic-tolerance numbers |
+| `js_reference/` | the archived `dns_solver.js`, its Node driver and 14 result ledgers |
+
 ## 📦 Layout
 
 ```
-├── run_lab.py            CLI: run / verify / sweep / forecast
-├── pygyre/
-│   ├── spectral.py       N³ grid, backends (numpy/scipy/cupy), operators
+├── run_lab.py            CLI entry: run / verify / verify-physics / convergence / sweep / forecast
+├── requirements.txt      NumPy / SciPy / matplotlib / plotly + optional GPU extras (cupy, pyfftw)
+├── BENCHMARKS.md         one-machine measurements: Node vs Python vs Julia, accuracy ladder
+├── pygyre/               the Python engine — module map in pygyre/README.md
+│   ├── spectral.py       N³ grid, backends (numpy/scipy/cupy), shared operators
 │   ├── initfields.py     init_dipole (asymmetry 1.22), init_taylor_green
-│   ├── rhs.py            RHS, BKM brake, B_θ kick, RK4
-│   ├── runs.py           DipoleRun / TaylorGreenRun, checkpoints
+│   ├── physics.py        forcing, stratification, beta-plane, deterministic random ICs
+│   ├── rhs.py            right-hand sides, BKM brake, B_θ kick
+│   ├── runs.py           DipoleRun / TaylorGreenRun / ForcedBoussinesqRun, checkpoints
 │   ├── diagnostics.py    Q–R, E(k) spectrum, ω̂–e₂ alignment
-│   ├── forecast.py       surrogate / laws / Q–R guard / self-update
-│   ├── render3d.py       self-contained lab3d.html (Plotly) + slice PNGs
-│   ├── vti.py            ParaView .vti (|ω|, ω_z)
-│   ├── figures.py        metric panels / spectrum / Q–R scatter
-│   ├── video.py          frames + MP4 (ffmpeg when present)
+│   ├── verify.py         the 48-case battery + the regime-atlas freezer
+│   ├── verify_physics.py budget-closure battery of the forced family
+│   ├── convergence.py    resolution / dt studies
+│   ├── forecast.py       surrogate / power laws / Q–R guard / self-update
 │   ├── sweep.py          parallel sweeps + archive refresh
-│   └── verify.py         ledger verification (13 cases)
-├── data/                 forecast_dataset.json, Node references
-├── jl/                   GyreLab Julia package (FFTW), run_lab.jl CLI
-├── examples/             demo outputs: lab3d.html, PNGs, VTI, summary.json
-└── BENCHMARKS.md         same-machine measurements: Node vs Python vs Julia
+│   ├── figures.py        metric panels / spectrum / Q–R scatter
+│   ├── render3d.py       self-contained lab3d.html (Plotly) + slice PNGs
+│   ├── render_font.py    CJK/Cyrillic-safe matplotlib defaults
+│   ├── vti.py            ParaView .vti writer (|ω|, ω_z)
+│   ├── video.py          frame sequence + MP4 (ffmpeg when present)
+│   └── cli.py            the command-line interface
+├── data/                 frozen references + the forecast archive (see data/README.md)
+├── jl/                   the Julia engine GyreLab.jl — Project/Manifest, run_lab.jl CLI, src/
+├── examples/             five pinned output bundles (see examples/README.md)
+└── BENCHMARKS.md
 ```
 
-## Honest notes
+## Known limitations
 
-- **Kicks = chaos.** Digit-for-digit agreement is guaranteed only for the
-  deterministic runs (all dipoles + TG ctrl). Kicked B_θ runs are sensitive to
-  the last float bits — tolerance ±2 kicks and ~2% on the metrics (justified
-  by the 1e-14 perturbation experiment, see `pygyre/verify.py`).
-- **`align_e2`.** The JS port passes *physical* fields into the alignment
-  routine while computing gradients with the `computeQR` spectral trick (a
-  porting quirk). Here the alignment is computed correctly from the spectrum;
-  it is not part of the strict ledger.
-- **The archive's `R_eps_mean`** follows the original `build_forecast_dataset.py`
+* **Kicks = chaos.** Digit-for-digit agreement is guaranteed only for the
+  deterministic runs (all dipoles + TG ctrl). Kicked `B_θ` runs are sensitive
+  to the last float bits — tolerance ±2 kicks and ~2% on the metrics, the
+  same spread the JS engine itself shows against the archive.
+* **`align_e2`.** The JS port passes *physical* fields into the alignment
+  routine while computing gradients with the `computeQR` spectral trick. Here
+  the alignment is computed correctly from the spectrum; it is not part of
+  the strict ledger.
+* **`R_eps_mean`** follows the archive's `build_forecast_dataset.py`
   convention; self-update keeps the archived value when replacing a regime
   (`kept_archived_r_eps`).
-- The `b_gyre` protocol (phase deflection as drag) is ported but absent from
+* The `b_gyre` protocol (phase deflection as drag) is ported but absent from
   the archived ledgers — it is compared only against itself.
