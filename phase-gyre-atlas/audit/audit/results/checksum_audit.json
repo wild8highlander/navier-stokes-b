@@ -1,0 +1,336 @@
+{
+ "A1_tree_checksums": {
+  "catalog_entries": 513,
+  "files_on_disk": 513,
+  "hash_mismatches": [],
+  "listed_but_missing_on_disk": [],
+  "on_disk_but_not_listed": [],
+  "pyc_entries_in_catalog": [
+   "Phases/EN/P33EN/code/__pycache__/animator_plate06_proj_delta.cpython-312.pyc",
+   "Phases/EN/P34EN/code/__pycache__/visualpack_plate07_creative_atlas.cpython-312.pyc",
+   "Phases/RU/P33/code/__pycache__/make_fig33.cpython-312.pyc",
+   "Phases/RU/P34/code/__pycache__/animator_plate07_creative_atlas.cpython-312.pyc"
+  ],
+  "pass": true
+ },
+ "A2_manifest_table": {
+  "rows": [
+   {
+    "path": "Phases/EN/P28EN/results/response-spectrum.protocol.json",
+    "manifest": "4efc853e200a458ca9e652bc33662b1ac45062db171a849c2647efa154d9e14b",
+    "actual": "4efc853e200a458ca9e652bc33662b1ac45062db171a849c2647efa154d9e14b",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P29EN/results/frenet-torsion.protocol.json",
+    "manifest": "1b62ccd7e1437b2a9635bd604f49981f331910bbdef11d0aeb41e6b233cbb8fd",
+    "actual": "1b62ccd7e1437b2a9635bd604f49981f331910bbdef11d0aeb41e6b233cbb8fd",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P30EN/results/real-cascade.protocol.json",
+    "manifest": "4f2367c460d75da236ff0ba3b4d6ee177c2fec6e4b84cb69fdcf1a87a776e085",
+    "actual": "4f2367c460d75da236ff0ba3b4d6ee177c2fec6e4b84cb69fdcf1a87a776e085",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P31EN/results/transport-audit.protocol.json",
+    "manifest": "cecbdc8cf0696d04e732cde4b41be2b5ccc821e2c0fe3b75554914dd5540741a",
+    "actual": "cecbdc8cf0696d04e732cde4b41be2b5ccc821e2c0fe3b75554914dd5540741a",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P32EN/results/dynamical-brake.protocol.json",
+    "manifest": "576c01cedc7f479a7b38ff5adf96d4b7ac6b4af312306cfda4ace5a64f7c3a0c",
+    "actual": "576c01cedc7f479a7b38ff5adf96d4b7ac6b4af312306cfda4ace5a64f7c3a0c",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P33EN/results/proj-lamb-delta.protocol.json",
+    "manifest": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "actual": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "pass": true
+   },
+   {
+    "path": "Phases/EN/P34EN/results/creative-atlas-p34en.protocol.json",
+    "manifest": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "actual": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "rows_found": 7
+ },
+ "A3_en_ru_pairs": {
+  "pairs": [
+   {
+    "en": "Phases/EN/P28EN/results/response-spectrum.protocol.json",
+    "ru": "Phases/RU/P28/results/p28x_response_spectrum.json",
+    "sha_en": "4efc853e200a458ca9e652bc33662b1ac45062db171a849c2647efa154d9e14b",
+    "sha_ru": "4efc853e200a458ca9e652bc33662b1ac45062db171a849c2647efa154d9e14b",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P29EN/results/frenet-torsion.protocol.json",
+    "ru": "Phases/RU/P29/results/p29y_torsion_track.json",
+    "sha_en": "1b62ccd7e1437b2a9635bd604f49981f331910bbdef11d0aeb41e6b233cbb8fd",
+    "sha_ru": "1b62ccd7e1437b2a9635bd604f49981f331910bbdef11d0aeb41e6b233cbb8fd",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P30EN/results/real-cascade.protocol.json",
+    "ru": "Phases/RU/P30/results/p30z_dns_response_spectrum.json",
+    "sha_en": "4f2367c460d75da236ff0ba3b4d6ee177c2fec6e4b84cb69fdcf1a87a776e085",
+    "sha_ru": "4f2367c460d75da236ff0ba3b4d6ee177c2fec6e4b84cb69fdcf1a87a776e085",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P31EN/results/transport-audit.protocol.json",
+    "ru": "Phases/RU/P31/results/p31a_transport_audit.json",
+    "sha_en": "cecbdc8cf0696d04e732cde4b41be2b5ccc821e2c0fe3b75554914dd5540741a",
+    "sha_ru": "cecbdc8cf0696d04e732cde4b41be2b5ccc821e2c0fe3b75554914dd5540741a",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P32EN/results/dynamical-brake.protocol.json",
+    "ru": "Phases/RU/P32/results/p32b_dynamic_brake.json",
+    "sha_en": "576c01cedc7f479a7b38ff5adf96d4b7ac6b4af312306cfda4ace5a64f7c3a0c",
+    "sha_ru": "576c01cedc7f479a7b38ff5adf96d4b7ac6b4af312306cfda4ace5a64f7c3a0c",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P33EN/results/proj-lamb-delta.protocol.json",
+    "ru": "Phases/RU/P33/results/p33c_proj_lamb_delta.json",
+    "sha_en": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "sha_ru": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "pass": true
+   },
+   {
+    "en": "Phases/EN/P34EN/results/creative-atlas-p34en.protocol.json",
+    "ru": "Phases/RU/P34/results/p34d_creative_atlas.json",
+    "sha_en": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "sha_ru": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "A4_archive_anchors": {
+  "copies": [
+   {
+    "anchor": "GYRE_Research/data/archive_anchor/proj-lamb-delta.protocol.json",
+    "plate": "Phases/EN/P33EN/results/proj-lamb-delta.protocol.json",
+    "sha_anchor": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "sha_plate": "b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5",
+    "pass": true
+   },
+   {
+    "anchor": "GYRE_Research/data/archive_anchor/creative-atlas-p34en.protocol.json",
+    "plate": "Phases/EN/P34EN/results/creative-atlas-p34en.protocol.json",
+    "sha_anchor": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "sha_plate": "b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837",
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "A5_integrity_chains": {
+  "plates": [
+   {
+    "plate": "EN",
+    "checks": [
+     {
+      "key": "sha256_of_code",
+      "pinned": "270095ecb42c4c320bd078e364afa766a5b73a03851be83c19f7c6902993c88d",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P28/code/28_response_spectrum.py"
+      ],
+      "pass": true
+     }
+    ]
+   },
+   {
+    "plate": "EN",
+    "checks": [
+     {
+      "key": "sha256_of_code",
+      "pinned": "331288a9cfeb54fe737036f3bc4ddaf25a476c27a3151da4d092b9baf65ac0c8",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P29/code/29_torsion_track.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_dependency",
+      "pinned": "55e9cff1b4457ed1f6f3c2b732ec24a4590387485f8590499ed3219d226d50be",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/26_lemniscate_track.py"
+      ],
+      "pass": true
+     }
+    ]
+   },
+   {
+    "plate": "EN",
+    "checks": [
+     {
+      "key": "sha256_of_code",
+      "pinned": "b27fd6bbf6f7bd21f2685113fd2215877530c4593a2b4cb9df19372b215e09cc",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P30/code/30_dns_response_spectrum.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p2",
+      "pinned": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/02_b_response_experiment.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p4",
+      "pinned": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/p4_dns_les.py"
+      ],
+      "pass": true
+     }
+    ]
+   },
+   {
+    "plate": "EN",
+    "checks": [
+     {
+      "key": "sha256_of_code",
+      "pinned": "1bca7fad50c106bf6e2cf043dd3d848749ba41e1544c17b818c2fce41b19f51f",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P31/code/31_transport_audit.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p2",
+      "pinned": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/02_b_response_experiment.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p4",
+      "pinned": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/p4_dns_les.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p30",
+      "pinned": "b27fd6bbf6f7bd21f2685113fd2215877530c4593a2b4cb9df19372b215e09cc",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P30/code/30_dns_response_spectrum.py"
+      ],
+      "pass": true
+     }
+    ]
+   },
+   {
+    "plate": "EN",
+    "checks": [
+     {
+      "key": "sha256_of_code",
+      "pinned": "47e2c0a7d3cbb7744cce6bf62b11bbd653c943740964200d521c576f279859cc",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P32/code/32_dynamic_brake.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p2",
+      "pinned": "049dee4dad75e9d85db99321bc91b30803025224f5486329d5bad9431a371f08",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/02_b_response_experiment.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p4",
+      "pinned": "b9fb49d52e91ab935bd0d7335a5129a8e07cb58e99bbd044405ba8491c8eb5f8",
+      "found_at": [
+       "research_col_smar/research_b_bridge/code/p4_dns_les.py"
+      ],
+      "pass": true
+     },
+     {
+      "key": "sha256_of_p30",
+      "pinned": "b27fd6bbf6f7bd21f2685113fd2215877530c4593a2b4cb9df19372b215e09cc",
+      "found_at": [
+       "phase-gyre-atlas/Phases/RU/P30/code/30_dns_response_spectrum.py"
+      ],
+      "pass": true
+     }
+    ]
+   },
+   {
+    "plate": "EN",
+    "checks": []
+   },
+   {
+    "plate": "EN",
+    "checks": []
+   }
+  ],
+  "pass": true
+ },
+ "A6_constants": {
+  "precision": "mpmath 60 dps",
+  "b_exact_float": "0.06238119412102823",
+  "theta_b_exact_float": "0.06242172363615543",
+  "b_pinned": "0.06238119412102824",
+  "theta_b_pinned": "0.062421723636155446",
+  "b_abs_err": 6.938893903907228e-18,
+  "theta_b_abs_err": 1.3877787807814457e-17,
+  "per_protocol": [
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   },
+   {
+    "plate": "EN",
+    "has_b": true,
+    "has_theta_b": true
+   }
+  ],
+  "b_err_in_ulp": 1.0,
+  "theta_b_err_in_ulp": 2.0,
+  "pass": true
+ }
+}

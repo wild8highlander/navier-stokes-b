@@ -24,10 +24,10 @@ Key numbers / Ключевые числа: `I_BKM` suppressed −53…−59% by 
 | File | Size | RU | EN |
 |---|---:|---|---|
 | `README.md` | 5 KB | `README_RU.md` ✔ | ✔ |
-| `src/simulate_dns.py` · `make_figures.py` · `render_video.py` · `build_lab_3d.py` | — | code / код | — |
+| `src/simulate_dns.py` · `dns_solver.js` · `lab3d_engine.js` · `forecast.js` · `lab3d_template.html` · `make_figures.py` · `render_video.py` · `build_lab_3d.py` · `verify_lab_3d.py` | — | code / код | — |
 | `data/dns_metrics.csv` · `dns_summary.json` · `snapshots_ro06.npz` | 1.8 KB · 1.3 MB · 37.0 MB | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.16–0.25 MB | 4 figures / 4 графика | — |
-| `lab_3d/index.html` | 55 KB | ✔ | `lab_3d/index_EN.html` ✔ |
+| `lab_3d/index.html` | 251 KB | ✔ (WebGL2 volume lab + the archive forecast layer) | `lab_3d/index_EN.html` ✔ |
 | `reports/cyclone_report.html` | 16 KB | ✔ | `reports/cyclone_report_EN.html` ✔ |
 | `cyclone_anticyclone_dns_3d.mp4` | 1.0 MB | video 1280×720, 20 fps | — |
 
@@ -39,10 +39,10 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 | File | Size | RU | EN |
 |---|---:|---|---|
 | `README.md` | 9 KB | `README_RU.md` ✔ | ✔ |
-| `src/run_bkm_empirical_study.py` · `run_bkm_sweep.py` · `run_v2_pulsed_qr_spectrum.py` · `generate_figures.py` · `render_v2_video_and_fig.py` · `protocolith_plate07_creative_atlas.py` | — | code / код | — |
-| `data/bkm_taylor_green_timeseries.csv` · `bkm_multiparam_sweep.*` · `bkm_unified_results.json` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `bkm_re_scaling_unified.csv` | — | data / данные | — |
+| `src/run_bkm_empirical_study.py` · `run_bkm_sweep.py` · `run_v2_pulsed_qr_spectrum.py` · `generate_figures.py` · `render_v2_video_and_fig.py` · `protocolith_plate07_creative_atlas.py` · `build_forecast_dataset.py` · `backtest_forecast.py` · `backtest_forecast.js` · `verify_tg_lab.js` | — | code / код | — |
+| `data/bkm_taylor_green_timeseries.csv` · `bkm_multiparam_sweep.*` · `bkm_unified_results.json` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `bkm_re_scaling_unified.csv` · `forecast_dataset.json` · `forecast_backtest.json` | — | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.12–0.29 MB | 4 figures / 4 графика | — |
-| `lab_3d/index.html` | 53 KB | ✔ | `lab_3d/index_EN.html` ✔ |
+| `lab_3d/index.html` | 205 KB | ✔ (rebuilt on the shared WebGL2 engine, live Taylor–Green DNS + the forecast layer) | `lab_3d/index_EN.html` ✔ |
 | `reports/bkm-phase-gyre-report.html` | 27 KB | ✔ | `reports/bkm-phase-gyre-report_EN.html` ✔ |
 | `video/vortex_gyre_dns_3d.mp4` | 1.6 MB | video | — |
 
@@ -64,10 +64,11 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 | `phase-gyre-atlas-P33EN-P34EN.zip` | → expanded → `03_PHASES_P33EN_P34EN/` | 5.5 MB | — | — |
 | `cyclone_anticyclone_dns_3d.mp4` | `cyclone_anticyclone_dns_3d.mp4` | 1.0 MB | DNS video / DNS-видео | — |
 | `vortex_gyre_dns_3d.mp4` | `vortex_gyre_dns_3d.mp4` | 1.6 MB | DNS video / DNS-видео | — |
-| `3D Лаборатория_ Циклон — Антициклон & Фазовый гироскоп (BKM).html` | `lab3d_cyclone_anticyclone_BKM_RU.html` | 55 KB | ✔ | `lab3d_cyclone_anticyclone_BKM_EN.html` ✔ |
+| `3D Лаборатория_ Циклон — Антициклон & Фазовый гироскоп (BKM).html` | `lab3d_cyclone_anticyclone_BKM_RU.html` | 251 KB | ✔ | `lab3d_cyclone_anticyclone_BKM_EN.html` ✔ |
+| — | `lab3d_taylor_green_BKM_RU.html` | 205 KB | ✔ (the Taylor–Green laboratory, same engine) | `lab3d_taylor_green_BKM_EN.html` ✔ |
 | `Циклон и антициклон_ 3D DNS с фазовым гироскопом БКМ.html` | `report_cyclone_dns_BKM_RU.html` | 16 KB | ✔ | `report_cyclone_dns_BKM_EN.html` ✔ |
 
-Note / Примечание: the two standalone RU HTML files are content-identical to `01_CYCLONE_3D_LAB/lab_3d/index.html` and `01_CYCLONE_3D_LAB/reports/cyclone_report.html` (differ only by a trailing newline); both copies are kept verbatim. The EN twins are translations of the same content. / Два автономных русских HTML совпадают по содержанию с файлами внутри секции 01 (различие — только завершающий перевод строки); обе копии сохранены как есть.
+Note / Примечание: the standalone laboratory files are byte-identical to their sources — `04_STANDALONE_MEDIA/lab3d_cyclone_anticyclone_BKM_RU.html` = `01_CYCLONE_3D_LAB/lab_3d/index.html` and `lab3d_cyclone_anticyclone_BKM_EN.html` = `01_CYCLONE_3D_LAB/lab_3d/index_EN.html`; the standalone report stays content-identical to `01_CYCLONE_3D_LAB/reports/cyclone_report.html` (differ only by a trailing newline); all copies are kept verbatim. The 3-D laboratory was rebuilt (2026-12-20) as a WebGL2 volume renderer driven by the live 32³ DNS, and (2026-12-21) it gained the archive-backed forecast layer (surrogate / scaling law / Q–R guard); the Taylor–Green laboratory was rebuilt on the same engine. The EN twins are translations of the same content. / Два автономных русских HTML совпадают по содержанию с файлами внутри секции 01 (различие — только завершающий перевод строки); обе копии сохранены как есть.
 
 ## 05_REAL_GYRE_RESEARCH — real-data BKM package / пакет BKM на реальных данных
 

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --bg:#070d1a; --panel:#0e172a; --border:#1f3050; --text:#e6eefc; --muted:#8fa5c8;
+    --cyclone:#ff6b4a; --anti:#38bdf8; --pulse:#34d399; --amber:#fbbf24;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; height:100%; width:100%; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+  .app { display:grid; grid-template-columns:340px 1fr; height:100vh; width:100vw; }
+  @media (max-width:860px){ .app { grid-template-columns:1fr; grid-template-rows:54vh 1fr; } aside{order:2;border-right:none;border-top:1px solid var(--border);} main{order:1;} }
+  aside { background:var(--panel); border-right:1px solid var(--border); padding:16px; overflow-y:auto;
+    display:flex; flex-direction:column; gap:14px; }
+  .title h1 { font-size:16px; margin:0 0 4px; font-weight:600; color:#f8fafc; }
+  .title p { font-size:12px; margin:0; color:var(--muted); line-height:1.45; }
+  .group { border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:9px; }
+  .group-title { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; }
+  .ctrl-row { display:flex; flex-direction:column; gap:3px; }
+  .ctrl-head { display:flex; justify-content:space-between; font-size:12.5px; }
+  .ctrl-head span.val { font-variant-numeric:tabular-nums; color:#bae6fd; font-weight:600; }
+  input[type=range] { width:100%; accent-color:var(--anti); cursor:pointer; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:6px; }
+  button { background:#16233d; color:var(--text); border:1px solid #29406b; border-radius:6px; padding:5px 9px;
+    font-size:12px; cursor:pointer; transition:background .15s, border-color .15s; }
+  button:hover { background:#1e3154; }
+  button.active { background:#1e3a5f; border-color:var(--anti); color:#fff; }
+  button.wide { flex:1 1 auto; }
+  .toggles { display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px; }
+  .toggles label { display:flex; align-items:center; gap:5px; cursor:pointer; color:#cbd5e1; }
+  .metrics { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .metric-box { background:#091122; border:1px solid var(--border); border-radius:7px; padding:7px 9px; }
+  .metric-box .k { font-size:10.5px; color:var(--muted); }
+  .metric-box .v { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:2px; }
+  .spark-wrap { background:#091122; border:1px solid var(--border); border-radius:7px; padding:8px; }
+  .spark-label { font-size:11px; color:var(--muted); margin-bottom:4px; display:flex; justify-content:space-between; }
+  .note { font-size:11px; color:var(--muted); line-height:1.5; }
+  .note b { color:#bae6fd; font-weight:600; }
+  main { position:relative; background:radial-gradient(circle at 50% 45%, #10203d 0%, #070d1a 72%); overflow:hidden; }
+  canvas#scene { width:100%; height:100%; display:block; cursor:grab; }
+  canvas#scene:active { cursor:grabbing; }
+  .hud { position:absolute; top:12px; left:14px; right:14px; display:flex; justify-content:space-between;
+    align-items:flex-start; pointer-events:none; gap:10px; flex-wrap:wrap; }
+  .badge { background:rgba(9,17,34,.82); border:1px solid var(--border); border-radius:8px; padding:7px 11px;
+    font-size:12px; color:#dbeafe; backdrop-filter:blur(4px); font-variant-numeric:tabular-nums; }
+  .legend { position:absolute; bottom:12px; left:14px; background:rgba(9,17,34,.82); border:1px solid var(--border);
+    border-radius:8px; padding:8px 11px; font-size:11.5px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap; }
+  .legend-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .fallback { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    color:var(--muted); font-size:13px; padding:30px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="title">
+      <h1 data-i18n="title"></h1>
+      <p data-i18n="subtitle"></p>
+    </div>
+    <div class="group">
+      <div class="group-title" data-i18n="gEngine"></div>
+      <div class="btn-row" id="roBtns"></div>
+      <div class="btn-row" id="modeBtns"></div>
+      <div class="btn-row">
+        <button id="btnPlay" class="wide"></button>
+        <button id="btnReset" class="wide"></button>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span data-i18n="speed"></span><span class="val" id="vSpeed"></span></div>
+        <input type="range" id="sSpeed" min="1" max="6" step="1">
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-title" data-i18n="gViz"></div>
+      <div class="btn-row" id="vizBtns"></div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span data-i18n="iso"></span><span class="val" id="vIso"></span></div>
+        <input type="range" id="sIso" min="0.04" max="0.8" step="0.01" value="0.22">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span data-i18n="density"></span><span class="val" id="vDensity"></span></div>
+        <input type="range" id="sDensity" min="0.2" max="8" step="0.1" value="3">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span data-i18n="exposure"></span><span class="val" id="vExposure"></span></div>
+        <input type="range" id="sExposure" min="0.3" max="3" step="0.05" value="1">
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-head"><span data-i18n="quality"></span><span class="val" id="vQuality"></span></div>
+        <input type="range" id="sQuality" min="48" max="256" step="8" value="128">
+      </div>
+      <div class="toggles" id="toggles"></div>
+    </div>
+    <div class="group">
+      <div class="group-title" data-i18n="gMetrics"></div>
+      <div class="metrics" id="metricGrid"></div>
+    </div>
+    <div class="group" id="forecastGroup" style="display:none">
+      <div class="group-title" data-i18n="gForecast"></div>
+      <div class="metrics" id="forecastGrid"></div>
+      <div class="note" id="forecastNote"></div>
+      <div class="note" id="forecastLegend"></div>
+    </div>
+    <div class="group">
+      <div class="group-title" data-i18n="gCharts"></div>
+      <div class="spark-wrap">
+        <div class="spark-label"><span data-i18n="omega"></span><span id="sparkOmegaNow"></span></div>
+        <svg id="sparkOmega" viewBox="0 0 280 68" width="100%" height="68"></svg>
+      </div>
+      <div class="spark-wrap">
+        <div class="spark-label"><span data-i18n="ibkm"></span><span id="sparkIbkmNow"></span></div>
+        <svg id="sparkIbkm" viewBox="0 0 280 68" width="100%" height="68"></svg>
+      </div>
+    </div>
+    <div class="group">
+      <div class="note" id="notePinned"></div>
+    </div>
+  </aside>
+  <main>
+    <canvas id="scene"></canvas>
+    <div class="hud">
+      <div class="badge" id="hudLeft"></div>
+      <div class="badge" id="hudRight"></div>
+    </div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#ff6b4a"></span><span data-i18n="legendCyc"></span></span>
+      <span><span class="legend-dot" style="background:#38bdf8"></span><span data-i18n="legendAnti"></span></span>
+      <span><span class="legend-dot" style="background:#fbbf24"></span><span data-i18n="legendGyro"></span></span>
+      <span data-i18n="legendHint"></span>
+    </div>
+    <div class="fallback" id="fallback" style="display:none"></div>
+  </main>
+</div>
+<script>{{FORECAST_JS}}</script>
+<script>{{ENGINE_SOURCE}}</script>
+<script>
+const DNS_SOLVER_SOURCE = {{DNS_SOLVER_SOURCE}};
+const PINNED = {{PINNED_JSON}};
+const FORECAST_DATA = {{FORECAST_DATA}};
+const L = {{I18N_JSON}};
+const LAB = {{LAB_CONFIG_JSON}};
+const VIZ = [ { key:"vizVolume", mode:0 }, { key:"vizSurface", mode:1 }, { key:"vizHybrid", mode:2 } ];
+const TOGGLES = [
+  { key:"tShadow", opt:"shadow" }, { key:"tGrid", opt:"showGrid" },
+  { key:"tCage", opt:"showCage" },   { key:"tGyro", opt:"showGyro" },
+  { key:"tTracers", opt:"showTracers" }, { key:"tRotate", opt:"autoRotate" }
+];
+const METRICS = LAB.metrics;
+
+function t(key) { return (L && L[key]) || key; }
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.title = t("title");
+}
+
+const state = {
+  regime: LAB.regimes[LAB.defaultRegime], mode: LAB.modes[0].key, viz: 2, playing: true,
+  speed: 1, isoFrac: 0.22, lastT: 0, spin: 0, ready: false, transport: "", done: false
+};
+
+/* the archived protocol behind the selected UI mode */
+function modeCfg(key) {
+  for (let i = 0; i < LAB.modes.length; i++) if (LAB.modes[i].key === key) return LAB.modes[i];
+  return LAB.modes[0];
+}
+function pinKey() { return state.regime.pin + "_" + modeCfg(state.mode).pin; }
+
+let eng = null, worker = null, labEngine = null;
+const canvas = document.getElementById("scene");
+const FC = (typeof FORECAST_DATA !== "undefined" && FORECAST_DATA)
+  ? NSB_FORECAST.create(FORECAST_DATA) : null;
+let fcState = { sur: null, scl: null, guard: null, qr: null, qrAt: 0, qrId: 0 };
+
+function buildUI() {
+  applyI18n();
+  const roWrap = document.getElementById("roBtns");
+  LAB.regimes.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.dataset.ro = r.ro; b.dataset.re = r.re;
+    b.textContent = t(r.i18n);
+    if (i === LAB.defaultRegime) b.classList.add("active");
+    b.addEventListener("click", () => {
+      roWrap.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.regime = r;
+      restart();
+    });
+    roWrap.appendChild(b);
+  });
+  const modeWrap = document.getElementById("modeBtns");
+  LAB.modes.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.dataset.mode = m.key; b.textContent = t(m.i18n);
+    if (i === 0) b.classList.add("active");
+    b.addEventListener("click", () => {
+      modeWrap.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.mode = m.key;
+      restart();
+    });
+    modeWrap.appendChild(b);
+  });
+  const vizWrap = document.getElementById("vizBtns");
+  VIZ.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.textContent = t(v.key);
+    if (v.mode === state.viz) b.classList.add("active");
+    b.addEventListener("click", () => {
+      vizWrap.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      state.viz = v.mode;
+      eng.setOption("mode", v.mode);
+    });
+    vizWrap.appendChild(b);
+  });
+  const tg = document.getElementById("toggles");
+  TOGGLES.forEach(o => {
+    const lab = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = true;
+    cb.addEventListener("change", () => eng.setOption(o.opt, cb.checked));
+    const sp = document.createElement("span"); sp.textContent = t(o.key);
+    lab.appendChild(cb); lab.appendChild(sp); tg.appendChild(lab);
+  });
+  const grid = document.getElementById("metricGrid");
+  METRICS.forEach(k => {
+    const d = document.createElement("div"); d.className = "metric-box";
+    d.innerHTML = `<div class="k"></div><div class="v">—</div>`;
+    d.querySelector(".k").textContent = t("m_" + k);
+    d.id = "m_" + k;
+    grid.appendChild(d);
+  });
+  if (FC) {
+    const grp = document.getElementById("forecastGroup");
+    grp.style.display = "";
+    const fgrid = document.getElementById("forecastGrid");
+    ["fSurrogate", "fBand", "fScaling", "fGuard"].forEach((k) => {
+      const d = document.createElement("div");
+      d.className = "metric-box";
+      d.innerHTML = '<div class="k"></div><div class="v">—</div>';
+      d.querySelector(".k").textContent = t(k);
+      d.id = k;
+      fgrid.appendChild(d);
+    });
+  }
+  document.getElementById("forecastLegend").innerHTML = t("forecastLegend");
+  document.getElementById("notePinned").innerHTML = t("notePinned");
+  document.getElementById("btnPlay").textContent = t("play");
+  document.getElementById("btnReset").textContent = t("reset");
+}
+
+function slider(id, valId, key, fmt, apply) {
+  const el = document.getElementById(id), vl = document.getElementById(valId);
+  const sync = () => {
+    const v = parseFloat(el.value);
+    vl.textContent = fmt(v);
+    if (apply) apply(v);
+  };
+  el.addEventListener("input", sync);
+  sync();
+  return el;
+}
+
+let lastMetrics = null;
+
+function setMetric(k, v) { const el = document.getElementById("m_" + k); if (el) el.querySelector(".v").textContent = v; }
+
+function fmtNum(v, d) { return (v === null || v === undefined || !isFinite(v)) ? "—" : v.toFixed(d); }
+
+function updateMetrics(m) {
+  lastMetrics = m;
+  /* the running peak of the enstrophy — the archive's Omega_peak */
+  if (m.hists && m.hists.Omega && m.hists.Omega.length) {
+    let pk = -Infinity;
+    for (let i = 0; i < m.hists.Omega.length; i++) if (m.hists.Omega[i] > pk) pk = m.hists.Omega[i];
+    fcState.peakLive = (fcState.peakLive === null || fcState.peakLive === undefined)
+      ? pk : Math.max(fcState.peakLive, pk);
+  }
+  setMetric("t", fmtNum(m.t, 3));
+  setMetric("Omega", fmtNum(m.Omega, 3));
+  setMetric("wmax", fmtNum(m.wmax, 2));
+  setMetric("ibkm", fmtNum(m.I_BKM, 2));
+  if (METRICS.indexOf("asym") >= 0) setMetric("asym", fmtNum(m.asym, 3));
+  if (METRICS.indexOf("cBKM") >= 0) setMetric("cBKM", fmtNum(m.cBKM, 3));
+  if (METRICS.indexOf("align2") >= 0) setMetric("align2", fmtNum(m.align2, 4));
+  if (METRICS.indexOf("gEff") >= 0) setMetric("gEff", fmtNum(m.gEff, 2));
+  if (METRICS.indexOf("kicks") >= 0) setMetric("kicks", String(m.kicks || 0));
+  if (METRICS.indexOf("reps") >= 0) {
+    const ref = PINNED.refs[pinKey()];
+    const reps = ref ? (m.epsNu + m.epsGyre) / ref.eps_nu : null;
+    setMetric("reps", fmtNum(reps, 2) + "×");
+  }
+  setMetric("fps", eng ? Math.round(eng.stats.fps) + " / " + Math.round(eng.stats.steps) : "—");
+  const mc = modeCfg(state.mode);
+  document.getElementById("hudLeft").textContent = LAB.hudStyle === "re"
+    ? `Re = ${state.regime.re} · ${t(mc.i18n)}`
+    : `Ro = ${state.regime.ro.toFixed(2)} · f* = ${(1 / state.regime.ro).toFixed(2)} · Re = ${state.regime.re} · ${t(mc.i18n)}`;
+  const brakeOn = LAB.family === "dipole"
+    ? (state.mode === "const_bkm" || (state.mode === "pulsed_bkm" && m.t >= 0.75 && m.t <= 2.15))
+    : (mc.gain > 0);
+  document.getElementById("hudRight").textContent =
+    `t* = ${m.t.toFixed(3)} · Ω = ${m.Omega.toFixed(3)} · ‖ω‖∞ = ${m.wmax.toFixed(2)} · I_BKM = ${m.I_BKM.toFixed(2)}` +
+    ` · ${brakeOn ? t("brakeOn") : t("brakeOff")}` + (state.transport ? " · " + state.transport : "");
+  drawSparks(m);
+  updateForecast(m);
+}
+
+function bandPath(ts, lo, hi, maxV) {
+  if (!ts || ts.length < 2) return "";
+  const W = 280, H = 68, pad = 6;
+  const x = (i) => pad + (ts[i] / 4.0) * (W - 2 * pad);
+  const y = (v, i) => H - pad - (Math.max(0, Math.min(v, maxV)) / maxV) * (H - 2 * pad);
+  const top = [], bottom = [];
+  for (let i = 0; i < ts.length; i++) {
+    top.push(x(i).toFixed(1) + "," + y(hi[i], i).toFixed(1));
+    bottom.push(x(i).toFixed(1) + "," + y(lo[i], i).toFixed(1));
+  }
+  bottom.reverse();
+  return '<polygon fill="#fbbf24" fill-opacity="0.12" points="' + top.concat(bottom).join(" ") + '"/>';
+}
+
+function polyline(ts, vals, maxV, color, dash, w) {
+  if (!ts || ts.length < 2) return "";
+  const W = 280, H = 68, pad = 6;
+  const pts = [];
+  for (let i = 0; i < ts.length; i++) {
+    const x = pad + (ts[i] / 4.0) * (W - 2 * pad);
+    const y = H - pad - (Math.max(0, vals[i]) / maxV) * (H - 2 * pad);
+    pts.push(x.toFixed(1) + "," + y.toFixed(1));
+  }
+  return `<polyline fill="none" stroke="${color}" stroke-width="${w || 2}" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${pts.join(" ")}"/>`;
+}
+
+// The forecast layer: the archived expectation at the current time (the
+// surrogate), the honest spread of the archive (the band), the fitted
+// scaling law and the live Q-R guard verdict.
+function bandHalfAt(sur, tNow) {
+  if (!sur || !sur.full || !sur.full.bandLo) return null;
+  const ts = sur.full.t, lo = sur.full.bandLo, hi = sur.full.bandHi;
+  if (!ts.length) return null;
+  const s = Number(tNow);
+  for (let i = 0; i < ts.length - 1; i++) {
+    if (s <= ts[i + 1]) {
+      const f = Math.max(0, Math.min(1, (s - ts[i]) / Math.max(1e-9, ts[i + 1] - ts[i])));
+      return 0.5 * ((hi[i] - lo[i]) * (1 - f) + (hi[i + 1] - lo[i + 1]) * f);
+    }
+  }
+  return 0.5 * (hi[hi.length - 1] - lo[lo.length - 1]);
+}
+
+function updateForecast(m) {
+  if (!FC) return;
+  const mc = modeCfg(state.mode);
+  const q = {
+    family: LAB.forecastFamily,
+    mode: mc.fcMode,
+    gain: mc.gain,
+    Re: state.regime.re,
+    Ro: state.regime.ro,
+    tNow: m.t,
+  };
+  const sur = FC.surrogate(q);
+  const scl = FC.scaling(q);
+  fcState.sur = sur;
+  fcState.scl = scl;
+  const live = m.Omega;
+  const set = (id, txt, color) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.querySelector(".v").textContent = txt;
+    el.querySelector(".v").style.color = color || "";
+  };
+  if (sur.ok) {
+    const exp = sur.expectAt ? sur.expectAt(m.t) : null;
+    const val = exp ? exp.Omega : null;
+    const rel = (val !== null && live !== null && val) ? 100 * (live - val) / val : null;
+    set("fSurrogate",
+      val === null ? "—"
+        : val.toFixed(3) + (rel === null ? "" : " (" + (rel >= 0 ? "+" : "") + rel.toFixed(1) + "%)"),
+      rel === null ? "" : (Math.abs(rel) < 5 ? "#34d399" : "#fbbf24"));
+    const band = bandHalfAt(sur, m.t);
+    set("fBand",
+      band === null ? "—"
+        : "±" + band.toFixed(3) + " (" + (sur.inDomain ? (sur.confidence * 100).toFixed(0) + "%" : t("outOfRange")) + ")",
+      sur.inDomain ? "" : "#fbbf24");
+  } else {
+    set("fSurrogate", "—");
+    set("fBand", "—");
+  }
+  if (scl.ok && scl.values.Omega_peak) {
+    const law = scl.values.Omega_peak;
+    const exp = law.value;
+    const peak = (fcState.peakLive !== undefined && fcState.peakLive !== null) ? fcState.peakLive : live;
+    const delta = (peak !== null && exp) ? (100 * (peak - exp) / exp) : null;
+    set("fScaling",
+      exp.toFixed(3) + (law.flat ? " " + t("flatFamily") : "")
+        + (delta === null ? "" : " (" + (delta >= 0 ? "+" : "") + delta.toFixed(1) + "%)"),
+      delta === null ? "" : (Math.abs(delta) < 5 ? "#34d399" : "#fbbf24"));
+    if (law.flat) fcState.scalingFlat = true;
+  } else {
+    set("fScaling", "—");
+  }
+  const g = fcState.guard;
+  if (g) {
+    const col = g.status === "ok" ? "#34d399" : (g.status === "warn" ? "#fbbf24" : "#ff6b4a");
+    set("fGuard", g.status.toUpperCase() + (fcState.qrProvisional ? "*" : ""), col);
+    document.getElementById("forecastNote").innerHTML = t("guardNote") + " <b>" + g.reason + "</b>"
+      + (fcState.qr ? " · Q99 = " + fcState.qr.Q.toFixed(2) + ", R99 = " + fcState.qr.R.toFixed(2)
+         + (fcState.qr.D !== null && fcState.qr.D !== undefined
+              ? ", D>0: " + (100 * fcState.qr.D).toFixed(0) + "%" : "") : "")
+      + (g.refKind === "pool" ? "<br>" + t("guardPool") : "")
+      + (fcState.qrProvisional ? "<br>" + t("guardProvisional") : "")
+      + (fcState.sur && fcState.sur.ok ? "<br>" + t("guardSource") + " " + fcState.sur.note : "");
+  }
+}
+
+function requestQr() {
+  if (!FC || !worker) return;
+  const now = Date.now();
+  if (now - fcState.qrAt < 1500) return;
+  fcState.qrAt = now;
+  fcState.qrId += 1;
+  worker.postMessage({ type: "qr", id: fcState.qrId });
+}
+
+function drawSparks(m) {
+  const h = m.hists;
+  const pinned = PINNED.runs[pinKey()] || null;
+  const ctrl = PINNED.runs[state.regime.key + "_ctrl"] || null;
+  const maxOm = Math.max(1e-6, ...h.Omega, ...(ctrl ? ctrl.Omega : [])) * 1.15;
+  const maxBk = Math.max(1e-6, ...h.I_BKM, ...(ctrl ? ctrl.I_BKM : [])) * 1.15;
+  const wOp = pinned ? pinned.Omega : [];
+  const wBk = pinned ? pinned.I_BKM : [];
+  let s1 = "";
+  if (ctrl) s1 += polyline(ctrl.t, ctrl.Omega, maxOm, "#ff6b4a", "4,3", 1.6);
+  const sur = fcState.sur;
+  if (sur && sur.ok && sur.full) {
+    // the surrogate band (the spread between the bracketing archived runs)
+    const band = bandPath(sur.full.t, sur.full.bandLo, sur.full.bandHi, maxOm);
+    if (band) s1 += band;
+    s1 += polyline(sur.full.t, sur.full.Omega, maxOm, "#fbbf24", "5,3", 1.6);
+  }
+  s1 += polyline(h.t, h.Omega, maxOm, "#38bdf8", "", 2);
+  document.getElementById("sparkOmega").innerHTML = s1;
+  let s2 = "";
+  if (ctrl) s2 += polyline(ctrl.t, ctrl.I_BKM, maxBk, "#ff6b4a", "4,3", 1.6);
+  s2 += polyline(h.t, h.I_BKM, maxBk, "#34d399", "", 2);
+  document.getElementById("sparkIbkm").innerHTML = s2;
+  document.getElementById("sparkOmegaNow").textContent = m.Omega.toFixed(3);
+  document.getElementById("sparkIbkmNow").textContent = m.I_BKM.toFixed(2);
+}
+
+function applyIso() {
+  if (!eng) return;
+  const wmax = eng.getFieldMax ? eng.getFieldMax() : ((lastMetrics && lastMetrics.wmax) || 1);
+  const iso = Math.max(0.35, wmax * state.isoFrac);
+  eng.setOption("iso", iso);
+  eng.setOption("isoLow", Math.max(0.12, iso * 0.30));
+}
+
+// The phase gyroscope sits where the cyclonic core is strongest: a small
+// 3-D search around the dipole centre (the archive initialises it at
+// x = 2.15, y = 3.14 with a vertical tilt), smoothed over time so the body
+// glides instead of jittering.
+function placeGyroscope() {
+  if (!LAB.gyro) return;
+  if (!eng || !eng.sampleField) return;
+  let best = -1, bx = 2.15, by = 3.14, bz = Math.PI;
+  for (let zi = 0; zi < 32; zi++) {
+    const z = (zi + 0.5) / 32 * Math.PI * 2;
+    for (let xi = -2; xi <= 2; xi++) {
+      for (let yi = -2; yi <= 2; yi++) {
+        const x = 2.15 + xi * 0.11, y = 3.14 + yi * 0.11;
+        const f = eng.sampleField(x, y, z);
+        if (f && f[0] > best) { best = f[0]; bx = x; by = y; bz = z; }
+      }
+    }
+  }
+  const k = 0.12;
+  state.core = state.core || [bx, by, bz];
+  state.core[0] += (bx - state.core[0]) * k;
+  state.core[1] += (by - state.core[1]) * k;
+  state.core[2] += (bz - state.core[2]) * k;
+  eng.setCore(state.core[0], state.core[1], state.core[2]);
+  const f = eng.sampleField(state.core[0], state.core[1], state.core[2]);
+  if (f) {
+    const ax = f[2], ay = f[3], az = f[1];
+    const l = Math.hypot(ax, ay, az) || 1;
+    eng.setAxis([ax / l, ay / l, az / l]);
+  }
+}
+
+function onMsg(msg) {
+  if (!msg) return;
+  if (msg.type === "ready") { state.ready = true; return; }
+  if (msg.type === "field") {
+    eng.setField(msg.field);
+    eng.setTracers(msg.seg);
+    applyIso();
+    const dt = state.lastT ? Math.max(0, msg.m.t - state.lastT) : 0;
+    state.lastT = msg.m.t;
+    state.spin += (msg.m.Omega || 0) * dt * 2.2;
+    eng.gyro.spin = state.spin;
+    placeGyroscope();
+    updateMetrics(msg.m);
+    requestQr();
+    return;
+  }
+  if (msg.type === "qr") {
+    const qr = msg.qr || {};
+    /* The archive envelope of this family was computed with ONE protocol and
+     * in ONE normalisation:
+     *   dipole       - the archive's 3000-cell subsample, RAW invariants;
+     *   taylor_green - the full field at the archive's peak t = 8.0, with the
+     *                  NORMALISED invariants Q/(Omega/2), R/(Omega/2)^1.5.
+     * The live side must answer with the matching statistic. */
+    let Q = 0, R = 0, Qmax = null, Rmax = null, dFrac = null, vFrac = null;
+    if (LAB.qrProtocol === "sample3000" && qr.sample) {
+      const s = qr.sample;
+      Q = s.Q.p99; R = s.R.p99;
+      Qmax = s.Q.max; Rmax = s.R.max;
+      dFrac = s.D_pos_frac;
+    } else {
+      const Qs = qr.Q || {}, Rs = qr.R || {};
+      const omega = (lastMetrics && lastMetrics.Omega) ? lastMetrics.Omega : 1;
+      const qw = Math.max(omega / 2, 1e-30);
+      Q = Qs.p99 / qw; R = Rs.p99 / Math.pow(qw, 1.5);
+      Qmax = (Qs.max !== undefined && Qs.max !== null) ? Qs.max / qw : null;
+      Rmax = (Rs.max !== undefined && Rs.max !== null) ? Rs.max / Math.pow(qw, 1.5) : null;
+      vFrac = qr.vortex_stretch_frac;
+    }
+    const mc = modeCfg(state.mode);
+    const guard = FC ? FC.qrGuard({
+      family: LAB.forecastFamily, Q: Q, R: R, Qmax: Qmax, Rmax: Rmax,
+      D_pos_frac: dFrac, vortex_frac: vFrac,
+      refId: (state.regime.qrId || "") + "_" + (mc.qrMode || mc.fcMode),
+      mode: mc.qrMode || mc.fcMode,
+    }) : null;
+    fcState.guard = guard;
+    fcState.qr = guard ? { Q: Q, R: R, D: guard.D_pos_frac } : null;
+    fcState.qrProvisional = !(msg.qr && msg.qr.t !== undefined && msg.qr.t >= (LAB.qrProvisionalUntil || 3.0));
+    if (lastMetrics) updateForecast(lastMetrics);
+    return;
+  }
+  if (msg.type === "done") {
+    state.done = true;
+    state.playing = false;
+    document.getElementById("btnPlay").textContent = t("play");
+    updateMetrics(msg.m);
+    return;
+  }
+}
+
+function solverOptions() {
+  const mc = modeCfg(state.mode);
+  return {
+    type: "init", N: LAB.N || 32,
+    family: LAB.family,
+    Ro: state.regime.ro, Re: state.regime.re,
+    mode: mc.solMode, gain: mc.gain,
+    T: LAB.T, dt: LAB.dt, tOn: LAB.tOn, tOff: LAB.tOff,
+    nTracers: LAB.tracers || 1400, seed: 424242, autoplay: false
+  };
+}
+
+function bootSolver() {
+  const opts = solverOptions();
+  try {
+    const blob = new Blob([DNS_SOLVER_SOURCE], { type: "text/javascript" });
+    worker = new Worker(URL.createObjectURL(blob));
+    worker.onmessage = (e) => onMsg(e.data);
+    worker.onerror = () => { worker = null; bootInline(); };
+    worker.postMessage(opts);
+    state.transport = "worker";
+    worker.postMessage({ type: "play", speed: state.speed });
+  } catch (err) {
+    worker = null;
+    bootInline();
+  }
+}
+
+function bootInline() {
+  try {
+    (0, eval)(DNS_SOLVER_SOURCE);
+    labEngine = window.NSB_DNS.createLabEngine(solverOptions(), (payload, transfer) => onMsg(payload));
+    state.transport = "inline";
+    labEngine.play();
+  } catch (err) {
+    const fb = document.getElementById("fallback");
+    fb.style.display = "flex";
+    fb.textContent = t("engineError") + " " + err;
+  }
+}
+
+function restart() {
+  state.done = false; state.lastT = 0;
+  fcState.peakLive = null; fcState.guard = null; fcState.qr = null;
+  const mc = modeCfg(state.mode);
+  const opts = { type: "restart",
+    opts: { Ro: state.regime.ro, Re: state.regime.re, family: LAB.family,
+            mode: mc.solMode, gain: mc.gain },
+    autoplay: state.playing };
+  if (worker) worker.postMessage(opts);
+  else if (labEngine) { labEngine.restart(opts.opts); if (state.playing) labEngine.play(); }
+}
+
+// URL overrides for slow machines / scripted use:
+//   ?steps=64&shadow=0&scale=0.5&mode=1&dpr=1
+const QP = (function () {
+  const o = {};
+  location.search.replace(/^\?/, "").split("&").forEach(kv => {
+    if (!kv) return;
+    const p = kv.split("=");
+    o[p[0]] = decodeURIComponent(p[1] === undefined ? "" : p[1]);
+  });
+  return o;
+})();
+
+function boot() {
+  buildUI();
+  try {
+    const eopts = { N: 32 };
+    if (QP.steps) eopts.steps = parseInt(QP.steps, 10);
+    if (QP.shadow !== undefined) {
+      eopts.shadowSteps = parseInt(QP.shadow, 10);
+      eopts.shadow = parseInt(QP.shadow, 10) > 0 ? 1 : 0;
+    }
+    if (QP.scale) eopts.renderScale = parseFloat(QP.scale);
+    if (QP.mode !== undefined) eopts.mode = parseInt(QP.mode, 10);
+    if (QP.capture !== undefined) eopts.preserveDrawingBuffer = true;
+    eng = NSB_LAB3D.create(canvas, eopts);
+  } catch (err) {
+    const fb = document.getElementById("fallback");
+    fb.style.display = "flex";
+    fb.textContent = t("webglError") + " " + err;
+    return;
+  }
+  eng.start();
+  if (QP.steps) { const q = document.getElementById("sQuality"); q.value = String(QP.steps); } else { eng.setOption("autoSteps", true); }
+  slider("sIso", "vIso", "iso", v => (v * 100).toFixed(0) + "% ‖ω‖∞", v => { state.isoFrac = v; applyIso(); });
+  slider("sDensity", "vDensity", "density", v => v.toFixed(1), v => eng.setOption("density", v));
+  slider("sExposure", "vExposure", "exposure", v => v.toFixed(2), v => eng.setOption("exposure", v));
+  slider("sQuality", "vQuality", "quality", v => v + " steps", v => { eng.setOption("autoSteps", false); eng.setOption("steps", v); });
+  const sp = document.getElementById("sSpeed"), spv = document.getElementById("vSpeed");
+  sp.value = state.speed; spv.textContent = state.speed + "×";
+  sp.addEventListener("input", () => {
+    state.speed = parseInt(sp.value, 10); spv.textContent = state.speed + "×";
+    if (worker) worker.postMessage({ type: "speed", speed: state.speed });
+    else if (labEngine) labEngine.setSpeed(state.speed);
+  });
+  document.getElementById("btnPlay").addEventListener("click", () => {
+    state.playing = !state.playing;
+    document.getElementById("btnPlay").textContent = state.playing ? t("pause") : t("play");
+    if (worker) worker.postMessage({ type: state.playing ? "play" : "pause", speed: state.speed });
+    else if (labEngine) { if (state.playing) labEngine.play(); else labEngine.pause(); }
+  });
+  document.getElementById("btnReset").addEventListener("click", () => {
+    state.spin = 0; restart();
+    document.getElementById("btnPlay").textContent = t("pause");
+    state.playing = true;
+  });
+  window.LAB = {
+    eng: eng, state: state, fcState: fcState,
+    get engine() { return eng; },
+    get forecast() { return FC; },
+  };
+  // keyboard: space = play/pause, R = reset, 1/2/3 = visualisation mode
+  window.addEventListener("keydown", (e) => {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === " " || k === "spacebar") {
+      e.preventDefault();
+      document.getElementById("btnPlay").click();
+      return;
+    }
+    if (k === "r") { document.getElementById("btnReset").click(); return; }
+    const idx = { "1": 0, "2": 1, "3": 2 }[k];
+    if (idx !== undefined) {
+      const btns = document.querySelectorAll("#vizBtns button");
+      if (btns[idx]) btns[idx].click();
+    }
+  });
+  bootSolver();
+  setInterval(() => { if (eng && lastMetrics) updateMetrics(lastMetrics); }, 500);
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+{
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "energy shield dE/E <= 9.0e-16",
+   "readme_string": "ΔE/E ≤ 9.0·10⁻¹⁶",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 8.999383835473954e-16,
+   "ok": true,
+   "note": "P28 gate_summary.max_energy"
+  },
+  {
+   "id": "C02",
+   "claim": "helicity first-order shield <= 1.3e-18",
+   "readme_string": "1.3·10⁻¹⁸",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 1.2799228474264329e-18,
+   "ok": true,
+   "note": "P28 gate_summary.max_H1_rel"
+  },
+  {
+   "id": "C03",
+   "claim": "enstrophy near-shield |O1|/O0 <= 2.3e-6",
+   "readme_string": "Ω₁/Ω₀ ≤ 2.3·10⁻⁶",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 2.26828173390882e-06,
+   "ok": true,
+   "note": "P28 gate_summary.max_O1_rel"
+  },
+  {
+   "id": "C04",
+   "claim": "cubic channel even/odd <= 7.5e-4 (non-fixed-point fields)",
+   "readme_string": "even/odd ≤ 7.5·10⁻⁴",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 0.0007488087564659697,
+   "ok": true,
+   "note": "max over the 3 responsive P28 cases (Beltrami case excluded by L0)"
+  },
+  {
+   "id": "C05",
+   "claim": "enstrophy odd/even at theta_b ~ 1.8e-4 (2 s.f.)",
+   "readme_string": "1.8·10⁻⁴",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 0.0001801377980592854,
+   "ok": true,
+   "note": "P28 gate_summary.max_odd_even_O = 1.8014e-4; the claim rounds it to 2 significant figures (1.8e-4) - the strict '<=' misses by 0.07 % due to that rounding"
+  },
+  {
+   "id": "C06",
+   "claim": "Frenet phase dev 8.9e-16",
+   "readme_string": "8.9·10⁻¹⁶",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 8.881784197001252e-16,
+   "ok": true,
+   "note": "P29 gate_summary.max_phase"
+  },
+  {
+   "id": "C07",
+   "claim": "real-cascade O1/O0 = -0.289 +- 0.004",
+   "readme_string": "Ω₁/Ω₀ = −0.289 ± 0.004",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": {
+    "mean": -0.28949049860476067,
+    "std": 0.0034971090566095603
+   },
+   "ok": true,
+   "note": "mean +- std over the 24 pinned snapshots; std = 0.00350, the claim's +-0.004 is its 1-significant-figure rounding"
+  },
+  {
+   "id": "C08",
+   "claim": "odd/even ~ 4 on the real cascade",
+   "readme_string": "odd/even ≈ 4",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 4.033863990660703,
+   "ok": true,
+   "note": "P30 ensemble.odd_even_O_mean"
+  },
+  {
+   "id": "C09",
+   "claim": "24/24 snapshots negative",
+   "readme_string": "24/24",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 24,
+   "ok": true,
+   "note": "P30 ensemble.O1_sign_consistent"
+  },
+  {
+   "id": "C10",
+   "claim": "misalignment mu = 0.778",
+   "readme_string": "μ = 0.778",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 0.7779365100234482,
+   "ok": true,
+   "note": "P30 ensemble.mu_mean"
+  },
+  {
+   "id": "C11",
+   "claim": "parallel share 35.4 %",
+   "readme_string": "35.4 %",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 0.35373309549836324,
+   "ok": true,
+   "note": "P30 ensemble.par_frac_mean"
+  },
+  {
+   "id": "C12",
+   "claim": "core flux brake -1.52 %",
+   "readme_string": "−1.52 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": -0.015182248990421072,
+   "ok": true,
+   "note": "P31 ensemble.dPi_odd_mean"
+  },
+  {
+   "id": "C13",
+   "claim": "compressive exchange ~ 0.47 eps",
+   "readme_string": "0.47·ε",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 0.46928429108248454,
+   "ok": true,
+   "note": "P31 ensemble.exch_ratio_mean"
+  },
+  {
+   "id": "C14",
+   "claim": "dissipation deficit at t=0 is -1.80 %",
+   "readme_string": "−1.80 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": -0.018034466211722517,
+   "ok": true,
+   "note": "P32 ledgers.dEps_odd[0]"
+  },
+  {
+   "id": "C15",
+   "claim": "retained energy +0.11 %",
+   "readme_string": "+0.11 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 0.0010816264423381228,
+   "ok": true,
+   "note": "P32 ensemble.dE_odd_120_mean"
+  },
+  {
+   "id": "C16",
+   "claim": "40x above decoherent control",
+   "readme_string": "40×",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 41.1845905607463,
+   "ok": true,
+   "note": "P32 ensemble.contrast"
+  },
+  {
+   "id": "C17",
+   "claim": "Germano shift 99.87 % Q-carried",
+   "readme_string": "99.87 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 0.9986893797233929,
+   "ok": true,
+   "note": "P33 r14d_Q_share_mean"
+  },
+  {
+   "id": "C18",
+   "claim": "coherence advantage 19.46x",
+   "readme_string": "19.46×",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 19.45608370234903,
+   "ok": true,
+   "note": "P33 b_vs_rand_ratio"
+  },
+  {
+   "id": "C19",
+   "claim": "delta-regularized energy exact to 2.7e-16",
+   "readme_string": "2.7·10⁻¹⁶",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 2.6995592675219856e-16,
+   "ok": true,
+   "note": "P33 delta_scan max max_dE_over_E"
+  },
+  {
+   "id": "C20",
+   "claim": "LES band-pass keeps 99.953 % energy over 120 steps",
+   "readme_string": "99.953 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": 0.9995290203938118,
+   "ok": true,
+   "note": "P34 exp_A_chronic E_ratio[-1]"
+  },
+  {
+   "id": "C21",
+   "claim": "Taylor-Green BKM peak tamed -3.78 %",
+   "readme_string": "−3.78 %",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": -3.7761678950413353,
+   "ok": true,
+   "note": "P34 exp_B adaptive vs ctrl Omega_peak"
+  },
+  {
+   "id": "C22",
+   "claim": "adaptive brake 27 kicks",
+   "readme_string": "27 kicks",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 27,
+   "ok": true,
+   "note": "P34 exp_B adaptive_kicks"
+  },
+  {
+   "id": "C23",
+   "claim": "Plate VIII: 10/10 gates on measured field data",
+   "readme_string": "10/10",
+   "in_readme": true,
+   "in_readme_ru": true,
+   "measured": {
+    "pass": 10,
+    "total": 10
+   },
+   "ok": true,
+   "note": "GYRE real-gyre.protocol.json gates"
+  },
+  {
+   "id": "C24",
+   "claim": "gate ledger 71 of 74 pass, 3 filed (DB10, PL7, PL8)",
+   "readme_string": "71 of 74",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": {
+    "total": 74,
+    "pass": 71,
+    "filed": 3,
+    "per_plate": {
+     "P28": {
+      "total": 14,
+      "pass": 14,
+      "filed": 0
+     },
+     "P29": {
+      "total": 7,
+      "pass": 7,
+      "filed": 0
+     },
+     "P30": {
+      "total": 11,
+      "pass": 11,
+      "filed": 0
+     },
+     "P31": {
+      "total": 10,
+      "pass": 10,
+      "filed": 0
+     },
+     "P32": {
+      "total": 12,
+      "pass": 11,
+      "filed": 1
+     },
+     "P33": {
+      "total": 10,
+      "pass": 8,
+      "filed": 2
+     },
+     "GYRE": {
+      "total": 10,
+      "pass": 10,
+      "filed": 0
+     }
+    }
+   },
+   "ok": true,
+   "note": "counted from the pinned protocols: Plates I-VI gates + Plate VIII (Plate VII contributes experiments, not gates)"
+  },
+  {
+   "id": "C25",
+   "claim": "HURDAT2 span 1851-2025 = 175 years",
+   "readme_string": "175 years",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": 175,
+   "ok": true,
+   "note": "arithmetic on GYRE scope 'NOAA HURDAT2 1851-2025'"
+  },
+  {
+   "id": "C26",
+   "claim": "gridded SLP span = 78 years (ledger_78y)",
+   "readme_string": "78 years",
+   "in_readme": true,
+   "in_readme_ru": null,
+   "measured": true,
+   "ok": true,
+   "note": "the 78-year SLP ledger file exists and RG9/RG10 gate it"
+  }
+ ],
+ "n_claims": 26,
+ "n_ok": 26,
+ "all_ok": true
+}

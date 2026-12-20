@@ -1,0 +1,36 @@
+{
+ "protocol_id": "response-surface.protocol.json",
+ "plate": "IX-B — The Response Surface Omega(mu, theta)",
+ "date": "2026-12-20",
+ "question": "What is the full two-parameter shape of the enstrophy response of B_theta over misalignment mu x angle theta?",
+ "constants": {
+  "b": 0.06238119412102824,
+  "theta_b_rad": 0.062421723636155446
+ },
+ "device": {
+  "grid": 32,
+  "mus": [
+   0.0,
+   0.95,
+   15
+  ],
+  "thetas": [
+   -0.12,
+   0.12,
+   21
+  ],
+  "family": "u(mu) = sqrt(1-mu^2)*u_Beltrami + mu*u_perp (seed 777)"
+ },
+ "measured": {
+  "Z_min": -1.1102230246251568e-16,
+  "Z_max": 0.2788352061421433,
+  "zero_row_mu0_max_abs": 1.1102230246251568e-16,
+  "nonnegative_up_to_noise": true
+ },
+ "gates": {
+  "R1_zero_row_at_mu0": true,
+  "R2_energy_exact_everywhere": true,
+  "R3_surface_nonnegative_growth_ridge": true
+ },
+ "runtime_s": 6.4
+}

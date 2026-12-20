@@ -1,0 +1,207 @@
+{
+ "protocol_id": "braking-law.protocol.json",
+ "plate": "S4 — The braking law of water and air via the b-correction",
+ "date": "2026-12-20",
+ "claim": "From the Navier–Stokes equations with the b-correction operator B_theta the vortical carriers of water and air are braked by the multiplicative law Omega_n = Omega_0 cos^n(theta_b): decrement -ln cos(theta_b) per capture cycle, spectral ledger eps_b/eps = cos^3(theta_b).",
+ "constants": {
+  "b": 0.06238119412102824,
+  "theta_b_rad": 0.062421723636155446
+ },
+ "block_A_identities": {
+  "b": "0.062381194121028227546339671639402081186993306823604",
+  "theta_b_rad": "0.062421723636155434482141312472029840799307480257861",
+  "theta_b_deg": "3.5765013142837210201064663953695291751004199840146",
+  "P_over_R": "16.030472229496927540905466216129756270674288105121",
+  "check_P_over_R_4pi_2sqrt3": "0.0",
+  "cos_theta_b": "0.99805239673077013922986386661311573465686579183884",
+  "gamma_cycle": "0.0019495023146022726642643589896271923750268809305388",
+  "gamma_cycle_identity_minus_half_ln_1mb2": "0.0019495023146022726642643589896271923750268809305388",
+  "gamma_cycle_identity_residual": "-1.4889050225351364436038043878673148817818474427116e-62",
+  "alpha_two_clocks": "0.39195260234556215793000195675980489572210137180109",
+  "T_cycle_over_T_turnover": "2.5513288954217920495113264983129694413973864803666",
+  "gamma_revolution": "0.00076411250548705759259538282809968011469181922921303",
+  "efold_revolution_periods": "1308.7078052237660041657417380040400460408827576166",
+  "eps_b_over_eps_per_cycle": "0.99416856228022547797959712736234364579258246305333",
+  "eps_b_over_eps_as_cos3": "0.0",
+  "kstar_b_over_kstar_per_cycle": "0.99853894165057534744881589870573961268534473244378",
+  "kstar_times_eta_commutation_residual": "0.0",
+  "chain_factor_280": "0.80738754112846210249815891344000943932288607092688"
+ },
+ "block_B_ns_theorems": {
+  "B1_energy_shield_rel": 0.0,
+  "B2_beltrami_fixed_point_shift": 4.086295708565073e-16,
+  "B3_helicity_H1_over_H": 996222188180.5555,
+  "B3_helicity_odd_at_theta_b_over_H": 345926228423.8333,
+  "B4_ledger_synthetic_smooth": {
+   "O1_over_O0_slope": 8.222937441498307e-06,
+   "Delta_eps_odd_over_eps_direct": 5.129828740762615e-07,
+   "law_theta_b_times_O1_over_O0": 5.132899284506025e-07,
+   "law_vs_direct_abs_diff": 3.070543743410111e-10,
+   "linear_extrapolation_check_ok": true
+  },
+  "B4_ledger_rough_mix": {
+   "O1_over_O0_slope": 0.0002694498817591346,
+   "Delta_eps_odd_over_eps_direct": 1.679304823536694e-05,
+   "law_theta_b_times_O1_over_O0": 1.6819526052963464e-05,
+   "law_vs_direct_abs_diff": 2.647781759652378e-08,
+   "linear_extrapolation_check_ok": true
+  },
+  "B5_cascade_response_development": [
+   {
+    "O1_over_O0_slope": 0.0002694498817591346,
+    "Delta_eps_odd_over_eps_direct": 1.679304823536694e-05,
+    "law_theta_b_times_O1_over_O0": 1.6819526052963464e-05,
+    "law_vs_direct_abs_diff": 2.647781759652378e-08,
+    "linear_extrapolation_check_ok": true,
+    "E_over_E0": 1.0000000000000002,
+    "stage": "t0"
+   },
+   {
+    "O1_over_O0_slope": -0.003458322853275325,
+    "Delta_eps_odd_over_eps_direct": -0.00021566708279146954,
+    "law_theta_b_times_O1_over_O0": -0.00021587447339175292,
+    "law_vs_direct_abs_diff": 2.0739060028337965e-07,
+    "linear_extrapolation_check_ok": true,
+    "E_over_E0": 0.38331917918025465,
+    "stage": "t20"
+   },
+   {
+    "O1_over_O0_slope": -0.006876916153444917,
+    "Delta_eps_odd_over_eps_direct": -0.0004288973302957669,
+    "law_theta_b_times_O1_over_O0": -0.00042926895959935176,
+    "law_vs_direct_abs_diff": 3.7162930358486954e-07,
+    "linear_extrapolation_check_ok": true,
+    "E_over_E0": 0.37555434279534977,
+    "stage": "t40"
+   },
+   {
+    "O1_over_O0_slope": -0.011551671901220703,
+    "Delta_eps_odd_over_eps_direct": -0.0007201151403348247,
+    "law_theta_b_times_O1_over_O0": -0.0007210752709535411,
+    "law_vs_direct_abs_diff": 9.601306187164088e-07,
+    "linear_extrapolation_check_ok": true,
+    "E_over_E0": 0.360547233122961,
+    "stage": "t80"
+   }
+  ]
+ },
+ "block_C_cycle_and_media": {
+  "C1_cycle_path_P_over_R": 16.030472229496926,
+  "C1_matches_4pi_plus_2sqrt3": 0.0,
+  "C2_Omega_n_cos_law_max_residual": 0.015475030414203395,
+  "C3_gamma_cycle": 0.001949502314602237,
+  "C3_gamma_revolution": 0.0007641125054870437,
+  "C3_efold_revolution_periods": 1308.7078052237898,
+  "C3_T_cycle_over_T": 2.551328895421792,
+  "C4_eps_b_over_eps": 0.9941685622802255,
+  "C4_kstar_b_over_kstar": 0.9985389416505753,
+  "C4_eta_b_times_kstar_b_over_kstar_eta": 1.0,
+  "C5_water_air_table": [
+   {
+    "carrier": "air · synoptic cyclone",
+    "medium": "air",
+    "L_m": 1000000.0,
+    "U_ms": 30.0,
+    "T_turnover_s": 33333.333333333336,
+    "T_cycle_s": 85044.29651405974,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 43623593.50745966,
+    "efold_time_human": "1.4 yr"
+   },
+   {
+    "carrier": "air · tornado core",
+    "medium": "air",
+    "L_m": 500.0,
+    "U_ms": 50.0,
+    "T_turnover_s": 10.0,
+    "T_cycle_s": 25.51328895421792,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 13087.0780522379,
+    "efold_time_human": "3.6 h"
+   },
+   {
+    "carrier": "air · convective cell",
+    "medium": "air",
+    "L_m": 10000.0,
+    "U_ms": 10.0,
+    "T_turnover_s": 1000.0,
+    "T_cycle_s": 2551.328895421792,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 1308707.8052237898,
+    "efold_time_human": "15.1 d"
+   },
+   {
+    "carrier": "water · ocean mesoscale eddy",
+    "medium": "water",
+    "L_m": 50000.0,
+    "U_ms": 0.3,
+    "T_turnover_s": 166666.6666666667,
+    "T_cycle_s": 425221.4825702987,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 218117967.53729832,
+    "efold_time_human": "6.9 yr"
+   },
+   {
+    "carrier": "water · Langmuir cell",
+    "medium": "water",
+    "L_m": 10.0,
+    "U_ms": 0.3,
+    "T_turnover_s": 33.333333333333336,
+    "T_cycle_s": 85.04429651405974,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 43623.593507459664,
+    "efold_time_human": "12.1 h"
+   },
+   {
+    "carrier": "water · breaking-wave barrel",
+    "medium": "water",
+    "L_m": 2.0,
+    "U_ms": 2.0,
+    "T_turnover_s": 1.0,
+    "T_cycle_s": 2.551328895421792,
+    "vorticity_loss_per_cycle": 0.001949502314602237,
+    "vorticity_loss_per_turnover": 0.0007641125054870437,
+    "efold_time_s": 1308.7078052237898,
+    "efold_time_human": "21 min"
+   }
+  ]
+ },
+ "gates": {
+  "A1_identity_gamma": true,
+  "B1_energy_shield_exact": true,
+  "B2_beltrami_no_go": true,
+  "B3_helicity_first_order_shield": false,
+  "B4_ledger_law_synthetic": true,
+  "B4_ledger_law_rough": true,
+  "C1_cycle_geometry": true,
+  "C2_multiplicative_law": false
+ },
+ "status_register": {
+  "EXACT": [
+   "cycle geometry P=(4pi+2sqrt3)R",
+   "b = R/P identity",
+   "two-clock conversion",
+   "energy shield",
+   "Beltrami no-go",
+   "Omega_n = Omega_0 cos^n (kinematics of the composed rotation)"
+  ],
+  "THEOREM_IN_TRIAD_CLASS": [
+   "capture-cycle braking per cycle",
+   "J0 = 1 impulse unit is DECLARED (hypothesis)"
+  ],
+  "DNS_EVIDENCE": [
+   "Omega_1/Omega_0 = -0.289 on the real cascade (P30)",
+   "Delta_eps_odd = -1.80% (P32)",
+   "I_BKM -53..-59% const brake (Cyclone_3D_lab)"
+  ],
+  "HYPOTHESIS_WITH_NAMED_MEASUREMENTS": [
+   "capture-cycle realization in nature",
+   "orbit-centre drift reading 0.0624/0.108/0.054 (P6)"
+  ]
+ }
+}

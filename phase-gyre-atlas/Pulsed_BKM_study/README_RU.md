@@ -28,9 +28,9 @@
 |---|---|
 | **Движок** | [`src/run_bkm_sweep.py`](src/README.md) — многопараметрический свип, 12 прогонов (`32³`, `t ∈ [0, 10]`) |
 | **Архивный движок** | [`src/protocolith_plate07_creative_atlas.py`](src/README.md) — спектральный солвер и оператор `B_θ` (P34EN) |
-| **Данные** | [`data/bkm_multiparam_sweep.json`](data/README.md) (полные траектории) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (сырьё сенсорной панели) |
+| **Данные** | [`data/bkm_multiparam_sweep.json`](data/README.md) (полные траектории) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (сырьё сенсорной панели) · [`data/forecast_dataset.json`](data/README.md) (схема прогноза) |
 | **Фигуры** | [`figures/`](figures/README.md) — свип-сравнения `I_BKM`, энстрофия/пики, Ашурст+`Re_λ`, инварианты `(Q,R)`+спектр `E(k)` |
-| **3D-лаборатория** | [`lab_3d/index.html`](lab_3d/README.md) — автономная, ползунки `Re`/`g`/`θ`/`C_BKM`/`t*` |
+| **3D-лаборатория** | [`lab_3d/index.html`](lab_3d/README.md) — живой DNS 32³ в браузере на общем WebGL2-движке, с панелью прогноза по архиву |
 | **Видео** | [`video/vortex_gyre_dns_3d.mp4`](video/README.md) — 1280×720, 20 fps, из полей `|ω|` живого прогона |
 | **Эталоны** | Lüthi 2005 (ETH) · van Rees 2011 · JHTDB · Kholmyansky 2001 |
 
@@ -91,6 +91,34 @@ python3 -m http.server 8000 --directory lab_3d
 
 Внутри доступны ползунки для `Re` (500 / 1000 / 1600), коэффициента тормоза `g`, угла отклонения от оси `e₂`, порога тревоги `C_BKM`, временного скруббера `t*`, скорости, слоёв визуализации (вихревые трубки, частицы, ось `e₂`, сравнение с `ctrl`) и пресетов камеры.
 
+## 🔮 Прогнозный слой
+
+`data/forecast_dataset.json` — компактный артефакт, который превращает этот
+архив в предсказание. В нём лежат все архивные прогоны (входы, таргеты,
+полная траектория), подобранные масштабные законы, Q–R огибающие **вместе с
+протоколом их измерения**, границы применимости и разбиение train/test.
+Читают его три движка:
+
+```bash
+python3 src/build_forecast_dataset.py   # пересобрать артефакт
+python3 src/backtest_forecast.py        # бэктест (MAE / RMSE)
+node    src/backtest_forecast.js        # та же таблица, через клиентский код
+node    src/verify_tg_lab.js            # браузерный солвер против 12 архивных прогонов
+```
+
+| режим | что предсказывает | архив за ним |
+|---|---|---|
+| **суррогат** | ближайший режим `Ω(t)` внутри одного семейства протоколов, с честной полосой двух обрамляющих прогонов | 12 прогонов Тейлор–Грина + 9 дипольных |
+| **масштаб** | `Ω_peak ~ a·x^p` (Тейлор–Грин по `Re`, диполь по `Ro`) | те же подобранные законы |
+| **Q–R guard** | остаётся ли живое состояние внутри архивного аттрактора | архивные Q–R огибающие, сопоставленные по протоколу и нормировке самого архива |
+
+Бэктест честно говорит, что работает, а что нет: внутри семейства протоколов
+суррогат воспроизводит удержанный прогон с точностью 2–7 % (и 30–46 % на краях
+коридора, где он обрезается), масштабный закон переносится между протоколами со
+средней ошибкой 7.5 % по пику, локальный тренд бьёт персистентность на всех
+горизонтах скользящего окна, а Q–R guard даёт **0 ложных срабатываний** на
+двенадцати архивных состояниях.
+
 ## 📺 3D-видеоролик на реальных данных DNS
 
 Файл [`video/vortex_gyre_dns_3d.mp4`](video/vortex_gyre_dns_3d.mp4) (`1280×720`, 20 fps, H.264) отрендерен напрямую из сохранённых 3D-полей `|ω(x,y,z,t)|` живого прогона Taylor–Green `32³` при `Re = 1600` — контроль слева vs импульсный `B_θ`-тормоз справа. Копия — в [медиатеке атласа](../media/vortex_gyre_dns_3d.mp4). График инвариантов $(Q, R)$ и энергетического спектра $E(k)$ — в [`figures/fig4_v2_qr_and_spectrum.png`](figures/README.md).
@@ -116,20 +144,20 @@ Pulsed_BKM_study/
 ├── README.md / README_RU.md               🇷🇺/🇬🇧 документация
 ├── requirements.txt                       зависимости Python
 ├── .gitignore                             исключения Git
-├── lab_3d/index.html                      автономная 3D-лаборатория (без сборки и CDN)
+├── lab_3d/index.html                      автономная 3D-лаборатория: живой DNS + прогноз (без сборки и CDN)
 ├── reports/bkm-phase-gyre-report.html     компактный статический отчёт (+ _EN)
 ├── figures/                               4 PNG + GIF импульсного свипа
-├── data/                                  7 файлов: свип, тайм-серии, (Q,R)/E(k), эталоны
-├── src/                                   солвер, свип, фигуры, архивный движок P34EN
+├── data/                                  9 файлов: свип, тайм-серии, (Q,R)/E(k), эталоны, схема прогноза
+├── src/                                   солвер, свип, фигуры, архивный движок P34EN, прогнозный слой
 └── video/vortex_gyre_dns_3d.mp4           видео из 3D-полей завихренности
 ```
 
 | 🧩 раздел | 📖 README | содержимое |
 |---|---|---|
-| [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (солвер + `B_θ`) · `run_bkm_sweep.py` (12 прогонов) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` |
-| [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` |
+| [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (солвер + `B_θ`) · `run_bkm_sweep.py` (12 прогонов) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` · `build_forecast_dataset.py` · `backtest_forecast.py/.js` · `verify_tg_lab.js` |
+| [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `forecast_dataset.json` · `forecast_backtest.json` |
 | [`figures/`](figures/README.md) | [→](figures/README.md) | свип `I_BKM` · энстрофия/пики · Ашурст+`Re_λ` · `(Q,R)`+`E(k)` · GIF |
-| [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | автономная лаборатория с ползунками |
+| [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | автономная лаборатория: живой DNS Тейлор–Грина + панель прогноза |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | статические отчёты RU/EN |
 | [`video/`](video/README.md) | [→](video/README.md) | 3D-видео из полей `\|ω\|` |
 

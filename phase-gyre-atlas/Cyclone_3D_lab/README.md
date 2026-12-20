@@ -30,9 +30,9 @@
 | **Regimes** | synoptic (`Ro=0.25, f*=4.00, Re=800`) · extratropical (`0.60, 1.67, 1000`) · tropical core (`1.50, 0.67, 1400`) |
 | **Controls** | `ctrl` (control) · `const_bkm` (constant brake) · `pulsed_bkm` (pulsed brake) |
 | **Data** | [`data/dns_metrics.csv`](data/README.md) (metric trajectories) · [`data/dns_summary.json`](data/README.md) (summary) · [`data/snapshots_ro06.npz`](data/README.md) (3D snapshots) |
-| **Code** | [`src/simulate_dns.py`](src/README.md) (solver) · [`src/make_figures.py`](src/README.md) · [`src/render_video.py`](src/README.md) · [`src/build_lab_3d.py`](src/README.md) |
+| **Code** | [`src/simulate_dns.py`](src/README.md) (solver) · [`src/dns_solver.js`](src/README.md) (browser port) · [`src/lab3d_engine.js`](src/README.md) (WebGL2 renderer) · [`src/forecast.js`](src/README.md) (the forecast layer) · [`src/make_figures.py`](src/README.md) · [`src/render_video.py`](src/README.md) · [`src/build_lab_3d.py`](src/README.md) |
 | **Video** | [`cyclone_anticyclone_dns_3d.mp4`](cyclone_anticyclone_dns_3d.mp4) — 1280×720, 20 fps, rendered directly from the 3D vorticity fields |
-| **Lab** | [`lab_3d/index_EN.html`](lab_3d/README.md) — self-contained interactive 3D scene (EN/RU) |
+| **Lab** | [`lab_3d/index_EN.html`](lab_3d/README.md) — self-contained interactive 3-D lab (EN/RU): the archived 32³ DNS runs live in the browser, rendered by a WebGL2 volume raymarcher, with the **archive-backed forecast panel** (surrogate, scaling law, live Q–R guard) |
 | **Report** | [`reports/cyclone_report_EN.html`](reports/README.md) — static, mobile-first, no JS |
 
 **Contents**
@@ -105,7 +105,7 @@ The ready-made clip comparing `ctrl` vs `const_bkm` is rendered **directly from 
 
 **[`lab_3d/index_EN.html`](lab_3d/README.md)** — the interactive version
 
-The self-contained 3D lab (no CDN, no build step): orbit the scene, toggle visualization layers, the `e₂` axis, compare `ctrl` vs `const_bkm`. Just open the file in a browser.
+The self-contained 3D lab (no CDN, no build step, WebGL2): the **archived 32³ pseudo-spectral solver itself runs in the browser** (in a Web Worker) and its live vorticity field is rendered by a **volume raymarcher with PBR isosurfaces**, volumetric self-shadowing, HDR bloom and ACES tonemapping. The phase gyroscope `B_θ` is drawn as a real 3-D body whose spin follows the live enstrophy `Ω(t)`, and the metrics (`Ω`, `‖ω‖∞`, `I_BKM`, asymmetry, `R_ε`) are live — the run reproduces the pinned ledger. Just open the file in a browser.
 
 </td></tr></table>
 
@@ -113,12 +113,40 @@ The self-contained 3D lab (no CDN, no build step): orbit the scene, toggle visua
 
 | 📁 section | 📖 README | what is inside |
 |---|---|---|
-| [`src/`](src/README.md) | [→](src/README.md) | `simulate_dns.py` — 3D pseudospectral NS solver with Coriolis and the phase gyroscope · `make_figures.py` · `render_video.py` · `build_lab_3d.py` |
+| [`src/`](src/README.md) | [→](src/README.md) | `simulate_dns.py` — 3D pseudospectral NS solver with Coriolis and the phase gyroscope · `dns_solver.js` — its browser port + Web-Worker shell (dipole **and** Taylor–Green families) · `lab3d_engine.js` — the WebGL2 volume renderer · `forecast.js` — the forecast layer · `make_figures.py` · `render_video.py` · `build_lab_3d.py` |
 | [`data/`](data/README.md) | [→](data/README.md) | `dns_metrics.csv` — metric trajectories of 9 runs · `dns_summary.json` — summary · `snapshots_ro06.npz` — 3D snapshots |
 | [`figures/`](figures/README.md) | [→](figures/README.md) | 4 PNG plots + the "BKM brake race" GIF |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | `cyclone_report_EN.html` (EN) + `cyclone_report.html` (RU) — static reports |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | `index_EN.html` (EN) + `index.html` (RU) — the self-contained 3D lab |
 | root | — | `cyclone_anticyclone_dns_3d.mp4` · `requirements.txt` · `README.md`/`README_RU.md` |
+
+## 🔮 The forecast panel — a prediction backed by the archive
+
+The laboratory is not only a renderer: it **predicts**, and every prediction is
+traceable to an archived run. Three modes, one page:
+
+| mode | what the page shows | the archive it is checked against |
+|---|---|---|
+| **surrogate** | the archived expectation `Ω(t*)` of the selected protocol and the honest band of the two bracketing runs | the 21 archived runs of `Pulsed_BKM_study/data/forecast_dataset.json` |
+| **scaling law** | the fitted `Ω_peak ~ a·x^p` with the deviation of the live run | the same artefact, with the applicability bounds |
+| **Q–R guard** | the live invariants against the archived envelope (p99, the observed extremum, the vortex-stretching share) | the archived Q–R envelopes, compared with the archive's own protocol and normalisation |
+
+The backtest (`Pulsed_BKM_study/src/backtest_forecast.py`) measures what the
+panel promises, with numbers:
+
+| experiment | result |
+|---|---|
+| leave-one-out inside a protocol family | MAE `0.08…1.33` of `Ω` (the interior Reynolds numbers 2–7 %, the corridor edges 30–46 %) |
+| the scaling law across protocols | the peak of the control family predicted from the pulsed family: **7.5 % mean error** |
+| the online sliding window over the archive's own series | the local drift beats persistence at every horizon (MAE `0.02…0.42` against `0.08…1.50`) |
+| the Q–R guard on the archived references | **0 false alarms** in 12 states |
+
+The limits are stated in the panel itself: a query outside the archived
+corridor is clamped and flagged, a flat family (`const_bkm`) is shown as flat
+rather than as a power law, and the Q–R verdict is marked provisional until
+`t* = 3.0`.
+
+---
 
 ## ⚙️ Reproduction
 
@@ -127,7 +155,16 @@ pip install -r requirements.txt
 python3 src/simulate_dns.py      # 9 runs: 3 regimes × 3 controls
 python3 src/make_figures.py      # 4 plots into figures/
 python3 src/render_video.py      # the 1280×720 video from the 3D fields
-python3 src/build_lab_3d.py      # assembling the offline 3D lab
+python3 src/build_lab_3d.py      # assembling the offline 3D labs (RU + EN, both families)
+python3 src/verify_lab_3d.py --all  # the browser solver against the pinned ledger
+```
+
+The forecast layer lives in the sibling study and is rebuilt the same way:
+
+```bash
+python3 ../Pulsed_BKM_study/src/build_forecast_dataset.py   # the forecast schema
+python3 ../Pulsed_BKM_study/src/backtest_forecast.py        # MAE / RMSE
+node    ../Pulsed_BKM_study/src/verify_tg_lab.js            # the browser TG solver vs the archive
 ```
 
 <details>

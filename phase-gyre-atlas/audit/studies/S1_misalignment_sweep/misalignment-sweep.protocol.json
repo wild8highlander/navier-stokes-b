@@ -1,0 +1,154 @@
+{
+ "protocol_id": "misalignment-sweep.protocol.json",
+ "plate": "IX-A — The Misalignment Sweep (creative annex)",
+ "date": "2026-12-20",
+ "question": "Does the B_theta response grow linearly with the misaligned energy share mu, and is it exactly zero at mu = 0 (the Beltrami no-go at family level)?",
+ "constants": {
+  "b": 0.06238119412102824,
+  "theta_b_rad": 0.062421723636155446
+ },
+ "device": {
+  "grid": 32,
+  "family": "u(mu) = sqrt(1-mu^2)*u_Beltrami + mu*u_perp",
+  "u_Beltrami": "ABC A=B=C=1 (curl u = u)",
+  "u_perp": "smooth Gaussian exp(-k^2/300), L2-orthogonal to u_B",
+  "mus": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   0.95
+  ],
+  "n_points": 11,
+  "seed": 777
+ },
+ "rows": [
+  {
+   "mu": 0.0,
+   "O1_raw": 0.0,
+   "O1_over_O0": 0.0,
+   "F1_raw": -6.402930159617869e-19,
+   "F1_over_Fscale": -3.6479849449560473e-23,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 0.0
+  },
+  {
+   "mu": 0.1,
+   "O1_raw": 0.0001845589485727217,
+   "O1_over_O0": 0.00014648534396925539,
+   "F1_raw": -0.019111573546261557,
+   "F1_over_Fscale": -5.83389434392998e-07,
+   "energy_drift": 2.2204460492503126e-16,
+   "H1_over_Hscale": 3.679928858776098e-11
+  },
+  {
+   "mu": 0.2,
+   "O1_raw": -0.0001511341416298162,
+   "O1_over_O0": -4.2697405221475015e-05,
+   "F1_raw": -0.04402334533546399,
+   "F1_over_Fscale": -7.640183729953796e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 3.0039881701725713e-12
+  },
+  {
+   "mu": 0.3,
+   "O1_raw": 0.00017669874797165974,
+   "O1_over_O0": 2.4075935101800282e-05,
+   "F1_raw": -0.06635401745776448,
+   "F1_over_Fscale": -7.895677840769293e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 1.669875467343907e-12
+  },
+  {
+   "mu": 0.4,
+   "O1_raw": 0.0006746052136232805,
+   "O1_over_O0": 5.329213810834462e-05,
+   "F1_raw": -0.0857566879472684,
+   "F1_over_Fscale": -7.731402420216819e-07,
+   "energy_drift": 2.2204460492503126e-16,
+   "H1_over_Hscale": 3.790503000794799e-12
+  },
+  {
+   "mu": 0.5,
+   "O1_raw": 0.0011246858305842267,
+   "O1_over_O0": 5.7682549793052584e-05,
+   "F1_raw": -0.10160900658844592,
+   "F1_over_Fscale": -7.362881814144687e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 5.57723041742334e-12
+  },
+  {
+   "mu": 0.6,
+   "O1_raw": 0.0014664055598458958,
+   "O1_over_O0": 5.264064494810024e-05,
+   "F1_raw": -0.11316890168212176,
+   "F1_over_Fscale": -6.850789995434025e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 6.067531998792869e-12
+  },
+  {
+   "mu": 0.7,
+   "O1_raw": 0.0014891120703381944,
+   "O1_over_O0": 3.946153128787888e-05,
+   "F1_raw": -0.11965169899514932,
+   "F1_over_Fscale": -6.217371276673859e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 6.4090046675555895e-12
+  },
+  {
+   "mu": 0.8,
+   "O1_raw": 0.0012253708961154075,
+   "O1_over_O0": 2.493911315253536e-05,
+   "F1_raw": -0.12025982828610907,
+   "F1_over_Fscale": -5.472584393164706e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 6.375665283443722e-12
+  },
+  {
+   "mu": 0.9,
+   "O1_raw": 0.0006491513082664824,
+   "O1_over_O0": 1.0461232783254532e-05,
+   "F1_raw": -0.1141854341232161,
+   "F1_over_Fscale": -4.621336685853054e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 5.919245866027235e-12
+  },
+  {
+   "mu": 0.95,
+   "O1_raw": 0.00026276330535068837,
+   "O1_over_O0": 3.80363000389188e-06,
+   "F1_raw": -0.10839359800321784,
+   "F1_over_Fscale": -4.156899424242284e-07,
+   "energy_drift": 0.0,
+   "H1_over_Hscale": 5.4937189873153905e-12
+  }
+ ],
+ "laws": {
+  "S1": "response(mu=0) = 0 exactly (Beltrami fixed point)",
+  "S2": "energy shield holds at every mu (drift <= 1e-15)",
+  "S3": "F1(mu) is unimodal and well fit by k*mu*sqrt(1-mu^2)",
+  "S4": "Omega1(mu) is non-monotone and changes sign near mu ~ 0.6 - the linear-in-mu hypothesis is falsified"
+ },
+ "fits": {
+  "F1_vs_mu_sqrt_1mmu2_R2": 0.9091947582362212,
+  "F1_vs_mu_sqrt_1mmu2_k": -0.2518434324738013,
+  "linear_in_mu_R2": 0.16405186162274255,
+  "kendall_tau_abs_response": -0.3090909090909091
+ },
+ "gates": {
+  "S1_zero_at_mu0": true,
+  "S2_energy_exact": true,
+  "S3_shape_fit_R2_ge_0.85": true,
+  "S4_linear_falsified": true
+ },
+ "honesty": [
+  "gates were pre-registered in audit code independent_btheta.py before the run",
+  "the linear-in-mu prediction G7b was falsified and is reported as such"
+ ]
+}

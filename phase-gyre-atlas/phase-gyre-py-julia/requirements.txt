@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+plotly>=5.18
+# optional accelerators / GPU (uncomment what you have):
+# cupy-cuda12x          # NVIDIA GPU backend: --dtype float32 + GyreGrid(N, backend='cupy')
+# pyfftw                # threaded FFTW wrapper (auto-used by scipy backend if present)

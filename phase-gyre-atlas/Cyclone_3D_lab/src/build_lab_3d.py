@@ -1,562 +1,423 @@
 #!/usr/bin/env python3
-"""Build standalone offline interactive 3D laboratory (lab_3d/index.html).
+"""Build the standalone offline interactive 3-D laboratories.
 
-Zero CDN, zero external requests, zero build step.
-Embeds real DNS metrics and time series from data/dns_summary.json.
+Outputs (every file is single-page, no CDN, no external request, no build
+step for the reader):
+
+    Cyclone_3D_lab/lab_3d/index.html      (RU, canonical dipole UI)
+    Cyclone_3D_lab/lab_3d/index_EN.html   (EN twin)
+    Pulsed_BKM_study/lab_3d/index.html    (RU, Taylor-Green pulse UI)
+    Pulsed_BKM_study/lab_3d/index_EN.html (EN twin)
+
+Both laboratories share ONE renderer (src/lab3d_engine.js), ONE solver
+(src/dns_solver.js) and ONE page shell (src/lab3d_template.html); the
+physics family is a build-time configuration (LAB_CONFIG), not a fork.
+
+What gets embedded:
+    src/dns_solver.js       the archived 32³ pseudo-spectral NS solver with the
+                            Coriolis force and the phase gyroscope B_theta
+                            (dipole family) and the Taylor-Green pulse brake
+                            (Taylor-Green family), plus the worker shell that
+                            steps it off the main thread;
+    src/lab3d_engine.js     the WebGL2 renderer (volume raymarching of the live
+                            vorticity field, PBR isosurfaces, phase gyroscope,
+                            tracer streaks, HDR bloom + ACES + FXAA);
+    src/forecast.js         the forecast layer (surrogate / scaling / Q-R guard);
+    data/forecast_dataset.json  the compact archive artefact of the
+                            Pulsed_BKM_study sweep (trimmed per family for the
+                            client payload);
+    data/dns_summary.json   the pinned 9-run dipole ledger;
+    data/bkm_multiparam_sweep.json  the pinned 12-run Taylor-Green ledger.
+
+Reproduce:  python3 src/build_lab_3d.py
 """
 import json
 import os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(ROOT, "data")
-LAB_DIR = os.path.join(ROOT, "lab_3d")
-os.makedirs(LAB_DIR, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+CYCLONE = os.path.dirname(HERE)                       # Cyclone_3D_lab
+ATLAS = os.path.dirname(CYCLONE)                      # phase-gyre-atlas
+PULSED = os.path.join(ATLAS, "Pulsed_BKM_study")
+SRC = HERE
 
-with open(os.path.join(DATA_DIR, "dns_summary.json"), "r", encoding="utf-8") as f:
-    SUMMARY = json.load(f)
-
-# Compact embedded DNS payload for sparklines & metrics
-embedded = {}
-for r in SUMMARY["runs"]:
-    key = f"{r['Ro']:.2f}_{r['mode']}"
-    ts = r["timeseries"]
-    # Subsample every 2 steps (81 points) to keep HTML compact
-    embedded[key] = {
-        "Ro": r["Ro"],
-        "Re": r["Re"],
-        "f_star": r["f_star"],
-        "mode": r["mode"],
-        "Omega_peak": r["Omega_peak"],
-        "dOmega_pct": r["dOmega_pct"],
-        "wmax_peak": r["wmax_peak"],
-        "dwmax_pct": r["dwmax_pct"],
-        "I_BKM": r["I_BKM"],
-        "dIBKM_pct": r["dIBKM_pct"],
-        "asym_peak": r["asym_peak"],
-        "R_eps": r["R_eps"],
-        "t": ts["t"][::2],
-        "Omega": ts["Omega"][::2],
-        "I_BKM_t": ts["I_BKM"][::2],
-        "cyc": ts["cyc"][::2],
-        "anti": ts["anti"][::2],
-    }
-
-data_json = json.dumps(embedded, ensure_ascii=False)
-
-HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Лаборатория: Циклон — Антициклон &amp; Фазовый гироскоп (BKM)</title>
-<style>
-  :root {
-    --bg: #070d1a;
-    --panel: #0e172a;
-    --border: #1f3050;
-    --text: #e6eefc;
-    --muted: #8fa5c8;
-    --cyclone: #ff6b4a;
-    --anti: #38bdf8;
-    --pulse: #34d399;
-    --amber: #fbbf24;
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0; height: 100%; width: 100%;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    overflow: hidden;
-  }
-  .app {
-    display: grid;
-    grid-template-columns: 330px 1fr;
-    height: 100vh;
-    width: 100vw;
-  }
-  @media (max-width: 820px) {
-    .app { grid-template-columns: 1fr; grid-template-rows: 52vh 1fr; }
-    aside { order: 2; border-right: none; border-top: 1px solid var(--border); }
-    main { order: 1; }
-  }
-  aside {
-    background: var(--panel);
-    border-right: 1px solid var(--border);
-    padding: 16px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .title h1 { font-size: 16px; margin: 0 0 4px; font-weight: 600; color: #f8fafc; }
-  .title p { font-size: 12px; margin: 0; color: var(--muted); line-height: 1.4; }
-  .group {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .group-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .ctrl-row { display: flex; flex-direction: column; gap: 3px; }
-  .ctrl-head {
-    display: flex; justify-content: space-between; font-size: 12.5px;
-  }
-  .ctrl-head span.val { font-variant-numeric: tabular-nums; color: #bae6fd; font-weight: 600; }
-  input[type=range] {
-    width: 100%; accent-color: var(--anti); cursor: pointer;
-  }
-  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  button {
-    background: #16233d; color: var(--text); border: 1px solid #29406b;
-    border-radius: 6px; padding: 5px 9px; font-size: 12px; cursor: pointer;
-    transition: background 0.15s;
-  }
-  button:hover { background: #1e3154; }
-  button.active { background: #1e3a5f; border-color: var(--anti); color: #fff; }
-  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
-  .toggles label { display: flex; align-items: center; gap: 5px; cursor: pointer; color: #cbd5e1; }
-  .metrics {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-  }
-  .metric-box {
-    background: #091122; border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px;
-  }
-  .metric-box .k { font-size: 10.5px; color: var(--muted); }
-  .metric-box .v { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 2px; }
-  .spark-wrap {
-    background: #091122; border: 1px solid var(--border); border-radius: 7px; padding: 8px;
-  }
-  .spark-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
-  main { position: relative; background: radial-gradient(circle at 50% 45%, #10203d 0%, #070d1a 72%); overflow: hidden; }
-  canvas#scene { width: 100%; height: 100%; display: block; cursor: grab; }
-  canvas#scene:active { cursor: grabbing; }
-  .hud {
-    position: absolute; top: 12px; left: 14px; right: 14px;
-    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
-    gap: 10px; flex-wrap: wrap;
-  }
-  .badge {
-    background: rgba(9, 17, 34, 0.82); border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 11px; font-size: 12px; color: #dbeafe;
-    backdrop-filter: blur(4px);
-  }
-  .legend-dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle;
-  }
-</style>
-</head>
-<body>
-<div class="app">
-  <aside>
-    <div class="title">
-      <h1>Циклон — Антициклон 3D</h1>
-      <p>Автономная офлайн-лаборатория вращающихся потоков (f-плоскость, Кориолис f* = 1/Ro, фазовый гироскоп БКМ).</p>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Режим DNS (встроенные данные)</div>
-      <div class="btn-row" id="roBtns">
-        <button data-ro="0.25">Ro = 0.25</button>
-        <button data-ro="0.60" class="active">Ro = 0.60</button>
-        <button data-ro="1.50">Ro = 1.50</button>
-      </div>
-      <div class="btn-row" id="modeBtns">
-        <button data-mode="ctrl">ctrl</button>
-        <button data-mode="const_bkm">const_bkm</button>
-        <button data-mode="pulsed_bkm" class="active">pulsed_bkm</button>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Параметры 3D модели</div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Время t*</span><span class="val" id="vTime">1.40</span></div>
-        <input type="range" id="sTime" min="0" max="4" step="0.05" value="1.40">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Скорость воспроизведения</span><span class="val" id="vSpeed">1.0×</span></div>
-        <input type="range" id="sSpeed" min="0" max="2.5" step="0.1" value="1.0">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Кориолис f* (1/Ro)</span><span class="val" id="vCor">1.67</span></div>
-        <input type="range" id="sCor" min="0.5" max="4.5" step="0.05" value="1.67">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Асимметрия циклон/антициклон</span><span class="val" id="vRatio">1.22×</span></div>
-        <input type="range" id="sRatio" min="0.8" max="2.2" step="0.02" value="1.22">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Тормоз фазового гироскопа g</span><span class="val" id="vG">1.00</span></div>
-        <input type="range" id="sG" min="0" max="1.5" step="0.05" value="1.00">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Угол отклонения от оси e₂</span><span class="val" id="vAngle">35°</span></div>
-        <input type="range" id="sAngle" min="0" max="90" step="1" value="35">
-      </div>
-      <div class="ctrl-row">
-        <div class="ctrl-head"><span>Порог активации C_BKM</span><span class="val" id="vCbkm">3.2</span></div>
-        <input type="range" id="sCbkm" min="1.5" max="8.0" step="0.1" value="3.2">
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Слои и камера</div>
-      <div class="toggles">
-        <label><input type="checkbox" id="tCores" checked> Ядра ζ+ / ζ−</label>
-        <label><input type="checkbox" id="tStreams" checked> Потоки ветра</label>
-        <label><input type="checkbox" id="tAxis" checked> Ось Кориолиса</label>
-        <label><input type="checkbox" id="tCompare" checked> Сравнить с ctrl</label>
-      </div>
-      <div class="btn-row">
-        <button id="btnPlay">Пауза</button>
-        <button id="camIso">Изометрия</button>
-        <button id="camTop">Вид сверху</button>
-        <button id="camSide">Сбоку</button>
-      </div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Реальные метрики DNS</div>
-      <div class="metrics">
-        <div class="metric-box"><div class="k">Ω_peak</div><div class="v" id="mOmega">—</div></div>
-        <div class="metric-box"><div class="k">I_BKM</div><div class="v" id="mIbkm">—</div></div>
-        <div class="metric-box"><div class="k">||ω||∞ пик</div><div class="v" id="mWmax">—</div></div>
-        <div class="metric-box"><div class="k">R_ε / Асимм.</div><div class="v" id="mReps">—</div></div>
-      </div>
-      <div class="spark-wrap">
-        <div class="spark-label"><span>Энстрофия Ω(t)</span><span style="color:#ff6b4a">ctrl</span> vs <span style="color:#34d399" id="sparkModeLbl">pulsed_bkm</span></div>
-        <svg id="sparkOmega" viewBox="0 0 280 68" width="100%" height="68"></svg>
-      </div>
-      <div class="spark-wrap">
-        <div class="spark-label"><span>Интеграл БКМ I_BKM(t)</span><span>t* ∈ [0, 4]</span></div>
-        <svg id="sparkIbkm" viewBox="0 0 280 68" width="100%" height="68"></svg>
-      </div>
-    </div>
-  </aside>
-
-  <main>
-    <canvas id="scene"></canvas>
-    <div class="hud">
-      <div class="badge">
-        <span class="legend-dot" style="background:var(--cyclone)"></span>Циклон (ζ &gt; 0, CCW) &nbsp;&nbsp;
-        <span class="legend-dot" style="background:var(--anti)"></span>Антициклон (ζ &lt; 0, CW)
-      </div>
-      <div class="badge" id="hudStatus">Потяните мышью для вращения 3D-сцены</div>
-    </div>
-  </main>
-</div>
-
-<script>
-const DNS = __DNS_DATA__;
-
-const state = {
-  ro: "0.60",
-  mode: "pulsed_bkm",
-  t: 1.40,
-  speed: 1.0,
-  playing: true,
-  coriolis: 1.67,
-  ratio: 1.22,
-  g: 1.0,
-  angleDeg: 35,
-  cbkm: 3.2,
-  showCores: true,
-  showStreams: true,
-  showAxis: true,
-  showCompare: true,
-  yaw: -0.62,
-  pitch: 0.48,
-  dragging: false,
-  lastX: 0,
-  lastY: 0,
-};
-
-// DOM references
-const canvas = document.getElementById("scene");
-const ctx = canvas.getContext("2d");
-
-function resize() {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(300, Math.floor(rect.height * dpr));
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-window.addEventListener("resize", resize);
-resize();
-
-// Controls binding
-document.querySelectorAll("#roBtns button").forEach(b => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll("#roBtns button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    state.ro = b.dataset.ro;
-    const f = (1.0 / parseFloat(state.ro));
-    state.coriolis = Number(f.toFixed(2));
-    document.getElementById("sCor").value = state.coriolis;
-    document.getElementById("vCor").textContent = state.coriolis.toFixed(2);
-    updateMetricsAndSparks();
-  });
-});
-
-document.querySelectorAll("#modeBtns button").forEach(b => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll("#modeBtns button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    state.mode = b.dataset.mode;
-    state.g = state.mode === "ctrl" ? 0.0 : 1.0;
-    document.getElementById("sG").value = state.g;
-    document.getElementById("vG").textContent = state.g.toFixed(2);
-    updateMetricsAndSparks();
-  });
-});
-
-function bindSlider(id, valId, fmt, key) {
-  const el = document.getElementById(id);
-  el.addEventListener("input", () => {
-    state[key] = parseFloat(el.value);
-    document.getElementById(valId).textContent = fmt(state[key]);
-    if (key === "t") updateSparkCursor();
-  });
-}
-bindSlider("sTime", "vTime", v => v.toFixed(2), "t");
-bindSlider("sSpeed", "vSpeed", v => v.toFixed(1) + "×", "speed");
-bindSlider("sCor", "vCor", v => v.toFixed(2), "coriolis");
-bindSlider("sRatio", "vRatio", v => v.toFixed(2) + "×", "ratio");
-bindSlider("sG", "vG", v => v.toFixed(2), "g");
-bindSlider("sAngle", "vAngle", v => Math.round(v) + "°", "angleDeg");
-bindSlider("sCbkm", "vCbkm", v => v.toFixed(1), "cbkm");
-
-document.getElementById("tCores").addEventListener("change", e => state.showCores = e.target.checked);
-document.getElementById("tStreams").addEventListener("change", e => state.showStreams = e.target.checked);
-document.getElementById("tAxis").addEventListener("change", e => state.showAxis = e.target.checked);
-document.getElementById("tCompare").addEventListener("change", e => { state.showCompare = e.target.checked; updateMetricsAndSparks(); });
-
-document.getElementById("btnPlay").addEventListener("click", e => {
-  state.playing = !state.playing;
-  e.target.textContent = state.playing ? "Пауза" : "Старт";
-});
-document.getElementById("camIso").addEventListener("click", () => { state.yaw = -0.62; state.pitch = 0.48; });
-document.getElementById("camTop").addEventListener("click", () => { state.yaw = 0.0; state.pitch = 1.42; });
-document.getElementById("camSide").addEventListener("click", () => { state.yaw = 0.0; state.pitch = 0.12; });
-
-// Drag to orbit
-canvas.addEventListener("pointerdown", e => {
-  state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY;
-});
-window.addEventListener("pointerup", () => state.dragging = false);
-window.addEventListener("pointermove", e => {
-  if (!state.dragging) return;
-  const dx = e.clientX - state.lastX;
-  const dy = e.clientY - state.lastY;
-  state.lastX = e.clientX; state.lastY = e.clientY;
-  state.yaw += dx * 0.008;
-  state.pitch = Math.max(0.05, Math.min(1.5, state.pitch + dy * 0.008));
-});
-
-function buildPolyline(ts, vals, maxV, color, dash="") {
-  const W = 280, H = 68, pad = 6;
-  const pts = ts.map((t, i) => {
-    const x = pad + (t / 4.0) * (W - 2 * pad);
-    const y = H - pad - (vals[i] / maxV) * (H - 2 * pad);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(" ");
-  return `<polyline fill="none" stroke="${color}" stroke-width="2" stroke-dasharray="${dash}" points="${pts}"/>`;
+LAB_DIRS = {
+    "dipole": os.path.join(CYCLONE, "lab_3d"),
+    "taylor_green": os.path.join(PULSED, "lab_3d"),
 }
 
-function updateMetricsAndSparks() {
-  const r = DNS[`${state.ro}_${state.mode}`];
-  const rc = DNS[`${state.ro}_ctrl`];
-  document.getElementById("mOmega").textContent = `${r.Omega_peak.toFixed(2)} (${r.dOmega_pct >= 0 ? "+" : ""}${r.dOmega_pct.toFixed(0)}%)`;
-  document.getElementById("mIbkm").textContent = `${r.I_BKM.toFixed(1)} (${r.dIBKM_pct >= 0 ? "+" : ""}${r.dIBKM_pct.toFixed(0)}%)`;
-  document.getElementById("mWmax").textContent = `${r.wmax_peak.toFixed(1)}`;
-  document.getElementById("mReps").textContent = `${r.R_eps.toFixed(1)}× / ${r.asym_peak.toFixed(2)}`;
-  const modeColor = state.mode === "ctrl" ? "#ff6b4a" : (state.mode === "const_bkm" ? "#38bdf8" : "#34d399");
-  const lbl = document.getElementById("sparkModeLbl");
-  lbl.textContent = state.mode;
-  lbl.style.color = modeColor;
 
-  const maxOm = Math.max(...rc.Omega, ...r.Omega) * 1.1;
-  const maxBk = Math.max(...rc.I_BKM_t, ...r.I_BKM_t) * 1.1;
-  const curX = 6 + (state.t / 4.0) * (280 - 12);
+def read(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read()
 
-  let sOm = `<rect x="${(6 + 0.75/4*268).toFixed(1)}" y="4" width="${((2.15-0.75)/4*268).toFixed(1)}" height="60" fill="rgba(52,211,153,0.10)"/>`;
-  if (state.showCompare && state.mode !== "ctrl") sOm += buildPolyline(rc.t, rc.Omega, maxOm, "#ff6b4a", "4,3");
-  sOm += buildPolyline(r.t, r.Omega, maxOm, modeColor);
-  sOm += `<line id="curOm" x1="${curX}" y1="2" x2="${curX}" y2="66" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2"/>`;
-  document.getElementById("sparkOmega").innerHTML = sOm;
 
-  let sBk = `<rect x="${(6 + 0.75/4*268).toFixed(1)}" y="4" width="${((2.15-0.75)/4*268).toFixed(1)}" height="60" fill="rgba(52,211,153,0.10)"/>`;
-  if (state.showCompare && state.mode !== "ctrl") sBk += buildPolyline(rc.t, rc.I_BKM_t, maxBk, "#ff6b4a", "4,3");
-  sBk += buildPolyline(r.t, r.I_BKM_t, maxBk, modeColor);
-  sBk += `<line id="curBk" x1="${curX}" y1="2" x2="${curX}" y2="66" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2"/>`;
-  document.getElementById("sparkIbkm").innerHTML = sBk;
-}
+def read_json(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
 
-function updateSparkCursor() {
-  const curX = 6 + (state.t / 4.0) * (280 - 12);
-  const c1 = document.getElementById("curOm");
-  const c2 = document.getElementById("curBk");
-  if (c1) { c1.setAttribute("x1", curX); c1.setAttribute("x2", curX); }
-  if (c2) { c2.setAttribute("x1", curX); c2.setAttribute("x2", curX); }
-}
 
-updateMetricsAndSparks();
+TEMPLATE = read(os.path.join(SRC, "lab3d_template.html"))
+ENGINE_JS = read(os.path.join(SRC, "lab3d_engine.js"))
+SOLVER_JS = read(os.path.join(SRC, "dns_solver.js"))
+FORECAST_JS = read(os.path.join(SRC, "forecast.js"))
 
-// Pre-seeded streamline particles around Cyclone (left) and Anticyclone (right)
-const PARTICLES = [];
-for (let i = 0; i < 420; i++) {
-  const isCyc = i < 230;
-  PARTICLES.push({
-    isCyc,
-    r: 0.25 + Math.random() * 1.15,
-    theta: Math.random() * Math.PI * 2,
-    z: -1.15 + Math.random() * 2.3,
-    spd: (0.65 + Math.random() * 0.75),
-  });
-}
+DNS_SUMMARY = read_json(os.path.join(CYCLONE, "data", "dns_summary.json"))
+TG_SWEEP = read_json(os.path.join(PULSED, "data", "bkm_multiparam_sweep.json"))
+FORECAST_DATA = read_json(os.path.join(PULSED, "data", "forecast_dataset.json"))
 
-function project(x, y, z, w, h) {
-  const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
-  const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-  const x1 = x * cy - y * sy;
-  const y1 = x * sy + y * cy;
-  const z2 = z * cp - y1 * sp;
-  const y2 = z * sp + y1 * cp;
-  const scale = Math.min(w, h) * 0.24;
-  const persp = 4.6 / (4.6 - y2 * 0.55);
-  return { sx: w * 0.5 + x1 * scale * persp, sy: h * 0.52 - z2 * scale * persp, depth: y2, s: persp };
-}
+REGIME_KEY = {0.25: "r025", 0.60: "r060", 1.50: "r150"}
 
-let lastFrame = performance.now();
-function draw(now) {
-  const dt = Math.min(0.05, (now - lastFrame) / 1000);
-  lastFrame = now;
-  if (state.playing && state.speed > 0) {
-    state.t += dt * 0.45 * state.speed;
-    if (state.t > 4.0) state.t = 0.0;
-    document.getElementById("sTime").value = state.t.toFixed(2);
-    document.getElementById("vTime").textContent = state.t.toFixed(2);
-    updateSparkCursor();
-  }
-  if (!state.dragging) {
-    state.yaw += dt * 0.08 * Math.max(0.2, state.speed * 0.5);
-  }
+# ---------------------------------------------------------------- pinned ledgers
 
-  const rect = canvas.parentElement.getBoundingClientRect();
-  const w = rect.width, h = rect.height;
-  ctx.clearRect(0, 0, w, h);
 
-  // Subtle base box grid at z = -1.25
-  ctx.strokeStyle = "rgba(71, 107, 165, 0.25)";
-  ctx.lineWidth = 1;
-  for (let g = -2; g <= 2; g += 0.5) {
-    const a = project(g, -1.6, -1.25, w, h);
-    const b = project(g, 1.6, -1.25, w, h);
-    ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
-  }
-  for (let g = -1.5; g <= 1.5; g += 0.5) {
-    const a = project(-2.0, g, -1.25, w, h);
-    const b = project(2.0, g, -1.25, w, h);
-    ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
-  }
-
-  // Active brake suppression factor
-  const inWindow = (state.mode === "const_bkm") || (state.mode === "pulsed_bkm" && state.t >= 0.75 && state.t <= 2.15);
-  const gActive = inWindow ? state.g : 0.0;
-  const brakeFactor = 1.0 - Math.min(0.65, 0.45 * gActive * Math.max(0.3, 4.0 / (state.cbkm + 1.0)));
-  const tilt = 0.26 * Math.sin(state.t * 1.1) * (1.0 / Math.max(0.8, state.coriolis * 0.6));
-  const deflRad = state.angleDeg * Math.PI / 180.0 * gActive;
-
-  // Coriolis axis
-  if (state.showAxis) {
-    const a0 = project(0, 0, -1.35, w, h);
-    const a1 = project(0, 0, 1.45, w, h);
-    ctx.strokeStyle = "rgba(186, 230, 253, 0.45)";
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath(); ctx.moveTo(a0.sx, a0.sy); ctx.lineTo(a1.sx, a1.sy); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = "#bae6fd";
-    ctx.font = "11px sans-serif";
-    ctx.fillText(`f* = ${state.coriolis.toFixed(2)}`, a1.sx + 6, a1.sy + 4);
-  }
-
-  // Render Vortex Core Rings (Cyclone warm amber/crimson, Anticyclone cool cyan)
-  if (state.showCores) {
-    const drawCore = (cx, cy, sign, colorRGB, radiusBase, intensity) => {
-      for (let z = -1.1; z <= 1.1; z += 0.22) {
-        const tx = cx + sign * tilt * Math.sin(z * 1.2) + Math.sin(deflRad) * 0.18 * z;
-        const ty = cy + 0.12 * Math.cos(z + state.t);
-        const r = radiusBase * (0.68 + 0.28 * (1 - Math.abs(z) / 1.3)) * (0.8 + 0.25 * brakeFactor);
-        ctx.beginPath();
-        const segs = 28;
-        for (let k = 0; k <= segs; k++) {
-          const ang = (k / segs) * Math.PI * 2;
-          const p = project(tx + r * Math.cos(ang), ty + r * Math.sin(ang), z, w, h);
-          if (k === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+def dipole_pinned():
+    """The 9-run pinned dipole ledger (reference curves + R_eps prices)."""
+    out = {"runs": {}, "refs": {}}
+    for r in DNS_SUMMARY["runs"]:
+        key = "{}_{}".format(REGIME_KEY[r["Ro"]], r["mode"])
+        ts = r["timeseries"]
+        out["runs"][key] = {"t": ts["t"], "Omega": ts["Omega"], "I_BKM": ts["I_BKM"]}
+        out["refs"][key] = {
+            "eps_nu": r["eps_nu_cum"],
+            "eps_gyre": r["eps_gyre_cum"],
+            "I_BKM": r["I_BKM"],
+            "Omega_peak": r["Omega_peak"],
+            "R_eps": r["R_eps"],
         }
-        const alpha = (0.22 + 0.34 * intensity * brakeFactor) * (1 - Math.abs(z) / 1.9);
-        ctx.strokeStyle = `rgba(${colorRGB}, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.6 + intensity * 1.2 * brakeFactor;
-        ctx.stroke();
-      }
-    };
-    drawCore(-0.98, 0.0, +1, "255, 110, 72", 0.56, Math.min(1.4, state.ratio * 0.9));
-    drawCore(+0.98, 0.0, -1, "56, 189, 248", 0.72, 0.85);
-  }
+    return out
 
-  // Render Spiraling Wind Streamlines
-  if (state.showStreams) {
-    const drawItems = [];
-    for (const pt of PARTICLES) {
-      const sign = pt.isCyc ? +1 : -1;
-      const cx = pt.isCyc ? -0.98 : +0.98;
-      const spin = (pt.isCyc ? state.ratio : 1.0) * (1.2 / (pt.r + 0.35)) * brakeFactor;
-      const ang = pt.theta + sign * spin * state.t * pt.spd * 1.6;
-      const tx = cx + sign * tilt * Math.sin(pt.z * 1.2) + Math.sin(deflRad) * 0.16 * pt.z;
-      const rNow = pt.r * (pt.isCyc ? 0.82 : 1.05) * (0.94 + 0.06 * Math.sin(state.t * 2 + pt.z));
-      const x = tx + rNow * Math.cos(ang);
-      const y = rNow * Math.sin(ang);
-      const p0 = project(x, y, pt.z, w, h);
-      const ang2 = ang - sign * 0.18;
-      const p1 = project(tx + rNow * Math.cos(ang2), rNow * Math.sin(ang2), pt.z - sign * 0.04, w, h);
-      drawItems.push({ p0, p1, isCyc: pt.isCyc, depth: p0.depth });
+
+def tg_pinned():
+    """The 12-run pinned Taylor-Green ledger (same shape as the dipole one)."""
+    out = {"runs": {}, "refs": {}}
+    for r in TG_SWEEP["runs"]:
+        if r["mode"] == "ctrl":
+            key = "re{}_ctrl".format(r["Re"])
+        else:
+            key = "re{}_{}_g{}".format(r["Re"], r["mode"], r["gain"])
+        out["runs"][key] = {"t": r["t"], "Omega": r["Omega"], "I_BKM": r["I_BKM"]}
+        s = r["summary"]
+        out["refs"][key] = {
+            "eps_nu": sum(r["eps"]) * 0.025,
+            "eps_gyre": 0.0,
+            "I_BKM": s["I_BKM_final"],
+            "Omega_peak": s["Omega_peak"],
+            "R_eps": s["R_eps_mean"],
+            "kicks": r["kicks"],
+            "alignment": r["alignment"],
+            "C_BKM_max": s["C_BKM_max"],
+            "E_retention_pct": s["E_retention_pct"],
+        }
+    return out
+
+
+# ------------------------------------------------------------------- the client dataset
+
+
+def trim_dataset(dataset, family):
+    """Keep only what this laboratory needs.
+
+    The full artefact carries both protocol families, the source hashes and the
+    backtest series; the browser only needs the family it runs, the matching
+    scaling laws and the matching Q-R envelope. The numbers are NOT rounded
+    here - the payload is cut, the physics is untouched.
+    """
+    out = {
+        "schema": dataset.get("schema"),
+        "meta": {
+            "created": dataset["meta"].get("created"),
+            "generator": dataset["meta"].get("generator"),
+            "grid": dataset["meta"].get("grid"),
+            "dt": dataset["meta"].get("dt"),
+            "t_end": dataset["meta"].get("t_end"),
+            "theta_b_deg": dataset["meta"].get("theta_b_deg"),
+            "units": dataset["meta"].get("units"),
+            "trimmed_to": family,
+        },
+        "bounds": dataset.get("bounds", {}),
+        "regimes": [r for r in dataset["regimes"] if r.get("family") == family],
+        "scaling": {
+            "per_family": {
+                k: v for k, v in dataset["scaling"]["per_family"].items()
+                if k.startswith(family + "|")
+            },
+            "omega1_over_omega0_vs_re_lambda": dataset["scaling"].get(
+                "omega1_over_omega0_vs_re_lambda"),
+        },
+        "qr_envelope": {family: dataset["qr_envelope"][family]},
+        "split": dataset.get("split"),
     }
-    drawItems.sort((a, b) => a.depth - b.depth);
-    for (const it of drawItems) {
-      const alpha = Math.max(0.18, Math.min(0.85, 0.52 + it.depth * 0.15));
-      ctx.strokeStyle = it.isCyc
-        ? `rgba(255, 130, 74, ${alpha.toFixed(2)})`
-        : `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
-      ctx.lineWidth = it.isCyc ? 1.5 : 1.3;
-      ctx.beginPath();
-      ctx.moveTo(it.p0.sx, it.p0.sy);
-      ctx.lineTo(it.p1.sx, it.p1.sy);
-      ctx.stroke();
-    }
-  }
+    return out
 
-  document.getElementById("hudStatus").textContent =
-    `Ro = ${state.ro} | Режим: ${state.mode} | t* = ${state.t.toFixed(2)} | ${inWindow ? "Тормоз АКТИВЕН" : "Свободная эволюция"}`;
 
-  requestAnimationFrame(draw);
+# ---------------------------------------------------------------------- the i18n
+
+I18N_COMMON = {
+    "ru": {
+        "gEngine": "\u0416\u0438\u0432\u043e\u0439 DNS-\u0434\u0432\u0438\u0433\u043e\u043a (32\u00b3)",
+        "gViz": "\u0412\u0438\u0437\u0443\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f",
+        "gMetrics": "\u0416\u0438\u0432\u044b\u0435 \u043c\u0435\u0442\u0440\u0438\u043a\u0438",
+        "gCharts": "\u0414\u0438\u043d\u0430\u043c\u0438\u043a\u0430",
+        "play": "\u041f\u0443\u0441\u043a",
+        "pause": "\u041f\u0430\u0443\u0437\u0430",
+        "reset": "\u0421\u0431\u0440\u043e\u0441",
+        "speed": "\u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c \u0441\u043e\u043b\u0432\u0435\u0440\u0430",
+        "vizVolume": "\u041e\u0431\u044a\u0451\u043c",
+        "vizSurface": "\u041f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u044c",
+        "vizHybrid": "\u0413\u0438\u0431\u0440\u0438\u0434",
+        "iso": "\u041f\u043e\u0440\u043e\u0433 \u0438\u0437\u043e\u043f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u0438 (\u0434\u043e\u043b\u044f \u2016\u03c9\u2016\u221e)",
+        "density": "\u041f\u043b\u043e\u0442\u043d\u043e\u0441\u0442\u044c",
+        "exposure": "\u042d\u043a\u0441\u043f\u043e\u0437\u0438\u0446\u0438\u044f",
+        "quality": "\u041a\u0430\u0447\u0435\u0441\u0442\u0432\u043e (\u0448\u0430\u0433\u043e\u0432)",
+        "tShadow": "\u0422\u0435\u043d\u0438",
+        "tGrid": "\u0421\u0435\u0442\u043a\u0430",
+        "tCage": "\u041a\u0430\u0440\u043a\u0430\u0441 \u0434\u043e\u043c\u0435\u043d\u0430",
+        "tGyro": "\u0413\u0438\u0440\u043e\u0441\u043a\u043e\u043f",
+        "tTracers": "\u0422\u0440\u0430\u0441\u0441\u0435\u0440\u044b",
+        "tRotate": "\u0410\u0443\u0442\u043e\u043f\u043e\u0432\u043e\u0440\u043e\u0442",
+        "m_t": "\u0432\u0440\u0435\u043c\u044f t*",
+        "m_Omega": "\u044d\u043d\u0441\u0442\u0440\u043e\u0444\u0438\u044f \u03a9",
+        "m_wmax": "\u2016\u03c9\u2016\u221e",
+        "m_ibkm": "I_BKM",
+        "m_fps": "\u043a\u0430\u0434\u0440\u044b / \u0448\u0430\u0433\u0438",
+        "omega": "\u03a9(t) \u2014 \u044d\u043d\u0441\u0442\u0440\u043e\u0444\u0438\u044f",
+        "ibkm": "I_BKM(t) \u2014 \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u0439 \u0411\u041a\u041c",
+        "legendCyc": "\u0446\u0438\u043a\u043b\u043e\u043d \u03b6>0",
+        "legendAnti": "\u0430\u043d\u0442\u0438\u0446\u0438\u043a\u043b\u043e\u043d \u03b6<0",
+        "legendGyro": "\u0444\u0430\u0437\u043e\u0432\u044b\u0439 \u0433\u0438\u0440\u043e\u0441\u043a\u043e\u043f B_\u03b8",
+        "legendHint": "\u0442\u044f\u043d\u0438\u0442\u0435 \u2014 \u043e\u0440\u0431\u0438\u0442\u0430, \u043a\u043e\u043b\u0435\u0441\u043e \u2014 \u043c\u0430\u0441\u0448\u0442\u0430\u0431, \u043f\u0440\u043e\u0431\u0435\u043b \u2014 \u043f\u0443\u0441\u043a/\u043f\u0430\u0443\u0437\u0430, 1/2/3 \u2014 \u0440\u0435\u0436\u0438\u043c",
+        "brakeOn": "\u0422\u041e\u0420\u041c\u041e\u0417 \u0410\u041a\u0422\u0418\u0412\u0415\u041d",
+        "brakeOff": "\u0441\u0432\u043e\u0431\u043e\u0434\u043d\u0430\u044f \u044d\u0432\u043e\u043b\u044e\u0446\u0438\u044f",
+        "engineError": "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u043e\u043b\u0432\u0435\u0440:",
+        "webglError": "\u041d\u0443\u0436\u0435\u043d \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u0441 WebGL2:",
+        "gForecast": "\u041f\u0440\u043e\u0433\u043d\u043e\u0437 (\u0430\u0440\u0445\u0438\u0432)",
+        "fSurrogate": "\u0441\u0443\u0440\u0440\u043e\u0433\u0430\u0442 \u03a9(t*)",
+        "fBand": "\u043f\u043e\u043b\u043e\u0441\u0430 \u0430\u0440\u0445\u0438\u0432\u0430",
+        "fScaling": "\u043c\u0430\u0441\u0448\u0442\u0430\u0431\u043d\u044b\u0439 \u0437\u0430\u043a\u043e\u043d \u03a9_peak",
+        "fGuard": "Q\u2013R guard",
+        "guardNote": "\u0413\u0440\u0430\u043d\u0438\u0446\u0430 \u0440\u0435\u0436\u0438\u043c\u0430 \u043f\u043e\u0440\u0443\u0448\u0435\u043d\u043d\u043e\u0433\u043e \u0430\u0442\u0442\u0440\u0430\u043a\u0442\u043e\u0440\u0430:",
+        "guardProvisional": "\u0421\u0432\u0435\u0440\u043a\u0430 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043d\u043e \u0434\u043e t* = 3.0 \u2014 \u0432\u0435\u0440\u0434\u0438\u043a\u0442 \u043f\u0440\u0435\u0432\u0443\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439.",
+        "guardSource": "\u0421\u0443\u0440\u0440\u043e\u0433\u0430\u0442:",
+        "guardPool": "\u0423 \u0430\u0440\u0445\u0438\u0432\u0430 \u043d\u0435\u0442 \u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b\u0430 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043a\u0438 \u2014 \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u0431\u0435\u0440\u0451\u0442\u0441\u044f \u0441 \u043f\u0443\u043b\u043e\u043c \u0441\u0430\u043c\u043e\u0433\u043e \u0430\u0440\u0445\u0438\u0432\u0430.",
+        "outOfRange": "\u0432\u043d\u0435",
+        "flatFamily": "\u043f\u043b\u043e\u0441\u043a\u043e\u0435 \u0441\u0435\u043c\u0435\u0439\u0441\u0442\u0432\u043e",
+        "forecastLegend": "\u0441\u0443\u0440\u0440\u043e\u0433\u0430\u0442 \u2014 \u0430\u0440\u0445\u0438\u0432\u043d\u043e\u0435 \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u0432 \u0442\u0435\u043a\u0443\u0449\u0438\u0439 \u043c\u043e\u043c\u0435\u043d\u0442; \u043f\u043e\u043b\u043e\u0441\u0430 \u2014 \u0440\u0430\u0437\u0431\u0440\u043e\u0441 \u0434\u0432\u0443\u0445 \u043e\u0431\u0440\u0430\u043c\u043b\u044f\u044e\u0449\u0438\u0445 \u0430\u0440\u0445\u0438\u0432\u043d\u044b\u0445 \u043f\u0440\u043e\u0433\u043e\u043d\u043e\u0432; \u043c\u0430\u0441\u0448\u0442\u0430\u0431\u043d\u044b\u0439 \u0437\u0430\u043a\u043e\u043d \u2014 \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043e\u0442 \u0436\u0438\u0432\u043e\u0433\u043e \u043f\u0438\u043a\u0430; Q\u2013R guard \u2014 \u0441\u0432\u0435\u0440\u043a\u0430 \u0441 \u0430\u0440\u0445\u0438\u0432\u043d\u043e\u0439 \u043e\u0433\u0438\u0431\u0430\u0449\u0435\u0439.",
+    },
+    "en": {
+        "gEngine": "Live DNS engine (32\u00b3)",
+        "gViz": "Visualisation",
+        "gMetrics": "Live metrics",
+        "gCharts": "Dynamics",
+        "play": "Run",
+        "pause": "Pause",
+        "reset": "Reset",
+        "speed": "Solver speed",
+        "vizVolume": "Volume",
+        "vizSurface": "Surface",
+        "vizHybrid": "Hybrid",
+        "iso": "Isosurface threshold (share of \u2016\u03c9\u2016\u221e)",
+        "density": "Density",
+        "exposure": "Exposure",
+        "quality": "Quality (steps)",
+        "tShadow": "Shadows",
+        "tGrid": "Grid",
+        "tCage": "Domain cage",
+        "tGyro": "Gyroscope",
+        "tTracers": "Tracers",
+        "tRotate": "Auto-rotate",
+        "m_t": "time t*",
+        "m_Omega": "enstrophy \u03a9",
+        "m_wmax": "\u2016\u03c9\u2016\u221e",
+        "m_ibkm": "I_BKM",
+        "m_fps": "frames / steps",
+        "omega": "\u03a9(t) \u2014 enstrophy",
+        "ibkm": "I_BKM(t) \u2014 BKM criterion",
+        "legendCyc": "cyclone \u03b6>0",
+        "legendAnti": "anticyclone \u03b6<0",
+        "legendGyro": "phase gyroscope B_\u03b8",
+        "legendHint": "drag to orbit, wheel to zoom, space = play/pause, 1/2/3 = mode",
+        "brakeOn": "BRAKE ACTIVE",
+        "brakeOff": "free evolution",
+        "engineError": "The solver could not start:",
+        "webglError": "A WebGL2 browser is required:",
+        "gForecast": "Forecast (archive)",
+        "fSurrogate": "surrogate \u03a9(t*)",
+        "fBand": "archive band",
+        "fScaling": "scaling law \u03a9_peak",
+        "fGuard": "Q\u2013R guard",
+        "guardNote": "Q\u2013R guard of the running field:",
+        "guardProvisional": "Provisional until t* = 3.0 \u2014 the verdict is a running estimate.",
+        "guardSource": "Surrogate:",
+        "guardPool": "The archive has no counterpart for this protocol — the verdict is compared with the whole archived pool.",
+        "outOfRange": "out",
+        "flatFamily": "flat family",
+        "forecastLegend": "surrogate — the archived expectation at the current time; band — the spread of the two bracketing archived runs; scaling law — the archived law and the offset of the live peak; Q–R guard — the check against the archived envelope.",
+    },
 }
-requestAnimationFrame(draw);
-</script>
-</body>
-</html>
-"""
 
-html_out = HTML_TEMPLATE.replace("__DNS_DATA__", data_json)
-out_path = os.path.join(LAB_DIR, "index.html")
-with open(out_path, "w", encoding="utf-8") as f:
-    f.write(html_out)
+I18N_FAMILY = {
+    "dipole": {
+        "ru": {
+            "title": "\u0426\u0438\u043a\u043b\u043e\u043d \u2014 \u0410\u043d\u0442\u0438\u0446\u0438\u043a\u043b\u043e\u043d 3D \u00b7 \u0436\u0438\u0432\u043e\u0439 DNS",
+            "subtitle": "\u0410\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u0430\u044f \u043e\u0444\u043b\u0430\u0439\u043d-\u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f: 32\u00b3 \u043f\u0441\u0435\u0432\u0434\u043e\u0441\u043f\u0435\u043a\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u0441\u043e\u043b\u0432\u0435\u0440 \u041d\u0421 \u0441 \u0444\u0430\u0437\u043e\u0432\u044b\u043c \u0433\u0438\u0440\u043e\u0441\u043a\u043e\u043f\u043e\u043c B_\u03b8, \u043e\u0442\u0440\u0435\u043d\u0434\u0435\u0440\u0435\u043d\u043d\u044b\u0439 WebGL2-\u043e\u0431\u044a\u0451\u043c\u043d\u044b\u043c \u0440\u0435\u0439\u043a\u0430\u0441\u0442\u0438\u043d\u0433\u043e\u043c. \u041d\u043e\u043b\u044c CDN, \u043d\u043e\u043b\u044c \u0441\u0431\u043e\u0440\u043a\u0438.",
+            "r025": "\u0421\u0438\u043d\u043e\u043f\u0442\u0438\u043a\u0430 Ro=0.25",
+            "r060": "\u0412\u043d\u0435\u0442\u0440\u043e\u043f\u0438\u043a\u0430 Ro=0.60",
+            "r150": "\u0422\u0440\u043e\u043f\u0438\u043a\u0430 Ro=1.50",
+            "ctrl": "\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c",
+            "const_bkm": "\u0411\u041a\u041c: \u043f\u043e\u0441\u0442\u043e\u044f\u043d\u044b\u0439",
+            "pulsed_bkm": "\u0411\u041a\u041c: \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439",
+            "m_asym": "\u0430\u0441\u0438\u043c\u043c\u0435\u0442\u0440\u0438\u044f \u03b6+/|\u03b6\u2212|",
+            "m_gEff": "\u0433\u0435\u0439\u0442 g_eff",
+            "m_reps": "\u0446\u0435\u043d\u0430 R_\u03b5",
+            "notePinned": "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u044b\u0435 \u043a\u043e\u043d\u0441\u0442\u0430\u043d\u0442\u044b: <b>N=32</b>, <b>dt=0.025</b>, <b>T=4.0</b>, <b>c_bkm=3.2</b>, \u043e\u043a\u043d\u043e \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u0430 <b>[0.75, 2.15]</b>, <b>\u03b8_b = arcsin b = 3.5765\u00b0</b>. \u041f\u0443\u043d\u043a\u0442\u0438\u0440 \u043d\u0430 \u0433\u0440\u0430\u0444\u0438\u043a\u0430\u0445 \u2014 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u043e\u043d \u0438\u0437 \u0437\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u043e\u0433\u043e \u0430\u0440\u0445\u0438\u0432\u0430.",
+        },
+        "en": {
+            "title": "Cyclone \u2014 Anticyclone 3D \u00b7 live DNS",
+            "subtitle": "Autonomous offline laboratory: a 32\u00b3 pseudo-spectral NS solver with the phase gyroscope B_\u03b8, rendered by WebGL2 volume raymarching. Zero CDN, zero build step.",
+            "r025": "Synoptic Ro=0.25",
+            "r060": "Extratropical Ro=0.60",
+            "r150": "Tropical Ro=1.50",
+            "ctrl": "control",
+            "const_bkm": "BKM: constant",
+            "pulsed_bkm": "BKM: pulsed",
+            "m_asym": "asymmetry \u03b6+/|\u03b6\u2212|",
+            "m_gEff": "gate g_eff",
+            "m_reps": "price R_\u03b5",
+            "notePinned": "Pinned constants: <b>N=32</b>, <b>dt=0.025</b>, <b>T=4.0</b>, <b>c_bkm=3.2</b>, pulse window <b>[0.75, 2.15]</b>, <b>\u03b8_b = arcsin b = 3.5765\u00b0</b>. Dashed curves are the pinned control run.",
+        },
+    },
+    "taylor_green": {
+        "ru": {
+            "title": "Taylor\u2013Green \u00b7 \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u0411\u041a\u041c \u00b7 \u0436\u0438\u0432\u043e\u0439 DNS",
+            "subtitle": "\u041e\u0444\u043b\u0430\u0439\u043d-\u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u044f Taylor\u2013Green (32\u00b3): \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u044b\u0439 \u0442\u043e\u0440\u043c\u043e\u0437 \u0432\u0440\u0430\u0449\u0435\u043d\u0438\u044f B_\u03b8 \u043f\u043e \u0430\u0440\u0445\u0438\u0432\u043d\u043e\u043c\u0443 \u0442\u0430\u0439\u043c-\u0441\u0435\u0440\u0438\u0438. \u041f\u0440\u043e\u0433\u043d\u043e\u0437\u044b \u0441\u0432\u0435\u0440\u044f\u044e\u0442\u0441\u044f \u0441 \u0437\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u044b\u043c \u0430\u0440\u0445\u0438\u0432\u043e\u043c.",
+            "re500": "Re = 500",
+            "re1000": "Re = 1000",
+            "re1600": "Re = 1600",
+            "ctrl": "\u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c",
+            "bkm05": "\u0411\u041a\u041c \u00d7 0.5",
+            "bkm10": "\u0411\u041a\u041c \u00d7 1.0",
+            "enstrophy05": "\u044d\u043d\u0441\u0442\u0440\u043e\u0444\u0438\u044f \u00d7 0.5",
+            "m_cBKM": "\u043a\u0440\u0438\u0442\u0435\u0440\u0438\u0439 C_BKM",
+            "m_align2": "\u0432\u044b\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u043e\u0442 e\u2082",
+            "m_kicks": "\u043a\u0438\u043a\u0438 B_\u03b8",
+            "notePinned": "\u0417\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u044b\u0435 \u043a\u043e\u043d\u0441\u0442\u0430\u043d\u0442\u044b: <b>N=32</b>, <b>dt=0.025</b>, <b>T=10.0</b>, <b>\u03b8_b = arcsin b = 3.5765\u00b0</b>, \u043a\u0438\u043a B_\u03b8 \u0441\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u043d\u0430 \u0440\u043e\u0441\u0442\u0435 \u2016\u03c9\u2016\u221e \u0438\u043b\u0438 \u03a9. \u041f\u0443\u043d\u043a\u0442\u0438\u0440 \u2014 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u043e\u043d \u0438\u0437 \u0437\u0430\u043a\u0440\u0435\u043f\u043b\u0451\u043d\u043d\u043e\u0433\u043e \u0430\u0440\u0445\u0438\u0432\u0430.",
+        },
+        "en": {
+            "title": "Taylor\u2013Green \u00b7 pulsed BKM \u00b7 live DNS",
+            "subtitle": "Offline Taylor\u2013Green laboratory (32\u00b3): the pulsed B_\u03b8 brake is armed on a rising \u2016\u03c9\u2016\u221e or \u03a9. The forecast layer compares the live run with the pinned archive.",
+            "re500": "Re = 500",
+            "re1000": "Re = 1000",
+            "re1600": "Re = 1600",
+            "ctrl": "control",
+            "bkm05": "BKM \u00d7 0.5",
+            "bkm10": "BKM \u00d7 1.0",
+            "enstrophy05": "enstrophy \u00d7 0.5",
+            "m_cBKM": "BKM threshold C_BKM",
+            "m_align2": "alignment off e\u2082",
+            "m_kicks": "B_\u03b8 kicks",
+            "notePinned": "Pinned constants: <b>N=32</b>, <b>dt=0.025</b>, <b>T=10.0</b>, <b>\u03b8_b = arcsin b = 3.5765\u00b0</b>; the B_\u03b8 kicks fire on a rising \u2016\u03c9\u2016\u221e or \u03a9. Dashed curves are the pinned control run.",
+        },
+    },
+}
 
-print(f"Generated standalone 3D lab: {out_path} ({os.path.getsize(out_path)/1024:.1f} KB)")
+
+def i18n_for(family, lang):
+    out = dict(I18N_COMMON[lang])
+    out.update(I18N_FAMILY[family][lang])
+    return out
+
+
+# --------------------------------------------------------------------- the configs
+
+DIPOLE_CONFIG = {
+    "family": "dipole",
+    "forecastFamily": "dipole",
+    "N": 32, "T": 4.0, "dt": 0.025, "tOn": 0.75, "tOff": 2.15, "tracers": 1400,
+    "hudStyle": "dipole",
+    "qrProtocol": "sample3000",
+    # the archived Q-R envelope of the dipole is measured at the peak state
+    "qrProvisionalUntil": 3.0,
+    "gyro": True,
+    "defaultRegime": 1,
+    "metrics": ["t", "Omega", "wmax", "ibkm", "asym", "gEff", "reps", "fps"],
+    "regimes": [
+        {"key": "r025", "i18n": "r025", "ro": 0.25, "re": 800, "pin": "r025", "qrId": "ro0.25"},
+        {"key": "r060", "i18n": "r060", "ro": 0.60, "re": 1000, "pin": "r060", "qrId": "ro0.6"},
+        {"key": "r150", "i18n": "r150", "ro": 1.50, "re": 1400, "pin": "r150", "qrId": "ro1.5"},
+    ],
+    "modes": [
+        {"key": "ctrl", "i18n": "ctrl", "pin": "ctrl", "solMode": "ctrl",
+         "fcMode": "ctrl", "qrMode": "ctrl", "gain": 0.0},
+        {"key": "const_bkm", "i18n": "const_bkm", "pin": "const_bkm", "solMode": "const_bkm",
+         "fcMode": "const_bkm", "qrMode": "const_bkm", "gain": 1.0},
+        {"key": "pulsed_bkm", "i18n": "pulsed_bkm", "pin": "pulsed_bkm", "solMode": "pulsed_bkm",
+         "fcMode": "pulsed_bkm", "qrMode": "pulsed_bkm", "gain": 1.0},
+    ],
+}
+
+TG_CONFIG = {
+    "family": "taylor_green",
+    "forecastFamily": "taylor_green",
+    "N": 32, "T": 10.0, "dt": 0.025, "tOn": 0.4, "tOff": 10.0, "tracers": 1400,
+    "hudStyle": "re",
+    "qrProtocol": "full",
+    # the archived Q-R envelope of Taylor-Green is measured at t = 8.0
+    "qrProvisionalUntil": 8.0,
+    "gyro": False,
+    "defaultRegime": 1,
+    "metrics": ["t", "Omega", "wmax", "ibkm", "cBKM", "align2", "kicks", "fps"],
+    "regimes": [
+        {"key": "re500", "i18n": "re500", "ro": None, "re": 500, "pin": "re500", "qrId": "re1600"},
+        {"key": "re1000", "i18n": "re1000", "ro": None, "re": 1000, "pin": "re1000", "qrId": "re1600"},
+        {"key": "re1600", "i18n": "re1600", "ro": None, "re": 1600, "pin": "re1600", "qrId": "re1600"},
+    ],
+    "modes": [
+        {"key": "ctrl", "i18n": "ctrl", "pin": "ctrl", "solMode": "ctrl",
+         "fcMode": "ctrl", "qrMode": "ctrl", "gain": 0.0},
+        {"key": "bkm05", "i18n": "bkm05", "pin": "bkm_g0.5", "solMode": "bkm",
+         "fcMode": "bkm", "qrMode": "bkm", "gain": 0.5},
+        {"key": "bkm10", "i18n": "bkm10", "pin": "bkm_g1", "solMode": "bkm",
+         "fcMode": "bkm", "qrMode": "bkm", "gain": 1.0},
+        {"key": "enstrophy05", "i18n": "enstrophy05", "pin": "enstrophy_g0.5", "solMode": "enstrophy",
+         "fcMode": "enstrophy", "qrMode": "enstrophy", "gain": 0.5},
+    ],
+}
+
+LABS = {
+    "dipole": {"config": DIPOLE_CONFIG, "pinned": dipole_pinned()},
+    "taylor_green": {"config": TG_CONFIG, "pinned": tg_pinned()},
+}
+
+
+def js_string(text):
+    """Embed a JS source as a string literal (safe for </script> sequences)."""
+    return json.dumps(text.replace("</script", "<\\/script"), ensure_ascii=False)
+
+
+def build(family, lang):
+    spec = LABS[family]
+    html = TEMPLATE
+    html = html.replace("{{LANG}}", lang)
+    html = html.replace("{{TITLE}}", i18n_for(family, lang)["title"])
+    html = html.replace("{{ENGINE_SOURCE}}", ENGINE_JS.replace("</script", "<\\/script"))
+    html = html.replace("{{DNS_SOLVER_SOURCE}}", js_string(SOLVER_JS))
+    html = html.replace("{{FORECAST_JS}}", FORECAST_JS.replace("</script", "<\\/script"))
+    html = html.replace("{{PINNED_JSON}}", json.dumps(spec["pinned"], ensure_ascii=False))
+    html = html.replace("{{LAB_CONFIG_JSON}}", json.dumps(spec["config"], ensure_ascii=False))
+    html = html.replace(
+        "{{FORECAST_DATA}}",
+        json.dumps(trim_dataset(FORECAST_DATA, family), ensure_ascii=False, separators=(",", ":")))
+    html = html.replace("{{I18N_JSON}}", json.dumps(i18n_for(family, lang), ensure_ascii=False))
+    out_dir = LAB_DIRS[family]
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, "index.html" if lang == "ru" else "index_EN.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("Generated standalone 3D lab [{}|{}]: {} ({:.1f} KB)".format(
+        family, lang, out, os.path.getsize(out) / 1024.0))
+
+
+if __name__ == "__main__":
+    for fam in ("dipole", "taylor_green"):
+        build(fam, "ru")
+        build(fam, "en")

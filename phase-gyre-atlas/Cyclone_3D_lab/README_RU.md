@@ -30,9 +30,9 @@
 | **Режимы** | синоптический (`Ro=0.25, f*=4.00, Re=800`) · внетропический (`0.60, 1.67, 1000`) · тропическое ядро (`1.50, 0.67, 1400`) |
 | **Управления** | `ctrl` (контроль) · `const_bkm` (постоянный тормоз) · `pulsed_bkm` (импульсный тормоз) |
 | **Данные** | [`data/dns_metrics.csv`](data/README.md) (траектории метрик) · [`data/dns_summary.json`](data/README.md) (сводка) · [`data/snapshots_ro06.npz`](data/README.md) (3D-снапшоты) |
-| **Код** | [`src/simulate_dns.py`](src/README.md) (солвер) · [`src/make_figures.py`](src/README.md) · [`src/render_video.py`](src/README.md) · [`src/build_lab_3d.py`](src/README.md) |
+| **Код** | [`src/simulate_dns.py`](src/README.md) (солвер) · [`src/dns_solver.js`](src/README.md) (браузерный порт) · [`src/lab3d_engine.js`](src/README.md) (WebGL2-рендерер) · [`src/forecast.js`](src/README.md) (прогнозный слой) · [`src/make_figures.py`](src/README.md) · [`src/render_video.py`](src/README.md) · [`src/build_lab_3d.py`](src/README.md) |
 | **Видео** | [`cyclone_anticyclone_dns_3d.mp4`](cyclone_anticyclone_dns_3d.mp4) — 1280×720, 20 fps, рендер прямо из 3D-полей завихренности |
-| **Лаборатория** | [`lab_3d/index.html`](lab_3d/README.md) — автономная интерактивная 3D-сцена (RU/EN) |
+| **Лаборатория** | [`lab_3d/index.html`](lab_3d/README.md) — автономная интерактивная 3D-лаборатория (RU/EN): закреплённый DNS 32³ считается прямо в браузере и рисуется WebGL2-объёмным рейкастером, с **панелью прогноза по архиву** (суррогат, масштабный закон, живой Q–R guard) |
 | **Отчёт** | [`reports/cyclone_report.html`](reports/README.md) — статический, mobile-first, без JS |
 
 **Содержание**
@@ -113,12 +113,38 @@ flowchart LR
 
 | 📁 раздел | 📖 README | что внутри |
 |---|---|---|
-| [`src/`](src/README.md) | [→](src/README.md) | `simulate_dns.py` — 3D псевдоспектральный солвер НС с Кориолисом и фазовым гироскопом · `make_figures.py` · `render_video.py` · `build_lab_3d.py` |
+| [`src/`](src/README.md) | [→](src/README.md) | `simulate_dns.py` — 3D псевдоспектральный солвер НС с Кориолисом и фазовым гироскопом · `dns_solver.js` — его браузерный порт + Web-Worker (семейства дипольная **и** Тейлор–Грин) · `lab3d_engine.js` — WebGL2-объёмный рендерер · `forecast.js` — прогнозный слой · `make_figures.py` · `render_video.py` · `build_lab_3d.py` |
 | [`data/`](data/README.md) | [→](data/README.md) | `dns_metrics.csv` — траектории метрик 9 прогонов · `dns_summary.json` — сводка · `snapshots_ro06.npz` — 3D-снапшоты |
 | [`figures/`](figures/README.md) | [→](figures/README.md) | 4 PNG-графика + GIF «гонка тормозов БКМ» |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | `cyclone_report.html` (RU) + `cyclone_report_EN.html` — статические отчёты |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | `index.html` (RU) + `index_EN.html` — автономная 3D-лаборатория |
 | корень | — | `cyclone_anticyclone_dns_3d.mp4` · `requirements.txt` · `README.md`/`README_RU.md` |
+
+## 🔮 Панель прогноза — предсказание, опирающееся на архив
+
+Лаборатория — не только рендерер: она **предсказывает**, и каждое
+предсказание прослеживается до архивного прогона. Три режима, одна страница:
+
+| режим | что показывает страница | архив, с которым это сверяется |
+|---|---|---|
+| **суррогат** | архивное ожидание `Ω(t*)` для выбранного протокола и честную полосу между двумя обрамляющими прогонами | 21 архивный прогон из `Pulsed_BKM_study/data/forecast_dataset.json` |
+| **масштабный закон** | подобранный `Ω_peak ~ a·x^p` и отклонение живого прогона | тот же артефакт, с границами применимости |
+| **Q–R guard** | живые инварианты против архивной огибающей (p99, наблюдаемый экстремум, доля вихревого растяжения) | архивные Q–R огибающие, **сопоставленные по протоколу и нормировке самого архива** |
+
+Бэктест (`Pulsed_BKM_study/src/backtest_forecast.py`) измеряет обещания панели числами:
+
+| эксперимент | результат |
+|---|---|
+| leave-one-out внутри семейства протоколов | MAE `0.08…1.33` по `Ω` (внутри коридора 2–7 %, на его краях 30–46 %) |
+| масштабный закон между протоколами | пик контрольного семейства, предсказанный по импульсному: **средняя ошибка 7.5 %** |
+| скользящее окно по архивным рядам | локальный тренд бьёт персистентность на всех горизонтах (MAE `0.02…0.42` против `0.08…1.50`) |
+| Q–R guard на архивных состояниях | **0 ложных срабатываний** из 12 состояний |
+
+Пределы указаны прямо в панели: запрос вне архивного коридора обрезается и
+помечается, плоское семейство (`const_bkm`) показывается как плоское, а не как
+степенной закон, и вердикт Q–R помечается предварительным до `t* = 3.0`.
+
+---
 
 ## ⚙️ Воспроизведение
 
@@ -127,7 +153,16 @@ pip install -r requirements.txt
 python3 src/simulate_dns.py      # 9 прогонов: 3 режима × 3 управления
 python3 src/make_figures.py      # 4 графика в figures/
 python3 src/render_video.py      # видео 1280×720 из 3D-полей
-python3 src/build_lab_3d.py      # сборка автономной 3D-лаборатории
+python3 src/build_lab_3d.py      # сборка автономных 3D-лабораторий (RU + EN, оба семейства)
+python3 src/verify_lab_3d.py --all  # браузерный солвер против закреплённого реестра
+```
+
+Прогнозный слой живёт в соседнем исследовании и собирается так же:
+
+```bash
+python3 ../Pulsed_BKM_study/src/build_forecast_dataset.py   # схема прогнозного датасета
+python3 ../Pulsed_BKM_study/src/backtest_forecast.py        # MAE / RMSE
+node    ../Pulsed_BKM_study/src/verify_tg_lab.js            # браузерный солвер Тейлор–Грина против архива
 ```
 
 <details>

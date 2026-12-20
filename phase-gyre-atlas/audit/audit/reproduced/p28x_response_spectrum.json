@@ -1,0 +1,822 @@
+{
+ "program": "P28X_response_spectrum",
+ "title": "The response spectrum of the phase rotation: exact shields, a near-shield, and the cubic channel",
+ "date": "2026-12-18",
+ "question": "Which invariants does the phase rotation B_theta preserve exactly, which does it merely suppress, and where does the linear response live?",
+ "laws": {
+  "L0": "fixed-point no-go: a Beltrami field (u || omega) is an exact fixed point of B_theta for every theta - the coherence channel vanishes on the whole Beltrami family",
+  "L1": "axis law: B_theta depends only on n = omega/|omega|, never on |omega| (positive rescaling)",
+  "L2": "energy shield (exact): |B_theta u|^2 = |u|^2 pointwise",
+  "L3": "helicity shield (exact at first order): H1 = 2 int (n x u).omega = 0 identically; the leading change is O(theta^2), even, with H2 = 1/2 int (n x u).curl(n x u)",
+  "L4": "enstrophy near-shield: Omega1 = int omega.curl(n x u) is small but not identically zero; the even O(theta^2) part dominates, with Omega2 = 1/2 int |curl(n x u)|^2 + int omega.curl(u2), u2 = -1/2 u_perp",
+  "L5": "cubic channel: F[u] = int u_i u_j S_ij has a strong O(theta) odd response; F1 = int (u1_i u_j + u_i u1_j)S_ij + int u_i u_j S^1_ij",
+  "L6": "universality: the classification (exact energy, exact first-order helicity, near-shield for enstrophy, strong cubic channel) holds on all four fields"
+ },
+ "device": {
+  "b": 0.06238119412102824,
+  "theta_b": 0.062421723636155446,
+  "grid": 96,
+  "thetas": [
+   0.01,
+   0.02,
+   0.04,
+   0.062421723636155446,
+   0.08
+  ],
+  "alphas": [
+   0.5,
+   2.0
+  ],
+  "seed": 20261228,
+  "field_names": [
+   "Gaussian_random",
+   "ABC_Beltrami",
+   "Taylor-Green",
+   "helical"
+  ]
+ },
+ "cases": [
+  {
+   "name": "Gaussian_random",
+   "E0": 0.0057828074933491775,
+   "H0": 2.185345003916095e-19,
+   "O0": 1.2955545525524665,
+   "F0": -2.9985297205047253e-24,
+   "H1": 0.0,
+   "O1": 2.938682726837268e-06,
+   "H2": 4.3872596858751126e-07,
+   "O2": 0.2680092569792589,
+   "F1": -6.099529781595538e-06,
+   "H1_rel": 0.0,
+   "O1_rel": 2.2682817339088923e-06,
+   "misalignment_mean": 0.7848696804045927,
+   "max_u1": 0.00031600179302224065,
+   "beltrami_shift_theta_b": 1.977940780553675e-05,
+   "beltrami_F_shift_theta_b": 3.791124574979273e-07,
+   "axis_law_max": 0.0,
+   "energy_max_rel": 1.4998973059123249e-16,
+   "response": [
+    {
+     "theta": 0.01,
+     "dE": 0.0,
+     "H_odd": 2.8918671523564955e-11,
+     "H_even": 4.38711343652654e-11,
+     "O_odd": 2.940752086288967e-08,
+     "O_even": 2.6802205463916096e-05,
+     "F_odd": -6.09885833475079e-08,
+     "F_even": -8.165285806801333e-15
+    },
+    {
+     "theta": 0.02,
+     "dE": 1.4998973059123249e-16,
+     "H_odd": 2.313320212573081e-10,
+     "H_even": 1.7546698990470388e-10,
+     "O_odd": 5.893918975097279e-08,
+     "O_even": 0.00010722417787900618,
+     "F_odd": -1.2193688534976052e-07,
+     "F_even": -3.264945880050535e-14
+    },
+    {
+     "theta": 0.04,
+     "dE": 1.4998973059123249e-16,
+     "H_odd": 1.8501010289465858e-09,
+     "H_even": 7.0158725011251e-10,
+     "O_odd": 1.18871186671754e-07,
+     "O_even": 0.0004291423379023662,
+     "F_odd": -2.435516838530247e-07,
+     "F_even": -1.3041097839289394e-13
+    },
+    {
+     "theta": 0.062421723636155446,
+     "dE": 0.0,
+     "H_odd": 7.027055277719751e-09,
+     "H_even": 1.7072641042795047e-09,
+     "O_odd": 1.88465938744109e-07,
+     "O_even": 0.0010462320561566152,
+     "F_odd": -3.791121407785748e-07,
+     "F_even": -3.1671935247642357e-13
+    },
+    {
+     "theta": 0.08,
+     "dE": 0.0,
+     "H_odd": 1.4783054364717979e-08,
+     "H_even": 2.8018612361994515e-09,
+     "O_odd": 2.456726928556918e-07,
+     "O_even": 0.001720494896277902,
+     "F_odd": -4.845319122711234e-07,
+     "F_even": -5.186602523058458e-13
+    }
+   ],
+   "laws": [
+    {
+     "theta": 0.01,
+     "H_sym": 8.77422687305308e-11,
+     "H_pred": 8.774519371750226e-11,
+     "H_err": 2.9249869714548157e-15,
+     "H_rel": 2.6516316692623936e-06,
+     "O_sym": 5.360441092783219e-05,
+     "O_pred": 5.3601851395851787e-05,
+     "O_err": 2.5595319804046744e-09,
+     "O_rel": 4.775081296170966e-05
+    },
+    {
+     "theta": 0.02,
+     "H_sym": 3.5093397980940776e-10,
+     "H_pred": 3.5098077487000903e-10,
+     "H_err": 4.67950606012749e-14,
+     "H_rel": 4.242181789742383e-05,
+     "O_sym": 0.00021444835575801235,
+     "O_pred": 0.00021440740558340715,
+     "O_err": 4.095017460520843e-08,
+     "O_rel": 0.00019099235165773368
+    },
+    {
+     "theta": 0.04,
+     "H_sym": 1.40317450022502e-09,
+     "H_pred": 1.4039230994800361e-09,
+     "H_err": 7.485992550161087e-13,
+     "H_rel": 0.0005332195583172351,
+     "O_sym": 0.0008582846758047324,
+     "O_pred": 0.0008576296223336286,
+     "O_err": 6.5505347110386e-07,
+     "O_rel": 0.0007637952958311368
+    },
+    {
+     "theta": 0.062421723636155446,
+     "H_sym": 3.4145282085590095e-09,
+     "H_pred": 3.4189665375176067e-09,
+     "H_err": 4.43832895859723e-12,
+     "H_rel": 0.0012981492828004534,
+     "O_sym": 0.0020924641123132304,
+     "O_pred": 0.002088580906909022,
+     "O_err": 3.883205404208497e-06,
+     "O_rel": 0.0018592554357663908
+    },
+    {
+     "theta": 0.08,
+     "H_sym": 5.603722472398903e-09,
+     "H_pred": 5.6156923979201445e-09,
+     "H_err": 1.1969925521241543e-11,
+     "H_rel": 0.0021315137427532146,
+     "O_sym": 0.003440989792555804,
+     "O_pred": 0.0034305184893345143,
+     "O_err": 1.0471303221289835e-05,
+     "O_rel": 0.003052396672352919
+    }
+   ],
+   "exponents": {
+    "H_odd": [
+     2.999303520511822,
+     5
+    ],
+    "H_even": [
+     1.9990713177688708,
+     5
+    ],
+    "O_odd": [
+     1.0192048577444006,
+     5
+    ],
+    "O_even": [
+     2.001326891000667,
+     5
+    ],
+    "F_odd": [
+     0.9969298449927574,
+     5
+    ],
+    "F_even": [
+     1.9966732042098714,
+     5
+    ]
+   },
+   "odd_even_enstrophy_theta_b": 0.0001801377979532073,
+   "odd_even_F_theta_b": 8.354239245041944e-07,
+   "F1_fit_from_odd": -6.073400712039747e-06,
+   "F1_rel_vs_fit": 0.0042837842409805945,
+   "scales": {
+    "H": 0.11030894695372459,
+    "F": 1.114954042157885e-05
+   },
+   "beltrami_fixed_point": false,
+   "f_channel_applicable": true,
+   "ok": {
+    "R2_axis": true,
+    "R3_energy": true,
+    "R4_h1_zero": true,
+    "R4_h_odd_exp": true,
+    "R5_o1_small": true,
+    "R5_odd_even": true,
+    "R5_o_odd_exp": true,
+    "R5_o_even_exp": true,
+    "R6_h2_law": true,
+    "R7_o2_law": true,
+    "R8_f1_nonzero": true,
+    "R8_f_odd_exp": true,
+    "R8_f_even_suppressed": true,
+    "R8_f1_direct_vs_fit": true
+   }
+  },
+  {
+   "name": "ABC_Beltrami",
+   "E0": 1327104.0,
+   "H0": 1327103.9999999998,
+   "O0": 1327103.9999999995,
+   "F0": -1.5631940186722204e-12,
+   "H1": 1.0250965156074031e-13,
+   "O1": 5.1254825780277863e-14,
+   "H2": 3.057269843121252e-23,
+   "O2": 4.67993561643692e-13,
+   "F1": -1.138669081755945e-11,
+   "H1_rel": 3.8621559260141003e-20,
+   "O1_rel": 3.8621559260071465e-20,
+   "misalignment_mean": 6.550211635296105e-06,
+   "max_u1": 4.4748926786297716e-14,
+   "beltrami_shift_theta_b": 2.803888526119768e-15,
+   "beltrami_F_shift_theta_b": 9.979162780422795e-14,
+   "axis_law_max": 0.0,
+   "energy_max_rel": 0.0,
+   "response": [
+    {
+     "theta": 0.01,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 0.0,
+     "O_even": 0.0,
+     "F_odd": -9.703408919516173e-13,
+     "F_even": -1.7537872624366128e-13
+    },
+    {
+     "theta": 0.02,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 0.0,
+     "O_even": 0.0,
+     "F_odd": -8.907115662873153e-13,
+     "F_even": 1.6657862246235892e-12
+    },
+    {
+     "theta": 0.04,
+     "dE": 0.0,
+     "H_odd": 1.1641532182693481e-10,
+     "H_even": -2.3283064365386963e-10,
+     "O_odd": 0.0,
+     "O_even": 0.0,
+     "F_odd": -1.3458124960278936e-12,
+     "F_even": -8.763864271846361e-14
+    },
+    {
+     "theta": 0.062421723636155446,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": -2.3283064365386963e-10,
+     "O_odd": 0.0,
+     "O_even": 0.0,
+     "F_odd": -1.0373719863614505e-12,
+     "F_even": 1.1371636141656785e-12
+    },
+    {
+     "theta": 0.08,
+     "dE": 0.0,
+     "H_odd": 1.1641532182693481e-10,
+     "H_even": -2.3283064365386963e-10,
+     "O_odd": 0.0,
+     "O_even": 0.0,
+     "F_odd": -7.463607539463576e-13,
+     "F_even": 2.230869396664311e-12
+    }
+   ],
+   "laws": [
+    {
+     "theta": 0.01,
+     "H_sym": 0.0,
+     "H_pred": 6.1145396862425044e-27,
+     "H_err": 6.1145396862425044e-27,
+     "H_rel": 2.3037153404113414e-25,
+     "O_sym": 0.0,
+     "O_pred": 9.35987123287384e-17,
+     "O_err": 9.35987123287384e-17,
+     "O_rel": 7.05285436022636e-15
+    },
+    {
+     "theta": 0.02,
+     "H_sym": 0.0,
+     "H_pred": 2.4458158744970017e-26,
+     "H_err": 2.4458158744970017e-26,
+     "H_rel": 9.214861361645365e-25,
+     "O_sym": 0.0,
+     "O_pred": 3.743948493149536e-16,
+     "O_err": 3.743948493149536e-16,
+     "O_rel": 2.821141744090544e-14
+    },
+    {
+     "theta": 0.04,
+     "H_sym": -4.656612873077393e-10,
+     "H_pred": 9.783263497988007e-26,
+     "H_err": 4.656612873077394e-10,
+     "H_rel": 1.7544265080496307e-08,
+     "O_sym": 0.0,
+     "O_pred": 1.4975793972598144e-15,
+     "O_err": 1.4975793972598144e-15,
+     "O_rel": 1.1284566976362176e-13
+    },
+    {
+     "theta": 0.062421723636155446,
+     "H_sym": -4.656612873077393e-10,
+     "H_pred": 2.3825130122673137e-25,
+     "H_err": 4.656612873077395e-10,
+     "H_rel": 1.754426508049631e-08,
+     "O_sym": 0.0,
+     "O_pred": 3.647047226734445e-15,
+     "O_err": 3.647047226734445e-15,
+     "O_rel": 2.7481246584551374e-13
+    },
+    {
+     "theta": 0.08,
+     "H_sym": -4.656612873077393e-10,
+     "H_pred": 3.913305399195203e-25,
+     "H_err": 4.656612873077397e-10,
+     "H_rel": 1.754426508049632e-08,
+     "O_sym": 0.0,
+     "O_pred": 5.990317589039258e-15,
+     "O_err": 5.990317589039258e-15,
+     "O_rel": 4.5138267905448703e-13
+    }
+   ],
+   "exponents": {
+    "H_odd": [
+     NaN,
+     0
+    ],
+    "H_even": [
+     NaN,
+     0
+    ],
+    "O_odd": [
+     NaN,
+     0
+    ],
+    "O_even": [
+     NaN,
+     0
+    ],
+    "F_odd": [
+     NaN,
+     0
+    ],
+    "F_even": [
+     NaN,
+     0
+    ]
+   },
+   "odd_even_enstrophy_theta_b": Infinity,
+   "odd_even_F_theta_b": 1.0961965708696684,
+   "F1_fit_from_odd": -1.6618765486324887e-11,
+   "F1_rel_vs_fit": 0.4594903605090461,
+   "scales": {
+    "H": 2654207.9999999995,
+    "F": 2031448.7017133073
+   },
+   "beltrami_fixed_point": true,
+   "f_channel_applicable": false,
+   "ok": {
+    "R2_axis": true,
+    "R3_energy": true,
+    "R4_h1_zero": true,
+    "R4_h_odd_exp": true,
+    "R5_o1_small": true,
+    "R5_odd_even": true,
+    "R5_o_odd_exp": true,
+    "R5_o_even_exp": true,
+    "R6_h2_law": true,
+    "R7_o2_law": true,
+    "R1_fixed_point": true
+   }
+  },
+  {
+   "name": "Taylor-Green",
+   "E0": 221184.0,
+   "H0": 0.0,
+   "O0": 442367.9999999998,
+   "F0": -6.350365773749784e-13,
+   "H1": 0.0,
+   "O1": 3.505606754097487e-11,
+   "H2": 0.0,
+   "O2": 5852254.342710409,
+   "F1": -79682.166169742,
+   "H1_rel": 0.0,
+   "O1_rel": 7.924639110644279e-17,
+   "misalignment_mean": 0.9998914930555556,
+   "max_u1": 1.0,
+   "beltrami_shift_theta_b": 0.06238119412102824,
+   "beltrami_F_shift_theta_b": 4858.3291829816835,
+   "axis_law_max": 0.0,
+   "energy_max_rel": 1.3158198810372225e-16,
+   "response": [
+    {
+     "theta": 0.01,
+     "dE": 1.3158198810372225e-16,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 0.0,
+     "O_even": 585.205927016621,
+     "F_odd": -796.3306535041165,
+     "F_even": -0.09359138386138445
+    },
+    {
+     "theta": 0.02,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 0.0,
+     "O_even": 2340.5896334982826,
+     "F_odd": -1589.7158326820645,
+     "F_even": -0.37427195046204975
+    },
+    {
+     "theta": 0.04,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 2.9103830456733704e-11,
+     "O_even": 9358.614089879382,
+     "F_odd": -3155.8851098020905,
+     "F_even": -1.495591123203032
+    },
+    {
+     "theta": 0.062421723636155446,
+     "dE": 0.0,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": -5.820766091346741e-11,
+     "O_even": 22773.540852183825,
+     "F_odd": -4854.693945645222,
+     "F_even": -3.6352373364623434
+    },
+    {
+     "theta": 0.08,
+     "dE": 1.3158198810372225e-16,
+     "H_odd": 0.0,
+     "H_even": 0.0,
+     "O_odd": 5.820766091346741e-11,
+     "O_even": 37374.59316659835,
+     "F_odd": -6123.948673935178,
+     "F_even": -5.958461185299986
+    }
+   ],
+   "laws": [
+    {
+     "theta": 0.01,
+     "H_sym": 0.0,
+     "H_pred": 0.0,
+     "H_err": 0.0,
+     "H_rel": 0.0,
+     "O_sym": 1170.411854033242,
+     "O_pred": 1170.450868542082,
+     "O_err": 0.03901450883995494,
+     "O_rel": 3.333288896487519e-05
+    },
+    {
+     "theta": 0.02,
+     "H_sym": 0.0,
+     "H_pred": 0.0,
+     "H_err": 0.0,
+     "H_rel": 0.0,
+     "O_sym": 4681.179266996565,
+     "O_pred": 4681.803474168328,
+     "O_err": 0.624207171762464,
+     "O_rel": 0.0001333262225137179
+    },
+    {
+     "theta": 0.04,
+     "H_sym": 0.0,
+     "H_pred": 0.0,
+     "H_err": 0.0,
+     "H_rel": 0.0,
+     "O_sym": 18717.228179758764,
+     "O_pred": 18727.21389667331,
+     "O_err": 9.985716914547083,
+     "O_rel": 0.000533219568572394
+    },
+    {
+     "theta": 0.062421723636155446,
+     "H_sym": 0.0,
+     "H_pred": 0.0,
+     "H_err": 0.0,
+     "H_rel": 0.0,
+     "O_sym": 45547.08170436765,
+     "O_pred": 45606.285470603325,
+     "O_err": 59.203766235674266,
+     "O_rel": 0.0012981492709779124
+    },
+    {
+     "theta": 0.08,
+     "H_sym": 0.0,
+     "H_pred": 0.0,
+     "H_err": 0.0,
+     "H_rel": 0.0,
+     "O_sym": 74749.1863331967,
+     "O_pred": 74908.85558669324,
+     "O_err": 159.66925349654048,
+     "O_rel": 0.0021315137208544406
+    }
+   ],
+   "exponents": {
+    "H_odd": [
+     NaN,
+     0
+    ],
+    "H_even": [
+     NaN,
+     0
+    ],
+    "O_odd": [
+     NaN,
+     0
+    ],
+    "O_even": [
+     1.999071316842662,
+     5
+    ],
+    "F_odd": [
+     0.9825750639207438,
+     5
+    ],
+    "F_even": [
+     1.9976772315421143,
+     5
+    ]
+   },
+   "odd_even_enstrophy_theta_b": 2.5559337167318753e-15,
+   "odd_even_F_theta_b": 0.0007488087564661495,
+   "F1_fit_from_odd": -77772.50711534858,
+   "F1_rel_vs_fit": 0.02396595306314088,
+   "scales": {
+    "H": 0.0,
+    "F": 159193.7267052012
+   },
+   "beltrami_fixed_point": false,
+   "f_channel_applicable": true,
+   "ok": {
+    "R2_axis": true,
+    "R3_energy": true,
+    "R4_h1_zero": true,
+    "R4_h_odd_exp": true,
+    "R5_o1_small": true,
+    "R5_odd_even": true,
+    "R5_o_odd_exp": true,
+    "R5_o_even_exp": true,
+    "R6_h2_law": true,
+    "R7_o2_law": true,
+    "R8_f1_nonzero": true,
+    "R8_f_odd_exp": true,
+    "R8_f_even_suppressed": true,
+    "R8_f1_direct_vs_fit": true
+   }
+  },
+  {
+   "name": "helical",
+   "E0": 723271.6800000002,
+   "H0": 2.6147972675971687e-12,
+   "O0": 723271.6799999997,
+   "F0": -3.637978807091713e-12,
+   "H1": -1.4551915228366852e-11,
+   "O1": 1.8189894035458565e-12,
+   "H2": -56.48830299222345,
+   "O2": 204793.1458231822,
+   "F1": -409086.66007933865,
+   "H1_rel": 1.3106409957646677e-17,
+   "O1_rel": 2.51494625580509e-18,
+   "misalignment_mean": 0.7520398081289971,
+   "max_u1": 1.8120454213827095,
+   "beltrami_shift_theta_b": 0.11549444978040802,
+   "beltrami_F_shift_theta_b": 25518.9153151197,
+   "axis_law_max": 0.0,
+   "energy_max_rel": 3.2191312074305133e-16,
+   "response": [
+    {
+     "theta": 0.01,
+     "dE": 3.2191312074305133e-16,
+     "H_odd": 2.858122675775121e-05,
+     "H_even": -0.005648642010868343,
+     "O_odd": -0.00014254095731303096,
+     "O_even": 20.48044019797817,
+     "F_odd": -4090.796777084486,
+     "F_even": -2.1238538465695456e-06
+    },
+    {
+     "theta": 0.02,
+     "dE": 1.6095656037152566e-16,
+     "H_odd": 0.00022863269902018146,
+     "H_even": -0.022592308654679982,
+     "O_odd": -0.0011402423842810094,
+     "O_even": 81.9352671704255,
+     "F_odd": -8181.174621619139,
+     "F_even": -7.647489837836474e-06
+    },
+    {
+     "theta": 0.04,
+     "dE": 1.6095656037152566e-16,
+     "H_odd": 0.0018285129128230437,
+     "H_even": -0.09033309171917381,
+     "O_odd": -0.009119201567955315,
+     "O_even": 327.9571101622423,
+     "F_odd": -16358.99807392269,
+     "F_even": -1.7031330571626313e-05
+    },
+    {
+     "theta": 0.062421723636155446,
+     "dE": 1.6095656037152566e-16,
+     "H_odd": 0.006945059280155874,
+     "H_even": -0.21981933807808218,
+     "O_odd": -0.03463655960513279,
+     "O_even": 799.6784256459214,
+     "F_odd": -25518.91533674136,
+     "F_even": 2.1621661289827898e-05
+    },
+    {
+     "theta": 0.08,
+     "dE": 0.0,
+     "H_odd": 0.014610556604566227,
+     "H_even": -0.36075454335843915,
+     "O_odd": -0.07286610442679375,
+     "O_even": 1315.281229459797,
+     "F_odd": -32691.196105128074,
+     "F_even": 0.00014827155791863333
+    }
+   ],
+   "laws": [
+    {
+     "theta": 0.01,
+     "H_sym": -0.011297284021736687,
+     "H_pred": -0.01129766059844469,
+     "H_err": 3.7657670800411713e-07,
+     "H_rel": 3.3332273059783645e-05,
+     "O_sym": 40.96088039595634,
+     "O_pred": 40.95862916463644,
+     "O_err": 0.0022512313198959077,
+     "O_rel": 5.4963541647033786e-05
+    },
+    {
+     "theta": 0.02,
+     "H_sym": -0.045184617309359965,
+     "H_pred": -0.04519064239377876,
+     "H_err": 6.025084418798121e-06,
+     "H_rel": 0.00013332592987497726,
+     "O_sym": 163.870534340851,
+     "O_pred": 163.83451665854577,
+     "O_err": 0.036017682305242715,
+     "O_rel": 0.00021984184431848782
+    },
+    {
+     "theta": 0.04,
+     "H_sym": -0.18066618343834762,
+     "H_pred": -0.18076256957511505,
+     "H_err": 9.638613676743457e-05,
+     "H_rel": 0.0005332195542140806,
+     "O_sym": 655.9142203244846,
+     "O_pred": 655.3380666341831,
+     "O_err": 0.5761536903015667,
+     "O_rel": 0.0008791701865583554
+    },
+    {
+     "theta": 0.062421723636155446,
+     "H_sym": -0.43963867615616437,
+     "H_pred": -0.44021013461628344,
+     "H_err": 0.0005714584601190786,
+     "H_rel": 0.0012981492591423412,
+     "O_sym": 1599.3568512918428,
+     "O_pred": 1595.941345657456,
+     "O_err": 3.415505634386818,
+     "O_rel": 0.002140119775504521
+    },
+    {
+     "theta": 0.08,
+     "H_sym": -0.7215090867168783,
+     "H_pred": -0.7230502783004602,
+     "H_err": 0.0015411915835819023,
+     "H_rel": 0.002131513713271081,
+     "O_sym": 2630.562458919594,
+     "O_pred": 2621.3522665367323,
+     "O_err": 9.210192382861806,
+     "O_rel": 0.0035135271594115393
+    }
+   ],
+   "exponents": {
+    "H_odd": [
+     2.999303575939094,
+     5
+    ],
+    "H_even": [
+     1.9990713165434533,
+     5
+    ],
+    "O_odd": [
+     2.999303542116407,
+     5
+    ],
+    "O_even": [
+     2.001527030434348,
+     5
+    ],
+    "F_odd": [
+     0.9995244848660004,
+     5
+    ],
+    "F_even": [
+     NaN,
+     0
+    ]
+   },
+   "odd_even_enstrophy_theta_b": 4.331310998812544e-05,
+   "odd_even_F_theta_b": 8.472797924407738e-10,
+   "F1_fit_from_odd": -408814.6537812116,
+   "F1_rel_vs_fit": 0.0006649111903925373,
+   "scales": {
+    "H": 1110289.947849283,
+    "F": 809867.564370175
+   },
+   "beltrami_fixed_point": false,
+   "f_channel_applicable": true,
+   "ok": {
+    "R2_axis": true,
+    "R3_energy": true,
+    "R4_h1_zero": true,
+    "R4_h_odd_exp": true,
+    "R5_o1_small": true,
+    "R5_odd_even": true,
+    "R5_o_odd_exp": true,
+    "R5_o_even_exp": true,
+    "R6_h2_law": true,
+    "R7_o2_law": true,
+    "R8_f1_nonzero": true,
+    "R8_f_odd_exp": true,
+    "R8_f_even_suppressed": true,
+    "R8_f1_direct_vs_fit": true
+   }
+  }
+ ],
+ "gate_summary": {
+  "max_axis": 0.0,
+  "max_energy": 3.2191312074305133e-16,
+  "max_H1_rel": 1.3106409957646677e-17,
+  "max_O1_rel": 2.2682817339088923e-06,
+  "max_odd_even_O": 0.0001801377979532073,
+  "max_H2_rel": 0.0021315137427532146,
+  "max_O2_rel": 0.0035135271594115393
+ },
+ "gates": {
+  "R1_beltrami_fixed_point": true,
+  "R2_axis_law": true,
+  "R3_energy_shield": true,
+  "R4_helicity_h1_zero": true,
+  "R4_h_odd_cubic": true,
+  "R5_enstrophy_o1_small": true,
+  "R5_enstrophy_odd_even": true,
+  "R5_o_odd_order": true,
+  "R5_o_even_quadratic": true,
+  "R6_h2_law": true,
+  "R7_o2_law": true,
+  "R8_cubic_channel": true,
+  "R9_universality": true,
+  "R10_determinism": true
+ },
+ "gate_results": {
+  "R1_beltrami_fixed_point": true,
+  "R2_axis_law": true,
+  "R3_energy_shield": true,
+  "R4_helicity_h1_zero": true,
+  "R4_h_odd_cubic": true,
+  "R5_enstrophy_o1_small": true,
+  "R5_enstrophy_odd_even": true,
+  "R5_o_odd_order": true,
+  "R5_o_even_quadratic": true,
+  "R6_h2_law": true,
+  "R7_o2_law": true,
+  "R8_cubic_channel": true,
+  "R9_universality": true,
+  "R10_determinism": true
+ },
+ "all_pass": true,
+ "falsifiers": {
+  "R1": "a nonzero field-level shift, a nonzero n x u, or a nonzero mean misalignment on the Beltrami field",
+  "R2": "a change of B_theta under omega -> alpha*omega at fixed n",
+  "R3": "any pointwise energy change of the rotated field",
+  "R4": "a nonzero first-order helicity coefficient, or an odd helicity response that is not cubic",
+  "R5": "an enstrophy odd part that is not small relative to the even part, a first-order coefficient above the registered bound, or an odd order that is neither linear (Omega_1 nonzero) nor cubic (Omega_1 zero)",
+  "R6": "a helicity symmetric difference deviating from 2 theta^2 H2 beyond the registered relative tolerance",
+  "R7": "an enstrophy symmetric difference deviating from 2 theta^2 Omega2 beyond the registered relative tolerance",
+  "R8": "a vanishing or non-linear cubic response F, or a significant even part",
+  "R9": "any applicable per-field sub-verdict failing",
+  "R10": "a non-bitwise rerun"
+ },
+ "integrity": {
+  "sha256_of_code": "270095ecb42c4c320bd078e364afa766a5b73a03851be83c19f7c6902993c88d"
+ },
+ "provenance": {
+  "inputs": [],
+  "note": "standalone geometric audit of the operator; no pinned protocol is read or modified"
+ }
+}

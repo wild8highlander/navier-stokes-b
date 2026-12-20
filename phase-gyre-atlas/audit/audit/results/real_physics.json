@@ -1,0 +1,232 @@
+{
+ "protocol_id": "real-physics.protocol.json",
+ "plate": "S5 — The braking law on real physics",
+ "date": "2026-12-20",
+ "block_A_kirchhoff": {
+  "Omega_exact_G_over_2piR2": 0.15915494309189535,
+  "Omega_measured_RK4": 0.1591548721209528,
+  "Omega_rel_err": 4.4592358340083805e-07,
+  "side_rigidity_err_after_eighth_turn": 5.551115123125783e-15,
+  "L_angular_momentum_3GR2": 3.0
+ },
+ "block_B_impulse": {
+  "chord_raw": {
+   "r_core_over_R": 0.0,
+   "w_over_OmegaR": 1.0,
+   "points_kept": 40001,
+   "cycle_share_2_crossings": 10.136481155878164,
+   "target_1_minus_cos_theta_b": 0.001947603269229825,
+   "line_integral_magnitude": 0.16667011245795393
+  },
+  "core_solve_w_OmegaR": {
+   "target_share": 0.001947603269229825,
+   "w_over_OmegaR": 1.0,
+   "r_core_star_over_R": 0.8616519754953271,
+   "share_at_r_star": 0.001953278970917521,
+   "raw_share_r_core_0": 10.136481155878164
+  },
+  "core_solve_w_quarter": {
+   "target_share": 0.001947603269229825,
+   "w_over_OmegaR": 0.25,
+   "r_core_star_over_R": 0.8649428720297081,
+   "share_at_r_star": 0.001962985244375637,
+   "raw_share_r_core_0": 40.545924623512654
+  },
+  "scattering": {
+   "speed_w_over_OmegaR": 1.0,
+   "passes": [
+    {
+     "phi_deg": 0.0,
+     "impact_b_over_R": 0.3,
+     "signed_dL_over_L": -0.06344753539948476
+    },
+    {
+     "phi_deg": 0.0,
+     "impact_b_over_R": 0.8,
+     "signed_dL_over_L": -0.06508277800830346
+    },
+    {
+     "phi_deg": 15.0,
+     "impact_b_over_R": 0.3,
+     "signed_dL_over_L": -0.06386850981670994
+    },
+    {
+     "phi_deg": 15.0,
+     "impact_b_over_R": 0.8,
+     "signed_dL_over_L": -0.0655009834908436
+    },
+    {
+     "phi_deg": 30.0,
+     "impact_b_over_R": 0.3,
+     "signed_dL_over_L": -0.06414555648735926
+    },
+    {
+     "phi_deg": 30.0,
+     "impact_b_over_R": 0.8,
+     "signed_dL_over_L": -0.06580818810616366
+    },
+    {
+     "phi_deg": 60.0,
+     "impact_b_over_R": 0.3,
+     "signed_dL_over_L": -0.0637965744038516
+    },
+    {
+     "phi_deg": 60.0,
+     "impact_b_over_R": 0.8,
+     "signed_dL_over_L": -0.065537702292225
+    },
+    {
+     "phi_deg": 90.0,
+     "impact_b_over_R": 0.3,
+     "signed_dL_over_L": -0.06310085442552575
+    },
+    {
+     "phi_deg": 90.0,
+     "impact_b_over_R": 0.8,
+     "signed_dL_over_L": -0.06481412925731722
+    }
+   ]
+  }
+ },
+ "block_C_media": {
+  "nu_water_m2s": 1.004e-06,
+  "nu_air_m2s": 1.516e-05,
+  "rho_water": 998.0,
+  "rho_air": 1.225,
+  "spindown_model": "Omega_visc(t) = Omega0 * c0^2/(c0^2 + 4 nu t)  (Lautrup 23.2 / Lamb-Oseen)",
+  "combined_law": "Omega(t) = Omega0 * cos^{n(t)}(theta_b) * c0^2/(c0^2 + 4 nu t)",
+  "rows": [
+   {
+    "carrier": "synoptic cyclone",
+    "medium": "air",
+    "L_m": 1000000.0,
+    "U_ms": 30.0,
+    "core_m": 200000.0,
+    "Re": 1978891820580.4749,
+    "T_turnover_s": 33333.333333333336,
+    "T_cycle_s": 85044.29651405974,
+    "observed_life_s": 432000.0,
+    "cycles_over_life": 5.079705726398485,
+    "brake_vorticity_share_over_life": 0.009854025834645341,
+    "viscous_spindown_time_s": 659630606860158.2,
+    "viscous_share_over_life": 6.549120135090902e-10,
+    "brake_vs_viscous_ratio": 15046335.433436917
+   },
+   {
+    "carrier": "tornado core",
+    "medium": "air",
+    "L_m": 500.0,
+    "U_ms": 50.0,
+    "core_m": 71.0,
+    "Re": 1649076517.1503956,
+    "T_turnover_s": 10.0,
+    "T_cycle_s": 25.51328895421792,
+    "observed_life_s": 1200.0,
+    "cycles_over_life": 47.03431228146746,
+    "brake_vorticity_share_over_life": 0.08761524798034703,
+    "viscous_spindown_time_s": 83129947.22955145,
+    "viscous_share_over_life": 1.44350227320178e-05,
+    "brake_vs_viscous_ratio": 6069.63006618693
+   },
+   {
+    "carrier": "convective cell",
+    "medium": "air",
+    "L_m": 10000.0,
+    "U_ms": 10.0,
+    "core_m": 2000.0,
+    "Re": 6596306068.601583,
+    "T_turnover_s": 1000.0,
+    "T_cycle_s": 2551.328895421792,
+    "observed_life_s": 3600.0,
+    "cycles_over_life": 1.4110293684440238,
+    "brake_vorticity_share_over_life": 0.002747025022431293,
+    "viscous_spindown_time_s": 65963060686.01583,
+    "viscous_share_over_life": 5.457599694391746e-08,
+    "brake_vs_viscous_ratio": 50333.94122427389
+   },
+   {
+    "carrier": "ocean mesoscale eddy",
+    "medium": "water",
+    "L_m": 50000.0,
+    "U_ms": 0.3,
+    "core_m": 90000.0,
+    "Re": 14940239043.824701,
+    "T_turnover_s": 166666.6666666667,
+    "T_cycle_s": 425221.4825702987,
+    "observed_life_s": 19353600.0,
+    "cycles_over_life": 45.51416330853043,
+    "brake_vorticity_share_over_life": 0.08490735431468266,
+    "viscous_spindown_time_s": 2016932270916334.5,
+    "viscous_share_over_life": 9.59556256674432e-09,
+    "brake_vs_viscous_ratio": 8848606.188963749
+   },
+   {
+    "carrier": "Langmuir cell",
+    "medium": "water",
+    "L_m": 10.0,
+    "U_ms": 0.3,
+    "core_m": 2.0,
+    "Re": 2988047.80876494,
+    "T_turnover_s": 33.333333333333336,
+    "T_cycle_s": 85.04429651405974,
+    "observed_life_s": 1800.0,
+    "cycles_over_life": 21.165440526660355,
+    "brake_vorticity_share_over_life": 0.040422384596515926,
+    "viscous_spindown_time_s": 996015.93625498,
+    "viscous_share_over_life": 0.001803939919777009,
+    "brake_vs_viscous_ratio": 22.40783307323931
+   },
+   {
+    "carrier": "breaking-wave barrel",
+    "medium": "water",
+    "L_m": 2.0,
+    "U_ms": 2.0,
+    "core_m": 0.5,
+    "Re": 3984063.74501992,
+    "T_turnover_s": 1.0,
+    "T_cycle_s": 2.551328895421792,
+    "observed_life_s": 5.0,
+    "cycles_over_life": 1.9597630117278109,
+    "brake_vorticity_share_over_life": 0.003813273464150946,
+    "viscous_spindown_time_s": 62250.99601593625,
+    "viscous_share_over_life": 8.031354921567146e-05,
+    "brake_vs_viscous_ratio": 47.47982751840417
+   }
+  ]
+ },
+ "measured_confrontation": [
+  {
+   "fact": "ocean eddies >=16 weeks: mean lifetime 32 weeks, mean radius 90 km",
+   "source": "Chelton et al. 2011, J. Phys. Oceanogr. (satellite altimetry, 35891 eddies)"
+  },
+  {
+   "fact": "long-lived eddies >1 yr: 0.35% of population; decay by submesoscale instability",
+   "source": "Chen & Han 2019 JGR-O; SWOT LCE life cycle 2025 (Ocean Sci.)"
+  },
+  {
+   "fact": "tornado life ~20 min; after updraft death the vortex doubles core in 5 min and dies in 8 min",
+   "source": "numerical BRV experiments (AMS 2004); simulated tornado 24 min (Atmosphere 2019)"
+  },
+  {
+   "fact": "free vortex spin-down: c(t)=sqrt(c0^2+4 nu t); water vortex c=3 cm spins down in 260 s",
+   "source": "Lautrup, Physics of Continua, ch. 23 (textbook, measured nu_water)"
+  },
+  {
+   "fact": "secondary tornado vortices live tens of seconds; Rankine profile with alpha 0.5-0.7 fits radar",
+   "source": "Wurman et al. mobile Doppler (El Reno 2013; Spencer 1998; Mulhall 1999)"
+  },
+  {
+   "fact": "real storms ranked by the BKM integral; cyclone/anticyclone asymmetry 1.51-1.89",
+   "source": "GYRE_Research P35 (IBTrACS 323 storms, HURDAT2 1689, NCEP 78 yr)"
+  },
+  {
+   "fact": "controlled BKM brake: I_BKM -53..-59% const, -30..-38% pulsed (f-plane DNS dipole)",
+   "source": "Cyclone_3D_lab (32^3, Ro 0.25/0.6/1.5)"
+  }
+ ],
+ "gates": {
+  "A1_triad_rigid_rotation": true,
+  "A2_triad_rigidity": true,
+  "B2_core_share_matches_cos_law": false
+ }
+}

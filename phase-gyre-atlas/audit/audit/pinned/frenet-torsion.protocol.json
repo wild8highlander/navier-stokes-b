@@ -1,0 +1,575 @@
+{
+ "program": "P29Y_torsion_track",
+ "title": "The 3-D torsion channel: does the b-rotation track the Frenet frame exactly?",
+ "date": "2026-12-18",
+ "question": "Does the b-correction track the Frenet frame exactly on a 3-D curve with torsion, and does the torsion create a new leak?",
+ "laws": {
+  "T1": "exact tracking: the carrier is untouched, the transverse norm is preserved, and the phase advance relative to the Frenet frame is exactly theta on every curve",
+  "T2": "torsion is present on the helix and the 3-D lemniscates and zero on the planar control",
+  "T3": "packet holonomy bounded: dev = H sin(dtheta), theta_b drift <= 1.0 quiver and <= 0.5 tube, stress <= 5 quiver, jitter <= 1.0 quiver, no secular growth (<= 1.8)",
+  "T4": "the tilt channel is the only leak: leak = s a sin(eps), zeros at s = 0 and eps = 0, bilinear quiver law",
+  "T5": "degree-2 Fourier response exact",
+  "T6": "universality: the exact tracking and the tilt law hold on every curve; the packet holonomy slope varies with the curve",
+  "T7": "determinism: a bitwise rerun of the helix field gates, the functional gate and a one-period packet"
+ },
+ "device": {
+  "b": 0.06238119412102824,
+  "theta_b": 0.062421723636155446,
+  "grid": "helix m=4000",
+  "helix": {
+   "R": 1.0,
+   "h": 0.5,
+   "turns": 4,
+   "curvature": 0.8,
+   "torsion": 0.4
+  },
+  "curves": [
+   "helix_R1_h05",
+   "gerono_3d",
+   "bernoulli_3d",
+   "gerono_planar"
+  ]
+ },
+ "curves": [
+  {
+   "name": "helix_R1_h05",
+   "cls": "helix",
+   "kind": "circular helix R=1.000 h=0.500 turns=4",
+   "arclen": 28.099221928549145,
+   "scale": 5.358240927244611,
+   "a": 1.6074722781733832,
+   "tube": 0.6429889112693533,
+   "quiver": 0.4018680695433458,
+   "curvature": 0.8,
+   "torsion_analytic": 0.4,
+   "torsion_integral": 11.232617832619804,
+   "frame_angle_last": -1.5679859054660552,
+   "field": {
+    "carrier": 4.440892098500626e-16,
+    "norm": 6.661338147750939e-16,
+    "phase": 8.881784197001252e-16
+   },
+   "packet": {
+    "envelope_ratio_theta_b": 0.18151996576433418,
+    "envelope_ratio_theta_b_tube": 0.11150024570438417,
+    "holonomy_H": 2.920460639631974,
+    "holonomy_consistency_02": 0.9804894377441578,
+    "holonomy_stress_05": 1.333739436035061,
+    "offset_env_ratio": {
+     "0.05": 0.14596219665651994,
+     "0.20": 0.5688858163678651,
+     "0.50": 1.333739436035061
+    },
+    "jitter": {
+     "0.02": 0.20624256351067796,
+     "0.05": 0.2565142265647762,
+     "0.10": 0.322501862495109,
+     "0.20": 0.5483250456003823
+    },
+    "jitter_half": {
+     "0.02": 0.12957854517501305,
+     "0.05": 0.16248373378977973,
+     "0.10": 0.20851952407889499,
+     "0.20": 0.33687156890126363
+    },
+    "secular_max": 1.627697604130835
+   },
+   "tilt": {
+    "leak_shape": 0.008336597673352819,
+    "zero_s": 0.0,
+    "zero_e": 3.3306690738754696e-16,
+    "alpha": 1.0602895843944988,
+    "beta": 1.0042749074467836,
+    "leak_grid": {
+     "s0.030_e0.02": {
+      "measured_max": 0.0009642620332899199,
+      "predicted_max": 0.0009644190692988686,
+      "shape": 0.9998371703609481
+     },
+     "s0.030_e0.05": {
+      "measured_max": 0.002409367563761533,
+      "predicted_max": 0.0024102038726625135,
+      "shape": 0.9996530132116763
+     },
+     "s0.030_e0.10": {
+      "measured_max": 0.004811246020003601,
+      "predicted_max": 0.004814383490853283,
+      "shape": 0.9993483130590568
+     },
+     "s0.062_e0.02": {
+      "measured_max": 0.0020045421895961146,
+      "predicted_max": 0.002005387105865137,
+      "shape": 0.9995786767220397
+     },
+     "s0.062_e0.05": {
+      "measured_max": 0.005007651213249087,
+      "predicted_max": 0.005011713188393809,
+      "shape": 0.999189503670296
+     },
+     "s0.062_e0.10": {
+      "measured_max": 0.00999629525238166,
+      "predicted_max": 0.010010899703866406,
+      "shape": 0.998541144960317
+     },
+     "s0.120_e0.02": {
+      "measured_max": 0.003853377672247693,
+      "predicted_max": 0.0038576762771954745,
+      "shape": 0.9988857009663583
+     },
+     "s0.120_e0.05": {
+      "measured_max": 0.009622612157438093,
+      "predicted_max": 0.009640815490650054,
+      "shape": 0.9981118471534265
+     },
+     "s0.120_e0.10": {
+      "measured_max": 0.019196294816860915,
+      "predicted_max": 0.01925753396341313,
+      "shape": 0.9968199902091014
+     },
+     "s0.250_e0.02": {
+      "measured_max": 0.008006733201830096,
+      "predicted_max": 0.008036825577490572,
+      "shape": 0.9962556888450139
+     },
+     "s0.250_e0.05": {
+      "measured_max": 0.019975397263813255,
+      "predicted_max": 0.020085032272187612,
+      "shape": 0.9945414571961544
+     },
+     "s0.250_e0.10": {
+      "measured_max": 0.039785399272040056,
+      "predicted_max": 0.04011986242377735,
+      "shape": 0.9916634023266472
+     }
+    },
+    "s0_dev": 0.0
+   },
+   "functional": 1.5316016704868647e-14,
+   "ok": {
+    "T1_field": true,
+    "T2_torsion": true,
+    "T3_packet": true,
+    "T4_tilt": true,
+    "T5_fourier": true
+   }
+  },
+  {
+   "name": "gerono_3d",
+   "cls": "3d",
+   "kind": "Gerono with lift z = 0.35 sin t (space curve)",
+   "arclen": 6.320891664176068,
+   "scale": 1.2053308984067044,
+   "a": 0.3615992695220113,
+   "tube": 0.14463970780880453,
+   "quiver": 0.09039981738050283,
+   "curvature": null,
+   "torsion_analytic": null,
+   "torsion_integral": -3.3044047825352254,
+   "frame_angle_last": -0.0015567294782575381,
+   "field": {
+    "carrier": 3.3306690738754696e-16,
+    "norm": 2.220446049250313e-16,
+    "phase": 8.881784197001252e-16
+   },
+   "packet": {
+    "envelope_ratio_theta_b": 0.1319335143450928,
+    "envelope_ratio_theta_b_tube": 0.11382806204681761,
+    "holonomy_H": 2.0974580830430467,
+    "holonomy_consistency_02": 1.0512115036849974,
+    "holonomy_stress_05": 1.2493359012199272,
+    "offset_env_ratio": {
+     "0.05": 0.10482921257056092,
+     "0.20": 0.4380404577201399,
+     "0.50": 1.2493359012199272
+    },
+    "jitter": {
+     "0.02": 0.1456130078561456,
+     "0.05": 0.16648127679890062,
+     "0.10": 0.200574389445294,
+     "0.20": 0.18324343346730956
+    },
+    "jitter_half": {
+     "0.02": 0.13041924092454477,
+     "0.05": 0.15179997881655824,
+     "0.10": 0.1811484960072236,
+     "0.20": 0.1698332349135792
+    },
+    "secular_max": 1.1164994277216451
+   },
+   "tilt": {
+    "leak_shape": 0.02760410701246896,
+    "zero_s": 0.0,
+    "zero_e": 2.220446049250313e-16,
+    "alpha": 1.0491283129591764,
+    "beta": 0.9927730645814861,
+    "leak_grid": {
+     "s0.030_e0.02": {
+      "measured_max": 0.0002168189638394047,
+      "predicted_max": 0.00021694509803170256,
+      "shape": 0.9994185893415326
+     },
+     "s0.030_e0.05": {
+      "measured_max": 0.000541416204856815,
+      "predicted_max": 0.0005421729329878271,
+      "shape": 0.998604267965127
+     },
+     "s0.030_e0.10": {
+      "measured_max": 0.0010800121993381762,
+      "predicted_max": 0.00108299071600139,
+      "shape": 0.9972497301969392
+     },
+     "s0.062_e0.02": {
+      "measured_max": 0.0004505174569560122,
+      "predicted_max": 0.00045110980913070465,
+      "shape": 0.9986869002564277
+     },
+     "s0.062_e0.05": {
+      "measured_max": 0.0011239572227368377,
+      "predicted_max": 0.001127379832662696,
+      "shape": 0.996964102224736
+     },
+     "s0.062_e0.10": {
+      "measured_max": 0.00223866940028683,
+      "predicted_max": 0.0022519418028718024,
+      "shape": 0.9941062408593124
+     },
+     "s0.120_e0.02": {
+      "measured_max": 0.0008652801681037214,
+      "predicted_max": 0.0008677803921268103,
+      "shape": 0.997118828627873
+     },
+     "s0.120_e0.05": {
+      "measured_max": 0.0021550437449946447,
+      "predicted_max": 0.0021686917319513085,
+      "shape": 0.9937068109978066
+     },
+     "s0.120_e0.10": {
+      "measured_max": 0.004280235947237809,
+      "predicted_max": 0.00433196286400556,
+      "shape": 0.9880592427978662
+     },
+     "s0.250_e0.02": {
+      "measured_max": 0.0017940388288807396,
+      "predicted_max": 0.0018078758169308548,
+      "shape": 0.9923462729461111
+     },
+     "s0.250_e0.05": {
+      "measured_max": 0.004449541147183322,
+      "predicted_max": 0.00451810777489856,
+      "shape": 0.9848240389270535
+     },
+     "s0.250_e0.10": {
+      "measured_max": 0.00877579770319481,
+      "predicted_max": 0.009024922633344916,
+      "shape": 0.972395892987531
+     }
+    },
+    "s0_dev": 0.0
+   },
+   "functional": 2.0166053035317562e-13,
+   "ok": {
+    "T1_field": true,
+    "T2_torsion": true,
+    "T3_packet": true,
+    "T4_tilt": true,
+    "T5_fourier": true
+   }
+  },
+  {
+   "name": "bernoulli_3d",
+   "cls": "3d",
+   "kind": "Bernoulli with lift z = 0.30 sin t (space curve)",
+   "arclen": 5.39852056871467,
+   "scale": 1.0294439444413601,
+   "a": 0.308833183332408,
+   "tube": 0.12353327333296321,
+   "quiver": 0.077208295833102,
+   "curvature": null,
+   "torsion_analytic": null,
+   "torsion_integral": -3.8195821162413783,
+   "frame_angle_last": -0.0013540955459903341,
+   "field": {
+    "carrier": 3.3306690738754696e-16,
+    "norm": 2.220446049250313e-16,
+    "phase": 8.881784197001252e-16
+   },
+   "packet": {
+    "envelope_ratio_theta_b": 0.11132907601322299,
+    "envelope_ratio_theta_b_tube": 0.12127441875694543,
+    "holonomy_H": 1.7812742875597287,
+    "holonomy_consistency_02": 1.0235505687390667,
+    "holonomy_stress_05": 0.928963365557419,
+    "offset_env_ratio": {
+     "0.05": 0.08902660913545463,
+     "0.20": 0.3622187535792454,
+     "0.50": 0.928963365557419
+    },
+    "jitter": {
+     "0.02": 0.12302240470480644,
+     "0.05": 0.1391897926670488,
+     "0.10": 0.1639441203654853,
+     "0.20": 0.17678647254756955
+    },
+    "jitter_half": {
+     "0.02": 0.10617529353781573,
+     "0.05": 0.12117468932552075,
+     "0.10": 0.14055608696124758,
+     "0.20": 0.1465177869485353
+    },
+    "secular_max": 1.2065871061079172
+   },
+   "tilt": {
+    "leak_shape": 0.031806906436825044,
+    "zero_s": 0.0,
+    "zero_e": 2.220446049250313e-16,
+    "alpha": 1.0475472373353902,
+    "beta": 0.990998219604549,
+    "leak_grid": {
+     "s0.030_e0.02": {
+      "measured_max": 0.00018516265510393204,
+      "predicted_max": 0.00018528755691917572,
+      "shape": 0.9993259028435559
+     },
+     "s0.030_e0.05": {
+      "measured_max": 0.00046230316624418233,
+      "predicted_max": 0.0004630567783851856,
+      "shape": 0.9983725275685816
+     },
+     "s0.030_e0.10": {
+      "measured_max": 0.0009219865078752276,
+      "predicted_max": 0.0009249561559797167,
+      "shape": 0.9967894174385556
+     },
+     "s0.062_e0.02": {
+      "measured_max": 0.0003847003491485035,
+      "predicted_max": 0.0003852819685462056,
+      "shape": 0.9984904058710644
+     },
+     "s0.062_e0.05": {
+      "measured_max": 0.0009594730096198489,
+      "predicted_max": 0.0009628678260501405,
+      "shape": 0.9964742653784396
+     },
+     "s0.062_e0.10": {
+      "measured_max": 0.0019101182855536525,
+      "predicted_max": 0.0019233289839870257,
+      "shape": 0.993131337101785
+     },
+     "s0.120_e0.02": {
+      "measured_max": 0.0007387264410103622,
+      "predicted_max": 0.0007411502276767029,
+      "shape": 0.996729695848656
+     },
+     "s0.120_e0.05": {
+      "measured_max": 0.00183877702884927,
+      "predicted_max": 0.0018522271135407425,
+      "shape": 0.9927384257615357
+     },
+     "s0.120_e0.10": {
+      "measured_max": 0.003648546338198222,
+      "predicted_max": 0.0036998246239188667,
+      "shape": 0.9861403469264091
+     },
+     "s0.250_e0.02": {
+      "measured_max": 0.001530930187480184,
+      "predicted_max": 0.0015440629743264643,
+      "shape": 0.991494655940436
+     },
+     "s0.250_e0.05": {
+      "measured_max": 0.0037920212886537463,
+      "predicted_max": 0.0038588064865432135,
+      "shape": 0.982692783864035
+     },
+     "s0.250_e0.10": {
+      "measured_max": 0.007462801350569204,
+      "predicted_max": 0.0077079679664976385,
+      "shape": 0.968193093563175
+     }
+    },
+    "s0_dev": 0.0
+   },
+   "functional": 3.089119730012679e-14,
+   "ok": {
+    "T1_field": true,
+    "T2_torsion": true,
+    "T3_packet": true,
+    "T4_tilt": true,
+    "T5_fourier": true
+   }
+  },
+  {
+   "name": "gerono_planar",
+   "cls": "planar",
+   "kind": "Lemniscate of Gerono",
+   "arclen": 6.097221918005529,
+   "scale": 1.1626793121398358,
+   "a": 0.34880379364195074,
+   "tube": 0.1395215174567803,
+   "quiver": 0.08720094841048769,
+   "curvature": null,
+   "torsion_analytic": null,
+   "torsion_integral": 0.0,
+   "frame_angle_last": 0.0,
+   "field": {
+    "carrier": 3.3306690738754696e-16,
+    "norm": 2.220446049250313e-16,
+    "phase": 8.881784197001252e-16
+   },
+   "packet": {
+    "envelope_ratio_theta_b": 0.13811904199151154,
+    "envelope_ratio_theta_b_tube": 0.1172234447903498,
+    "holonomy_H": 2.2031864469248443,
+    "holonomy_consistency_02": 1.064795444626183,
+    "holonomy_stress_05": 1.3592777087045673,
+    "offset_env_ratio": {
+     "0.05": 0.11011342836572115,
+     "0.20": 0.46606690450615185,
+     "0.50": 1.3592777087045673
+    },
+    "jitter": {
+     "0.02": 0.15327108680486357,
+     "0.05": 0.1755866891592491,
+     "0.10": 0.21021667578214476,
+     "0.20": 0.18898131904199708
+    },
+    "jitter_half": {
+     "0.02": 0.137661104508992,
+     "0.05": 0.159185445617191,
+     "0.10": 0.189039239236939,
+     "0.20": 0.16828089799533616
+    },
+    "secular_max": 1.1230111158976264
+   },
+   "tilt": {
+    "leak_shape": 0.028507578394367683,
+    "zero_s": 0.0,
+    "zero_e": 2.220446049250313e-16,
+    "alpha": 1.0487694531774485,
+    "beta": 0.9924065752936759,
+    "leak_grid": {
+     "s0.030_e0.02": {
+      "measured_max": 0.0002091425238573974,
+      "predicted_max": 0.00020926832431246515,
+      "shape": 0.9993988557251506
+     },
+     "s0.030_e0.05": {
+      "measured_max": 0.0005222314384027982,
+      "predicted_max": 0.0005229877153405742,
+      "shape": 0.9985539298236029
+     },
+     "s0.030_e0.10": {
+      "measured_max": 0.0010416893389980642,
+      "predicted_max": 0.0010446682337595342,
+      "shape": 0.9971484777030601
+     },
+     "s0.062_e0.02": {
+      "measured_max": 0.0004345566658379152,
+      "predicted_max": 0.00043514693207727276,
+      "shape": 0.9986435242998501
+     },
+     "s0.062_e0.05": {
+      "measured_max": 0.0010840706490207186,
+      "predicted_max": 0.0010874866064524474,
+      "shape": 0.9968588510318557
+     },
+     "s0.062_e0.10": {
+      "measured_max": 0.0021589971255184803,
+      "predicted_max": 0.0021722550627408404,
+      "shape": 0.993896694062422
+     },
+     "s0.120_e0.02": {
+      "measured_max": 0.0008345916540954956,
+      "predicted_max": 0.0008370732972498606,
+      "shape": 0.9970353335096004
+     },
+     "s0.120_e0.05": {
+      "measured_max": 0.00207835279216928,
+      "predicted_max": 0.002091950861362297,
+      "shape": 0.9934998142431694
+     },
+     "s0.120_e0.10": {
+      "measured_max": 0.004127055695014814,
+      "predicted_max": 0.004178672935038137,
+      "shape": 0.9876474563035282
+     },
+     "s0.250_e0.02": {
+      "measured_max": 0.001730247301478638,
+      "predicted_max": 0.0017439027026038762,
+      "shape": 0.9921696313074985
+     },
+     "s0.250_e0.05": {
+      "measured_max": 0.004290095698006535,
+      "predicted_max": 0.004358230961171453,
+      "shape": 0.9843663028022261
+     },
+     "s0.250_e0.10": {
+      "measured_max": 0.008457393934912738,
+      "predicted_max": 0.008705568614662785,
+      "shape": 0.9714924216056323
+     }
+    },
+    "s0_dev": 0.0
+   },
+   "functional": 9.84720153217999e-15,
+   "ok": {
+    "T1_field": true,
+    "T2_torsion": true,
+    "T3_packet": true,
+    "T4_tilt": true,
+    "T5_fourier": true
+   }
+  }
+ ],
+ "gate_summary": {
+  "max_carrier": 4.440892098500626e-16,
+  "max_norm": 6.661338147750939e-16,
+  "max_phase": 8.881784197001252e-16,
+  "max_torsion": 11.232617832619804,
+  "min_torsion_3d": -3.8195821162413783,
+  "max_packet": 0.18151996576433418,
+  "max_packet_tube": 0.12127441875694543,
+  "max_stress": 1.3592777087045673,
+  "max_jitter": 0.5483250456003823,
+  "max_secular": 1.627697604130835,
+  "max_leak": 0.031806906436825044,
+  "max_functional": 2.0166053035317562e-13
+ },
+ "gates": {
+  "T1_tracking_exact": true,
+  "T2_torsion_present": true,
+  "T3_packet_bounded": true,
+  "T4_tilt_only_leak": true,
+  "T5_fourier_degree2": true,
+  "T6_universality": true,
+  "T7_determinism": true
+ },
+ "gate_results": {
+  "T1_tracking_exact": true,
+  "T2_torsion_present": true,
+  "T3_packet_bounded": true,
+  "T4_tilt_only_leak": true,
+  "T5_fourier_degree2": true,
+  "T6_universality": true,
+  "T7_determinism": true
+ },
+ "all_pass": true,
+ "falsifiers": {
+  "T1": "any field-level carrier, norm or phase deviation on any curve",
+  "T2": "a vanishing torsion on the helix/3-D curves or a nonzero torsion on the planar control",
+  "T3": "a packet drift beyond the registered bounds, a stress-point blow-up, or secular growth under jitter",
+  "T4": "a tilt leak deviating from s a sin(eps), a nonzero leak at s = 0 or eps = 0, or a non-bilinear quiver law",
+  "T5": "a quadratic functional deviating from its degree-2 trigonometric form",
+  "T6": "any applicable per-curve sub-verdict failing",
+  "T7": "a non-bitwise rerun"
+ },
+ "integrity": {
+  "sha256_of_code": "331288a9cfeb54fe737036f3bc4ddaf25a476c27a3151da4d092b9baf65ac0c8",
+  "sha256_of_dependency": "55e9cff1b4457ed1f6f3c2b732ec24a4590387485f8590499ed3219d226d50be"
+ },
+ "provenance": {
+  "inputs": [
+   "code/26_lemniscate_track.py"
+  ],
+  "note": "reuses the No.26 wave device verbatim; no pinned protocol is read or modified"
+ }
+}

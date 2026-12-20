@@ -28,9 +28,9 @@
 |---|---|
 | **Engine** | [`src/run_bkm_sweep.py`](src/README.md) — the multi-parameter sweep, 12 runs (`32³`, `t ∈ [0, 10]`) |
 | **Archive engine** | [`src/protocolith_plate07_creative_atlas.py`](src/README.md) — the spectral solver and the `B_θ` operator (P34EN) |
-| **Data** | [`data/bkm_multiparam_sweep.json`](data/README.md) (full trajectories) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (sensor-deck source) |
+| **Data** | [`data/bkm_multiparam_sweep.json`](data/README.md) (full trajectories) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (sensor-deck source) · [`data/forecast_dataset.json`](data/README.md) (the forecast schema) |
 | **Figures** | [`figures/`](figures/README.md) — `I_BKM` sweep comparisons, enstrophy/peaks, Ashurst+`Re_λ`, invariants `(Q,R)` + spectrum `E(k)` |
-| **3D lab** | [`lab_3d/index.html`](lab_3d/README.md) — self-contained, sliders for `Re`/`g`/`θ`/`C_BKM`/`t*` |
+| **3D lab** | [`lab_3d/index.html`](lab_3d/README.md) — the live 32³ DNS in the browser on the shared WebGL2 engine, with the archive-backed forecast panel |
 | **Video** | [`video/vortex_gyre_dns_3d.mp4`](video/README.md) — 1280×720, 20 fps, from the `\|ω\|` fields of a live run |
 | **Anchors** | Lüthi 2005 (ETH) · van Rees 2011 · JHTDB · Kholmyansky 2001 |
 
@@ -89,7 +89,43 @@ python3 -m http.server 8000 --directory lab_3d
 # Open http://localhost:8000
 ```
 
-Inside, sliders are available for `Re` (500 / 1000 / 1600), the brake coefficient `g`, the deviation angle from the `e₂` axis, the alarm threshold `C_BKM`, the time scrubber `t*`, speed, visualization layers (vortex tubes, particles, the `e₂` axis, comparison with `ctrl`) and camera presets.
+The laboratory was rebuilt on the **same WebGL2 engine** as the
+cyclone–anticyclone one: the **archived Taylor–Green solver runs live in the
+browser** (a faithful JavaScript port of `src/run_bkm_sweep.py` — RK4, 2/3
+dealiasing, the `B_θ` rotation about the local vorticity axis), and its
+vorticity field is rendered by the volume raymarcher with PBR isosurfaces.
+Inside: the Reynolds number (500 / 1000 / 1600), the brake protocol (control,
+BKM × 0.5, BKM × 1.0, enstrophy × 0.5), the visualisation layers, the camera,
+the live metrics (`Ω`, `‖ω‖∞`, `I_BKM`, `C_BKM`, the alignment off `e₂`,
+the number of `B_θ` kicks) and the **forecast panel**.
+
+## 🔮 The forecast layer
+
+`data/forecast_dataset.json` is the compact artefact that turns this archive
+into a prediction. It carries every archived run (inputs, targets, the full
+trajectory), the fitted scaling laws, the Q–R envelopes **with the protocol
+they were measured with**, the applicability bounds and the train/test split.
+Three engines read it:
+
+```bash
+python3 src/build_forecast_dataset.py   # rebuild the artefact
+python3 src/backtest_forecast.py        # the backtest (MAE / RMSE)
+node    src/backtest_forecast.js        # the same table, through the client code
+node    src/verify_tg_lab.js            # the browser solver vs the 12 archived runs
+```
+
+| mode | what it predicts | the archive behind it |
+|---|---|---|
+| **surrogate** | the nearest-regime `Ω(t)` inside one protocol family, with the honest band of the two bracketing runs | the 12 Taylor–Green + 9 dipole archived runs |
+| **scaling** | `Ω_peak ~ a·x^p` (Taylor–Green in `Re`, the dipole in `Ro`) | the fitted laws of the same artefact |
+| **Q–R guard** | whether the live state stays inside the archived attractor | the Q–R envelopes, compared with the archive's own protocol and normalisation |
+
+The backtest is explicit about what works and what does not: inside a protocol
+family the surrogate reproduces a held-out run to 2–7 % (and 30–46 % at the
+edges of the corridor, where it clamps), the scaling law transfers across
+protocols with a 7.5 % mean error on the peak, the local drift beats
+persistence at every horizon of the online window, and the Q–R guard raises
+**0 false alarms** on the twelve archived reference states.
 
 ## 📺 The 3D video rendered from real DNS data
 
@@ -116,20 +152,20 @@ Pulsed_BKM_study/
 ├── README.md / README_RU.md               🇬🇧/🇷🇺 documentation
 ├── requirements.txt                       Python dependencies
 ├── .gitignore                             Git exclusions
-├── lab_3d/index.html                      the standalone 3D lab (no build step, no CDN)
+├── lab_3d/index.html                      the standalone 3D lab: live DNS + forecast (no build step, no CDN)
 ├── reports/bkm-phase-gyre-report.html     the compact static report (+ _EN)
 ├── figures/                               4 PNG + the pulsed-sweep GIF
-├── data/                                  7 files: sweep, time series, (Q,R)/E(k), anchors
-├── src/                                   solver, sweep, figures, the P34EN archive engine
+├── data/                                  9 files: sweep, time series, (Q,R)/E(k), anchors, the forecast dataset
+├── src/                                   solver, sweep, figures, the P34EN archive engine, the forecast layer
 └── video/vortex_gyre_dns_3d.mp4           the video from the 3D vorticity fields
 ```
 
 | 🧩 section | 📖 README | contents |
 |---|---|---|
-| [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (solver + `B_θ`) · `run_bkm_sweep.py` (12 runs) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` |
-| [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` |
+| [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (solver + `B_θ`) · `run_bkm_sweep.py` (12 runs) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` · `build_forecast_dataset.py` · `backtest_forecast.py/.js` · `verify_tg_lab.js` |
+| [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `forecast_dataset.json` · `forecast_backtest.json` |
 | [`figures/`](figures/README.md) | [→](figures/README.md) | the `I_BKM` sweep · enstrophy/peaks · Ashurst+`Re_λ` · `(Q,R)`+`E(k)` · GIF |
-| [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | the interactive lab with sliders |
+| [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | the interactive lab: the live Taylor–Green DNS + the forecast panel |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | static reports EN/RU |
 | [`video/`](video/README.md) | [→](video/README.md) | the 3D video from the `\|ω\|` fields |
 

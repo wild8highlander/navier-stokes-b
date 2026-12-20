@@ -1,0 +1,107 @@
+{
+ "gyre_tubes_before": {
+  "vertices": 45876,
+  "triangles": 15292,
+  "bbox_min": [
+   -0.675,
+   -0.815,
+   -0.85
+  ],
+  "bbox_max": [
+   0.675,
+   0.815,
+   0.85
+  ],
+  "signed_volume": 0.07578
+ },
+ "gyre_tubes_after_btheta": {
+  "vertices": 45900,
+  "triangles": 15300,
+  "bbox_min": [
+   -0.674,
+   -0.815,
+   -0.85
+  ],
+  "bbox_max": [
+   0.674,
+   0.815,
+   0.85
+  ],
+  "signed_volume": 0.075467
+ },
+ "gyre_twist_demo_exaggerated": {
+  "vertices": 41220,
+  "triangles": 13740,
+  "bbox_min": [
+   -0.673,
+   -0.828,
+   -0.85
+  ],
+  "bbox_max": [
+   0.673,
+   0.828,
+   0.85
+  ],
+  "signed_volume": 0.067664
+ },
+ "beltrami_fixed_point": {
+  "vertices": 142926,
+  "triangles": 47642,
+  "bbox_min": [
+   -0.85,
+   -0.85,
+   -0.85
+  ],
+  "bbox_max": [
+   0.85,
+   0.85,
+   0.85
+  ],
+  "signed_volume": -0.098928
+ },
+ "phase_gyre_ribbon": {
+  "vertices": 880,
+  "triangles": 1756,
+  "bbox_min": [
+   -0.85,
+   -0.83,
+   -0.651
+  ],
+  "bbox_max": [
+   0.85,
+   0.83,
+   0.651
+  ],
+  "signed_volume": 0.274234
+ },
+ "holonomy_torus": {
+  "vertices": 5982,
+  "triangles": 11960,
+  "bbox_min": [
+   -0.85,
+   -0.69,
+   -0.523
+  ],
+  "bbox_max": [
+   0.85,
+   0.69,
+   0.523
+  ],
+  "signed_volume": 0.405142
+ },
+ "response_surface_sculpture": {
+  "vertices": 5474,
+  "triangles": 10944,
+  "bbox_min": [
+   -0.85,
+   -0.204,
+   -0.271
+  ],
+  "bbox_max": [
+   0.85,
+   0.204,
+   0.271
+  ],
+  "signed_volume": 0.15656
+ }
+}
