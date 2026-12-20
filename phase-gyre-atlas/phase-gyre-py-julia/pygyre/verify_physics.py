@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import os
-import time
 
 
 def verify_physics(verbose=True, out=None, T=1.5):
@@ -38,6 +37,10 @@ def verify_physics(verbose=True, out=None, T=1.5):
         # a known property of the sharp mask, not a bug
         ("forced+passive", dict(Nbsq=0.0, kappa=0.08), "rk4", "budget_tot_rms", 2e-2),
         ("forced+stratified", dict(Nbsq=0.25, kappa=0.08), "rk4", "budget_tot_rms", 4e-2),
+        # beta-plane: f(y) = f0 + β·y does NO work, so the same budget must
+        # close with the β-term active — the honest-β read-out
+        ("forced+stratified+beta", dict(Nbsq=0.25, kappa=0.08, beta=0.15),
+         "rk4", "budget_tot_rms", 4e-2),
     ]
     for label, kw, scheme, key, tol in cases:
         grid = GyreGrid(32, fft="rfft")

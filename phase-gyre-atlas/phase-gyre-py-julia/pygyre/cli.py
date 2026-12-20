@@ -58,7 +58,7 @@ def cmd_run(args):
                       force_amp=args.force_amp, force_seed=args.force_seed,
                       mu0=args.mu0, ke=args.ke, Nbsq=args.nbsq,
                       kappa=args.kappa, mode=args.mode,
-                      g_coeff=args.gain,
+                      g_coeff=args.gain, beta=args.beta,
                       t_on=getattr(args, "t_on", 0.75),
                       t_off=getattr(args, "t_off", 2.15))
         run = ForcedBoussinesqRun(grid, **kwargs)
@@ -143,6 +143,11 @@ def cmd_run(args):
 def cmd_verify(args):
     from .verify import verify
 
+    if getattr(args, "freeze_x10", None):
+        from .verify import freeze_x10
+
+        freeze_x10(args.freeze_x10)
+        return 0
     res = verify(N=args.N, verbose=True, fft=args.fft)
     return 0 if res["failures"] == 0 else 1
 
@@ -230,6 +235,9 @@ def build_parser():
                    help="N^2 stratification (0 = passive scalar)")
     r.add_argument("--kappa", type=float, default=0.0,
                    help="scalar diffusivity")
+    r.add_argument("--beta", type=float, default=0.0,
+                   help="β of the beta-plane Coriolis f = f0 + β·y "
+                        "(forced_boussinesq; 0 = archived f-plane)")
     r.add_argument("--t-on", type=float, default=0.75, dest="t_on",
                    help="pulsed brake window start")
     r.add_argument("--t-off", type=float, default=2.15, dest="t_off",
@@ -252,6 +260,10 @@ def build_parser():
     v.add_argument("--N", type=int, default=32)
     v.add_argument("--fft", default="full", choices=("rfft", "full"),
                    help="full = strict bit-parity ledger; rfft = fast path within tolerance")
+    v.add_argument("--freeze-x10", metavar="PATH", default=None,
+                   dest="freeze_x10",
+                   help="run the ×10 ladder and freeze its targets as the "
+                        "reference JSON here (then both engines verify it)")
     v.set_defaults(func=cmd_verify)
 
     vp = sub.add_parser("verify-physics",
