@@ -14,7 +14,7 @@
 [![Determinism](https://img.shields.io/badge/determinism-bitwise_reruns-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#9-provenance--honesty)
 [![DNS](https://img.shields.io/badge/DNS-pinned_P4_48³_·_seed_424242-F7B733?style=for-the-badge&labelColor=0B0F1A)](#3-the-eight-plates-at-a-glance)
 [![Field data](https://img.shields.io/badge/Plate_Ⅷ-100%25_measured_field_data-E4572E?style=for-the-badge&labelColor=0B0F1A)](GYRE_Research/README.md)
-[![Language](https://img.shields.io/badge/language-EN_·_RU_twins-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twins-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 [![Upstream](https://img.shields.io/badge/upstream-B·BRIDGE_module-8A87A6?style=for-the-badge&labelColor=0B0F1A)](https://github.com/wild8highlander/navier-stokes-b/tree/main/research_col_smar/research_b_bridge)
 
 **Jump to a plate:**
@@ -28,7 +28,7 @@
 [![VII](https://img.shields.io/badge/Ⅶ-Creative_Atlas-862E9C?style=for-the-badge&labelColor=0B0F1A)](Phases/EN/P34EN/README.md)
 [![VIII](https://img.shields.io/badge/Ⅷ-Real_Field_Data-B7791F?style=for-the-badge&labelColor=0B0F1A)](GYRE_Research/README.md)
 
-**Read this in Russian: [README_RU.md](README_RU.md)**
+**Read this in Russian: [README.ru.md](README.ru.md)**
 
 </div>
 
@@ -125,7 +125,7 @@ suite):
 
 ```text
 phase-gyre-atlas/
-├── README.md            this front page (+ README_RU.md — the RU twin)
+├── README.md            this front page (+ README.ru.md — the RU twin)
 ├── MANIFEST.md          the zero-loss carry-over ledger
 ├── Catalog/             the bilingual super-archive catalog + SHA-256 sums
 ├── Cyclone_3D_lab/      the cyclone–anticyclone f-plane DNS lab (RU+EN)
@@ -144,8 +144,8 @@ phase-gyre-atlas/
     │   └── P34EN/       №34 · Plate Ⅶ · the creative atlas (LES · TG · Reλ · holonomy)
     └── RU/              the upstream twins + the RU twins of Ⅵ–Ⅶ
         ├── P28 … P32/   code/ · graphics/ · results/ · DOCX/PDF
-        ├── P33/         the RU twin of Plate Ⅵ (README_ru.md · protocol · GIFs)
-        └── P34/         the RU twin of Plate Ⅶ (README_ru.md · protocol · GIFs)
+        ├── P33/         the RU twin of Plate Ⅵ (README.ru.md · protocol · GIFs)
+        └── P34/         the RU twin of Plate Ⅶ (README.ru.md · protocol · GIFs)
 ```
 
 ### The arc, as a map
@@ -193,8 +193,8 @@ flowchart LR
 | **Ⅲ · The Real Cascade** | №30 | Do the shields survive real turbulence? | Exact shields **survive**; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24); fixed-point decomposition 35.4 % / 64.6 % | ✅ 11/11 | [→](Phases/EN/P30EN/README.md) |
 | **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](Phases/EN/P31EN/README.md) |
 | **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](Phases/EN/P32EN/README.md) |
-| **Ⅵ · Projection Tomography & the Gyre Flow** | №33 | Who carries the Germano shift the projection loses — and what happens at the `ω = 0` nulls? | **R14d CLOSED**: Q-share **99.87 %**; energy exact to `2.7·10⁻¹⁶` at every δ; retention `99.99 %` at `δ = 10⁻²ω_rms`; coherence **19.46×**; the twins verdict `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 filed | [→](Phases/EN/P33EN/README.md) · [RU](Phases/RU/P33/README_ru.md) |
-| **Ⅶ · The Creative Atlas** | №34 | How far does the brake reach — LES band, BKM peak, Reynolds ladder, micro-mechanism, holonomy? | Band-pass LES: energy `99.953 %` kept; Taylor–Green peak **−3.78 %**; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; alignment tilts `0.5858→0.5667/0.6004`; loop `∝ θ^1.840` | ✅ 5/5 measured | [→](Phases/EN/P34EN/README.md) · [RU](Phases/RU/P34/README_ru.md) |
+| **Ⅵ · Projection Tomography & the Gyre Flow** | №33 | Who carries the Germano shift the projection loses — and what happens at the `ω = 0` nulls? | **R14d CLOSED**: Q-share **99.87 %**; energy exact to `2.7·10⁻¹⁶` at every δ; retention `99.99 %` at `δ = 10⁻²ω_rms`; coherence **19.46×**; the twins verdict `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 filed | [→](Phases/EN/P33EN/README.md) · [RU](Phases/RU/P33/README.ru.md) |
+| **Ⅶ · The Creative Atlas** | №34 | How far does the brake reach — LES band, BKM peak, Reynolds ladder, micro-mechanism, holonomy? | Band-pass LES: energy `99.953 %` kept; Taylor–Green peak **−3.78 %**; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; alignment tilts `0.5858→0.5667/0.6004`; loop `∝ θ^1.840` | ✅ 5/5 measured | [→](Phases/EN/P34EN/README.md) · [RU](Phases/RU/P34/README.ru.md) |
 | **Ⅷ · The Real Gyre (field data)** | №35 | Do the BKM indicators mean anything in the **measured atmosphere**? | 323 storms · 1689-storm 175-year ledger · 19 buoy encounters · 78-year SLP gyre: the indicators **hold in the field** | ✅ 10/10 | [→](GYRE_Research/README.md) |
 
 **Totals: 71 gates pass · 3 filed · 0 failed** (74 pre-registered; Plate Ⅶ's five
@@ -557,7 +557,7 @@ timeline
 | one minute | the [sixty-second table](#1-the-atlas-in-sixty-seconds) + the [master table](#4-the-master-table-the-response-spectrum) | 1 min |
 | one coffee | Plate Ⅲ ([P30EN](Phases/EN/P30EN/README.md)), then Plate Ⅴ ([P32EN](Phases/EN/P32EN/README.md)) — the break and the brake | 15 min |
 | an evening | all eight plates in order, following the arc map: [P28EN](Phases/EN/P28EN/README.md) → [P29EN](Phases/EN/P29EN/README.md) → [P30EN](Phases/EN/P30EN/README.md) → [P31EN](Phases/EN/P31EN/README.md) → [P32EN](Phases/EN/P32EN/README.md) → [P33EN](Phases/EN/P33EN/README.md) → [P34EN](Phases/EN/P34EN/README.md) → [P35 · GYRE_Research](GYRE_Research/README.md) | 90–120 min |
-| a Russian reader | the RU twins: [README_RU.md](README_RU.md) and the [Phases/RU/](Phases/README.md) tree — every plate mirrored, Plates Ⅵ–Ⅶ with full RU front doors | — |
+| a Russian reader | the RU twins: [README.ru.md](README.ru.md) and the [Phases/RU/](Phases/README.md) tree — every plate mirrored, Plates Ⅵ–Ⅶ with full RU front doors | — |
 | a navigator | the folder-by-folder map [Phases/README.md](Phases/README.md) — what is inside every `PXXEN/` and how the folders depend on each other | 5 min |
 | an audit mandate | the [MANIFEST](MANIFEST.md) → the seven `protocol/` JSONs → the gate tables → `bb claims` upstream | as long as it takes |
 

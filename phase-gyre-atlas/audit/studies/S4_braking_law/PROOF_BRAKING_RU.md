@@ -228,4 +228,4 @@ python3 code/braking_law_proof.py     # блоки A–D: 50 знаков, NS-т
 - фигура: `studies/S4_braking_law/fig_braking_law.png`;
 - контекст: `papers/correction-b/derivation/capture_cycle.tex` (механизм),
   `Phases/RU/P32/results/32_dynamic_brake_ru.md` (леджер),
-  `Cyclone_3D_lab/README_RU.md` (воздух), `GYRE_Research/README_RU.md` (натурный вихрь).
+  `Cyclone_3D_lab/README.ru.md` (воздух), `GYRE_Research/README.ru.md` (натурный вихрь).

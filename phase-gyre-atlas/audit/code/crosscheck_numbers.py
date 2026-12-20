@@ -3,7 +3,7 @@
 
 For every headline number quoted in the atlas front door (README.md):
   (a) the claim string must appear in README.md (and, for the bilingual
-      twin, spot-checked in README_RU.md);
+      twin, spot-checked in README.ru.md);
   (b) the value recomputed from the pinned protocol JSON must round to
       the claimed digits (or satisfy the claimed inequality).
 
@@ -18,7 +18,7 @@ ATLAS = "/home/user/navier-stokes-b/phase-gyre-atlas"
 OUT = "/home/user/phase-gyre-audit/results/numbers_crosscheck.json"
 
 README = open(os.path.join(ATLAS, "README.md"), encoding="utf-8").read()
-README_RU = open(os.path.join(ATLAS, "README_RU.md"), encoding="utf-8").read()
+README_RU = open(os.path.join(ATLAS, "README.ru.md"), encoding="utf-8").read()
 
 
 def load(rel):

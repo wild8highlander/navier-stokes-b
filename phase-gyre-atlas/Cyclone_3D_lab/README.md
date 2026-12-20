@@ -14,7 +14,7 @@
 [![Price](https://img.shields.io/badge/cost_R_ε-7.45…12.52×-E4572E?style=for-the-badge&labelColor=0B0F1A)](#-honest-limitations)
 [![Video](https://img.shields.io/badge/video-1280×720_·_20fps-D9A441?style=for-the-badge&labelColor=0B0F1A)](#-video)
 [![Lab](https://img.shields.io/badge/3D_lab-offline_·_no_CDN-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](lab_3d/index_EN.html)
-[![RU](https://img.shields.io/badge/RU_twin-README_RU.md-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![RU](https://img.shields.io/badge/RU_twin-README.ru.md-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 [⬆ Atlas](../README.md) · [🧲 Pulsed_BKM_study](../Pulsed_BKM_study/README.md) · [📚 Plates](../Phases/README.md) · [🛰 Plate Ⅷ](../GYRE_Research/README.md) · [🎨 Brand decks](../brand/README.md)
 
@@ -118,7 +118,7 @@ The self-contained 3D lab (no CDN, no build step, WebGL2): the **archived 32³ p
 | [`figures/`](figures/README.md) | [→](figures/README.md) | 4 PNG plots + the "BKM brake race" GIF |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | `cyclone_report_EN.html` (EN) + `cyclone_report.html` (RU) — static reports |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | `index_EN.html` (EN) + `index.html` (RU) — the self-contained 3D lab |
-| root | — | `cyclone_anticyclone_dns_3d.mp4` · `requirements.txt` · `README.md`/`README_RU.md` |
+| root | — | `cyclone_anticyclone_dns_3d.mp4` · `requirements.txt` · `README.md`/`README.ru.md` |
 
 ## 🔮 The forecast panel — a prediction backed by the archive
 
@@ -187,6 +187,6 @@ Modes: `const_bkm` — the rotation is always on; `pulsed_bkm` — only inside t
 
 **The atlas arc:** [Cyclone_3D_lab · you are here] → [Pulsed_BKM_study](../Pulsed_BKM_study/README.md) → [Plates Ⅵ–Ⅶ](../Phases/README.md) → [Plate Ⅷ — real field data](../GYRE_Research/README.md)
 
-[⬆ Root README](../README.md) · [🇬🇧 EN](README.md) · [🇷🇺 RU](README_RU.md)
+[⬆ Root README](../README.md) · [🇬🇧 EN](README.md) · [🇷🇺 RU](README.ru.md)
 
 </div>

@@ -14,7 +14,7 @@
 [![BKM](https://img.shields.io/badge/I_BKM(10)_Re500-−2.0%25_free-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-key-results-of-the-multi-parameter-sweep-32³-t--in--0-10)
 [![Lab](https://img.shields.io/badge/3D_lab-offline_·_no_CDN-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](lab_3d/index_EN.html)
 [![Refs](https://img.shields.io/badge/anchors-ETH_·_vanRees_·_JHTDB-013243?style=for-the-badge&labelColor=0B0F1A)](#-verified-external-references-and-sources)
-[![RU](https://img.shields.io/badge/RU_twin-README_RU.md-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![RU](https://img.shields.io/badge/RU_twin-README.ru.md-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 [⬆ Atlas](../README.md) · [🌀 Cyclone_3D_lab](../Cyclone_3D_lab/README.md) · [📚 Plates Ⅵ–Ⅶ](../Phases/README.md) · [🛰 Plate Ⅷ](../GYRE_Research/README.md) · [🎨 Brand decks](../brand/README.md)
 
@@ -61,7 +61,7 @@ flowchart LR
     style D fill:#8A4B08,stroke:#F7B733,color:#fff
 ```
 
-The extended study builds on the `P33EN`/`P34EN` archive and hands the baton to the RU twins of the plates [`../Phases/RU/P33/README_ru.md`](../Phases/RU/P33/README_ru.md) and [`../Phases/RU/P34/README_ru.md`](../Phases/RU/P34/README_ru.md).
+The extended study builds on the `P33EN`/`P34EN` archive and hands the baton to the RU twins of the plates [`../Phases/RU/P33/README.ru.md`](../Phases/RU/P33/README.ru.md) and [`../Phases/RU/P34/README.ru.md`](../Phases/RU/P34/README.ru.md).
 
 ## 📊 Key results of the multi-parameter sweep (`32³`, $t \in [0, 10]$)
 
@@ -149,7 +149,7 @@ python3 src/render_v2_video_and_fig.py   # the video + the (Q,R)/E(k) v2 outputs
 
 ```text
 Pulsed_BKM_study/
-├── README.md / README_RU.md               🇬🇧/🇷🇺 documentation
+├── README.md / README.ru.md               🇬🇧/🇷🇺 documentation
 ├── requirements.txt                       Python dependencies
 ├── .gitignore                             Git exclusions
 ├── lab_3d/index.html                      the standalone 3D lab: live DNS + forecast (no build step, no CDN)
@@ -186,6 +186,6 @@ Pulsed_BKM_study/
 
 **The atlas arc:** [Cyclone_3D_lab](../Cyclone_3D_lab/README.md) → [Pulsed_BKM_study · you are here] → [Plates Ⅵ–Ⅶ](../Phases/README.md) → [Plate Ⅷ — real field data](../GYRE_Research/README.md)
 
-[⬆ Root README](../README.md) · [🇬🇧 EN](README.md) · [🇷🇺 RU](README_RU.md)
+[⬆ Root README](../README.md) · [🇬🇧 EN](README.md) · [🇷🇺 RU](README.ru.md)
 
 </div>

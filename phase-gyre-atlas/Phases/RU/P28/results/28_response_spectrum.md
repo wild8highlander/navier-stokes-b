@@ -26,8 +26,10 @@ that qualifies the "any field" statement.
 With the local vorticity unit vector `n = ω/|ω|`, the b-correction is the
 pointwise Rodrigues rotation
 
-    B_θ[u](x) = u_⊥ cos θ + (n × u_⊥) sin θ + u_∥
-              = u + sin θ · (n × u_⊥) − (1 − cos θ) · u_⊥,
+```text
+B_θ[u](x) = u_⊥ cos θ + (n × u_⊥) sin θ + u_∥
+          = u + sin θ · (n × u_⊥) − (1 − cos θ) · u_⊥,
+```
 
 where `u_∥ = (u·n)n`, `u_⊥ = u − u_∥`. The rotation axis is the **local
 vorticity**, so the map is non-linear in `u` (the axis depends on `u`).

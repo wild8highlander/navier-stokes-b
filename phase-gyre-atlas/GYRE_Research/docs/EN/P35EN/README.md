@@ -13,7 +13,7 @@
 | data | NOAA IBTrACS v04r01 · NOAA HURDAT2 1851–2025 · NDBC stdmet instruments · NCEP/NCAR Reanalysis-1 |
 | upstream | Phase-Gyre Atlas plates Ⅰ–Ⅶ (studies №28–№34), constants `b = 1/(4π+2√3)`, `θ_b = 3.5765°` |
 | gates | **10 pass · 0 filed · 0 failed** |
-| language | English (this document) · Russian twin: [`docs/RU/P35/README_ru.md`](../../RU/P35/README_ru.md) |
+| language | English (this document) · Russian twin: [`docs/RU/P35/README.ru.md`](../../RU/P35/README.ru.md) |
 
 ---
 
@@ -251,7 +251,7 @@ python3 src/build_protocol.py     # p35x protocol + gates + SHA-256
 
 <sub><b>P35 · THE REAL GYRE</b> — <i>the atlas measured the cube; the cube measured up to the planet.</i></sub>
 
-[↑ README.md](../../../README.md) · [README_RU.md](../../../README_RU.md) ·
+[↑ README.md](../../../README.md) · [README.ru.md](../../../README.ru.md) ·
 [protocol p35x](../../../results/real-gyre.protocol.json) ·
 [plate Ⅶ · P34EN (upstream)](https://github.com/wild8highlander/navier-stokes-b)
 

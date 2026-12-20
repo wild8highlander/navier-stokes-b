@@ -7,7 +7,7 @@
 [![Files](https://img.shields.io/badge/files-514-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-the-archive-inventory)
 [![Integrity](https://img.shields.io/badge/SHA--256-100%25_of_files-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-integrity-check)
 [![Interactive](https://img.shields.io/badge/index.html-visual_catalog-38BDF8?style=for-the-badge&labelColor=0B0F1A)](index.html)
-[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 </div>
 
@@ -19,13 +19,13 @@ The bookkeeping center of the atlas: the interactive catalog
 ([`index.html`](index.html) — RU/EN toggle, cover art, videos, sections,
 stats), the full bilingual manifest ([`MANIFEST.md`](MANIFEST.md)) and the
 per-file checksums of all 514 files. **Read in Russian:
-[README_RU.md](README_RU.md)**
+[README.ru.md](README.ru.md)**
 
 ## 📑 The archive inventory
 
 | Section | Folder | Contents |
 |---|---|---|
-| Root | `..` | README.md + README_RU.md (two front-doors) · MANIFEST.md · LICENSE |
+| Root | `..` | README.md + README.ru.md (two front-doors) · MANIFEST.md · LICENSE |
 | 01 · Plate documentation | [`../Phases/`](../Phases/README.md) | 7 EN plates (P28EN–P34EN) + 7 RU twins (P28–P34) — protocols, code, figures, GIF, DOCX/PDF |
 | 02 · The cyclone 3-D lab | [`../Cyclone_3D_lab/`](../Cyclone_3D_lab/README.md) | DNS 32³ f-plane, 4 figures, 1280×720 video, offline lab (RU/EN) |
 | 03 · The expanded BKM study | [`../Pulsed_BKM_study/`](../Pulsed_BKM_study/README.md) | Re = 500/1000/1600 sweep, QR spectrum, RU/EN reports, 3-D lab |
@@ -58,6 +58,6 @@ SHA-256 values are pinned in [`MANIFEST.md`](MANIFEST.md) and in each twin's
 
 <div align="center">
 
-**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README_RU.md) · [📜 MANIFEST](MANIFEST.md) · [🌐 index.html](index.html)
+**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README.ru.md) · [📜 MANIFEST](MANIFEST.md) · [🌐 index.html](index.html)
 
 </div>

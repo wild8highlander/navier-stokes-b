@@ -15,7 +15,7 @@
 [![Twins](https://img.shields.io/badge/120--step_twins-sol_−0.52%25_·_raw_+8.23%25-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](#4--the-gate-ledger)
 [![Protocol](https://img.shields.io/badge/protocol-SHA--256_pinned-013243?style=for-the-badge&labelColor=0B0F1A)](results/proj-lamb-delta.protocol.json)
 
-[← Atlas README](../../../README.md) · [← Plate V](../P32EN/README.md) · [Next plate →](../P34EN/README.md) · [🇷🇺 RU twin](../../RU/P33/README_ru.md)
+[← Atlas README](../../../README.md) · [← Plate V](../P32EN/README.md) · [Next plate →](../P34EN/README.md) · [🇷🇺 RU twin](../../RU/P33/README.ru.md)
 
 </div>
 
@@ -113,7 +113,7 @@ flowchart TD
 <summary><b>📐 The RU twin — byte-identical protocol</b></summary>
 <br>
 
-The RU twin lives at [`Phases/RU/P33/`](../../RU/P33/README_ru.md):
+The RU twin lives at [`Phases/RU/P33/`](../../RU/P33/README.ru.md):
 
 - the same pinned protocol **byte-identical** (`p33c_proj_lamb_delta.json`),
 - the full RU study text (`33_proj_lamb_delta_ru.md` + EN mirror `33_proj_lamb_delta.md`),
@@ -181,6 +181,6 @@ python3 code/animator_plate06_proj_delta.py      # 3 GIF animations + the 3-D re
 
 [← Plate V · The Dynamical Brake](../P32EN/README.md) · **Plate VI · You are here** · [Plate VII · The Creative Atlas →](../P34EN/README.md)
 
-[⬆ Atlas README](../../../README.md) · [🇷🇺 Русская тезка](../../RU/P33/README_ru.md) · [📜 MANIFEST](../../../MANIFEST.md)
+[⬆ Atlas README](../../../README.md) · [🇷🇺 Russian twin](../../RU/P33/README.ru.md) · [📜 MANIFEST](../../../MANIFEST.md)
 
 </div>

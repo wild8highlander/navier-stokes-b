@@ -15,7 +15,7 @@
 [![Holonomy](https://img.shields.io/badge/non--Abelian_holonomy-θ^1.840-F7B733?style=for-the-badge&labelColor=0B0F1A)](#e--non--abelian-holonomy)
 [![Protocol](https://img.shields.io/badge/protocol-SHA--256_pinned-013243?style=for-the-badge&labelColor=0B0F1A)](results/creative-atlas-p34en.protocol.json)
 
-[← Atlas README](../../../README.md) · [← Plate VI](../P33EN/README.md) · [Plate Ⅷ →](../../../GYRE_Research/README.md) · [🇷🇺 RU twin](../../RU/P34/README_ru.md)
+[← Atlas README](../../../README.md) · [← Plate VI](../P33EN/README.md) · [Plate Ⅷ →](../../../GYRE_Research/README.md) · [🇷🇺 RU twin](../../RU/P34/README.ru.md)
 
 </div>
 
@@ -113,7 +113,7 @@ Transport a field around the loop `B_{−θ} ∘ B_{+θ}`: the return error `‖
 <summary><b>📐 The RU twin — byte-identical protocol</b></summary>
 <br>
 
-The RU twin lives at [`Phases/RU/P34/`](../../RU/P34/README_ru.md):
+The RU twin lives at [`Phases/RU/P34/`](../../RU/P34/README.ru.md):
 
 - the same pinned protocol **byte-identical** (`p34d_creative_atlas.json`),
 - the full RU study text (`34_creative_atlas_ru.md` + EN mirror `34_creative_atlas.md`),
@@ -154,6 +154,6 @@ python3 code/animator_plate07_creative_atlas.py       # 3 GIF animations + the 3
 
 [← Plate VI · Projection Tomography](../P33EN/README.md) · **Plate VII · You are here** · [Plate Ⅷ · The Real Gyre →](../../../GYRE_Research/README.md)
 
-[⬆ Atlas README](../../../README.md) · [🇷🇺 Русская тезка](../../RU/P34/README_ru.md) · [📜 MANIFEST](../../../MANIFEST.md)
+[⬆ Atlas README](../../../README.md) · [🇷🇺 Russian twin](../../RU/P34/README.ru.md) · [📜 MANIFEST](../../../MANIFEST.md)
 
 </div>

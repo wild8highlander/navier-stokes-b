@@ -11,7 +11,7 @@ creative continuation with full 3-D models. Bilingual: RU / EN.
 
 ```
 phase-gyre-creative-pack/
-├── README.md · README_RU.md · README_EN.md   ← you are here
+├── README.md · README.ru.md · README_EN.md   ← you are here
 ├── REPORT_RU.md · REPORT_EN.md               ← the full audit report
 ├── audit/                                    ← the evidence base
 │   ├── results/    checksum_audit, numbers_crosscheck (26/26),

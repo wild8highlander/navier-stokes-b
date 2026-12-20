@@ -21,6 +21,7 @@ SKIP_PREFIXES = (
     "verification/lean4/lake-manifest.json",
     "verification/pipeline/runstate/artifacts/",
     ".github/workflows/",
+    "research_col_smar/logs/",
 )
 # Filenames of dependency manifests/lockfiles: automation edits them by
 # design; verification stays tolerant even when the committed manifest is

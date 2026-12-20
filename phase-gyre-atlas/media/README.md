@@ -6,7 +6,7 @@
 
 [![Files](https://img.shields.io/badge/files-10_(RU_·_EN)-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-inventory)
 [![Videos](https://img.shields.io/badge/videos-2_DNS_renders_1280×720-E4572E?style=for-the-badge&labelColor=0B0F1A)](#-videos)
-[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 </div>
 
@@ -57,6 +57,6 @@ copies are kept verbatim.
 
 <div align="center">
 
-**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README_RU.md) · [📜 MANIFEST](../MANIFEST.md)
+**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README.ru.md) · [📜 MANIFEST](../MANIFEST.md)
 
 </div>

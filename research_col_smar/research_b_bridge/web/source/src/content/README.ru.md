@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="assets/branding/hero_ru.gif" alt="B·BRIDGE — программа фазовой когерентности" width="100%"/>
+<img src="../../../../assets/branding/hero_ru.gif" alt="B·BRIDGE — программа фазовой когерентности" width="100%"/>
 
 # 🌉 B·BRIDGE — программа фазовой когерентности
 
 ### **Одна геометрическая константа `b`. Два маршрута. Двадцать семь измеренных исследований — 16 верифицированы, 11 находок внесены в реестр. Каждое напечатанное число проверено машиной по закреплённым протоколам.**
 
-[English](README.md) · **Русский** · [Веб-лаборатория](web/index.html) · [Документация]
+[English](README.md) · **Русский** · [Веб-лаборатория](../../../index.html) · [Документация]
 
 [![Studies](https://img.shields.io/badge/исследований-27_·_16_pass_·_11_filed-7B2FF7?style=for-the-badge&labelColor=0B0F1A)](#-двадцать-семь-исследований)
 [![Gates](https://img.shields.io/badge/ворот-166%2F196_pass_·_30_filed-F7B733?style=for-the-badge&labelColor=0B0F1A)](#-верификация)
@@ -533,20 +533,20 @@ TypeScript-исходники в [`web/source/`] (`npm install && npm run dev`);
 ### Hero-цикл
 
 <div align="center">
-  <img src="assets/branding/hero_ru.gif" alt="B·BRIDGE hero — b → фазовая когерентность → статистика переноса → (C_K, C_s)" width="100%"/>
+  <img src="../../../../assets/branding/hero_ru.gif" alt="B·BRIDGE hero — b → фазовая когерентность → статистика переноса → (C_K, C_s)" width="100%"/>
 </div>
 
 ### Избранное эпох I–III (gif13–gif20)
 
 | | |
 |---|---|
-| <img src="assets/ru/gif13_master_dial.gif" width="420"/> | <img src="assets/ru/gif14_selection_rules.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif13_master_dial.gif" width="420"/> | <img src="../../../../assets/ru/gif14_selection_rules.gif" width="420"/> |
 | *№1 — диск мастер-соотношения: все закреплённые константы ложатся на κ_S-хаб* | *№2 — чётно-нечётные правила отбора: нечётные каналы O(s) против щита O(s²)* |
-| <img src="assets/ru/gif15_route_share_axis.gif" width="420"/> | <img src="assets/ru/gif16_viscosity_ladder.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif15_route_share_axis.gif" width="420"/> | <img src="../../../../assets/ru/gif16_viscosity_ladder.gif" width="420"/> |
 | *№5 — доля маршрута B растёт с Δ, C_K-implied падает 134 → 1.68* | *№9 — лестница вязкости: круче, а не Колмогоров* |
-| <img src="assets/ru/gif17_error_budget_bars.gif" width="420"/> | <img src="assets/ru/gif18_b_response_axis.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif17_error_budget_bars.gif" width="420"/> | <img src="../../../../assets/ru/gif18_b_response_axis.gif" width="420"/> |
 | *№10 — честный интервал — широкий; η²_between = 0.34* | *№11 — b-отклик вдоль оси фильтра: O(1), затухает с Δ* |
-| <img src="assets/ru/gif19_interval_closure.gif" width="420"/> | <img src="assets/ru/gif20_cross_method_check.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif19_interval_closure.gif" width="420"/> | <img src="../../../../assets/ru/gif20_cross_method_check.gif" width="420"/> |
 | *№12 — десять потоков закрывают интервал N_G(0) (t = 43.9); все 10/10 потоков — форвард, бекскаттера нет* | *№17 — кросс-методная проверка: утверждение о знаке выживает при смене численной схемы* |
 
 <details>
@@ -554,17 +554,17 @@ TypeScript-исходники в [`web/source/`] (`npm install && npm run dev`);
 
 | | |
 |---|---|
-| <img src="assets/ru/gif1_dns_vorticity.gif" width="420"/> | <img src="assets/ru/gif2_b_rotation.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif1_dns_vorticity.gif" width="420"/> | <img src="../../../../assets/ru/gif2_b_rotation.gif" width="420"/> |
 | *№4 — 24 снимка выборочного окна медленно распадающегося состояния, |ω| в средней плоскости* | *№2 — B_θ морфирует DNS-снимок с живым нумератором Германо* |
-| <img src="assets/ru/gif3_filter_blur.gif" width="420"/> | <img src="assets/ru/gif4_universality_curve.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif3_filter_blur.gif" width="420"/> | <img src="../../../../assets/ru/gif4_universality_curve.gif" width="420"/> |
 | *№5 — гауссов тест-фильтр расширяется, с измеренной трассой κ_S(Δ)* | *№3 — двухмаршрутная кривая строится точка за точкой по закреплённому свипу* |
-| <img src="assets/ru/gif5_ensemble_buildup.gif" width="420"/> | <img src="assets/ru/gif6_dynamic_procedure.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif5_ensemble_buildup.gif" width="420"/> | <img src="../../../../assets/ru/gif6_dynamic_procedure.gif" width="420"/> |
 | *№7 — 16 реализаций появляются с бегущим объединённым средним* | *№6 — C_dyn²(s) против теоремы вставки; бекскаттер-база* |
-| <img src="assets/ru/gif7_resolution96.gif" width="420"/> | <img src="assets/ru/gif8_campaign_buildup.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif7_resolution96.gif" width="420"/> | <img src="../../../../assets/ru/gif8_campaign_buildup.gif" width="420"/> |
 | *№13 — угол разрешения 96³ достигнут (W2/W3)* | *№14 — кампания S11–S16 сужает интервал* |
-| <img src="assets/ru/gif9_conditional_forest.gif" width="420"/> | <img src="assets/ru/gif10_backtransfer_duel.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif9_conditional_forest.gif" width="420"/> | <img src="../../../../assets/ru/gif10_backtransfer_duel.gif" width="420"/> |
 | *№15 — лесной график условного отклика* | *№16 — дуэль обратного переноса X2: переходный процесс, не аттрактор* |
-| <img src="assets/ru/gif11_backtransfer_spectra.gif" width="420"/> | <img src="assets/ru/gif12_control_b_sweep.gif" width="420"/> |
+| <img src="../../../../assets/ru/gif11_backtransfer_spectra.gif" width="420"/> | <img src="../../../../assets/ru/gif12_control_b_sweep.gif" width="420"/> |
 | *№16 — спектры вдоль окна обратного переноса* | *№18 — свип контрольных констант вокруг b* |
 
 </details>
@@ -580,25 +580,25 @@ TypeScript-исходники в [`web/source/`] (`npm install && npm run dev`);
 
 | | |
 |---|---|
-| ![правила отбора](assets/ru/fig1_selection_rules.svg) | ![кривая универсальности](assets/ru/fig2_universality_curve.svg) |
+| ![правила отбора](../../../../assets/ru/fig1_selection_rules.svg) | ![кривая универсальности](../../../../assets/ru/fig2_universality_curve.svg) |
 | *Чётно-нечётные правила отбора: маршрут B инъектируется линейно, маршрут A защищён (№2)* | *Двухмаршрутная кривая универсальности с балансным углом вне окна (№3)* |
-| ![теорема разделения](assets/ru/fig3_separation_theorem.svg) | ![DNS-ансамбль](assets/ru/fig4_dns_ensemble.svg) |
+| ![теорема разделения](../../../../assets/ru/fig3_separation_theorem.svg) | ![DNS-ансамбль](../../../../assets/ru/fig4_dns_ensemble.svg) |
 | *Теорема разделения на синтетических полях и на реальном каскаде (№3 + №4)* | *DNS-ансамбль: форвард-база нумератора, O(1) b-сдвиг (№4)* |
-| ![линейный коллапс](assets/ru/fig5_dns_linear_collapse.svg) | ![позиция кривой](assets/ru/fig6_curve_position_dns.svg) |
+| ![линейный коллапс](../../../../assets/ru/fig5_dns_linear_collapse.svg) | ![позиция кривой](../../../../assets/ru/fig6_curve_position_dns.svg) |
 | *Коллапс линейного отклика на четырёх DNS-снимках до 4·10⁻⁵ (№4)* | *Позиция кривой при Δ = 4dx: маршрут B измерен против априорной A (№4)* |
-| ![масштабирование фильтра](assets/ru/fig7_filter_scaling.svg) | ![динамическая b-процедура](assets/ru/fig8_dynamic_b_procedure.svg) |
+| ![масштабирование фильтра](../../../../assets/ru/fig7_filter_scaling.svg) | ![динамическая b-процедура](../../../../assets/ru/fig8_dynamic_b_procedure.svg) |
 | *Ось ширины фильтра: маршруты сходятся с Δ, доля Route B 0.035 → 0.920 (№5)* | *Динамическая константа: C_dyn² > 0 на 24/24 (бекскаттера нет), теорема вставки до 7.1·10⁻⁸ (№6)* |
-| ![устойчивость ансамбля](assets/ru/fig9_ensemble_robustness.svg) | ![мультипоток](assets/ru/fig10_multistream.svg) |
+| ![устойчивость ансамбля](../../../../assets/ru/fig9_ensemble_robustness.svg) | ![мультипоток](../../../../assets/ru/fig10_multistream.svg) |
 | *Форма ансамбля: 16/16 в полосе, одна универсальная c₃ на 16 реализаций (№7)* | *Межзапусковой ансамбль: 96/96 форвард на четырёх потоках (№8)* |
-| ![лестница вязкости](assets/ru/fig11_viscosity_ladder.svg) | ![бюджет ошибок](assets/ru/fig12_error_budget.svg) |
+| ![лестница вязкости](../../../../assets/ru/fig11_viscosity_ladder.svg) | ![бюджет ошибок](../../../../assets/ru/fig12_error_budget.svg) |
 | *Лестница вязкости: круче, а не Колмогоров; направленная кривая (№9)* | *Бюджет статистических ошибок: честный интервал в ~11× шире (№10)* |
-| ![ось b-отклика](assets/ru/fig13_b_response_axis.svg) | ![закрытие CI](assets/ru/fig14_ci_closure.svg) |
+| ![ось b-отклика](../../../../assets/ru/fig13_b_response_axis.svg) | ![закрытие CI](../../../../assets/ru/fig14_ci_closure.svg) |
 | *b-отклик вдоль оси ширины фильтра: O(1) на каждой разрешённой ширине (№11)* | *Закрытие интервала при k = 10 — величина наконец исключает ноль (№12)* |
-| ![разрешение 96](assets/ru/fig15_resolution_96.svg) | ![кампания потоков](assets/ru/fig16_stream_campaign.svg) |
+| ![разрешение 96](../../../../assets/ru/fig15_resolution_96.svg) | ![кампания потоков](../../../../assets/ru/fig16_stream_campaign.svg) |
 | *Каскад 96³: угол разрешения, диагноз распада (№13)* | *Кампания k = 16: t = 42.3, 16/16 форвард (№14)* |
-| ![условное состояние](assets/ru/fig17_state_conditional_r.svg) | ![обратный перенос](assets/ru/fig18_backtransfer_state.svg) |
+| ![условное состояние](../../../../assets/ru/fig17_state_conditional_r.svg) | ![обратный перенос](../../../../assets/ru/fig18_backtransfer_state.svg) |
 | *Условное по состоянию отношение отклика: форвард-класс исключает ноль (№15)* | *Анатомия X2: бекскаттер-стейт возвращается в форвард (№16)* |
-| ![кросс-метод](assets/ru/fig19_cross_method.svg) | ![контрольная b](assets/ru/fig20_control_b.svg) |
+| ![кросс-метод](../../../../assets/ru/fig19_cross_method.svg) | ![контрольная b](../../../../assets/ru/fig20_control_b.svg) |
 | *Кросс-методная проверка: утверждение о знаке выживает при смене численной схемы (№17)* | *Исследование контрольных констант: b совместима с данными, перцентиль 0.67 (№18)* |
 
 </details>
@@ -1001,7 +1001,7 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 ## 📖 Цитирование
 
 См. корневой `CITATION.cff` репозитория или собственный
-[`CITATION.cff`](CITATION.cff) модуля. Для теории цитируйте документы
+[`CITATION.cff`](../../../../CITATION.cff) модуля. Для теории цитируйте документы
 в [`theory/`] (по одному на исследование, 26 EN + 20 RU): аудит замыкания
 κ_S, теорию отклика B_θ, теорему совместной универсальности, DNS-измерение
 единого функционала, масштабирование по ширине фильтра, теорему вставки
@@ -1025,7 +1025,7 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 | [`verification/`] | корневой слой верификации | стиль ворот мастер-лаборатории, унаследованный здесь |
 | [`site/`] | сайт программы | ссылается на лабораторию b-bridge |
 | [`assets/`] | брендинг уровня программы | родительский визуальный язык |
-| [`CITATION.cff`](../../CITATION.cff) | корневой файл цитирования | у модуля свой двойник |
+| [`CITATION.cff`](../../../../CITATION.cff) | корневой файл цитирования | у модуля свой двойник |
 
 ---
 
@@ -1034,8 +1034,8 @@ sha256sum -c MANIFEST.sha256 && (cd engine && python3 bb_cli.py verify claims se
 `research_b_bridge` — часть репозитория
 [navier-stokes-b](https://github.com/wild8highlander/navier-stokes-b) и
 распространяется под лицензией репозитория **IPL-RP-1.0** (Individual
-Proprietary License — Research Papers). См. [`LICENSE.md`](../../LICENSE.md)
-/ [`LICENSE.ru.md`](../../LICENSE.ru.md) / [`LICENSE.zh.md`](../../LICENSE.zh.md)
+Proprietary License — Research Papers). См. [`LICENSE.md`](../../../../../../LICENSE.md)
+/ [`LICENSE.ru.md`](../../../../../../LICENSE.ru.md) / [`LICENSE.zh.md`](../../../../../../LICENSE.zh.md)
 в корне репозитория; ничто в этом модуле не меняет лицензию родительского
 репозитория.
 

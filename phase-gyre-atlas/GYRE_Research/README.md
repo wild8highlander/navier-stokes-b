@@ -17,9 +17,9 @@ criterion (Beale–Kato–Majda) carried out of the sandbox and into the weather
 [![Track B](https://img.shields.io/badge/Track_B-10_buoy_encounters-0E6E6E?style=for-the-badge&labelColor=0B0F1A)](#track-b--natural-measurements)
 [![Track C](https://img.shields.io/badge/Track_C-78‑year_gyre_ledger-8A4B08?style=for-the-badge&labelColor=0B0F1A)](#track-c--the-real-gyre-field)
 [![Data](https://img.shields.io/badge/data-100%25_NOAA_measured-F7B733?style=for-the-badge&labelColor=0B0F1A)](DATA_SOURCES.md)
-[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
-**Read this in Russian: [README_RU.md](README_RU.md)**
+**Read this in Russian: [README.ru.md](README.ru.md)**
 
 </div>
 
@@ -329,7 +329,7 @@ without the raw bulk.
 <sub><b>THE REAL GYRE · P35</b> — the atlas leaves the cube and takes the planet's
 own rotation as its data. <i>Same operator, same constants, same honesty — now measured.</i></sub>
 
-**[README_RU.md](README_RU.md)** ·
+**[README.ru.md](README.ru.md)** ·
 [protocol](results/real-gyre.protocol.json) ·
 [DATA_SOURCES](DATA_SOURCES.md) ·
 [MANIFEST](MANIFEST.md) ·

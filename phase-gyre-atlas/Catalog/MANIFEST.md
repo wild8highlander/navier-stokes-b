@@ -23,7 +23,7 @@ Key numbers / Ключевые числа: `I_BKM` suppressed −53…−59% by 
 
 | File | Size | RU | EN |
 |---|---:|---|---|
-| `README.md` | 5 KB | `README_RU.md` ✔ | ✔ |
+| `README.md` | 5 KB | `README.ru.md` ✔ | ✔ |
 | `src/simulate_dns.py` · `dns_solver.js` · `lab3d_engine.js` · `forecast.js` · `lab3d_template.html` · `make_figures.py` · `render_video.py` · `build_lab_3d.py` · `verify_lab_3d.py` | — | code / код | — |
 | `data/dns_metrics.csv` · `dns_summary.json` · `snapshots_ro06.npz` | 1.8 KB · 1.3 MB · 37.0 MB | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.16–0.25 MB | 4 figures / 4 графика | — |
@@ -38,7 +38,7 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 
 | File | Size | RU | EN |
 |---|---:|---|---|
-| `README.md` | 9 KB | `README_RU.md` ✔ | ✔ |
+| `README.md` | 9 KB | `README.ru.md` ✔ | ✔ |
 | `src/run_bkm_empirical_study.py` · `run_bkm_sweep.py` · `run_v2_pulsed_qr_spectrum.py` · `generate_figures.py` · `render_v2_video_and_fig.py` · `protocolith_plate07_creative_atlas.py` · `build_forecast_dataset.py` · `backtest_forecast.py` · `backtest_forecast.js` · `verify_tg_lab.js` | — | code / код | — |
 | `data/bkm_taylor_green_timeseries.csv` · `bkm_multiparam_sweep.*` · `bkm_unified_results.json` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `bkm_re_scaling_unified.csv` · `forecast_dataset.json` · `forecast_backtest.json` | — | data / данные | — |
 | `figures/fig1–fig4 *.png` | 0.12–0.29 MB | 4 figures / 4 графика | — |
@@ -50,8 +50,8 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 
 | Plate | Content / Содержимое | RU | EN |
 |---|---|---|---|
-| `P33EN/` | `protocolith_plate06_proj_delta.py`, graphics summary PNG+SVG, `proj-lamb-delta.protocol.json`, SHA256SUMS | `README_RU.md` ✔ | `README.md` ✔ |
-| `P34EN/` | `protocolith_plate07_creative_atlas.py`, graphics summary PNG+SVG, `creative-atlas-p34en.protocol.json`, SHA256SUMS | `README_RU.md` ✔ | `README.md` ✔ |
+| `P33EN/` | `protocolith_plate06_proj_delta.py`, graphics summary PNG+SVG, `proj-lamb-delta.protocol.json`, SHA256SUMS | `README.ru.md` ✔ | `README.md` ✔ |
+| `P34EN/` | `protocolith_plate07_creative_atlas.py`, graphics summary PNG+SVG, `creative-atlas-p34en.protocol.json`, SHA256SUMS | `README.ru.md` ✔ | `README.md` ✔ |
 | `phase-gyre-atlas-P33-P34-3D-trailer.mp4` | 4.5 MB | 3D trailer / 3D-трейлер | — |
 
 ## 04_STANDALONE_MEDIA — the 8 uploaded files / 8 присланных файлов
@@ -76,7 +76,7 @@ Built from real empirical datasets / Построено на реальных э
 
 | File | RU | EN |
 |---|---|---|
-| `README.md` / `README_RU.md` | ✔ | ✔ |
+| `README.md` / `README.ru.md` | ✔ | ✔ |
 | `docs/METHODOLOGY_RU.md` / `docs/METHODOLOGY_EN.md` | ✔ | ✔ |
 | `docs/RU/P35/` · `docs/EN/P35EN/` | ✔ | ✔ |
 | `DATA_SOURCES.md` — all source URLs / все источники | bilingual / двуязычный | |
@@ -99,11 +99,11 @@ folder of all 14 plates carries its own illustrated README with a file inventory
 
 | Addition / Добавление | RU | EN |
 |---|---|---|
-| `../Phases/RU/P33/` — the RU twin of Plate Ⅵ: `README_ru.md` (front door), `results/33_proj_lamb_delta_ru.md` + EN mirror, `p33c` protocol (byte-identical to EN), RU figure/packs/3 GIF animations, 2 renders, `research_no33_proj_lamb_delta_ru.docx/.pdf` | ✔ | ✔ |
-| `../Phases/RU/P34/` — the RU twin of Plate Ⅶ: `README_ru.md`, `results/34_creative_atlas_ru.md` + EN mirror, `p34d` protocol (byte-identical), RU figure/packs/3 GIF animations, 2 renders, `research_no34_creative_atlas_ru.docx/.pdf` | ✔ | ✔ |
+| `../Phases/RU/P33/` — the RU twin of Plate Ⅵ: `README.ru.md` (front door), `results/33_proj_lamb_delta_ru.md` + EN mirror, `p33c` protocol (byte-identical to EN), RU figure/packs/3 GIF animations, 2 renders, `research_no33_proj_lamb_delta_ru.docx/.pdf` | ✔ | ✔ |
+| `../Phases/RU/P34/` — the RU twin of Plate Ⅶ: `README.ru.md`, `results/34_creative_atlas_ru.md` + EN mirror, `p34d` protocol (byte-identical), RU figure/packs/3 GIF animations, 2 renders, `research_no34_creative_atlas_ru.docx/.pdf` | ✔ | ✔ |
 | `../Phases/EN/P33EN/` + `P34EN/` parity additions: `pack-*_en{A,B}.{png,svg}`, `animations/*_en.gif` (3+3), `renders/*.png` (2+2), `visualpack_*` + `animator_*` generators | — | ✔ |
 | `../brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks (control-room gauges drawn only from the pinned data) | ✔ | ✔ |
-| `../README_RU.md` — the RU twin of the root README (all 11 sections) | ✔ | — |
+| `../README.ru.md` — the RU twin of the root README (all 11 sections) | ✔ | — |
 | `../Catalog/README.md` · `../brand/README.md` · `../media/README.md` — bilingual front doors for the folders that had none | ✔ | ✔ |
 | Root `README.md` + `MANIFEST.md` + `../Phases/README.md` cover Plates Ⅵ–Ⅷ, the 74-gate ledger and the unified `Phases/` layout (cross-references resolve) | ✔ | ✔ |
 

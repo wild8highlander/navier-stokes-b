@@ -19,14 +19,14 @@
 
 | EN folder | RU twin | Plate · study | Headline verdict | Gates |
 |---|---|---|---|---|
-| [`EN/P28EN/`](EN/P28EN/README.md) | [`RU/P28/`](RU/P28/README_ru.md) | **Ⅰ** · №28 — the response spectrum | 2 exact shields + 1 near-shield + 1 cubic channel; Beltrami no-go | ✅ 14/14 |
-| [`EN/P29EN/`](EN/P29EN/README.md) | [`RU/P29/`](RU/P29/README_ru.md) | **Ⅱ** · №29 — the Frenet torsion track | **YES** — exact to `8.9·10⁻¹⁶`; no new leak | ✅ 7/7 |
-| [`EN/P30EN/`](EN/P30EN/README.md) | [`RU/P30/`](RU/P30/README_ru.md) | **Ⅲ** · №30 — the real cascade | exact shields survive; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24) | ✅ 11/11 |
-| [`EN/P31EN/`](EN/P31EN/README.md) | [`RU/P31/`](RU/P31/README_ru.md) | **Ⅳ** · №31 — the transport audit | core flux `−1.52 %` at `θ_b`, odd, brake-signed | ✅ 10/10 |
-| [`EN/P32EN/`](EN/P32EN/README.md) | [`RU/P32/`](RU/P32/README_ru.md) | **Ⅴ** · №32 — the dynamical brake | `Δε_odd = −1.80 %`, energy retained `+0.11 %`, 40× over floor | ✅ 11/12 · 🗂 DB10 filed |
-| [`EN/P33EN/`](EN/P33EN/README.md) | [`RU/P33/`](RU/P33/README_ru.md) | **Ⅵ** · №33 — projection tomography & the gyre flow | **R14d CLOSED** (`99.87 %` Q-carried); energy exact `2.7·10⁻¹⁶`; coherence `19.46×`; `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 |
-| [`EN/P34EN/`](EN/P34EN/README.md) | [`RU/P34/`](RU/P34/README_ru.md) | **Ⅶ** · №34 — the creative atlas | band-pass LES `99.953 %` energy kept; Taylor–Green peak `−3.78 %`; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; holonomy `θ^1.840` | ✅ 5/5 measured |
-| [`GYRE_Research/`](../GYRE_Research/README.md) | [`GYRE_Research/README_RU.md`](../GYRE_Research/README_RU.md) | **Ⅷ** · №35 — the real gyre (field data) | 175 y of tracks · buoy encounters · 78 y of SLP: the indicators hold in the measured atmosphere | ✅ 10/10 |
+| [`EN/P28EN/`](EN/P28EN/README.md) | [`RU/P28/`](RU/P28/README.ru.md) | **Ⅰ** · №28 — the response spectrum | 2 exact shields + 1 near-shield + 1 cubic channel; Beltrami no-go | ✅ 14/14 |
+| [`EN/P29EN/`](EN/P29EN/README.md) | [`RU/P29/`](RU/P29/README.ru.md) | **Ⅱ** · №29 — the Frenet torsion track | **YES** — exact to `8.9·10⁻¹⁶`; no new leak | ✅ 7/7 |
+| [`EN/P30EN/`](EN/P30EN/README.md) | [`RU/P30/`](RU/P30/README.ru.md) | **Ⅲ** · №30 — the real cascade | exact shields survive; the enstrophy near-shield **BREAKS** (`−0.289`, 24/24) | ✅ 11/11 |
+| [`EN/P31EN/`](EN/P31EN/README.md) | [`RU/P31/`](RU/P31/README.ru.md) | **Ⅳ** · №31 — the transport audit | core flux `−1.52 %` at `θ_b`, odd, brake-signed | ✅ 10/10 |
+| [`EN/P32EN/`](EN/P32EN/README.md) | [`RU/P32/`](RU/P32/README.ru.md) | **Ⅴ** · №32 — the dynamical brake | `Δε_odd = −1.80 %`, energy retained `+0.11 %`, 40× over floor | ✅ 11/12 · 🗂 DB10 filed |
+| [`EN/P33EN/`](EN/P33EN/README.md) | [`RU/P33/`](RU/P33/README.ru.md) | **Ⅵ** · №33 — projection tomography & the gyre flow | **R14d CLOSED** (`99.87 %` Q-carried); energy exact `2.7·10⁻¹⁶`; coherence `19.46×`; `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 |
+| [`EN/P34EN/`](EN/P34EN/README.md) | [`RU/P34/`](RU/P34/README.ru.md) | **Ⅶ** · №34 — the creative atlas | band-pass LES `99.953 %` energy kept; Taylor–Green peak `−3.78 %`; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; holonomy `θ^1.840` | ✅ 5/5 measured |
+| [`GYRE_Research/`](../GYRE_Research/README.md) | [`GYRE_Research/README.ru.md`](../GYRE_Research/README.ru.md) | **Ⅷ** · №35 — the real gyre (field data) | 175 y of tracks · buoy encounters · 78 y of SLP: the indicators hold in the measured atmosphere | ✅ 10/10 |
 
 **The same layout in both trees** — the RU side follows the module's own
 folder pattern (`code/` · `graphics/` · `results/` + the formatted
@@ -41,7 +41,7 @@ Phases/
 │   ├── code/                      protocolith engine · visual pack · animator (Ⅵ–Ⅶ: no forge)
 │   ├── graphics/                  the study figure · pack-*.png/svg · animations/*.gif · renders/*.png
 │   └── results/                   the pinned protocol JSON (SHA-256, byte-identical upstream)
-└── RU/P28 … P34/                  the RU twins of all seven plates — front door `README_ru.md`
+└── RU/P28 … P34/                  the RU twins of all seven plates — front door `README.ru.md`
     ├── code/  graphics/  results/ scripts · figures (EN+RU) · study texts + protocol
     └── research_no<N>_…_ru.docx/.pdf   the formatted RU twins
 ```
@@ -119,7 +119,7 @@ the №30 isosurfaces are the **real pinned P4 cascade**, 48³, seed 424242):
 | Ⅵ · №33 | ![the gate gauge scoring PL1–PL10](EN/P33EN/graphics/animations/gates-gauge.gif) |
 | `EN/P34EN/graphics/animations/` | `bandpass-les_en.gif` · `tg-taming_en.gif` · `holonomy-rescaling_en.gif` | the band sweeping the spectrum · the four TG arms · the two power laws in log–log |
 | Ⅶ · №34 | ![the adaptive brake taming the Taylor–Green peak](EN/P34EN/graphics/animations/adaptive-brake.gif) |
-| `RU/P28…P34/graphics/animations/` | the language twins of the above (RU-labelled charts in every plate) | the RU tree carries the same renders + RU-label charts, every folder with its own `README_ru.md` |
+| `RU/P28…P34/graphics/animations/` | the language twins of the above (RU-labelled charts in every plate) | the RU tree carries the same renders + RU-label charts, every folder with its own `README.ru.md` |
 
 Every EN folder also carries `graphics/pack-*_{A,B}.{png,svg}` (the
 at-a-glance chart + the gate ledger, EN and RU labels) and

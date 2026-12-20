@@ -2,7 +2,7 @@
 
 **Phase·Gyre Atlas · 2026-12-20**
 
-- **[PROOF_REAL_PHYSICS_RU.md](PROOF_REAL_PHYSICS_RU.md)** — полное доказательство (RU).
+- **[PROOF_REAL_PHYSICS_RU.md](PROOF_REAL_PHYSICS_RU.md)** — the full proof (RU).
 - **[PROOF_REAL_PHYSICS_EN.md](PROOF_REAL_PHYSICS_EN.md)** — full proof (EN):
   Newton–Cauchy → Biot–Savart/Kirchhoff → the J-unit derived from the real
   momentum exchange (12.7 %/cycle raw channel → 1.5 % tangential channel →

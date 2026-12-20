@@ -49,6 +49,11 @@ SKIP_PREFIXES: tuple[str, ...] = (
     "verification/lean4/lake-manifest.json",
     "verification/pipeline/runstate/artifacts/",
     ".github/workflows/",
+    # runtime run logs (2026-12 CI run #261): research_col_smar/logs/ holds
+    # regenerable console logs that exist only on the author machine — they
+    # were never tracked, so listing them failed verify_manifest on every
+    # fresh checkout. Same class as the git-ignored results/ run directory.
+    "research_col_smar/logs/",
 )
 
 # Filenames of dependency manifests and lockfiles — the exact files

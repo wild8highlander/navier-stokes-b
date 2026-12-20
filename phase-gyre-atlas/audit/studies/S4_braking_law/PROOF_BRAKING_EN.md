@@ -228,4 +228,4 @@ python3 code/braking_law_proof.py     # blocks A–D: 50 digits, NS theorems,
 - figure: `studies/S4_braking_law/fig_braking_law.png`;
 - context: `papers/correction-b/derivation/capture_cycle.tex` (the mechanism),
   `Phases/RU/P32/results/32_dynamic_brake_ru.md` (the ledger),
-  `Cyclone_3D_lab/README_RU.md` (air), `GYRE_Research/README_RU.md` (real vortex).
+  `Cyclone_3D_lab/README.ru.md` (air), `GYRE_Research/README.ru.md` (real vortex).

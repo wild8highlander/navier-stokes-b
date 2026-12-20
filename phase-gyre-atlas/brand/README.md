@@ -6,7 +6,7 @@
 
 [![Assets](https://img.shields.io/badge/artifacts-9_brand_+_8_sensor_decks-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-inventory)
 [![Sensors](https://img.shields.io/badge/decks-4_×_RU/EN-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-the-sensor-decks)
-[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README_RU.md)
+[![Language](https://img.shields.io/badge/language-EN_·_RU_twin-3776AB?style=for-the-badge&labelColor=0B0F1A)](README.ru.md)
 
 </div>
 
@@ -21,7 +21,7 @@
 | [`phase-gyre-atlas-avatar.svg`](phase-gyre-atlas-avatar.svg) | square avatar (repo icon) | repository avatar |
 | [`gyre-spinner.gif`](gyre-spinner.gif) | animated spinner: the phase wedge θ running along the plate arcs | [README §5](../README.md#5-the-gallery) |
 | [`avatar-512.png`](avatar-512.png) | 512×512 avatar (PNG export) | socials / OG images |
-| [`sensors/deck_phases_{ru,en}.png`](sensors/deck_phases_en.png) | the plates sensor deck: the 74-gate ledger on the donuts | [Phases](../Phases/README.md), [RU/P33](../Phases/RU/P33/README_ru.md) |
+| [`sensors/deck_phases_{ru,en}.png`](sensors/deck_phases_en.png) | the plates sensor deck: the 74-gate ledger on the donuts | [Phases](../Phases/README.md), [RU/P33](../Phases/RU/P33/README.ru.md) |
 | [`sensors/deck_cyclone_{ru,en}.png`](sensors/deck_cyclone_en.png) | the cyclone BKM-brake deck: I_BKM suppression, R_ε cost | [Cyclone_3D_lab](../Cyclone_3D_lab/README.md) |
 | [`sensors/deck_gyre_{ru,en}.png`](sensors/deck_gyre_en.png) | the field-expedition deck: storms, buoys, 175 years | [GYRE_Research](../GYRE_Research/README.md) |
 | [`sensors/deck_bkm_{ru,en}.png`](sensors/deck_bkm_en.png) | the BKM integral deck: I_BKM, Ω_peak, brake kicks | [Pulsed_BKM_study](../Pulsed_BKM_study/README.md) |
@@ -64,6 +64,6 @@ comes from a pinned protocol**.
 
 <div align="center">
 
-**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README_RU.md) · [📜 MANIFEST](../MANIFEST.md)
+**[↑ Atlas](../README.md)** · [🇷🇺 README_RU](README.ru.md) · [📜 MANIFEST](../MANIFEST.md)
 
 </div>

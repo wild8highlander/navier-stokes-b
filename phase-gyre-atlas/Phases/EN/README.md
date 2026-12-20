@@ -6,7 +6,7 @@
 
 [![Plates](https://img.shields.io/badge/plates-7_·_№28–№34-38BDF8?style=for-the-badge&labelColor=0B0F1A)](#-the-plates)
 [![Gates](https://img.shields.io/badge/gates-71_pass_·_3_filed_·_0_failed-2EA043?style=for-the-badge&labelColor=0B0F1A)](../../README.md#6-the-gate-ledger)
-[![RU twins](https://img.shields.io/badge/RU_twins-Phases%2FRU%2FP28…P34-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](../RU/README_ru.md)
+[![RU twins](https://img.shields.io/badge/RU_twins-Phases%2FRU%2FP28…P34-9B2C2C?style=for-the-badge&labelColor=0B0F1A)](../RU/README.ru.md)
 [![Protocols](https://img.shields.io/badge/protocols-7_pinned_·_SHA--256_byte--identical-013243?style=for-the-badge&labelColor=0B0F1A)](../../MANIFEST.md)
 
 [⬆ Phases/](../README.md) · [⬆⬆ Atlas](../../README.md)
@@ -15,7 +15,7 @@
 
 ---
 
-> The English tree of the atlas. Each plate folder is self-contained: the study text as the `README.md` front door, the pinned protocol in `results/`, the producing code in `code/` and the full visual suite in `graphics/` (pinned figure, pack charts, GIF animations, 3-D renders). Every protocol is **byte-identical** with its Russian twin in [`Phases/RU/`](../RU/README_ru.md).
+> The English tree of the atlas. Each plate folder is self-contained: the study text as the `README.md` front door, the pinned protocol in `results/`, the producing code in `code/` and the full visual suite in `graphics/` (pinned figure, pack charts, GIF animations, 3-D renders). Every protocol is **byte-identical** with its Russian twin in [`Phases/RU/`](../RU/README.ru.md).
 
 ## 🗺 The plates
 
@@ -48,6 +48,6 @@ Every `code/`, `graphics/`, `results/`, `animations/` and `renders/` folder carr
 
 <div align="center">
 
-[⬆ Phases/](../README.md) · [🇷🇺 Русское дерево](../RU/README_ru.md) · [📜 MANIFEST](../../MANIFEST.md) · [⬆⬆ Atlas](../../README.md)
+[⬆ Phases/](../README.md) · [🇷🇺 Russian tree](../RU/README.ru.md) · [📜 MANIFEST](../../MANIFEST.md) · [⬆⬆ Atlas](../../README.md)
 
 </div>

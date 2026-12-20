@@ -20,7 +20,7 @@ the archive's pinned protocols ride along byte-identically in `data/archive_anch
 
 ```text
 phase-gyre-atlas-real-gyre/
-├── README.md / README_RU.md          front pages (EN / RU twins)
+├── README.md / README.ru.md          front pages (EN / RU twins)
 ├── DATA_SOURCES.md                    every dataset, URL, licence (EN+RU)
 ├── MANIFEST.md                        this ledger
 ├── LICENSE.md                         licence note
@@ -30,7 +30,7 @@ phase-gyre-atlas-real-gyre/
 │   ├── METHODOLOGY_EN.md / METHODOLOGY_RU.md   the pinned formula sheets
 │   ├── PREDICTABILITY_EN.md / PREDICTABILITY_RU.md   the predictive formula sheet (EN canonical)
 │   ├── EN/P35EN/README.md             the study (EN)
-│   └── RU/P35/README_ru.md            the study (RU twin)
+│   └── RU/P35/README.ru.md            the study (RU twin)
 ├── src/
 │   ├── fetch_realdata.py              raw-data fetcher (NOAA, deterministic URLs)
 │   ├── real_gyre.py                   the core library (all definitions)

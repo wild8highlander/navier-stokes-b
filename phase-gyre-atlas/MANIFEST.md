@@ -55,7 +55,7 @@ The restructuring contract:
 
 ```text
 phase-gyre-atlas/
-├── README.md / README_RU.md  the atlas front doors (EN + the RU twin)
+├── README.md / README.ru.md  the atlas front doors (EN + the RU twin)
 ├── MANIFEST.md               this ledger
 ├── Catalog/                  the bilingual super-archive catalog (SHA256SUMS.txt over the whole tree)
 ├── Cyclone_3D_lab/           the cyclone–anticyclone f-plane DNS lab (RU + EN front doors)
@@ -96,11 +96,11 @@ phase-gyre-atlas/
 | `P32/32_dynamic_brake.*` | `Phases/EN/P32EN/…` **and** `Phases/RU/P32/{code,graphics,results}/…` | ✅ same pattern |
 | `P33EN/` (README, protocol `proj-lamb-delta`, figure, engine) | `Phases/EN/P33EN/` | ✅ carried (Plate Ⅵ) |
 | `P34EN/` (README, protocol `creative-atlas`, figure, engine) | `Phases/EN/P34EN/` | ✅ carried (Plate Ⅶ) |
-| — | `Phases/RU/P33/` — the **RU twin of Plate Ⅵ**: `README_ru.md` · RU study texts (RU+EN) · `p33c` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no33_…_ru.docx/.pdf` | ✨ added by the atlas |
-| — | `Phases/RU/P34/` — the **RU twin of Plate Ⅶ**: `README_ru.md` · RU study texts (RU+EN) · `p34d` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no34_…_ru.docx/.pdf` | ✨ added by the atlas |
+| — | `Phases/RU/P33/` — the **RU twin of Plate Ⅵ**: `README.ru.md` · RU study texts (RU+EN) · `p33c` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no33_…_ru.docx/.pdf` | ✨ added by the atlas |
+| — | `Phases/RU/P34/` — the **RU twin of Plate Ⅶ**: `README.ru.md` · RU study texts (RU+EN) · `p34d` protocol (byte-identical) · RU figure/packs/animations · renders · `research_no34_…_ru.docx/.pdf` | ✨ added by the atlas |
 | — | the visual-suite parity additions to `P33EN/P34EN`: pack charts, animations, renders + the `visualpack_*` / `animator_*` generators | ✨ added by the atlas |
 | — | `brand/sensors/deck_{phases,cyclone,gyre,bkm}_{ru,en}.png` — the sensor decks | ✨ added by the atlas |
-| — | `README_RU.md` (the RU front-door twin), `Catalog/README.md`, `brand/README.md`, `media/README.md` | ✨ added by the atlas |
+| — | `README.ru.md` (the RU front-door twin), `Catalog/README.md`, `brand/README.md`, `media/README.md` | ✨ added by the atlas |
 | — | `README.md`, `MANIFEST.md`, `Phases/README.md`, `brand/*` | ✨ editorial artifacts (3→4 refreshed) |
 | — | the visual suite: `Phases/*/graphics/animations/*.gif`, `renders/*.png`, `pack-*.{png,svg}` | ✨ new (§5) |
 | — | the visual-suite generators: `Phases/EN/PXXEN/code/animator_*.py`, `visualpack_*.py` | ✨ new (§5) |

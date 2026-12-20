@@ -76,6 +76,14 @@ extend-exclude = [
     "nsb-lab-research",
     "papers",
     "research_col_smar",
+    # the phase-gyre atlas research artifacts (the 2026-12 addition): the
+    # Cyclone / GYRE-Research / Pulsed-BKM studies keep their original
+    # physics-notebook style (single-letter physics symbols, semicolon-packed
+    # derivation lines, long formulas) — same rationale as the legacy
+    # excludes above; rewriting them risks changing published numbers
+    "phase-gyre-atlas/Cyclone_3D_lab",
+    "phase-gyre-atlas/GYRE_Research",
+    "phase-gyre-atlas/Pulsed_BKM_study",
     # the physics verifiers moved under verification/scripts at the
     # restructuring; the monolith is a self-contained legacy-style file
     "verification/scripts/python_levels",
@@ -97,6 +105,16 @@ extend-exclude = [
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The phase-gyre engine (pygyre) is actively maintained, so the mechanical
+# rules (F/I/UP/W) stay enforced on it — the gyre-x10 lint batch cleaned it
+# byte-for-byte. Its remaining style is intentional, exactly like the legacy
+# excludes above: single-letter physics symbols (N802/N803/N806),
+# semicolon-packed derivation lines (E702), long formulas (E501) — renaming
+# physics symbols or re-wrapping derivation lines risks changing published
+# numbers (the 48-case pinned battery must stay byte-reproducible).
+"phase-gyre-atlas/phase-gyre-py-julia/pygyre/**" = ["E501", "E702", "N802", "N803", "N806"]
 
 [tool.black]
 line-length = 100
@@ -153,11 +171,14 @@ exclude_lines = [
 # (verification/code, verify_ns_full.*, lean4, pipeline, papers,
 # monograph, multilang labs) is frozen by the golden-number contract and
 # keeps its original spelling, so it is skipped wholesale.
+# phase-gyre-atlas joins the same class (2026-12): its HTML is generated /
+# minified lab bundles and its PDFs are binary, so codespell only false-positives there.
 skip = """./.git,./node_modules,./assets,./site,./papers,./monograph,
 ./nsb-lab-multilang,./nsb-lab-research,./research_col_smar,
 ./research_webapp_fluid,./data,./verification/code,./verification/scripts,
 ./verification/lean4,./verification/pipeline,
-./verification/verify_ns_full.py,./verification/verify_ns_full.jl"""
+./verification/verify_ns_full.py,./verification/verify_ns_full.jl,
+./phase-gyre-atlas"""
 # "arithmetics" is the established term of the published README prose;
 # "numer" is the numerator variable name of research_lab.extrapolate
 ignore-words-list = "arithmetics,numer"

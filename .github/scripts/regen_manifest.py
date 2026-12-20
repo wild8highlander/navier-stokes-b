@@ -41,6 +41,10 @@ SKIP_PREFIXES = (
     # action-bump PRs, the nightly self-update bot); guarded by the
     # workflow-hygiene and actions-pinning jobs, not by a sha256 snapshot
     ".github/workflows/",
+    # runtime run logs (2026-12 CI run #261): regenerable console logs that
+    # exist only on the author machine and were never tracked — same class
+    # as the git-ignored results/ run directory
+    "research_col_smar/logs/",
 )
 # Filenames of dependency manifests/lockfiles — the files automation is
 # SUPPOSED to edit (Dependabot PRs). Each carries its own integrity guarantee
