@@ -16,13 +16,12 @@
 from __future__ import annotations
 
 import math
-import os
 import time
 
 import numpy as np
 
 from .rhs import apply_b_rotation, eval_rhs, rk4_tg
-from .spectral import C_BKM, THETA_B
+from .spectral import THETA_B
 
 R5 = 100000.0
 R6 = 1000000.0
@@ -118,7 +117,7 @@ class DipoleRun:
     def step_once(self):
         if self.done:
             return
-        grid, xp = self.grid, self.xp
+        grid = self.grid
         step = self.step
         t = step * self.dt
         self.t = t
@@ -393,7 +392,7 @@ class TaylorGreenRun:
     def step_once(self):
         if self.done:
             return
-        grid, xp = self.grid, self.xp
+        grid = self.grid
         step = self.step
         t = step * self.dt
         self.t = t
@@ -552,13 +551,17 @@ class ForcedBoussinesqRun:
     """Rotating, stochastically forced, optionally stratified Boussinesq DNS —
     the realistic-physics family (no phase-gyre brake):
 
-        ∂u/∂t + (u·∇)u + f ẑ×u = −∇p + b ẑ + F(k,t) + ν∇²u − μ(k) u
+        ∂u/∂t + (u·∇)u + f(y) ẑ×u = −∇p + b ẑ + F(k,t) + ν∇²u − μ(k) u
         ∂b/∂t + u·∇b + N² w = κ∇²b
+        f(y) = f₀ + β·y   (beta-plane; β = 0 is the archived f-plane)
 
     F: white-in-time divergence-free shell forcing (portable splitmix64
     stream, identical in Julia); μ(k): Ekman absorber k² ≤ ke²; N² > 0
     couples the scalar back to momentum (active stratification), N² = 0 is
     the strictly passive tracer. Linear terms are integrated exactly.
+    The beta-plane Coriolis does NO work (⟨u·(f(y) ẑ×u)⟩ = 0 pointwise),
+    so every budget below closes unchanged — the residual is the read-out
+    that the β-term is implemented honestly.
 
     Budgets on the sampling cadence (exact closure read-outs):
       KE   dE/dt               =  B − ε_ν − ε_ek + ε_f,   B = ⟨w·b⟩
@@ -573,9 +576,9 @@ class ForcedBoussinesqRun:
                  ksq_lo_f=4, ksq_hi_f=18, force_amp=0.3, force_seed=20260101,
                  mu0=0.0, ke=2, Nbsq=0.0, kappa=0.0, b_amp=1.0,
                  b_seed=20260102, label="", track_slope=True,
-                 mode="ctrl", g_coeff=1.0, t_on=0.75, t_off=2.15):
-        from .physics import (ShellForcing, ekman_mask, plane_weights,
-                              random_velocity_hat)
+                 mode="ctrl", g_coeff=1.0, t_on=0.75, t_off=2.15,
+                 beta=0.0):
+        from .physics import ShellForcing, ekman_mask, random_velocity_hat
 
         if scheme not in ("rk2_if", "rk3", "rk4"):
             raise ValueError("scheme must be 'rk2_if', 'rk3' or 'rk4'")
@@ -590,6 +593,17 @@ class ForcedBoussinesqRun:
         self.nu = 1.0 / self.Re
         self.nsteps = int(round(self.T / self.dt))
         self.label = label or f"forced_ro{Ro}_re{Re}"
+        # beta-plane: f(y) = f0 + β·y on the y axis (field axis 1).
+        # y_j = j·(2π/N) is one correctly-rounded product of exact values
+        # (2π/N is a power-of-two division), so the f profile is bit-
+        # identical in the Julia engine; Coriolis enters only the rhs.
+        self.beta = float(beta)
+        if self.beta != 0.0:
+            y_j = np.arange(grid.N, dtype=float) * (2.0 * math.pi / grid.N)
+            f_1d = self.f_cor + self.beta * y_j
+            self.f_b = self.xp.asarray(f_1d).reshape(1, grid.N, 1)
+        else:
+            self.f_b = None
 
         self.forcing = ShellForcing(grid, ksq_lo=ksq_lo_f, ksq_hi=ksq_hi_f,
                                     amp=force_amp, seed=force_seed)
@@ -645,7 +659,7 @@ class ForcedBoussinesqRun:
     def _random_scalar_hat(self, seed, amp):
         """Portable random scalar on k² ≤ 9 (own splitmix stream)."""
         from .physics import splitmix64_next, unit01
-        grid, xp = self.grid, self.xp
+        grid = self.grid
         b = grid.spectral_zeros()
         kh = grid.spectral_shape()[3]
         k1 = np.fft.fftfreq(grid.N, d=1.0 / grid.N)
@@ -720,8 +734,9 @@ class ForcedBoussinesqRun:
         r = xp.empty_like(u_r)
         ux, uy, uz = u_r[0], u_r[1], u_r[2]
         wx, wy, wz = w_r[0], w_r[1], w_r[2]
-        r[0] = uy * wz - uz * wy + self.f_cor * uy
-        r[1] = uz * wx - ux * wz - self.f_cor * ux
+        f = self.f_b if self.beta != 0.0 else self.f_cor
+        r[0] = uy * wz - uz * wy + f * uy
+        r[1] = uz * wx - ux * wz - f * ux
         r[2] = ux * wy - uy * wx
         if self.Nbsq > 0.0 and b_r is not None:
             r[2] += b_r[0]  # + b ẑ coupling (active stratification), b is scalar slot 0
@@ -812,7 +827,6 @@ class ForcedBoussinesqRun:
             fb_t, _, _, _, _ = eval_brake_only(
                 grid, u_r, w_r, self.f_cor, self.g_coeff, self.mode, t,
                 self.t_on, self.t_off)
-        lin_u = self.nu * grid.k2 + self.mu
         F = f_hat
         k1u = self._rhs_u_hat(self.u_hat, u_r, w_r, b_r, fb_t) + F
         k1b = self._rhs_b_hat(self.b_hat, b_r, u_r) if self.scalar_on else None
@@ -1000,6 +1014,7 @@ class ForcedBoussinesqRun:
             "dealias": self.grid.dealias_mode,
             "Ro": self.Ro, "Re": self.Re,
             "f_star": _r(self.f_cor, R4),
+            "beta": self.beta,
             "mode": self.mode,
             "g_coeff": 0.0 if self.mode == "ctrl" else 1.0,
             "t_on": self.t_on if self.mode == "pulsed_bkm" else None,
