@@ -13,9 +13,6 @@ from __future__ import annotations
 import glob
 import json
 import os
-import sys
-
-import numpy as np
 
 from .runs import DipoleRun, TaylorGreenRun
 from .spectral import GyreGrid
@@ -45,10 +42,103 @@ def _tg_cases():
 
 
 def _targets_from_dataset(dataset_path):
-    with open(dataset_path, "r", encoding="utf-8") as fh:
+    with open(dataset_path, encoding="utf-8") as fh:
         ds = json.load(fh)
     by_id = {r["id"]: r for r in ds["regimes"]}
     return {k: v["targets"] for k, v in by_id.items()}, by_id
+
+
+# ----------------------------------------------------------------- x10 ladder
+X10_ROS = (0.15, 0.30, 0.45, 0.60, 0.75, 0.90, 1.05, 1.20, 1.35, 1.50)
+X10_TARGET_KEYS = ("E_mean_last_q", "Omega_mean_last_q", "wmax_peak",
+                   "I_BKM_final", "eps_gyre_cum", "eps_for_mean",
+                   "var_b_final")
+
+
+def _x10_entries():
+    """The ×10 atlas ladder: the three phase-gyre brake modes × 10 Rossby
+    numbers on the archived 32³ forced_boussinesq protocol (rk2_if, T=2,
+    N²=0.25, κ=0.08, amp=0.3 — the physics_regimes convention), plus two
+    beta-plane cases so the ladder pins the new realism term too."""
+    regimes = []
+    for Ro in X10_ROS:
+        for mode in ("ctrl", "const_bkm", "pulsed_bkm"):
+            e = dict(id=f"ph_x10_ro{Ro:g}_{mode}", family="forced_boussinesq",
+                     Ro=Ro, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
+                     force_seed=20260101, mode=mode,
+                     g_coeff=0.0 if mode == "ctrl" else 1.0,
+                     scheme="rk2_if", T=2.0, dt=0.025, fft="rfft", beta=0.0)
+            if mode == "pulsed_bkm":
+                e["t_on"], e["t_off"] = 0.75, 2.15
+            regimes.append(e)
+    regimes.append(dict(id="ph_x10_beta005_ctrl", family="forced_boussinesq",
+                        Ro=0.6, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
+                        force_seed=20260101, mode="ctrl", g_coeff=0.0,
+                        scheme="rk2_if", T=2.0, dt=0.025, fft="rfft", beta=0.05))
+    regimes.append(dict(id="ph_x10_beta015_const_bkm", family="forced_boussinesq",
+                        Ro=0.6, Re=1000, Nbsq=0.25, kappa=0.08, force_amp=0.3,
+                        force_seed=20260101, mode="const_bkm", g_coeff=1.0,
+                        scheme="rk2_if", T=2.0, dt=0.025, fft="rfft", beta=0.15))
+    return regimes
+
+
+def _run_physics_entry(entry, N=32):
+    """Build and run one pinned forced_boussinesq regime entry."""
+    from .runs import ForcedBoussinesqRun
+    grid_ph = GyreGrid(N, fft="rfft") if N == 32 else GyreGrid(N)
+    kw = dict(mode=entry["mode"], g_coeff=entry["g_coeff"])
+    if entry.get("t_on") is not None:
+        kw["t_on"] = entry["t_on"]
+        kw["t_off"] = entry["t_off"]
+    run = ForcedBoussinesqRun(
+        grid_ph, Ro=entry["Ro"], Re=entry["Re"], T=entry["T"],
+        dt=entry["dt"], scheme=entry["scheme"], Nbsq=entry["Nbsq"],
+        kappa=entry["kappa"], force_amp=entry["force_amp"],
+        force_seed=entry["force_seed"], beta=entry.get("beta", 0.0),
+        label=entry["id"], **kw).run_all()
+    return run.finish()
+
+
+def freeze_x10(path, verbose=True):
+    """Generate the ×10 ladder reference: run every _x10_entries() regime on
+    the pinned protocol and freeze the rounded engine metrics as targets.
+    The Julia engine verifies against the same file (cross-engine parity).
+    """
+    regimes = []
+    for entry in _x10_entries():
+        s = _run_physics_entry(entry)
+        targets = {}
+        for key in X10_TARGET_KEYS:
+            skey = "I_BKM" if key == "I_BKM_final" else key
+            targets[key] = s.get(skey)
+        rec = {k: entry[k] for k in
+               ("id", "family", "Ro", "Re", "Nbsq", "kappa", "force_amp",
+                "force_seed", "mode", "g_coeff", "scheme", "T", "dt", "beta")}
+        rec["t_on"] = entry.get("t_on")
+        rec["t_off"] = entry.get("t_off")
+        rec["fft"] = "rfft"
+        rec["targets"] = targets
+        regimes.append(rec)
+        if verbose:
+            print(f"  frozen {entry['id']}: E_mean={targets['E_mean_last_q']} "
+                  f"I_BKM={targets['I_BKM_final']} "
+                  f"eps_gyre={targets['eps_gyre_cum']}")
+    out = {
+        "_meta": {
+            "what": "the ×10 atlas ladder — 3 brake modes × 10 Ro + 2 beta-plane "
+                    "cases, pinned forced_boussinesq protocol (32³ rfft, rk2_if)",
+            "generator": "run_lab.py verify --freeze-x10 data/physics_regimes_x10.json",
+            "engine": "pygyre (Python)",
+            "n_regimes": len(regimes),
+        },
+        "regimes": regimes,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+    if verbose:
+        print(f"x10 ladder reference written: {path} ({len(regimes)} regimes)")
+    return len(regimes)
 
 
 def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
@@ -70,7 +160,7 @@ def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
 
     js_results = {}
     for f in glob.glob(os.path.join(data_dir, "js_reference", "results", "*.json")):
-        with open(f, "r", encoding="utf-8") as fh:
+        with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         js_results[os.path.basename(f)[:-5]] = d
 
@@ -148,22 +238,11 @@ def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
         results.append(s)
 
     # --- realistic-physics section of the atlas (forced_boussinesq + brake)
-    from .runs import ForcedBoussinesqRun
-    with open(dataset_path, "r", encoding="utf-8") as fh:
+    with open(dataset_path, encoding="utf-8") as fh:
         atlas_full = json.load(fh)
     for entry in atlas_full.get("physics_regimes", []):
         case_id = entry["id"]
-        grid_ph = GyreGrid(N, fft="rfft") if N == 32 else GyreGrid(N)
-        kw = dict(mode=entry["mode"], g_coeff=entry["g_coeff"])
-        if entry.get("t_on") is not None:
-            kw["t_on"] = entry["t_on"]
-            kw["t_off"] = entry["t_off"]
-        run = ForcedBoussinesqRun(
-            grid_ph, Ro=entry["Ro"], Re=entry["Re"], T=entry["T"],
-            dt=entry["dt"], scheme=entry["scheme"], Nbsq=entry["Nbsq"],
-            kappa=entry["kappa"], force_amp=entry["force_amp"],
-            force_seed=entry["force_seed"], label=case_id, **kw).run_all()
-        s = run.finish()
+        s = _run_physics_entry(entry, N)
         if verbose:
             print(f"forced_boussinesq {case_id}: wall {s['wall_seconds']:.2f}s")
         tol = 2e-5 if N == 32 else 0.15
@@ -171,6 +250,22 @@ def verify(N=32, data_dir=None, verbose=True, N_ref=None, fft="full"):
             skey = "I_BKM" if key == "I_BKM_final" else key
             report(case_id, key, s.get(skey, 0.0), tgt, tol, "atlas")
         results.append(s)
+
+    # --- the ×10 ladder (v1.3): 3 brake modes × 10 Ro + 2 beta-plane cases
+    x10_path = os.path.join(data_dir, "physics_regimes_x10.json")
+    if os.path.exists(x10_path):
+        with open(x10_path, encoding="utf-8") as fh:
+            x10 = json.load(fh)
+        for entry in x10.get("regimes", []):
+            case_id = entry["id"]
+            s = _run_physics_entry(entry, N)
+            if verbose:
+                print(f"forced_boussinesq {case_id}: wall {s['wall_seconds']:.2f}s")
+            tol = 2e-5 if N == 32 else 0.15
+            for key, tgt in entry["targets"].items():
+                skey = "I_BKM" if key == "I_BKM_final" else key
+                report(case_id, key, s.get(skey, 0.0), tgt, tol, "x10")
+            results.append(s)
 
     n_cases = len(results)
     if verbose:
