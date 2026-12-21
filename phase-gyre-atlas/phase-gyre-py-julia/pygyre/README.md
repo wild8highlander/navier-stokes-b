@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../brand/modules/pygyre-avatar.svg" alt="pygyre" width="112"/>
+
+</div>
+
 # pygyre — the Python engine of the Phase Gyre Atlas 3D lab
 
 A high-performance NumPy/SciPy port of the archived browser solver

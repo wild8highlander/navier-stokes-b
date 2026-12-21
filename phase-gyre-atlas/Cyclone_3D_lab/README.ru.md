@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/cyclone-avatar.svg" alt="cyclone" width="112"/>
 <img src="figures/bkm-brake-race.gif" alt="Гонка тормозов БКМ по трём режимам" width="72%"/>
 
 # 🌀 Cyclone_3D_lab — 3D DNS диполя «циклон–антициклон» с фазовым гироскопом БКМ

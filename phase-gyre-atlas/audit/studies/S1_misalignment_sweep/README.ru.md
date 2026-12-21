@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S1 · Свип несовпадения — F₁(µ) ≈ k·µ√(1−µ²)
 
-**Творческое исследование · Phase·Gyre Atlas · 2026-12-20**
+**Творческое исследование · Phase·Gyre Atlas**
 
 ## Вопрос
 

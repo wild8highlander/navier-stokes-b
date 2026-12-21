@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-33-avatar.svg" alt="plate-33" width="118"/>
 <img src="graphics/animations/gates-gauge.gif" alt="the gate gauge sweeping PL1–PL10" width="62%"/>
 
 # 🔮 Plate VI — Projection Tomography & the Continuous Gyre Flow
@@ -30,7 +31,6 @@
 | **Producing engine** | [`code/protocolith_plate06_proj_delta.py`](code/protocolith_plate06_proj_delta.py) |
 | **Visual suite** | [`code/visualpack_plate06_proj_delta.py`](code/visualpack_plate06_proj_delta.py) (figure + packs) · [`code/animator_plate06_proj_delta.py`](code/animator_plate06_proj_delta.py) (GIFs + renders) |
 | **Benchmark** | sandbox `32³` forced isotropic DNS · `seed 424242` · `ν = 0.0035` · `Reλ ≈ 77.7` · runtime `33.22 s`, no RNG |
-| **Date** | 2026-12-18 |
 
 **Contents**
 

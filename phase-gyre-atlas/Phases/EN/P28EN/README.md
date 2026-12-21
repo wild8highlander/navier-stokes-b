@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-28-avatar.svg" alt="plate-28" width="118"/>
 # 🗺️ Plate I — The Response Spectrum of the Phase Rotation
 
 ### **Exact shields, a near-shield, and the cubic channel — the geometric audit of the operator `B_θ` itself**
@@ -21,7 +22,6 @@
 | **Pinned protocol** | [`protocol/response-spectrum.protocol.json`](results/response-spectrum.protocol.json) (upstream `p28x_response_spectrum.json`) |
 | **Producing engine** | [`protocolith_plate01_spectrum.py`](code/protocolith_plate01_spectrum.py) (upstream `docs/P28/28_response_spectrum.py`) |
 | **Figure forge** | [`gyreforge_plate01_spectrum.py`](code/gyreforge_plate01_spectrum.py) (upstream `docs/P28/make_fig28.py`) |
-| **Date** | 2026-12-18 |
 | **Companions** | the operator audit of №2 (the odd–even selection rules), the wave device of №26 (the lemniscates), ROADMAP R9a |
 | **Scope** | No DNS, no pinned-protocol input: the **geometric audit of the operator itself** |
 
@@ -210,6 +210,6 @@ The run is deterministic: a second invocation reproduces the rotated field bitwi
 
 **Plate I of V** — [← Atlas](../../../README.md) · [Plate II — the Frenet torsion track →](../P29EN/README.md)
 
-*Upstream provenance: B·BRIDGE study №28, protocol `p28x`, produced 2026-12-18. Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
+*Upstream provenance: B·BRIDGE study №28, protocol `p28x`, produced . Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
 
 </div>

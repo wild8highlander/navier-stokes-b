@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**514 files / 514 файлов · ~120 MB · bilingual RU/EN.**
+**808 files / 808 файлов · ~258 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
@@ -12,7 +12,7 @@ Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerat
 |---|---:|---|
 | `index.html` | ~30 KB | Bilingual visual catalog of the whole archive (RU/EN toggle, embeds the GIF and both videos). Двуязычный визуальный каталог всего архива. |
 | `MANIFEST.md` | this file | Bilingual manifest + mapping of the 8 uploaded files. Двуязычный манифест + сопоставление 8 присланных файлов. |
-| `SHA256SUMS.txt` | auto | SHA-256 of all 143 files. Хеши всех 143 файлов. |
+| `SHA256SUMS.txt` | auto | SHA-256 of all 808 files. Хеши всех 808 файлов. |
 
 ## 01_CYCLONE_3D_LAB — from / из `cyclone-gyre-atlas-3d-lab.zip` (17 files, byte-exact / байт-в-байт)
 
@@ -111,3 +111,28 @@ Honesty note / Примечание о честности: no pinned protocol, f
 The two new protocols appear byte-identically in four places (EN + RU twins + the archive anchors in
 `../GYRE_Research/data/archive_anchor/`). Ни один закреплённый протокол, график или число не изменены;
 оба новых протокола байт-идентичны во всех четырёх местах появления.
+
+---
+
+## 06_IDENTITY_KIT / КИТ ИДЕНТИЧНОСТИ — brand/modules + data charts (added to the pushed layout / добавлено к текущей структуре)
+
+The reference README system of the atlas: one avatar and one banner per module, plate avatars No. 28–No. 35,
+and the data charts drawn from the pinned protocol numbers. /
+Эталонная README-система атласа: аватар и баннер на каждый модуль, аватары пластин No. 28–No. 35
+и графики, построенные из закреплённых чисел протоколов.
+
+| File | Size | What it is / Что это |
+|---|---:|---|
+| `brand/modules/<module>-avatar.svg` ×16 | ~2–4 KB each | square animated module avatars (512×512, SMIL gyre spiral) / квадратные анимированные аватары модулей |
+| `brand/modules/<module>-header.svg` ×16 | ~3–5 KB each | wide animated module banners (1200×200) / широкие анимированные баннеры модулей |
+| `brand/modules/plate-28…35-avatar.svg` ×8 | ~3 KB each | animated plate avatars / анимированные аватары пластин |
+| `brand/modules/README.md` | the kit catalog | the full inventory + gallery of all 40 SVGs / полный инвентарь и галерея всех 40 SVG |
+| `audit/assets/gate-ledger.svg` | data chart | the pinned gate ledger, protocol by protocol / реестр ворот по протоколам |
+| `audit/assets/README.md` | chart catalog | provenance: counted from the protocol JSONs / происхождение: посчитано из JSON протоколов |
+| `phase-gyre-py-julia/assets/benchmarks-32.svg` | data chart | the 32³ parity baseline per engine / базовый паритет 32³ по движкам |
+| `phase-gyre-py-julia/assets/scaling.svg` | data chart | ms/step vs N — rFFT vs full FFTN / масштабирование по сетке |
+| `phase-gyre-py-julia/assets/accuracy.svg` | data chart | budget residual per scheme / невязка бюджета по схемам |
+| `phase-gyre-py-julia/assets/README.md` | chart catalog | provenance: BENCHMARKS.md numbers / происхождение: числа BENCHMARKS.md |
+| `Cyclone_3D_lab/figures/cyclone-bkm-cost.svg` | data chart | I_BKM suppression and R_ε cost per regime / подавление I_BKM и цена R_ε по режимам |
+| `Pulsed_BKM_study/figures/pulsed-sweep.svg` | data chart | the Re 500/1000/1600 sweep, pinned deltas / развертка Re с пиннутыми дельтами |
+| `GYRE_Research/graphics/gyre-pdi.svg` | data chart | the all-time PDI champions of the 1689-storm ledger / чемпионы PDI реестра из 1689 штормов |

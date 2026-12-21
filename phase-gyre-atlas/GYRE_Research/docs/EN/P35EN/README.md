@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../../brand/modules/gyre-header.svg" alt="gyre" width="100%"/>
 # P35EN · PLATE Ⅷ · THE REAL GYRE
 ### the field expedition — the BKM indicators on the measured atmosphere
 
@@ -21,25 +22,25 @@
 
 ```mermaid
 flowchart LR
-    subgraph S["❖ SKY — the best tracks"]
-        A["Track A · IBTrACS 2024–2026<br>323 storms · 298 ζ-solutions<br>I_BKM · C_BKM · Δφ"]
-        A2["Track A2 · HURDAT2 1851–2025<br>1689 storms<br>PDI ledger"]
-    end
-    subgraph W["❖ WATER — the instruments"]
-        B["Track B · NDBC buoys<br>10 usable encounters<br>ω_proxy · gust crest · κ"]
-    end
-    subgraph F["❖ FIELD — the gridded gyre"]
-        C["Track C · NCEP/NCAR R1 SLP<br>6 event windows + 938 months<br>ζ_g · asymmetry A"]
-    end
-    subgraph D["❖ BRIDGE — the archive"]
-        DD["Track D · pinned DNS protocols<br>№28–№34 → reality"]
-    end
+    A["<b>A</b><br/>◄ you are here"]
+    A2["A2"]
+    B["B"]
+    C["C"]
+    DD["DD"]
     A --> A2
     A --> B
     A --> C
     A2 --> DD
     B --> DD
     C --> DD
+    classDef this fill:#0EA5E9,stroke:#0B0F1A,stroke-width:2.5px,color:#0B0F1A,font-weight:bold;
+    classDef mid fill:#1E293B,stroke:#94A3B8,stroke-width:1.5px,color:#F1F5F9;
+    classDef root fill:#0B0F1A,stroke:#F7B733,stroke-width:2px,color:#F7B733;
+    class A this
+    class A2 mid
+    class B mid
+    class C mid
+    class DD root
 ```
 
 Every arrow carries **measured** numbers only. The four data layers are

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/catalog-header.svg" alt="catalog" width="100%"/>
 # 🗂 `Catalog/` — каталог супер-архива Phase-Gyre Atlas
 
 ### **Двуязычный визуальный каталог всего архива: 514 файлов · ~120 MB · шесть разделов · SHA-256 на каждый файл**

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/cyclone-avatar.svg" alt="cyclone" width="112"/>
 <img src="figures/bkm-brake-race.gif" alt="The BKM brake race across three regimes" width="72%"/>
 
 # 🌀 Cyclone_3D_lab — 3D DNS of the Cyclone–Anticyclone Dipole with the BKM Phase Gyroscope

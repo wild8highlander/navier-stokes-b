@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/media-header.svg" alt="media" width="100%"/>
 # 🌀 `media/` — the atlas media library
 
 ### **DNS videos · 3-D laboratories · reports · the cover art — all the visual hardware of the program in one place**

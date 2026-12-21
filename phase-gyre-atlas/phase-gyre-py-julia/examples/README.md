@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # examples — pinned output bundles of the phase-gyre-py-julia lab
 
 One directory per archived showcase run: the exact artifacts the engine

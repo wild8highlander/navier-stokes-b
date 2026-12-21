@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="../../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 # 🧪 `GYRE_Research/lab_3d/`
 
 ### **the offline 3-D labs of the field expedition**
 
 <kbd>4 files</kbd> <kbd>5702 KB</kbd> <kbd>HTML</kbd> <kbd>offline</kbd>
 
+
+![4 files](https://img.shields.io/badge/4_files-5702_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
 </div>

@@ -1,6 +1,29 @@
+<div align="center">
+
+<img src="../brand/modules/audit-header.svg" alt="audit" width="100%"/>
+
+</div>
+
+## The audit, as one diagram
+
+```mermaid
+flowchart LR
+    P["the pinned protocols<br/>No. 28 - No. 35, byte-identical"] --> E["the audit engines<br/>crosschecks · independent B_theta · proofs"]
+    E --> D["the reproduced protocols<br/>diffed against the pins"]
+    D --> G["the gate ledger<br/>71 pass - 3 filed - 0 failed"]
+    G --> S["the six studies S1-S6<br/>sweeps · proofs · 3-D"]
+    classDef src fill:#0B0F1A,stroke:#F7B733,stroke-width:2px,color:#F7B733;
+    classDef mid fill:#1E293B,stroke:#94A3B8,stroke-width:1.5px,color:#F1F5F9;
+    classDef this fill:#2EA043,stroke:#0B0F1A,stroke-width:2.5px,color:#0B0F1A,font-weight:bold;
+    class P src
+    class E this
+    class D mid
+    class G mid
+    class S mid
+```
 # Phase·Gyre — Full Creative Pack
 
-**github.com/wild8highlander/navier-stokes-b · phase-gyre-atlas · 2026-12-20**
+**github.com/wild8highlander/navier-stokes-b · phase-gyre-atlas**
 
 This pack is the complete collection: a scientific audit of the atlas plus a
 creative continuation with full 3-D models. Bilingual: RU / EN.

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/catalog-header.svg" alt="catalog" width="100%"/>
 # 🗂 `Catalog/` — the super-archive catalog of the Phase-Gyre Atlas
 
 ### **The bilingual visual catalog of the whole archive: 514 files · ~120 MB · six sections · SHA-256 for every file**

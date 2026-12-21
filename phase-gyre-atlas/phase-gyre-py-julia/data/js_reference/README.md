@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/data-avatar.svg" alt="data" width="112"/>
+
+</div>
+
 # data/js_reference — the archived JavaScript engine (parity target)
 
 Verbatim copy of the browser solver that the two native engines are verified

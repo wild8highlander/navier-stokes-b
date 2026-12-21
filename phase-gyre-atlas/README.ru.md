@@ -149,6 +149,23 @@ flowchart LR
 
 ## 3. Восемь пластин одним взглядом
 
+
+<div align="center">
+
+**Залы атласа — у каждого свой цвет:**
+
+[![Phases](brand/modules/phases-avatar.svg)](Phases/README.md)
+[![Audit](brand/modules/audit-avatar.svg)](audit/README.md)
+[![Cyclone lab](brand/modules/cyclone-avatar.svg)](Cyclone_3D_lab/README.md)
+[![Pulsed BKM](brand/modules/pulsed-avatar.svg)](Pulsed_BKM_study/README.md)
+[![Gyre research](brand/modules/gyre-avatar.svg)](GYRE_Research/README.md)
+[![py-julia engines](brand/modules/pyjulia-avatar.svg)](phase-gyre-py-julia/README.md)
+[![Catalog](brand/modules/catalog-avatar.svg)](Catalog/README.md)
+[![Media](brand/modules/media-avatar.svg)](media/README.md)
+
+*Пластины · Аудит · Cyclone lab · Pulsed BKM · Gyre research · py-julia · Каталог · Медиа*
+
+</div>
 | Пластина | Исследование | Вопрос | Вердикт | Ворота | Вход |
 |---|---|---|---|---|---|
 | **Ⅰ · Спектр отклика** | №28 | Что `B_θ` сохраняет точно, что почти, где живёт линейный отклик? | Два точных щита + почти-щит + кубический канал; Белтрами-запрет | ✅ 14/14 | [→](Phases/RU/P28/results/28_response_spectrum_ru.md) |
@@ -344,7 +361,7 @@ python3 Phases/RU/P34/code/make_fig34.py && python3 Phases/RU/P34/code/animator_
 |---|---|
 | состояние | Планши Ⅰ–Ⅷ завершены — русские тезки пластин Ⅵ–Ⅶ, полный паритет визуального комплекта, сенсорные панели, двуязычный каталог |
 | исследования | B·BRIDGE №28–№35, протоколы `p28x · p29y · p30z · p31a · p32b · p33c · p34d · real-gyre` |
-| дата источников | 2026-12-18 |
+| дата источников | |
 | политика потерь | ноль — полный реестр в [MANIFEST.md](MANIFEST.md) |
 | языки | EN в `Phases/EN/`, RU в `Phases/RU/` — двуязычные front-door у каждой папки |
 

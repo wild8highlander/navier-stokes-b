@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="../../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 # 🧬 `GYRE_Research/src/`
 
 ### **the expedition engines: data fetch, protocol, figures, lab, predictor**
 
 <kbd>9 files</kbd> <kbd>120 KB</kbd> <kbd>Python 3</kbd>
 
+
+![9 files](https://img.shields.io/badge/9_files-120_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
 </div>

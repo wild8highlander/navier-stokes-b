@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-31-avatar.svg" alt="plate-31" width="118"/>
 <img src="graphics/animations/response-surface_ru.gif" alt="поверхность транспортного отклика" width="62%"/>
 
 # ⬢ Пластина Ⅳ · Транспортный аудит фазового поворота

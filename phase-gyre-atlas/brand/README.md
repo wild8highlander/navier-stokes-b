@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/brand-header.svg" alt="brand" width="100%"/>
 # 🎨 `brand/` — the Phase-Gyre Atlas brand kit
 
 ### **Logo · avatar · animated hero · gyre spinner · 8 sensor decks — the atlas's whole visual system in one folder**

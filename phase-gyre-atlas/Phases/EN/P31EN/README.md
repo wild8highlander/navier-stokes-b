@@ -1,10 +1,11 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-31-avatar.svg" alt="plate-31" width="118"/>
 # 🚚 Plate IV — The Transport Audit
 
 ### **The energy spectrum, the spectral flux and the dissipation under the b-rotation — brake-signed at probe level**
 
-**B·BRIDGE study №31 (upstream `P31`) · 10/10 gates pass · one deterministic run (~6 min) · date 2026-12-18**
+**B·BRIDGE study №31 (upstream `P31`) · 10/10 gates pass · one deterministic run (~6 min) · date **
 
 [← Atlas README](../../../README.md) · [← Plate III](../P30EN/README.md) · [Next plate →](../P32EN/README.md) · [🇷🇺 upstream RU twin](../../RU/P31/results/31_transport_audit_ru.md)
 
@@ -21,7 +22,6 @@
 | **Pinned protocol** | [`protocol/transport-audit.protocol.json`](results/transport-audit.protocol.json) (upstream `p31a_transport_audit.json`) |
 | **Producing engine** | [`protocolith_plate04_transport.py`](code/protocolith_plate04_transport.py) (upstream `docs/P31/31_transport_audit.py`) |
 | **Figure forge** | [`gyreforge_plate04_transport.py`](code/gyreforge_plate04_transport.py) (upstream `docs/P31/make_fig31.py`) |
-| **Date** | 2026-12-18 |
 | **Setup** | pinned P4 DNS, 48³, seed 424242, 24 snapshots (exactly the №4/№30 ensemble) |
 | **Scope** | **PROBE audit** — the rotated field is never evolved; every "brake" reading is brake-signed-at-probe-level, not a dynamical claim (the dynamics is [Plate V](../P32EN/README.md)) |
 
@@ -161,6 +161,6 @@ Deterministic: the DNS is seed-pinned (424242); TN10 re-measures snapshot 0 insi
 
 **Plate IV of V** — [← Atlas](../../../README.md) · [← Plate III](../P30EN/README.md) · [Plate V — the dynamical brake →](../P32EN/README.md)
 
-*Upstream provenance: B·BRIDGE study №31, protocol `p31a`, produced 2026-12-18. Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
+*Upstream provenance: B·BRIDGE study №31, protocol `p31a`, produced . Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
 
 </div>

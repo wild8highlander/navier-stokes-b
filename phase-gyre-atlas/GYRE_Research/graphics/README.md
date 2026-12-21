@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="../../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 # 🎨 `GYRE_Research/graphics/`
 
 ### **the Plate Ⅷ figures × RU/EN + the BKM ledger GIF + 3-D renders**
 
 <kbd>17 files</kbd> <kbd>2629 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd> <kbd>JPG</kbd>
 
+
+![17 files](https://img.shields.io/badge/17_files-2629_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
 </div>

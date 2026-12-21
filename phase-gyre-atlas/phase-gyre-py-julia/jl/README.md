@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../brand/modules/gyrelab-avatar.svg" alt="gyrelab" width="112"/>
+
+</div>
+
 # GyreLab.jl — the Julia engine
 
 Faithful Julia port of `Cyclone_3D_lab/src/dns_solver.js` (dipole +

@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S5 · Доказательство на реальной физике
 
-**Phase·Gyre Atlas · 2026-12-20**
+**Phase·Gyre Atlas**
 
 - **[PROOF_REAL_PHYSICS_RU.md](PROOF_REAL_PHYSICS_RU.md)** — полное доказательство (RU):
   Ньютон–Коши → Био–Савар/Кирхгоф → вывод единицы J₀ из реального обмена

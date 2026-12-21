@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 <img src="graphics/fig_p35_A_storm_atlas_en.png" alt="the storm atlas" width="92%"/>
 
 # ⬢ THE REAL GYRE — P35 · Plate Ⅷ
@@ -34,6 +35,30 @@ criterion (Beale–Kato–Majda) carried out of the sandbox and into the weather
 > asks a different question: **do the same indicators — the BKM integral, the crest
 > factor, the wind–pressure phase, the cyclone/anticyclone asymmetry — mean anything
 > in the one turbulent cascade we are all actually immersed in?**
+## 🧭 The expedition, as one diagram
+
+```mermaid
+flowchart LR
+    N["NOAA measured archives<br/>best tracks · NDBC buoys · SLP"] --> A["Track A + A2<br/>323 + 1689 storms<br/>zeta solutions"]
+    N --> B["Track B<br/>19 buoy encounters"]
+    N --> C["Track C<br/>78 years of gridded SLP"]
+    A --> G["the BKM indicators<br/>crest factor · phase · asymmetry"]
+    B --> G
+    C --> G
+    G --> L["the gate ledger<br/>10/10 pass"]
+    L --> P["Plate VIII of the atlas"]
+    classDef src fill:#0B0F1A,stroke:#F7B733,stroke-width:2px,color:#F7B733;
+    classDef mid fill:#1E293B,stroke:#0EA5E9,stroke-width:1.5px,color:#F1F5F9;
+    classDef this fill:#0EA5E9,stroke:#0B0F1A,stroke-width:2.5px,color:#0B0F1A,font-weight:bold;
+    class N src
+    class A mid
+    class B mid
+    class C mid
+    class G this
+    class L mid
+    class P mid
+```
+
 
 ## 🖥 The expedition sensor deck
 

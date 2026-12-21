@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-30-avatar.svg" alt="plate-30" width="118"/>
 # 🌊 Plate III — The Response Spectrum on the Real Cascade
 
 ### **The pinned DNS ensemble answers: the exact shields survive, the near-shield BREAKS**
@@ -21,7 +22,6 @@
 | **Pinned protocol** | [`protocol/real-cascade.protocol.json`](results/real-cascade.protocol.json) (upstream `p30z_dns_response_spectrum.json`) |
 | **Producing engine** | [`protocolith_plate03_cascade.py`](code/protocolith_plate03_cascade.py) (upstream `docs/P30/30_dns_response_spectrum.py`) |
 | **Figure forge** | [`gyreforge_plate03_cascade.py`](code/gyreforge_plate03_cascade.py) (upstream `docs/P30/make_fig30.py`) |
-| **Date** | 2026-12-18 |
 | **Companions** | the synthetic-track spectrum of №28 ([Plate I](../P28EN/README.md)), the DNS protocol of №4 (the pinned P4 trajectory, replayed exactly), the Beltrami no-go of №28 |
 | **Scope** | the pinned P4 DNS (48³, seed 424242), 24 stationary snapshots; response measurements only — the rotated field is **never evolved** (that is [Plate V](../P32EN/README.md)) |
 
@@ -34,7 +34,7 @@
 - [5 · Gates](#5--gates)
 - [6 · What this means for the program](#6--what-this-means-for-the-program)
 - [7 · Reproduction](#7--reproduction)
-- [8 · Scope: what this study does NOT measure (added 2026-12-18, post-№31)](#8--scope-what-this-study-does-not-measure-added-2026-12-18-post-31)
+- [8 · Scope: what this study does NOT measure](#8--scope-what-this-study-does-not-measure-added--post-31)
 
 ![Plate III — the response spectrum on the real cascade](graphics/fig-plate03-real-cascade.png)
 
@@ -156,7 +156,7 @@ python3 engine/bb_cli.py verify        # upstream registry + gates + manifest + 
 
 The DNS is deterministic: the 200-step replay is bitwise (gate RS1), the measurement row of snapshot 0 is bitwise reproducible (gate RS11). The protocol records the SHA-256 of the study, of `02_b_response_experiment.py` and of `p4_dns_les.py` in `integrity`. Those pinned sources are resolved from the parent module's `code/` directory (override: `BB_BRIDGE_CODE=<path to code>`).
 
-## 8 · Scope: what this study does NOT measure (added 2026-12-18, post-№31)
+## 8 · Scope: what this study does NOT measure
 
 The discipline the discussion above already carries, stated once more as a scope block. Three things this protocol must NOT be read as:
 
@@ -172,6 +172,6 @@ The braking question is answered at probe level by **№31** ([Plate IV](../P31E
 
 **Plate III of V** — [← Atlas](../../../README.md) · [← Plate II](../P29EN/README.md) · [Plate IV — the transport audit →](../P31EN/README.md)
 
-*Upstream provenance: B·BRIDGE study №30, protocol `p30z`, produced 2026-12-18. Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
+*Upstream provenance: B·BRIDGE study №30, protocol `p30z`, produced . Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
 
 </div>

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/media-header.svg" alt="media" width="100%"/>
 # 🌀 `media/` — медиатека атласа Phase-Gyre
 
 ### **DNS-видео · 3D-лаборатории · отчёты · обложка — всё визуальное железо программы в одном месте**

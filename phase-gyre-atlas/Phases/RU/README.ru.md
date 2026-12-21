@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../brand/modules/phases-header.svg" alt="phases" width="100%"/>
 # 🇷🇺 `Phases/RU/` — русское дерево пластин
 
 ### **Семь пластин, единая раскладка: фронт-дверь `README.ru.md` · полный текст `results/*_ru.md` · закреплённый протокол · код · фигуры · GIF · 3D-рендеры**

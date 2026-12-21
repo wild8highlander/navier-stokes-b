@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/phases-header.svg" alt="phases" width="100%"/>
 # 📚 `Phases/` — the atlas's plate documentation
 
 ### **Two language trees, one layout everywhere: `RU/` (the upstream twins, restructured) and `EN/` (the pure-English collection) — each folder self-contained: study · pinned protocol · figures · its own generators · the atlas's visual suite**

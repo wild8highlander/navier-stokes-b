@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/plate-33-avatar.svg" alt="plate-33" width="118"/>
+
+</div>
+
 # Пластина Ⅵ · Проекционная томография, $\delta$-скан нулей завихренности и поток фазовой гиры (`P33EN`)
 
 Русскоязычная сводка к пакету `docs/EN/P33EN/` атласа `phase-gyre-atlas`.

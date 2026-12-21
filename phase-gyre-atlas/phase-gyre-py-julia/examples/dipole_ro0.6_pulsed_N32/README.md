@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # dipole_ro0.6_pulsed_N32 — the reference pulsed-BKM dipole at 32³
 
 The archived 32³ configuration of the dipole family: Ro = 0.6, Re = 1000,

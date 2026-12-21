@@ -186,6 +186,23 @@ flowchart LR
 
 ## 3. The eight plates at a glance
 
+
+<div align="center">
+
+**The rooms of the atlas — each with its own badge color:**
+
+[![Phases](brand/modules/phases-avatar.svg)](Phases/README.md)
+[![Audit](brand/modules/audit-avatar.svg)](audit/README.md)
+[![Cyclone lab](brand/modules/cyclone-avatar.svg)](Cyclone_3D_lab/README.md)
+[![Pulsed BKM](brand/modules/pulsed-avatar.svg)](Pulsed_BKM_study/README.md)
+[![Gyre research](brand/modules/gyre-avatar.svg)](GYRE_Research/README.md)
+[![py-julia engines](brand/modules/pyjulia-avatar.svg)](phase-gyre-py-julia/README.md)
+[![Catalog](brand/modules/catalog-avatar.svg)](Catalog/README.md)
+[![Media](brand/modules/media-avatar.svg)](media/README.md)
+
+*Phases · Audit · Cyclone lab · Pulsed BKM · Gyre research · py-julia engines · Catalog · Media*
+
+</div>
 | Plate | Study | The question it answers | Headline verdict | Gates | Enter |
 |---|---|---|---|---|---|
 | **Ⅰ · The Response Spectrum** | №28 | Which invariants does `B_θ` preserve exactly, which merely, and where does the linear response live? | Two exact shields + one near-shield + one cubic channel; Beltrami fixed-point no-go | ✅ 14/14 | [→](Phases/EN/P28EN/README.md) |
@@ -579,7 +596,7 @@ ledgers, zero dead ends — and every plate has a RU twin.
   and now carried, restructured, in this atlas's `Phases/RU/P28 … P32`),
   authored within the pinned DNS protocol of №4 (48³, `ν = 0.0035`,
   seed 424242) and the audited v2-g0fix engine (№27). The upstream five
-  protocols are dated **2026-12-18** and were produced in single
+ protocols are dated **** and were produced in single
   deterministic runs; Plates Ⅵ–Ⅶ (№33–№34) carry the same date and the same
   determinism discipline, and Plate Ⅷ (№35) the same date on 100 % measured
   field data.
@@ -672,7 +689,7 @@ of the same research program, not a separate work.
 |---|---|
 | atlas state | Plates Ⅰ–Ⅷ complete — the RU twins of Plates Ⅵ–Ⅶ, the full visual-suite parity, the sensor decks and the bilingual catalog |
 | source studies | B·BRIDGE №28–№35, protocols `p28x · p29y · p30z · p31a · p32b · p33c · p34d · real-gyre` |
-| source date | 2026-12-18 |
+| source date | |
 | restructuring | editorial only — no protocol, figure or number altered |
 | visual suite | 34 GIFs · 18 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
 | loss policy | zero — full ledger in [MANIFEST.md](MANIFEST.md) |

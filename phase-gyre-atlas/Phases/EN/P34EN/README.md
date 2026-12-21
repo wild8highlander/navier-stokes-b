@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-34-avatar.svg" alt="plate-34" width="118"/>
 <img src="graphics/animations/adaptive-brake.gif" alt="the adaptive brake taming the Taylor–Green peak" width="62%"/>
 
 # 🧪 Plate VII — The Creative Atlas: the Brake at Its Limits
@@ -30,7 +31,6 @@
 | **Producing engine** | [`code/protocolith_plate07_creative_atlas.py`](code/protocolith_plate07_creative_atlas.py) |
 | **Visual suite** | [`code/visualpack_plate07_creative_atlas.py`](code/visualpack_plate07_creative_atlas.py) (figure + packs) · [`code/animator_plate07_creative_atlas.py`](code/animator_plate07_creative_atlas.py) (GIFs + renders) |
 | **Benchmark** | Taylor–Green DNS `32³` (`ν = 0.002`) + scaling runs `16³ → 48³` · runtime `38.69 s` |
-| **Date** | 2026-12-18 |
 
 **Contents**
 

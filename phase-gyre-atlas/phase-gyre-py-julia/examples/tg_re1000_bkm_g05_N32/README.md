@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # tg_re1000_bkm_g05_N32 — Taylor–Green Re 1000 under the g = 0.5 BKM brake
 
 The classic Taylor–Green decay at 32³, Re = 1000, driven under the

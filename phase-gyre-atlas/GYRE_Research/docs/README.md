@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="../../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 # 📚 `GYRE_Research/docs/`
 
 ### **the expedition methodology + the Plate Ⅷ pages (EN/RU)**
 
 <kbd>7 files</kbd> <kbd>34 KB</kbd> <kbd>2 languages</kbd>
 
+
+![7 files](https://img.shields.io/badge/7_files-34_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
 </div>

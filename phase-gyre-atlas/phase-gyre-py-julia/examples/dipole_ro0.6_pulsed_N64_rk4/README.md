@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # dipole_ro0.6_pulsed_N64_rk4 — the 64³ RK4 half-spectrum dipole
 
 The same pulsed-BKM dipole physics as the 32³ anchor (Ro = 0.6, Re = 1000,

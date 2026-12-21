@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../brand/modules/data-avatar.svg" alt="data" width="112"/>
+
+</div>
+
 # data — reference datasets of the phase-gyre-py-julia package
 
 Frozen reference data the Python (`pygyre`) and Julia (`GyreLab.jl`) engines

@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S5 · The proof on real physics
 
-**Phase·Gyre Atlas · 2026-12-20**
+**Phase·Gyre Atlas**
 
 - **[PROOF_REAL_PHYSICS_RU.md](PROOF_REAL_PHYSICS_RU.md)** — the full proof (RU).
 - **[PROOF_REAL_PHYSICS_EN.md](PROOF_REAL_PHYSICS_EN.md)** — full proof (EN):

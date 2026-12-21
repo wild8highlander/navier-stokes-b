@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # forced_stratified_N64 — forced Boussinesq with stable stratification
 
 The brake-free twin of [forced_brake_N64](../forced_brake_N64/README.md):

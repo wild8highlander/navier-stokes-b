@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S3 · The 3D Model Catalog
 
-**Creative study · Phase·Gyre Atlas · 2026-12-20**
+**Creative study · Phase·Gyre Atlas**
 
 Every model is a full 3-D object: STL (print) + OBJ (3-D software) + renders +
 a single interactive viewer `../models3d/viewer/index.html`

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/pyjulia-header.svg" alt="pyjulia" width="100%"/>
 # ⚙️ phase-gyre-py-julia — Python &amp; Julia DNS engines of the Phase Gyre Atlas lab
 
 ### **The archived browser solver `dns_solver.js` ported exactly to NumPy/SciPy and FFTW.jl: grid N³ (any power of two), checkpoints, parallel sweeps, a self-updating forecast archive, a self-contained 3D HTML (Plotly) and VTI for ParaView**
@@ -14,6 +15,30 @@
 </div>
 
 ---
+## One solver, two native engines, one pinned truth
+
+```mermaid
+flowchart LR
+    J["the archived engine<br/>dns_solver.js (Node 32³)"] --> R["the pinned ledgers<br/>data/js_reference/results"]
+    J --> P["pygyre<br/>NumPy · SciPy · rFFT"]
+    J --> L["GyreLab.jl<br/>FFTW · threads"]
+    P --> V["verify: 48 pinned cases<br/>rel = 0.0"]
+    L --> W["verify: 44 cases / 272 checks<br/>rel = 0.0"]
+    V --> S["sweeps · checkpoints · VTI<br/>forecast archive"]
+    W --> S
+    classDef src fill:#0B0F1A,stroke:#F7B733,stroke-width:2px,color:#F7B733;
+    classDef py fill:#1E293B,stroke:#3776AB,stroke-width:1.5px,color:#F1F5F9;
+    classDef jl fill:#1E293B,stroke:#9558B2,stroke-width:1.5px,color:#F1F5F9;
+    classDef this fill:#3776AB,stroke:#0B0F1A,stroke-width:2.5px,color:#0B0F1A,font-weight:bold;
+    class J src
+    class R mid
+    class P py
+    class L jl
+    class V this
+    class W jl
+    class S mid
+```
+
 
 ## What this is
 

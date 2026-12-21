@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S6 · Full-scale 3D engine of the proof + sci-fi 3D video (EN)
 
 **Real physics only.** Sci-fi is the *style* (neon, depth, starfield) —

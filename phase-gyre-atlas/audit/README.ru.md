@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../brand/modules/audit-header.svg" alt="audit" width="100%"/>
+
+</div>
+
 # Phase·Gyre — Полный творческий пакет / Full Creative Pack
 
-**github.com/wild8highlander/navier-stokes-b · phase-gyre-atlas · 2026-12-20**
+**github.com/wild8highlander/navier-stokes-b · phase-gyre-atlas**
 
 Этот пакет — полное собрание: научный аудит атласа + творческое продолжение
 с полными 3D-моделями. Двуязычный: RU / EN.

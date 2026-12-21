@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S2 · The Response Surface Ω(µ, θ)
 
-**Creative study · Phase·Gyre Atlas · 2026-12-20**
+**Creative study · Phase·Gyre Atlas**
 
 ## Question
 

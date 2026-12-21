@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-28-avatar.svg" alt="plate-28" width="118"/>
 <img src="graphics/animations/field-taylor-green.gif" alt="поле Taylor–Green под поворотом" width="62%"/>
 
 # ⬢ Пластина Ⅰ · Спектр отклика фазового поворота

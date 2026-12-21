@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/examples-avatar.svg" alt="examples" width="112"/>
+
+</div>
+
 # forced_brake_N64 — continuously forced Boussinesq flow under the pulsed brake
 
 A forced Boussinesq showcase at 64³ (RK4, rfft, sharp 2/3 cube dealiasing):

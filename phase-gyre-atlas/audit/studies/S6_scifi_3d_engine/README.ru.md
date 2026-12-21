@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S6 · Масштабный 3D-движок доказательства + sci-fi 3D-видео (RU)
 
 **Только реальная физика.** Sci-fi — стиль (неон, глубина, звёздное поле),

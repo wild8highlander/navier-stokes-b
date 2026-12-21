@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/pyjulia-header.svg" alt="pyjulia" width="100%"/>
 # ⚙️ phase-gyre-py-julia — Python- и Julia-движки лаборатории Phase Gyre Atlas
 
 ### **Архивный браузерный солвер `dns_solver.js`, точно перенесённый на NumPy/SciPy и FFTW.jl: сетка N³ (любая степень двойки), чекпоинты, свипы в параллель, самообучающийся архив прогноза, автономный 3D-HTML (Plotly) и VTI для ParaView**

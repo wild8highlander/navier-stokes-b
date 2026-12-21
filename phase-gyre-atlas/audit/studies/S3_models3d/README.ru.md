@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S3 · Каталог 3D-моделей
 
-**Творческое исследование · Phase·Gyre Atlas · 2026-12-20**
+**Творческое исследование · Phase·Gyre Atlas**
 
 Все модели — полные 3D-объекты: STL (печать) + OBJ (3D-пакеты) + рендеры +
 единый интерактивный просмотрщик `../models3d/viewer/index.html`

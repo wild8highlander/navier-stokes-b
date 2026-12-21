@@ -1,6 +1,12 @@
+<div align="center">
+
+<img src="../../../brand/modules/studies-avatar.svg" alt="studies" width="112"/>
+
+</div>
+
 # S1 · The Misalignment Sweep — F₁(µ) ≈ k·µ√(1−µ²)
 
-**Creative study · Phase·Gyre Atlas · 2026-12-20**
+**Creative study · Phase·Gyre Atlas**
 
 ## Question
 

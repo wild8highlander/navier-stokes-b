@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="../../../brand/modules/gyrelab-avatar.svg" alt="gyrelab" width="112"/>
+
+</div>
+
 # jl/src — GyreLab.jl module source
 
 `GyreLab.jl` is the entire Julia engine: a single self-contained module

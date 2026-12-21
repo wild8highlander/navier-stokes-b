@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 <img src="graphics/fig_p35_A_storm_atlas_ru.png" alt="атлас штормов" width="92%"/>
 
 # ⬢ НАТУРНЫЙ ВИХРЬ — P35 · Планша Ⅷ

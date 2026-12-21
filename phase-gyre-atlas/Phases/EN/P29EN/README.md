@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-29-avatar.svg" alt="plate-29" width="118"/>
 # 🧵 Plate II — The 3-D Torsion Channel
 
 ### **Does the b-rotation track the Frenet frame exactly? The helix, the two 3-D lemniscates and the planar control**
@@ -21,7 +22,6 @@
 | **Pinned protocol** | [`protocol/frenet-torsion.protocol.json`](results/frenet-torsion.protocol.json) (upstream `p29y_torsion_track.json`) |
 | **Producing engine** | [`protocolith_plate02_torsion.py`](code/protocolith_plate02_torsion.py) (upstream `docs/P29/29_torsion_track.py`) |
 | **Figure forge** | [`gyreforge_plate02_torsion.py`](code/gyreforge_plate02_torsion.py) (upstream `docs/P29/make_fig29.py`) |
-| **Date** | 2026-12-18 |
 | **Companions** | the wave device of №26 (the pinned `code/26_lemniscate_track.py`, **reused verbatim**), ROADMAP R9a |
 | **Scope** | No DNS, no pinned-protocol input: the **geometric audit of the operator itself** |
 
@@ -169,6 +169,6 @@ The run is deterministic: a second invocation reproduces the helix field gates, 
 
 **Plate II of V** — [← Atlas](../../../README.md) · [← Plate I](../P28EN/README.md) · [Plate III — the real cascade →](../P30EN/README.md)
 
-*Upstream provenance: B·BRIDGE study №29, protocol `p29y`, produced 2026-12-18. Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
+*Upstream provenance: B·BRIDGE study №29, protocol `p29y`, produced . Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
 
 </div>

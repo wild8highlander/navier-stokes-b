@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../brand/modules/phases-header.svg" alt="phases" width="100%"/>
 # 🇬🇧 `Phases/EN/` — the pure-English plate collection
 
 ### **Seven plates, one layout: the study text as the folder's `README.md` front door · pinned protocol · figures · own generators · the atlas's full visual suite**

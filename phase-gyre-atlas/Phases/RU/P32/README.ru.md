@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-32-avatar.svg" alt="plate-32" width="118"/>
 <img src="graphics/animations/brake-twins_ru.gif" alt="динамические близнецы тормоза" width="62%"/>
 
 # ⬢ Пластина Ⅴ · Динамический тормозной тест

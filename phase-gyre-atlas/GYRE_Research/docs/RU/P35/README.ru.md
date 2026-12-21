@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../../brand/modules/gyre-header.svg" alt="gyre" width="100%"/>
 # P35 · ПЛАНША Ⅷ · НАТУРНЫЙ ВИХРЬ
 ### полевая экспедиция — индикаторы БКМ на измеренной атмосфере
 
@@ -21,25 +22,25 @@
 
 ```mermaid
 flowchart LR
-    subgraph S["❖ НЕБО — лучшие треки"]
-        A["Трек A · IBTrACS 2024–2026<br>323 шторма · 298 ζ-решений<br>I_БКМ · C_БКМ · Δφ"]
-        A2["Трек A2 · HURDAT2 1851–2025<br>1689 штормов<br>реестр PDI"]
-    end
-    subgraph W["❖ ВОДА — инструменты"]
-        B["Трек B · буи NDBC<br>10 пригодных встреч<br>ω_proxy · crest · κ"]
-    end
-    subgraph F["❖ ПОЛЕ — сеточный вихрь"]
-        C["Трек C · NCEP/NCAR R1, SLP<br>6 окон событий + 938 месяцев<br>ζ_g · асимметрия A"]
-    end
-    subgraph D["❖ МОСТ — архив"]
-        DD["Трек D · pinned-протоколы DNS<br>№28–№34 → реальность"]
-    end
+    A["<b>A</b><br/>◄ вы здесь"]
+    A2["A2"]
+    B["B"]
+    C["C"]
+    DD["DD"]
     A --> A2
     A --> B
     A --> C
     A2 --> DD
     B --> DD
     C --> DD
+    classDef this fill:#0EA5E9,stroke:#0B0F1A,stroke-width:2.5px,color:#0B0F1A,font-weight:bold;
+    classDef mid fill:#1E293B,stroke:#94A3B8,stroke-width:1.5px,color:#F1F5F9;
+    classDef root fill:#0B0F1A,stroke:#F7B733,stroke-width:2px,color:#F7B733;
+    class A this
+    class A2 mid
+    class B mid
+    class C mid
+    class DD root
 ```
 
 Каждая стрелка несёт **только измеренные** числа. Четыре слоя данных независимы:

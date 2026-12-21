@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../brand/modules/pulsed-avatar.svg" alt="pulsed" width="112"/>
 <img src="figures/bkm-pulse-sweep.gif" alt="Импульсное окно: I_BKM(t) при Re = 500/1000/1600" width="72%"/>
 
 # 🧲 Pulsed_BKM_study — расширенное BKM-исследование и 3D-лаборатория

@@ -1,5 +1,6 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-29-avatar.svg" alt="plate-29" width="118"/>
 <img src="graphics/animations/frenet-trihedron.gif" alt="триэдр Френе под b-поворотом" width="62%"/>
 
 # ⬢ Пластина Ⅱ · Трёхмерный канал кручения

@@ -1,10 +1,11 @@
 <div align="center">
 
+<img src="../../../brand/modules/plate-32-avatar.svg" alt="plate-32" width="118"/>
 # 🛑 Plate V — The Dynamical Brake Test
 
 ### **The executed R13b: the rotated initial condition EVOLVED under the pinned engine — the twin-experiment ledger**
 
-**B·BRIDGE study №32 (upstream `P32`) · 11/12 gates pass, DB10 filed · pinned P4 DNS + a 120-step extension · date 2026-12-18**
+**B·BRIDGE study №32 (upstream `P32`) · 11/12 gates pass, DB10 filed · pinned P4 DNS + a 120-step extension · date **
 
 [← Atlas README](../../../README.md) · [← Plate IV](../P31EN/README.md) · [Back to the Atlas →](../../../README.md)
 
@@ -21,7 +22,6 @@
 | **Pinned protocol** | [`protocol/dynamical-brake.protocol.json`](results/dynamical-brake.protocol.json) (upstream `p32b_dynamic_brake.json`) |
 | **Producing engine** | [`protocolith_plate05_brake.py`](code/protocolith_plate05_brake.py) (upstream `docs/P32/32_dynamic_brake.py`) |
 | **Figure forge** | [`gyreforge_plate05_brake.py`](code/gyreforge_plate05_brake.py) (upstream `docs/P32/make_fig32.py`) |
-| **Date** | 2026-12-18 |
 | **Setup** | pinned P4 DNS, 48³, seed 424242, 24 snapshots + a 120-step extension; twins share the base forcing bitwise |
 | **Verdict** | 11/12 gates pass; **DB10 filed** — the Germano dynamics is honest-documented, not failed |
 
@@ -123,6 +123,6 @@ The pinned P4 replay, the №2 operator module (`02_b_response_experiment.py`), 
 
 **Plate V of V** — [← Atlas](../../../README.md) · [← Plate IV](../P31EN/README.md) · [Back to the Atlas](../../../README.md)
 
-*Upstream provenance: B·BRIDGE study №32, protocol `p32b`, produced 2026-12-18. Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
+*Upstream provenance: B·BRIDGE study №32, protocol `p32b`, produced . Nothing of the source was dropped in the atlas — see the [atlas MANIFEST](../../../MANIFEST.md).*
 
 </div>
