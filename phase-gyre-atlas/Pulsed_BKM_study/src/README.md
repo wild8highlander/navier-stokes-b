@@ -35,7 +35,7 @@
 | [`build_forecast_dataset.py`](build_forecast_dataset.py) | 20.1 KB | builds `data/forecast_dataset.json` (the prediction schema) |
 | [`generate_figures.py`](generate_figures.py) | 6.1 KB | generates the figures/ |
 | [`protocolith_plate07_creative_atlas.py`](protocolith_plate07_creative_atlas.py) | 24.3 KB | spectral solver + the B_θ operator (the P34EN engine) |
-| [`render_v2_video_and_fig.py`](render_v2_video_and_fig.py) | 7.7 KB | renders video/vortex_gyre_dns_3d.mp4 from the 3-D |ω| fields |
+| [`render_v2_video_and_fig.py`](render_v2_video_and_fig.py) | 7.7 KB | renders video/vortex_gyre_dns_3d.mp4 from the 3-D \|ω\| fields |
 | [`run_bkm_empirical_study.py`](run_bkm_empirical_study.py) | 13.8 KB | the base BKM unification and the Re = 1600 run |
 | [`run_bkm_sweep.py`](run_bkm_sweep.py) | 7.3 KB | the multiparameter sweep: 12 runs, 32³, t ∈ [0, 10] |
 | [`run_v2_pulsed_qr_spectrum.py`](run_v2_pulsed_qr_spectrum.py) | 10.3 KB | (Q, R) invariants + the energy spectrum E(k) |

@@ -20,35 +20,32 @@
 
 | file | size | what it is |
 |---|---:|---|
-| [`beltrami_fixed_point.png`](beltrami_fixed_point.png) | 300.6 KB |  |
-| [`gyre_twist_demo.png`](gyre_twist_demo.png) | 134.4 KB |  |
-| [`holonomy_torus.png`](holonomy_torus.png) | 119.3 KB |  |
-| [`phase_gyre_ribbon.png`](phase_gyre_ribbon.png) | 167.0 KB |  |
-| [`phase_gyre_ribbon_b.png`](phase_gyre_ribbon_b.png) | 145.6 KB |  |
-| [`response_surface_sculpture.png`](response_surface_sculpture.png) | 108.2 KB |  |
-| [`response_surface_sculpture_b.png`](response_surface_sculpture_b.png) | 111.7 KB |  |
-| [`turbulent_tubes_after.png`](turbulent_tubes_after.png) | 164.7 KB |  |
-| [`turbulent_tubes_after_b.png`](turbulent_tubes_after_b.png) | 151.2 KB |  |
-| [`turbulent_tubes_before.png`](turbulent_tubes_before.png) | 163.7 KB |  |
+| [`beltrami_fixed_point.png`](beltrami_fixed_point.png) | 300.6 KB | the Beltrami fixed point of the audit |
+| [`gyre_twist_demo.png`](gyre_twist_demo.png) | 134.4 KB | the gyre twist demo |
+| [`holonomy_torus.png`](holonomy_torus.png) | 119.3 KB | the holonomy torus |
+| [`phase_gyre_ribbon.png`](phase_gyre_ribbon.png) | 167.0 KB | the phase-gyre ribbon |
+| [`phase_gyre_ribbon_b.png`](phase_gyre_ribbon_b.png) | 145.6 KB | the phase-gyre ribbon, second angle |
+| [`response_surface_sculpture.png`](response_surface_sculpture.png) | 108.2 KB | the response-surface sculpture |
+| [`response_surface_sculpture_b.png`](response_surface_sculpture_b.png) | 111.7 KB | the response-surface sculpture, second angle |
+| [`turbulent_tubes_after.png`](turbulent_tubes_after.png) | 164.7 KB | the turbulent tubes after |
+| [`turbulent_tubes_after_b.png`](turbulent_tubes_after_b.png) | 151.2 KB | the turbulent tubes after, second angle |
+| [`turbulent_tubes_before.png`](turbulent_tubes_before.png) | 163.7 KB | the turbulent tubes before |
 
 
 ## The gallery
 
-| ![ `beltrami_fixed_point.png` ](beltrami_fixed_point.png) | | ![ `gyre_twist_demo.png` ](gyre_twist_demo.png) | |
+| the render | what it is |
 |---|---|
-| *`beltrami_fixed_point.png`* — 300.6 KB | *`gyre_twist_demo.png`* — 134.4 KB |
-| ![ `holonomy_torus.png` ](holonomy_torus.png) | | ![ `phase_gyre_ribbon.png` ](phase_gyre_ribbon.png) | |
-|---|---|
-| *`holonomy_torus.png`* — 119.3 KB | *`phase_gyre_ribbon.png`* — 167.0 KB |
-| ![ `phase_gyre_ribbon_b.png` ](phase_gyre_ribbon_b.png) | | ![ `response_surface_sculpture.png` ](response_surface_sculpture.png) | |
-|---|---|
-| *`phase_gyre_ribbon_b.png`* — 145.6 KB | *`response_surface_sculpture.png`* — 108.2 KB |
-| ![ `response_surface_sculpture_b.png` ](response_surface_sculpture_b.png) | | ![ `turbulent_tubes_after.png` ](turbulent_tubes_after.png) | |
-|---|---|
-| *`response_surface_sculpture_b.png`* — 111.7 KB | *`turbulent_tubes_after.png`* — 164.7 KB |
-| ![ `turbulent_tubes_after_b.png` ](turbulent_tubes_after_b.png) | | ![ `turbulent_tubes_before.png` ](turbulent_tubes_before.png) | |
-|---|---|
-| *`turbulent_tubes_after_b.png`* — 151.2 KB | *`turbulent_tubes_before.png`* — 163.7 KB |
+| ![the the Beltrami fixed point of the audit ](beltrami_fixed_point.png) | the Beltrami fixed point of the audit |
+| ![the the gyre twist demo ](gyre_twist_demo.png) | the gyre twist demo |
+| ![the the holonomy torus ](holonomy_torus.png) | the holonomy torus |
+| ![the the phase-gyre ribbon ](phase_gyre_ribbon.png) | the phase-gyre ribbon |
+| ![the the phase-gyre ribbon, second angle ](phase_gyre_ribbon_b.png) | the phase-gyre ribbon, second angle |
+| ![the the response-surface sculpture ](response_surface_sculpture.png) | the response-surface sculpture |
+| ![the the response-surface sculpture, second angle ](response_surface_sculpture_b.png) | the response-surface sculpture, second angle |
+| ![the the turbulent tubes after ](turbulent_tubes_after.png) | the turbulent tubes after |
+| ![the the turbulent tubes after, second angle ](turbulent_tubes_after_b.png) | the turbulent tubes after, second angle |
+| ![the the turbulent tubes before ](turbulent_tubes_before.png) | the turbulent tubes before |
 
 ## Where this sits in the atlas
 

@@ -4,9 +4,9 @@
 
 # 🛰 `GYRE_Research/graphics/renders_3d/`
 
-### **the 3-D renders**
+### **the 3-D renders + the storm globe**
 
-<kbd>4 files</kbd> <kbd>1.9 MB</kbd> <kbd>gyre</kbd>
+<kbd>5 files</kbd> <kbd>2.0 MB</kbd> <kbd>gyre</kbd>
 
 ⬆ [renders_3d/](../README.md) · ⬆⬆ [graphics/](../../README.md) · ⬆⬆⬆ [GYRE_Research/](../../../README.md) · ⬆⬆⬆ [Atlas](../../../README.md)
 
@@ -14,25 +14,26 @@
 
 ---
 
-> The volumetric renders of the expedition's 3-D laboratory: the raymarched storm fields behind [the lab](../../lab_3d/README.md).
+> The volumetric renders of the expedition's 3-D laboratory: the raymarched storm fields behind [the lab](../../lab_3d/README.md) — plus the storm globe drawn from the measured storm atlas.
 
 ## Inventory
 
 | file | size | what it is |
 |---|---:|---|
-| [`render_3d_hurricane_rankine.jpg`](render_3d_hurricane_rankine.jpg) | 709.7 KB |  |
-| [`render_3d_multiscale_cascade.jpg`](render_3d_multiscale_cascade.jpg) | 661.8 KB |  |
-| [`render_3d_phase_gyroscope_dns.jpg`](render_3d_phase_gyroscope_dns.jpg) | 570.3 KB |  |
-
+| [`README.md`](README.md) | 2.0 KB | this room |
+| [`render_3d_hurricane_rankine.jpg`](render_3d_hurricane_rankine.jpg) | 709.7 KB | the Rankine-vortex hurricane scene, raymarched from the lab's volume |
+| [`render_3d_multiscale_cascade.jpg`](render_3d_multiscale_cascade.jpg) | 661.8 KB | the multiscale-cascade scene of the 3-D lab |
+| [`render_3d_phase_gyroscope_dns.jpg`](render_3d_phase_gyroscope_dns.jpg) | 570.3 KB | the phase-gyroscope DNS scene |
+| [`render-storm-globe.png`](render-storm-globe.png) | 138.6 KB | the 320-storm atlas on the sphere — colour is the peak wind (kt) |
 
 ## The gallery
 
-| ![ `render_3d_hurricane_rankine.jpg` ](render_3d_hurricane_rankine.jpg) | | ![ `render_3d_multiscale_cascade.jpg` ](render_3d_multiscale_cascade.jpg) | |
+| render | what it is |
 |---|---|
-| *`render_3d_hurricane_rankine.jpg`* — 709.7 KB | *`render_3d_multiscale_cascade.jpg`* — 661.8 KB |
-| ![ `render_3d_phase_gyroscope_dns.jpg` ](render_3d_phase_gyroscope_dns.jpg) | |
-|---|
-| *`render_3d_phase_gyroscope_dns.jpg`* — 570.3 KB |
+| ![the Rankine hurricane scene](render_3d_hurricane_rankine.jpg) | the Rankine-vortex hurricane field of the 3-D lab |
+| ![the multiscale cascade scene](render_3d_multiscale_cascade.jpg) | the multiscale cascade of the lab's volume |
+| ![the phase gyroscope DNS scene](render_3d_phase_gyroscope_dns.jpg) | the phase-gyroscope DNS scene |
+| ![the storm globe](render-storm-globe.png) | the 320-storm atlas, colour = peak wind (kt) |
 
 ## Where this sits in the atlas
 

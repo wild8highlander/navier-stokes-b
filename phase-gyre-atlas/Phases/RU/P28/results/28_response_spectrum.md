@@ -134,7 +134,7 @@ channel — holds on all four fields (gate R9).
 |---|---|---|---|---|
 | energy `E` | 0 | even | exact isometry | `ΔE/E ≤ 9.0·10⁻¹⁶` |
 | helicity `H` | `θ²` | even | `H₂ = ½∫(n×u)·curl(n×u)` | `H₁ = 0` (≤1.3·10⁻¹⁸); law `≤2.1·10⁻³` |
-| enstrophy `Ω` | `θ²` + small odd | even + odd | `Ω₂ = ½∫|curl(n×u)|² + ∫ω·curl(u₂)` | `Ω₁/Ω₀ ≤ 2.3·10⁻⁶`; odd/even `≤1.8·10⁻⁴` |
+| enstrophy `Ω` | `θ²` + small odd | even + odd | `Ω₂ = ½∫\|curl(n×u)\|² + ∫ω·curl(u₂)` | `Ω₁/Ω₀ ≤ 2.3·10⁻⁶`; odd/even `≤1.8·10⁻⁴` |
 | Germano `F` | `θ` | odd | `F₁ = ∫(u1_i u_j + u_i u1_j)S_ij + ∫u_i u_j S¹_ij` | `F₁ ≠ 0`; even/odd `≤7.5·10⁻⁴` |
 
 The table is the study's headline: **the phase rotation is an exact energy
@@ -149,7 +149,7 @@ cubic channel is the only **strong** linear response.
 
 | gate | band | verdict |
 |---|---|---|
-| R1 Beltrami fixed point | `max|B_θu−u| ≤ 1e-12`, `max|n×u| ≤ 1e-12` | ✅ (2.8e-15, 4.5e-14) |
+| R1 Beltrami fixed point | `max\|B_θu−u\| ≤ 1e-12`, `max\|n×u\| ≤ 1e-12` | ✅ (2.8e-15, 4.5e-14) |
 | R2 axis law | `≤ 1e-12` for `α ∈ {0.5, 2}` | ✅ (0.0) |
 | R3 energy shield | `≤ 1e-13` relative | ✅ (9.0e-16) |
 | R4 helicity `H₁` | `≤ 1e-12` relative | ✅ (1.3e-18) |

@@ -109,36 +109,30 @@
 
 ## The kit at a glance
 
-| ![ `audit-avatar.svg` ](audit-avatar.svg) | | ![ `audit-header.svg` ](audit-header.svg) | | ![ `brand-avatar.svg` ](brand-avatar.svg) | | ![ `brand-header.svg` ](brand-header.svg) | |
-|---|---|---|---|
-| *`audit-avatar.svg`* — 8.0 KB | *`audit-header.svg`* — 8.2 KB | *`brand-avatar.svg`* — 8.0 KB | *`brand-header.svg`* — 8.2 KB |
-| ![ `catalog-avatar.svg` ](catalog-avatar.svg) | | ![ `catalog-header.svg` ](catalog-header.svg) | | ![ `cyclone-avatar.svg` ](cyclone-avatar.svg) | | ![ `cyclone-header.svg` ](cyclone-header.svg) | |
-|---|---|---|---|
-| *`catalog-avatar.svg`* — 8.0 KB | *`catalog-header.svg`* — 8.2 KB | *`cyclone-avatar.svg`* — 8.0 KB | *`cyclone-header.svg`* — 8.2 KB |
-| ![ `data-avatar.svg` ](data-avatar.svg) | | ![ `data-header.svg` ](data-header.svg) | | ![ `examples-avatar.svg` ](examples-avatar.svg) | | ![ `examples-header.svg` ](examples-header.svg) | |
-|---|---|---|---|
-| *`data-avatar.svg`* — 8.0 KB | *`data-header.svg`* — 8.2 KB | *`examples-avatar.svg`* — 8.0 KB | *`examples-header.svg`* — 8.2 KB |
-| ![ `gyre-avatar.svg` ](gyre-avatar.svg) | | ![ `gyre-header.svg` ](gyre-header.svg) | | ![ `gyrelab-avatar.svg` ](gyrelab-avatar.svg) | | ![ `gyrelab-header.svg` ](gyrelab-header.svg) | |
-|---|---|---|---|
-| *`gyre-avatar.svg`* — 8.0 KB | *`gyre-header.svg`* — 8.2 KB | *`gyrelab-avatar.svg`* — 8.0 KB | *`gyrelab-header.svg`* — 8.2 KB |
-| ![ `media-avatar.svg` ](media-avatar.svg) | | ![ `media-header.svg` ](media-header.svg) | | ![ `models3d-avatar.svg` ](models3d-avatar.svg) | | ![ `models3d-header.svg` ](models3d-header.svg) | |
-|---|---|---|---|
-| *`media-avatar.svg`* — 8.0 KB | *`media-header.svg`* — 8.2 KB | *`models3d-avatar.svg`* — 8.0 KB | *`models3d-header.svg`* — 8.2 KB |
-| ![ `phases-avatar.svg` ](phases-avatar.svg) | | ![ `phases-header.svg` ](phases-header.svg) | | ![ `plate-28-avatar.svg` ](plate-28-avatar.svg) | | ![ `plate-29-avatar.svg` ](plate-29-avatar.svg) | |
-|---|---|---|---|
-| *`phases-avatar.svg`* — 8.0 KB | *`phases-header.svg`* — 8.2 KB | *`plate-28-avatar.svg`* — 8.0 KB | *`plate-29-avatar.svg`* — 8.0 KB |
-| ![ `plate-30-avatar.svg` ](plate-30-avatar.svg) | | ![ `plate-31-avatar.svg` ](plate-31-avatar.svg) | | ![ `plate-32-avatar.svg` ](plate-32-avatar.svg) | | ![ `plate-33-avatar.svg` ](plate-33-avatar.svg) | |
-|---|---|---|---|
-| *`plate-30-avatar.svg`* — 8.0 KB | *`plate-31-avatar.svg`* — 8.0 KB | *`plate-32-avatar.svg`* — 8.0 KB | *`plate-33-avatar.svg`* — 8.0 KB |
-| ![ `plate-34-avatar.svg` ](plate-34-avatar.svg) | | ![ `plate-35-avatar.svg` ](plate-35-avatar.svg) | | ![ `pulsed-avatar.svg` ](pulsed-avatar.svg) | | ![ `pulsed-header.svg` ](pulsed-header.svg) | |
-|---|---|---|---|
-| *`plate-34-avatar.svg`* — 8.0 KB | *`plate-35-avatar.svg`* — 8.0 KB | *`pulsed-avatar.svg`* — 8.0 KB | *`pulsed-header.svg`* — 8.2 KB |
-| ![ `pygyre-avatar.svg` ](pygyre-avatar.svg) | | ![ `pygyre-header.svg` ](pygyre-header.svg) | | ![ `pyjulia-avatar.svg` ](pyjulia-avatar.svg) | | ![ `pyjulia-header.svg` ](pyjulia-header.svg) | |
-|---|---|---|---|
-| *`pygyre-avatar.svg`* — 8.0 KB | *`pygyre-header.svg`* — 8.2 KB | *`pyjulia-avatar.svg`* — 8.0 KB | *`pyjulia-header.svg`* — 8.2 KB |
-| ![ `sensors-avatar.svg` ](sensors-avatar.svg) | | ![ `sensors-header.svg` ](sensors-header.svg) | | ![ `studies-avatar.svg` ](studies-avatar.svg) | | ![ `studies-header.svg` ](studies-header.svg) | |
-|---|---|---|---|
-| *`sensors-avatar.svg`* — 8.0 KB | *`sensors-header.svg`* — 8.2 KB | *`studies-avatar.svg`* — 8.0 KB | *`studies-header.svg`* — 8.2 KB |
+| the avatar | the banner |
+|---|---|
+| ![the audit avatar](audit-avatar.svg) | ![the audit banner](audit-header.svg) |
+| ![the brand avatar](brand-avatar.svg) | ![the brand banner](brand-header.svg) |
+| ![the catalog avatar](catalog-avatar.svg) | ![the catalog banner](catalog-header.svg) |
+| ![the cyclone avatar](cyclone-avatar.svg) | ![the cyclone banner](cyclone-header.svg) |
+| ![the data avatar](data-avatar.svg) | ![the data banner](data-header.svg) |
+| ![the examples avatar](examples-avatar.svg) | ![the examples banner](examples-header.svg) |
+| ![the gyre avatar](gyre-avatar.svg) | ![the gyre banner](gyre-header.svg) |
+| ![the gyrelab avatar](gyrelab-avatar.svg) | ![the gyrelab banner](gyrelab-header.svg) |
+| ![the media avatar](media-avatar.svg) | ![the media banner](media-header.svg) |
+| ![the models3d avatar](models3d-avatar.svg) | ![the models3d banner](models3d-header.svg) |
+| ![the phases avatar](phases-avatar.svg) | ![the phases banner](phases-header.svg) |
+| ![the pulsed avatar](pulsed-avatar.svg) | ![the pulsed banner](pulsed-header.svg) |
+| ![the pygyre avatar](pygyre-avatar.svg) | ![the pygyre banner](pygyre-header.svg) |
+| ![the pyjulia avatar](pyjulia-avatar.svg) | ![the pyjulia banner](pyjulia-header.svg) |
+| ![the sensors avatar](sensors-avatar.svg) | ![the sensors banner](sensors-header.svg) |
+| ![the studies avatar](studies-avatar.svg) | ![the studies banner](studies-header.svg) |
+
+**The plate avatars №28–№35:**
+
+| Ⅰ | Ⅱ | Ⅲ | Ⅳ | Ⅴ | Ⅵ | Ⅶ | Ⅷ |
+|---|---|---|---|---|---|---|---|
+| ![№28](plate-28-avatar.svg) | ![№29](plate-29-avatar.svg) | ![№30](plate-30-avatar.svg) | ![№31](plate-31-avatar.svg) | ![№32](plate-32-avatar.svg) | ![№33](plate-33-avatar.svg) | ![№34](plate-34-avatar.svg) | ![№35](plate-35-avatar.svg) |
 
 ## Where this sits in the atlas
 

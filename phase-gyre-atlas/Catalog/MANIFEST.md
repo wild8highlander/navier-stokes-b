@@ -1,6 +1,6 @@
 # MANIFEST / МАНИФЕСТ — PHASE GYRE ATLAS SUPER ARCHIVE
 
-**808 files / 808 файлов · ~258 MB · bilingual RU/EN.**
+**820 files / 820 файлов · ~262 MB · bilingual RU/EN.**
 Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerated for the pushed layout). /
 Хеши каждого файла по всему дереву: `SHA256SUMS.txt` в этой папке (перегенерированы под актуальную структуру).
 
@@ -12,7 +12,7 @@ Per-file SHA-256 over the whole tree: `SHA256SUMS.txt` in this folder (regenerat
 |---|---:|---|
 | `index.html` | ~30 KB | Bilingual visual catalog of the whole archive (RU/EN toggle, embeds the GIF and both videos). Двуязычный визуальный каталог всего архива. |
 | `MANIFEST.md` | this file | Bilingual manifest + mapping of the 8 uploaded files. Двуязычный манифест + сопоставление 8 присланных файлов. |
-| `SHA256SUMS.txt` | auto | SHA-256 of all 808 files. Хеши всех 808 файлов. |
+| `SHA256SUMS.txt` | auto | SHA-256 of all 820 files. Хеши всех 820 файлов. |
 
 ## 01_CYCLONE_3D_LAB — from / из `cyclone-gyre-atlas-3d-lab.zip` (17 files, byte-exact / байт-в-байт)
 
@@ -68,7 +68,7 @@ Extended BKM study: phase-gyre operator `B_θ[u]`, `b = 1/(4π+2√3) = 0.062381
 | — | `lab3d_taylor_green_BKM_RU.html` | 205 KB | ✔ (the Taylor–Green laboratory, same engine) | `lab3d_taylor_green_BKM_EN.html` ✔ |
 | `Циклон и антициклон_ 3D DNS с фазовым гироскопом БКМ.html` | `report_cyclone_dns_BKM_RU.html` | 16 KB | ✔ | `report_cyclone_dns_BKM_EN.html` ✔ |
 
-Note / Примечание: the standalone laboratory files are byte-identical to their sources — `04_STANDALONE_MEDIA/lab3d_cyclone_anticyclone_BKM_RU.html` = `01_CYCLONE_3D_LAB/lab_3d/index.html` and `lab3d_cyclone_anticyclone_BKM_EN.html` = `01_CYCLONE_3D_LAB/lab_3d/index_EN.html`; the standalone report stays content-identical to `01_CYCLONE_3D_LAB/reports/cyclone_report.html` (differ only by a trailing newline); all copies are kept verbatim. The 3-D laboratory was rebuilt (2026-12-20) as a WebGL2 volume renderer driven by the live 32³ DNS, and (2026-12-21) it gained the archive-backed forecast layer (surrogate / scaling law / Q–R guard); the Taylor–Green laboratory was rebuilt on the same engine. The EN twins are translations of the same content. / Два автономных русских HTML совпадают по содержанию с файлами внутри секции 01 (различие — только завершающий перевод строки); обе копии сохранены как есть.
+Note / Примечание: the standalone laboratory files are byte-identical to their sources — `04_STANDALONE_MEDIA/lab3d_cyclone_anticyclone_BKM_RU.html` = `01_CYCLONE_3D_LAB/lab_3d/index.html` and `lab3d_cyclone_anticyclone_BKM_EN.html` = `01_CYCLONE_3D_LAB/lab_3d/index_EN.html`; the standalone report stays content-identical to `01_CYCLONE_3D_LAB/reports/cyclone_report.html` (differ only by a trailing newline); all copies are kept verbatim. The 3-D laboratory was rebuilt as a WebGL2 volume renderer driven by the live 32³ DNS and gained the archive-backed forecast layer (surrogate / scaling law / Q–R guard); the Taylor–Green laboratory was rebuilt on the same engine. The EN twins are translations of the same content. / Два автономных русских HTML совпадают по содержанию с файлами внутри секции 01 (различие — только завершающий перевод строки); обе копии сохранены как есть.
 
 ## 05_REAL_GYRE_RESEARCH — real-data BKM package / пакет BKM на реальных данных
 
@@ -136,3 +136,25 @@ and the data charts drawn from the pinned protocol numbers. /
 | `Cyclone_3D_lab/figures/cyclone-bkm-cost.svg` | data chart | I_BKM suppression and R_ε cost per regime / подавление I_BKM и цена R_ε по режимам |
 | `Pulsed_BKM_study/figures/pulsed-sweep.svg` | data chart | the Re 500/1000/1600 sweep, pinned deltas / развертка Re с пиннутыми дельтами |
 | `GYRE_Research/graphics/gyre-pdi.svg` | data chart | the all-time PDI champions of the 1689-storm ledger / чемпионы PDI реестра из 1689 штормов |
+
+---
+
+## 07_VISUAL_WAVE_2 / ВТОРАЯ ВИЗУАЛЬНАЯ ВОЛНА — the second wave of renders and GIFs
+
+The second editorial visual wave of the atlas: 3-D renders and animations drawn only from the
+archived fields and ledgers of the labs. /
+Вторая редакционная визуальная волна атласа: 3D-рендеры и анимации, построенные только
+из архивных полей и реестров лабораторий.
+
+| File | Size | What it is / Что это |
+|---|---:|---|
+| `phase-gyre-py-julia/assets/render-dipole-3d.png` | 370 KB | the archived 64³ dipole peak — \|ω\| isosurface / архивный пик диполя 64³ — изоповерхность \|ω\| |
+| `phase-gyre-py-julia/assets/render-tg-3d.png` | 507 KB | the archived 32³ Taylor–Green peak (Re 1000, BKM g = 0.5) / архивный пик Тейлора–Грина 32³ |
+| `phase-gyre-py-julia/assets/render-forced-3d.png` | 600 KB | the archived 64³ forced stratified + brake peak / архивный пик forced-прогона 64³ |
+| `phase-gyre-py-julia/assets/dipole-3d-rotation.gif` | 420 KB | the dipole peak rotating through a full turn / вращение пика диполя |
+| `phase-gyre-py-julia/assets/tg-3d-rotation.gif` | 604 KB | the Taylor–Green peak rotating / вращение пика Тейлора–Грина |
+| `Cyclone_3D_lab/figures/cyclone-3d-vorticity.png` | 205 KB | the 32³ dipole at `t* = 2.60` / диполь 32³ при `t* = 2.60` |
+| `Cyclone_3D_lab/figures/cyclone-evolution.gif` | 779 KB | the 81-snapshot evolution of the dipole / эволюция диполя по 81 снимку |
+| `Pulsed_BKM_study/figures/bkm-ledger-race.gif` | 254 KB | `I_BKM(t)` at Re 500 and Re 1600, control vs brake / гонка `I_BKM(t)` |
+| `GYRE_Research/graphics/renders_3d/render-storm-globe.png` | 139 KB | the 320-storm atlas on the sphere / глобус 320 штормов |
+| `GYRE_Research/graphics/animations/storm-globe-175y.gif` | 555 KB | the storm globe filling over 175 seasons / глобус заполняется за 175 сезонов |

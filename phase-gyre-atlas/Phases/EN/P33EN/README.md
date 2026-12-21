@@ -67,11 +67,11 @@ flowchart TD
 | 🟦 verdict | number | what it means |
 |---|---:|---|
 | 🟪 **`R14d` CLOSED** | **`99.87 %`** | ℚ-share of the Germano shift, all 24 snapshots — the brake acts through the projected (potential) component |
-| 🟩 **energy exact** | **`2.7·10⁻¹⁶`** | worst `|ΔE/E|` across all seven `δ` — the δ-regularization is norm-preserving in floating point |
+| 🟩 **energy exact** | **`2.7·10⁻¹⁶`** | worst `\|ΔE/E\|` across all seven `δ` — the δ-regularization is norm-preserving in floating point |
 | 🟩 **helicity shield** | **`7.722·10⁻¹²`** | first-order `H₁` at `θ_probe = 10⁻⁵` — cleanly isolated from `O(θ_b²)H₃ ≈ 1.41·10⁻⁴` |
 | 🟦 **coherence premium** | **`19.456×`** | `B_θ` about `ω̂` vs the spectrum-matched random axis at the same angle |
 | 🟨 **null robustness** | **`0.9999`** | response retention at `δ = 10⁻²ω_rms` — vortex nulls barely matter |
-| 🟨 **tube selectivity** | **`1.478×`** (per unit volume) | response concentrates in `|ω| > 2ω_rms` tubes — only `2.86 %` of the volume |
+| 🟨 **tube selectivity** | **`1.478×`** (per unit volume) | response concentrates in `\|ω\| > 2ω_rms` tubes — only `2.86 %` of the volume |
 | 🟥 **twin drift** | **`sol −0.52 % · raw +8.23 %`** | 120 steps: the Leray-anchored kick stays honest, the raw one inflates the flux |
 
 ## 3 · The visual suite

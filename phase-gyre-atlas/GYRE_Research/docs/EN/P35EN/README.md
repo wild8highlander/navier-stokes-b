@@ -60,7 +60,7 @@ The full formula sheet with units and conventions lives in
 | `I_BKM` | `∫ ζ_max dt` — the real BKM integral (Beale–Kato–Majda analog) | s⁻¹·h |
 | `C_BKM` | `max(ζ)/rms(ζ)` — crest factor (mirror of P34EN's `‖ω‖∞/ω_rms`) | – |
 | `ω_proxy` | `V_buoy/r(t)` — angular velocity of the flow at the instrument | s⁻¹ |
-| `A` | `⟨ζ⟩₊/|⟨ζ⟩₋|` — cyclone-vs-anticyclone asymmetry of a field/window | – |
+| `A` | `⟨ζ⟩₊/\|⟨ζ⟩₋\|` — cyclone-vs-anticyclone asymmetry of a field/window | – |
 
 The handedness of a storm is set by its hemisphere (the ζ magnitude is
 sign-free by construction); the wind–pressure phase `Δφ = t(P_min) − t(V_max)`

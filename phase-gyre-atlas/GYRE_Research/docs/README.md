@@ -5,11 +5,13 @@
 
 ### **the expedition methodology + the Plate Ⅷ pages (EN/RU)**
 
-<kbd>7 files</kbd> <kbd>34 KB</kbd> <kbd>2 languages</kbd>
+<kbd>6 files</kbd> <kbd>36 KB</kbd> <kbd>2 languages</kbd>
 
 
-![7 files](https://img.shields.io/badge/7_files-34_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
+![6 files](https://img.shields.io/badge/6_files-36_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
+
+**Read this in Russian: [README.ru.md](README.ru.md)**
 
 </div>
 
@@ -21,13 +23,14 @@
 
 | file | size | role |
 |---|---:|---|
-| [`EN/`](EN/) | 📁 |  |
+| [`EN/`](EN/) | 📁 | the English Plate Ⅷ pages |
 | [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) | 5.7 KB | the expedition methodology (EN) |
 | [`METHODOLOGY_RU.md`](METHODOLOGY_RU.md) | 8.1 KB | the expedition methodology (RU) |
 | [`PREDICTABILITY_EN.md`](PREDICTABILITY_EN.md) | 7.6 KB | the Track-E predictive formula sheet (EN, canonical) |
 | [`PREDICTABILITY_RU.md`](PREDICTABILITY_RU.md) | 11.4 KB | the predictive formula sheet (RU twin) |
-| [`README.md`](README.md) | 1.4 KB |  |
-| [`RU/`](RU/) | 📁 |  |
+| [`README.md`](README.md) | 1.6 KB | this room |
+| [`README.ru.md`](README.ru.md) | 2.0 KB | the Russian twin of this room |
+| [`RU/`](RU/) | 📁 | the Russian Plate Ⅷ pages |
 
 ## Place in the atlas
 

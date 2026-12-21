@@ -30,9 +30,9 @@
 | **Движок** | [`src/run_bkm_sweep.py`](src/README.md) — многопараметрический свип, 12 прогонов (`32³`, `t ∈ [0, 10]`) |
 | **Архивный движок** | [`src/protocolith_plate07_creative_atlas.py`](src/README.md) — спектральный солвер и оператор `B_θ` (P34EN) |
 | **Данные** | [`data/bkm_multiparam_sweep.json`](data/README.md) (полные траектории) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (сырьё сенсорной панели) · [`data/forecast_dataset.json`](data/README.md) (схема прогноза) |
-| **Фигуры** | [`figures/`](figures/README.md) — свип-сравнения `I_BKM`, энстрофия/пики, Ашурст+`Re_λ`, инварианты `(Q,R)`+спектр `E(k)` |
+| **Фигуры** | [`figures/`](figures/README.md) — свип-сравнения `I_BKM`, энстрофия/пики, Ашурст+`Re_λ`, инварианты `(Q,R)`+спектр `E(k)` + GIF гонки реестра |
 | **3D-лаборатория** | [`lab_3d/index.html`](lab_3d/README.md) — живой DNS 32³ в браузере на общем WebGL2-движке, с панелью прогноза по архиву |
-| **Видео** | [`video/vortex_gyre_dns_3d.mp4`](video/README.md) — 1280×720, 20 fps, из полей `|ω|` живого прогона |
+| **Видео** | [`video/vortex_gyre_dns_3d.mp4`](video/README.md) — 1280×720, 20 fps, из полей `\|ω\|` живого прогона |
 | **Эталоны** | Lüthi 2005 (ETH) · van Rees 2011 · JHTDB · Kholmyansky 2001 |
 
 **Содержание**
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 📊 Ключевые результаты многопараметрического свипа (`32³`, $t \in [0, 10]$)
 
-| Re | Режим | Кики | $\Omega_{\text{peak}}$ ($\Delta$) | $\|\omega\|_\infty^{\text{peak}}$ ($\Delta$) | $I_{\text{BKM}}(10)$ ($\Delta$) | $\langle|\hat\omega\cdot e_2|\rangle$ |
+| Re | Режим | Кики | $\Omega_{\text{peak}}$ ($\Delta$) | $\|\omega\|_\infty^{\text{peak}}$ ($\Delta$) | $I_{\text{BKM}}(10)$ ($\Delta$) | $\langle\lvert\hat\omega\cdot e_2\rvert\rangle$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | 500 | `ctrl` (`g=0.0`) | 0 | 3.077 (0.0%) | 15.39 (0.0%) | 65.33 (0.0%) | 0.5323 |
 | 500 | `bkm` (`g=0.5`) | 22 | 2.800 (−9.0%) | 14.86 (−3.5%) | 65.03 (−0.5%) | 0.5519 |
@@ -77,6 +77,10 @@ flowchart LR
 | 1600 | 🟧 **`bkm` (`g=1.0`)** | 25 | **5.254 (−15.8%)** | **18.10 (−5.5%)** | 80.29 (+2.0%) | 0.5305 |
 
 > **Физика результата.** При `Re = 500` адаптивный тормоз снижает одновременно пики и интеграл $I_{\text{BKM}}(10)$ — «бесплатный» выигрыш. При `Re = 1000` и `1600` пики энстрофии и максимума завихренности резко падают (−13.2…−15.8 % и −5.5…−7.9 %), но более широкое послепиковое плечо слегка поднимает накопленный интеграл (+1.8…+2.0 %): тормоз пересобирает форму кривой `I_BKM(t)`, а не просто обрезает её.
+
+![Гонка реестра БКМ](figures/bkm-ledger-race.gif)
+
+*Гонка реестра БКМ: `I_BKM(t)` при Re 500 (контроль против адаптивного тормоза) и при Re 1600 (контроль против тормоза БКМ), покадрово построенная из `data/bkm_taylor_green_timeseries.csv` — те же кривые, что в таблице выше.*
 
 ## 🎮 Запуск 3D-лаборатории
 
@@ -147,7 +151,7 @@ Pulsed_BKM_study/
 ├── .gitignore                             исключения Git
 ├── lab_3d/index.html                      автономная 3D-лаборатория: живой DNS + прогноз (без сборки и CDN)
 ├── reports/bkm-phase-gyre-report.html     компактный статический отчёт (+ _EN)
-├── figures/                               4 PNG + GIF импульсного свипа
+├── figures/                               4 PNG + два GIF
 ├── data/                                  9 файлов: свип, тайм-серии, (Q,R)/E(k), эталоны, схема прогноза
 ├── src/                                   солвер, свип, фигуры, архивный движок P34EN, прогнозный слой
 └── video/vortex_gyre_dns_3d.mp4           видео из 3D-полей завихренности
@@ -157,7 +161,7 @@ Pulsed_BKM_study/
 |---|---|---|
 | [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (солвер + `B_θ`) · `run_bkm_sweep.py` (12 прогонов) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` · `build_forecast_dataset.py` · `backtest_forecast.py/.js` · `verify_tg_lab.js` |
 | [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `forecast_dataset.json` · `forecast_backtest.json` |
-| [`figures/`](figures/README.md) | [→](figures/README.md) | свип `I_BKM` · энстрофия/пики · Ашурст+`Re_λ` · `(Q,R)`+`E(k)` · GIF |
+| [`figures/`](figures/README.md) | [→](figures/README.md) | свип `I_BKM` · энстрофия/пики · Ашурст+`Re_λ` · `(Q,R)`+`E(k)` · GIF импульсного свипа и гонки реестра |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | автономная лаборатория: живой DNS Тейлор–Грина + панель прогноза |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | статические отчёты RU/EN |
 | [`video/`](video/README.md) | [→](video/README.md) | 3D-видео из полей `\|ω\|` |

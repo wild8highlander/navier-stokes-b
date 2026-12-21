@@ -69,7 +69,7 @@
 | Does **torsion** create a new leak? | No — the rotation tracks the Frenet frame **exactly** (phase dev `8.9·10⁻¹⁶` on a helix with `κ = 0.8, τ = 0.4`); the axis tilt remains the only track-leaving channel | [Ⅱ](Phases/EN/P29EN/README.md) |
 | Does the rotation **brake** the cascade? | **Yes, at probe level**: the core spectral flux weakens by `−1.52 %` at `θ_b` (24/24, odd, mirror flips the sign) — and **yes, dynamically**: evolved twins show a dissipation deficit `−1.80 %` → retained energy `+0.11 %`, 40× above the decoherent control | [Ⅳ](Phases/EN/P31EN/README.md) · [Ⅴ](Phases/EN/P32EN/README.md) |
 | **Who carries the Germano shift** the projection loses? | The potential component `Q` — **99.87 %** (24/24): the filed gate DB10's registered continuation `R14d` is **closed** by Plate Ⅵ; the brake gets an exact address (the ω̂-axis coherence, **19.46×** over a matched random axis) and an everywhere-defined operator (δ-regularization, energy exact to `2.7·10⁻¹⁶`) | [Ⅵ](Phases/EN/P33EN/README.md) |
-| **How far does the brake reach?** | A band-pass **LES mode** (`k > k_c`, energy `99.953 %` kept over 120 steps); the Taylor–Green BKM peak tamed **−3.78 %** (adaptive brake, 27 kicks); the signature survives `16³→48³` (`|Ω₁/Ω₀| ∝ Reλ^(−0.085)`); the mechanism resolved at the Ashurst-alignment level; the holonomy loop `∝ θ^1.840` | [Ⅶ](Phases/EN/P34EN/README.md) |
+| **How far does the brake reach?** | A band-pass **LES mode** (`k > k_c`, energy `99.953 %` kept over 120 steps); the Taylor–Green BKM peak tamed **−3.78 %** (adaptive brake, 27 kicks); the signature survives `16³→48³` (`\|Ω₁/Ω₀\| ∝ Reλ^(−0.085)`); the mechanism resolved at the Ashurst-alignment level; the holonomy loop `∝ θ^1.840` | [Ⅶ](Phases/EN/P34EN/README.md) |
 | Does any of this survive **outside the sandbox**? | Plate Ⅷ carries the same indicators into **100 % measured data** — 175 years of best tracks, 19 instrumented buoy encounters, 78 years of gridded SLP — `10/10` gates pass | [Ⅷ](GYRE_Research/README.md) |
 | What is the **new geometric picture**? | The field splits into a fixed parallel component (35.4 % of the energy, `B_θ`-invariant) and a misaligned 64.6 % that carries the whole response; misalignment `μ = 0.778` on the real cascade, `μ = 0` is the Beltrami no-go | [Ⅲ](Phases/EN/P30EN/README.md) |
 | Is any of this **trusted**? | 71 of 74 pre-registered gates pass; the 3 filed ones (DB10, PL7, PL8) are **honestly filed with registered continuations**, not hidden — and every protocol is bitwise reproducible | [Ledger](#6-the-gate-ledger) |
@@ -211,7 +211,7 @@ flowchart LR
 | **Ⅳ · The Transport Audit** | №31 | What does the rotation do to `E(k)`, `Π(k)`, `ε`? | Core flux `−1.52 %` at `θ_b` (odd, 24/24, brake-signed at probe level); compressive exchange `≈ 0.47·ε` | ✅ 10/10 | [→](Phases/EN/P31EN/README.md) |
 | **Ⅴ · The Dynamical Brake** | №32 | Does an **evolved** rotated initial condition actually brake the cascade? | Yes: `Δε_odd(0) = −1.80 %`, energy retained `+0.11 %`, mirror flips signs, 40× above decoherent floor | ✅ 11/12 · 🗂 DB10 filed | [→](Phases/EN/P32EN/README.md) |
 | **Ⅵ · Projection Tomography & the Gyre Flow** | №33 | Who carries the Germano shift the projection loses — and what happens at the `ω = 0` nulls? | **R14d CLOSED**: Q-share **99.87 %**; energy exact to `2.7·10⁻¹⁶` at every δ; retention `99.99 %` at `δ = 10⁻²ω_rms`; coherence **19.46×**; the twins verdict `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 filed | [→](Phases/EN/P33EN/README.md) · [RU](Phases/RU/P33/README.ru.md) |
-| **Ⅶ · The Creative Atlas** | №34 | How far does the brake reach — LES band, BKM peak, Reynolds ladder, micro-mechanism, holonomy? | Band-pass LES: energy `99.953 %` kept; Taylor–Green peak **−3.78 %**; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; alignment tilts `0.5858→0.5667/0.6004`; loop `∝ θ^1.840` | ✅ 5/5 measured | [→](Phases/EN/P34EN/README.md) · [RU](Phases/RU/P34/README.ru.md) |
+| **Ⅶ · The Creative Atlas** | №34 | How far does the brake reach — LES band, BKM peak, Reynolds ladder, micro-mechanism, holonomy? | Band-pass LES: energy `99.953 %` kept; Taylor–Green peak **−3.78 %**; `\|Ω₁/Ω₀\| ∝ Reλ^(−0.085)`; alignment tilts `0.5858→0.5667/0.6004`; loop `∝ θ^1.840` | ✅ 5/5 measured | [→](Phases/EN/P34EN/README.md) · [RU](Phases/RU/P34/README.ru.md) |
 | **Ⅷ · The Real Gyre (field data)** | №35 | Do the BKM indicators mean anything in the **measured atmosphere**? | 323 storms · 1689-storm 175-year ledger · 19 buoy encounters · 78-year SLP gyre: the indicators **hold in the field** | ✅ 10/10 | [→](GYRE_Research/README.md) |
 
 **Totals: 71 gates pass · 3 filed · 0 failed** (74 pre-registered; Plate Ⅶ's five
@@ -387,9 +387,9 @@ wedge sweeping `θ`. One dot per plate, phase-locked.
 ### 🎬 The visual suite — animations and 3-D renders
 
 The atlas's own visual suite (new editorial artifacts, marked ✨ in the
-[MANIFEST](MANIFEST.md)): thirty-four animated GIFs, eighteen static 3-D
-renders and the visual-pack charts — now with full Plate Ⅵ/Ⅶ parity and the
-RU twins. Every number drawn is the pinned protocol's; the 3-D fields are
+[MANIFEST](MANIFEST.md)): forty animated GIFs, thirty static 3-D
+renders and the visual-pack charts — now with full Plate Ⅵ/Ⅶ parity, the RU
+twins and the second visual wave of the labs. Every number drawn is the pinned protocol's; the 3-D fields are
 the studies' own objects — and the №30 isosurfaces below are the **real
 pinned P4 cascade** (48³, seed 424242), not an illustration.
 
@@ -417,6 +417,29 @@ python3 phase-gyre-atlas/Phases/EN/P34EN/code/animator_plate07_creative_atlas.py
 python3 phase-gyre-atlas/Phases/EN/P30EN/code/animator_plate03_cascade.py        # the real-cascade GIF
 python3 phase-gyre-atlas/Phases/EN/P30EN/code/visualpack_plate03_cascade.py      # the pack charts (EN + RU)
 ```
+
+### 🧊 The 3-D renders — the second wave
+
+Five renders drawn from the archived fields of the labs — the shipped data,
+not an illustration:
+
+| the room | the render | what you see |
+|---|---|---|
+| py-julia | ![the archived dipole peak](phase-gyre-py-julia/assets/render-dipole-3d.png) | the `64³` dipole at its archived peak — \|ω\| isosurface under the pulsed BKM brake |
+| py-julia | ![the Taylor–Green peak](phase-gyre-py-julia/assets/render-tg-3d.png) | the Taylor–Green \|ω\| tubes at the archived `32³` peak (`Re = 1000`, `g = 0.5`) |
+| py-julia | ![the forced stratified peak](phase-gyre-py-julia/assets/render-forced-3d.png) | the forced stratified + pulsed brake run at its archived `64³` peak |
+| Cyclone_3D_lab | ![the cyclone–anticyclone dipole](Cyclone_3D_lab/figures/cyclone-3d-vorticity.png) | the `32³` cyclone–anticyclone dipole at `t* = 2.60` |
+| GYRE_Research | ![the storm globe](GYRE_Research/graphics/renders_3d/render-storm-globe.png) | the 320-storm atlas on the sphere — colour is the peak wind |
+
+### 🎬 The second wave of GIFs
+
+| the room | the animation |
+|---|---|
+| py-julia | ![the archived dipole peak rotating](phase-gyre-py-julia/assets/dipole-3d-rotation.gif) |
+| py-julia | ![the Taylor–Green peak rotating](phase-gyre-py-julia/assets/tg-3d-rotation.gif) |
+| Cyclone_3D_lab | ![the cyclone–anticyclone dipole evolving through the saved snapshots](Cyclone_3D_lab/figures/cyclone-evolution.gif) |
+| Pulsed_BKM_study | ![the BKM ledger race at Re 500 and Re 1600](Pulsed_BKM_study/figures/bkm-ledger-race.gif) |
+| GYRE_Research | ![the storm globe filling over 175 seasons](GYRE_Research/graphics/animations/storm-globe-175y.gif) |
 
 ---
 
@@ -596,10 +619,9 @@ ledgers, zero dead ends — and every plate has a RU twin.
   and now carried, restructured, in this atlas's `Phases/RU/P28 … P32`),
   authored within the pinned DNS protocol of №4 (48³, `ν = 0.0035`,
   seed 424242) and the audited v2-g0fix engine (№27). The upstream five
- protocols are dated **** and were produced in single
-  deterministic runs; Plates Ⅵ–Ⅶ (№33–№34) carry the same date and the same
-  determinism discipline, and Plate Ⅷ (№35) the same date on 100 % measured
-  field data.
+ protocols were produced in single deterministic runs; Plates Ⅵ–Ⅶ
+ (№33–№34) carry the same determinism discipline, and Plate Ⅷ (№35) the
+ same discipline on 100 % measured field data.
 * **The editing contract.** Structure, names, navigation, language
   hygiene — nothing else. The five JSON protocols are carried
   **byte-identical** (SHA-256 pinned in the [MANIFEST](MANIFEST.md)); the
@@ -689,9 +711,8 @@ of the same research program, not a separate work.
 |---|---|
 | atlas state | Plates Ⅰ–Ⅷ complete — the RU twins of Plates Ⅵ–Ⅶ, the full visual-suite parity, the sensor decks and the bilingual catalog |
 | source studies | B·BRIDGE №28–№35, protocols `p28x · p29y · p30z · p31a · p32b · p33c · p34d · real-gyre` |
-| source date | |
 | restructuring | editorial only — no protocol, figure or number altered |
-| visual suite | 34 GIFs · 18 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
+| visual suite | 40 GIFs · 30 static 3-D renders · the pack charts + 8 sensor decks — new editorial artifacts, protocols untouched |
 | loss policy | zero — full ledger in [MANIFEST.md](MANIFEST.md) |
 | language | EN edition in `Phases/EN/`, RU twins in `Phases/RU/` — bilingual front doors on every folder |
 

@@ -149,6 +149,21 @@ Tolerances are honest, not decorative:
 Regenerate the atlas reference after an intentional physics change:
 `python3 run_lab.py verify --freeze-atlas data/physics_regimes_atlas.json`.
 
+## 🧊 3-D renders & animations
+
+The archived fields of the pinned bundles as `|ω|` isosurfaces — the shipped
+data, not an illustration:
+
+| the archived peak | the render | the animation |
+|---|---|---|
+| `dipole_ro0.6_pulsed_N64_rk4` — `64³`, Ro 0.6, pulsed BKM | ![the archived dipole peak](assets/render-dipole-3d.png) | ![the dipole peak rotating](assets/dipole-3d-rotation.gif) |
+| `tg_re1000_bkm_g05_N32` — `32³`, Re 1000, BKM `g = 0.5` | ![the Taylor–Green peak](assets/render-tg-3d.png) | ![the Taylor–Green peak rotating](assets/tg-3d-rotation.gif) |
+| `forced_brake_N64` — `64³`, forced stratified + pulsed brake | ![the forced peak](assets/render-forced-3d.png) | — |
+
+Each surface is the `vorticity_magnitude` array of the bundle's
+`vorticity_peak.vti`; each animation is the same isosurface through a full
+turn. The full inventory: [assets/README.md](assets/README.md).
+
 ## 🚀 Quick start
 
 ```bash
@@ -297,6 +312,7 @@ verification batteries diff against (details in [data/README.md](data/README.md)
 │   ├── vti.py            ParaView .vti writer (|ω|, ω_z)
 │   ├── video.py          frame sequence + MP4 (ffmpeg when present)
 │   └── cli.py            the command-line interface
+├── assets/               the 3-D renders + the benchmark charts (see assets/README.md)
 ├── data/                 frozen references + the forecast archive (see data/README.md)
 ├── jl/                   the Julia engine GyreLab.jl — Project/Manifest, run_lab.jl CLI, src/
 ├── examples/             five pinned output bundles (see examples/README.md)

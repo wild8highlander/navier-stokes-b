@@ -8,7 +8,7 @@
 twins **plus the full RU twins of Plates Ⅵ–Ⅶ**, the module's own
 `code/ · graphics/ · results/` pattern) and `Phases/EN/` (the English
 tree, self-contained study folders), the atlas's **visual suite** at
-full plate parity (34 animated GIFs, 18 static 3-D renders, 28 visual-pack
+full plate parity (40 animated GIFs, 30 static 3-D renders, 28 visual-pack
 charts — all new editorial artifacts, marked ✨ below), the **sensor decks**
 (8 control-room panels, RU/EN), and the **bilingual front doors** on every
 folder — with the pinned protocols and study figures untouched.
@@ -133,10 +133,14 @@ atlas's own fingerprint).
 |---|---|---|
 | `field-abc-beltrami.gif` · `field-taylor-green.gif` | `Phases/EN/P28EN/graphics/animations/` (+ RU mirror) | rotating 3-D isosurfaces of the study's own analytic fields |
 | `frenet-trihedron.gif` | `Phases/EN/P29EN/graphics/animations/` (+ RU) | the pinned helix (κ=0.8, τ=0.4) with the moving T·N·B trihedron |
-| `real-cascade-turbulence.gif` | `Phases/EN/P30EN/graphics/animations/` (+ RU) | **the real pinned P4 cascade** — `\|ω\|` isosurfaces, six snapshots of the audited window |
+| `real-cascade-turbulence.gif` | `Phases/EN/P30EN/graphics/animations/` (+ RU) | **the real pinned P4 cascade** — \|ω\| isosurfaces, six snapshots of the audited window |
 | `response-surface_{en,ru}.gif` | `Phases/EN/P31EN/…` / `Phases/RU/P31/…` | the measured response surface ΔΠ_core(θ, t), orbiting |
 | `brake-twins_{en,ru}.gif` | `Phases/EN/P32EN/…` / `Phases/RU/P32/…` | the twins' dissipation ledger diverging |
-| `render-*.png` (18) | every folder's `graphics/renders/` | static 3-D stills of the above |
+| `render-*.png` (30) | every folder's `graphics/renders/` | static 3-D stills of the above |
+| `dipole-3d-rotation.gif` · `tg-3d-rotation.gif` + `render-{dipole,tg,forced}-3d.png` | `phase-gyre-py-julia/assets/` | the archived peak fields of the pinned bundles as \|ω\| isosurfaces, still and rotating |
+| `cyclone-3d-vorticity.png` · `cyclone-evolution.gif` | `Cyclone_3D_lab/figures/` | the archived `32³` dipole snapshot and its 81-snapshot evolution |
+| `bkm-ledger-race.gif` | `Pulsed_BKM_study/figures/` | `I_BKM(t)` at Re 500 and Re 1600, control vs brake |
+| `render-storm-globe.png` · `storm-globe-175y.gif` | `GYRE_Research/graphics/renders_3d/` · `…/animations/` | the 320-storm atlas on the sphere, still and filling over 175 seasons |
 | `pack-*_{en,ru}{A,B}.{png,svg}` | every folder's `graphics/` | the at-a-glance chart + the gate/experiment ledger, drawn from the pinned protocols |
 | `animator_plateXX_*.py` · `visualpack_plateXX_*.py` · `make_figNN.py` | `Phases/EN/PXXEN/code/` · `Phases/RU/PNX/code/` | the generators (deterministic; Ⅵ–Ⅶ RU twins ship their own `make_fig` + `animator`) |
 | `brand/sensors/deck_*_{ru,en}.png` (8) | `brand/sensors/` | the sensor decks: the gate ledger, the cyclone lab, the field expedition, the BKM gauges |
@@ -157,7 +161,6 @@ RU-labelled charts.
 | `Phases/EN/P30EN/results/real-cascade.protocol.json` | `4f2367c460d75da236ff0ba3b4d6ee177c2fec6e4b84cb69fdcf1a87a776e085` |
 | `Phases/EN/P31EN/results/transport-audit.protocol.json` | `cecbdc8cf0696d04e732cde4b41be2b5ccc821e2c0fe3b75554914dd5540741a` |
 | `Phases/EN/P32EN/results/dynamical-brake.protocol.json` | `576c01cedc7f479a7b38ff5adf96d4b7ac6b4af312306cfda4ace5a64f7c3a0c` |
-
 | `Phases/EN/P33EN/results/proj-lamb-delta.protocol.json` | `b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5` |
 | `Phases/EN/P34EN/results/creative-atlas-p34en.protocol.json` | `b5a36ef36cacae23612cbbcfb113fd1bf63f613bf3c5ed4955ffc422cfeb1837` |
 | `Phases/RU/P33/results/p33c_proj_lamb_delta.json` | `b6a269ea9c4561f8369333f2efab20c6890bd44e12e12c0a62af23e260954af5` (byte-identical EN copy) |

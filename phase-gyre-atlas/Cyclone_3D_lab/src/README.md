@@ -38,7 +38,7 @@
 | [`lab3d_engine.js`](lab3d_engine.js) | 51.0 KB | the WebGL2 renderer |
 | [`lab3d_template.html`](lab3d_template.html) | 29.3 KB | the bilingual page shell (one template, two families) |
 | [`make_figures.py`](make_figures.py) | 8.7 KB | the diagnostics / asymmetry / QR-spectrum figures |
-| [`render_video.py`](render_video.py) | 8.8 KB | 1280×720 · 20 fps render from the 3-D |ω| fields |
+| [`render_video.py`](render_video.py) | 8.8 KB | 1280×720 · 20 fps render from the 3-D \|ω\| fields |
 | [`simulate_dns.py`](simulate_dns.py) | 18.4 KB | 3-D pseudospectral NS solver + Coriolis + phase gyroscope |
 | [`verify_lab_3d.py`](verify_lab_3d.py) | 4.0 KB | runs the browser solver under Node and checks it against the pinned ledger |
 

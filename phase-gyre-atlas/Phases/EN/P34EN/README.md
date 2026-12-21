@@ -53,7 +53,7 @@
 | 🟦 **A. Band-Pass LES Brake** | Can `B_θ` act purely on high-`k` modes (`k > k_c`)? | `k_c = 1.5→9.0` yields `Δ_odd ε/ε₀`: `-1.68 %, -0.36 %, -0.10 %, -0.02 %, -0.002 %`. Chronic kick (`k_c=4`, every 5 steps, `+θ_b/2`, 120 steps): **energy `99.953 %` retained (`−0.047 %`)**, **enstrophy `−1.29 %`** |
 | 🟥 **B. Taylor–Green Taming** | Can a phase-only kick tame peak vortex stretching (`ν=0.002`)? | Peak `Ω`: control **`3.076`**, single `+θ_b` kick at `t=3`: **`3.053`**, `−θ_b`: **`3.079`**, **adaptive brake (27 kicks while `dΩ/dt>0`): `2.959` (`−3.78 %`)**, `‖ω‖∞`: **`15.30 → 15.05`** |
 | 🟪 **C. Reynolds Scaling** | Does the brake survive from `16³` to `48³`? | `Reλ = 25.6 → 115.8`: `Ω₁/Ω₀ = −0.281, −0.311, −0.295, −0.242` (**`α = −0.085`**). Germano `ℚ`-share: **`99.97 %, 99.96 %, 99.97 %, 99.95 %`** |
-| 🟩 **D. Ashurst Alignment PDF** | What is the *microscopic* mechanism of the odd brake? | Mean `|ω̂·ê₂|` (intermediate `S_ij` eigenvector): control **`0.5858`**, **`B_{+θ_b}`: `0.5667`** (tilts away from stretching), **`B_{−θ_b}`: `0.6004`** (tilts toward stretching) |
+| 🟩 **D. Ashurst Alignment PDF** | What is the *microscopic* mechanism of the odd brake? | Mean `\|ω̂·ê₂\|` (intermediate `S_ij` eigenvector): control **`0.5858`**, **`B_{+θ_b}`: `0.5667`** (tilts away from stretching), **`B_{−θ_b}`: `0.6004`** (tilts toward stretching) |
 | 🟨 **E. Non-Abelian Holonomy** | How irreversible is `B_{−θ}∘B_{+θ}`? | Loop error `‖B_{−θ}B_{+θ}u − u‖₂/‖u‖₂ ∝ θ^1.840` (signature of non-commuting local axis curvature) |
 
 ```mermaid

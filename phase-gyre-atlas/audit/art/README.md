@@ -20,18 +20,16 @@
 
 | file | size | what it is |
 |---|---:|---|
-| [`phase_gyre_creative_poster.png`](phase_gyre_creative_poster.png) | 649.5 KB |  |
-| [`streamlines_before_after.png`](streamlines_before_after.png) | 591.3 KB |  |
+| [`phase_gyre_creative_poster.png`](phase_gyre_creative_poster.png) | 649.5 KB | the creative poster of the phase gyre |
+| [`streamlines_before_after.png`](streamlines_before_after.png) | 591.3 KB | the streamlines before and after the brake |
 
 
 ## The gallery
 
-| ![ `phase_gyre_creative_poster.png` ](phase_gyre_creative_poster.png) | |
-|---|
-| *`phase_gyre_creative_poster.png`* — 649.5 KB |
-| ![ `streamlines_before_after.png` ](streamlines_before_after.png) | |
-|---|
-| *`streamlines_before_after.png`* — 591.3 KB |
+| the plate | what it is |
+|---|---|
+| ![the creative poster](phase_gyre_creative_poster.png) | the creative poster of the phase gyre |
+| ![the streamlines before and after](streamlines_before_after.png) | the streamlines before and after the brake |
 
 ## Where this sits in the atlas
 

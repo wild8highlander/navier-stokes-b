@@ -3,7 +3,7 @@
 <img src="../brand/modules/catalog-header.svg" alt="catalog" width="100%"/>
 # 🗂 `Catalog/` — the super-archive catalog of the Phase-Gyre Atlas
 
-### **The bilingual visual catalog of the whole archive: 514 files · ~120 MB · six sections · SHA-256 for every file**
+### **The bilingual visual catalog of the whole archive: 820 files · ~262 MB · eight sections · SHA-256 for every file**
 
 [![Files](https://img.shields.io/badge/files-514-0B0F1A?style=for-the-badge&labelColor=0B0F1A)](#-the-archive-inventory)
 [![Integrity](https://img.shields.io/badge/SHA--256-100%25_of_files-2EA043?style=for-the-badge&labelColor=0B0F1A)](#-integrity-check)
@@ -19,7 +19,7 @@
 The bookkeeping center of the atlas: the interactive catalog
 ([`index.html`](index.html) — RU/EN toggle, cover art, videos, sections,
 stats), the full bilingual manifest ([`MANIFEST.md`](MANIFEST.md)) and the
-per-file checksums of all 514 files. **Read in Russian:
+per-file checksums of all 820 files. **Read in Russian:
 [README.ru.md](README.ru.md)**
 
 ## 📑 The archive inventory
@@ -39,14 +39,14 @@ flowchart TD
     C --> P["Phases/ · 14 plate folders (EN+RU)"]
     C --> L["Cyclone_3D_lab · Pulsed_BKM_study · GYRE_Research"]
     C --> M["media/ · brand/"]
-    R & P & L & M --> S["SHA256SUMS.txt<br/>514 files"]
+    R & P & L & M --> S["SHA256SUMS.txt<br/>820 files"]
 ```
 
 ## ✅ Integrity check
 
 ```bash
 cd phase-gyre-atlas/Catalog
-sha256sum -c SHA256SUMS.txt        # all 514 files (paths relative to the atlas root)
+sha256sum -c SHA256SUMS.txt        # all 820 files (paths relative to the atlas root)
 ```
 
 The two new pinned protocols appear byte-identically in their EN folders and

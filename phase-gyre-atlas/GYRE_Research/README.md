@@ -88,7 +88,7 @@ Every number on the deck comes from the pinned `data/real_gyre_summary.json`; th
 | **A · Storm atlas** | IBTrACS v04r01 best tracks, seasons 2024–2026, global | 323 storms, 298 ζ-solutions | The real BKM integral `I_BKM = ∫ζ_max dt` ranks every storm on Earth; the record belongs to **MELISSA 2025** (`ζ_max = 0.01833 s⁻¹`, 165 kt); rapid intensification raises the ζ-slope **×2.43** (n=178) |
 | **A2 · 175-year ledger** | NOAA HURDAT2, Atlantic 1851–2025 | 1 689 storms | The seasonal PDI of the 2000s is **×1.39** the 1950–1975 mean; the all-time dissipation champions are IVAN 2004, IRMA 2017, ISABEL 2003 |
 | **B · Natural measurements** | NDBC buoy instruments × IBTrACS geometry | 10 usable encounters | An anemometer+barometer watch the whole Rankine life-cycle: wind peak and pressure minimum within **median 1.5 h** of each other; instrument crest factors `C_BKM` 1.40–2.69; cyclostrophic coherence κ = 0.12–0.72 |
-| **C · Real gyre field** | NCEP/NCAR Reanalysis-1 SLP, 2.5°, 4×daily + monthly 1948–2026 | 6 event windows + 938 months | In storm windows the real atmosphere is cyclone-dominant: `A = ⟨ζ⟩₊/|⟨ζ⟩₋| = 1.74–1.89` vs 1.05 in the winter anticyclone window; the 78-year ledger keeps `A ≈ 1.51` (Gulf) with **90.8 %** of months above parity |
+| **C · Real gyre field** | NCEP/NCAR Reanalysis-1 SLP, 2.5°, 4×daily + monthly 1948–2026 | 6 event windows + 938 months | In storm windows the real atmosphere is cyclone-dominant: `A = ⟨ζ⟩₊/\|⟨ζ⟩₋\| = 1.74–1.89` vs 1.05 in the winter anticyclone window; the 78-year ledger keeps `A ≈ 1.51` (Gulf) with **90.8 %** of months above parity |
 | **D · The bridge** | the archive's own pinned DNS protocols | №28–№34 | DNS asymmetries (1.52–1.83) and the published sQG+1 asymmetry (2.18) bracket the real values (1.51–1.89) — the ordering survives the transfer from the cube to the planet |
 | **E · Predictive lab** | 298 IBTrACS storms as the grading set | formula → 298 real storms | The v3-calibrated shape factor `η(V, T, R)` predicts the real BKM integral with a **median error of 18.3 %** (leave-one-out; the v2 3-bin baseline: 22.2 %); **97 %** of storms inside ×2 — the residual scatter is carried as honest bands, the RMW-cadence systematic is disclosed and not used |
 
@@ -317,6 +317,14 @@ The 175-season ledger (1851–2025) accumulates season by season: the growing
 area is the running Σ I_W of every storm of the database, the lower bars are
 storms per season. Every season drawn is a row of `data/ledger_175y.csv` —
 nothing smoothed, nothing invented.
+
+![the storm globe — 320 storms of the atlas](graphics/renders_3d/render-storm-globe.png)
+
+*The storm globe: the 320 storms of the atlas on the sphere — initial positions, colour is the peak wind (kt) of the storm.*
+
+![the storm globe filling over 175 seasons](graphics/animations/storm-globe-175y.gif)
+
+*The same globe filling season by season, 1851–2025 — every dot is a row of `data/storms_bkm_table.csv`.*
 
 ## The 3-D lab offline
 

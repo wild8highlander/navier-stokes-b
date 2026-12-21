@@ -26,7 +26,7 @@
 | [`EN/P31EN/`](EN/P31EN/README.md) | [`RU/P31/`](RU/P31/README.ru.md) | **Ⅳ** · №31 — the transport audit | core flux `−1.52 %` at `θ_b`, odd, brake-signed | ✅ 10/10 |
 | [`EN/P32EN/`](EN/P32EN/README.md) | [`RU/P32/`](RU/P32/README.ru.md) | **Ⅴ** · №32 — the dynamical brake | `Δε_odd = −1.80 %`, energy retained `+0.11 %`, 40× over floor | ✅ 11/12 · 🗂 DB10 filed |
 | [`EN/P33EN/`](EN/P33EN/README.md) | [`RU/P33/`](RU/P33/README.ru.md) | **Ⅵ** · №33 — projection tomography & the gyre flow | **R14d CLOSED** (`99.87 %` Q-carried); energy exact `2.7·10⁻¹⁶`; coherence `19.46×`; `sol −0.52 %` vs `raw +8.23 %` | ✅ 8/10 · 🗂 PL7·PL8 |
-| [`EN/P34EN/`](EN/P34EN/README.md) | [`RU/P34/`](RU/P34/README.ru.md) | **Ⅶ** · №34 — the creative atlas | band-pass LES `99.953 %` energy kept; Taylor–Green peak `−3.78 %`; `|Ω₁/Ω₀| ∝ Reλ^(−0.085)`; holonomy `θ^1.840` | ✅ 5/5 measured |
+| [`EN/P34EN/`](EN/P34EN/README.md) | [`RU/P34/`](RU/P34/README.ru.md) | **Ⅶ** · №34 — the creative atlas | band-pass LES `99.953 %` energy kept; Taylor–Green peak `−3.78 %`; `\|Ω₁/Ω₀\| ∝ Reλ^(−0.085)`; holonomy `θ^1.840` | ✅ 5/5 measured |
 | [`GYRE_Research/`](../GYRE_Research/README.md) | [`GYRE_Research/README.ru.md`](../GYRE_Research/README.ru.md) | **Ⅷ** · №35 — the real gyre (field data) | 175 y of tracks · buoy encounters · 78 y of SLP: the indicators hold in the measured atmosphere | ✅ 10/10 |
 
 **The same layout in both trees** — the RU side follows the module's own
@@ -69,8 +69,8 @@ mindmap
       P33EN Plate Ⅵ
       P34EN Plate Ⅶ
     the visual suite
-      24 animated GIFs
-      18 static 3-D renders
+      28 animated GIFs
+      22 static 3-D renders
       28 visual-pack charts
       8 sensor decks
     the arc
@@ -117,9 +117,9 @@ the №30 isosurfaces are the **real pinned P4 cascade**, 48³, seed 424242):
 | `EN/P31EN/graphics/animations/` | `response-surface_en.gif` (+ `_ru`) | the measured response surface ΔΠ_core(θ, t) |
 | `EN/P32EN/graphics/animations/` | `brake-twins_en.gif` (+ `_ru`) | the twins' dissipation ledger diverging |
 | `EN/P33EN/graphics/animations/` | `proj-tomography_en.gif` · `delta-scan_en.gif` · `twins-evolution_en.gif` | the α-tomography building the linear shift · the δ-marker sweep · the twins diverging |
-| Ⅵ · №33 | ![the gate gauge scoring PL1–PL10](EN/P33EN/graphics/animations/gates-gauge.gif) |
+| Ⅵ · №33 | ![the gate gauge scoring PL1–PL10](EN/P33EN/graphics/animations/gates-gauge.gif) | the gate gauge of Plate Ⅵ |
 | `EN/P34EN/graphics/animations/` | `bandpass-les_en.gif` · `tg-taming_en.gif` · `holonomy-rescaling_en.gif` | the band sweeping the spectrum · the four TG arms · the two power laws in log–log |
-| Ⅶ · №34 | ![the adaptive brake taming the Taylor–Green peak](EN/P34EN/graphics/animations/adaptive-brake.gif) |
+| Ⅶ · №34 | ![the adaptive brake taming the Taylor–Green peak](EN/P34EN/graphics/animations/adaptive-brake.gif) | the adaptive brake of Plate Ⅶ |
 | `RU/P28…P34/graphics/animations/` | the language twins of the above (RU-labelled charts in every plate) | the RU tree carries the same renders + RU-label charts, every folder with its own `README.ru.md` |
 
 Every EN folder also carries `graphics/pack-*_{A,B}.{png,svg}` (the

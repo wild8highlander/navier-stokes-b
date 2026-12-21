@@ -65,7 +65,7 @@ flowchart LR
 | Фигура (RU) | [`graphics/fig33_proj_lamb_delta_ru.png`](graphics/fig33_proj_lamb_delta_ru.png) | 6 панелей: α-томография · δ-скан · близнецы · θ-цикл · сходимость · эволюция |
 | Фигура (EN) | [`graphics/fig33_proj_lamb_delta.png`](graphics/fig33_proj_lamb_delta.png) | та же пластина с английскими подписями |
 | Пак-чарты | [`pack-proj-delta_ruA/B`](graphics/pack-proj-delta_ruA.png) | «одним взглядом» + [реестр ворот](graphics/pack-proj-delta_ruB.png) |
-| Анимация 1 | [`animations/proj-tomography_ru.gif`](graphics/animations/proj-tomography_ru.gif) | α-разложение зонда P + α·Q: линия |ΔF_odd| строится по α |
+| Анимация 1 | [`animations/proj-tomography_ru.gif`](graphics/animations/proj-tomography_ru.gif) | α-разложение зонда P + α·Q: линия \|ΔF_odd\| строится по α |
 | Анимация 2 | [`animations/delta-scan_ru.gif`](graphics/animations/delta-scan_ru.gif) | маркер бежит по δ-скану; щит H₁ держится на 7.7·10⁻¹² |
 | Анимация 3 | [`animations/twins-evolution_ru.gif`](graphics/animations/twins-evolution_ru.gif) | три кривые близнецов расходятся: sol −0.5% · mid +3.8% · raw +8.2% |
 | Рендеры | [`renders/render-proj-geometry.png`](graphics/renders/render-proj-geometry.png) · [`render-gyre-flow.png`](graphics/renders/render-gyre-flow.png) | геометрия поворота Родрига · сходимость потока гиры |

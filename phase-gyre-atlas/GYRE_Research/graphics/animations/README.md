@@ -4,9 +4,9 @@
 
 # 🛰 `GYRE_Research/graphics/animations/`
 
-### **the expedition animation**
+### **the expedition animations**
 
-<kbd>2 files</kbd> <kbd>751.9 KB</kbd> <kbd>gyre</kbd>
+<kbd>3 files</kbd> <kbd>1.3 MB</kbd> <kbd>gyre</kbd>
 
 ⬆ [animations/](../README.md) · ⬆⬆ [graphics/](../../README.md) · ⬆⬆⬆ [GYRE_Research/](../../../README.md) · ⬆⬆⬆ [Atlas](../../../README.md)
 
@@ -14,20 +14,22 @@
 
 ---
 
-> The animated plate of the field expedition: the BKM ledger accumulating over the storm seasons — every frame computed from the measured data, no artistic license.
+> The animated plates of the field expedition: the BKM ledger accumulating over the storm seasons and the storm globe filling over 175 seasons — every frame computed from the measured data, no artistic license.
 
 ## Inventory
 
 | file | size | what it is |
 |---|---:|---|
-| [`bkm-ledger-accumulation.gif`](bkm-ledger-accumulation.gif) | 750.3 KB |  |
-
+| [`README.md`](README.md) | 1.6 KB | this room |
+| [`bkm-ledger-accumulation.gif`](bkm-ledger-accumulation.gif) | 750.3 KB | the BKM ledger accumulating over 175 seasons of measured tracks |
+| [`storm-globe-175y.gif`](storm-globe-175y.gif) | 555.1 KB | the 320-storm atlas filling the globe season by season |
 
 ## The gallery
 
-| ![ `bkm-ledger-accumulation.gif` ](bkm-ledger-accumulation.gif) | |
-|---|
-| *`bkm-ledger-accumulation.gif`* — 750.3 KB |
+| the animation | what it is |
+|---|---|
+| ![the BKM ledger accumulating](bkm-ledger-accumulation.gif) | the ledger over 175 seasons |
+| ![the storm globe filling](storm-globe-175y.gif) | 320 storms appearing season by season |
 
 ## Where this sits in the atlas
 

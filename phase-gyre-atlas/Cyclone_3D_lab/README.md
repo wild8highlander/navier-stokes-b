@@ -41,7 +41,7 @@
 - [The sensor deck](#-the-sensor-deck-and-the-place-in-the-program)
 - [Key results](#-key-results-grid-32³-23-dealiasing-rk2-heun)
 - [Honest limitations](#-honest-limitations)
-- [The brake race (GIF)](#-animation-the-bkm-brake-race)
+- [Animations: the brake race and the dipole evolution](#-animations-the-brake-race-and-the-dipole-evolution)
 - [Video](#-video)
 - [Package structure](#-package-structure)
 - [Reproduction](#️-reproduction)
@@ -66,7 +66,7 @@ flowchart LR
 
 ## 📊 Key results (grid `32³`, 2/3 dealiasing, RK2 Heun)
 
-| Regime (`Ro`, `f*`, `Re`) | Control | `Ω_peak` (Δ%) | `‖ω‖∞^peak` (Δ%) | `I_BKM` (Δ%) | Asymmetry `ζ+/|ζ−|` | Cost `R_ε` |
+| Regime (`Ro`, `f*`, `Re`) | Control | `Ω_peak` (Δ%) | `‖ω‖∞^peak` (Δ%) | `I_BKM` (Δ%) | Asymmetry `ζ+/\|ζ−\|` | Cost `R_ε` |
 |---|---|---:|---:|---:|---:|---:|
 | 🟦 Synoptic (`0.25`, `4.00`, `800`) | `ctrl` | 3.092 (0%) | 20.272 (0%) | 65.341 (0%) | 1.833 | 1.00× |
 | 🟦 Synoptic | `const_bkm` | 1.832 (**−40.7%**) | 12.864 (−36.5%) | 30.695 (**−53.0%**) | 1.509 | 11.57× |
@@ -86,11 +86,19 @@ flowchart LR
 2. `pulsed_bkm` (window `t* ∈ [0.75, 2.15]`) saves ~30% of the energy expenditure (`R_ε = 7.5–8.6×`) while reducing `I_BKM` by 30–38%; however, at `Ro = 0.25` and `0.60` it slightly increases the peak cyclone-to-anticyclone asymmetry (`1.85` and `1.82`), because the cyclone manages to intensify before the gate switches on.
 3. Reference empirical scales (Coriolis parameters, vortex asymmetry, wind speeds) are taken from published studies; the 3D fields are obtained by numerical simulation on a dimensionless periodic cube `[0, 2π]³`.
 
-## 🎬 Animation: the BKM brake race
+## 🎬 Animations: the brake race and the dipole evolution
 
 ![The BKM brake race across three regimes](figures/bkm-brake-race.gif)
 
 The final ledger of `I_BKM` — the time integral of the vorticity supremum (the BKM criterion) — for three regimes and three controls: the bars grow to the values of `data/dns_metrics.csv`, the labels are the shift against the control. The constant brake cuts the integral deepest; the pulsed one lands in the same class of effect at a lower dissipation cost `R_ε`.
+
+![the cyclone–anticyclone dipole at its peak](figures/cyclone-3d-vorticity.png)
+
+*The `32³` cyclone–anticyclone dipole at `t* = 2.60` — the `|ω|` isosurface of the archived control snapshot (`data/snapshots_ro06.npz`).*
+
+![the dipole evolving through the saved snapshots](figures/cyclone-evolution.gif)
+
+*The control run evolving through its 81 saved snapshots, `t* = 0 … 4` — the same isosurface level at every frame.*
 
 ## 📺 Video
 
@@ -116,7 +124,7 @@ The self-contained 3D lab (no CDN, no build step, WebGL2): the **archived 32³ p
 |---|---|---|
 | [`src/`](src/README.md) | [→](src/README.md) | `simulate_dns.py` — 3D pseudospectral NS solver with Coriolis and the phase gyroscope · `dns_solver.js` — its browser port + Web-Worker shell (dipole **and** Taylor–Green families) · `lab3d_engine.js` — the WebGL2 volume renderer · `forecast.js` — the forecast layer · `make_figures.py` · `render_video.py` · `build_lab_3d.py` |
 | [`data/`](data/README.md) | [→](data/README.md) | `dns_metrics.csv` — metric trajectories of 9 runs · `dns_summary.json` — summary · `snapshots_ro06.npz` — 3D snapshots |
-| [`figures/`](figures/README.md) | [→](figures/README.md) | 4 PNG plots + the "BKM brake race" GIF |
+| [`figures/`](figures/README.md) | [→](figures/README.md) | 4 PNG plots + the brake-race and evolution GIFs + the 3-D render |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | `cyclone_report_EN.html` (EN) + `cyclone_report.html` (RU) — static reports |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | `index_EN.html` (EN) + `index.html` (RU) — the self-contained 3D lab |
 | root | — | `cyclone_anticyclone_dns_3d.mp4` · `requirements.txt` · `README.md`/`README.ru.md` |

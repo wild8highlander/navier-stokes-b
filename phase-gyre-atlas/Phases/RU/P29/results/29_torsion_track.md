@@ -118,7 +118,7 @@ that varies with the curve; the only leak is the axis tilt.**
 | gate | band | verdict |
 |---|---|---|
 | T1 exact tracking | carrier `≤1e-12`, norm `≤1e-12`, phase `≤1e-10` | ✅ (4.4e-16, 6.7e-16, 8.9e-16) |
-| T2 torsion present | `|∫τ| > 1e-3` helix/3-D, `<1e-6` planar | ✅ (11.23, 3.30, 3.82, 0) |
+| T2 torsion present | `\|∫τ\| > 1e-3` helix/3-D, `<1e-6` planar | ✅ (11.23, 3.30, 3.82, 0) |
 | T3 packet bounded | `θ_b` `≤1.0` quiver / `≤0.5` tube; stress `≤5`; jitter `≤1.0`; secular `≤1.8` | ✅ (0.55 max jitter, 1.63 max secular) |
 | T4 tilt only leak | shape `≤0.08`; zeros `≤1e-10`; α,β ∈ [0.85,1.15] | ✅ (0.032 max shape, exponents 1.05/0.99) |
 | T5 Fourier degree 2 | `≤1e-10` | ✅ (2.0e-13) |

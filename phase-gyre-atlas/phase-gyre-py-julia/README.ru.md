@@ -125,6 +125,21 @@ Node; `julia --project=jl jl/run_lab.jl verify` — 44 кейса / 272 отде
 Перегенерировать эталон атласа после осознанного изменения физики:
 `python3 run_lab.py verify --freeze-atlas data/physics_regimes_atlas.json`.
 
+## 🧊 3D-рендеры и анимации
+
+Архивированные поля пиннованных комплектов как изоповерхности `|ω|` —
+отгруженные данные, а не иллюстрация:
+
+| архивный пик | рендер | анимация |
+|---|---|---|
+| `dipole_ro0.6_pulsed_N64_rk4` — `64³`, Ro 0.6, импульсный BKM | ![архивный пик диполя](assets/render-dipole-3d.png) | ![вращение пика диполя](assets/dipole-3d-rotation.gif) |
+| `tg_re1000_bkm_g05_N32` — `32³`, Re 1000, BKM `g = 0.5` | ![пик Тейлора–Грина](assets/render-tg-3d.png) | ![вращение пика Тейлора–Грина](assets/tg-3d-rotation.gif) |
+| `forced_brake_N64` — `64³`, forced стратификация + импульсный тормоз | ![forced-пик](assets/render-forced-3d.png) | — |
+
+Каждая поверхность — массив `vorticity_magnitude` из `vorticity_peak.vti`
+комплекта; каждая анимация — та же изоповерхность при полном обороте.
+Полный инвентарь: [assets/README.md](assets/README.md).
+
 ## 🚀 Быстрый старт
 
 ```bash
@@ -276,6 +291,7 @@ float64\|float32 --fast-rhs`; физика: `--family --Ro --Re --mode --gain
 │   ├── vti.py            писатель ParaView .vti (|ω|, ω_z)
 │   ├── video.py          кадры + MP4 (ffmpeg, если есть)
 │   └── cli.py            интерфейс командной строки
+├── assets/               3D-рендеры + графики бенчмарков (см. assets/README.md)
 ├── data/                 замороженные эталоны + архив прогноза (см. data/README.md)
 ├── jl/                   Julia-движок GyreLab.jl — Project/Manifest, CLI run_lab.jl, src/
 ├── examples/             пять пиннованных комплектов вывода (см. examples/README.md)

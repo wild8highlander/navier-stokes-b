@@ -3,26 +3,26 @@
 <img src="../../brand/modules/gyre-avatar.svg" alt="gyre" width="112"/>
 # 🎨 `GYRE_Research/graphics/`
 
-### **the Plate Ⅷ figures × RU/EN + the BKM ledger GIF + 3-D renders**
+### **the Plate Ⅷ figures × RU/EN + two GIFs + the 3-D suite**
 
-<kbd>17 files</kbd> <kbd>2629 KB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd> <kbd>JPG</kbd>
+<kbd>17 files</kbd> <kbd>2.6 MB</kbd> <kbd>PNG</kbd> <kbd>GIF</kbd> <kbd>JPG</kbd>
 
 
-![17 files](https://img.shields.io/badge/17_files-2629_KB-0EA5E9?style=flat-square&labelColor=0B0F1A)
+![17 files](https://img.shields.io/badge/17_files-2.6_MB-0EA5E9?style=flat-square&labelColor=0B0F1A)
 [⬆ GYRE_Research · Plate Ⅷ](../README.md)
 
 </div>
 
 ---
 
-> Every figure is drawn from measured data: the storm atlas (A), the 175-year ledger (A2), the buoy encounters and the crest factor (B), the field maps and the 78-year ledger (C), the DNS ↔ atmosphere bridge (D). RU/EN pairs for every figure; `renders_3d/` carries the three photorealistic scene renders.
+> Every figure is drawn from measured data: the storm atlas (A), the 175-year ledger (A2), the buoy encounters and the crest factor (B), the field maps and the 78-year ledger (C), the DNS ↔ atmosphere bridge (D). RU/EN pairs for every figure; `animations/` carries the ledger and the storm globe; `renders_3d/` carries the three raymarched scenes plus the storm-globe render.
 
 ## Inventory
 
 | file | size | role |
 |---|---:|---|
-| [`README.md`](README.md) | 2.6 KB |  |
-| [`animations/`](animations/) | 📁 |  |
+| [`README.md`](README.md) | 2.8 KB | this room |
+| [`animations/`](animations/) | 📁 | the ledger and the storm-globe GIFs |
 | [`fig_p35_A2_ledger_175y_en.png`](fig_p35_A2_ledger_175y_en.png) | 219.9 KB | the 175-year ledger (Track A2, EN) |
 | [`fig_p35_A2_ledger_175y_ru.png`](fig_p35_A2_ledger_175y_ru.png) | 219.6 KB | the same figures with RU labels |
 | [`fig_p35_A_storm_atlas_en.png`](fig_p35_A_storm_atlas_en.png) | 200.8 KB | the storm atlas (Track A, EN) |
@@ -37,11 +37,19 @@
 | [`fig_p35_C_ledger_78y_ru.png`](fig_p35_C_ledger_78y_ru.png) | 182.1 KB | the same figures with RU labels |
 | [`fig_p35_D_bridge_en.png`](fig_p35_D_bridge_en.png) | 92.7 KB | the DNS ↔ atmosphere bridge (EN) |
 | [`fig_p35_D_bridge_ru.png`](fig_p35_D_bridge_ru.png) | 92.7 KB | the same figures with RU labels |
-| [`renders_3d/`](renders_3d/) | 📁 |  |
+| [`renders_3d/`](renders_3d/) | 📁 | the raymarched scenes + the storm-globe render |
 
 ![The BKM ledger accumulating](animations/bkm-ledger-accumulation.gif)
 
 *GIF: the BKM integral accumulating over 175 years of measured tracks.*
+
+![the storm globe — 320 storms of the atlas](renders_3d/render-storm-globe.png)
+
+*The storm globe: initial positions of the 320 storms, colour = the peak wind.*
+
+![the storm globe filling over 175 seasons](animations/storm-globe-175y.gif)
+
+*The same globe filling season by season, 1851–2025.*
 
 ## Place in the atlas
 

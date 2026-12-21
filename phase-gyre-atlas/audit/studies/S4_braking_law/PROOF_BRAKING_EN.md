@@ -192,7 +192,7 @@ natural factor, and the numbers reach system scale:
 | P32 dynamical brake (twins, 48³) | DNS box | Δε_odd(0) = **−1.80 %** (ledger), core flux −1.5 %, energy +0.11 %, 40× above noise | — |
 | Cyclone_3D_lab, const_bkm (3 Ro regimes) | air, f-plane | I_BKM **−53…−59 %** | R_ε = 10.8–12.5× |
 | Cyclone_3D_lab, pulsed_bkm | air | I_BKM **−30…−38 %** | R_ε = 7.5–8.6× (~30 % cheaper) |
-| P35 natural vortex (323 storms, 175 years) | real air | BKM indicators rank storms; asymmetry ζ+/|ζ−| = 1.51–1.89 | — |
+| P35 natural vortex (323 storms, 175 years) | real air | BKM indicators rank storms; asymmetry ζ+/\|ζ−\| = 1.51–1.89 | — |
 
 ## §8. Honesty register
 

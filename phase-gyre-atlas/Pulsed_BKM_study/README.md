@@ -30,7 +30,7 @@
 | **Engine** | [`src/run_bkm_sweep.py`](src/README.md) — the multi-parameter sweep, 12 runs (`32³`, `t ∈ [0, 10]`) |
 | **Archive engine** | [`src/protocolith_plate07_creative_atlas.py`](src/README.md) — the spectral solver and the `B_θ` operator (P34EN) |
 | **Data** | [`data/bkm_multiparam_sweep.json`](data/README.md) (full trajectories) · [`data/bkm_taylor_green_timeseries.csv`](data/README.md) (`Ω`, `‖ω‖∞`, `C_BKM`, `I_BKM`) · [`data/v2_pulsed_summary.csv`](data/README.md) (sensor-deck source) · [`data/forecast_dataset.json`](data/README.md) (the forecast schema) |
-| **Figures** | [`figures/`](figures/README.md) — `I_BKM` sweep comparisons, enstrophy/peaks, Ashurst+`Re_λ`, invariants `(Q,R)` + spectrum `E(k)` |
+| **Figures** | [`figures/`](figures/README.md) — `I_BKM` sweep comparisons, enstrophy/peaks, Ashurst+`Re_λ`, invariants `(Q,R)` + spectrum `E(k)` + the ledger-race GIF |
 | **3D lab** | [`lab_3d/index.html`](lab_3d/README.md) — the live 32³ DNS in the browser on the shared WebGL2 engine, with the archive-backed forecast panel |
 | **Video** | [`video/vortex_gyre_dns_3d.mp4`](video/README.md) — 1280×720, 20 fps, from the `\|ω\|` fields of a live run |
 | **Anchors** | Lüthi 2005 (ETH) · van Rees 2011 · JHTDB · Kholmyansky 2001 |
@@ -66,7 +66,7 @@ The extended study builds on the `P33EN`/`P34EN` archive and hands the baton to 
 
 ## 📊 Key results of the multi-parameter sweep (`32³`, $t \in [0, 10]$)
 
-| Re | Mode | Kicks | $\Omega_{\text{peak}}$ ($\Delta$) | $\|\omega\|_\infty^{\text{peak}}$ ($\Delta$) | $I_{\text{BKM}}(10)$ ($\Delta$) | $\langle|\hat\omega\cdot e_2|\rangle$ |
+| Re | Mode | Kicks | $\Omega_{\text{peak}}$ ($\Delta$) | $\|\omega\|_\infty^{\text{peak}}$ ($\Delta$) | $I_{\text{BKM}}(10)$ ($\Delta$) | $\langle\lvert\hat\omega\cdot e_2\rvert\rangle$ |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | 500 | `ctrl` (`g=0.0`) | 0 | 3.077 (0.0%) | 15.39 (0.0%) | 65.33 (0.0%) | 0.5323 |
 | 500 | `bkm` (`g=0.5`) | 22 | 2.800 (−9.0%) | 14.86 (−3.5%) | 65.03 (−0.5%) | 0.5519 |
@@ -77,6 +77,10 @@ The extended study builds on the `P33EN`/`P34EN` archive and hands the baton to 
 | 1600 | 🟧 **`bkm` (`g=1.0`)** | 25 | **5.254 (−15.8%)** | **18.10 (−5.5%)** | 80.29 (+2.0%) | 0.5305 |
 
 > **The physics behind it.** At `Re = 500` the adaptive brake reduces both the peaks and the integral $I_{\text{BKM}}(10)$ — a free win. At `Re = 1000` and `1600` the enstrophy and peak-vorticity maxima drop sharply (−13.2…−15.8 % and −5.5…−7.9 %), but the broader post-peak shoulder slightly raises the accumulated integral (+1.8…+2.0 %): the brake reshapes the curve `I_BKM(t)` rather than simply clipping it.
+
+![the BKM ledger race](figures/bkm-ledger-race.gif)
+
+*The BKM ledger race: `I_BKM(t)` at Re 500 (control vs the adaptive brake) and at Re 1600 (control vs the BKM brake), drawn frame by frame from `data/bkm_taylor_green_timeseries.csv` — the same curves as the table above.*
 
 ## 🎮 Running the 3D lab
 
@@ -155,7 +159,7 @@ Pulsed_BKM_study/
 ├── .gitignore                             Git exclusions
 ├── lab_3d/index.html                      the standalone 3D lab: live DNS + forecast (no build step, no CDN)
 ├── reports/bkm-phase-gyre-report.html     the compact static report (+ _EN)
-├── figures/                               4 PNG + the pulsed-sweep GIF
+├── figures/                               4 PNG + two GIFs
 ├── data/                                  9 files: sweep, time series, (Q,R)/E(k), anchors, the forecast dataset
 ├── src/                                   solver, sweep, figures, the P34EN archive engine, the forecast layer
 └── video/vortex_gyre_dns_3d.mp4           the video from the 3D vorticity fields
@@ -165,7 +169,7 @@ Pulsed_BKM_study/
 |---|---|---|
 | [`src/`](src/README.md) | [→](src/README.md) | `protocolith_plate07_creative_atlas.py` (solver + `B_θ`) · `run_bkm_sweep.py` (12 runs) · `run_bkm_empirical_study.py` · `run_v2_pulsed_qr_spectrum.py` · `render_v2_video_and_fig.py` · `generate_figures.py` · `build_forecast_dataset.py` · `backtest_forecast.py/.js` · `verify_tg_lab.js` |
 | [`data/`](data/README.md) | [→](data/README.md) | `bkm_multiparam_sweep.json/.csv` · `bkm_taylor_green_timeseries.csv` · `bkm_unified_results.json` · `bkm_re_scaling_unified.csv` · `v2_pulsed_qr_spectrum.json` · `v2_pulsed_summary.csv` · `forecast_dataset.json` · `forecast_backtest.json` |
-| [`figures/`](figures/README.md) | [→](figures/README.md) | the `I_BKM` sweep · enstrophy/peaks · Ashurst+`Re_λ` · `(Q,R)`+`E(k)` · GIF |
+| [`figures/`](figures/README.md) | [→](figures/README.md) | the `I_BKM` sweep · enstrophy/peaks · Ashurst+`Re_λ` · `(Q,R)`+`E(k)` · the pulsed-sweep and ledger-race GIFs |
 | [`lab_3d/`](lab_3d/README.md) | [→](lab_3d/README.md) | the interactive lab: the live Taylor–Green DNS + the forecast panel |
 | [`reports/`](reports/README.md) | [→](reports/README.md) | static reports EN/RU |
 | [`video/`](video/README.md) | [→](video/README.md) | the 3D video from the `\|ω\|` fields |

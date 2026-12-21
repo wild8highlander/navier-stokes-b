@@ -152,7 +152,7 @@ and `F(θ) = F(0) + θ F₁ + O(θ²)`: the response is **odd** at leading order
 |---|---|---|---|---|
 | energy `E` | 0 | even | exact isometry | `ΔE/E ≤ 9.0·10⁻¹⁶` |
 | helicity `H` | `θ²` | even | `H₂ = ½∫(n×u)·curl(n×u)` | `H₁ = 0` (≤1.3·10⁻¹⁸); law `≤2.1·10⁻³` |
-| enstrophy `Ω` | `θ²` + small odd | even + odd | `Ω₂ = ½∫|curl(n×u)|² + ∫ω·curl(u₂)` | `Ω₁/Ω₀ ≤ 2.3·10⁻⁶`; odd/even `≤1.8·10⁻⁴` |
+| enstrophy `Ω` | `θ²` + small odd | even + odd | `Ω₂ = ½∫\|curl(n×u)\|² + ∫ω·curl(u₂)` | `Ω₁/Ω₀ ≤ 2.3·10⁻⁶`; odd/even `≤1.8·10⁻⁴` |
 | Germano `F` | `θ` | odd | `F₁ = ∫(u1_i u_j + u_i u1_j)S_ij + ∫u_i u_j S¹_ij` | `F₁ ≠ 0`; even/odd `≤7.5·10⁻⁴` |
 
 The table is the study's headline: **the phase rotation is an exact energy symmetry, an exact first-order helicity symmetry, a near-shield for enstrophy, and a strong `O(θ)` injector of the cubic Germano channel.** The "only `O(θ)` channel" statement must be read with the enstrophy near-shield in mind: the enstrophy has a small odd `O(θ)` term when `Ω₁ ≠ 0`, suppressed by `10³`–`10⁴` relative to its even part; the cubic channel is the only **strong** linear response.
