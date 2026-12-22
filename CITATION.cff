@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or reference these results, please cite it as below."
 title: "navier-stokes-b: the Universal b-Correction Program for the Navier-Stokes Equations"
 type: software
-version: "1.0.0"
-date-released: "2026-11-13"
+version: "1.0.1"
+date-released: "2026-12-22"
 authors:
   - family-names: Isaev
     given-names: Iskhak Khamzatovich
