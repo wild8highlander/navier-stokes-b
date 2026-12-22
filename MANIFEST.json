@@ -2,7 +2,7 @@
   "package": "navier-stokes-b/b-correction-program",
   "repo": "https://github.com/wild8highlander/navier-stokes-b",
   "origin": "https://github.com/wild8highlander/research-papers",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "provenance": {
     "L1_L4": "verification/python_levels/verify_all.py",
     "L5": "data/results/baseline/l5_nse_3d_bkm.json (зафиксированный прогон)",
@@ -84,8 +84,8 @@
       "bytes": 7766
     },
     ".github/scripts/verify_manifest.py": {
-      "sha256": "4c2f4dec3c4a405fe333d3321d7750e06dec37c6d6d9212da866dc35ac40e8b6",
-      "bytes": 3016
+      "sha256": "605d196c582efec6e4ae4410cca2d98abd7d17e9293d52f586dafda378f712f4",
+      "bytes": 8221
     },
     ".gitignore": {
       "sha256": "50d442cb389b967b61ff1d3af869916cc2d1c0aea65880990ae91101a29aed79",
@@ -96,8 +96,8 @@
       "bytes": 847
     },
     "CITATION.cff": {
-      "sha256": "cc520ef84023083c922aa7e7b914b6399c7f77868c83d5a8bb0b7c297f12fd4f",
-      "bytes": 2597
+      "sha256": "948c89d8483e89bf8b6643faf6019044fe81cb8284ad0beea74ecb30b1972a76",
+      "bytes": 2590
     },
     "CONTRIBUTING.md": {
       "sha256": "64ed1b4f501ea5ea50c3bed725c1927b0c89ea06eda062faf2e58fd3d2cc0471",
